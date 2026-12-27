@@ -134,7 +134,7 @@ vaddr,name,unit
 0083955c,.constdata,src/engine/cGUIVariable
 008396d8,.constdata,src/engine/cUnit
 0083997c,DAT_0083997c,
-00839980,.constdata,src/engine/nPrimPrimVertex
+00839980,.constdata,src/engine/nPrim
 00839ef0,.constdata,src/engine/rConstraint
 0083ae00,DAT_0083ae00,
 0083ae20,DAT_0083ae20,

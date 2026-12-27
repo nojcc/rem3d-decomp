@@ -1,5 +1,5 @@
-#ifndef ENGINE_N_ZONE_SHAPE_INFO_H
-#define ENGINE_N_ZONE_SHAPE_INFO_H
+#ifndef ENGINE_N_ZONE_H
+#define ENGINE_N_ZONE_H
 
 #include "engine/MtObject.h"
 #include "engine/MtVector.h"

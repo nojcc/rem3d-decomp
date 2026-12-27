@@ -1,5 +1,5 @@
-#ifndef ENGINE_N_PRIM_PRIM_VERTEX_H
-#define ENGINE_N_PRIM_PRIM_VERTEX_H
+#ifndef ENGINE_N_PRIM_H
+#define ENGINE_N_PRIM_H
 
 #include "engine/MtColor.h"
 #include "engine/MtObject.h"

@@ -1,4 +1,4 @@
-#include "engine/nPrimPrimVertex.h"
+#include "engine/nPrim.h"
 
 #include "engine/MtPropertyList.h"
 

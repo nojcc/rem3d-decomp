@@ -1,4 +1,4 @@
-#include "engine/nZoneShapeInfo.h"
+#include "engine/nZone.h"
 
 #include "engine/MtMatrix.h"
 #include "engine/MtPropertyList.h"
