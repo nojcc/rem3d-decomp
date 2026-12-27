@@ -45,6 +45,7 @@ vaddr,name,unit
 007679c4,__sti___19_cEventCollision_cpp,src/game/cEventCollision
 00767a64,__sti___19_cEventCollision_cpp,src/demo/cEventCollision
 00767f8c,__sti___19_cFlowManageArea_cpp,src/game/cFlowManageArea
+007686c8,__sti___19_cPrimTagManager_cpp,src/engine/cPrimTagManager
 00769274,__sti___19_rEventCollision_cpp,src/game/rEventCollision
 00769384,__sti___19_rEventCollision_cpp,src/demo/rEventCollision
 00776418,__sti___20_cParticleManager_cpp,src/engine/cParticleManager
@@ -172,6 +173,7 @@ vaddr,name,unit
 0085b160,_ZTV14cAITaskJobPrim,
 0085b984,_ZTV15MtHeapAllocator,
 0085bab4,_ZTV15cGUIInstMessage,
+0085bc0c,_ZTV15cPrimTagManager,
 0085bc2c,_ZTV15rCnsJointOffset,
 0085bed0,_ZTV16MtBlockAllocator,
 0085c65c,_ZTV17cGUIInstAnimation,
@@ -227,6 +229,7 @@ vaddr,name,unit
 00861c94,_ZTVN15MtCollisionUtil6MtListE,
 00861d50,_ZTVN15MtHeapAllocator3DtiE,
 00861d8c,_ZTVN15cGUIInstMessage3DtiE,
+00861db4,_ZTVN15cPrimTagManager3DtiE,
 00861ed0,_ZTVN16MtBlockAllocator3DtiE,
 00862190,_ZTVN16cParticleManager3DtiE,
 00862568,_ZTVN16rAIWayPointGraph4LinkE,
@@ -675,6 +678,7 @@ vaddr,name,unit
 00916f9c,_ZN16cParticleManager3DTIE,
 00916fc0,_ZN13cParticleNode3DTIE,
 0091702c,_ZN8cPrimObj3DTIE,
+00917050,_ZN15cPrimTagManager3DTIE,
 00917098,_ZN5cWind3DTIE,
 009171a4,_ZN10nCollision16cScrCommonFilter3DTIE,
 009173bc,_ZN5nDraw8Resource3DTIE,

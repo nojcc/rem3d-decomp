@@ -66,6 +66,13 @@ class cPrimTagList : public cPrimObj {
         }
     }
 
+    void setMemory(Tag* tags, SortEntry* entries, u32 num) {
+        unk68 = tags;
+        unk6C = entries;
+        mTagSize = num;
+        FUN_001f05a0();
+    }
+
     // The tags added since the last saved position, and their sort entries.
     u32 getMarkNum() const {
         return unk04[unk64 - 1].unk8;

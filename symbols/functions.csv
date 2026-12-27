@@ -363,6 +363,10 @@ vaddr,name,mangled
 0024d418,cGUIInstMessage::cGUIInstMessage,_ZN15cGUIInstMessageC1Ev
 0024d4a0,cGUIInstMessage::~cGUIInstMessage,_ZN15cGUIInstMessageD0Ev
 0024e34c,cPrimTagManager::FUN_0024e34c,_ZN15cPrimTagManager12FUN_0024e34cEPP5cPrimj
+0024e3b8,cPrimTagManager::Dti::~Dti,_ZN15cPrimTagManager3DtiD1Ev
+0024e3bc,cPrimTagManager::cPrimTagManager,_ZN15cPrimTagManagerC1Ej
+0024e444,cPrimTagManager::~cPrimTagManager,_ZN15cPrimTagManagerD0Ev
+0024e4cc,cPrimTagManager::operator new,_ZN15cPrimTagManagernwEjj
 0024e868,rCnsJointOffset::rCnsJointOffset,_ZN15rCnsJointOffsetC1Ev
 0025584c,MtBlockAllocator::vf10,_ZN16MtBlockAllocator4vf10EP14MtPropertyList
 00255910,MtBlockAllocator::Dti::~Dti,_ZN16MtBlockAllocator3DtiD1Ev
@@ -1619,6 +1623,8 @@ vaddr,name,mangled
 006c7f1c,cGUIInstMessage::FUN_006c7f1c,_ZNK15cGUIInstMessage12FUN_006c7f1cEv
 006c7f28,cGUIInstMessage::FUN_006c7f28,_ZNK15cGUIInstMessage12FUN_006c7f28Ev
 006c7f34,cGUIInstMessage::FUN_006c7f34,_ZNK15cGUIInstMessage12FUN_006c7f34Ev
+006c8810,cPrimTagManager::Dti::newInstance,_ZNK15cPrimTagManager3Dti11newInstanceEv
+006c8850,cPrimTagManager::getDTI,_ZNK15cPrimTagManager6getDTIEv
 006c8ec8,MtBlockAllocator::Dti::newInstance,_ZNK16MtBlockAllocator3Dti11newInstanceEv
 006c8f50,MtBlockAllocator::getDTI,_ZNK16MtBlockAllocator6getDTIEv
 006ca344,rAIWayPointGraph::Link::Dti::newInstance,_ZNK16rAIWayPointGraph4Link3Dti11newInstanceEv
@@ -2177,4 +2183,5 @@ vaddr,name,mangled
 0080dac4,__cxa_guard_acquire,__cxa_guard_acquire
 0080dc80,__aeabi_uldivmod,__aeabi_uldivmod
 0080df7c,__aeabi_memcpy4,__aeabi_memcpy4
+0080f450,__aeabi_uidivmod,__aeabi_uidivmod
 008be800,sPad::mpInstance,_ZN4sPad10mpInstanceE

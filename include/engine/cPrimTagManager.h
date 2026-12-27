@@ -1,20 +1,25 @@
 #ifndef ENGINE_C_PRIM_TAG_MANAGER_H
 #define ENGINE_C_PRIM_TAG_MANAGER_H
 
-#include "engine/cPrimObj.h"
+#include "engine/cPrimTagList.h"
 
 class cPrim;
 
-// Only what is used is declared.
+// Probably owns the memory of the tag lists and shares it out among them.
 class cPrimTagManager : public cPrimObj {
     MT_CLASS(cPrimTagManager)
 
-    cPrimTagManager(u32 num);
+    cPrimTagManager() {
+    }
+    cPrimTagManager(u32 size); // the size of both arrays together, in bytes
     virtual ~cPrimTagManager();
 
-    void FUN_0024e34c(cPrim** prims, u32 num);
+    void FUN_0024e34c(cPrim** prims, u32 num); // probably: gives each an equal share and empties its list
 
-    char unk04[0x10];
+    cPrimTagList::Tag* mpTags;
+    cPrimTagList::SortEntry* mpSortEntries;
+    u32 mSize; // the constructor's argument
+    u32 mTagNum;
 };
 
 #endif
