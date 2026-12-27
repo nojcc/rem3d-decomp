@@ -59,6 +59,13 @@ class sMain : public cSystem {
     virtual void vf28() {
     } // removed from every vtable in the image
     virtual void vf2C();
+    // Slots the vtable has; nothing is known of these functions.
+    virtual void vf30();
+    virtual void vf34();
+    virtual void vf38();
+    virtual void vf3C();
+    virtual void vf40();
+    virtual void vf44();
 
     void FUN_00607f24(); // ResetFrame
     void FUN_00607f54(); // ResetTimer

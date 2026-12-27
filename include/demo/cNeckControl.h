@@ -98,6 +98,10 @@ class cNeckControl : public MtObject {
     virtual bool vf20() {
         return false;
     }
+    // Slots the vtable has; nothing is known of these functions.
+    virtual void vf24();
+    virtual void vf28();
+    virtual void vf2C();
 
     // Probably aims the neck at a model, blending over time.
     void FUN_003ed320(uModel* model, f32 time);

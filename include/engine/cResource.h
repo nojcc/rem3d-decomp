@@ -18,6 +18,11 @@ class cResource : public MtObject {
     virtual bool vf24(); // probably fills it with default contents
     virtual void vf28();
     virtual bool vf2C(MtStream& stream); // probably loads the file
+    // Slots the vtable has; nothing is known of these functions.
+    virtual void vf30();
+    virtual void vf34();
+    virtual void vf38();
+    virtual void vf3C();
 
     // Probably releases a loaded resource.
     void FUN_00697960();

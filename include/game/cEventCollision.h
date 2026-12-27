@@ -21,6 +21,8 @@ class cEventCollision : public MtObject {
     cEventCollision();
     virtual ~cEventCollision();
     virtual void vf10(MtPropertyList* list);
+    // Slots the vtable has; nothing is known of these functions.
+    virtual void vf18();
 
     void FUN_005eb6b0();                    // probably gives mpResource its parent
     void FUN_005eb6c4(s32 no, bool active); // sets one of mActive

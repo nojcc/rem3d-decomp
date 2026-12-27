@@ -39,6 +39,9 @@ class rModel : public cResource {
     virtual const char* getExt() const {
         return "mod";
     }
+    // Slots the vtable has; nothing is known of these functions.
+    virtual void vf40();
+    virtual void vf44();
     void FUN_00618d64(); // releases what was loaded
 
     u32 unk60;

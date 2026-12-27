@@ -10,6 +10,10 @@ class cGUIVariable : public MtObject {
     cGUIVariable() : mId(0xffffffff), unk08(0) {
     }
     virtual void vf10(MtPropertyList* list);
+    // Slots the vtable has; nothing is known of these functions.
+    virtual void vf18(MtPropertyList* list);
+    virtual void vf1C();
+    virtual void vf20();
 
     u32 mId;
     u16 unk08;

@@ -8,10 +8,17 @@ class uConstraint : public cUnit {
 
     virtual bool vf0C() const;
 
-    class Unk30 {
+    class Unk30 : public MtObject {
       public:
         virtual ~Unk30() {
         }
+        // Slots the vtable has; nothing is known of these functions.
+        virtual void vf18();
+        virtual void vf1C();
+        virtual void vf20();
+        virtual void vf24();
+        virtual void vf28();
+        virtual void vf2C();
     };
 
     uConstraint() {

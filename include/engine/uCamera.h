@@ -52,6 +52,8 @@ class uOrthoCamera : public uCamera {
     MT_CLASS(uOrthoCamera)
 
     virtual ~uOrthoCamera();
+    virtual void vf10(MtPropertyList* list);
+    virtual void vf20();
 
     char unkD0[8];
 };
