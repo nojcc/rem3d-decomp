@@ -1,0 +1,80 @@
+"""symbols.py: resolve a compiled object's symbol names to addresses.
+
+symbols/functions.csv (vaddr,name,mangled) names functions; a C++ function also has the symbol armcc gives it.
+symbols/data.csv (vaddr,name,unit) names data; a row with a unit (a source path without its suffix) applies to
+that file only, for statics and for a section without a named object. A name FUN_<8 hex digits> or
+DAT_<8 hex digits> needs no row, also as a C++ function or member (the last part of its mangled name).
+"""
+
+import csv
+import re
+
+AUTO = re.compile(r"^(FUN|DAT)_([0-9a-fA-F]{8})$")
+# The base object and complete object names of a constructor or destructor share one body.
+ALIASES = {"C1": "C2", "C2": "C1", "D1": "D2", "D2": "D1"}
+
+
+def innermost(sym):
+    """The last source name of a C++ function or variable (_ZN3Foo3barEv and _Z3bari give bar); else sym."""
+    if not sym.startswith("_Z"):
+        return sym
+    nested = sym.startswith("_ZN")
+    i = 3 if nested else 2
+    while i < len(sym) and sym[i] in "KVL":
+        i += 1
+    name = None
+    while True:
+        m = re.compile(r"\d+").match(sym, i)
+        if not m:
+            break
+        i = m.end() + int(m.group())
+        name = sym[m.end() : i]
+        if not nested:
+            break
+    if name is None or (nested and sym[i : i + 1] != "E"):
+        return sym
+    return name
+
+
+def alias(sym):
+    """The other name of a constructor or destructor symbol (C1 and C2, D1 and D2), or None."""
+    m = re.match(r"^(_ZN.*\d.*)([CD][12])(E.*)$", sym)
+    return m.group(1) + ALIASES[m.group(2)] + m.group(3) if m else None
+
+
+class Names:
+    def __init__(self, root):
+        self.functions = {}
+        self.data = {}
+        self.unit_data = {}
+        for r in self._rows(root / "symbols" / "functions.csv"):
+            addr = int(r["vaddr"], 16)
+            self.functions[r["name"]] = addr
+            if r.get("mangled"):
+                self.functions[r["mangled"]] = addr
+        for r in self._rows(root / "symbols" / "data.csv"):
+            if r.get("unit"):
+                self.unit_data[r["unit"], r["name"]] = int(r["vaddr"], 16)
+            else:
+                self.data[r["name"]] = int(r["vaddr"], 16)
+
+    @staticmethod
+    def _rows(path):
+        if not path.exists():
+            return []
+        with open(path) as f:
+            return list(csv.DictReader(f))
+
+    def lookup(self, sym, unit=None):
+        """The address of a symbol, or None."""
+        for name in (sym, alias(sym)):
+            if name is None:
+                continue
+            if (unit, name) in self.unit_data:
+                return self.unit_data[unit, name]
+            if name in self.functions:
+                return self.functions[name]
+            if name in self.data:
+                return self.data[name]
+        m = AUTO.match(innermost(sym))
+        return int(m.group(2), 16) if m else None

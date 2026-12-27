@@ -1,0 +1,295 @@
+"""layout.py: give every section of the compiled objects its address, and every reference a named target.
+
+A function section goes to the address of the function's name; a data section to the address that its named objects
+agree on. Every relocation of what is placed must name something with an address. What has none and is referenced by
+nothing placed (an unused inline copy, say) is linked past the image, where it is never written.
+"""
+
+import re
+import struct
+
+from armlink import R_ARM_CALL, R_ARM_PC24, leaf_instruction
+from elf import SHN_UNDEF, STT_FUNC, Elf
+from project import BuildError
+
+SHF_WRITE, SHF_ALLOC, SHF_EXECINSTR = 1, 2, 4
+SHT_NOBITS, SHT_GROUP = 8, 17
+STT_OBJECT = 1
+R_ARM_NONE = 0
+DESTRUCTOR = re.compile(r"^(_ZN.*)D([012])(Ev)$")
+
+
+class Object:
+    def __init__(self, unit, path):
+        self.unit = unit
+        self.path = path
+        self.elf = Elf.load(path)
+        self.symbols = list(self.elf.symbols())
+        self.relocations = self.elf.relocations()
+        self.sections = {}  # index -> Section, without the discarded COMDAT copies
+        self.defined = {}  # global symbol -> section index
+        self.renames = {}  # section index -> the name it is linked under
+
+
+class Section:
+    """One section of one object. kind: "code", "data", "bss" or "init"."""
+
+    def __init__(self, obj, header, kind):
+        self.obj = obj
+        self.index = header["index"]
+        self.name = header["name"]
+        self.size = header["size"]
+        self.kind = kind
+        self.address = None
+        self.label = "%s(%s)" % (obj.unit.name, self.name)
+        self.context = False
+        self.leaf = None  # the instruction of a one-instruction function
+        self.comdat = False
+
+    @property
+    def placed(self):
+        return self.address is not None and not self.context
+
+
+def load_objects(all_units, names_of_plain):
+    """The objects, one copy of each COMDAT group: the first object's, which is the one GNU ld keeps."""
+    objects, groups = [], {}
+    for unit in all_units:
+        obj = Object(unit, unit.obj)
+        discarded, grouped = set(), set()
+        for header in obj.elf.sections:
+            if header["type"] != SHT_GROUP:
+                continue
+            signature = obj.symbols[header["info"]]["name"]
+            body = obj.elf.data(header["index"])
+            members = [m for (m,) in struct.iter_unpack("<I", body[4:])]
+            sizes = {
+                obj.elf.sections[m]["name"]: obj.elf.sections[m]["size"]
+                for m in members
+                if obj.elf.sections[m]["flags"] & SHF_ALLOC
+            }
+            if signature in groups:
+                discarded.update(members)
+                first_path, first_sizes = groups[signature]
+                if sizes != first_sizes:
+                    raise BuildError("%s differs between %s and %s" % (signature, first_path, unit.name))
+            else:
+                groups[signature] = (unit.name, sizes)
+                grouped.update(members)
+        seen = {}  # armcc can give an object two .data sections; the later ones get a number
+        for header in obj.elf.sections:
+            flags = header["flags"]
+            if not flags & SHF_ALLOC or header["index"] in discarded or not header["size"]:
+                continue
+            if header["name"].startswith(".ARM.exidx"):
+                continue
+            if header["name"] == ".init_array":
+                kind = "init"
+            elif flags & SHF_EXECINSTR:
+                kind = "code"
+            else:
+                kind = "bss" if header["type"] == SHT_NOBITS else "data"
+            section = Section(obj, header, kind)
+            section.comdat = header["index"] in grouped
+            n = seen.get(header["name"], 0)
+            seen[header["name"]] = n + 1
+            if n:
+                section.name = obj.renames[section.index] = "%s.%d" % (header["name"], n)
+                section.label = "%s(%s)" % (unit.name, section.name)
+            obj.sections[section.index] = section
+        for y in obj.symbols:
+            if y["bind"] != 0 and y["name"] and y["shndx"] in obj.sections:
+                obj.defined[y["name"]] = y["shndx"]
+        obj.plain = names_of_plain(unit)
+        objects.append(obj)
+    return objects
+
+
+def function_names(path):
+    return {y["name"] for y in Elf.load(path).symbols() if y["type"] == STT_FUNC and y["shndx"] != SHN_UNDEF}
+
+
+def place_code(section, names, functions, original, base):
+    obj = section.obj
+    symbols = [
+        y for y in obj.symbols if y["shndx"] == section.index and y["type"] == STT_FUNC and y["name"] != "__switch$$"
+    ]
+    if not symbols or any(y["value"] > 1 for y in symbols):
+        raise BuildError("%s: not exactly one function in the section" % section.label)
+    symbols.sort(key=lambda y: -y["size"])  # a D2 or C2 alias has no size
+    name, thumb = symbols[0]["name"], bool(symbols[0]["value"] & 1)
+    section.label = name
+    if obj.plain is not None:
+        aliases = {y["name"] for y in symbols}
+        # armcc names a file's static initialiser after its first function, which may be a context one
+        sti = name.startswith("__sti___") and any(n.startswith("__sti___") for n in obj.plain)
+        section.context = not (aliases & obj.plain) and not sti
+    if not section.context and not thumb and not obj.relocations.get(section.index):
+        section.leaf = leaf_instruction(obj.elf.data(section.index))
+    addresses = {a for a in (names.lookup(y["name"], obj.unit.name) for y in symbols) if a is not None}
+    if len(addresses) > 1:
+        raise BuildError("%s: its names have different addresses" % name)
+    if not addresses:  # Layout checks that leaving it out is safe
+        return
+    section.address = addresses.pop()
+    if section.context:
+        return
+    entry = functions.get(section.address)
+    if entry is None:
+        raise BuildError("%s: %08x is not a function in the function table" % (name, section.address))
+    if thumb != entry["thumb"]:
+        raise BuildError("%s (%08x): ARM and Thumb differ from the function table" % (name, section.address))
+    padding = entry["size"] - section.size
+    # A Thumb function may end two bytes before the next one, which the linker aligned to four.
+    if padding and not (thumb and padding == 2 and padded(original, section.address + section.size - base)):
+        raise BuildError(
+            "%s (%08x): size %d bytes; the original is %d" % (name, section.address, section.size, entry["size"])
+        )
+
+
+def padded(original, offset):
+    return original is None or original[offset : offset + 2] in (b"\0\0", b"\x00\xbf", b"\xc0\x46")
+
+
+def place_data(section, names, project):
+    obj = section.obj
+    unit = obj.unit.name
+    objects = [y for y in obj.symbols if y["shndx"] == section.index and y["type"] == STT_OBJECT and y["name"]]
+    bases = {}
+    for y in objects:
+        address = names.lookup(y["name"], unit)
+        if address is not None:
+            bases.setdefault(address - y["value"], []).append(y["name"])
+    if (unit, section.name) in names.unit_data:
+        bases.setdefault(names.unit_data[unit, section.name], []).append(section.name)
+    if not bases:
+        return
+    if len(bases) > 1:
+        raise BuildError(
+            "%s: its objects' addresses disagree: %s"
+            % (section.label, "; ".join("%s give %08x" % (", ".join(v), a) for a, v in sorted(bases.items())))
+        )
+    address = next(iter(bases))
+    wanted = (".bss",) if section.kind == "bss" else (".rodata", ".data")
+    if not any(lo <= address and address + section.size <= hi for lo, hi in (project.segments[s] for s in wanted)):
+        raise BuildError(
+            "%s: %08x-%08x is outside %s" % (section.label, address, address + section.size, " and ".join(wanted))
+        )
+    section.address = address
+
+
+def place_init(section, names, project, original):
+    """A file's entry in the table of static constructors: a self-relative pointer to its initialiser."""
+    obj = section.obj
+    relocations = obj.relocations.get(section.index, [])
+    if section.size != 4 or len(relocations) != 1:
+        raise BuildError("%s: expected one static constructor" % section.label)
+    name = obj.symbols[relocations[0][2]]["name"]
+    target = names.lookup(name, obj.unit.name)
+    if target is None:
+        raise BuildError("%s: %s has no address: add it to symbols/functions.csv" % (obj.unit.name, name))
+    if original is None:  # --objects: there is no table to look the entry up in
+        return
+    words = struct.iter_unpack("<I", original[: len(original) & ~3])
+    found = [
+        project.base + 4 * i
+        for i, (w,) in enumerate(words)
+        if w and (project.base + 4 * i + w) & 0xFFFFFFFF == target  # a zero word is no entry
+    ]
+    if len(found) != 1:
+        raise BuildError(
+            "%s: %d words of the image point to %s; expected one entry" % (section.label, len(found), name)
+        )
+    section.address = found[0]
+
+
+class Layout:
+    def __init__(self, project, names, functions, all_units, original):
+        def names_of_plain(unit):
+            return function_names(unit.plain) if unit.plain else None
+
+        self.project, self.names, self.functions = project, names, functions
+        self.objects = load_objects(all_units, names_of_plain)
+        self.sections = [s for o in self.objects for s in o.sections.values()]
+        for s in self.sections:
+            if s.kind == "code":
+                place_code(s, names, functions, original, project.base)
+            elif s.kind == "init":
+                place_init(s, names, project, original)
+            else:
+                place_data(s, names, project)
+        self.definitions = {}
+        for obj in self.objects:
+            for symbol, index in obj.defined.items():
+                self.definitions.setdefault(symbol, obj.sections[index])
+        self.assignments = {}  # undefined name -> address
+        self._resolve()
+        self._check_overlaps()
+
+    def _resolve(self):
+        referenced = set()
+        for section in self.sections:
+            obj = section.obj
+            for offset, typ, k in obj.relocations.get(section.index, []):
+                y = obj.symbols[k]
+                if typ == R_ARM_NONE:  # armcc's requests to the linker change no bytes
+                    if y["shndx"] == SHN_UNDEF and y["name"] not in self.definitions:
+                        self.assignments.setdefault(y["name"], 0)
+                    continue
+                target = self.target(obj, y)
+                if target is None:
+                    if y["shndx"] != SHN_UNDEF or y["name"].startswith("Lib$$"):
+                        continue
+                    address = self.names.lookup(y["name"], obj.unit.name)
+                    if address is None:
+                        raise BuildError("%s refers to %s, which has no address" % (section.label, y["name"]))
+                    self.assignments[y["name"]] = address
+                elif target.address is None:
+                    referenced.add(target)
+                    by_call = target.leaf is not None and typ in (R_ARM_PC24, R_ARM_CALL)
+                    if section.placed and not by_call:
+                        raise BuildError(
+                            "%s refers to %s, which has no address (%s +0x%x)"
+                            % (section.label, y["name"] or target.name, obj.unit.name, offset)
+                        )
+        for s in self.sections:
+            unused = s.comdat or s.context or s in referenced or self._other_destructor_placed(s)
+            if s.kind == "code" and s.address is None and not unused:
+                raise BuildError(
+                    "%s: %s has no address and nothing calls it: add it to symbols/functions.csv"
+                    % (s.obj.unit.name, s.label)
+                )
+
+    def _other_destructor_placed(self, section):
+        """Whether section is a destructor that armcc emitted beside the placed one (D0 beside D1, or D1 beside D0):
+        the linker removed the variant that nothing uses."""
+        m = DESTRUCTOR.match(section.label)
+        if not m:
+            return False
+        others = [m.group(1) + "D" + n + m.group(3) for n in "012" if n != m.group(2)]
+        return any(s.placed for o in others if (s := self.definitions.get(o)) is not None)
+
+    def target(self, obj, symbol):
+        """The section a symbol of obj stands for, or None if no object defines it."""
+        if symbol["shndx"] in obj.sections:
+            return obj.sections[symbol["shndx"]]
+        if symbol["name"] and (symbol["shndx"] == SHN_UNDEF or symbol["bind"] != 0):
+            return self.definitions.get(symbol["name"])  # another object's, or the kept copy of a COMDAT
+        return None
+
+    def pieces(self):
+        """The sections written to the image, in address order."""
+        return sorted((s for s in self.sections if s.placed and s.kind != "bss"), key=lambda s: s.address)
+
+    def placed_functions(self):
+        return [s for s in self.pieces() if s.kind == "code"]
+
+    def _check_overlaps(self):
+        for group in (self.pieces(), sorted((s for s in self.sections if s.placed and s.kind == "bss"), key=_at)):
+            for a, b in zip(group, group[1:]):
+                if a.address + a.size > b.address:
+                    raise BuildError("%s (%08x) overlaps %s (%08x)" % (a.label, a.address, b.label, b.address))
+
+
+def _at(section):
+    return section.address

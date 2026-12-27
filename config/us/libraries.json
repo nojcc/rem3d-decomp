@@ -1,0 +1,38 @@
+{
+  "compilers": {
+    "4.0/b771": "c9d6c2ab181c661a1bcc16a341bd2d755b25b9a4842e52ff1e4d55386c58a504",
+    "4.0/b821": "102bbf2c22940c8ad46c067012dca8b39ac60b563cca4032782d310f42cbf11d",
+    "4.0/b865": "754ae12b3f202dc1202ec3862c382f29778cfb98bb07e6ac19fbb0ec35949ace",
+    "4.0/b902": "72b44f58e0d775e1c300d8aba422b0097c424d3ad3080043d357123ebc5c0098",
+    "4.1/b713": "db809826919d3f0f74dc1287b40252b1474b1aa99df30d3bf88b2c430801261a",
+    "4.1/b791": "4c13735a16b3a15bc1938526b5dfdba4a2bbd1b45eddb41485ba42d2ee62cc54",
+    "4.1/b844": "1cd917887d7b5e778ceb011c20ccedfec07e875b94ef13e5c6372aded46eee5c",
+    "4.1/b894": "1bb061697f687804affeaa7e226c05adddddb3b4ddc4d2addc949a27e0f420c2",
+    "4.1/b921": "1bb0330a37c04b77a0420f88757b9d9b9e06a990e8d43b57850d91445f0a8428",
+    "4.1/b1049": "5745fb42751369231782a806205f17c5cd5e00daa929a9143f64032849c49aef",
+    "4.1/b1440": "60dd6c5b29b61ca2746e2cf4baa9735b9e87f4147e8ff47348d5d86e0df5b5a7",
+    "4.1/b1454": "ce4b6e8f0a12dc9372351d2b559b4f89dc3250c825f0c9c2bb9865c88bff97db"
+  },
+  "default": {
+    "compiler": "4.0/b902",
+    "flags": [
+      "--cpu=MPCore",
+      "--arm",
+      "--cpp",
+      "--apcs=//interwork",
+      "--split_sections",
+      "--signed_chars",
+      "-O3",
+      "-Otime",
+      "--fpmode=fast"
+    ]
+  },
+  "libraries": {
+    "game": { "dir": "src/game" },
+    "engine": { "dir": "src/engine" },
+    "sdk": { "dir": "src/sdk" },
+    "nex": { "dir": "src/nex" },
+    "mobiclip": { "dir": "src/mobiclip" },
+    "runtime": { "dir": "src/runtime" }
+  }
+}
