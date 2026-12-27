@@ -818,6 +818,7 @@ address,name,unit
 0060a1a4,_ZN5sUnit4vf2CEv,src/engine/sUnit
 0060a218,_ZN5sUnit3DtiD1Ev,src/engine/sUnit
 0060a21c,_ZN5sUnit4vf18Ev,src/engine/sUnit
+0060a340,_ZN5sUnit12FUN_0060a340EP5cUnit,src/engine/sUnit
 0060a500,_ZN5sUnit8MoveLine12FUN_0060a500Ev,src/engine/sUnit
 0060a508,_ZN5sUnit8MoveLine12FUN_0060a508Eb,src/engine/sUnit
 0060a824,_ZN5sUnit8MoveLine3DtiD1Ev,src/engine/sUnit

@@ -22,7 +22,8 @@ void sUnit::MoveLine::FUN_0060a508(bool parallel) {
     mParallel = parallel;
 }
 
-// Not exact: the constants of its pointers to member functions lie in another order.
+// Not exact: one of its pointers to member functions is kept twice in the constant data, where the original has it
+// once.
 #ifdef NON_MATCHING
 void sUnit::MoveLine::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mName", &mName, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
@@ -37,8 +38,7 @@ void sUnit::MoveLine::vf10(MtPropertyList* list) {
                                   &MoveLine::FUN_0060a958, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "Unit", MtProperty::TYPE_CLASS_REF, &MoveLine::FUN_0060a838,
                                   &MoveLine::FUN_0060a88c, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_ARRAY,
-                                  reinterpret_cast<MtProperty::Func>(&MoveLine::FUN_0060a930),
-                                  reinterpret_cast<MtProperty::Func>(&MoveLine::FUN_0060a958)));
+                                  &MoveLine::FUN_0060a930, &MoveLine::FUN_0060a958));
 }
 #endif
 
@@ -101,6 +101,11 @@ sUnit::UnitGroup::~UnitGroup() {
 static inline bool isStop() {
     sMain* main = sMain::mpInstance;
     return main->unk50 == 0 && main->mPause;
+}
+
+// Probably whether the units of a line are run in parallel, which never happens. The name is ours.
+static inline bool isParallel() {
+    return false;
 }
 
 const char* sUnit::vf30(u8 line) {
@@ -180,52 +185,103 @@ void sUnit::FUN_00609a6c(cUnit* unit) {
     }
 }
 
-// Takes unit out of its move line. It also stands alone at 0x60a340, under a name not known; the name here is ours.
-static inline bool removeUnit(sUnit* units, cUnit* unit) {
+// Not exact: one load of the head of the line is placed an instruction later than in the original.
+#ifdef NON_MATCHING
+bool sUnit::FUN_0060a2a0(u32 line, cUnit* unit, const u32* group) {
     if (unit == 0) {
         return false;
     }
-    units->FUN_0064eee4();
+    FUN_0064eee4();
+    MoveLine& moveLine = mMoveLine[line];
+    if (moveLine.mpTop) {
+        moveLine.mpTop->mpPrev = unit;
+    }
+    unit->mpPrev = 0;
+    unit->mpNext = moveLine.mpTop;
+    moveLine.mpTop = unit;
+    if (moveLine.mpBottom == 0) {
+        moveLine.mpBottom = unit;
+        unit->mpNext = 0;
+    }
+    unit->mMoveLine = line;
+    FUN_00609808(unit, group);
+    FUN_0064ef7c();
+    return true;
+}
+#endif
+
+// Takes unit out of its move line. vf38 has it inline.
+bool sUnit::FUN_0060a340(cUnit* unit) {
+    if (unit == 0) {
+        return false;
+    }
+    FUN_0064eee4();
     if (unit->mMoveLine == 127) {
-        units->FUN_0064ef7c();
+        FUN_0064ef7c();
         return false;
     }
     if (unit->mpPrev) {
         unit->mpPrev->mpNext = unit->mpNext;
     } else {
-        units->mMoveLine[unit->mMoveLine].mpTop = unit->mpNext;
+        mMoveLine[unit->mMoveLine].mpTop = unit->mpNext;
     }
     if (unit->mpNext) {
         unit->mpNext->mpPrev = unit->mpPrev;
     } else {
-        units->mMoveLine[unit->mMoveLine].mpBottom = unit->mpPrev;
+        mMoveLine[unit->mMoveLine].mpBottom = unit->mpPrev;
     }
     unit->mpNext = 0;
     unit->mpPrev = 0;
     unit->mMoveLine = 127;
-    units->FUN_00609a6c(unit);
-    units->FUN_0064ef7c();
+    FUN_00609a6c(unit);
+    FUN_0064ef7c();
     return true;
 }
 
-// Not exact: the original has the removal inline here, and keeps a call through a pointer to a member function
-// for a flag that is always false.
+// Not exact: the original calls the unlock and returns, where this ends in a tail call.
+#ifdef NON_MATCHING
+void sUnit::FUN_0060a410(u32 line) {
+    FUN_0064eee4();
+    for (cUnit* unit = mMoveLine[line].mpTop; unit; unit = unit->mpNext) {
+        if (unit->mBeFlag != 4 && unit->mBeFlag != 3) {
+            unit->vf3C();
+        }
+    }
+    FUN_0064ef7c();
+}
+
+void sUnit::FUN_0060a470() {
+    FUN_0064eee4();
+    for (u32 i = 0; i < getMoveLineNum(); i++) {
+        for (cUnit* unit = mMoveLine[static_cast<u8>(i)].mpTop; unit; unit = unit->mpNext) {
+            if (unit->mBeFlag != 4 && unit->mBeFlag != 3) {
+                unit->vf3C();
+            }
+        }
+    }
+    FUN_0064ef7c();
+}
+#endif
+
+// Not exact: some registers differ, and the constant pointer to a member function lies elsewhere.
 #ifdef NON_MATCHING
 void sUnit::vf38(u8 line) {
-    if (isStop()) {
+    sMain* main = sMain::mpInstance;
+    if (main->unk50 == 0 && main->mPause) {
         return;
     }
     if (mMoveLine[line].mPause) {
         return;
     }
-    f32 deltaTime = sMain::mpInstance->mDeltaTime * mMoveLine[line].mDeltaTime;
+    f32 deltaTime = main->mDeltaTime * mMoveLine[line].mDeltaTime;
     cUnit* unit = mMoveLine[line].mpTop;
     if (unit == 0) {
         return;
     }
     vf30(line);
-    do {
-        cUnit* next = unit->mpNext;
+    bool parallel = isParallel();
+    for (cUnit* next; unit; unit = next) {
+        next = unit->mpNext;
         __pld(next);
         unit->mDeltaTime = deltaTime;
         if (unit->mBeFlag == 1) {
@@ -233,22 +289,24 @@ void sUnit::vf38(u8 line) {
             unit->vf18();
         } else if (unit->mBeFlag == 3) {
             unit->mBeFlag = 4;
-            unit = next;
             continue;
         } else if (unit->mBeFlag == 4) {
             unit->mBeFlag = 0;
             if (unit) {
-                removeUnit(this, unit);
+                FUN_0060a340(unit);
                 delete unit;
             }
-            unit = next;
             continue;
         }
         if (unit->isMove() && isMoveGroup(unit)) {
-            unit->vf20();
+            if (parallel) {
+                void (cUnit::*func)() = &cUnit::vf20;
+                (unit->*func)();
+            } else {
+                unit->vf20();
+            }
         }
-        unit = next;
-    } while (unit);
+    }
 }
 #endif
 
@@ -312,8 +370,8 @@ void sUnit::vf18() {
     }
 }
 
-// Not exact: the original also keeps a call through a pointer to a member function, for a flag that is always
-// false.
+// Not exact: only the constant pointer to a member function lies elsewhere, after one constant more than the
+// original has for MoveLine::vf10.
 #ifdef NON_MATCHING
 void sUnit::vf3C(u8 line) {
     if (isStop()) {
@@ -322,7 +380,12 @@ void sUnit::vf3C(u8 line) {
     if (mMoveLine[line].mPause) {
         return;
     }
-    for (cUnit* unit = mMoveLine[line].mpTop; unit; unit = unit->mpNext) {
+    cUnit* unit = mMoveLine[line].mpTop;
+    if (unit == 0) {
+        return;
+    }
+    bool parallel = isParallel();
+    for (; unit; unit = unit->mpNext) {
         __pld(unit->mpNext);
         if (unit->mBeFlag == 1) {
             unit->mBeFlag = 2;
@@ -333,7 +396,12 @@ void sUnit::vf3C(u8 line) {
             }
         }
         if (unit->isMove() && isMoveGroup(unit)) {
-            unit->vf24();
+            if (parallel) {
+                void (cUnit::*func)() = &cUnit::vf24;
+                (unit->*func)();
+            } else {
+                unit->vf24();
+            }
         }
     }
 }
@@ -348,8 +416,16 @@ void sUnit::vf28() {
     }
 }
 
-// Not exact: the original counts the groups up, not down.
+// Not exact: two registers are exchanged in the loop.
 #ifdef NON_MATCHING
+// The name of a group of units. The name of the function is ours.
+static inline const char* getGroupName(u32 no) {
+    if (no < 32) {
+        return sUnit::mGroupName[no];
+    }
+    return "undefined";
+}
+
 sUnit::sUnit(u32 moveLineNum, u32 unitGroupNum) {
     mpInstance = this;
     unk618 = 0;
@@ -359,12 +435,8 @@ sUnit::sUnit(u32 moveLineNum, u32 unitGroupNum) {
         mMoveGroup[i] = 0xffffffff;
         mDrawGroup[i] = 0xffffffff;
     }
-    for (u32 i = 0; i < unitGroupNum; i++) {
-        if (i < 32) {
-            mUnitGroup[i].mName = mGroupName[i];
-        } else {
-            mUnitGroup[i].mName = "undefined";
-        }
+    for (u32 i = 0, num = unitGroupNum; i < num; i++) {
+        mUnitGroup[i].mName = getGroupName(i);
     }
 }
 #endif

@@ -77,6 +77,11 @@ class sUnit : public cSystem {
     virtual void vf44();
     virtual void vf48();
 
+    bool FUN_0060a2a0(u32 line, cUnit* unit, const u32* group); // links unit at the start of a move line
+    bool FUN_0060a340(cUnit* unit);                             // takes unit out of its move line
+    void FUN_0060a410(u32 line);                                // probably ends every unit of a line
+    void FUN_0060a470();                                        // probably ends every unit
+
     static u32 getMoveLineNum() { // the name is ours
         return mpInstance->mMoveLineNum;
     }

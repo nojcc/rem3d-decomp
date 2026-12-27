@@ -937,6 +937,7 @@ vaddr,name,mangled
 0060a1a4,sUnit::vf2C,_ZN5sUnit4vf2CEv
 0060a218,sUnit::Dti::~Dti,_ZN5sUnit3DtiD1Ev
 0060a21c,sUnit::vf18,_ZN5sUnit4vf18Ev
+0060a340,sUnit::FUN_0060a340,_ZN5sUnit12FUN_0060a340EP5cUnit
 0060a500,sUnit::MoveLine::FUN_0060a500,_ZN5sUnit8MoveLine12FUN_0060a500Ev
 0060a508,sUnit::MoveLine::FUN_0060a508,_ZN5sUnit8MoveLine12FUN_0060a508Eb
 0060a51c,sUnit::MoveLine::vf10,_ZN5sUnit8MoveLine4vf10EP14MtPropertyList
