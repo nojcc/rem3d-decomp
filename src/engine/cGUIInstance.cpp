@@ -1,7 +1,9 @@
+#include "engine/cGUIInstAnimVariable.h"
 #include "engine/cGUIInstAnimation.h"
 #include "engine/cGUIInstNull.h"
 #include "engine/cGUIInstRoot.h"
 #include "engine/MtPropertyList.h"
+#include "engine/Unk006f0944.h"
 #include "engine/Unk0046b3d0.h"
 
 // The original pushes lr alone: it knows the stack needs of cGUIInstance's constructor, which is not written yet.
@@ -545,4 +547,56 @@ bool cGUIInstAnimation::FUN_006cb3cc() const {
         return !(mpObject->mFrameNum > mFrame);
     }
     return true;
+}
+
+MT_NEW_INSTANCE(cGUIInstAnimVariable)
+
+// The original calls the constructor of the entries with a type, which is inlined here.
+#ifdef NON_MATCHING
+void cGUIInstAnimVariable::vf10(MtPropertyList* list) {
+    cGUIInstAnimation::vf10(list);
+    list->FUN_002234b8(MtProperty(this, "AnimVariable Property", MtProperty::TYPE_PAGE_BEGIN, 4));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Variable", MtProperty::TYPE_U32, &cGUIInstAnimVariable::FUN_006d3afc,
+                                  &cGUIInstAnimVariable::vf58));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END));
+}
+#endif
+
+void cGUIInstAnimVariable::vf20() {
+    mFlag |= FLAG_DIRTY;
+    if (mpParent) {
+        mpParent->mFlag |= 0x20000;
+    }
+    cGUIObject::Unk60* entry = reinterpret_cast<cGUIObject::Unk60*>(unk64);
+    {
+        MtPropertyList list;
+        vf10(&list);
+        for (u32 i = 0; i < unk62; i++, entry++) {
+            entry->FUN_004697f8(&list);
+        }
+    }
+    mFrame = -1.0f;
+    mStopFrame = -1.0f;
+    if (mpObject) {
+        mpObject->FUN_001305f0();
+    }
+    FUN_00268fe4(-1.0f, false);
+}
+
+bool cGUIInstAnimVariable::FUN_006cb3cc() const {
+    return true;
+}
+
+void cGUIInstAnimVariable::vf58(u32 id) {
+    mVariableId = id;
+    mpVariable = 0;
+    if (unk48) {
+        mpVariable = unk48->FUN_006f0944(id);
+    }
+}
+
+u32 cGUIInstAnimVariable::FUN_006d3afc() const {
+    return mVariableId;
 }

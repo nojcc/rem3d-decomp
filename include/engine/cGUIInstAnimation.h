@@ -14,6 +14,7 @@ class cGUIInstAnimation : public cGUIInstNull {
           mpObjectList(0), mpObject(0) {
     }
     virtual ~cGUIInstAnimation();
+    virtual void vf10(MtPropertyList* list);
     virtual void vf20();
     virtual void vf28(f32 delta);
     virtual void vf2C(Unk0046b3d0* context);

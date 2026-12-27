@@ -4,6 +4,7 @@
 #include "engine/MtMatrix.h"
 #include "engine/MtObject.h"
 
+class Unk006f0944;
 class Unk0046b3d0;
 
 // Probably an object a GUI shows: it has a parent, a list of children and a matrix.
@@ -57,7 +58,7 @@ class cGUIInstance : public MtObject {
 
     u32 unk04;
     MtMatrix mMatrix;
-    u32 unk48;
+    Unk006f0944* unk48; // probably the GUI this belongs to
     u32 unk4C;
     u32 mId;
     s32 unk54;
