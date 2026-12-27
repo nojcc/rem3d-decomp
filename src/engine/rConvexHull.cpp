@@ -5,6 +5,10 @@
 
 #include <math.h>
 
+// The limits a box that is being grown starts from: the lowest and the highest vector.
+extern const MtVector3 DAT_008edb10;
+extern const MtVector3 DAT_008edb20;
+
 cGeomConvexHull::MyDTI cGeomConvexHull::DTI("cGeomConvexHull", dtiOf<MtGeomConvex>(), sizeof(cGeomConvexHull));
 rConvexHull::MyDTI rConvexHull::DTI("rConvexHull", dtiOf<cResource>(), sizeof(rConvexHull));
 
@@ -99,6 +103,14 @@ static inline void set(MtFloat3& out, const MtVector3& v) {
     out.z = v.z;
 }
 
+// The point through the matrix and divided by its fourth number, or 0 where that is 0. The name is ours.
+static inline MtVector3 project(const MtMatrix& m, const MtVector3& p) {
+    f32 w = m.v[0].w * p.x + m.v[3].w + (m.v[1].w * p.y + m.v[2].w * p.z);
+    f32 inverse = w == 0.0f ? 0.0f : 1.0f / w;
+    MtVector3 moved = transform(m, p);
+    return MtVector3(moved.x * inverse, moved.y * inverse, moved.z * inverse);
+}
+
 cResource* cGeomConvexHull::getResource() {
     return mpResource;
 }
@@ -186,3 +198,68 @@ void cGeomConvexHull::vf24(MtSphere* sphere) const {
 #endif
 
 MT_NEW_INSTANCE(cGeomConvexHull)
+
+// The box around the eight corners of the resource's box, moved and transformed.
+// Differs from the original in register use and is 16 bytes short.
+#ifdef NON_MATCHING
+void cGeomConvexHull::vf20(MtAABB* box) const {
+    *box = mpResource->mBox;
+    box->min.x += unk10.x;
+    box->min.y += unk10.y;
+    box->min.z += unk10.z;
+    box->max.x += unk10.x;
+    box->max.y += unk10.y;
+    box->max.z += unk10.z;
+    MtVector3 corners[8] = {
+        MtVector3(box->min.x, box->min.y, box->min.z), MtVector3(box->min.x, box->min.y, box->max.z),
+        MtVector3(box->min.x, box->max.y, box->min.z), MtVector3(box->min.x, box->max.y, box->max.z),
+        MtVector3(box->max.x, box->min.y, box->min.z), MtVector3(box->max.x, box->min.y, box->max.z),
+        MtVector3(box->max.x, box->max.y, box->min.z), MtVector3(box->max.x, box->max.y, box->max.z),
+    };
+    MtVector3 high = DAT_008edb10;
+    MtVector3 low = DAT_008edb20;
+    for (u32 i = 0; i < 8; i++) {
+        corners[i] = project(mTransform, corners[i]);
+        high = maxOf(high, corners[i]);
+        low = minOf(low, corners[i]);
+    }
+    box->max = high;
+    box->min = low;
+}
+#endif
+
+// The vertex furthest along dir, found by climbing from the first to a neighbour that is further, as long as one is.
+// Ours calls the projection, which the original has in place.
+#ifdef NON_MATCHING
+MtSphere cGeomConvexHull::vfC8(const MtVector3& dir) const {
+    MtSphere point;
+    point.r = 0.0f;
+    if (!mpResource || !mpResource->unk68) {
+        set(point.pos, DAT_008edab0);
+        return point;
+    }
+    MtMatrix inverse = unk60;
+    inverse.v[3].x = 0.0f;
+    inverse.v[3].y = 0.0f;
+    inverse.v[3].z = 0.0f;
+    const MtVector3 local = project(inverse, dir);
+    u32 vertex = 0;
+    for (u32 step = 0; step < mpResource->unk68; step++) {
+        const MtVector3 from = mpResource->unk6C[vertex];
+        bool further = false;
+        for (u32 i = 0; i < mpResource->unk70[vertex]; i++) {
+            if (MtDot(local, mpResource->unk6C[mpResource->unk78[vertex * mpResource->unk74 + i]] - from) > 0.0f) {
+                vertex = mpResource->unk78[vertex * mpResource->unk74 + i];
+                further = true;
+                break;
+            }
+        }
+        if (!further) {
+            break;
+        }
+    }
+    const MtVector3& v = mpResource->unk6C[vertex];
+    set(point.pos, project(mTransform, MtVector3(v.x + unk10.x, v.y + unk10.y, v.z + unk10.z)));
+    return point;
+}
+#endif
