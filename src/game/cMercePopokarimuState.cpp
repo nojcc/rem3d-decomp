@@ -1,7 +1,10 @@
 #include "game/cMercePopokarimuState.h"
 #include "game/FrameTime.h"
+#include "engine/Unk008be7f0.h"
+#include "game/Unk008d5938.h"
 #include "game/Unk005c68e4.h"
 #include "game/getPosition.h"
+#include "game/uPlayer.h"
 
 namespace mercs {
 
@@ -605,6 +608,96 @@ void cMercePopokarimuStateAtckJump::vf2C(uCharaBase* chara) {
 }
 #endif
 
+#ifdef NON_MATCHING
+// Nine instructions short: the original stores the offset to the stack and copies the joint's matrix through two
+// base registers. Registers and the order of a few loads differ too.
+void cMercePopokarimuStateAtckDash::vf2C(uCharaBase* chara) {
+    cMerceState::vf2C(chara);
+    uMercePopokarimu* enemy = static_cast<uMercePopokarimu*>(chara);
+    uModel::Motion& motion = enemy->mMotion[0];
+    if (FUN_006ffb90() == 0) {
+        if (motion.mState & 4) {
+            enemy->vf64(11, 0, 0.0f, 0.0f, 1.0f);
+            FUN_0050c860(1);
+        }
+    } else if (FUN_006ffb90() == 1) {
+        uCharaBase* other = enemy->FUN_004f9f58();
+        if (other) {
+            const MtVector3& goal = other->mPos;
+            MtVector3 rest = goal - enemy->mPos;
+            if (DAT_008ac69c * DAT_008ac69c > rest.lengthSq()) {
+                enemy->vf64(28, 4, 10.0f, 0.0f, 1.0f);
+                FUN_0050c860(2);
+            }
+        }
+    } else if (FUN_006ffb90() == 2) {
+        if (motion.mState & 4) {
+            enemy->unk1150 = 1;
+        }
+    }
+
+    uCharaBase* target = DAT_008d5938->FUN_004ecb48(DAT_008be7f0->FUN_005e2e24());
+    if (target) {
+        f32 forward = 0.0f;
+        f32 side = 0.0f;
+        MtVector3 pos;
+        MtVector3 to;
+        bool right = true;
+        if (FUN_006ffbbc() < 2) {
+            MtMatrix matrix = enemy->getJoint(0)->unk08;
+            pos = MtVector3(matrix.v[3].x, matrix.v[3].y, matrix.v[3].z);
+            to = target->mPos;
+            MtVector3 offset = to - pos;
+            right = offset.x * matrix.v[0].x + offset.y * matrix.v[0].y + offset.z * matrix.v[0].z >= 0.0f;
+            f32 height = pos.y - to.y;
+            if (!(offset.x * matrix.v[2].x + offset.y * matrix.v[2].y + offset.z * matrix.v[2].z >= 0.0f &&
+                  height >= DAT_008ac6dc && DAT_008ac6d8 >= height)) {
+                if (FUN_006ffbbc() == 1) {
+                    enemy->FUN_004faac8();
+                }
+                FUN_0050c948(2);
+            }
+            f32 direction = getDirection(pos, to, enemy->getAngle());
+            f32 distance = offset.length();
+            forward = cosf(direction) * distance;
+            side = sinf(direction) * distance;
+        }
+        if (FUN_006ffbbc() == 0) {
+            if (forward < DAT_008ac6d0 && side < DAT_008ac6d4) {
+                enemy->vf104();
+                enemy->unk1398 = false;
+                unk21 = false;
+                FUN_0050c948(1);
+            }
+        } else if (FUN_006ffbbc() == 1) {
+            if (enemy->FUN_004fb9c4()) {
+                if (target->mStateManager->unk3C != 15 && target->mStateManager->unk3C != 14) {
+                    target->mStateManager->FUN_00518514(right ? 15 : 14, 0, 0);
+                    static_cast<uPlayer*>(target)->unkDDC->FUN_004fed24(1);
+                }
+                enemy->FUN_004faac8();
+                FUN_0050c948(2);
+            } else {
+                uCharaBase* player = enemy->FUN_004fcd1c(DAT_008be7f0->FUN_005e2e24());
+                if (player && (player->unkCB0 & 0x200)) {
+                    enemy->FUN_004faac8();
+                    FUN_0050c948(2);
+                }
+                if (motion.mMotionNo == 28) {
+                    if (motion.mSequence[0] & 1) {
+                        unk21 = true;
+                    } else if (unk21) {
+                        enemy->FUN_004faac8();
+                        FUN_0050c948(2);
+                    }
+                }
+            }
+        }
+    }
+    enemy->unk138C = DAT_008149b4[enemy->unk1224];
+}
+#endif
+
 cMercePopokarimuStateAtckDash::~cMercePopokarimuStateAtckDash() {
 }
 
@@ -622,6 +715,75 @@ void cMercePopokarimuStateAtckDash::vf18(uCharaBase* chara, u32 arg, const void*
     enemy->vf64(12, 4, 15.0f, 0.0f, 1.0f);
     enemy->FUN_004fb548(3, 2);
     FUN_0050c948(0);
+}
+#endif
+
+#ifdef NON_MATCHING
+// Ten instructions short, in the same places as AtckDash.
+void cMercePopokarimuStateAtckDive::vf2C(uCharaBase* chara) {
+    cMerceState::vf2C(chara);
+    uMercePopokarimu* enemy = static_cast<uMercePopokarimu*>(chara);
+    uModel::Motion& motion = enemy->mMotion[0];
+    if (motion.mState & 4) {
+        enemy->unk1150 = 1;
+    }
+
+    uCharaBase* target = DAT_008d5938->FUN_004ecb48(DAT_008be7f0->FUN_005e2e24());
+    if (target) {
+        f32 forward = 0.0f;
+        f32 side = 0.0f;
+        MtVector3 pos;
+        MtVector3 to;
+        bool right = true;
+        if (FUN_006ffbbc() < 2) {
+            MtMatrix matrix = enemy->getJoint(0)->unk08;
+            pos = MtVector3(matrix.v[3].x, matrix.v[3].y, matrix.v[3].z);
+            to = target->mPos;
+            MtVector3 offset = to - pos;
+            right = offset.x * matrix.v[0].x + offset.y * matrix.v[0].y + offset.z * matrix.v[0].z >= 0.0f;
+            f32 height = pos.y - to.y;
+            if (!(offset.x * matrix.v[2].x + offset.y * matrix.v[2].y + offset.z * matrix.v[2].z >= 0.0f &&
+                  height >= DAT_008ac6ec && DAT_008ac6e8 >= height)) {
+                if (FUN_006ffbbc() == 1) {
+                    enemy->FUN_004faac8();
+                }
+                FUN_0050c948(2);
+            }
+            f32 direction = getDirection(pos, to, enemy->getAngle());
+            f32 distance = offset.length();
+            forward = cosf(direction) * distance;
+            side = sinf(direction) * distance;
+        }
+        if (FUN_006ffbbc() == 0) {
+            if (forward < DAT_008ac6e0 && side < DAT_008ac6e4) {
+                enemy->vf104();
+                enemy->unk1398 = false;
+                unk21 = false;
+                FUN_0050c948(1);
+            }
+        } else if (FUN_006ffbbc() == 1) {
+            if (enemy->FUN_004fb9c4()) {
+                if (target->mStateManager->unk3C != 15 && target->mStateManager->unk3C != 14) {
+                    target->mStateManager->FUN_00518514(right ? 15 : 14, 0, 0);
+                    static_cast<uPlayer*>(target)->unkDDC->FUN_004fed24(1);
+                }
+                enemy->FUN_004faac8();
+                FUN_0050c948(2);
+            } else {
+                uCharaBase* player = enemy->FUN_004fcd1c(DAT_008be7f0->FUN_005e2e24());
+                if (player && (player->unkCB0 & 0x200)) {
+                    enemy->FUN_004faac8();
+                    FUN_0050c948(2);
+                }
+                if (motion.mSequence[0] & 1) {
+                    unk21 = true;
+                } else if (unk21) {
+                    enemy->FUN_004faac8();
+                    FUN_0050c948(2);
+                }
+            }
+        }
+    }
 }
 #endif
 

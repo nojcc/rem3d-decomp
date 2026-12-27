@@ -16,6 +16,15 @@ extern f32 DAT_008ac708;
 
 extern const f32 DAT_008ac6f0;
 extern const f32 DAT_00814930[]; // probably how long it waits, by some level
+extern f32 DAT_008ac69c;         // probably how near it stops running
+extern f32 DAT_008ac6d0;         // probably how far ahead it strikes
+extern f32 DAT_008ac6d4;         // probably how far to the side it strikes
+extern f32 DAT_008ac6d8;         // probably the greatest height above the target
+extern f32 DAT_008ac6dc;         // probably the least height above the target
+extern f32 DAT_008ac6e0;         // the same four for the dive
+extern f32 DAT_008ac6e4;
+extern f32 DAT_008ac6e8;
+extern f32 DAT_008ac6ec;
 extern const f32 DAT_008149b4[]; // probably another time, by the same level
 
 // What the states of Popokarimu derive from.
@@ -370,7 +379,9 @@ class cMercePopokarimuStateAtckDash : public cMercePopokarimuState {
     virtual void vf2C(uCharaBase* chara);
     virtual void vf30(uCharaBase* chara);
 
-    char unk20[8];
+    bool unk20;
+    bool unk21; // probably whether it goes on until the floor is left
+    char unk22[6];
 };
 
 class cMercePopokarimuStateAtckDive : public cMercePopokarimuState {
@@ -391,7 +402,9 @@ class cMercePopokarimuStateAtckDive : public cMercePopokarimuState {
     virtual void vf2C(uCharaBase* chara);
     virtual void vf30(uCharaBase* chara);
 
-    char unk20[8];
+    bool unk20;
+    bool unk21;
+    char unk22[6];
 };
 
 class cMercePopokarimuStateDamage : public cMercePopokarimuState {

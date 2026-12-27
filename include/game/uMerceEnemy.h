@@ -70,6 +70,8 @@ class uMerceEnemy : public uEnemyBase {
     }
     void FUN_004f87e0(const MtVector3& pos, u32 arg);
     void FUN_004faac8();
+    bool FUN_004fb9c4();
+    uCharaBase* FUN_004fcd1c(u32 no);                          // probably the player of a number
     bool FUN_004fc878(uCharaBase* target, u32 arg1, u32 arg2); // probably whether an attack hits
     void* FUN_004fab58();
     f32 FUN_004e6cb4(const MtVector3& pos); // probably the direction to a point

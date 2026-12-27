@@ -168,7 +168,15 @@ class uCharaBase : public uGameModel {
     char unkD20[0x18];
 };
 
+// Probably the direction from one point to another, as seen by something that faces the angle.
+f32 FUN_004e6390(const MtVector3& from, const MtVector3& to, f32 angle);
+
 // Probably the angles the unit is turned by.
+
+// The name is ours.
+inline f32 getDirection(const MtVector3& from, const MtVector3& to, UnkAngle angle) {
+    return FUN_004e6390(from, to, angle.y);
+}
 
 } // namespace mercs
 

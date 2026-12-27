@@ -17,7 +17,8 @@ class uMercePopokarimu : public uMerceEnemy {
     f32 unk138C;
     f32 unk1390;
     u32 unk1394; // probably the place it warps to
-    char unk1398[0x10];
+    bool unk1398;
+    char unk1399[0xf];
     MtVector3 unk13A8; // the scale it has outside a warp
 };
 
