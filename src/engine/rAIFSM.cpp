@@ -1,3 +1,4 @@
+#include "engine/Unk001e6d3c.h"
 #include "engine/rAIFSM.h"
 #include "engine/MtNew.h"
 #include "engine/MtPropertyList.h"
@@ -299,3 +300,36 @@ MT_NEW_INSTANCE(cAIFSMCluster)
 MT_NEW_INSTANCE(rAIFSM)
 MT_NEW_INSTANCE(rAIFSMList)
 MT_NEW_INSTANCE(rAIFSMList::Info)
+
+bool rAIFSM::vf2C(MtStream& stream) {
+    Unk001e6d3c reader;
+    if (!reader.FUN_001e6d3c(stream, 2, this, 0)) {
+        return false;
+    }
+    vf40();
+    return true;
+}
+
+bool rAIFSMList::vf2C(MtStream& stream) {
+    Unk001e6d3c reader;
+    if (!reader.FUN_001e6d3c(stream, 1, this, 0)) {
+        return false;
+    }
+    vf40();
+    return true;
+}
+
+void rAIFSM::vf40() {
+    if (mpRootCluster) {
+        mpRootCluster->vf18();
+    }
+}
+
+void rAIFSMList::vf40() {
+    for (u32 i = 0; i < mInfoNum; i++) {
+        Info* info = mpInfoList[i];
+        if (info && info->mpFSM) {
+            info->mpFSM->vf40();
+        }
+    }
+}

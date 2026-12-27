@@ -70,7 +70,9 @@ address,name,unit
 0013e4ac,_ZN10rAIFSMList4Info4vf10EP14MtPropertyList,src/engine/rAIFSM
 0013e5bc,_ZN10rAIFSMList4Info5MyDTID1Ev,src/engine/rAIFSM
 0013e5c0,_ZN10rAIFSMList4InfoD0Ev,src/engine/rAIFSM
+0013e650,_ZN10rAIFSMList4vf2CER8MtStream,src/engine/rAIFSM
 0013e6c8,_ZN10rAIFSMList5MyDTID1Ev,src/engine/rAIFSM
+0013e6cc,_ZN10rAIFSMList4vf40Ev,src/engine/rAIFSM
 0013e71c,_ZN10rAIFSMList12FUN_0013e71cEj,src/engine/rAIFSM
 0013e738,_ZN10rAIFSMList12FUN_0013e738EPNS_4InfoEj,src/engine/rAIFSM
 0013e810,_ZN10rCnsMatrix4vf10EP14MtPropertyList,src/engine/rCnsMatrix
@@ -1635,7 +1637,9 @@ address,name,unit
 00613ef0,_ZN6rAIFSM4vf10EP14MtPropertyList,src/engine/rAIFSM
 00614078,_ZN6rAIFSM12FUN_00614078EP13cAIFSMClusterPj,src/engine/rAIFSM
 00614100,_ZN6rAIFSM12FUN_00614100Ev,src/engine/rAIFSM
+00614180,_ZN6rAIFSM4vf2CER8MtStream,src/engine/rAIFSM
 006141f8,_ZN6rAIFSM5MyDTID1Ev,src/engine/rAIFSM
+006141fc,_ZN6rAIFSM4vf40Ev,src/engine/rAIFSM
 00614218,_ZN6rAIFSMD0Ev,src/engine/rAIFSM
 006142c8,_ZN6rCnsIK4vf10EP14MtPropertyList,src/engine/rCnsIK
 00614d8c,_ZN6rCnsIK4vf2CER8MtStream,src/engine/rCnsIK
