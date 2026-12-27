@@ -37,8 +37,9 @@ class MtDTI {
         return false;
     }
 
-    // Whether this class is type or derives from it.
-    bool isKindOf(const MtDTI& type) const {
+    // Whether this class is type or derives from it. Forced: the image inlines it eight times in one function
+    // (0x3e055c), where the compiler, left alone, calls it from the sixth use in a file on.
+    __forceinline bool isKindOf(const MtDTI& type) const {
         if (isSame(type)) {
             return true;
         }
