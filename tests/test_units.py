@@ -1,6 +1,7 @@
 """The parts of the build and the checks that need neither a compiler nor the game."""
 
 import json
+import shutil
 import struct
 import subprocess
 from types import SimpleNamespace
@@ -366,6 +367,33 @@ def test_copies_refer_to_one_object_by_its_name_or_its_section():
 )
 def test_qualified_names(symbol, name):
     assert symbol_names.qualified(symbol) == name
+
+
+@pytest.mark.skipif(not shutil.which(symbol_names.CXXFILT), reason="no " + symbol_names.CXXFILT)
+def test_misspelled_names():
+    rows = [
+        ("1", "a::C::set", "_ZN1a1C3setEf"),
+        ("2", "a::C::~C", "_ZN1a1CD1Ev"),
+        ("3", "a::C::f<1>", "_ZN1a1C1fILj1EEEvf"),  # with a return type and an unsigned argument
+        ("4", "floorf", "__hardfp_floorf"),
+        ("5", "a::<Func1>", "<Func1>@src/a"),
+        ("6", "a::C::x", ""),
+    ]
+    data = [("7", "_ZTVN1a1CE"), ("8", "__sti___9_a_cpp"), ("9", "_ZGVN1a1C3setE")]
+
+    def check(rows, data):
+        return symbol_names.misspelled(rows, data, symbol_names.demangle([r[-1] for r in rows + data if r[-1]]))
+
+    assert check(rows, data) == []
+    for row in (
+        ("10", "a::C::unwritten", "_ZN1a1C10unwrittenEv"),  # a wrong length, and nothing defines it
+        ("11", "a::C::set", "_ZN1a1D3setEf"),  # another class
+        ("12", "a::C::se", "_ZN1a1C3setEf"),  # only the start of the name
+    ):
+        found = check([row], [])
+        assert len(found) == 1 and row[2] in found[0]
+    found = check([], [("13", "_ZTVN2a1CE")])
+    assert len(found) == 1 and "does not demangle" in found[0]
 
 
 def test_symbol_names():
