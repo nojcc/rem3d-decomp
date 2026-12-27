@@ -6,6 +6,8 @@ vaddr,name,mangled
 00123e30,app::OwnedPtr<app::cFlowStateBase>::<Func1>,<Func1>@src/demo/cFlowStateManager
 001254cc,FUN_001254cc,_Z12FUN_001254ccPx
 001254e4,FUN_001254e4,_Z12FUN_001254e4Px
+0012669c,MtGeomAABB::vf30,_ZN10MtGeomAABB4vf30ERK10MtGeometry
+00126ad4,MtGeomLine::vf30,_ZN10MtGeomLine4vf30ERK10MtGeometry
 0012dd2c,MtProperty::MtProperty,_ZN10MtPropertyC1EP8MtObjectPKcNS_4TypeEt
 0012dea4,MtProperty::MtProperty,_ZN10MtPropertyC1EP8MtObjectPKcPftj
 0012df64,MtProperty::MtProperty,_ZN10MtPropertyC1EP8MtObjectPKcPitj
@@ -224,6 +226,10 @@ vaddr,name,mangled
 0025e010,cParticleManager::Dti::~Dti,_ZN16cParticleManager3DtiD1Ev
 00267658,Unk00267658::Unk00267658,_ZN11Unk00267658C1Ev
 0026a528,Unk0026a528::FUN_0026a528,_ZN11Unk0026a52812FUN_0026a528Eif
+0026d858,uImagePlaneFilter::FUN_0026d858,_ZN17uImagePlaneFilter12FUN_0026d858ERK9MtVector4
+0028b260,cParticleGenerator::FUN_0028b260,_ZN18cParticleGenerator12FUN_0028b260EPNS_11Unk0029262cEPKNS_11Unk0028b260Ej
+0029262c,cParticleGenerator::FUN_0029262c,_ZN18cParticleGenerator12FUN_0029262cEPNS_11Unk0029262cEPKNS_11Unk0028b260E
+002b4990,cParticleGenerator::FUN_002b4990,_ZN18cParticleGenerator12FUN_002b4990EPNS_11Unk0029262cEPKNS_11Unk0028b260Ej
 002f7340,uColorCorrectFilter::vf10,_ZN19uColorCorrectFilter4vf10EP14MtPropertyList
 002f9438,uColorCorrectFilter::Dti::~Dti,_ZN19uColorCorrectFilter3DtiD1Ev
 002f9498,uColorCorrectFilter::Corrector::getFactor2,_ZN19uColorCorrectFilter9Corrector10getFactor2Ev

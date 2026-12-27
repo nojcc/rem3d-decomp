@@ -1,6 +1,8 @@
 address,name,unit
 00123e24,<Func1>,src/game/cFlowStateManager
 00123e30,<Func1>,src/demo/cFlowStateManager
+0012669c,_ZN10MtGeomAABB4vf30ERK10MtGeometry,src/engine/MtGeomAABB
+00126ad4,_ZN10MtGeomLine4vf30ERK10MtGeometry,src/engine/MtGeomLine
 0012f6d0,_ZN10cGUIObject4vf30ERK8MtMatrix,src/engine/cGUIObject
 0012f75c,_ZN10cGUIObject10setVisibleEb,src/engine/cGUIObject
 0012f918,_ZN10cGUIObject11setFixFrameEb,src/engine/cGUIObject
@@ -46,6 +48,8 @@ address,name,unit
 00182854,_ZN10sVibration3DtiD1Ev,src/engine/sVibration
 00182970,_ZN10sVibration12FUN_00182970Ev,src/engine/sVibration
 00182cf8,_ZN10sVibrationD0Ev,src/engine/sVibration
+001c4810,_Z12FUN_001c4810RK11Unk001c4810RK9MtVector4Pf,src/engine/Unk001c4810
+001c53b4,_Z12FUN_001c53b4RK9MtVector4S1_,src/engine/Unk001c53b4
 001c6d48,_ZN11MtNetObject4vf10EP14MtPropertyList,src/engine/MtNetObject
 001c74e4,_ZN11MtNetObjectD0Ev,src/engine/MtNetObject
 001c7524,_ZN11MtNetObjectD1Ev,src/engine/MtNetObject
@@ -166,6 +170,8 @@ address,name,unit
 0024d538,_ZNK11Unk0024d53812FUN_0024d538Ev,src/engine/Unk0024d538
 0024e868,_ZN15rCnsJointOffsetC1Ev,src/engine/rCnsJointOffset
 0025e010,_ZN16cParticleManager3DtiD1Ev,src/engine/cParticleManager
+0026d858,_ZN17uImagePlaneFilter12FUN_0026d858ERK9MtVector4,src/engine/uImagePlaneFilter
+0029262c,_ZN18cParticleGenerator12FUN_0029262cEPNS_11Unk0029262cEPKNS_11Unk0028b260E,src/engine/cParticleGenerator
 002f7340,_ZN19uColorCorrectFilter4vf10EP14MtPropertyList,src/engine/uColorCorrectFilter
 002f9438,_ZN19uColorCorrectFilter3DtiD1Ev,src/engine/uColorCorrectFilter
 002f9498,_ZN19uColorCorrectFilter9Corrector10getFactor2Ev,src/engine/uColorCorrectFilter
