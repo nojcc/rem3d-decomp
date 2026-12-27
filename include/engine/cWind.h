@@ -17,7 +17,8 @@ class cWind : public MtObject {
     virtual ~cWind();
     virtual void vf10(MtPropertyList* list);
 
-    MtVector3 getWindDir() const; // the direction of the wind
+    MtVector3 getWindDir() const;   // the direction of the wind
+    MtVector3 FUN_00493ff0(f32 dt); // probably advances the wind and returns it
     void setWindDir(const MtVector3& dir);
     f32 getDirPitchCycle() const;
     void setDirPitchCycle(f32 value);

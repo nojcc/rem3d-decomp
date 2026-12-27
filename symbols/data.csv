@@ -100,6 +100,8 @@ vaddr,name,unit
 008396d8,.constdata,src/engine/cUnit
 0083997c,DAT_0083997c,
 00839980,.constdata,src/engine/nPrimPrimVertex
+0083ae00,DAT_0083ae00,
+0083ae20,DAT_0083ae20,
 0083b4dc,.constdata,src/engine/sLtPrimitive
 0083c1b8,.constdata,src/engine/sMain
 0083c95c,.constdata,src/engine/uBaseModel
@@ -208,6 +210,7 @@ vaddr,name,unit
 0085e7e0,_ZTV6uMovie,
 0085e870,_ZTV7MtArray,
 0085e8ec,_ZTV7cSystem,
+0085ea78,_ZTV7sEffect,
 0085eae4,_ZTV7uCamera,
 0085edbc,_ZTV8MtObject,
 0085ee6c,_ZTV8cAIAStar,
@@ -490,6 +493,7 @@ vaddr,name,unit
 008be7a0,DAT_008be7a0,
 008be7a4,_ZN5sArea10mpInstanceE,
 008be7a8,DAT_008be7a8,
+008be7b4,_ZN7sEffect10mpInstanceE,
 008be7b8,DAT_008be7b8,
 008be7d0,_ZN14sLtGpuParticle10mpInstanceE,
 008be7d8,_ZN11Unk008be7d810mpInstanceE,
@@ -608,6 +612,7 @@ vaddr,name,unit
 008edcc0,_ZN11Unk008edcc09mInstanceE,
 008ee120,DAT_008ee120,
 008f1b94,_ZN8MtObject3DTIE,
+0090dc70,DAT_0090dc70,
 0090dcc8,_ZN12MtFileStream3DTIE,
 0090dd34,_ZN14MtMemoryStream3DTIE,
 0090de14,_ZN6uMovie3DTIE,
@@ -642,6 +647,7 @@ vaddr,name,unit
 0090f548,_ZN6rModel3DTIE,
 0090f764,_ZN5sArea3DTIE,
 0090f788,_ZN5sArea8AreaInfo3DTIE,
+0090fbbc,_ZN7sEffect3DTIE,
 0090fc70,_ZN12sLtPrimitive3DTIE,
 0090fcdc,_ZN8sLtSound3DTIE,
 0090fd00,_ZN8sLtSound14CategoryFilter3DTIE,
