@@ -299,6 +299,7 @@ address,name,unit
 001cde54,_ZN11rConstraintC1Ev,src/engine/rConstraint
 001cde7c,_ZN11rConstraintD0Ev,src/engine/rConstraint
 001cdea8,_ZN11rConvexHull4vf2CER8MtStream,src/engine/rConvexHull
+001ce1a0,_ZN11rConvexHull5MyDTID1Ev,src/engine/rConvexHull
 001ce1a4,_ZN11rConvexHull4vf3CEv,src/engine/rConvexHull
 001ce29c,_ZN11rConvexHullD0Ev,src/engine/rConvexHull
 001d0508,_ZN11uActorModel10Constraint12FUN_001d0508Ev,src/engine/uActorModel
@@ -660,6 +661,7 @@ address,name,unit
 0024d538,_ZN15cGeomConvexHull12getTransformEv,src/engine/rConvexHull
 0024d5c0,_ZN15cGeomConvexHull4vf10EP14MtPropertyList,src/engine/rConvexHull
 0024d718,_ZN15cGeomConvexHull4vf30ERK10MtGeometry,src/engine/rConvexHull
+0024d82c,_ZN15cGeomConvexHull5MyDTID1Ev,src/engine/rConvexHull
 0024e148,_ZN15cGeomConvexHullC1Ev,src/engine/rConvexHull
 0024e2c8,_ZN15cGeomConvexHullD0Ev,src/engine/rConvexHull
 0024e34c,_ZN15cPrimTagManager12FUN_0024e34cEPP5cPrimj,src/engine/cPrimTagManager
@@ -3934,6 +3936,7 @@ address,name,unit
 0074c518,__sti___15_nDrawBuffer_cpp,src/engine/nDrawBuffer
 0074c75c,__sti___15_rAIWayPoint_cpp,src/engine/rAIWayPoint
 0074cc9c,__sti___15_rConstraint_cpp,src/engine/rConstraint
+0074cd10,__sti___15_rConvexHull_cpp,src/engine/rConvexHull
 0074cf1c,__sti___15_rEnemyParam_cpp,src/game/rEnemyParam
 0074cff0,__sti___15_rEnemyParam_cpp,src/demo/rEnemyParam
 0074d19c,__sti___15_rSkillParam_cpp,src/game/rSkillParam

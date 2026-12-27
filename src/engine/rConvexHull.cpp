@@ -1,9 +1,12 @@
+#include "engine/cGeomConvexHull.h"
 #include "engine/rConvexHull.h"
 #include "engine/MtPropertyList.h"
 #include "engine/Unk001de250.h"
-#include "engine/cGeomConvexHull.h"
 
 #include <math.h>
+
+cGeomConvexHull::MyDTI cGeomConvexHull::DTI("cGeomConvexHull", dtiOf<MtGeomConvex>(), sizeof(cGeomConvexHull));
+rConvexHull::MyDTI rConvexHull::DTI("rConvexHull", dtiOf<cResource>(), sizeof(rConvexHull));
 
 MT_NEW_INSTANCE(rConvexHull)
 
@@ -120,7 +123,7 @@ void cGeomConvexHull::vf10(MtPropertyList* list) {
                                   reinterpret_cast<MtProperty::GetResource>(&cGeomConvexHull::getResource),
                                   static_cast<MtProperty::SetResource>(&cGeomConvexHull::setResource), 0x10));
     list->FUN_002234b8(MtProperty(this, "Transform", MtProperty::TYPE_MATRIX, &cGeomConvexHull::getTransform,
-                                  &cGeomConvexHull::setTransform));
+                                  &cGeomConvexHull::FUN_0024d830));
 }
 
 void cGeomConvexHull::vf30(const MtGeometry& other) {
@@ -145,7 +148,7 @@ void cGeomConvexHull::vf2C(const MtGeometry& other, const MtMatrix& matrix) {
     for (u32 i = 0; i < 4; i++) {
         placed.v[i] = rowTimes(a.v[i], matrix);
     }
-    setTransform(placed);
+    FUN_0024d830(placed);
 }
 #endif
 

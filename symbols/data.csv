@@ -36,6 +36,7 @@ vaddr,name,unit
 0074c35c,__sti___15_cRemoteCall_cpp,src/engine/cRemoteCall
 0074c75c,__sti___15_rAIWayPoint_cpp,src/engine/rAIWayPoint
 0074cc9c,__sti___15_rConstraint_cpp,src/engine/rConstraint
+0074cd10,__sti___15_rConvexHull_cpp,src/engine/rConvexHull
 0074cf1c,__sti___15_rEnemyParam_cpp,src/game/rEnemyParam
 0074cff0,__sti___15_rEnemyParam_cpp,src/demo/rEnemyParam
 0074d19c,__sti___15_rSkillParam_cpp,src/game/rSkillParam
@@ -399,6 +400,7 @@ vaddr,name,unit
 00860bdc,_ZTVN11rAIWayPoint4NodeE,
 00860bfc,_ZTVN11rAIWayPoint5MyDTIE,
 00860c24,_ZTVN11rConstraint5MyDTIE,
+00860c38,_ZTVN11rConvexHull5MyDTIE,
 00860cb0,_ZTVN11uActorModel10Constraint5MyDTIE,
 00860cc4,_ZTVN11uActorModel10ConstraintE,
 00860cfc,_ZTVN11uActorModel5MyDTIE,
@@ -418,6 +420,7 @@ vaddr,name,unit
 00861c94,_ZTVN15MtCollisionUtil6MtListE,
 00861d50,_ZTVN15MtHeapAllocator5MyDTIE,
 00861d8c,_ZTVN15cGUIInstMessage5MyDTIE,
+00861da0,_ZTVN15cGeomConvexHull5MyDTIE,
 00861db4,_ZTVN15cPrimTagManager5MyDTIE,
 00861e18,_ZTVN15rNavigationMesh8nodeData5MyDTIE,
 00861e2c,_ZTVN15rNavigationMesh8nodeDataE,

@@ -476,6 +476,7 @@ vaddr,name,mangled
 001cde54,rConstraint::rConstraint,_ZN11rConstraintC2Ev
 001cde7c,rConstraint::~rConstraint,_ZN11rConstraintD0Ev
 001cdea8,rConvexHull::vf2C,_ZN11rConvexHull4vf2CER8MtStream
+001ce1a0,rConvexHull::MyDTI::~MyDTI,_ZN11rConvexHull5MyDTID1Ev
 001ce1a4,rConvexHull::vf3C,_ZN11rConvexHull4vf3CEv
 001ce29c,rConvexHull::~rConvexHull,_ZN11rConvexHullD0Ev
 001d0508,uActorModel::Constraint::FUN_001d0508,_ZN11uActorModel10Constraint12FUN_001d0508Ev
@@ -916,7 +917,8 @@ vaddr,name,mangled
 0024d538,cGeomConvexHull::getTransform,_ZN15cGeomConvexHull12getTransformEv
 0024d5c0,cGeomConvexHull::vf10,_ZN15cGeomConvexHull4vf10EP14MtPropertyList
 0024d718,cGeomConvexHull::vf30,_ZN15cGeomConvexHull4vf30ERK10MtGeometry
-0024d830,cGeomConvexHull::setTransform,_ZN15cGeomConvexHull12setTransformERK8MtMatrix
+0024d82c,cGeomConvexHull::MyDTI::~MyDTI,_ZN15cGeomConvexHull5MyDTID1Ev
+0024d830,cGeomConvexHull::FUN_0024d830,_ZN15cGeomConvexHull12FUN_0024d830ERK8MtMatrix
 0024df64,cGeomConvexHull::vf2C,_ZN15cGeomConvexHull4vf2CERK10MtGeometryRK8MtMatrix
 0024e148,cGeomConvexHull::cGeomConvexHull,_ZN15cGeomConvexHullC1Ev
 0024e2c8,cGeomConvexHull::~cGeomConvexHull,_ZN15cGeomConvexHullD0Ev

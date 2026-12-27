@@ -20,11 +20,12 @@ class cGeomConvexHull : public MtGeomConvex {
     virtual void vf30(const MtGeometry& other);
     virtual MtSphere vfC8(const MtVector3& dir) const;
 
-    // The "Resource" and "Transform" properties; the names of the four are ours.
+    // The "Resource" and "Transform" properties; the names of three are ours, and
+    // the link order rules out ours for the fourth.
     cResource* getResource();
     void setResource(cResource* res);
     MtMatrix getTransform();
-    void setTransform(const MtMatrix& transform);
+    void FUN_0024d830(const MtMatrix& transform);
 
     MtVector3 unk10; // added to the resource's sphere before the transform
     MtMatrix mTransform;
