@@ -30,6 +30,7 @@ class Object:
         self.relocations = self.elf.relocations()
         self.sections = {}  # index -> Section, without the discarded COMDAT copies
         self.defined = {}  # global symbol -> section index
+        self.all = {}  # index -> Section, the discarded copies included
         self.renames = {}  # section index -> the name it is linked under
 
 
@@ -49,6 +50,7 @@ class Section:
         # String literals that data points at: the linker merges them with the program's others, one at a time.
         self.strings = header["flags"] & STRING_POOL == STRING_POOL
         self.comdat = False
+        self.copies = []  # the other objects' copies, which the linker discards
 
     @property
     def placed(self):
@@ -56,11 +58,12 @@ class Section:
 
 
 def load_objects(all_units, names_of_plain):
-    """The objects, one copy of each COMDAT group: the first object's, which is the one GNU ld keeps."""
-    objects, groups = [], {}
+    """The objects, one copy of each COMDAT group: the first object's, which is the one GNU ld keeps. The kept
+    sections list the others as their copies."""
+    objects, groups, kept = [], {}, {}
     for unit in all_units:
         obj = Object(unit, unit.obj)
-        discarded, grouped = set(), set()
+        discarded, grouped = {}, {}  # member index -> the group's signature
         for header in obj.elf.sections:
             if header["type"] != SHT_GROUP:
                 continue
@@ -73,17 +76,17 @@ def load_objects(all_units, names_of_plain):
                 if obj.elf.sections[m]["flags"] & SHF_ALLOC
             }
             if signature in groups:
-                discarded.update(members)
+                discarded.update(dict.fromkeys(members, signature))
                 first_path, first_sizes = groups[signature]
                 if sizes != first_sizes:
                     raise BuildError("%s differs between %s and %s" % (signature, first_path, unit.name))
             else:
                 groups[signature] = (unit.name, sizes)
-                grouped.update(members)
+                grouped.update(dict.fromkeys(members, signature))
         seen = {}  # armcc can give an object two .data sections; the later ones get a number
         for header in obj.elf.sections:
             flags = header["flags"]
-            if not flags & SHF_ALLOC or header["index"] in discarded or not header["size"]:
+            if not flags & SHF_ALLOC or not header["size"]:
                 continue
             if header["name"].startswith(".ARM.exidx"):
                 continue
@@ -93,8 +96,13 @@ def load_objects(all_units, names_of_plain):
                 kind = "code"
             else:
                 kind = "bss" if header["type"] == SHT_NOBITS else "data"
-            section = Section(obj, header, kind)
-            section.comdat = header["index"] in grouped
+            section = obj.all[header["index"]] = Section(obj, header, kind)
+            if section.index in discarded:
+                kept[discarded[section.index], section.name].copies.append(section)
+                continue
+            section.comdat = section.index in grouped
+            if section.comdat:
+                kept[grouped[section.index], section.name] = section
             n = seen.get(header["name"], 0)
             seen[header["name"]] = n + 1
             if n:
@@ -113,21 +121,35 @@ def function_names(path):
     return {y["name"] for y in Elf.load(path).symbols() if y["type"] == STT_FUNC and y["shndx"] != SHN_UNDEF}
 
 
+def function_symbols(section):
+    return [
+        y
+        for y in section.obj.symbols
+        if y["shndx"] == section.index and y["type"] == STT_FUNC and y["name"] != "__switch$$"
+    ]
+
+
+def is_context(section):
+    """Whether a function is in its file only for NON_MATCHING code."""
+    plain = section.obj.plain
+    if plain is None:
+        return False
+    names = [y["name"] for y in function_symbols(section)]
+    # armcc names a file's static initialiser after its first function, which may be a context one
+    if any(n.startswith("__sti___") for n in names) and any(n.startswith("__sti___") for n in plain):
+        return False
+    return not plain.intersection(names)
+
+
 def place_code(section, names, functions, original, base):
     obj = section.obj
-    symbols = [
-        y for y in obj.symbols if y["shndx"] == section.index and y["type"] == STT_FUNC and y["name"] != "__switch$$"
-    ]
+    symbols = function_symbols(section)
     if not symbols or any(y["value"] > 1 for y in symbols):
         raise BuildError("%s: not exactly one function in the section" % section.label)
     symbols.sort(key=lambda y: -y["size"])  # a D2 or C2 alias has no size
     name, thumb = symbols[0]["name"], bool(symbols[0]["value"] & 1)
     section.label = name
-    if obj.plain is not None:
-        aliases = {y["name"] for y in symbols}
-        # armcc names a file's static initialiser after its first function, which may be a context one
-        sti = name.startswith("__sti___") and any(n.startswith("__sti___") for n in obj.plain)
-        section.context = not (aliases & obj.plain) and not sti
+    section.context = is_context(section)
     if not section.context and not thumb and not obj.relocations.get(section.index):
         section.leaf = leaf_instruction(obj.elf.data(section.index))
     addresses = {a for a in (names.lookup(y["name"], obj.unit.name) for y in symbols) if a is not None}
@@ -243,6 +265,7 @@ class Layout:
         self.assignments = {}  # undefined name -> address
         self.string_references = []  # (section, offset, the string with its terminator)
         self._resolve()
+        self._check_copies()
         if original is not None:
             self._check_vtables(original)
         self._check_unused()
@@ -338,6 +361,15 @@ class Layout:
         others = [m.group(1) + "D" + n + m.group(3) for n in "012" if n != m.group(2)]
         return any(s.placed for o in others if (s := self.definitions.get(o)) is not None)
 
+    def _check_copies(self):
+        """The copies the linker discards are the linked one, which is compared with the original."""
+        for section in self.sections:
+            for copy in section.copies:
+                if _contents(copy) != _contents(section):
+                    raise BuildError(
+                        "%s differs between %s and %s" % (section.label, section.obj.unit.name, copy.obj.unit.name)
+                    )
+
     def target(self, obj, symbol):
         """The section a symbol of obj stands for, or None if no object defines it."""
         if symbol["shndx"] in obj.sections:
@@ -358,6 +390,31 @@ class Layout:
             for a, b in zip(group, group[1:]):
                 if a.address + a.size > b.address:
                     raise BuildError("%s (%08x) overlaps %s (%08x)" % (a.label, a.address, b.label, b.address))
+
+
+def _contents(section):
+    """A section's bytes and what it refers to, in a form that does not depend on the object it is in."""
+    obj = section.obj
+    data = bytearray(obj.elf.data(section.index))
+    references = []
+    for offset, typ, k in obj.relocations.get(section.index, []):
+        if typ == R_ARM_NONE:
+            continue
+        symbol, addend = obj.symbols[k], 0
+        if typ == R_ARM_ABS32:  # the word is an offset from the symbol; a branch's stays in its instruction
+            (addend,) = struct.unpack_from("<I", data, offset)
+            data[offset : offset + 4] = bytes(4)
+        target = obj.all.get(symbol["shndx"])
+        if symbol["bind"] != 0 or target is None:
+            meaning = (symbol["name"], addend)
+        elif target.strings:
+            meaning = ("string", _string(section, offset, target, symbol))
+        elif target.address is not None:
+            meaning = ("address", target.address + symbol["value"] + addend)
+        else:
+            meaning = (target.name, symbol["value"] + addend)
+        references.append((offset, typ, meaning))
+    return bytes(data), sorted(references)
 
 
 def _string(section, offset, pool, symbol):

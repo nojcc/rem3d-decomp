@@ -152,13 +152,13 @@ class Game:
         }
         (self.root / "config" / "versions.json").write_text(json.dumps({"us": version}))
 
-    def describe(self):
+    def describe(self, more=None):
         """Compile once to learn the sizes and the initialiser's name, then write symbols and table."""
         project = Project(self.root)
         units = compiler.units(project)
         compiler.compile_all(project, units)
         sizes = {}
-        functions = dict(FUNCTIONS)
+        functions = dict(FUNCTIONS, **(more or {}))
         for unit in units:
             elf = Elf.load(unit.obj)
             for y in elf.symbols():
@@ -332,6 +332,77 @@ def test_class_sizes(game):
     (game.root / "include" / "sized.h").write_text("namespace app {\nclass cSized { char unk00[0x24]; };\n}\n")
     project = Project(game.root)
     assert registrations.measure(project, ["include/sized.h"], ["app::cSized"]) == {"app::cSized": 0x24}
+
+
+WIDGET = """struct Widget {
+    __declspec(noinline) int get() {
+#ifdef ODD
+        return gShared;
+#else
+        return gValue;
+#endif
+    }
+};
+"""
+GET = "_ZN6Widget3getEv"
+
+
+class Copies:
+    """The made-up game with an inline function that four more files each have a copy of."""
+
+    FILES = {"engine/zzz": "zzz", "game/aaa": "aaa", "game/bbb": "bbb", "game/Widget": "named"}
+
+    def __init__(self, game, compile_module):
+        self.game, self.compile_module = game, compile_module
+        self.sources = {}
+        (game.root / "src" / "engine").mkdir()
+        (game.root / "include" / "widget.h").write_text(WIDGET)
+        for unit, function in self.FILES.items():
+            self.sources[unit] = (
+                '#include "types.h"\n#include "widget.h"\nint %s(Widget& w) {\n    return w.get() + %d;\n}\n'
+                % (function, len(function))
+            )
+        self.keep(*self.FILES)
+        addresses = {GET: 0x101000}
+        for i, function in enumerate(self.FILES.values()):
+            addresses["_Z%d%sR6Widget" % (len(function), function)] = 0x101100 + 0x100 * i
+        game.describe(addresses)
+        self.owner("game")
+        game.make_original(compile_module)
+
+    def keep(self, *units):
+        for unit, source in self.sources.items():
+            path = self.game.root / "src" / (unit + ".cpp")
+            path.unlink(missing_ok=True)
+            if unit in units:
+                path.write_text(source)
+
+    def owner(self, library):
+        path = self.game.root / "config" / "us" / "libraries.json"
+        config = json.loads(path.read_text())
+        for name, settings in config["libraries"].items():
+            settings["ranges"] = [["0x101000", "0x101100"]] if name == library else []
+            settings.pop("unused", None)
+        path.write_text(json.dumps(config))
+
+    def unit(self):
+        """The unit the inline function is counted in."""
+        self.game.run(self.compile_module)
+        report = json.loads((self.game.root / "build" / "us" / "report.json").read_text())
+        return next(f["unit"] for f in report["functions"] if f["name"] == GET).removeprefix("src/")
+
+
+@pytest.fixture
+def copies(game, compile_module):
+    return Copies(game, compile_module)
+
+
+@needs_compiler
+def test_copies_differ(copies):
+    copies.sources["game/bbb"] = "#define ODD\n" + copies.sources["game/bbb"]
+    copies.keep("game/aaa", "game/bbb")
+    with pytest.raises(BuildError, match="%s differs between src/game/aaa and src/game/bbb" % GET):
+        copies.unit()
 
 
 @needs_compiler

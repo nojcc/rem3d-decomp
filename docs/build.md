@@ -59,7 +59,8 @@ A compiled function without an address is left out if it is unused: an inline co
 variant is placed, or a one-instruction function that only placed `bl`s call. A third-party library also has
 functions that the original linker removed; its `unused` list in `libraries.json` names them.
 
-One copy of each COMDAT group is kept, the first in path order.
+Of the copies of a COMDAT group (an inline function, say) one is linked, the first in path order, and every other
+must be the same: the same bytes and the same references.
 
 `tools/progress.py` counts a function for the library that owns its address, and for its unit's library only where
 no range holds it.
