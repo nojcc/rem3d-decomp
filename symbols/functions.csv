@@ -532,6 +532,15 @@ vaddr,name,mangled
 00696570,cAIObject::cAIObject,_ZN9cAIObjectC2Ev
 00696580,cAIObject::~cAIObject,_ZN9cAIObjectD0Ev
 006965ac,cAIObject::~cAIObject,_ZN9cAIObjectD2Ev
+00696ca0,cGUIObj2D::FUN_00696ca0,_ZN9cGUIObj2D12FUN_00696ca0Ef
+00696cd4,cGUIObj2D::FUN_00696cd4,_ZN9cGUIObj2D12FUN_00696cd4Ef
+00696d08,cGUIObj2D::FUN_00696d08,_ZN9cGUIObj2D12FUN_00696d08Ef
+00696d3c,cGUIObj2D::setRotationX,_ZN9cGUIObj2D12setRotationXEf
+00696d6c,cGUIObj2D::setRotationY,_ZN9cGUIObj2D12setRotationYEf
+00696d9c,cGUIObj2D::setRotationZ,_ZN9cGUIObj2D12setRotationZEf
+006972d8,cGUIObj2D::setControlPoint,_ZN9cGUIObj2D15setControlPointEj
+0069730c,cGUIObj2D::FUN_0069730c,_ZN9cGUIObj2D12FUN_0069730cEv
+00697374,cGUIObj2D::~cGUIObj2D,_ZN9cGUIObj2DD0Ev
 00697558,cResource::vf10,_ZN9cResource4vf10EP14MtPropertyList
 00697924,FUN_00697924,_Z12FUN_00697924P9cResource
 00697960,FUN_00697960,_Z12FUN_00697960P9cResource
@@ -789,6 +798,16 @@ vaddr,name,mangled
 0071d864,sLtSound::Reverb::Dti::newInstance,_ZNK8sLtSound6Reverb3Dti11newInstanceEv
 0071d8d0,sLtSound::Reverb::getDTI,_ZNK8sLtSound6Reverb6getDTIEv
 0071d8dc,sLtSound::Reverb::isEnable,_ZNK8sLtSound6Reverb8isEnableEv
+0071f560,cGUIObj2D::FUN_0071f560,_ZNK9cGUIObj2D12FUN_0071f560Ev
+0071f568,cGUIObj2D::FUN_0071f568,_ZNK9cGUIObj2D12FUN_0071f568Ev
+0071f570,cGUIObj2D::FUN_0071f570,_ZNK9cGUIObj2D12FUN_0071f570Ev
+0071f578,cGUIObj2D::getRotationX,_ZNK9cGUIObj2D12getRotationXEv
+0071f58c,cGUIObj2D::getRotationY,_ZNK9cGUIObj2D12getRotationYEv
+0071f5a0,cGUIObj2D::getRotationZ,_ZNK9cGUIObj2D12getRotationZEv
+0071f5b4,cGUIObj2D::getControlPoint,_ZNK9cGUIObj2D15getControlPointEv
+0071f5c0,cGUIObj2D::FUN_0071f5c0,_ZNK9cGUIObj2D12FUN_0071f5c0PfPKf
+0071f914,cGUIObj2D::Dti::newInstance,_ZNK9cGUIObj2D3Dti11newInstanceEv
+0071f91c,cGUIObj2D::getDTI,_ZNK9cGUIObj2D6getDTIEv
 0072223c,__aeabi_vec_delete,__aeabi_vec_delete
 0072224c,operator delete[],_ZdaPv
 00722300,operator new[],_Znaj

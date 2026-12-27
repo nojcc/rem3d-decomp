@@ -47,6 +47,7 @@ class cGUIObject : public MtObject {
         FLAG_MATRIX_CHANGED = 0x20000,
         FLAG_SORT = 0x40000,   // the children have to be sorted by priority again
         FLAG_VISIT = 0x100000, // on the objects a traversal is inside
+        FLAG_Y_UP = 0x200000,  // probably the y axis points up
         FLAG_400000 = 0x400000,
         FLAG_ANIMATION = 0x800000
     };
