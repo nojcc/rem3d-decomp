@@ -34,13 +34,15 @@ template <class Header> class PacketQueue : public QueueBase {
     // Queues a packet's bytes and its header, if both buffers have room. The names of these five are ours.
     bool push(const void* data, Header& header) {
         header.mPosition = mpData->mWritePos;
-        if (mpData->FUN_006718c4(mpData->getSize() + header.mSize) &&
-            mpHeader->FUN_006718c4(mpHeader->getSize() + sizeof(Header))) {
-            mpData->FUN_0067177c(data, header.mSize);
-            mpHeader->FUN_0067177c(&header, sizeof(Header));
-            return true;
+        if (!mpData->FUN_006718c4(mpData->getSize() + header.mSize)) {
+            return false;
         }
-        return false;
+        if (!mpHeader->FUN_006718c4(mpHeader->getSize() + sizeof(Header))) {
+            return false;
+        }
+        mpData->FUN_0067177c(data, header.mSize);
+        mpHeader->FUN_0067177c(&header, sizeof(Header));
+        return true;
     }
     // The header of a packet that waits, counted from the first.
     bool peek(Header& header, u32 index) {

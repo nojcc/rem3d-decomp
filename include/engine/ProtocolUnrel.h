@@ -48,7 +48,7 @@ class ProtocolUnrel : public Protocol {
     virtual void vf10(MtPropertyList* list);
     virtual void vf1C(s32 index);
     virtual void vf20(s32 index);
-    virtual void vf24(const void* data, u32 size, s32 index, u32 type, u32 priority);
+    virtual bool vf24(const void* data, u32 size, s32 index, u32 type, u32 priority);
     virtual u32 vf28(s32 index, Unk00672d34* packet);
     virtual u32 vf2C(s32 index) const {
         return mpQueue[index] ? mpQueue[index]->getCount() : 0;

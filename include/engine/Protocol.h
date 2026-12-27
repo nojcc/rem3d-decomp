@@ -32,7 +32,7 @@ class Protocol : public MtObject {
     }
     virtual void vf1C(s32 index) = 0;                                                     // makes the queue
     virtual void vf20(s32 index) = 0;                                                     // releases it
-    virtual void vf24(const void* data, u32 size, s32 index, u32 type, u32 priority) = 0; // queues a packet
+    virtual bool vf24(const void* data, u32 size, s32 index, u32 type, u32 priority) = 0; // queues a packet, if it can
     virtual u32 vf28(s32 index, Unk00672d34* packet) = 0; // writes what is queued, and returns the count
     virtual u32 vf2C(s32 index) const = 0;                // the number of packets in the queue
     virtual u32 vf30(s32 index) const = 0;                // the bytes that they take

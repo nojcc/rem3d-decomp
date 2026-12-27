@@ -44,22 +44,21 @@ void ProtocolUnrel::vf20(s32 index) {
     }
 }
 
-#ifdef NON_MATCHING
-// 248 bytes against 260: the original keeps what push returns in a register and tests it, where this jumps past
-// the count.
-void ProtocolUnrel::vf24(const void* data, u32 size, s32 index, u32 type, u32 priority) {
-    if (mpQueue[index]) {
-        Header header;
-        header.mType = type;
-        header.mSize = size;
-        header.mTime = DAT_00916338.FUN_0071f298();
-        header.mPriority = priority;
-        if (mpQueue[index]->push(data, header)) {
-            mpQueue[index]->mTotal[header.mPriority] += header.mSize + 4;
-        }
+bool ProtocolUnrel::vf24(const void* data, u32 size, s32 index, u32 type, u32 priority) {
+    if (!mpQueue[index]) {
+        return false;
     }
+    Header header;
+    header.mType = type;
+    header.mSize = size;
+    header.mTime = DAT_00916338.FUN_0071f298();
+    header.mPriority = priority;
+    bool queued = mpQueue[index]->push(data, header);
+    if (queued) {
+        mpQueue[index]->mTotal[header.mPriority] += header.mSize + 4;
+    }
+    return queued;
 }
-#endif
 
 u32 ProtocolUnrel::vf28(s32 index, Unk00672d34* packet) {
     Queue* queue = mpQueue[index];
@@ -236,6 +235,52 @@ void ProtocolBroadcast::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mpQueue", reinterpret_cast<MtObject**>(&mpQueue)));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }
+
+#ifdef NON_MATCHING
+// Close: the original's return for the guards stands before the loop and not after its first jump, and it reads mId
+// a little earlier, so that the packet's front is put together in other registers.
+u32 ProtocolBroadcast::vf28(s32 index, Unk00672d34* packet) {
+    if (index != 8) {
+        return 0;
+    }
+    Queue* queue = mpQueue;
+    if (!queue || queue->isEmpty()) {
+        return 0;
+    }
+    u32 count = 0;
+    while (!queue->mpData->isEmpty() && static_cast<u32>(queue->getPacketSize(0) + 4) < packet->vf1C()) {
+        u8 data[0x400];
+        Header header;
+        header.mSize = sizeof(data);
+        queue->take(header, data);
+
+        PacketHead head;
+        head.mSize = FUN_00222d34(header.mSize + 4);
+        head.mProtocol = mId;
+        head.mType = header.mType;
+        head.unk3 = header.mFrom;
+        packet->vf28(&head, sizeof(head), false);
+        packet->vf28(data, header.mSize, false);
+        count++;
+    }
+    return count;
+}
+#endif
+
+#ifdef NON_MATCHING
+// 104 bytes against 108: as ProtocolUnrel::vf34, the original loads the manager's pointer into ip before the call's
+// other arguments.
+void ProtocolBroadcast::vf34(u32 arg0, Unk00678b94* packet) {
+    const PacketHead* head = static_cast<const PacketHead*>(packet->FUN_00678b94(sizeof(PacketHead)));
+    s32 size = FUN_00222d68(head->mSize) - 4;
+    u32 type = head->mType;
+    u32 from = head->unk3;
+    const void* data = packet->FUN_00678b94(size);
+    if (data) {
+        DAT_008be7f0->FUN_00693194(type, from, data, size);
+    }
+}
+#endif
 
 void ProtocolBroadcast::vf20(s32 index) {
     if (unk14[index]) {

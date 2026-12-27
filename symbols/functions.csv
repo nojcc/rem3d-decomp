@@ -3329,6 +3329,7 @@ vaddr,name,mangled
 00671f10,nNetwork::FlexBuffer::operator new,_ZN8nNetwork10FlexBuffernwEjj
 00672c00,nNetwork::ProtocolUnrel::vf10,_ZN8nNetwork13ProtocolUnrel4vf10EP14MtPropertyList
 00672d34,nNetwork::ProtocolUnrel::vf28,_ZN8nNetwork13ProtocolUnrel4vf28EiP11Unk00672d34
+006730e8,nNetwork::ProtocolUnrel::vf24,_ZN8nNetwork13ProtocolUnrel4vf24EPKvjijj
 006731ec,nNetwork::ProtocolUnrel::MyDTI::~MyDTI,_ZN8nNetwork13ProtocolUnrel5MyDTID1Ev
 006731f0,nNetwork::ProtocolUnrel::Queue::vf10,_ZN8nNetwork13ProtocolUnrel5Queue4vf10EP14MtPropertyList
 0067334c,nNetwork::ProtocolUnrel::Queue::MyDTI::~MyDTI,_ZN8nNetwork13ProtocolUnrel5Queue5MyDTID1Ev
