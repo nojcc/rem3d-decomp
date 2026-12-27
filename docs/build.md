@@ -56,6 +56,9 @@ table must also have as many slots as the original's, found by its `_ZTV` row or
 `getDTI` or factory; a table ends where the next one begins or at a word that is no function, and a table whose end that
 does not settle is not compared (`tools/vtables.py`).
 
+A registration's vtable is one that a static initialiser stores after calling `MtDTI`'s constructor. The function in
+its first slot is named as that class's `Dti` destructor, and such a name is nowhere else.
+
 Code under `#ifdef NON_MATCHING` is compiled with its file but never placed or counted.
 
 ## Functions linked from another file

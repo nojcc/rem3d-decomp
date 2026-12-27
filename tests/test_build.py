@@ -16,6 +16,7 @@ import elsewhere
 import matched_kept
 import pytest
 import registrations
+import vtables
 from elf import STT_FUNC, Elf
 from project import BuildError, Project
 
@@ -627,6 +628,55 @@ def check_returning(*code):
     project = SimpleNamespace(base=0x100000, segments={".rodata": (0x101000, 0x102000)})
     copy = SimpleNamespace(obj=obj, index=1)
     elsewhere.check("made-up", copy, 0x100000, len(body) - 4, bytes(original), project, lambda *a: None)
+
+
+def test_registration_tables():
+    original = bytearray(0x200)
+    constructor = 0x100100
+    # bl constructor; ldr r1, [pc]; b past the pool; pool; str r1, [r0]
+    code = (0xEB00003E, 0xE59F1000, 0xEA000000, 0x101008, 0xE5801000)
+    struct.pack_into("<%dI" % len(code), original, 0, *code)
+    segments = {".text": (0x100000, 0x100200)}
+    assert vtables.registration_tables(bytes(original), 0x100000, segments, constructor) == {0x101000}
+
+
+@pytest.mark.parametrize(
+    "names, message",
+    [
+        ({0x10: ["_ZN4Base3DtiD1Ev"], 0x20: ["_ZNK4Base3Dti11newInstanceEv"]}, None),
+        ({0x10: ["_ZN4Base12FUN_00000010Ev"]}, "it is the destructor"),
+        ({0x30: ["_ZN4Base3DtiD1Ev"]}, "not the first slot"),
+        ({0x10: ["_ZN5Other3DtiD1Ev"], 0x20: ["_ZNK4Base3Dti11newInstanceEv"]}, "is in the vtable of"),
+    ],
+    ids=["right", "misnamed", "elsewhere", "other-class"],
+)
+def test_registration_names(names, message):
+    table = SimpleNamespace(word={0x1008: 0x10, 0x1010: 0x20}.get)
+    if message:
+        with pytest.raises(BuildError, match=message):
+            vtables.check_registrations(table, {0x1000}, names)
+    else:
+        assert vtables.check_registrations(table, {0x1000}, names) == 1
+
+
+@needs_compiler
+def test_registration_destructor(game, compile_module):
+    """The build looks for registrations in the original and checks the names of the placed functions."""
+    constructor, initialiser, pool = 0x103100, 0x103000, 0x103010
+    data = bytearray(game.original)
+    base = DATA["_ZTV4Base"]
+    table = base + 8 + 3 * 4  # the registration's table follows Base's, whose slots are set as compiled
+    for slot, name in enumerate(("_ZN4BaseD1Ev", "_ZN4BaseD0Ev", "_ZN4Base3getEv")):
+        struct.pack_into("<I", data, base - 0x100000 + 8 + 4 * slot, game.functions[name])
+    code = (0xEB000000 | (constructor - initialiser - 8) // 4, 0xE59F1004, 0xE5801000)
+    struct.pack_into("<3I", data, initialiser - 0x100000, *code)
+    struct.pack_into("<I", data, pool - 0x100000, table + 8)
+    struct.pack_into("<I", data, table - 0x100000 + 8, game.functions["_Z6calleri"])
+    game.set_original(bytes(data))
+    with open(game.root / "symbols" / "functions.csv", "a") as f:
+        f.write("%08x,MtDTI::MtDTI,%s\n" % (constructor, vtables.CONSTRUCTOR))
+    with pytest.raises(BuildError, match="_Z6calleri.*it is the destructor"):
+        game.run(compile_module)
 
 
 BX_LR, LOAD_R0 = 0xE12FFF1E, 0xE5900000  # bx lr; ldr r0, [r0]

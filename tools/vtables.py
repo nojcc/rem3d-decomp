@@ -13,6 +13,13 @@ import struct
 
 from project import BuildError
 
+# The nested class that registers a class with MtDTI, and MtDTI's constructor.
+REGISTRATION = "Dti"
+CONSTRUCTOR = "_ZN5MtDTIC1EPKcPKS_jjjjj"
+_MEMBER = "%d%s" % (len(REGISTRATION), REGISTRATION)
+DESTRUCTOR_SUFFIX = _MEMBER + "D1Ev"
+FACTORY_SUFFIX = _MEMBER + "11newInstanceEv"
+
 
 class Vtables:
     def __init__(self, original, base, segments, known=()):
@@ -81,3 +88,61 @@ def check_length(unit, label, compiled, original):
             "%s: %s has %d slots; the original has %d: is a virtual function declared that overrides nothing?"
             % (unit, label, compiled, original)
         )
+
+
+def registration_tables(original, base, segments, constructor):
+    """The vtables that the static initialisers give registrations: after a call to constructor, the first word
+    stored at the start of the object, loaded from a literal pool."""
+    lo, end = segments[".text"]
+    tables = set()
+    words = struct.unpack_from("<%dI" % ((end - lo) // 4), original, lo - base)
+
+    def target(i, instruction):
+        return i + 2 + ((instruction & 0xFFFFFF ^ 0x800000) - 0x800000)
+
+    for i, instruction in enumerate(words):
+        if instruction >> 24 != 0xEB or lo + 4 * target(i, instruction) != constructor:
+            continue
+        loaded, at = {}, i + 1
+        for _ in range(40):
+            if not 0 <= at < len(words):
+                break
+            x = words[at]
+            register = x >> 12 & 15
+            if x & 0xFF7F0000 == 0xE51F0000:  # ldr from the literal pool
+                literal = at + 2 + (1 if x & 0x800000 else -1) * ((x & 0xFFF) // 4)
+                loaded[register] = words[literal] if 0 <= literal < len(words) else 0
+            elif x & 0xFFFF0FFF == 0xE5800000 and register in loaded:  # str to [r0]
+                tables.add(loaded[register] - 8)
+                break
+            elif x >> 24 == 0xEA:
+                at = target(at, x)
+                continue
+            elif x >> 24 == 0xEB:
+                break
+            at += 1
+    return tables
+
+
+def check_registrations(vtables, tables, names):
+    """names: address -> the names of the function there. The first slot of a registration's vtable is its destructor
+    and is named as one, such a name is nowhere else, and it is of the class whose factory the third slot holds."""
+    destructors = {vtables.word(table + 8): table for table in tables}
+    for address, known in sorted(names.items()):
+        own = [n for n in known if n.startswith("_ZN") and n.endswith(DESTRUCTOR_SUFFIX)]
+        table = destructors.get(address)
+        if table is None:
+            if own:
+                raise BuildError("%08x: %s is not the first slot of a registration's vtable" % (address, own[0]))
+            continue
+        if not own:
+            raise BuildError(
+                "%08x: %s is the first slot of a registration's vtable (%08x): it is the destructor, ...%s"
+                % (address, ", ".join(sorted(known)), table, DESTRUCTOR_SUFFIX)
+            )
+        for factory in names.get(vtables.word(table + 16), ()):
+            if factory.startswith("_ZNK") and factory.endswith(FACTORY_SUFFIX):
+                cls = factory[len("_ZNK") : -len(FACTORY_SUFFIX)]
+                if "_ZN" + cls + DESTRUCTOR_SUFFIX not in own:
+                    raise BuildError("%08x: %s is in the vtable of %s" % (address, own[0], factory))
+    return sum(address in destructors for address in names)

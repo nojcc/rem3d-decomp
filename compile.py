@@ -74,6 +74,7 @@ def build(args):
         "vtables: the slots of %d counted, %d not found or of unknown end"
         % (layout.vtables_checked, layout.vtables_unchecked)
     )
+    print("registrations: %d destructors named as the originals are" % layout.destructors_checked)
     if args.no_check:
         return
     link.check(layout, original)

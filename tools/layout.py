@@ -12,7 +12,14 @@ import elsewhere
 from armlink import R_ARM_CALL, R_ARM_PC24, leaf_instruction
 from elf import SHN_UNDEF, STT_FUNC, Elf
 from project import BuildError, owner
-from vtables import Vtables, check_length, own_functions
+from vtables import (
+    CONSTRUCTOR,
+    Vtables,
+    check_length,
+    check_registrations,
+    own_functions,
+    registration_tables,
+)
 
 from symbols import scopes
 
@@ -300,12 +307,13 @@ class Layout:
                 self.definitions.setdefault(symbol, obj.sections[index])
         self.assignments = {}  # undefined name -> address
         self.string_references = []  # (section, offset, the string with its terminator)
-        self.vtables_checked = self.vtables_unchecked = 0
+        self.vtables_checked = self.vtables_unchecked = self.destructors_checked = 0
         self._resolve()
         self._check_copies()
         self._choose_units()
         if original is not None:
             self._check_vtables(original)
+            self._check_registrations(original)
         self._check_unused()
         self._check_overlaps()
 
@@ -437,6 +445,23 @@ class Layout:
                         "%s: %s +0x%x is %s (%08x); the original has %08x"
                         % (obj.unit.name, section.label, offset, name, address, slot)
                     )
+
+    def _check_registrations(self, original):
+        """Registrations' destructors, under the names of symbols/functions.csv and under those the placed functions
+        have here."""
+        constructor = self.names.functions.get(CONSTRUCTOR)
+        if constructor is None:
+            return
+        base = self.project.base
+        tables = registration_tables(original, base, self.project.segments, constructor)
+        vtables = Vtables(original, base, self.project.segments)
+        listed, placed = {}, {}
+        for name, address in self.names.functions.items():
+            listed.setdefault(address, set()).add(name)
+        for section in self.placed_functions():
+            placed.setdefault(section.address, set()).update(y["name"] for y in function_symbols(section))
+        self.destructors_checked = check_registrations(vtables, tables, listed)
+        check_registrations(vtables, tables, placed)
 
     def _check_unused(self):
         """A library's "unused" names are functions of its sources that the original linker removed: each is still
