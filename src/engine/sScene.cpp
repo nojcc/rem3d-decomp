@@ -14,7 +14,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-extern const MtVector4 DAT_008eda00;
 extern const MtVector4 DAT_008eda10;
 // The choices of the texture detail and of the number of the mip levels a texture may lose.
 const Unk008be7a0Item sDetailItems[] = { { "HIGHEST", 0 }, { "HIGH", 1 },   { "MEDIUM", 2 },
