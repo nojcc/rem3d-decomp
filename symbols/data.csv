@@ -138,6 +138,7 @@ vaddr,name,unit
 008181cc,.constdata,src/engine/MtAllocator
 0081829c,DAT_0081829c,
 008385ac,.constdata,src/engine/MtGeomCapsule
+008385ec,.constdata,src/engine/MtGeomOBB
 0083862c,.constdata,src/engine/MtGeomSphere
 0083866c,.constdata,src/engine/MtGeomConvex
 008386e8,.constdata,src/engine/uMovie
@@ -357,6 +358,7 @@ vaddr,name,unit
 0085ee6c,_ZTV8cAIAStar,
 0085eeb0,_ZTV8cAIGraph,
 0085eed4,_ZTV8cPrimObj,
+0085f140,_ZTV9MtGeomOBB,
 0085f228,_ZTV9MtGeomRay,
 0085f334,_ZTV9cAIObject,
 0085f354,_ZTV9cAIPacket,
@@ -1030,6 +1032,7 @@ vaddr,name,unit
 008e4bec,_ZN18MtVirtualAllocator3DTIE,
 008e4cc4,_ZN7MtArray3DTIE,
 008e58dc,_ZN13MtGeomCapsule3DTIE,
+008e5900,_ZN9MtGeomOBB3DTIE,
 008e5924,_ZN12MtGeomSphere3DTIE,
 008e596c,_ZN12MtGeomConvex3DTIE,
 008e5990,DAT_008e5990,

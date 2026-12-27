@@ -24,6 +24,8 @@ struct MtRay;
 struct MtTriangle;
 struct MtSphere;
 struct MtCapsule;
+struct MtOBB;
+struct MtMatrix;
 
 // One property of an object: either a member at mpData, or functions that read and write the value.
 class MtProperty {

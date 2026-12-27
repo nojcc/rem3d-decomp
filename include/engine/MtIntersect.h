@@ -106,6 +106,23 @@ class Unk001a0bcc {
                              const MtVector3& sphereMove, f32* t, MtRayHit* hit, MtRayHit* sphereHit);
     static bool FUN_001b7c80(const MtCapsule& capsule, const MtCapsule& other, const MtVector3& move,
                              const MtVector3& otherMove, f32* t, MtRayHit* hit, MtRayHit* otherHit);
+    static bool FUN_001be7fc(const MtTriangle& triangle, const MtOBB& box);
+    static bool FUN_001c0c70(const MtOBB& box, const MtLineSegment& segment);
+    static bool FUN_001c13cc(const MtOBB& box, const MtRay& ray);
+    static bool FUN_001c1b38(const MtOBB& box, const MtLine& line);
+    static bool FUN_001c229c(const MtOBB& box, const MtPlane& plane);
+    static bool FUN_001c2354(const MtOBB& box, const MtSphere& sphere);
+    static bool FUN_001c2af0(const MtOBB& box, const MtCapsule& capsule);
+    static bool FUN_001c3a00(const MtOBB& box, const MtOBB& other);
+    static bool FUN_001c3fa8(const MtOBB& box, const MtAABB& other);
+    static bool FUN_001a7d58(const MtTriangle& triangle, const MtOBB& box, MtRayHit* hit, MtRayHit* boxHit);
+    static bool FUN_001aae08(const MtOBB& box, const MtLineSegment& segment, MtRayHit* hit, MtRayHit* segmentHit);
+    static bool FUN_001ab688(const MtOBB& box, const MtRay& ray, MtRayHit* hit, MtRayHit* rayHit);
+    static bool FUN_001abef0(const MtOBB& box, const MtLine& line, MtRayHit* hit, MtRayHit* lineHit);
+    static bool FUN_001ac784(const MtOBB& box, const MtPlane& plane, MtRayHit* hit, MtRayHit* planeHit);
+    static bool FUN_001aec6c(const MtOBB& box, const MtPlaneXZ& plane, MtRayHit* hit, MtRayHit* planeHit);
+    static bool FUN_001b0640(const MtOBB& box, const MtOBB& other, MtRayHit* hit, MtRayHit* otherHit);
+    static bool FUN_001b12c8(const MtAABB& box, const MtOBB& other, MtRayHit* hit, MtRayHit* otherHit);
 };
 
 #endif
