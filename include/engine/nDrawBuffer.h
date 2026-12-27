@@ -34,6 +34,7 @@ class Buffer : public Resource {
     u32 getAllocTarget() const {
         return mAllocTarget;
     }
+    bool FUN_00716930() const; // true for some of the allocation targets
 
     u8 mUsageType;
     u8 mAllocTarget;

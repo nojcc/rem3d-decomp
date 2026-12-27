@@ -27,7 +27,8 @@ struct Unk00620178 {
     u32 unk1D4_1 : 5; // probably the number of the view
     u32 unk1D4_6 : 10;
     u32 unk1D4_16 : 16; // compared with the units' draw modes
-    char unk1D8[0x440];
+    char unk1D8[0x43c];
+    void* unk614; // probably the sampler of the shadow map
     u32 unk618;
     char unk61C[0x1d4];
     u32 unk7F0;
@@ -97,8 +98,8 @@ class sScene : public cSystem {
 
     void FUN_00620258(u32 range);
     void FUN_006212e8(cUnit* unit); // probably adds a unit
-    void FUN_0062133c(cUnit* unit); // probably removes one
-    bool FUN_00620178(Unk00620178* view, void* target);
+    void FUN_0062133c(cUnit* unit); // probably takes the unit out again
+    bool FUN_00620178(Unk00620178* view, u32 group);
     bool FUN_00621020(Unk00620178* view);
     void* FUN_006210b0(Unk00620178* view, bool second);
     static int FUN_00621404(const void* a, const void* b);

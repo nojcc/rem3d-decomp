@@ -171,6 +171,13 @@ vaddr,name,mangled
 001d9f84,uGsParticle::setPRNG,_ZN11uGsParticle7setPRNGERK9MtVector3
 001d9fb4,uGsParticle::setScale,_ZN11uGsParticle8setScaleERK9MtVector3
 001d9fe4,uGsParticle::~uGsParticle,_ZN11uGsParticleD0Ev
+001db728,uSpotShadow::vf40,_ZN11uSpotShadow4vf40EPv
+001dbc2c,uSpotShadow::vf10,_ZN11uSpotShadow4vf10EP14MtPropertyList
+001dbee8,uSpotShadow::Dti::~Dti,_ZN11uSpotShadow3DtiD1Ev
+001dbeec,uSpotShadow::vf44,_ZN11uSpotShadow4vf44EPv
+001dbefc,uSpotShadow::FUN_001dbefc,_ZN11uSpotShadow12FUN_001dbefcEPvj
+001dc038,uSpotShadow::vf24,_ZN11uSpotShadow4vf24Ev
+001dc3c4,uSpotShadow::~uSpotShadow,_ZN11uSpotShadowD0Ev
 001dd668,Unk001de250::FUN_001dd668,_ZN11Unk001de25012FUN_001dd668EPcj
 001ddd30,Unk001de250::FUN_001ddd30,_ZN11Unk001de25012FUN_001ddd30EPvj
 001de0f8,Unk001de250::FUN_001de0f8,_ZN11Unk001de25012FUN_001de0f8Ev
@@ -281,6 +288,14 @@ vaddr,name,mangled
 001f9854,uGrassEffect::Dti::~Dti,_ZN12uGrassEffect3DtiD1Ev
 001fa2a4,uOrthoCamera::Dti::~Dti,_ZN12uOrthoCamera3DtiD1Ev
 001fa2a8,uOrthoCamera::~uOrthoCamera,_ZN12uOrthoCameraD0Ev
+001fa2d4,uPointShadow::vf40,_ZN12uPointShadow4vf40EPv
+001fa728,uPointShadow::vf10,_ZN12uPointShadow4vf10EP14MtPropertyList
+001fa8d8,uPointShadow::vf48,_ZN12uPointShadow4vf48Ev
+001fa994,uPointShadow::Dti::~Dti,_ZN12uPointShadow3DtiD1Ev
+001fa998,uPointShadow::vf44,_ZN12uPointShadow4vf44EPv
+001fa9a8,uPointShadow::FUN_001fa9a8,_ZN12uPointShadow12FUN_001fa9a8EPvj
+001faad0,uPointShadow::vf24,_ZN12uPointShadow4vf24Ev
+001fada8,uPointShadow::~uPointShadow,_ZN12uPointShadowD0Ev
 00201a68,MtNetUniqueId::MtNetUniqueId,_ZN13MtNetUniqueIdC1Ev
 00201ad4,MtNetUniqueId::~MtNetUniqueId,_ZN13MtNetUniqueIdD1Ev
 00201b38,MtPerformance::~MtPerformance,_ZN13MtPerformanceD0Ev
@@ -334,6 +349,12 @@ vaddr,name,mangled
 00234c8c,Unk0023505c::FUN_00234c8c,_ZN11Unk0023505c12FUN_00234c8cEv
 00234e70,Unk0023505c::FUN_00234e70,_ZN11Unk0023505c12FUN_00234e70Ev
 002352b4,sLtGpuParticle::FUN_002352b4,_ZN14sLtGpuParticle12FUN_002352b4Ej
+0023e760,uUniformShadow::vf40,_ZN14uUniformShadow4vf40EPv
+0023ed1c,uUniformShadow::vf10,_ZN14uUniformShadow4vf10EP14MtPropertyList
+0023ef30,uUniformShadow::Dti::~Dti,_ZN14uUniformShadow3DtiD1Ev
+0023ef34,uUniformShadow::vf44,_ZN14uUniformShadow4vf44EPv
+0023efa4,uUniformShadow::vf24,_ZN14uUniformShadow4vf24Ev
+0023f204,uUniformShadow::~uUniformShadow,_ZN14uUniformShadowD0Ev
 0023f57c,MtCollisionUtil::MtDtiObject::FUN_0023f57c,_ZN15MtCollisionUtil11MtDtiObject12FUN_0023f57cEj
 00245420,MtHeapAllocator::vf10,_ZN15MtHeapAllocator4vf10EP14MtPropertyList
 002454e8,MtHeapAllocator::Dti::~Dti,_ZN15MtHeapAllocator3DtiD1Ev
@@ -1185,6 +1206,10 @@ vaddr,name,mangled
 005f22e0,mercs::Unk005f22e0::Unk005f22e0,_ZN5mercs11Unk005f22e0C1Ev
 005f2308,mercs::Unk005f22e0::~Unk005f22e0,_ZN5mercs11Unk005f22e0D1Ev
 005f8a54,Unk008be748::FUN_005f8a54,_ZN11Unk008be74812FUN_005f8a54EjjPv
+005f90f8,nDraw::SamplerState::SamplerState,_ZN5nDraw12SamplerStateC1ERKNS0_4DescE
+005f9658,nDraw::SamplerState::operator new,_ZN5nDraw12SamplerStatenwEjj
+005fbbf4,nDraw::RasterizerState::RasterizerState,_ZN5nDraw15RasterizerStateC1ERKNS0_4DescE
+005fbfac,nDraw::RasterizerState::operator new,_ZN5nDraw15RasterizerStatenwEjj
 005fc0a4,nDraw::DepthStencilView::Dti::~Dti,_ZN5nDraw16DepthStencilView3DtiD1Ev
 005fc0a8,nDraw::DepthStencilView::DepthStencilView,_ZN5nDraw16DepthStencilViewC1EPNS_7TextureEj
 005fc2c4,nDraw::DepthStencilView::~DepthStencilView,_ZN5nDraw16DepthStencilViewD0Ev
@@ -1207,6 +1232,7 @@ vaddr,name,mangled
 005ff61c,nDraw::Texture::Dti::~Dti,_ZN5nDraw7Texture3DtiD1Ev
 005ff674,nDraw::Texture::FUN_005ff674,_ZN5nDraw7Texture12FUN_005ff674EjjPKv
 00600a2c,nDraw::Texture::Texture,_ZN5nDraw7TextureC1EjjjjjjjjjPKv
+00600ac4,nDraw::Texture::Texture,_ZN5nDraw7TextureC1EjjjjjjjjjjPKv
 00600f1c,nDraw::Texture::operator new,_ZN5nDraw7TexturenwEjj
 00602180,nDraw::Resource::vf10,_ZN5nDraw8Resource4vf10EP14MtPropertyList
 006023e8,nDraw::Resource::Dti::~Dti,_ZN5nDraw8Resource3DtiD1Ev
@@ -1327,6 +1353,8 @@ vaddr,name,mangled
 00621238,sScene::vf28,_ZN6sScene4vf28Ev
 006212b4,sScene::vf18,_ZN6sScene4vf18Ev
 006212e4,sScene::vf30,_ZN6sScene4vf30Ev
+006212e8,sScene::FUN_006212e8,_ZN6sScene12FUN_006212e8EP5cUnit
+0062133c,sScene::FUN_0062133c,_ZN6sScene12FUN_0062133cEP5cUnit
 00621404,sScene::FUN_00621404,_ZN6sScene12FUN_00621404EPKvS1_
 0062143c,sScene::FUN_0062143c,_ZN6sScene12FUN_0062143cEP5cUnit
 0062158c,sScene::sScene,_ZN6sSceneC1Ejj
@@ -1427,6 +1455,22 @@ vaddr,name,mangled
 006616ec,uCamera::uCamera,_ZN7uCameraC1Ev
 00668650,uFilter::vf10,_ZN7uFilter4vf10EP14MtPropertyList
 00668ba0,uFilter::Dti::~Dti,_ZN7uFilter3DtiD1Ev
+0066b264,uShadow::setMapSize,_ZN7uShadow10setMapSizeEj
+0066b2d0,uShadow::setStandBy,_ZN7uShadow10setStandByEb
+0066b320,uShadow::vf40,_ZN7uShadow4vf40EPv
+0066b340,uShadow::vf48,_ZN7uShadow4vf48Ev
+0066b3f8,uShadow::setShadowDepthBias,_ZN7uShadow18setShadowDepthBiasEf
+0066b414,uShadow::setShadowDepthScale,_ZN7uShadow19setShadowDepthScaleEf
+0066b430,uShadow::FUN_0066b430,_ZN7uShadow12FUN_0066b430EP14MtPropertyList
+0066b8e0,uShadow::setShadowViewDistance,_ZN7uShadow21setShadowViewDistanceEf
+0066b904,uShadow::setBackforwardViewDistance,_ZN7uShadow26setBackforwardViewDistanceEf
+0066b920,uShadow::vf2C,_ZN7uShadow4vf2CEPv
+0066b948,uShadow::Dti::~Dti,_ZN7uShadow3DtiD1Ev
+0066b94c,uShadow::vf18,_ZN7uShadow4vf18Ev
+0066b978,uShadow::vf44,_ZN7uShadow4vf44EPv
+0066b97c,uShadow::uShadow,_ZN7uShadowC1Ev
+0066bac0,uShadow::~uShadow,_ZN7uShadowD0Ev
+0066baec,uShadow::~uShadow,_ZN7uShadowD1Ev
 0066c6dc,app::cCameraBase::vf4C,_ZN3app11cCameraBase4vf4CEP8MtMatrix
 0066d354,MtAllocator::FUN_0066d354,_ZN11MtAllocator12FUN_0066d354Ev
 0066d3b4,MtAllocator::FUN_0066d3b4,_ZN11MtAllocator12FUN_0066d3b4EjPv
@@ -1644,6 +1688,8 @@ vaddr,name,mangled
 006befa0,uGsParticle::getScale,_ZNK11uGsParticle8getScaleEv
 006befcc,uGsParticle::getSpeed,_ZNK11uGsParticle8getSpeedEv
 006befd8,uGsParticle::setSpeed,_ZNK11uGsParticle8setSpeedEf
+006bf280,uSpotShadow::Dti::newInstance,_ZNK11uSpotShadow3Dti11newInstanceEv
+006bf330,uSpotShadow::getDTI,_ZNK11uSpotShadow6getDTIEv
 006bf3bc,MtFileStream::Dti::newInstance,_ZNK12MtFileStream3Dti11newInstanceEv
 006bf408,MtFileStream::getDTI,_ZNK12MtFileStream6getDTIEv
 006bfa28,cGUIInstNull::getDrawPass,_ZNK12cGUIInstNull11getDrawPassEv
@@ -1685,6 +1731,8 @@ vaddr,name,mangled
 006c0d68,sLtPrimitive::Dti::newInstance,_ZNK12sLtPrimitive3Dti11newInstanceEv
 006c0dbc,sLtPrimitive::getDTI,_ZNK12sLtPrimitive6getDTIEv
 006c0e14,uCuboidLight::Dti::newInstance,_ZNK12uCuboidLight3Dti11newInstanceEv
+006c0f2c,uPointShadow::Dti::newInstance,_ZNK12uPointShadow3Dti11newInstanceEv
+006c0fb4,uPointShadow::getDTI,_ZNK12uPointShadow6getDTIEv
 006c1850,MtPerformance::getDTI,_ZNK13MtPerformance6getDTIEv
 006c18c4,cAIPacketList::Dti::newInstance,_ZNK13cAIPacketList3Dti11newInstanceEv
 006c1914,cAIPacketList::getDTI,_ZNK13cAIPacketList6getDTIEv
@@ -1699,6 +1747,8 @@ vaddr,name,mangled
 006c3770,cGUIFontFilter::Dti::newInstance,_ZNK14cGUIFontFilter3Dti11newInstanceEv
 006c4cf4,cPrimTexHandle::Dti::newInstance,_ZNK14cPrimTexHandle3Dti11newInstanceEv
 006c4d58,cPrimTexHandle::getDTI,_ZNK14cPrimTexHandle6getDTIEv
+006c6544,uUniformShadow::Dti::newInstance,_ZNK14uUniformShadow3Dti11newInstanceEv
+006c65e8,uUniformShadow::getDTI,_ZNK14uUniformShadow6getDTIEv
 006c6a74,MtCollisionUtil::MtList::Dti::newInstance,_ZNK15MtCollisionUtil6MtList3Dti11newInstanceEv
 006c6c08,MtHeapAllocator::Dti::newInstance,_ZNK15MtHeapAllocator3Dti11newInstanceEv
 006c6c90,MtHeapAllocator::getDTI,_ZNK15MtHeapAllocator6getDTIEv
@@ -2026,6 +2076,7 @@ vaddr,name,mangled
 007168a8,nDraw::Buffer::getAllocTarget,_ZNK5nDraw6Buffer14getAllocTargetEv
 007168b0,nDraw::Buffer::Dti::newInstance,_ZNK5nDraw6Buffer3Dti11newInstanceEv
 00716910,nDraw::Buffer::getDTI,_ZNK5nDraw6Buffer6getDTIEv
+00716930,nDraw::Buffer::FUN_00716930,_ZNK5nDraw6Buffer12FUN_00716930Ev
 00716974,nDraw::Texture::Dti::newInstance,_ZNK5nDraw7Texture3Dti11newInstanceEv
 00716de4,nDraw::Resource::Dti::newInstance,_ZNK5nDraw8Resource3Dti11newInstanceEv
 00716dec,nDraw::Resource::getDTI,_ZNK5nDraw8Resource6getDTIEv
@@ -2125,6 +2176,14 @@ vaddr,name,mangled
 0071aaa4,sEffect::Dti::newInstance,_ZNK7sEffect3Dti11newInstanceEv
 0071aae4,sEffect::getDTI,_ZNK7sEffect6getDTIEv
 0071aaf0,uCamera::Dti::newInstance,_ZNK7uCamera3Dti11newInstanceEv
+0071af98,uShadow::getMapSize,_ZNK7uShadow10getMapSizeEv
+0071afa0,uShadow::getShadowDepthBias,_ZNK7uShadow18getShadowDepthBiasEv
+0071afa8,uShadow::getShadowDepthScale,_ZNK7uShadow19getShadowDepthScaleEv
+0071afb0,uShadow::getShadowViewDistance,_ZNK7uShadow21getShadowViewDistanceEv
+0071afb8,uShadow::getBackforwardViewDistance,_ZNK7uShadow26getBackforwardViewDistanceEv
+0071afc0,uShadow::Dti::newInstance,_ZNK7uShadow3Dti11newInstanceEv
+0071afc8,uShadow::getDTI,_ZNK7uShadow6getDTIEv
+0071afd4,uShadow::isStandBy,_ZNK7uShadow9isStandByEv
 0071b398,MtColorF::FUN_0071b398,_ZNK8MtColorF12FUN_0071b398Ev
 0071b954,MtObject::vf0C,_ZNK8MtObject4vf0CEv
 0071b95c,MtObject::Dti::newInstance,_ZNK8MtObject3Dti11newInstanceEv

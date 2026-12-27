@@ -109,6 +109,9 @@ class Texture : public Buffer {
     }
     Texture(u32 width, u32 height, u32 arg2, u32 format, u32 arg4, u32 arg5, u32 arg6, u32 arg7, u32 arg8,
             const void* data);
+    // One argument more; here the kind of texture comes from arg2 and the mode argument.
+    Texture(u32 width, u32 height, u32 arg2, u32 format, u32 arg4, u32 arg5, u32 arg6, u32 arg7, u32 arg8, u32 arg9,
+            const void* data);
     virtual ~Texture();
     virtual void vf10(MtPropertyList* list);
 

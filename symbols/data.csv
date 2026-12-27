@@ -109,6 +109,7 @@ vaddr,name,unit
 0083c95c,.constdata,src/engine/uBaseModel
 0083cf74,.constdata,src/engine/uColorCorrectFilter
 0083d9e4,.constdata,src/engine/uGsParticle
+0083dfa4,.constdata,src/engine/uShadow
 0083e214,.constdata,src/engine/uModel
 0083e3d4,.constdata,src/engine/uModelMotion
 0083e4a4,.constdata,src/engine/uMotionCamera
@@ -167,6 +168,7 @@ vaddr,name,unit
 0085939c,_ZTV11rCameraList,
 008596ec,_ZTV11uConstraint,
 00859810,_ZTV11uGsParticle,
+008598f8,_ZTV11uSpotShadow,
 00859a34,_ZTV12MtFileStream,
 00859ef0,_ZTV12cGUIInstNull,
 00859f48,_ZTV12cGUIInstRoot,
@@ -174,6 +176,7 @@ vaddr,name,unit
 0085a074,_ZTV12cGUIVarFloat,
 0085a0a0,_ZTV12cPrimTagList,
 0085a1f0,_ZTV12sLtPrimitive,
+0085a38c,_ZTV12uPointShadow,
 0085a6a8,_ZTV13MtPerformance,
 0085a6f0,_ZTV13cAIPacketList,
 0085acdc,_ZTV13uMotionCamera,
@@ -182,6 +185,7 @@ vaddr,name,unit
 0085b110,_ZTV14cAIPacketQueue,
 0085b160,_ZTV14cAITaskJobPrim,
 0085b2c4,_ZTV14cPrimTexHandle,
+0085b8fc,_ZTV14uUniformShadow,
 0085b984,_ZTV15MtHeapAllocator,
 0085bab4,_ZTV15cGUIInstMessage,
 0085bc0c,_ZTV15cPrimTagManager,
@@ -215,6 +219,7 @@ vaddr,name,unit
 0085e8ec,_ZTV7cSystem,
 0085ea78,_ZTV7sEffect,
 0085eae4,_ZTV7uCamera,
+0085ecc0,_ZTV7uShadow,
 0085edbc,_ZTV8MtObject,
 0085ee6c,_ZTV8cAIAStar,
 0085eeb0,_ZTV8cAIGraph,
@@ -614,6 +619,7 @@ vaddr,name,unit
 008eda10,DAT_008eda10,
 008edab0,DAT_008edab0,
 008edac0,DAT_008edac0,
+008edaf0,DAT_008edaf0,
 008edb80,DAT_008edb80,
 008edca0,DAT_008edca0,
 008edcc0,_ZN11Unk008edcc09mInstanceE,
@@ -682,6 +688,9 @@ vaddr,name,unit
 00910570,_ZN12uCuboidLight3DTIE,
 00910594,_ZN13uAmbientLight3DTIE,
 00910690,_ZN7uShadow3DTIE,
+00910778,_ZN14uUniformShadow3DTIE,
+0091079c,_ZN11uSpotShadow3DTIE,
+009107c0,_ZN12uPointShadow3DTIE,
 00910850,_ZN6uModel5Joint3DTIE,
 009108bc,_ZN6uModel6Motion3DTIE,
 00910904,_ZN13uMotionCamera3DTIE,

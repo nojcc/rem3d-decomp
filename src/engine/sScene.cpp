@@ -123,13 +123,13 @@ sScene::~sScene() {
 
 #ifdef NON_MATCHING
 // 00620178. The original keeps the values in other registers and sets the result to 0 earlier; 21 words differ.
-bool sScene::FUN_00620178(Unk00620178* view, void* target) {
+bool sScene::FUN_00620178(Unk00620178* view, u32 group) {
     u32 bit = 1 << view->unk1D4_1;
     const Range* range = &mRange[KIND_SHADOW];
     for (u32 i = 0; i < range->mNum; i++) {
         uShadow* shadow = static_cast<uShadow*>(mpUnit[range->mStart + i]);
         if (shadow->mBeFlag == 2 && (shadow->unk04_10 & 0x12) == 0x12 && (bit & shadow->mDrawView) &&
-            shadow->unk34 == target) {
+            shadow->mShadowGroup == group) {
             shadow->vf40(view);
             return true;
         }
