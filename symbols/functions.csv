@@ -1,6 +1,8 @@
 vaddr,name,mangled
 00102110,__aeabi_memset,__aeabi_memset
 0010245c,__aeabi_vec_dtor_cookie,__aeabi_vec_dtor_cookie
+00123e24,mercs::cFlowStateManager::StatePtr::StatePtr,_ZN5mercs17cFlowStateManager8StatePtrC1Ev
+00123e30,app::cFlowStateManager::StatePtr::StatePtr,_ZN3app17cFlowStateManager8StatePtrC1Ev
 001254cc,FUN_001254cc,_Z12FUN_001254ccPx
 001254e4,FUN_001254e4,_Z12FUN_001254e4Px
 0012dd2c,MtProperty::MtProperty,_ZN10MtPropertyC1EP8MtObjectPKcNS_4TypeEt
@@ -78,6 +80,25 @@ vaddr,name,mangled
 002fe20c,cAICopiableParameter::~cAICopiableParameter,_ZN20cAICopiableParameterD0Ev
 003baa98,app::uActionIcon::cIconParam::cIconParam,_ZN3app11uActionIcon10cIconParamC1Ev
 003bab0c,app::uActionIcon::cIconParam::~cIconParam,_ZN3app11uActionIcon10cIconParamD0Ev
+003d7ed4,app::cFlowStateManager::FUN_003d7ed4,_ZN3app17cFlowStateManager12FUN_003d7ed4EPKPK5MtDTIj
+003d807c,app::cFlowStateManager::vf10,_ZN3app17cFlowStateManager4vf10EP14MtPropertyList
+003d84c0,app::cFlowStateManager::FUN_003d84c0,_ZNK3app17cFlowStateManager12FUN_003d84c0Ev
+003d84c8,app::cFlowStateManager::FUN_003d84c8,_ZNK3app17cFlowStateManager12FUN_003d84c8Ej
+003d84e0,app::cFlowStateManager::FUN_003d84e0,_ZN3app17cFlowStateManager12FUN_003d84e0EP8MtObject
+003d84e4,app::cFlowStateManager::FUN_003d84e4,_ZN3app17cFlowStateManager12FUN_003d84e4EPNS_14cFlowStateBaseEj
+003d84e8,app::cFlowStateManager::FUN_003d84e8,_ZNK3app17cFlowStateManager12FUN_003d84e8Ev
+003d84f0,app::cFlowStateManager::FUN_003d84f0,_ZN3app17cFlowStateManager12FUN_003d84f0Ej
+003d84f4,app::cFlowStateManager::FUN_003d84f4,_ZNK3app17cFlowStateManager12FUN_003d84f4Ev
+003d8510,app::cFlowStateManager::FUN_003d8510,_ZN3app17cFlowStateManager12FUN_003d8510EPNS_14cFlowStateBaseE
+003d851c,app::cFlowStateManager::vf18,_ZN3app17cFlowStateManager4vf18Ev
+003d85c4,app::cFlowStateManager::vf1C,_ZN3app17cFlowStateManager4vf1CEv
+003d8628,app::cFlowStateManager::vf20,_ZN3app17cFlowStateManager4vf20Ev
+003d8674,app::cFlowStateManager::FUN_003d8674,_ZN3app17cFlowStateManager12FUN_003d8674Ev
+003d86a0,app::cFlowStateManager::FUN_003d86a0,_ZN3app17cFlowStateManager12FUN_003d86a0Ei
+003d8720,app::cFlowStateManager::cFlowStateManager,_ZN3app17cFlowStateManagerC1Ev
+003d8768,app::cFlowStateManager::~cFlowStateManager,_ZN3app17cFlowStateManagerD0Ev
+003d87f8,app::cFlowStateManager::~cFlowStateManager,_ZN3app17cFlowStateManagerD1Ev
+003d8870,app::cFlowStateManager::FUN_003d8870,_ZN3app17cFlowStateManager12FUN_003d8870EPKPK5MtDTIj
 003e5604,app::rEnemyParam::vf10,_ZN3app11rEnemyParam4vf10EP14MtPropertyList
 003e57cc,app::rEnemyParam::cParam::vf10,_ZN3app11rEnemyParam6cParam4vf10EP14MtPropertyList
 003e6198,app::rEnemyParam::cParam::Dti::~Dti,_ZN3app11rEnemyParam6cParam3DtiD1Ev
@@ -235,6 +256,25 @@ vaddr,name,mangled
 0049ac24,mercs::uActionIcon::cIconParam::cIconParam,_ZN5mercs11uActionIcon10cIconParamC1Ev
 0049ac98,mercs::uActionIcon::cIconParam::~cIconParam,_ZN5mercs11uActionIcon10cIconParamD0Ev
 004ba594,mercs::Unk004ba594::FUN_004ba594,_ZN5mercs11Unk004ba59412FUN_004ba594Ev
+004e3a48,mercs::cFlowStateManager::FUN_004e3a48,_ZN5mercs17cFlowStateManager12FUN_004e3a48EPKPK5MtDTIj
+004e3bf0,mercs::cFlowStateManager::vf10,_ZN5mercs17cFlowStateManager4vf10EP14MtPropertyList
+004e4034,mercs::cFlowStateManager::FUN_004e4034,_ZNK5mercs17cFlowStateManager12FUN_004e4034Ev
+004e403c,mercs::cFlowStateManager::FUN_004e403c,_ZNK5mercs17cFlowStateManager12FUN_004e403cEj
+004e4054,mercs::cFlowStateManager::FUN_004e4054,_ZN5mercs17cFlowStateManager12FUN_004e4054EP8MtObject
+004e4058,mercs::cFlowStateManager::FUN_004e4058,_ZN5mercs17cFlowStateManager12FUN_004e4058EPNS_14cFlowStateBaseEj
+004e405c,mercs::cFlowStateManager::FUN_004e405c,_ZNK5mercs17cFlowStateManager12FUN_004e405cEv
+004e4064,mercs::cFlowStateManager::FUN_004e4064,_ZN5mercs17cFlowStateManager12FUN_004e4064Ej
+004e4068,mercs::cFlowStateManager::FUN_004e4068,_ZNK5mercs17cFlowStateManager12FUN_004e4068Ev
+004e4084,mercs::cFlowStateManager::FUN_004e4084,_ZN5mercs17cFlowStateManager12FUN_004e4084EPNS_14cFlowStateBaseE
+004e4090,mercs::cFlowStateManager::vf18,_ZN5mercs17cFlowStateManager4vf18Ev
+004e4138,mercs::cFlowStateManager::vf1C,_ZN5mercs17cFlowStateManager4vf1CEv
+004e419c,mercs::cFlowStateManager::vf20,_ZN5mercs17cFlowStateManager4vf20Ev
+004e4200,mercs::cFlowStateManager::FUN_004e4200,_ZN5mercs17cFlowStateManager12FUN_004e4200Ev
+004e422c,mercs::cFlowStateManager::FUN_004e422c,_ZN5mercs17cFlowStateManager12FUN_004e422cEi
+004e42ac,mercs::cFlowStateManager::cFlowStateManager,_ZN5mercs17cFlowStateManagerC1Ev
+004e42f4,mercs::cFlowStateManager::~cFlowStateManager,_ZN5mercs17cFlowStateManagerD0Ev
+004e4384,mercs::cFlowStateManager::~cFlowStateManager,_ZN5mercs17cFlowStateManagerD1Ev
+004e43fc,mercs::cFlowStateManager::FUN_004e43fc,_ZN5mercs17cFlowStateManager12FUN_004e43fcEPKPK5MtDTIj
 004f4458,mercs::rEnemyParam::vf10,_ZN5mercs11rEnemyParam4vf10EP14MtPropertyList
 004f4620,mercs::rEnemyParam::cParam::vf10,_ZN5mercs11rEnemyParam6cParam4vf10EP14MtPropertyList
 004f4fec,mercs::rEnemyParam::cParam::Dti::~Dti,_ZN5mercs11rEnemyParam6cParam3DtiD1Ev
@@ -436,6 +476,8 @@ vaddr,name,mangled
 006d33f8,uGrassWindDirection::Dti::newInstance,_ZNK19uGrassWindDirection3Dti11newInstanceEv
 006d3600,MtPerformanceCounter::getDTI,_ZNK20MtPerformanceCounter6getDTIEv
 006d3670,cAICopiableParameter::Dti::newInstance,_ZNK20cAICopiableParameter3Dti11newInstanceEv
+006e0cf4,app::cFlowStateManager::Dti::newInstance,_ZNK3app17cFlowStateManager3Dti11newInstanceEv
+006e0d70,app::cFlowStateManager::getDTI,_ZNK3app17cFlowStateManager6getDTIEv
 006e3bb0,app::rEnemyParam::cParam::Dti::newInstance,_ZNK3app11rEnemyParam6cParam3Dti11newInstanceEv
 006e3c04,app::rEnemyParam::cParam::getDTI,_ZNK3app11rEnemyParam6cParam6getDTIEv
 006e41bc,app::cNeckControl::NeckControlInfo::Dti::newInstance,_ZNK3app12cNeckControl15NeckControlInfo3Dti11newInstanceEv
@@ -515,6 +557,8 @@ vaddr,name,mangled
 006f12b0,cWind::getDirPitchCycleAdd,_ZNK5cWind19getDirPitchCycleAddEv
 006f12b8,cWind::Dti::newInstance,_ZNK5cWind3Dti11newInstanceEv
 006f12f8,cWind::getDTI,_ZNK5cWind6getDTIEv
+006fac98,mercs::cFlowStateManager::Dti::newInstance,_ZNK5mercs17cFlowStateManager3Dti11newInstanceEv
+006fad14,mercs::cFlowStateManager::getDTI,_ZNK5mercs17cFlowStateManager6getDTIEv
 006fd3c8,mercs::rEnemyParam::cParam::Dti::newInstance,_ZNK5mercs11rEnemyParam6cParam3Dti11newInstanceEv
 006fd41c,mercs::rEnemyParam::cParam::getDTI,_ZNK5mercs11rEnemyParam6cParam6getDTIEv
 006fd9b0,mercs::cNeckControl::NeckControlInfo::Dti::newInstance,_ZNK5mercs12cNeckControl15NeckControlInfo3Dti11newInstanceEv
@@ -594,6 +638,7 @@ vaddr,name,mangled
 0071d8dc,sLtSound::Reverb::isEnable,_ZNK8sLtSound6Reverb8isEnableEv
 0072223c,__aeabi_vec_delete,__aeabi_vec_delete
 0072224c,operator delete[],_ZdaPv
+00722300,operator new[],_Znaj
 007232a8,__hardfp_log10f,__hardfp_log10f
 00724118,__hardfp_powf,__hardfp_powf
 00724a3c,__hardfp_tanf,__hardfp_tanf
@@ -627,7 +672,9 @@ vaddr,name,mangled
 007a76b8,unk_deflateReset,
 007ae758,zcalloc,
 007ae760,zcfree,
+007d7fa8,app::cFlowStateManager::StatePtr::~StatePtr,_ZN3app17cFlowStateManager8StatePtrD1Ev
 007d8014,app::Unk007d8014::~Unk007d8014,_ZN3app11Unk007d8014D1Ev
+007f8320,mercs::cFlowStateManager::StatePtr::~StatePtr,_ZN5mercs17cFlowStateManager8StatePtrD1Ev
 007f838c,mercs::Unk007f838c::~Unk007f838c,_ZN5mercs11Unk007f838cD1Ev
 00800bf0,__aeabi_l2d,__aeabi_l2d
 00800c94,__aeabi_l2f,__aeabi_l2f
