@@ -854,19 +854,19 @@ void cGUIInstAnimVariable::vf20() {
 }
 
 #ifdef NON_MATCHING
-// Close: the original keeps each read of the value in a branch of its own, where here they are predicated, and it
-// holds the frame and the zero in each other's registers.
+// Close: the frame and the zero are in each other's registers. The two calls of the value's getters are single
+// loads in the original, which its linker put in their place.
 void cGUIInstAnimVariable::vf28(f32 delta) {
     cGUIObject* object = mpObject;
     if (object && mpVariable) {
         f32 frame = 0.0f;
         bool isInt = mpVariable->getDTI()->isKindOf(cGUIVarInt::DTI);
         if (isInt) {
-            frame = static_cast<f32>(static_cast<cGUIVarInt*>(mpVariable)->mValue);
+            frame = static_cast<f32>(static_cast<cGUIVarInt*>(mpVariable)->FUN_006b6258());
         } else {
             bool isFloat = mpVariable->getDTI()->isKindOf(cGUIVarFloat::DTI);
             if (isFloat) {
-                frame = static_cast<cGUIVarFloat*>(mpVariable)->mValue;
+                frame = static_cast<cGUIVarFloat*>(mpVariable)->FUN_006c0638();
             }
         }
         if (frame < 0.0f) {
