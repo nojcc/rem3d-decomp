@@ -7,16 +7,6 @@
 
 #include <math.h>
 
-// The greater of two numbers. The name is ours.
-static inline f32 maxOf(f32 a, f32 b) {
-    return a > b ? a : b;
-}
-
-// The squared length of a row, all four numbers of it. The name is ours.
-static inline f32 lengthSq(const MtVector4& v) {
-    return v.x * v.x + v.y * v.y + v.z * v.z + v.w * v.w;
-}
-
 static inline f32 dot(const MtFloat3& a, const MtFloat3& b) {
     return a.x * b.x + a.y * b.y + a.z * b.z;
 }

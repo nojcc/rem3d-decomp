@@ -46,4 +46,12 @@ inline const MtMatrix& MtMatrix::identity() {
     return DAT_008edb80;
 }
 
+// The point moved by the matrix. The name is ours.
+inline MtVector3 transform(const MtMatrix& m, const MtVector3& p) {
+    f32 x = p.x, y = p.y, z = p.z;
+    return MtVector3(m.v[0].x * x + m.v[1].x * y + m.v[2].x * z + m.v[3].x,
+                     m.v[0].y * x + m.v[1].y * y + m.v[2].y * z + m.v[3].y,
+                     m.v[0].z * x + m.v[1].z * y + m.v[2].z * z + m.v[3].z);
+}
+
 #endif

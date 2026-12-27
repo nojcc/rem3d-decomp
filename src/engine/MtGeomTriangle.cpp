@@ -3,26 +3,10 @@
 #include "engine/MtMatrix.h"
 #include "engine/MtPropertyList.h"
 
-// The lesser and the greater of two vectors, component by component. The names are ours.
-static inline MtVector3 minOf(const MtVector3& a, const MtVector3& b) {
-    return MtVector3(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z);
-}
-static inline MtVector3 maxOf(const MtVector3& a, const MtVector3& b) {
-    return MtVector3(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z);
-}
-
 static inline void setPoint(MtFloat3& out, const MtVector3& v) {
     out.x = v.x;
     out.y = v.y;
     out.z = v.z;
-}
-
-// The point moved by the matrix. The name is ours.
-static inline MtVector3 transform(const MtMatrix& m, const MtVector3& p) {
-    f32 x = p.x, y = p.y, z = p.z;
-    return MtVector3(m.v[0].x * x + m.v[1].x * y + m.v[2].x * z + m.v[3].x,
-                     m.v[0].y * x + m.v[1].y * y + m.v[2].y * z + m.v[3].y,
-                     m.v[0].z * x + m.v[1].z * y + m.v[2].z * z + m.v[3].z);
 }
 
 MT_NEW_INSTANCE(MtGeomTriangle)

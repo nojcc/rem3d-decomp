@@ -188,4 +188,23 @@ extern const MtVector4 DAT_008eda00; // zero
 extern const MtVector3 DAT_008edaf0; // Probably the up axis
 extern const MtVector3 DAT_008edb00;
 
+// The lesser and the greater of two vectors, component by component. The names are ours.
+inline MtVector3 minOf(const MtVector3& a, const MtVector3& b) {
+    return MtVector3(a.x < b.x ? a.x : b.x, a.y < b.y ? a.y : b.y, a.z < b.z ? a.z : b.z);
+}
+
+inline MtVector3 maxOf(const MtVector3& a, const MtVector3& b) {
+    return MtVector3(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z);
+}
+
+// The greater of two numbers. The name is ours.
+inline f32 maxOf(f32 a, f32 b) {
+    return a > b ? a : b;
+}
+
+// The squared length of a row, all four numbers of it. The name is ours.
+inline f32 lengthSq(const MtVector4& v) {
+    return v.x * v.x + v.y * v.y + v.z * v.z + v.w * v.w;
+}
+
 #endif
