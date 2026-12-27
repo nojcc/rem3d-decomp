@@ -2,10 +2,14 @@
 #define ENGINE_U_GUI_H
 
 #include "engine/MtArray.h"
+#include "engine/MtString.h"
 #include "engine/cResource.h"
 #include "engine/uCoord.h"
 
-class cGUIInstance;
+// What slot 0x84 of uGUI returns; only its first word is known to be read.
+struct Unk006f0994 {
+    u32 unk0;
+};
 
 // A unit that shows a GUI layout.
 class uGUI : public uCoord {
@@ -32,7 +36,7 @@ class uGUI : public uCoord {
     virtual void vf78(void* p);   // frees
     virtual void vf7C();          // empty
     virtual void vf80();
-    virtual cGUIInstance* vf84() { // probably the root of the layout's instances
+    virtual Unk006f0994* vf84() const {
         return unk130;
     }
     virtual void vf88();
@@ -85,7 +89,7 @@ class uGUI : public uCoord {
     f32 unk11C;
     f32 unk120;
     u32 unk124[3];
-    cGUIInstance* unk130;
+    Unk006f0994* unk130;
     u32 unk134;
     u32 unk138[8];
     u32 mFlag;
@@ -94,26 +98,60 @@ class uGUI : public uCoord {
     u32 unk164[2];
 };
 
-// Only the size and the place in the hierarchy are declared.
+// A uGUI that follows the flows of its resource.
 class uGUIScheduler : public uGUI {
     MT_CLASS(uGUIScheduler)
+
+    virtual void vf10(MtPropertyList* list);
+
+    void FUN_00216d64(u32 id); // FlowId
+    u32 FUN_006c281c() const {
+        Unk006f0994* p = vf84();
+        return p ? p->unk0 : -1;
+    }
 };
 
 class uGUISubtitles : public uGUI {
     MT_CLASS(uGUISubtitles)
 
+    virtual void vf10(MtPropertyList* list);
+
     class Subtitles : public MtObject {
         MT_CLASS(Subtitles)
 
-        char unk04[0x4c];
+        virtual void vf10(MtPropertyList* list);
+
+        // The accessors of the properties.
+        void FUN_002172f4(bool visible);
+        void FUN_00217400(const MtString& name); // IndexName
+        s8 FUN_006c28f8() const {                // Visible
+            return unk0C;
+        }
+        const char* FUN_006c2900() const {
+            return unk0D;
+        }
+
+        u32 unk04; // the property Language
+        s32 unk08;
+        s8 unk0C;
+        char unk0D[0x40];
         uGUISubtitles* unk50; // the unit it belongs to
     };
 
-    u32 unk16C; // a resource is released from it
-    s32 unk170;
+    // The accessors of the properties.
+    void FUN_00217170(u32 id);               // MessageInstanceId
+    void FUN_00217178(const MtString& path); // MessageResourcePath
+    u32 FUN_006c283c() const {
+        return unk170;
+    }
+    const char* FUN_006c2844() const {
+        return unk858;
+    }
+
+    cResource* unk16C; // the resource of the messages
+    u32 unk170;        // the property MessageInstanceId
     Subtitles unk174[21];
-    bool unk858;
-    char unk859[0x898 - 0x859];
+    char unk858[0x40]; // the property MessageResourcePath
 };
 
 #endif

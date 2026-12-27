@@ -110,6 +110,7 @@ vaddr,name,unit
 0083c844,.constdata,src/engine/sUnit
 0083c95c,.constdata,src/engine/uBaseModel
 0083cf74,.constdata,src/engine/uColorCorrectFilter
+0083d660,.constdata,src/engine/uGUI
 0083d9e4,.constdata,src/engine/uGsParticle
 0083dfa4,.constdata,src/engine/uShadow
 0083e214,.constdata,src/engine/uModel

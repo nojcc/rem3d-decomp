@@ -21,9 +21,6 @@ void uGUI::FUN_00474c04(bool dualScreen) {
     }
 }
 
-// NON_MATCHING: the code is the original's, but the file's other property lists are not written, and their member
-// pointers come between this list's in the constant table.
-#ifdef NON_MATCHING
 void uGUI::vf10(MtPropertyList* list) {
     uCoord::vf10(list);
     list->FUN_002234b8(MtProperty(this, "GUI", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | 4));
@@ -41,7 +38,6 @@ void uGUI::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "Priority", MtProperty::TYPE_U32, &uGUI::FUN_006f0930, &uGUI::FUN_004743bc));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }
-#endif
 
 void uGUI::FUN_00475690(bool on) {
     if (on) {
@@ -101,4 +97,35 @@ void uGUI::vf7C() {
 
 u32 uGUI::vfA4() {
     return 0;
+}
+
+void uGUIScheduler::vf10(MtPropertyList* list) {
+    uGUI::vf10(list);
+    list->FUN_002234b8(MtProperty(this, "Scheduler", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | 4));
+    list->FUN_002234b8(
+        MtProperty(this, "FlowId", MtProperty::TYPE_U32, &uGUIScheduler::FUN_006c281c, &uGUIScheduler::FUN_00216d64));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+}
+
+void uGUISubtitles::Subtitles::vf10(MtPropertyList* list) {
+    list->FUN_002234b8(MtProperty(this, "Language", &unk04));
+    list->FUN_002234b8(MtProperty(this, "IndexName", MtProperty::TYPE_STRING, &uGUISubtitles::Subtitles::FUN_006c2900,
+                                  &uGUISubtitles::Subtitles::FUN_00217400));
+    list->FUN_002234b8(MtProperty(this, "Visible", MtProperty::TYPE_BOOL, &uGUISubtitles::Subtitles::FUN_006c28f8,
+                                  &uGUISubtitles::Subtitles::FUN_002172f4));
+}
+
+void uGUISubtitles::vf10(MtPropertyList* list) {
+    uGUI::vf10(list);
+    list->FUN_002234b8(MtProperty(this, "Subtitles Property", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | 4));
+    list->FUN_002234b8(MtProperty(this, "MessageResourcePath", MtProperty::TYPE_STRING, &uGUISubtitles::FUN_006c2844,
+                                  &uGUISubtitles::FUN_00217178));
+    list->FUN_002234b8(MtProperty(this, "MessageInstanceId", MtProperty::TYPE_U32, &uGUISubtitles::FUN_006c283c,
+                                  &uGUISubtitles::FUN_00217170));
+    list->FUN_002234b8(MtProperty(this, "Subtitles", unk174[0], MtProperty::ATTR_ARRAY, 21));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+}
+
+void uGUISubtitles::FUN_00217170(u32 id) {
+    unk170 = id;
 }
