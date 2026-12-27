@@ -16,13 +16,16 @@ class uMerceChainSaw : public uMerceEnemy {
     s16 unk1388;
     char unk138A;
     u8 unk138B;
-    char unk138C[2];
+    char unk138C;
+    u8 unk138D;
     u8 unk138E;
     char unk138F[5];
     u8 unk1394; // Probably a flag of the attack being made
     char unk1395[3];
     f32 unk1398; // probably a time in seconds
-    char unk139C[0x14];
+    char unk139C[0xc];
+    f32 unk13A8;
+    char unk13AC[4];
     u8 unk13B0;
     u8 unk13B1;
     char unk13B2[0x136];

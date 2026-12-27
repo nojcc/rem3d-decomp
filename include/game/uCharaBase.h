@@ -75,7 +75,9 @@ class uCharaBase : public uGameModel {
     // the neighbours in the image, which are members of uCharaBase.
     u32 FUN_006fc83c() const;
 
-    char unkC9C[0x24];
+    char unkC9C[0x14];
+    u32 unkCB0; // probably flags
+    char unkCB4[0xc];
     u8 unkCC0;
     u8 mArmor;
     char unkCC2[2];

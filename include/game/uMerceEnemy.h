@@ -57,6 +57,8 @@ class uMerceEnemy : public uEnemyBase {
     }
     void FUN_004f87e0(const MtVector3& pos, u32 arg);
     void FUN_004faac8();
+    void FUN_004f90e0();
+    void FUN_004f9e5c();
     void FUN_004f9de0();
     void FUN_004f8160();
     void FUN_004ed208(f32 value);

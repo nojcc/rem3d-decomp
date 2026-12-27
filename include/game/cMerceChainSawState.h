@@ -338,6 +338,65 @@ class cMerceChainSawStateDmgActBtn : public cMerceChainSawState {
     }
 };
 
+class cMerceChainSawStateAtkRanbu : public cMerceChainSawState {
+    MT_CLASS(cMerceChainSawStateAtkRanbu)
+
+    cMerceChainSawStateAtkRanbu() : cMerceChainSawState(6) {
+    }
+    virtual ~cMerceChainSawStateAtkRanbu();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf1C() {
+    }
+    virtual void vf20() {
+    }
+    virtual void vf24() {
+    }
+    virtual void vf28() {
+    }
+    virtual void vf2C(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara) {
+        static_cast<uMerceEnemy*>(chara)->unkE88.FUN_005e3ecc();
+    }
+};
+
+class cMerceChainSawStateAtkCutDown : public cMerceChainSawState {
+    MT_CLASS(cMerceChainSawStateAtkCutDown)
+
+    cMerceChainSawStateAtkCutDown() : cMerceChainSawState(5) {
+    }
+    virtual ~cMerceChainSawStateAtkCutDown();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf1C() {
+    }
+    virtual void vf20() {
+    }
+    virtual void vf24() {
+    }
+    virtual void vf28() {
+    }
+    virtual void vf2C(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara);
+};
+
+class cMerceChainSawStateAtkCutting : public cMerceChainSawState {
+    MT_CLASS(cMerceChainSawStateAtkCutting)
+
+    cMerceChainSawStateAtkCutting() : cMerceChainSawState(7) {
+    }
+    virtual ~cMerceChainSawStateAtkCutting();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf1C() {
+    }
+    virtual void vf20() {
+    }
+    virtual void vf24() {
+    }
+    virtual void vf28() {
+    }
+    virtual void vf2C(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara);
+};
+
 } // namespace mercs
 
 #endif
