@@ -5,7 +5,7 @@
 namespace mercs {
 
 void cMerceGatlinggunStateTurn::vf18(uCharaBase* chara, u32 arg, const void* param) {
-    cMerceGatlinggunState::vf18(chara, arg, param);
+    cMerceState::vf18(chara, arg, param);
     uMerceEnemy* enemy = static_cast<uMerceEnemy*>(chara);
     const Unk00707650* packed = static_cast<const Unk00707650*>(param);
     unk10 = enemy;

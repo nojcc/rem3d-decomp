@@ -2,7 +2,7 @@
 #define GAME_C_MERCE_POPOKARIMU_STATE_WALK_H
 
 #include "engine/MtVector.h"
-#include "game/cMerceBuiKichwaState.h"
+#include "game/cMerceState.h"
 
 namespace mercs {
 

@@ -1405,7 +1405,7 @@ vaddr,name,mangled
 004ec8cc,mercs::rItemParam::ItemParam::MyDTI::~MyDTI,_ZN5mercs10rItemParam9ItemParam5MyDTID1Ev
 004ec8d0,mercs::rItemParam::ItemParam::ItemParam,_ZN5mercs10rItemParam9ItemParamC1Ev
 004ec974,mercs::rItemParam::ItemParam::~ItemParam,_ZN5mercs10rItemParam9ItemParamD0Ev
-004f435c,mercs::cMerceGatlinggunState::vf18,_ZN5mercs21cMerceGatlinggunState4vf18EPNS_10uCharaBaseEjPKv
+004f435c,mercs::cMerceState::vf18,_ZN5mercs11cMerceState4vf18EPNS_10uCharaBaseEjPKv
 004f4458,mercs::rEnemyParam::vf10,_ZN5mercs11rEnemyParam4vf10EP14MtPropertyList
 004f461c,mercs::rEnemyParam::MyDTI::~MyDTI,_ZN5mercs11rEnemyParam5MyDTID1Ev
 004f4620,mercs::rEnemyParam::cParam::vf10,_ZN5mercs11rEnemyParam6cParam4vf10EP14MtPropertyList

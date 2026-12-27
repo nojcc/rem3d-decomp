@@ -1,13 +1,9 @@
 #ifndef GAME_C_MERCE_BUI_KICHWA_STATE_H
 #define GAME_C_MERCE_BUI_KICHWA_STATE_H
 
-#include "game/cCharaStateBase.h"
+#include "game/cMerceState.h"
 
 namespace mercs {
-
-class cMerceState : public cCharaStateBase {
-    MT_CLASS(cMerceState)
-};
 
 class cMerceBuiKichwaState : public cMerceState {
     MT_CLASS(cMerceBuiKichwaState)
@@ -21,6 +17,7 @@ class cMerceBuiKichwaStateAtkCatch : public cMerceBuiKichwaState {
     MT_CLASS(cMerceBuiKichwaStateAtkCatch)
 
     virtual ~cMerceBuiKichwaStateAtkCatch();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
 
     char unk20[8];
 };

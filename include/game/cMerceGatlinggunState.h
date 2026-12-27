@@ -1,17 +1,16 @@
 #ifndef GAME_C_MERCE_GATLINGGUN_STATE_H
 #define GAME_C_MERCE_GATLINGGUN_STATE_H
 
-#include "game/cCharaStateBase.h"
+#include "game/cMerceState.h"
 
 namespace mercs {
 
 class uMerceEnemy;
 
-class cMerceGatlinggunState : public cCharaStateBase {
+class cMerceGatlinggunState : public cMerceState {
     MT_CLASS(cMerceGatlinggunState)
 
     virtual ~cMerceGatlinggunState();
-    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
 
     uMerceEnemy* unk10;
     bool unk14;
