@@ -30,4 +30,6 @@ struct MtColor {
     }
 };
 
+extern const MtColor DAT_008b6490; // probably white
+
 #endif

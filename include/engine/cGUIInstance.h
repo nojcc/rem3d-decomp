@@ -5,6 +5,7 @@
 #include "engine/MtObject.h"
 
 class Unk006f0944;
+class Unk006f0334;
 class Unk0046b3d0;
 
 // Probably an object a GUI shows: it has a parent, a list of children and a matrix.
@@ -31,7 +32,7 @@ class cGUIInstance : public MtObject {
     virtual void vf30(Unk0046b3d0* context) = 0;
     virtual void vf34(Unk0046b3d0* context);
     virtual void vf38(const MtMatrix& matrix, const s32* rect) = 0;
-    virtual void vf3C();
+    virtual void vf3C() const;              // const, as the link order of cGUIInstMessage's shows
     virtual void* vf40(u32 size);           // allocates
     virtual void vf44(void* p);             // frees
     virtual void vf48(const void* data);    // probably reads what a layout holds for it
@@ -73,7 +74,7 @@ class cGUIInstance : public MtObject {
     u32 unk04;
     MtMatrix mMatrix;
     Unk006f0944* unk48; // probably the GUI this belongs to
-    u32 unk4C;
+    Unk006f0334* unk4C;
     u32 mId;
     s32 unk54;
     u32 mFlag;

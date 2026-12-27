@@ -167,6 +167,7 @@ vaddr,name,unit
 0085b110,_ZTV14cAIPacketQueue,
 0085b160,_ZTV14cAITaskJobPrim,
 0085b984,_ZTV15MtHeapAllocator,
+0085bab4,_ZTV15cGUIInstMessage,
 0085bc2c,_ZTV15rCnsJointOffset,
 0085bed0,_ZTV16MtBlockAllocator,
 0085c65c,_ZTV17cGUIInstAnimation,
@@ -220,6 +221,7 @@ vaddr,name,unit
 00861398,_ZTVN13uGUISubtitles9Subtitles3DtiE,
 00861c94,_ZTVN15MtCollisionUtil6MtListE,
 00861d50,_ZTVN15MtHeapAllocator3DtiE,
+00861d8c,_ZTVN15cGUIInstMessage3DtiE,
 00861ed0,_ZTVN16MtBlockAllocator3DtiE,
 00862190,_ZTVN16cParticleManager3DtiE,
 00862568,_ZTVN16rAIWayPointGraph4LinkE,
@@ -455,6 +457,7 @@ vaddr,name,unit
 008b5968,.data,src/game/cEventCollision
 008b5970,.data,src/game/rEventCollision
 008b6368,.data,src/game/cKillCount
+008b6490,DAT_008b6490,
 008b6494,DAT_008b6494,
 008b6568,DAT_008b6568,
 008be710,DAT_008be710,
@@ -465,6 +468,7 @@ vaddr,name,unit
 008be7a0,DAT_008be7a0,
 008be7a4,_ZN5sArea10mpInstanceE,
 008be7a8,DAT_008be7a8,
+008be7b8,DAT_008be7b8,
 008be7d0,_ZN14sLtGpuParticle10mpInstanceE,
 008be7d8,_ZN11Unk008be7d810mpInstanceE,
 008be7e0,DAT_008be7e0,
@@ -590,6 +594,7 @@ vaddr,name,unit
 0090e0c0,_ZN9cAIObject3DTIE,
 0090e420,_ZN20cAICopiableParameter3DTIE,
 0090e468,_ZN5cArea3DTIE,
+0090e4b0,_ZN15cGUIInstMessage3DTIE,
 0090e4f8,_ZN12cGUIInstance3DTIE,
 0090e51c,_ZN12cGUIInstRoot3DTIE,
 0090e540,_ZN12cGUIInstNull3DTIE,

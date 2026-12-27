@@ -12,6 +12,11 @@ struct __attribute__((aligned(8))) MtPoint {
 
 struct __attribute__((aligned(8))) MtSize {
     s32 w, h;
+
+    MtSize() {
+    }
+    MtSize(s32 w, s32 h) : w(w), h(h) {
+    }
 };
 
 struct MtRect {
