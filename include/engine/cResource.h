@@ -27,4 +27,7 @@ class cResource : public MtObject {
     u64 mID;
 };
 
+// Probably releases a loaded resource.
+void FUN_00697960(cResource* res);
+
 #endif

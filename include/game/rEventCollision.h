@@ -61,7 +61,9 @@ class rEventCollision : public cResource {
     s32 count;
     MtArray mCollisionData;
     u8 mMode;
-    char unk7D[0xb];
+    char unk7D[3];
+    MtObject* unk80; // cEventCollision puts its parent here
+    char unk84[4];
 };
 
 } // namespace mercs

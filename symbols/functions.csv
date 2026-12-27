@@ -3,6 +3,7 @@ vaddr,name,mangled
 0010245c,__aeabi_vec_dtor_cookie,__aeabi_vec_dtor_cookie
 0012dd2c,MtProperty::MtProperty,_ZN10MtPropertyC1EP8MtObjectPKcNS_4TypeEt
 0012dea4,MtProperty::MtProperty,_ZN10MtPropertyC1EP8MtObjectPKcPftj
+0012e20c,MtProperty::MtProperty,_ZN10MtPropertyC1EP8MtObjectPKcS3_Pvtj
 0012f75c,cGUIObject::setVisible,_ZN10cGUIObject10setVisibleEb
 00138324,nCollision::cScrCommonFilter::FUN_00138324,_ZN10nCollision16cScrCommonFilter12FUN_00138324Ej
 0013833c,nCollision::cScrCommonFilter::vf10,_ZN10nCollision16cScrCommonFilter4vf10EP14MtPropertyList
@@ -61,6 +62,15 @@ vaddr,name,mangled
 0044df38,app::cArrangeInfoMajini::cArrangeInfoMajini,_ZN3app18cArrangeInfoMajiniC1Ev
 0044e658,app::rArrange::ArrangeList::ArrangeList,_ZN3app8rArrange11ArrangeListC1Ev
 00455380,app::Unk00455380::Unk00455380,_ZN3app11Unk00455380C1Ev
+0045b2c4,app::cEventCollision::vf10,_ZN3app15cEventCollision4vf10EP14MtPropertyList
+0045b744,app::cEventCollision::FUN_0045b744,_ZN3app15cEventCollision12FUN_0045b744Ev
+0045b758,app::cEventCollision::FUN_0045b758,_ZN3app15cEventCollision12FUN_0045b758Ev
+0045b75c,app::cEventCollision::FUN_0045b75c,_ZN3app15cEventCollision12FUN_0045b75cEv
+0045b788,app::cEventCollision::FUN_0045b788,_ZN3app15cEventCollision12FUN_0045b788Ei
+0045b8f4,app::cEventCollision::FUN_0045b8f4,_ZN3app15cEventCollision12FUN_0045b8f4Ebi
+0045b8f8,app::cEventCollision::cEventCollision,_ZN3app15cEventCollisionC1Ev
+0045b970,app::cEventCollision::~cEventCollision,_ZN3app15cEventCollisionD0Ev
+0045b99c,app::cEventCollision::~cEventCollision,_ZN3app15cEventCollisionD1Ev
 0045db28,app::rEventCollision::CollisionList::vf10,_ZN3app15rEventCollision13CollisionList4vf10EP14MtPropertyList
 0045e1dc,app::rEventCollision::CollisionList::Dti::~Dti,_ZN3app15rEventCollision13CollisionList3DtiD1Ev
 0045e210,app::rEventCollision::CollisionList::CollisionList,_ZN3app15rEventCollision13CollisionListC1Ev
@@ -155,6 +165,16 @@ vaddr,name,mangled
 005b7750,mercs::cFreeCamera::cFreeCamera,_ZN5mercs11cFreeCameraC1EPNS_13uCameraManageE
 005b77b4,mercs::cFreeCamera::~cFreeCamera,_ZN5mercs11cFreeCameraD0Ev
 005e535c,mercs::Unk005e535c::Unk005e535c,_ZN5mercs11Unk005e535cC1Ev
+005eb230,mercs::cEventCollision::vf10,_ZN5mercs15cEventCollision4vf10EP14MtPropertyList
+005eb6b0,mercs::cEventCollision::FUN_005eb6b0,_ZN5mercs15cEventCollision12FUN_005eb6b0Ev
+005eb6c4,mercs::cEventCollision::FUN_005eb6c4,_ZN5mercs15cEventCollision12FUN_005eb6c4Eib
+005eb6e0,mercs::cEventCollision::FUN_005eb6e0,_ZN5mercs15cEventCollision12FUN_005eb6e0Ev
+005eb6e4,mercs::cEventCollision::FUN_005eb6e4,_ZN5mercs15cEventCollision12FUN_005eb6e4Ev
+005eb710,mercs::cEventCollision::FUN_005eb710,_ZN5mercs15cEventCollision12FUN_005eb710Ei
+005eb87c,mercs::cEventCollision::FUN_005eb87c,_ZN5mercs15cEventCollision12FUN_005eb87cEbi
+005eb880,mercs::cEventCollision::cEventCollision,_ZN5mercs15cEventCollisionC1Ev
+005eb8f8,mercs::cEventCollision::~cEventCollision,_ZN5mercs15cEventCollisionD0Ev
+005eb924,mercs::cEventCollision::~cEventCollision,_ZN5mercs15cEventCollisionD1Ev
 005edac8,mercs::rEventCollision::CollisionList::vf10,_ZN5mercs15rEventCollision13CollisionList4vf10EP14MtPropertyList
 005ee17c,mercs::rEventCollision::CollisionList::Dti::~Dti,_ZN5mercs15rEventCollision13CollisionList3DtiD1Ev
 005ee1b0,mercs::rEventCollision::CollisionList::CollisionList,_ZN5mercs15rEventCollision13CollisionListC1Ev
@@ -191,6 +211,7 @@ vaddr,name,mangled
 00696580,cAIObject::~cAIObject,_ZN9cAIObjectD0Ev
 006965ac,cAIObject::~cAIObject,_ZN9cAIObjectD2Ev
 00697558,cResource::vf10,_ZN9cResource4vf10EP14MtPropertyList
+00697960,FUN_00697960,_Z12FUN_00697960P9cResource
 00697994,cResource::cResource,_ZN9cResourceC1Ev
 006979d8,cResource::~cResource,_ZN9cResourceD0Ev
 00697a00,cResource::~cResource,_ZN9cResourceD2Ev
@@ -220,6 +241,11 @@ vaddr,name,mangled
 006ec570,app::cScopeCamera::Dti::newInstance,_ZNK3app12cScopeCamera3Dti11newInstanceEv
 006edb9c,app::cArrangeInfoMajini::Dti::newInstance,_ZNK3app18cArrangeInfoMajini3Dti11newInstanceEv
 006edbe8,app::rArrange::ArrangeList::Dti::newInstance,_ZNK3app8rArrange11ArrangeList3Dti11newInstanceEv
+006eeaa8,app::cEventCollision::FUN_006eeaa8,_ZNK3app15cEventCollision12FUN_006eeaa8Ev
+006eeab8,app::cEventCollision::FUN_006eeab8,_ZNK3app15cEventCollision12FUN_006eeab8Ei
+006eeadc,app::cEventCollision::Dti::newInstance,_ZNK3app15cEventCollision3Dti11newInstanceEv
+006eeb1c,app::cEventCollision::FUN_006eeb1c,_ZNK3app15cEventCollision12FUN_006eeb1cEi
+006eeb40,app::cEventCollision::getDTI,_ZNK3app15cEventCollision6getDTIEv
 006eec3c,app::rEventCollision::CollisionList::Dti::newInstance,_ZNK3app15rEventCollision13CollisionList3Dti11newInstanceEv
 006eec7c,app::rEventCollision::CollisionList::getDTI,_ZNK3app15rEventCollision13CollisionList6getDTIEv
 006eedd0,app::rCollisionAdjust::CollisionList::Dti::newInstance,_ZNK3app16rCollisionAdjust13CollisionList3Dti11newInstanceEv
@@ -266,6 +292,11 @@ vaddr,name,mangled
 00711f58,mercs::cFreeCamera::Dti::newInstance,_ZNK5mercs11cFreeCamera3Dti11newInstanceEv
 00711fb0,mercs::cFreeCamera::getDTI,_ZNK5mercs11cFreeCamera6getDTIEv
 007140a8,mercs::rStartPosition::Dti::newInstance,_ZNK5mercs14rStartPosition3Dti11newInstanceEv
+00715770,mercs::cEventCollision::FUN_00715770,_ZNK5mercs15cEventCollision12FUN_00715770Ev
+00715780,mercs::cEventCollision::FUN_00715780,_ZNK5mercs15cEventCollision12FUN_00715780Ei
+007157a4,mercs::cEventCollision::Dti::newInstance,_ZNK5mercs15cEventCollision3Dti11newInstanceEv
+007157e4,mercs::cEventCollision::FUN_007157e4,_ZNK5mercs15cEventCollision12FUN_007157e4Ei
+00715808,mercs::cEventCollision::getDTI,_ZNK5mercs15cEventCollision6getDTIEv
 00715904,mercs::rEventCollision::CollisionList::Dti::newInstance,_ZNK5mercs15rEventCollision13CollisionList3Dti11newInstanceEv
 00715944,mercs::rEventCollision::CollisionList::getDTI,_ZNK5mercs15rEventCollision13CollisionList6getDTIEv
 00715a98,mercs::rCollisionAdjust::CollisionList::Dti::newInstance,_ZNK5mercs16rCollisionAdjust13CollisionList3Dti11newInstanceEv
@@ -285,6 +316,7 @@ vaddr,name,mangled
 0071b954,MtObject::vf0C,_ZNK8MtObject4vf0CEv
 0071b95c,MtObject::Dti::newInstance,_ZNK8MtObject3Dti11newInstanceEv
 0071b994,MtObject::getDTI,_ZNK8MtObject6getDTIEv
+0072223c,__aeabi_vec_delete,__aeabi_vec_delete
 0072224c,operator delete[],_ZdaPv
 00724be4,__aeabi_atexit,
 00737d48,__sti___10_rModel_cpp,__sti___10_rModel_cpp
@@ -316,6 +348,8 @@ vaddr,name,mangled
 007a76b8,unk_deflateReset,
 007ae758,zcalloc,
 007ae760,zcfree,
+007d8014,app::Unk007d8014::~Unk007d8014,_ZN3app11Unk007d8014D1Ev
+007f838c,mercs::Unk007f838c::~Unk007f838c,_ZN5mercs11Unk007f838cD1Ev
 008048e0,MtDTI::getAllocator,_ZNK5MtDTI12getAllocatorEv
 00807544,__aeabi_memclr4,__aeabi_memclr4
 00807628,strcmp,
