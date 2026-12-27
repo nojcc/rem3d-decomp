@@ -221,6 +221,13 @@ class MtProperty {
         : mName(name), mType(type), mAttr(attr | ATTR_ACCESSOR), mpOwner(owner), mGet(reinterpret_cast<Func>(get)),
           mGetCount(getCount), mSet(reinterpret_cast<Func>(set)), mSetCount(setCount), mIndex(0), mpNext(0), mpPrev(0) {
     }
+    // A setter that says whether it took the value.
+    template <class Get, class C, class V>
+    MtProperty(MtObject* owner, const char* name, Type type, Get get, bool (C::*set)(V), u16 attr = 0,
+               Func getCount = 0, Func setCount = 0)
+        : mName(name), mType(type), mAttr(attr | ATTR_ACCESSOR), mpOwner(owner), mGet(reinterpret_cast<Func>(get)),
+          mGetCount(getCount), mSet(reinterpret_cast<Func>(set)), mSetCount(setCount), mIndex(0), mpNext(0), mpPrev(0) {
+    }
     // An array behind accessors that take an index, and two for its length.
     template <class Get, class Set, class GetCount, class SetCount>
     MtProperty(MtObject* owner, const char* name, Type type, Get get, Set set, u16 attr, GetCount getCount,

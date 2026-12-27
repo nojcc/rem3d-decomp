@@ -1224,6 +1224,9 @@ address,name,unit
 00621404,_ZN6sScene12FUN_00621404EPKvS1_,src/engine/sScene
 00621938,_ZN6sSceneD0Ev,src/engine/sScene
 00621964,_ZN6sSceneD1Ev,src/engine/sScene
+00632814,_ZN6uCnsIK5MyDTID1Ev,src/engine/uCnsIK
+00634da0,_ZN6uCnsIK9JointInfo5MyDTID1Ev,src/engine/uCnsIK
+00635350,_ZN6uCnsIK9uCnsJoint5MyDTID1Ev,src/engine/uCnsIK
 00638abc,_ZN6uCoord4vf30EP8MtSphere,src/engine/uCoord
 00638ac4,_ZN6uCoord12FUN_00638ac4ERK9MtVector3,src/engine/uCoord
 00638b00,_ZN6uCoord4vf10EP14MtPropertyList,src/engine/uCoord
@@ -2041,6 +2044,9 @@ address,name,unit
 007193c4,_ZNK6rModel6getExtEv,src/engine/rModel
 007197b4,_ZNK6sScene5MyDTI11newInstanceEv,src/engine/sScene
 00719800,_ZNK6sScene6getDTIEv,src/engine/sScene
+00719874,_ZNK6uCnsIK5MyDTI11newInstanceEv,src/engine/uCnsIK
+007198c0,_ZNK6uCnsIK9JointInfo5MyDTI11newInstanceEv,src/engine/uCnsIK
+00719914,_ZNK6uCnsIK9uCnsJoint5MyDTI11newInstanceEv,src/engine/uCnsIK
 00719998,_ZNK6uCoord4vf4CEi,src/engine/uCoord
 007199a0,_ZNK6uCoord5MyDTI11newInstanceEv,src/engine/uCoord
 00719ba0,_ZNK6uModel10Constraint5MyDTI11newInstanceEv,src/engine/uModel
@@ -2209,6 +2215,7 @@ address,name,unit
 007351fc,__sti___9_sMain_cpp,src/engine/sMain
 007352d0,__sti___9_sUnit_cpp,src/engine/sUnit
 00737d48,__sti___10_rModel_cpp,src/engine/rModel
+0073849c,__sti___10_uCnsIK_cpp,src/engine/uCnsIK
 007385c8,__sti___10_uCoord_cpp,src/engine/uCoord
 00738b74,__sti___8_uFog_cpp,src/engine/uFog
 0073b15c,__sti___11_cSystem_cpp,src/engine/cSystem
