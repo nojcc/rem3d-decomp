@@ -2,6 +2,7 @@
 #define ENGINE_U_CNS_IK_H
 
 #include "engine/MtMatrix.h"
+#include "engine/MtVector.h"
 #include "engine/uConstraint.h"
 
 // Inverse kinematics over a chain of up to four joints.
@@ -24,9 +25,10 @@ class uCnsIK : public uConstraint {
         }
         virtual void vf5C() {
         }
-        virtual void vf60() {
+        virtual void vf60(cResource* res) {
         } // removed from the vtable in the image
-        virtual void vf64() {
+        virtual cResource* vf64() {
+            return 0;
         } // removed from the vtable in the image
 
         u32 unk68;
@@ -73,6 +75,46 @@ class uCnsIK : public uConstraint {
 
     uCnsIK();
 
+    virtual void vf10(MtPropertyList* list);
+    virtual void vf2C(void* context);
+    virtual const char* getName();
+    virtual void vf48();
+    virtual void vf4C();
+    virtual void vf50();
+    virtual void vf54();
+    virtual void vf58();
+    virtual void vf5C();
+    virtual void vf60(cResource* res);
+    virtual cResource* vf64();
+    virtual void vf6C();
+    virtual void vf74() {
+    } // removed from the vtable in the image
+    virtual void vf78() {
+    } // removed from the vtable in the image
+    virtual void vf7C();
+    virtual void vf80();
+    virtual void vf84();
+    virtual void vf88(MtPropertyList* list); // adds the collision parameters
+    virtual void vf8C() {
+    } // removed from the vtable in the image
+
+    // The accessors of the properties of these names.
+    JointInfo* FUN_0062ea28(u32 index); // "mJointInfo"
+    u32 FUN_006324bc();
+    void FUN_00634da4(JointInfo* info, u32 index);
+    void FUN_006324c4(u32 num);
+    u32 FUN_006352f4();      // "IK Status"
+    MtMatrix FUN_00630184(); // "mEffectorRot"
+    void FUN_00630234(const MtMatrix& m);
+    uModel* FUN_006327d8(); // "mpEffectorTargetModel"
+    void FUN_006327e0(uModel* model);
+    uModel* FUN_0071985c() const; // "mpUpVectorTargetModel"
+    void FUN_006327f0(uModel* model);
+    u32 FUN_00719864() const; // "mEffectorTargetJointNo"
+    void FUN_00632800(u32 no);
+    u32 FUN_0071986c() const; // "mUpVectorTargetJointNo"
+    void FUN_00632808(u32 no);
+
     // How many joints are in use, counted from the first.
     u32 count() const {
         u32 num = 0;
@@ -85,12 +127,68 @@ class uCnsIK : public uConstraint {
         return num;
     }
 
-    char unk68[0x58];
-    u32 unkC0; // the number of joints in use, from the first
-    u32 unkC4;
-    char unkC8[0xb8];
+    MtMatrix unk68; // the effector's rotation
+    char unkA8[0x10];
+    cResource* mpCnsIKRes;
+    u32 unkBC;     // "IK Status"
+    s32 mJointNum; // the number of joints in use, from the first
+    s32 mEffNo;    // the last of them
+    char unkC8[0xa4];
+    s32 unk16C; // "Dir"
+    s32 unk170; // "Up"
+    s32 mFitUp;
+    s32 mFitDir;
+    u32 unk17C;
     JointInfo mJointInfo[4];
-    char unkAC0[0x210];
+    bool mEffectorLimitEnable;
+    f32 mEffPitchMin;
+    f32 mEffPitchMax;
+    f32 mEffDistMin;
+    f32 mEffDistMax;
+    f32 mEffRotMin;
+    f32 mEffRotMax;
+    bool mJointLimitEnable;
+    bool mCollisionEnable;
+    f32 mHeelOffset;
+    f32 mHeelHeight;
+    bool unkAE8; // "Fit Heel"
+    bool unkAE9; // "Ground Distance Adapt"
+    f32 unkAEC;  // "Check Upper"
+    f32 unkAF0;  // "Check Lower"
+    u32 unkAF4;
+    MtVector3 unkAF8; // "Ground Normal"
+    f32 mGroundDistance;
+    f32 unkB0C; // "Ground Level"
+    u32 unkB10[2];
+    s32 unkB18; // "Effector Limit Mode"
+    s32 unkB1C; // "Joint Limit Mode"
+    s32 unkB20; // "Collision Mode"
+    s32 unkB24; // "Effector Behavior"
+    s32 unkB28; // "Limit Coordinate"
+    u32 unkB2C;
+    MtVector3 unkB30; // "Limit Coordinate Offset"
+    u32 mEffectorControl;
+    u32 unkB44;
+    MtMatrix mOffsetMat;
+    MtVector3 mTransScale;
+    MtVector3 mCenterPosOffset;
+    s32 mCenterRefJntNo;
+    char unkBAC[0xe4];
+    MtVector3 mEffectorPos;
+    MtVector3 mUpVectorPos;
+    uModel* unkCB0; // "mpEffectorTargetModel"
+    u32 unkCB4;     // "mEffectorTargetJointNo"
+    uModel* unkCB8; // "mpUpVectorTargetModel"
+    u32 unkCBC;     // "mUpVectorTargetJointNo"
+    u32 unkCC0;
+    bool unkCC4; // "Manipulate EffectorPos"
+    bool unkCC5; // "Manipulate EffectorRot"
+    bool unkCC6; // "Manipulate Up Vector"
+    bool mEffectorTargetModelEnable;
+    bool mUpVectorTargetModelEnable;
+    bool mUseScale;
+    u16 unkCCA;
+    u32 unkCCC;
 };
 
 #endif

@@ -3,6 +3,7 @@
 
 #include "engine/cUnit.h"
 
+class cResource;
 class uModel;
 
 class uConstraint : public cUnit {
@@ -21,8 +22,8 @@ class uConstraint : public cUnit {
     virtual void vf54();
     virtual void vf58();
     virtual void vf5C();
-    virtual void vf60();
-    virtual void vf64();
+    virtual void vf60(cResource* res); // probably sets the constraint's resource
+    virtual cResource* vf64();
     virtual uModel* vf68(); // probably the model the constraint acts on
     virtual void vf6C();
     virtual void vf70();

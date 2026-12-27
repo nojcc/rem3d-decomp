@@ -5,6 +5,7 @@
 #include "engine/MtEaseCurve.h"
 #include "engine/MtFloat2.h"
 #include "engine/MtHermiteCurve.h"
+#include "engine/MtMatrix.h"
 #include "engine/MtObject.h"
 #include "engine/MtQuaternion.h"
 #include "engine/MtRect.h"
@@ -181,6 +182,10 @@ class MtProperty {
     }
     MtProperty(MtObject* owner, const char* name, MtAABB* data, u16 attr = 0, u32 count = 0)
         : mName(name), mType(TYPE_AABB), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
+          mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
+    }
+    MtProperty(MtObject* owner, const char* name, MtMatrix* data, u16 attr = 0, u32 count = 0)
+        : mName(name), mType(TYPE_MATRIX), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
           mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
     }
     // The start or end of a group.
