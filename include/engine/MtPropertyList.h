@@ -2,6 +2,7 @@
 #define ENGINE_MT_PROPERTY_LIST_H
 
 #include "engine/MtEaseCurve.h"
+#include "engine/MtHermiteCurve.h"
 #include "engine/MtObject.h"
 #include "engine/MtQuaternion.h"
 #include "engine/MtRect.h"
@@ -46,6 +47,7 @@ class MtProperty {
         TYPE_EASE_CURVE = 0x28,
         TYPE_AABB = 0x2f,
         TYPE_RANGEF = 0x37,
+        TYPE_HERMITE_CURVE = 0x39,
         TYPE_SEPARATOR = 0x46, // past the end of the table; a guess
         TYPE_RESOURCE = 0x80   // plus the kind of resource; a guess
     };
@@ -110,6 +112,10 @@ class MtProperty {
     MtProperty(MtObject* owner, const char* name, f32* data, u16 attr = 0, u32 count = 0)
         : mName(name), mType(TYPE_F32), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0), mSetCount(0),
           mIndex(0), mpNext(0), mpPrev(0) {
+    }
+    MtProperty(MtObject* owner, const char* name, MtHermiteCurve* data, u16 attr = 0, u32 count = 0)
+        : mName(name), mType(TYPE_HERMITE_CURVE), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
+          mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
     }
     MtProperty(MtObject* owner, const char* name, MtString* data, u16 attr = 0, u32 count = 0)
         : mName(name), mType(TYPE_STRING), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),

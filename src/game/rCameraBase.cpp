@@ -1,3 +1,4 @@
+#include "engine/MtPropertyList.h"
 #include "game/rCameraBase.h"
 
 namespace mercs {
@@ -11,6 +12,20 @@ rCameraBase::cInterp::cInterp()
 
 rCameraBase::cInterp::~cInterp() {
 }
+
+#ifdef NON_MATCHING
+// 005b92fc. Only difference: the original's constant table has one more entry before the pointers to members.
+void rCameraBase::cInterp::vf10(MtPropertyList* list) {
+    list->FUN_002234b8(MtProperty(this, "Interp", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | 4));
+    list->FUN_002234b8(MtProperty(this, "mLagInterpGamma", &mLagInterpGamma));
+    list->FUN_002234b8(MtProperty(this, "mLagMainGamma", &mLagMainGamma));
+    list->FUN_002234b8(MtProperty(this, "mLagWaitEpsilon", &mLagWaitEpsilon));
+    list->FUN_002234b8(MtProperty(this, "mLagMoveEpsilon", &mLagMoveEpsilon));
+    list->FUN_002234b8(MtProperty(this, "mInterpSec", &mInterpSec));
+    list->FUN_002234b8(MtProperty(this, "mHermiteCurve", &mHermiteCurve, 0x800));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, MtProperty::ATTR_GROUP));
+}
+#endif
 
 bool rCameraBase::cInterp::vf18(Unk001ddd30& reader) {
     mLagInterpGamma = reader.vf20();
