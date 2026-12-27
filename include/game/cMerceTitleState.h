@@ -1,6 +1,8 @@
 #ifndef GAME_C_MERCE_TITLE_STATE_H
 #define GAME_C_MERCE_TITLE_STATE_H
 
+#include "engine/cResource.h"
+#include "engine/cUnit.h"
 #include "game/cInitFlowStateBase.h"
 
 namespace mercs {
@@ -51,11 +53,11 @@ class cMerceTitleCapcomLogoState : public cFlowStateBase {
     virtual void vf24(cFlowStateManager* manager);
     virtual void vf28(cFlowStateManager* manager);
 
-    MtObject* unk08;
-    MtObject* unk0C;
-    MtObject* unk10;
-    MtObject* unk14;
-    MtObject* unk18;
+    cResource* unk08;
+    cUnit* unk0C;
+    cResource* unk10;
+    cUnit* unk14;
+    cResource* unk18;
     u32 unk1C;
     f32 unk20;
 };
@@ -121,8 +123,8 @@ class cMerceTitleOptionMainState : public cFlowStateBase {
     virtual void vf24(cFlowStateManager* manager);
 
     u32 unk08;
-    MtObject* unk0C;
-    MtObject* unk10;
+    cUnit* unk0C;
+    cUnit* unk10;
 };
 
 class cMerceTitleDummyState : public cFlowStateBase {

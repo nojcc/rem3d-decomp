@@ -146,4 +146,61 @@ void cMerceTitlePressStartState::vf24(cFlowStateManager* manager) {
 }
 #endif
 
+void cMerceTitleCapcomLogoState::vf28(cFlowStateManager* manager) {
+    if (unk10) {
+        unk10->FUN_00697960();
+        unk10 = 0;
+    }
+    if (unk18) {
+        unk18->FUN_00697960();
+        unk18 = 0;
+    }
+    if (unk08) {
+        unk08->FUN_00697960();
+        unk08 = 0;
+    }
+}
+
+// As above: the original tests a copy of the pointer.
+#ifdef NON_MATCHING
+void cMerceTitleCapcomLogoState::vf24(cFlowStateManager* manager) {
+    cFlowStateBase::vf24(manager);
+    if (unk0C) {
+        unk0C->unk04_10 &= ~8;
+        unk0C->vf3C();
+        unk0C = 0;
+    }
+    if (unk14) {
+        unk14->unk04_10 &= ~8;
+        unk14->vf3C();
+        unk14 = 0;
+    }
+    if (unk08) {
+        unk08->FUN_00697960();
+        unk08 = 0;
+    }
+    if (Unk004e9718::getInstance()) {
+        Unk004e9718::getInstance()->FUN_004e9770(2, 0.0f);
+    }
+}
+#endif
+
+cMerceTitleOptionMainState::~cMerceTitleOptionMainState() {
+    if (unk0C) {
+        unk0C->vf3C();
+    }
+    if (unk10) {
+        unk10->vf3C();
+        unk10 = 0;
+    }
+}
+
+void cMerceTitleOptionMainState::vf24(cFlowStateManager* manager) {
+    cFlowStateBase::vf24(manager);
+    if (unk0C) {
+        unk0C->vf3C();
+        unk0C = 0;
+    }
+}
+
 } // namespace mercs
