@@ -43,6 +43,7 @@ vaddr,name,unit
 0084e4ec,extra_blbits,src/zlib/1.2.1/trees
 0084e538,z_errmsg,
 0084eec0,.constdata,src/demo/cFreeCamera
+0084fc60,.constdata,src/demo/cKillCount
 008523e4,.constdata,src/demo/cCameraControlInfo
 00853670,configuration_table,src/zlib/1.2.3/deflate
 00854a8c,crc_table,src/zlib/1.2.3/crc32
@@ -88,6 +89,12 @@ vaddr,name,unit
 008762d4,_ZTVN3app11cFreeCameraE,
 00876550,_ZTVN3app12cScopeCameraE,
 008767c4,_ZTVN3app18cCameraControlInfoE,
+00876c08,_ZTVN3app10cKillCount5cKill3DtiE,
+00876c1c,_ZTVN3app10cKillCount5cKillE,
+00876c44,_ZTVN3app10cKillCount6cCount3DtiE,
+00876c58,_ZTVN3app10cKillCount6cCountE,
+00876c80,_ZTVN3app10cKillCount6cDeath3DtiE,
+00876c94,_ZTVN3app10cKillCount6cDeathE,
 0087801c,_ZTVN3app15cEventCollisionE,
 008780ac,_ZTVN3app15rEventCollision13CollisionList3DtiE,
 008780c0,_ZTVN3app15rEventCollision13CollisionListE,
@@ -104,6 +111,12 @@ vaddr,name,unit
 00896b6c,_ZTVN5mercs11cCameraBaseE,
 00896c4c,_ZTVN5mercs11cFreeCameraE,
 0089720c,_ZTVN5mercs18cCameraControlInfoE,
+00897650,_ZTVN5mercs10cKillCount5cKill3DtiE,
+00897664,_ZTVN5mercs10cKillCount5cKillE,
+0089768c,_ZTVN5mercs10cKillCount6cCount3DtiE,
+008976a0,_ZTVN5mercs10cKillCount6cCountE,
+008976c8,_ZTVN5mercs10cKillCount6cDeath3DtiE,
+008976dc,_ZTVN5mercs10cKillCount6cDeathE,
 00898010,_ZTVN5mercs14rStartPositionE,
 00899154,_ZTVN5mercs15cEventCollisionE,
 008991e4,_ZTVN5mercs15rEventCollision13CollisionList3DtiE,
@@ -139,6 +152,9 @@ vaddr,name,unit
 008de024,_ZN5mercs15rEventCollision13CollisionList3DTIE,
 008de168,_ZN5mercs16rCollisionAdjust13CollisionList3DTIE,
 008e08f8,_ZN5mercs14rStartPosition3DTIE,
+008e0cf4,_ZN5mercs10cKillCount6cCount3DTIE,
+008e0d18,_ZN5mercs10cKillCount6cDeath3DTIE,
+008e0d3c,_ZN5mercs10cKillCount5cKill3DTIE,
 008e4cc4,_ZN7MtArray3DTIE,
 008edca0,DAT_008edca0,
 008ee120,DAT_008ee120,
@@ -183,5 +199,8 @@ vaddr,name,unit
 0092663c,_ZN3app18cArrangeInfoMajini3DTIE,
 0092675c,_ZN3app11cFreeCamera3DTIE,
 009268c0,_ZN3app12cScopeCamera3DTIE,
+0092846c,_ZN3app10cKillCount6cCount3DTIE,
+00928490,_ZN3app10cKillCount6cDeath3DTIE,
+009284b4,_ZN3app10cKillCount5cKill3DTIE,
 0092a630,_ZN3app11cCameraBase3DTIE,
 0092a654,_ZN3app18cCameraControlInfo3DTIE,
