@@ -123,7 +123,7 @@ sScene::~sScene() {
 
 #ifdef NON_MATCHING
 // 00620178. The original keeps the values in other registers and sets the result to 0 earlier; 21 words differ.
-bool sScene::FUN_00620178(Unk00620178* view, u32 group) {
+bool sScene::FUN_00620178(cDraw* view, u32 group) {
     u32 bit = 1 << view->unk1D4_1;
     const Range* range = &mRange[KIND_SHADOW];
     for (u32 i = 0; i < range->mNum; i++) {
@@ -136,17 +136,17 @@ bool sScene::FUN_00620178(Unk00620178* view, u32 group) {
     }
     if (view->unk7F0) {
         view->unk7F0 = 0;
-        view->unk1A0 |= 1;
+        view->mDirty |= 1;
     }
-    if ((view->unk618 & ~0xf) != view->unk10->unk7E0) {
-        view->unk618 = view->unk10->unk7E0;
-        view->unk1A0 |= 1;
+    if ((view->unk618 & ~0xf) != view->unk10[0xfc].unk0) {
+        view->unk618 = view->unk10[0xfc].unk0;
+        view->mDirty |= 1;
     }
     return false;
 }
 
 // 00621020. The original keeps the number of units and the first one's place in each other's registers.
-bool sScene::FUN_00621020(Unk00620178* view) {
+bool sScene::FUN_00621020(cDraw* view) {
     u32 bit = 1 << view->unk1D4_1;
     const Range* range = &mRange[KIND_FILTER];
     for (u32 i = 0; i < range->mNum; i++) {
@@ -159,7 +159,7 @@ bool sScene::FUN_00621020(Unk00620178* view) {
 }
 
 // 006210b0. The original keeps the draw mode's mask and the number of units in other registers.
-void* sScene::FUN_006210b0(Unk00620178* view, bool second) {
+void* sScene::FUN_006210b0(cDraw* view, bool second) {
     u32 bit = 1 << view->unk1D4_1;
     const Range* range = &mRange[KIND_GAS];
     for (u32 i = 0; i < range->mNum; i++) {

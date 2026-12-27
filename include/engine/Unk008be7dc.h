@@ -5,6 +5,8 @@
 
 class Unk008be7dc {
   public:
+    void* FUN_006a26c8(u32 id); // looks an object up by its number; probably
+
     char unk00[0x74];
     u32 unk74; // handed to the textures the scene creates
 };

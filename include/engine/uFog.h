@@ -5,6 +5,7 @@
 #include "engine/MtHermiteCurve.h"
 #include "engine/MtMatrix.h"
 #include "engine/MtVector.h"
+#include "engine/cDraw.h"
 #include "engine/cUnit.h"
 #include "engine/sScene.h"
 
@@ -16,23 +17,6 @@ namespace nDraw {
 class Texture;
 }
 
-// Probably the state of a draw context. Only what a fog sets is known.
-struct Unk006ab550 {
-    u8 unk00[0x1a0];
-    u32 unk1A0; // bit 0: unk1A4 changed
-    const void* unk1A4;
-    u8 unk1A8[0x5c];
-    const void* unk204;
-
-    void set(const void* p) {
-        unk204 = p;
-        if (unk1A4 != p) {
-            unk1A4 = p;
-            unk1A0 |= 1;
-        }
-    }
-};
-
 class uFog : public cUnit {
     MT_CLASS(uFog)
 
@@ -43,7 +27,7 @@ class uFog : public cUnit {
     }
     virtual ~uFog();
     virtual void vf10(MtPropertyList* list);
-    virtual void vf40(Unk006ab550* context) {
+    virtual void vf40(cDraw* context) {
     } // gives the fog to what is drawn
 
     u32 unk30;
@@ -71,7 +55,7 @@ class uColorFog : public uFog {
     virtual ~uColorFog();
     virtual void vf10(MtPropertyList* list);
     virtual void vf24(); // probably moves
-    virtual void vf40(Unk006ab550* context);
+    virtual void vf40(cDraw* context);
 
     u32 getDistanceType() const {
         return mDistanceType;

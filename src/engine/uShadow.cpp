@@ -126,7 +126,7 @@ void uShadow::vf18() {
 }
 
 void uShadow::vf2C(void* context) {
-    if ((static_cast<Unk00620178*>(context)->unk1D4_16 & 1) && !mStandBy) {
+    if ((static_cast<cDraw*>(context)->unk1D4_16 & 1) && !mStandBy) {
         vf44(context);
     }
 }
@@ -134,7 +134,7 @@ void uShadow::vf2C(void* context) {
 void uShadow::vf40(void* context) {
     nDraw::SamplerState* sampler = mpSamplerState;
     sampler->mRefFrame = DAT_008bfd2c + 1;
-    static_cast<Unk00620178*>(context)->unk614 = sampler;
+    static_cast<cDraw*>(context)->unk614 = sampler;
 }
 
 void uShadow::vf48() {
@@ -298,7 +298,7 @@ void uUniformShadow::vf44(void* context) {
 // stores the target before the eye.
 void uSpotShadow::FUN_001dbefc(void* context, u32 arg1) {
     if (mpDepthMap) {
-        const MtVector3& offset = static_cast<Unk00620178*>(context)->unkE0;
+        const MtVector3& offset = static_cast<cDraw*>(context)->unkE0;
         MtMatrix view;
         MtMatrix proj;
         MtVector3 target;
@@ -324,7 +324,7 @@ void uSpotShadow::FUN_001dbefc(void* context, u32 arg1) {
 // them also registers the classes.
 void uPointShadow::FUN_001fa9a8(void* context, u32 arg1) {
     if (mpDepthMap) {
-        const MtVector3& offset = static_cast<Unk00620178*>(context)->unkE0;
+        const MtVector3& offset = static_cast<cDraw*>(context)->unkE0;
         MtVector3 eye(mLightPos.x + offset.x, mLightPos.y + offset.y, mLightPos.z + offset.z);
         MtMatrix proj;
         proj.FUN_0066d114(16.0f, mShadowViewDistance, 1.5707964f, 1.0f);
@@ -448,8 +448,8 @@ void uUniformShadow::FUN_0023e3d8(void* context, MtMatrix* view, MtMatrix* proj)
     f32 width = (mShadowViewSize.x - mShadowViewSize.y) * 1.4142135f;
     f32 nearSize = mShadowViewSize.x;
     f32 farSize = mShadowViewSize.y;
-    MtVector3 dir(static_cast<Unk00620178*>(context)->FUN_0048dd54());
-    MtVector3 pos(static_cast<Unk00620178*>(context)->FUN_0048dd64());
+    MtVector3 dir(static_cast<cDraw*>(context)->FUN_0048dd54());
+    MtVector3 pos(static_cast<cDraw*>(context)->FUN_0048dd64());
     MtVector3 nearOffset(dir.x * nearSize, dir.y * nearSize, dir.z * nearSize);
     MtVector3 farOffset(dir.x * farSize, dir.y * farSize, dir.z * farSize);
     MtVector3 nearPos(pos.x + nearOffset.x, pos.y + nearOffset.y, pos.z + nearOffset.z);

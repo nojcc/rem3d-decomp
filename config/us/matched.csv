@@ -657,7 +657,7 @@ address,name,unit
 00473a8c,_ZN4sPad3PadD0Ev,src/engine/sPad
 00473aec,_ZN4sPad3PadD1Ev,src/engine/sPad
 004742c4,_ZN4uFog3DtiD1Ev,src/engine/uFog
-004742c8,_ZN4uFog4vf40EP11Unk006ab550,src/engine/uFog
+004742c8,_ZN4uFog4vf40EP5cDraw,src/engine/uFog
 004742cc,_ZN4uFogD0Ev,src/engine/uFog
 004743bc,_ZN4uGUI12FUN_004743bcEj,src/engine/uGUI
 00474b68,_ZN4uGUI4vf7CEv,src/engine/uGUI
@@ -686,6 +686,17 @@ address,name,unit
 00488c84,_ZN5cArea4vf2CEv,src/engine/cArea
 00488cf8,_ZN5cAreaD0Ev,src/engine/cArea
 00488d34,_ZN5cAreaD1Ev,src/engine/cArea
+00489920,_ZN5cDraw12FUN_00489920Ev,src/engine/cDraw
+00489930,_ZN5cDraw12FUN_00489930Ev,src/engine/cDraw
+0048993c,_ZN5cDraw12FUN_0048993cEv,src/engine/cDraw
+0048dd54,_ZN5cDraw12FUN_0048dd54Ev,src/engine/cDraw
+0048dd64,_ZN5cDraw12FUN_0048dd64Ev,src/engine/cDraw
+0048df98,_ZN5cDraw12FUN_0048df98Ejj,src/engine/cDraw
+0048e03c,_ZN5cDraw12FUN_0048e03cEv,src/engine/cDraw
+0048f51c,_ZN5cDraw12FUN_0048f51cEv,src/engine/cDraw
+0048f528,_ZN5cDraw12FUN_0048f528Ev,src/engine/cDraw
+0048f538,_ZN5cDraw12FUN_0048f538Ev,src/engine/cDraw
+0048fdf4,_ZN5cDraw12FUN_0048fdf4Ev,src/engine/cDraw
 0049230c,_ZN12sLtPrimitive4vf30Ev,src/engine/sLtPrimitive
 00492364,_ZN12sLtPrimitive4vf54Ev,src/engine/sLtPrimitive
 00492a1c,_ZN5cUnit4vf30EP8MtSphere,src/engine/cUnit
@@ -1328,7 +1339,7 @@ address,name,unit
 006ab504,_ZN9uColorFog6setEndEf,src/engine/uFog
 006ab514,_ZN9uColorFog8setColorERK9MtVector3,src/engine/uFog
 006ab540,_ZN9uColorFog8setStartEf,src/engine/uFog
-006ab550,_ZN9uColorFog4vf40EP11Unk006ab550,src/engine/uFog
+006ab550,_ZN9uColorFog4vf40EP5cDraw,src/engine/uFog
 006abc88,_ZN9uColorFogC1Ev,src/engine/uFog
 006abe2c,_ZN9uColorFogD0Ev,src/engine/uFog
 006abea8,_ZN9uColorFogD1Ev,src/engine/uFog

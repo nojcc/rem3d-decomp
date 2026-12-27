@@ -227,10 +227,10 @@ void uColorFog::vf24() {
 
 #endif
 
-void uColorFog::vf40(Unk006ab550* context) {
+void uColorFog::vf40(cDraw* context) {
     if (mDistanceType) {
-        context->set(&unkE0);
+        context->setUnk204(&unkE0);
     } else {
-        context->set(&DAT_00840058);
+        context->setUnk204(&DAT_00840058);
     }
 }

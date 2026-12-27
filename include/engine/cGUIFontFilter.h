@@ -4,6 +4,7 @@
 #include "engine/MtColor.h"
 #include "engine/MtObject.h"
 #include "engine/ResourceHolder.h"
+#include "engine/cDraw.h"
 #include "engine/nDrawResource.h"
 
 extern const f32 DAT_008e5990[];   // the sine of a full turn in 4096 steps
@@ -33,10 +34,9 @@ class cGUIFontFilter : public MtObject {
         u32 mColor[4];
         u32 unk20[5];
     };
-    struct DrawBuffer;
     struct Context {
         u32 unk00;
-        DrawBuffer* mpBuffer;
+        cDraw* mpBuffer;
         u32 unk08_0 : 8;
         u32 unk08_8 : 12;
         u32 unk08_20 : 4;
@@ -62,75 +62,13 @@ class cGUIFontFilter : public MtObject {
     char unk04[8];
 };
 
-// The parts of a texture and of its handle that drawing reads. The names are ours.
-struct TextureHandle {
-    u32 unk00;
-    u32 mUsed; // probably the last frame that drew with it
-};
+// The parts of a texture that drawing reads. The names are ours.
 struct FontFilterTexture {
     char unk00[0xcc];
     TextureHandle* mpHandle;
     f32 unkD0; // probably the two sizes of a texel
     f32 unkD4;
 };
-
-// As much of the engine's draw buffer as the filters use; the names are ours.
-struct ShaderInfo {
-    char unk00[0x14];
-    u32 mConstantNum; // the low half is the number of words of the constants, probably
-};
-struct ShaderState {
-    char unk00[0x508];
-    const ShaderInfo* mpInfo;
-};
-
-struct cGUIFontFilter::DrawBuffer {
-    char unk00[8];
-    const ShaderState* mpShader;
-    char unk0C[8];
-    u8* mpTop; // of the memory the frame's constants come from
-    u8* mpEnd;
-    char unk1C[0x30];
-    u32 mFlag;
-    char unk50[0x150];
-    u32 mDirty;
-    char unk1A4[0x58c];
-    f32* mpConstants;
-    char unk734[0xd4];
-    TextureHandle* mpTexture;
-
-    void setTexture(TextureHandle* texture) {
-        if (mpTexture != texture) {
-            if (texture) {
-                texture->mUsed = DAT_008bfd2c + 1;
-            }
-            mpTexture = texture;
-            mDirty |= 1;
-        }
-    }
-    // Memory for the constants of the shader that is set.
-    f32* allocConstants();
-    // Probably makes room in the buffer.
-    void FUN_0048993c();
-    // Probably two more functions of the engine's buffers: one finishes what is pending, one sets a state by the hash
-    // of its name.
-    void FUN_0048fdf4();
-    void FUN_0048df98(u32 hash, u32 value);
-    // Probably the function of the engine's buffers that gives memory for a number of items.
-    void* FUN_0048fb9c(s32 num, u32 size);
-};
-
-inline f32* cGUIFontFilter::DrawBuffer::allocConstants() {
-    u32 size = ((mpShader->mpInfo->mConstantNum & 0xffff) * 4 + 15) & ~15;
-    if (mpTop + size > mpEnd) {
-        FUN_0048993c();
-    }
-    u8* top = mpTop;
-    mpConstants = reinterpret_cast<f32*>(top);
-    mpTop = top + size;
-    mDirty |= 1;
-    return reinterpret_cast<f32*>(top);
-}
 
 // An entry of a table of drawing states, indexed by two settings of the context. The names are ours.
 struct FontFilterState {

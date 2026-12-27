@@ -3,43 +3,13 @@
 
 #include "engine/MtSingleton.h"
 #include "engine/MtVector.h"
+#include "engine/cDraw.h"
 #include "engine/cSystem.h"
-#include "engine/MtVector.h"
 #include "engine/cUnit.h"
 
 namespace nDraw {
 class Texture;
 }
-
-// What the searches of the scene are given; its class is unknown. Probably the state of a view being drawn.
-// The names are ours.
-struct Unk00620178 {
-    struct Unk10 {
-        char unk00[0x7e0];
-        u32 unk7E0;
-    };
-
-    // Called by the uniform shadow: probably the direction the view looks in, and where it is.
-    const MtVector3& FUN_0048dd54() const;
-    const MtVector3& FUN_0048dd64() const;
-
-    char unk00[0x10];
-    Unk10* unk10;
-    char unk14[0xcc];
-    MtVector3 unkE0; // added to the positions of the lights of shadows
-    char unkF0[0xb0];
-    u32 unk1A0;
-    char unk1A4[0x30];
-    u32 unk1D4_0 : 1;
-    u32 unk1D4_1 : 5; // probably the number of the view
-    u32 unk1D4_6 : 10;
-    u32 unk1D4_16 : 16; // compared with the units' draw modes
-    char unk1D8[0x43c];
-    void* unk614; // probably the sampler of the shadow map
-    u32 unk618;
-    char unk61C[0x1d4];
-    u32 unk7F0;
-};
 
 // The system that keeps the units of a scene. The members' names are the engine's where it declares them as
 // properties.
@@ -106,9 +76,9 @@ class sScene : public cSystem {
     void FUN_00620258(u32 range);
     void FUN_006212e8(cUnit* unit); // probably adds a unit
     void FUN_0062133c(cUnit* unit); // probably takes the unit out again
-    bool FUN_00620178(Unk00620178* view, u32 group);
-    bool FUN_00621020(Unk00620178* view);
-    void* FUN_006210b0(Unk00620178* view, bool second);
+    bool FUN_00620178(cDraw* view, u32 group);
+    bool FUN_00621020(cDraw* view);
+    void* FUN_006210b0(cDraw* view, bool second);
     static int FUN_00621404(const void* a, const void* b);
     static u32 FUN_0062143c(cUnit* unit); // the key by which the units are sorted
     void FUN_0061f974();                  // probably loads the textures the scene draws with
