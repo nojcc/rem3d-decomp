@@ -283,6 +283,7 @@ address,name,unit
 003f03f4,_ZN3app12cSwitchPartsD0Ev,src/demo/cSwitchParts
 003f0450,_ZN3app12cSwitchPartsD1Ev,src/demo/cSwitchParts
 003f3a68,_ZN3app15cCharaStateBase3DtiD1Ev,src/demo/cCharaStateBase
+00426784,_ZN3app11ClosedState4vf18EPNS_10uCharaBaseEjPKv,src/demo/ClosedState
 0042a5a0,_ZN3app9rLodParam4vf10EP14MtPropertyList,src/demo/rLodParam
 0042a810,_ZN3app9rLodParam6cParam4vf10EP14MtPropertyList,src/demo/rLodParam
 0042aa90,_ZN3app9rLodParam6cParamD0Ev,src/demo/rLodParam

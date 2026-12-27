@@ -297,6 +297,7 @@ vaddr,name,mangled
 003ba788,app::uActionIcon::cIconParam::vf10,_ZN3app11uActionIcon10cIconParam4vf10EP14MtPropertyList
 003baa98,app::uActionIcon::cIconParam::cIconParam,_ZN3app11uActionIcon10cIconParamC1Ev
 003bab0c,app::uActionIcon::cIconParam::~cIconParam,_ZN3app11uActionIcon10cIconParamD0Ev
+003bd220,app::Unk003bd220::FUN_003bd220,_ZN3app11Unk003bd22012FUN_003bd220Eb
 003cd4a4,app::cArrangeListParam::cArrangeList::vf10,_ZN3app17cArrangeListParam12cArrangeList4vf10EP14MtPropertyList
 003cd630,app::cArrangeListParam::cArrangeList::Dti::~Dti,_ZN3app17cArrangeListParam12cArrangeList3DtiD1Ev
 003cd634,app::cArrangeListParam::cArrangeList::~cArrangeList,_ZN3app17cArrangeListParam12cArrangeListD0Ev
@@ -320,6 +321,7 @@ vaddr,name,mangled
 003d87f8,app::cFlowStateManager::~cFlowStateManager,_ZN3app17cFlowStateManagerD1Ev
 003d8870,app::cFlowStateManager::FUN_003d8870,_ZN3app17cFlowStateManager12FUN_003d8870EPKPK5MtDTIj
 003dcc9c,app::cCharaListener::vf1C,_ZN3app14cCharaListener4vf1CEv
+003de218,app::Unk003de218::FUN_003de218,_ZN3app11Unk003de21812FUN_003de218Ev
 003de450,app::rItemParam::vf10,_ZN3app10rItemParam4vf10EP14MtPropertyList
 003debc8,app::rItemParam::ItemParam::vf10,_ZN3app10rItemParam9ItemParam4vf10EP14MtPropertyList
 003deeb4,app::rItemParam::ItemParam::Dti::~Dti,_ZN3app10rItemParam9ItemParam3DtiD1Ev
@@ -340,9 +342,12 @@ vaddr,name,mangled
 003f02f8,app::cSwitchParts::Dti::~Dti,_ZN3app12cSwitchParts3DtiD1Ev
 003f03f4,app::cSwitchParts::~cSwitchParts,_ZN3app12cSwitchPartsD0Ev
 003f0450,app::cSwitchParts::~cSwitchParts,_ZN3app12cSwitchPartsD1Ev
+003f39a4,app::StateBase::FUN_003f39a4,_ZN3app9StateBase12FUN_003f39a4Ej
 003f3a68,app::cCharaStateBase::Dti::~Dti,_ZN3app15cCharaStateBase3DtiD1Ev
 003f3a98,app::cZombieBaseStateBase::cZombieBaseStateBase,_ZN3app20cZombieBaseStateBaseC1Ehj
 00418ca0,app::Unk00418ca0::FUN_00418ca0,_ZN3app11Unk00418ca012FUN_00418ca0Ev
+00426784,app::ClosedState::vf18,_ZN3app11ClosedState4vf18EPNS_10uCharaBaseEjPKv
+00429a68,app::uPlayer::FUN_00429a68,_ZN3app7uPlayer12FUN_00429a68Ev
 0042a5a0,app::rLodParam::vf10,_ZN3app9rLodParam4vf10EP14MtPropertyList
 0042a810,app::rLodParam::cParam::vf10,_ZN3app9rLodParam6cParam4vf10EP14MtPropertyList
 0042aa90,app::rLodParam::cParam::~cParam,_ZN3app9rLodParam6cParamD0Ev
@@ -479,6 +484,7 @@ vaddr,name,mangled
 004547f0,app::Unk004547f0::Unk004547f0,_ZN3app11Unk004547f0C1Ej
 00454800,app::Unk004547f0::Unk004547f0,_ZN3app11Unk004547f0C1Ett
 00455380,app::Unk00455380::Unk00455380,_ZN3app11Unk00455380C1Ev
+00459334,app::Unk00459334::FUN_00459334,_ZN3app11Unk0045933412FUN_00459334Ebf
 0045b2c4,app::cEventCollision::vf10,_ZN3app15cEventCollision4vf10EP14MtPropertyList
 0045b744,app::cEventCollision::FUN_0045b744,_ZN3app15cEventCollision12FUN_0045b744Ev
 0045b758,app::cEventCollision::Dti::~Dti,_ZN3app15cEventCollision3DtiD1Ev
@@ -488,6 +494,7 @@ vaddr,name,mangled
 0045b8f8,app::cEventCollision::cEventCollision,_ZN3app15cEventCollisionC1Ev
 0045b970,app::cEventCollision::~cEventCollision,_ZN3app15cEventCollisionD0Ev
 0045b99c,app::cEventCollision::~cEventCollision,_ZN3app15cEventCollisionD1Ev
+0045d9b4,app::Unk0045d9b4::FUN_0045d9b4,_ZN3app11Unk0045d9b412FUN_0045d9b4Eb
 0045db28,app::rEventCollision::CollisionList::vf10,_ZN3app15rEventCollision13CollisionList4vf10EP14MtPropertyList
 0045e1dc,app::rEventCollision::CollisionList::Dti::~Dti,_ZN3app15rEventCollision13CollisionList3DtiD1Ev
 0045e210,app::rEventCollision::CollisionList::CollisionList,_ZN3app15rEventCollision13CollisionListC1Ev
@@ -500,6 +507,7 @@ vaddr,name,mangled
 0045f4bc,app::rCollisionAdjust::CollisionList::~CollisionList,_ZN3app16rCollisionAdjust13CollisionListD0Ev
 0045f4e4,app::rCollisionAdjust::vf10,_ZN3app16rCollisionAdjust4vf10EP14MtPropertyList
 0045fd14,app::rCollisionAdjust::Dti::~Dti,_ZN3app16rCollisionAdjust3DtiD1Ev
+00461768,app::Unk008be7b0::FUN_00461768,_ZN3app11Unk008be7b012FUN_00461768EPNS_7uPlayerEj
 004662dc,app::Unk004662dc::Unk004662dc,_ZN3app11Unk004662dcC1Ev
 00466304,app::Unk004662dc::~Unk004662dc,_ZN3app11Unk004662dcD1Ev
 00469b00,cGUIObject::Unk64::FUN_00469b00,_ZN10cGUIObject5Unk6412FUN_00469b00Ebff

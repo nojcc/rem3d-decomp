@@ -5,6 +5,10 @@
 
 namespace app {
 
+class Unk00459334;
+class Unk0045d9b4;
+class Unk003de218;
+
 // The base of the characters.
 class uCharaBase : public uGameModel {
     MT_CLASS(uCharaBase)
@@ -28,7 +32,13 @@ class uCharaBase : public uGameModel {
     virtual void vfB4();
     virtual void vfB8();
 
-    char unkCA0[0x90];
+    char unkCA0[0x54];
+    Unk00459334* unkCF4;
+    char unkCF8[8];
+    Unk0045d9b4* unkD00;
+    char unkD04[0x10];
+    Unk003de218* unkD14;
+    char unkD18[0x18];
 };
 
 } // namespace app
