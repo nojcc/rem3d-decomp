@@ -2,6 +2,7 @@
 #include "engine/MtSphere.h"
 #include "engine/cGUIFontFilter.h"
 #include "engine/sEffect.h"
+#include "engine/sLtPrimitive.h"
 #include "engine/sMain.h"
 #include "engine/uEffect2D.h"
 
@@ -502,6 +503,32 @@ const char* uEffect2D::getName() {
     return path + start;
 }
 
+#ifdef NON_MATCHING
+// The original calls FUN_006aebec in both places; here the compiler inlines it, so the function is longer.
+void uEffect2D::vf48() {
+    if (!mpParent) {
+        return;
+    }
+    u32 state = mpParent->getBeFlag();
+    if (state == 2 || state == 1) {
+        if (mParentNo < 0) {
+            unkB0 = mpParent->unkB0;
+        } else {
+            unkB0 = mpParent->vf4C(mParentNo);
+        }
+        mPos = MtVector3(unkB0.v[3].x, unkB0.v[3].y, unkB0.v[3].z);
+        if (!vf64() && FUN_006aebec()) {
+            mFlags |= 0x20;
+        }
+    } else {
+        vf50(0);
+        if (FUN_006aebec()) {
+            mFlags |= 0x20;
+        }
+    }
+}
+#endif
+
 bool uEffect2D::FUN_006aebec() {
     switch (mEndType) {
         case 0:
@@ -570,4 +597,60 @@ u32 uEffect2D::FUN_00720810() const {
 
 u32 uEffect2D::FUN_00720a38() const {
     return mTimer;
+}
+
+void uEffect2D::vf2C(void* context) {
+    if (!mpEffect2D || vf54()) {
+        return;
+    }
+    if (unk138_29) {
+        if (vf7C(static_cast<cDraw*>(context))) {
+            FUN_006ac038(static_cast<cDraw*>(context));
+        }
+        return;
+    }
+    s32 alpha = FUN_00720874(static_cast<cDraw*>(context));
+    if (!alpha) {
+        return;
+    }
+    void* primitives = sLtPrimitive::getInstance()->FUN_001f7714(static_cast<cDraw*>(context), unkF2, this);
+    void* buffer = 0;
+    if (unk108) {
+        buffer = sEffect::getInstance()->FUN_0065e38c(static_cast<cDraw*>(context)->unk48, unk108);
+    }
+    for (u32 i = 0; i < mGeneratorNum; i++) {
+        mpGenerator[i].FUN_00310d78(static_cast<cDraw*>(context), primitives, alpha, 0, buffer);
+    }
+}
+
+bool uEffect2D::vf7C(cDraw* context) const {
+    if (context->unk1D4_16 & 1) {
+        return true;
+    }
+    return false;
+}
+
+s32 uEffect2D::FUN_00720874(cDraw* context) const {
+    const rEffect2D::Header* data = mpEffect2D->mpData;
+    f32 rate = mAlphaRate;
+    if (data->flags & 0x10000) {
+        const MtVector4& camera = static_cast<const MtMatrix*>(context->FUN_0048f538())->v[3];
+        f32 dist = (MtVector3(camera.x, camera.y, camera.z) - mPos).length();
+        if (data->unk30 >= dist || !(data->unk3C > dist)) {
+            rate = 0.0f;
+        } else if (data->unk34 > dist) {
+            if (data->flags & 0x4000000) {
+                rate = 0.0f;
+            } else {
+                rate *= (dist - data->unk30) / (data->unk34 - data->unk30);
+            }
+        } else if (!(data->unk38 >= dist)) {
+            if (data->flags & 0x8000000) {
+                rate = 0.0f;
+            } else {
+                rate *= 1.0f - (dist - data->unk38) / (data->unk3C - data->unk38);
+            }
+        }
+    }
+    return static_cast<s32>(rate * 256.0f);
 }

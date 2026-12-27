@@ -12,7 +12,11 @@
 // The system of the effects. The members' names are the engine's where it declares them as properties.
 class sEffect : public cSystem {
     MT_CLASS(sEffect)
-    MT_SINGLETON(sEffect)
+  public:
+    static sEffect* mpInstance; // the only one; unlike most such pointers, not volatile
+    static sEffect* getInstance() {
+        return mpInstance;
+    }
 
     // A level of detail's distances: it fades from the first to the second. The names are ours.
     struct LodRange {
@@ -126,7 +130,8 @@ class sEffect : public cSystem {
     virtual void vf60() {
     } // removed from every vtable in the image
 
-    void FUN_0065e3b8(u32 num); // the number of culling distances cannot be changed
+    void* FUN_0065e38c(u32 no, u32 size); // one of the temporary buffers, if size fits
+    void FUN_0065e3b8(u32 num);           // the number of culling distances cannot be changed
     void setForceDir(const MtVector3& dir);
     void setForceVec(const MtVector3& vec);
     u32 FUN_0065e494(bool own); // a random number, from this system's generator if own

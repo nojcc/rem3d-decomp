@@ -14,6 +14,11 @@ class rEffect2D : public cResource {
         u32 unk08[5];
         u16 unk1C;
         u16 drawView;
+        char unk20[0x10];
+        f32 unk30; // where the fading in by distance starts and ends, then the fading out; probably
+        f32 unk34;
+        f32 unk38;
+        f32 unk3C;
     };
 
     f32 mBaseFps; // the name is after the unit's property

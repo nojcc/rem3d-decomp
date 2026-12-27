@@ -544,6 +544,7 @@ vaddr,name,mangled
 0030399c,cGUIInstAnimVariable::~cGUIInstAnimVariable,_ZN20cGUIInstAnimVariableD0Ev
 00303a50,uEffect2D::Generator::FUN_00303a50,_ZN9uEffect2D9Generator12FUN_00303a50Ev
 003055d0,uEffect2D::Generator::FUN_003055d0,_ZN9uEffect2D9Generator12FUN_003055d0Ev
+00310d78,uEffect2D::Generator::FUN_00310d78,_ZN9uEffect2D9Generator12FUN_00310d78EP5cDrawPvijS3_
 00311304,uEffect2D::Generator::FUN_00311304,_ZN9uEffect2D9Generator12FUN_00311304Ev
 00312fcc,cGUIFontFilterShading::vf10,_ZN21cGUIFontFilterShading4vf10EP14MtPropertyList
 00312fd8,cGUIFontFilterShading::vf18,_ZN21cGUIFontFilterShading4vf18EP14MtPropertyList
@@ -1529,6 +1530,7 @@ vaddr,name,mangled
 0064efec,cSystem::~cSystem,_ZN7cSystemD0Ev
 0064f028,cSystem::operator delete,_ZN7cSystemdlEPv
 0064f050,cSystem::operator new,_ZN7cSystemnwEjj
+0065e38c,sEffect::FUN_0065e38c,_ZN7sEffect12FUN_0065e38cEjj
 0065e3b8,sEffect::FUN_0065e3b8,_ZN7sEffect12FUN_0065e3b8Ej
 0065e3bc,sEffect::setForceDir,_ZN7sEffect11setForceDirERK9MtVector3
 0065e410,sEffect::setForceVec,_ZN7sEffect11setForceVecERK9MtVector3
@@ -1724,6 +1726,7 @@ vaddr,name,mangled
 006abf48,uEffect2D::FUN_006abf48,_ZN9uEffect2D12FUN_006abf48Ev
 006abf50,uEffect2D::FUN_006abf50,_ZN9uEffect2D12FUN_006abf50Ej
 006abf54,uEffect2D::FUN_006abf54,_ZN9uEffect2D12FUN_006abf54EP9rEffect2D
+006ac038,uEffect2D::FUN_006ac038,_ZN9uEffect2D12FUN_006ac038EP5cDraw
 006ac7c8,uEffect2D::FUN_006ac7c8,_ZN9uEffect2D12FUN_006ac7c8Eb
 006ac7e0,uEffect2D::FUN_006ac7e0,_ZN9uEffect2D12FUN_006ac7e0Ej
 006ac804,uEffect2D::FUN_006ac804,_ZN9uEffect2D12FUN_006ac804Ej
@@ -2462,11 +2465,12 @@ vaddr,name,mangled
 00720804,uEffect2D::FUN_00720804,_ZNK9uEffect2D12FUN_00720804Ev
 00720810,uEffect2D::FUN_00720810,_ZNK9uEffect2D12FUN_00720810Ev
 00720818,uEffect2D::vf5C,_ZNK9uEffect2D4vf5CEv
-00720828,uEffect2D::vf7C,_ZNK9uEffect2D4vf7CEv
+00720828,uEffect2D::vf7C,_ZNK9uEffect2D4vf7CEP5cDraw
 00720838,uEffect2D::FUN_00720838,_ZNK9uEffect2D12FUN_00720838Ev
 00720844,uEffect2D::FUN_00720844,_ZNK9uEffect2D12FUN_00720844Ej
 0072085c,uEffect2D::FUN_0072085c,_ZNK9uEffect2D12FUN_0072085cEv
 0072086c,uEffect2D::FUN_0072086c,_ZNK9uEffect2D12FUN_0072086cEv
+00720874,uEffect2D::FUN_00720874,_ZNK9uEffect2D12FUN_00720874EP5cDraw
 00720988,uEffect2D::FUN_00720988,_ZNK9uEffect2D12FUN_00720988Ev
 00720998,uEffect2D::FUN_00720998,_ZNK9uEffect2D12FUN_00720998Ev
 007209a0,uEffect2D::FUN_007209a0,_ZNK9uEffect2D12FUN_007209a0Ev

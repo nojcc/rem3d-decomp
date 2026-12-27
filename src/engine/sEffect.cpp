@@ -32,6 +32,13 @@ sEffect::~sEffect() {
     }
 }
 
+void* sEffect::FUN_0065e38c(u32 no, u32 size) {
+    if (mpTempBuff && size && mTempBuffSize >= size) {
+        return static_cast<u8*>(mpTempBuff) + mTempBuffSize * no;
+    }
+    return 0;
+}
+
 void sEffect::FUN_0065e3b8(u32 num) {
 }
 

@@ -1254,6 +1254,7 @@ address,name,unit
 0064efec,_ZN7cSystemD0Ev,src/engine/cSystem
 0064f028,_ZN7cSystemdlEPv,src/engine/cSystem
 0064f050,_ZN7cSystemnwEjj,src/engine/cSystem
+0065e38c,_ZN7sEffect12FUN_0065e38cEjj,src/engine/sEffect
 0065e3b8,_ZN7sEffect12FUN_0065e3b8Ej,src/engine/sEffect
 0065e3bc,_ZN7sEffect11setForceDirERK9MtVector3,src/engine/sEffect
 0065e410,_ZN7sEffect11setForceVecERK9MtVector3,src/engine/sEffect
@@ -1448,6 +1449,7 @@ address,name,unit
 006ae7a0,_ZN9uEffect2D12FUN_006ae7a0Ej,src/engine/uEffect2D
 006ae7d4,_ZN9uEffect2D12FUN_006ae7d4Eb,src/engine/uEffect2D
 006ae7ec,_ZN9uEffect2D4vf70Ev,src/engine/uEffect2D
+006ae8c0,_ZN9uEffect2D4vf2CEPv,src/engine/uEffect2D
 006ae9ec,_ZN9uEffect2D4vf20Ev,src/engine/uEffect2D
 006aeb04,_ZN9uEffect2D3DtiD1Ev,src/engine/uEffect2D
 006aeb08,_ZN9uEffect2D4vf18Ev,src/engine/uEffect2D
@@ -2142,10 +2144,12 @@ address,name,unit
 00720804,_ZNK9uEffect2D12FUN_00720804Ev,src/engine/uEffect2D
 00720810,_ZNK9uEffect2D12FUN_00720810Ev,src/engine/uEffect2D
 00720818,_ZNK9uEffect2D4vf5CEv,src/engine/uEffect2D
+00720828,_ZNK9uEffect2D4vf7CEP5cDraw,src/engine/uEffect2D
 00720838,_ZNK9uEffect2D12FUN_00720838Ev,src/engine/uEffect2D
 00720844,_ZNK9uEffect2D12FUN_00720844Ej,src/engine/uEffect2D
 0072085c,_ZNK9uEffect2D12FUN_0072085cEv,src/engine/uEffect2D
 0072086c,_ZNK9uEffect2D12FUN_0072086cEv,src/engine/uEffect2D
+00720874,_ZNK9uEffect2D12FUN_00720874EP5cDraw,src/engine/uEffect2D
 00720988,_ZNK9uEffect2D12FUN_00720988Ev,src/engine/uEffect2D
 00720998,_ZNK9uEffect2D12FUN_00720998Ev,src/engine/uEffect2D
 007209a0,_ZNK9uEffect2D12FUN_007209a0Ev,src/engine/uEffect2D

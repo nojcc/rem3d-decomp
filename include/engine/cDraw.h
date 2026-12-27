@@ -102,7 +102,8 @@ class cDraw : public MtObject {
     char unk1C[0x18];
     Command* unk34;
     u32 unk38; // the number of commands
-    char unk3C[0x10];
+    char unk3C[0xc];
+    u32 unk48; // probably the number of the thread that draws
     u32 mFlag;
     char unk50[0x90];
     MtVector3 unkE0; // added to positions in the world

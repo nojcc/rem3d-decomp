@@ -3,11 +3,10 @@
 
 #include "engine/MtColor.h"
 #include "engine/MtFloat2.h"
+#include "engine/cDraw.h"
 #include "engine/nDrawResource.h"
 #include "engine/rEffect2D.h"
 #include "engine/uCoord.h"
-
-// Probably what the sizes of one kind of particle's vertices are picked from.
 
 // The parameters of a particle that FUN_006ae6a8 reads; which field depends on the particle's type.
 struct Unk006ae6a8 {
@@ -26,8 +25,6 @@ struct Unk006ae6a8 {
     Info unk170;
 };
 
-// Probably three more of the sizes of a particle's vertex data.
-
 // A unit that plays a flat effect. The members' names are the engine's where it declares them as properties.
 class uEffect2D : public uCoord {
     MT_CLASS(uEffect2D)
@@ -38,6 +35,8 @@ class uEffect2D : public uCoord {
         void FUN_00303a50();
         void FUN_003055d0();
         void FUN_00311304();
+        // Probably draws; the arguments are the context, its primitives, the alpha, zero and a temporary buffer.
+        void FUN_00310d78(cDraw* context, void* primitives, s32 alpha, u32 arg, void* buffer);
 
         char unk00[0x8c];
         u32 unk8C_0 : 31;
@@ -78,9 +77,9 @@ class uEffect2D : public uCoord {
     virtual void vf6C(); // lets the generators go
     virtual void vf70() {
     }
-    virtual void vf74();       // arguments not known
-    virtual void vf78();       // arguments not known
-    virtual void vf7C() const; // arguments not known
+    virtual void vf74();                     // arguments not known
+    virtual void vf78();                     // arguments not known
+    virtual bool vf7C(cDraw* context) const; // probably whether it is drawn the other way
 
     rEffect2D* FUN_006abf48();
     void FUN_006abf54(rEffect2D* effect);
@@ -107,6 +106,8 @@ class uEffect2D : public uCoord {
     void FUN_006aed18();
     void FUN_006aeb0c();
     void FUN_006ac844();
+    void FUN_006ac038(cDraw* context);      // probably draws to a texture first
+    s32 FUN_00720874(cDraw* context) const; // the alpha, faded by the distance to the camera
     static u32 FUN_006ae6a8(u32 type, const Unk006ae6a8* param);
     static u32 FUN_006ae768(u32 type);
     static u32 FUN_006ae7a0(u32 type);
