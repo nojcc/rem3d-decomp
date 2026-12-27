@@ -15,6 +15,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import repo_files  # noqa: E402
 
 C_SUFFIXES = (".c", ".cpp", ".h", ".hpp")
+# Sources of other projects, kept as they are; two versions of one repeat every name.
+THIRD_PARTY = ("src/zlib",)
 KEYWORDS = {"struct", "class", "union", "enum"}
 # The fixed-width types' two spellings are one type.
 SAME = {
@@ -165,8 +167,14 @@ def duplicates(paths, root):
     ]
 
 
+def sources(root):
+    """The project's own C and C++ files."""
+    excluded = [":(exclude)%s" % d for d in THIRD_PARTY]
+    return [p for p in repo_files.files("src", "include", *excluded, root=root) if p.endswith(C_SUFFIXES)]
+
+
 def main():
-    problems = duplicates([p for p in repo_files.files("src", "include") if p.endswith(C_SUFFIXES)], repo_files.ROOT)
+    problems = duplicates(sources(repo_files.ROOT), repo_files.ROOT)
     if problems:
         print("\n".join(problems))
         print("Define a type once, in the header that owns it; declare a function or global once, in a header.")

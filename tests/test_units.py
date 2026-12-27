@@ -2,6 +2,7 @@
 
 import json
 import struct
+import subprocess
 
 import armlink
 import duplicate_types
@@ -146,6 +147,14 @@ def test_registration_parent_and_completeness(tmp_path):
     assert len(found) == 1 and "derives from cRoot of the engine; registered cOuter of the engine" in found[0]
     bare = DECLARED.replace("class cRoot { MT_CLASS(cRoot) };", "class cRoot {};")
     assert "declared without MT_CLASS" in registration_problems(tmp_path, bare)[0]
+
+
+def test_duplicate_types_leaves_out_third_party(tmp_path):
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+    for rel in ("src/game/a.h", "src/zlib/1.2.1/zlib.h", "src/zlib/1.2.3/zlib.h"):
+        (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / rel).write_text("struct A { int x; };\n")
+    assert duplicate_types.sources(str(tmp_path)) == ["src/game/a.h"]
 
 
 def test_game_data():

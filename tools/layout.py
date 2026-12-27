@@ -241,6 +241,7 @@ class Layout:
         self._resolve()
         if original is not None:
             self._check_vtables(original)
+        self._check_unused()
         self._check_overlaps()
 
     def _resolve(self):
@@ -274,8 +275,10 @@ class Layout:
                             "%s refers to %s, which has no address (%s +0x%x)"
                             % (section.label, y["name"] or target.name, obj.unit.name, offset)
                         )
+        libraries = self.project.config["libraries"]
         for s in self.sections:
-            unused = s.comdat or s.context or s in referenced or self._other_destructor_placed(s)
+            listed = s.label in libraries[s.obj.unit.library].get("unused", ())
+            unused = listed or s.comdat or s.context or s in referenced or self._other_destructor_placed(s)
             if s.kind == "code" and s.address is None and not unused:
                 raise BuildError(
                     "%s: %s has no address and nothing calls it: add it to symbols/functions.csv"
@@ -305,6 +308,19 @@ class Layout:
                         "%s: %s +0x%x is %s (%08x); the original has %08x"
                         % (obj.unit.name, section.label, offset, y["name"], address, slot)
                     )
+
+    def _check_unused(self):
+        """A library's "unused" names are functions of its sources that the original linker removed: each is still
+        defined and has no address. References to them from placed code fail as any other without an address."""
+        for library, settings in self.project.config["libraries"].items():
+            functions = {s.label: s for s in self.sections if s.kind == "code" and s.obj.unit.library == library}
+            if not functions:  # none of its sources is here
+                continue
+            for name in settings.get("unused", ()):
+                if name not in functions:
+                    raise BuildError("%s: %s is listed as unused but no source defines it" % (library, name))
+                if functions[name].address is not None:
+                    raise BuildError("%s: %s is listed as unused but has an address" % (library, name))
 
     def _other_destructor_placed(self, section):
         """Whether section is a destructor that armcc emitted beside the placed one (D0 beside D1, or D1 beside D0):

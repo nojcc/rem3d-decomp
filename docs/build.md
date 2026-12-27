@@ -54,7 +54,8 @@ GNU ld links the objects. Two things the original linker did are applied afterwa
   `bx lr` is `mov r0, r0`.
 
 A compiled function without an address is left out if it is unused: an inline copy, a destructor whose other
-variant is placed, or a one-instruction function that only placed `bl`s call.
+variant is placed, or a one-instruction function that only placed `bl`s call. A third-party library also has
+functions that the original linker removed; its `unused` list in `libraries.json` names them.
 
 One copy of each COMDAT group is kept, the first in path order.
 

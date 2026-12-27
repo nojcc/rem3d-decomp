@@ -284,6 +284,27 @@ def test_vtable_slots(game, compile_module):
 
 
 @needs_compiler
+def test_unused(game, compile_module):
+    config = game.root / "config" / "us" / "libraries.json"
+    game.edit("src/game/second.cpp", "int again() {", "int dropped() {\n    return 9;\n}\nint again() {")
+    with pytest.raises(BuildError, match="_Z7droppedv has no address and nothing calls it"):
+        game.run(compile_module)
+    for names, message in (
+        (["_Z7droppedv"], None),
+        (["_Z7droppedv", "_Z6calleri"], "_Z6calleri is listed as unused but has an address"),
+        (["_Z7droppedv", "_Z4gonev"], "_Z4gonev is listed as unused but no source defines it"),
+    ):
+        data = json.loads(config.read_text())
+        data["libraries"]["game"]["unused"] = names
+        config.write_text(json.dumps(data))
+        if message:
+            with pytest.raises(BuildError, match=message):
+                game.run(compile_module)
+        else:
+            assert game.run(compile_module).read_bytes() == game.original
+
+
+@needs_compiler
 def test_class_sizes(game):
     (game.root / "include").mkdir(exist_ok=True)
     (game.root / "include" / "sized.h").write_text("namespace app {\nclass cSized { char unk00[0x24]; };\n}\n")
