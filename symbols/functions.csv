@@ -301,6 +301,9 @@ vaddr,name,mangled
 003efa30,app::cNeckControl::cNeckControl,_ZN3app12cNeckControlC1Ev
 003efb98,app::cNeckControl::~cNeckControl,_ZN3app12cNeckControlD0Ev
 003efc08,app::cNeckControl::~cNeckControl,_ZN3app12cNeckControlD1Ev
+003f02f8,app::cSwitchParts::Dti::~Dti,_ZN3app12cSwitchParts3DtiD1Ev
+003f03f4,app::cSwitchParts::~cSwitchParts,_ZN3app12cSwitchPartsD0Ev
+003f0450,app::cSwitchParts::~cSwitchParts,_ZN3app12cSwitchPartsD1Ev
 003f3a68,app::cCharaStateBase::Dti::~Dti,_ZN3app15cCharaStateBase3DtiD1Ev
 003f3a98,app::cZombieBaseStateBase::cZombieBaseStateBase,_ZN3app20cZombieBaseStateBaseC1Ehj
 00418ca0,app::Unk00418ca0::FUN_00418ca0,_ZN3app11Unk00418ca012FUN_00418ca0Ev
@@ -579,6 +582,9 @@ vaddr,name,mangled
 005017a8,mercs::cNeckControl::cNeckControl,_ZN5mercs12cNeckControlC1Ev
 00501910,mercs::cNeckControl::~cNeckControl,_ZN5mercs12cNeckControlD0Ev
 00501980,mercs::cNeckControl::~cNeckControl,_ZN5mercs12cNeckControlD1Ev
+00502140,mercs::cSwitchParts::Dti::~Dti,_ZN5mercs12cSwitchParts3DtiD1Ev
+0050223c,mercs::cSwitchParts::~cSwitchParts,_ZN5mercs12cSwitchPartsD0Ev
+00502298,mercs::cSwitchParts::~cSwitchParts,_ZN5mercs12cSwitchPartsD1Ev
 0050c924,mercs::cCharaStateBase::Dti::~Dti,_ZN5mercs15cCharaStateBase3DtiD1Ev
 0050c954,mercs::cMajiniStateBase::cMajiniStateBase,_ZN5mercs16cMajiniStateBaseC1Ehj
 0054d580,mercs::cMerceBuiKichwaStateAtkCatch::~cMerceBuiKichwaStateAtkCatch,_ZN5mercs28cMerceBuiKichwaStateAtkCatchD0Ev
@@ -1010,6 +1016,7 @@ vaddr,name,mangled
 006e41bc,app::cNeckControl::NeckControlInfo::Dti::newInstance,_ZNK3app12cNeckControl15NeckControlInfo3Dti11newInstanceEv
 006e4208,app::cNeckControl::Dti::newInstance,_ZNK3app12cNeckControl3Dti11newInstanceEv
 006e4248,app::cNeckControl::getDTI,_ZNK3app12cNeckControl6getDTIEv
+006e42e8,app::cSwitchParts::getDTI,_ZNK3app12cSwitchParts6getDTIEv
 006e6130,app::cZombieBaseStateTest::Dti::newInstance,_ZNK3app20cZombieBaseStateTest3Dti11newInstanceEv
 006e6b24,app::cZombieBaseStateDeadHeadB::Dti::newInstance,_ZNK3app25cZombieBaseStateDeadHeadB3Dti11newInstanceEv
 006eb2fc,app::rLodParam::cParam::Dti::newInstance,_ZNK3app9rLodParam6cParam3Dti11newInstanceEv
@@ -1119,6 +1126,7 @@ vaddr,name,mangled
 006fd9b0,mercs::cNeckControl::NeckControlInfo::Dti::newInstance,_ZNK5mercs12cNeckControl15NeckControlInfo3Dti11newInstanceEv
 006fd9fc,mercs::cNeckControl::Dti::newInstance,_ZNK5mercs12cNeckControl3Dti11newInstanceEv
 006fda3c,mercs::cNeckControl::getDTI,_ZNK5mercs12cNeckControl6getDTIEv
+006fdadc,mercs::cSwitchParts::getDTI,_ZNK5mercs12cSwitchParts6getDTIEv
 0070a604,mercs::uCnsRotate::Dti::newInstance,_ZNK5mercs10uCnsRotate3Dti11newInstanceEv
 0070fdbc,mercs::cMajiniStateWindowClimbOver2F::Dti::newInstance,_ZNK5mercs29cMajiniStateWindowClimbOver2F3Dti11newInstanceEv
 007109e0,mercs::rLodParam::cParam::Dti::newInstance,_ZNK5mercs9rLodParam6cParam3Dti11newInstanceEv

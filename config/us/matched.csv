@@ -257,6 +257,8 @@ address,name,unit
 003efa30,_ZN3app12cNeckControlC1Ev,src/demo/cNeckControl
 003efb98,_ZN3app12cNeckControlD0Ev,src/demo/cNeckControl
 003efc08,_ZN3app12cNeckControlD1Ev,src/demo/cNeckControl
+003f03f4,_ZN3app12cSwitchPartsD0Ev,src/demo/cSwitchParts
+003f0450,_ZN3app12cSwitchPartsD1Ev,src/demo/cSwitchParts
 003f3a68,_ZN3app15cCharaStateBase3DtiD1Ev,src/demo/cCharaStateBase
 0042a5a0,_ZN3app9rLodParam4vf10EP14MtPropertyList,src/demo/rLodParam
 0042a810,_ZN3app9rLodParam6cParam4vf10EP14MtPropertyList,src/demo/rLodParam
@@ -534,6 +536,8 @@ address,name,unit
 005017a8,_ZN5mercs12cNeckControlC1Ev,src/game/cNeckControl
 00501910,_ZN5mercs12cNeckControlD0Ev,src/game/cNeckControl
 00501980,_ZN5mercs12cNeckControlD1Ev,src/game/cNeckControl
+0050223c,_ZN5mercs12cSwitchPartsD0Ev,src/game/cSwitchParts
+00502298,_ZN5mercs12cSwitchPartsD1Ev,src/game/cSwitchParts
 0050c924,_ZN5mercs15cCharaStateBase3DtiD1Ev,src/game/cCharaStateBase
 0054d580,_ZN5mercs28cMerceBuiKichwaStateAtkCatchD0Ev,src/game/cMerceBuiKichwaStateAtkCatch
 005a775c,_ZN5mercs9rLodParam4vf10EP14MtPropertyList,src/game/rLodParam
@@ -931,6 +935,7 @@ address,name,unit
 006e4208,_ZNK3app12cNeckControl3Dti11newInstanceEv,src/demo/cNeckControl
 006e4248,_ZNK3app12cNeckControl6getDTIEv,src/demo/cNeckControl
 006e4254,_ZNK3app12cNeckControl12FUN_006e4254Ei,src/demo/cNeckControl
+006e42e8,_ZNK3app12cSwitchParts6getDTIEv,src/demo/cSwitchParts
 006e6130,_ZNK3app20cZombieBaseStateTest3Dti11newInstanceEv,src/demo/cZombieBaseStateTest
 006e6b24,_ZNK3app25cZombieBaseStateDeadHeadB3Dti11newInstanceEv,src/demo/cZombieBaseStateDead
 006eb2fc,_ZNK3app9rLodParam6cParam3Dti11newInstanceEv,src/demo/rLodParam
@@ -1060,6 +1065,7 @@ address,name,unit
 006fd9fc,_ZNK5mercs12cNeckControl3Dti11newInstanceEv,src/game/cNeckControl
 006fda3c,_ZNK5mercs12cNeckControl6getDTIEv,src/game/cNeckControl
 006fda48,_ZNK5mercs12cNeckControl12FUN_006fda48Ei,src/game/cNeckControl
+006fdadc,_ZNK5mercs12cSwitchParts6getDTIEv,src/game/cSwitchParts
 0070a604,_ZNK5mercs10uCnsRotate3Dti11newInstanceEv,src/game/uCnsRotate
 0070fdbc,_ZNK5mercs29cMajiniStateWindowClimbOver2F3Dti11newInstanceEv,src/game/cMajiniStateWindowClimbOver2F
 007109e0,_ZNK5mercs9rLodParam6cParam3Dti11newInstanceEv,src/game/rLodParam
