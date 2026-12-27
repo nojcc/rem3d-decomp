@@ -569,6 +569,7 @@ address,name,unit
 005a9044,_ZN5mercs11rSkillParam4vf10EP14MtPropertyList,src/game/rSkillParam
 005a9228,_ZN5mercs11rSkillParam3DtiD1Ev,src/game/rSkillParam
 005a922c,_ZN5mercs11rSkillParam4vf3CEv,src/game/rSkillParam
+005a93b4,_ZN5mercs11rSkillParam12FUN_005a93b4Ej,src/game/rSkillParam
 005a9480,_ZN5mercs11rSkillParamD0Ev,src/game/rSkillParam
 005a94ac,_ZN5mercs11rSkillParamD1Ev,src/game/rSkillParam
 005a98a0,_ZN5mercs12cSkillEffect3DtiD1Ev,src/game/rSkillParam

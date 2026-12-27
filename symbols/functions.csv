@@ -632,6 +632,7 @@ vaddr,name,mangled
 005a9228,mercs::rSkillParam::Dti::~Dti,_ZN5mercs11rSkillParam3DtiD1Ev
 005a922c,mercs::rSkillParam::vf3C,_ZN5mercs11rSkillParam4vf3CEv
 005a92a8,mercs::rSkillParam::vf24,_ZN5mercs11rSkillParam4vf24Ev
+005a93b4,mercs::rSkillParam::FUN_005a93b4,_ZN5mercs11rSkillParam12FUN_005a93b4Ej
 005a9480,mercs::rSkillParam::~rSkillParam,_ZN5mercs11rSkillParamD0Ev
 005a94ac,mercs::rSkillParam::~rSkillParam,_ZN5mercs11rSkillParamD1Ev
 005a98a0,mercs::cSkillEffect::Dti::~Dti,_ZN5mercs12cSkillEffect3DtiD1Ev

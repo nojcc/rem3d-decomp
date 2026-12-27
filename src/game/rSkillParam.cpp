@@ -5,6 +5,19 @@
 
 namespace mercs {
 
+// object as a T, or 0 when it is none. The name is ours.
+template <class T> inline T* cast(MtObject* object) {
+    T* result = 0;
+    if (object) {
+        bool kind = object->getDTI()->isKindOf(T::DTI);
+        if (kind) {
+            result = static_cast<T*>(object);
+            return result;
+        }
+    }
+    return 0;
+}
+
 cSkillEffect::Dti cSkillEffect::DTI("cSkillEffect", dtiOf<MtObject>(), sizeof(cSkillEffect), 0, 0, 0, 1);
 rSkillParam::Dti rSkillParam::DTI("rSkillParam", dtiOf<cResource>(), sizeof(rSkillParam), 0, 0, 0, 1);
 rSkillParam::SkillParam::Dti rSkillParam::SkillParam::DTI("rSkillParam::SkillParam", dtiOf<MtObject>(),
@@ -81,18 +94,13 @@ void rSkillParam::vf3C() {
     mParam.deleteAll();
 }
 
-// Not exact: the original keeps the result of the class test in a register and tests it again.
-#ifdef NON_MATCHING
 rSkillParam::SkillParam* rSkillParam::FUN_005a93b4(u32 no) {
-    if (no < mParam.mLength) {
-        MtObject* param = mParam.mpArray[no];
-        if (param && param->getDTI()->isKindOf(SkillParam::DTI)) {
-            return static_cast<SkillParam*>(param);
-        }
+    if (no >= mParam.mLength) {
+        return 0;
     }
-    return 0;
+    SkillParam* result = cast<SkillParam>(mParam.mpArray[no]);
+    return result;
 }
-#endif
 
 rSkillParam::~rSkillParam() {
     mParam.deleteAll();
