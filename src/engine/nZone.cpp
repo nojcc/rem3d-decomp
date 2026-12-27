@@ -557,6 +557,81 @@ MtVector3 ShapeInfoCylinder::vf34() const {
     return addScaled(mCylinder.p0, mCylinder.p1 - mCylinder.p0, 0.5f);
 }
 
+namespace {
+// v, or the least when v is under it. The name is ours.
+inline f32 atLeast(f32 v, f32 least) {
+    return least > v ? least : v;
+}
+} // namespace
+
+ShapeInfoCone::ShapeInfoCone() {
+    mPos = DAT_008edab0;
+    mHeight = 100.0f;
+    mTopRadius = 100.0f;
+    mBottomRadius = 50.0f;
+}
+
+MT_NEW_INSTANCE(ShapeInfoCone)
+
+void ShapeInfoCone::vf38(const MtVector3& pos) {
+    MtVector3 move = pos - vf34();
+    mPos += move;
+}
+
+bool ShapeInfoCone::vf18(const ShapeInfoBase& other) {
+    const ShapeInfoCone& cone = static_cast<const ShapeInfoCone&>(other);
+    mDecay = cone.mDecay;
+    mPos = cone.mPos;
+    mHeight = cone.mHeight;
+    mTopRadius = cone.mTopRadius;
+    mBottomRadius = cone.mBottomRadius;
+    return true;
+}
+
+ShapeInfoCone::~ShapeInfoCone() {
+}
+
+u32 ShapeInfoCone::vf20() const {
+    return 10;
+}
+
+#ifdef NON_MATCHING
+// Not matching: the registers, and the order in which the two positions are read.
+bool ShapeInfoCone::vf24(const MtVector3& pos) const {
+    const MtVector3 base = mPos;
+    const MtVector3 p = pos;
+    if (base.y > p.y || base.y + mHeight < p.y) {
+        return false;
+    }
+    f32 above = p.y - base.y;
+    MtVector3 aside = p - base;
+    aside.y = 0.0f;
+    f32 widest = mTopRadius > mBottomRadius ? mTopRadius : mBottomRadius;
+    f32 distance = MtDot(aside, aside);
+    if (distance > widest * widest || mHeight <= FLT_EPSILON) {
+        return false;
+    }
+    f32 t = above / mHeight;
+    f32 radius = (1.0f - t) * mBottomRadius + t * mTopRadius;
+    if (radius * radius < distance) {
+        return false;
+    }
+    return true;
+}
+#endif
+
+MtVector3 ShapeInfoCone::vf34() const {
+    return mPos + MtVector3(0.0f, mHeight * 0.5f, 0.0f);
+}
+
+f32 ShapeInfoCone::getHeight() const {
+    return mHeight;
+}
+
+void ShapeInfoCone::setHeight(f32 height) {
+    mHeight = atLeast(height, 0.001f);
+}
+
 #ifdef NON_MATCHING
 // Not matching: the tables of constants do not have the same layout.
 void ShapeInfoBase::vf10(MtPropertyList* list) {
@@ -655,6 +730,17 @@ void ShapeInfoCylinder::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP, 4));
     list->FUN_002234b8(MtProperty(this, "mCylinder", &mCylinder));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+}
+
+void ShapeInfoCone::vf10(MtPropertyList* list) {
+    ShapeInfoBase::vf10(list);
+    list->FUN_002234b8(MtProperty(this, "Shape", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "mPos", &mPos));
+    list->FUN_002234b8(
+        MtProperty(this, "mHeight", MtProperty::TYPE_F32, &ShapeInfoCone::getHeight, &ShapeInfoCone::setHeight, 0x80));
+    list->FUN_002234b8(MtProperty(this, "mTopRadius", &mTopRadius));
+    list->FUN_002234b8(MtProperty(this, "mBottomRadius", &mBottomRadius));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }
 #endif

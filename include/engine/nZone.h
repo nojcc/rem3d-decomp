@@ -177,6 +177,28 @@ class ShapeInfoCylinder : public ShapeInfoBase {
     MtCylinder mCylinder;
 };
 
+// A cone standing on its position, its radius given at the foot and at the top.
+class ShapeInfoCone : public ShapeInfoBase {
+    MT_CLASS(ShapeInfoCone)
+
+    ShapeInfoCone();
+    virtual ~ShapeInfoCone();
+    virtual void vf10(MtPropertyList* list);
+    virtual bool vf18(const ShapeInfoBase& other);
+    virtual u32 vf20() const;
+    virtual bool vf24(const MtVector3& pos) const;
+    virtual MtVector3 vf34() const;
+    virtual void vf38(const MtVector3& pos);
+
+    f32 getHeight() const;
+    void setHeight(f32 height);
+
+    f32 mHeight;
+    f32 mTopRadius;
+    MtVector3 mPos;
+    f32 mBottomRadius;
+};
+
 } // namespace nZone
 
 #endif

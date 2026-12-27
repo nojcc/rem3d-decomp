@@ -1598,6 +1598,13 @@ vaddr,name,mangled
 006044d8,nZone::ShapeInfoBase::FUN_006044d8,_ZN5nZone13ShapeInfoBase12FUN_006044d8Ef
 0060450c,nZone::ShapeInfoBase::ShapeInfoBase,_ZN5nZone13ShapeInfoBaseC1Ev
 00604528,nZone::ShapeInfoBase::~ShapeInfoBase,_ZN5nZone13ShapeInfoBaseD0Ev
+00604588,nZone::ShapeInfoCone::vf38,_ZN5nZone13ShapeInfoCone4vf38ERK9MtVector3
+006045fc,nZone::ShapeInfoCone::vf10,_ZN5nZone13ShapeInfoCone4vf10EP14MtPropertyList
+00604798,nZone::ShapeInfoCone::vf18,_ZN5nZone13ShapeInfoCone4vf18ERKNS_13ShapeInfoBaseE
+006047e4,nZone::ShapeInfoCone::MyDTI::~MyDTI,_ZN5nZone13ShapeInfoCone5MyDTID1Ev
+006047e8,nZone::ShapeInfoCone::setHeight,_ZN5nZone13ShapeInfoCone9setHeightEf
+00604804,nZone::ShapeInfoCone::ShapeInfoCone,_ZN5nZone13ShapeInfoConeC1Ev
+00604868,nZone::ShapeInfoCone::~ShapeInfoCone,_ZN5nZone13ShapeInfoConeD0Ev
 00606114,nZone::ShapeInfoSphere::vf38,_ZN5nZone15ShapeInfoSphere4vf38ERK9MtVector3
 00606130,nZone::ShapeInfoSphere::vf10,_ZN5nZone15ShapeInfoSphere4vf10EP14MtPropertyList
 00606214,nZone::ShapeInfoSphere::vf18,_ZN5nZone15ShapeInfoSphere4vf18ERKNS_13ShapeInfoBaseE
@@ -2684,6 +2691,12 @@ vaddr,name,mangled
 007176f8,nZone::ShapeInfoBase::MyDTI::newInstance,_ZNK5nZone13ShapeInfoBase5MyDTI11newInstanceEv
 00717748,nZone::ShapeInfoBase::vf24,_ZNK5nZone13ShapeInfoBase4vf24ERK9MtVector3
 00717750,nZone::ShapeInfoBase::getDTI,_ZNK5nZone13ShapeInfoBase6getDTIEv
+0071775c,nZone::ShapeInfoCone::vf34,_ZNK5nZone13ShapeInfoCone4vf34Ev
+007177a0,nZone::ShapeInfoCone::vf20,_ZNK5nZone13ShapeInfoCone4vf20Ev
+007177a8,nZone::ShapeInfoCone::MyDTI::newInstance,_ZNK5nZone13ShapeInfoCone5MyDTI11newInstanceEv
+00717840,nZone::ShapeInfoCone::vf24,_ZNK5nZone13ShapeInfoCone4vf24ERK9MtVector3
+00717908,nZone::ShapeInfoCone::getDTI,_ZNK5nZone13ShapeInfoCone6getDTIEv
+00717914,nZone::ShapeInfoCone::getHeight,_ZNK5nZone13ShapeInfoCone9getHeightEv
 00717ff8,nZone::ShapeInfoSphere::vf34,_ZNK5nZone15ShapeInfoSphere4vf34Ev
 00718020,nZone::ShapeInfoSphere::vf20,_ZNK5nZone15ShapeInfoSphere4vf20Ev
 00718028,nZone::ShapeInfoSphere::MyDTI::newInstance,_ZNK5nZone15ShapeInfoSphere5MyDTI11newInstanceEv
