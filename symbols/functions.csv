@@ -1250,6 +1250,7 @@ vaddr,name,mangled
 0064b064,uMovie::FUN_0064b064,_ZN6uMovie12FUN_0064b064Ej
 0064b19c,uMovie::uMovie,_ZN6uMovieC1Ev
 0064b1e8,uMovie::~uMovie,_ZN6uMovieD0Ev
+0064ec90,cAITask::cAITask,_ZN7cAITaskC2Ev
 0064edc4,cAITask::~cAITask,_ZN7cAITaskD2Ev
 0064eee0,cSystem::vf10,_ZN7cSystem4vf10EP14MtPropertyList
 0064eee4,cSystem::FUN_0064eee4,_ZN7cSystem12FUN_0064eee4Ev
@@ -1272,11 +1273,17 @@ vaddr,name,mangled
 0066db9c,MtObject::vf10,_ZN8MtObject4vf10EP14MtPropertyList
 0066dc38,MtObject::Dti::~Dti,_ZN8MtObject3DtiD1Ev
 0066dc3c,MtObject::~MtObject,_ZN8MtObjectD0Ev
+0066dc58,MtObject::operator delete[],_ZN8MtObjectdaEPv
+0066ee38,Unk0066ee18::~Unk0066ee18,_ZN11Unk0066ee18D1Ev
 0066fe68,cAIAStar::cAIAStar,_ZN8cAIAStarC1Ev
+0066ff3c,cAIAStar::~cAIAStar,_ZN8cAIAStarD0Ev
+0067002c,cAIAStar::~cAIAStar,_ZN8cAIAStarD1Ev
 00670d38,cAIGraph::Area::~Area,_ZN8cAIGraph4AreaD0Ev
 00670e00,cAIGraph::Area::~Area,_ZN8cAIGraph4AreaD1Ev
 00670fe8,cAIGraph::Node::~Node,_ZN8cAIGraph4NodeD0Ev
 00671074,cAIGraph::Node::~Node,_ZN8cAIGraph4NodeD1Ev
+00671310,cAIGraph::~cAIGraph,_ZN8cAIGraphD0Ev
+0067133c,cAIGraph::~cAIGraph,_ZN8cAIGraphD1Ev
 00676ea0,nNetwork::SessionListener::vf4C,_ZN8nNetwork15SessionListener4vf4CEv
 00676ea4,nNetwork::SessionListener::vf48,_ZN8nNetwork15SessionListener4vf48Ev
 00676ea8,nNetwork::SessionListener::vf28,_ZN8nNetwork15SessionListener4vf28Ejj
@@ -1856,10 +1863,12 @@ vaddr,name,mangled
 0071b95c,MtObject::Dti::newInstance,_ZNK8MtObject3Dti11newInstanceEv
 0071b994,MtObject::getDTI,_ZNK8MtObject6getDTIEv
 0071bb18,cAIAStar::Dti::newInstance,_ZNK8cAIAStar3Dti11newInstanceEv
+0071bb58,cAIAStar::getDTI,_ZNK8cAIAStar6getDTIEv
 0071bc28,cAIGraph::Area::Dti::newInstance,_ZNK8cAIGraph4Area3Dti11newInstanceEv
 0071bc94,cAIGraph::Area::getDTI,_ZNK8cAIGraph4Area6getDTIEv
 0071bca0,cAIGraph::Node::Dti::newInstance,_ZNK8cAIGraph4Node3Dti11newInstanceEv
 0071bd00,cAIGraph::Node::getDTI,_ZNK8cAIGraph4Node6getDTIEv
+0071bd8c,cAIGraph::getDTI,_ZNK8cAIGraph6getDTIEv
 0071c670,nNetwork::SessionListener::Dti::newInstance,_ZNK8nNetwork15SessionListener3Dti11newInstanceEv
 0071c678,nNetwork::SessionListener::getDTI,_ZNK8nNetwork15SessionListener6getDTIEv
 0071ca30,nNetwork::Member::isTerminate,_ZNK8nNetwork6Member11isTerminateEv

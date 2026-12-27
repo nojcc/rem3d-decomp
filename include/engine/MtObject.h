@@ -10,6 +10,7 @@ class MtObject {
   public:
     static void* operator new(size_t size) throw();
     static void operator delete(void* p);
+    static void operator delete[](void* p); // not written; calls the same allocator
 
     virtual ~MtObject() {
     }

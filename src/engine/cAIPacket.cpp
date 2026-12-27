@@ -58,6 +58,65 @@ cAIPacketQueue::~cAIPacketQueue() {
     unk8 = 0;
 }
 
+cAIGraph::~cAIGraph() {
+    if (unk54) {
+        if (unk50 == 1) {
+            for (u32 i = 0; i < unk58; i++) {
+                delete unk54[i].unk08;
+            }
+        }
+        delete[] unk54;
+    }
+    if (unk70) {
+        if (unk51 == 1) {
+            for (u32 i = 0; i < unk60; i++) {
+                delete unk70[i].unk08;
+            }
+        }
+        delete[] unk70;
+    }
+    freeMemory(unk6C);
+    if (unk62) {
+        freeMemory(unk74);
+    }
+    if (unk64) {
+        freeMemory(unk78);
+    }
+}
+
+#ifdef NON_MATCHING
+// The instructions match, but the file's table of constants, which this reads, is not complete.
+cAIAStar::cAIAStar() {
+    unk80 = 0;
+    unk84 = 0;
+    unk88.mpObject = 0;
+    unk88.mFunction = 0;
+    unk94.mpObject = 0;
+    unk94.mFunction = 0;
+    unkA0.mpObject = 0;
+    unkA0.mFunction = 0;
+    unkB8 = 0;
+    unkC0 = 0;
+    mSecurityCost = 200.0f;
+    unkE4 = 0;
+    unkE8 = 0;
+    unkEC = 0;
+}
+#endif
+
+cAIAStar::~cAIAStar() {
+    if (unk80) {
+        delete[] unk80;
+    }
+    if (unkE4) {
+        DTI.getAllocator()->free(unkE4);
+        unkE4 = 0;
+    }
+    if (unkE8) {
+        DTI.getAllocator()->free(unkE8);
+    }
+}
+
 cAIGraph::Node::~Node() {
     if (unk13 == 1) {
         while (unk0C) {

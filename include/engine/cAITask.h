@@ -10,6 +10,8 @@ class cAITask : public cAIObject {
     virtual void vf10(MtPropertyList* list);
     virtual void vf18(); // arguments not known
 
+    cAITask();
+
     char unk04[0x4c];
 };
 

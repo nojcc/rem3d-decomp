@@ -23,6 +23,7 @@ class cAIPacket : public cAIObject {
     MtString mName;
     MtProperty mParam; // the value; the name is ours
 };
+
 // A list of at most 32 packets.
 class cAIPacketList : public cAIObject {
     MT_CLASS(cAIPacketList)
@@ -36,6 +37,7 @@ class cAIPacketList : public cAIObject {
     u32 mNumberOfPacket;
     MtObject* mpList[32]; // each a cAIPacket
 };
+
 // A chain of packets, linked through the packets themselves.
 class cAIPacketQueue : public cAIObject {
     MT_CLASS(cAIPacketQueue)

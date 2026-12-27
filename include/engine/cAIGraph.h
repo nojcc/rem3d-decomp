@@ -31,6 +31,9 @@ class cAIGraph : public cAITask {
             }
         };
 
+        static void operator delete[](void* p) {
+            DTI.getAllocator()->free(p);
+        }
         virtual ~Node();
         virtual void vf10(MtPropertyList* list);
 
@@ -44,8 +47,8 @@ class cAIGraph : public cAITask {
         }
 
         u32 unk04;
-        u32 unk08;
-        Link* unk0C; // the first link
+        MtObject* unk08; // the node's data, which the graph may own
+        Link* unk0C;     // the first link
         u16 mID;
         u8 mNumberOfLink;
         u8 unk13; // 1 if the node frees its links
@@ -54,6 +57,9 @@ class cAIGraph : public cAITask {
     class Area : public Node {
         MT_CLASS(Area)
 
+        static void operator delete[](void* p) {
+            DTI.getAllocator()->free(p);
+        }
         virtual ~Area();
 
         Area() {
@@ -70,20 +76,36 @@ class cAIGraph : public cAITask {
     virtual ~cAIGraph();
     virtual void vf10(MtPropertyList* list);
 
-    u8 unk50;
-    u8 unk51;
-    u32 unk54;
-    u32 unk58;
+    cAIGraph() {
+        unk54 = 0;
+        unk58 = 0;
+        unk60 = 0;
+        unk70 = 0;
+        unk5C = 0;
+        unk6C = 0;
+        unk74 = 0;
+        unk62 = 0;
+        unk78 = 0;
+        unk64 = 0;
+        unk66 = 0;
+        unk50 = 0;
+        unk51 = 0;
+    }
+
+    u8 unk50;    // 1 if the graph deletes its nodes' data
+    u8 unk51;    // the same for its areas
+    Node* unk54; // the nodes
+    u32 unk58;   // how many
     u32 unk5C;
-    u16 unk60;
-    u16 unk62;
-    u16 unk64;
+    u16 unk60; // how many areas
+    u16 unk62; // 0 if there is no unk74
+    u16 unk64; // 0 if there is no unk78
     u16 unk66;
     char unk68[4];
-    u32 unk6C;
-    u32 unk70;
-    u32 unk74;
-    u32 unk78;
+    void* unk6C;
+    Area* unk70; // the areas
+    void* unk74;
+    void* unk78;
 };
 
 #endif
