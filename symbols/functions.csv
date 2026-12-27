@@ -167,6 +167,7 @@ vaddr,name,mangled
 002229b4,MtMemoryStream::vf28,_ZN14MtMemoryStream4vf28Ev
 002229bc,MtMemoryStream::vf34,_ZN14MtMemoryStream4vf34EPvj
 00222a1c,MtMemoryStream::vf4C,_ZN14MtMemoryStream4vf4CEij
+00222a94,MtMemoryStream::Dti::~Dti,_ZN14MtMemoryStream3DtiD1Ev
 00222a98,MtMemoryStream::vf30,_ZN14MtMemoryStream4vf30Ev
 00222a9c,MtMemoryStream::vf40,_ZN14MtMemoryStream4vf40EPKvj
 00222b60,MtMemoryStream::vf54,_ZN14MtMemoryStream4vf54Ev
@@ -265,6 +266,7 @@ vaddr,name,mangled
 003d8870,app::cFlowStateManager::FUN_003d8870,_ZN3app17cFlowStateManager12FUN_003d8870EPKPK5MtDTIj
 003de450,app::rItemParam::vf10,_ZN3app10rItemParam4vf10EP14MtPropertyList
 003debc8,app::rItemParam::ItemParam::vf10,_ZN3app10rItemParam9ItemParam4vf10EP14MtPropertyList
+003deeb4,app::rItemParam::ItemParam::Dti::~Dti,_ZN3app10rItemParam9ItemParam3DtiD1Ev
 003deeb8,app::rItemParam::ItemParam::ItemParam,_ZN3app10rItemParam9ItemParamC1Ev
 003def5c,app::rItemParam::ItemParam::~ItemParam,_ZN3app10rItemParam9ItemParamD0Ev
 003e5604,app::rEnemyParam::vf10,_ZN3app11rEnemyParam4vf10EP14MtPropertyList
@@ -505,6 +507,7 @@ vaddr,name,mangled
 004e43fc,mercs::cFlowStateManager::FUN_004e43fc,_ZN5mercs17cFlowStateManager12FUN_004e43fcEPKPK5MtDTIj
 004ebe68,mercs::rItemParam::vf10,_ZN5mercs10rItemParam4vf10EP14MtPropertyList
 004ec5e0,mercs::rItemParam::ItemParam::vf10,_ZN5mercs10rItemParam9ItemParam4vf10EP14MtPropertyList
+004ec8cc,mercs::rItemParam::ItemParam::Dti::~Dti,_ZN5mercs10rItemParam9ItemParam3DtiD1Ev
 004ec8d0,mercs::rItemParam::ItemParam::ItemParam,_ZN5mercs10rItemParam9ItemParamC1Ev
 004ec974,mercs::rItemParam::ItemParam::~ItemParam,_ZN5mercs10rItemParam9ItemParamD0Ev
 004f4458,mercs::rEnemyParam::vf10,_ZN5mercs11rEnemyParam4vf10EP14MtPropertyList
