@@ -13,6 +13,8 @@ address,name,unit
 0012fe74,_ZN10cGUIObject12FUN_0012fe74Ebf,src/engine/cGUIObject
 0012ffb4,_ZN10cGUIObject17setLoopStartFrameEt,src/engine/cGUIObject
 0012ffbc,_ZN10cGUIObject4vf28EPv,src/engine/cGUIObject
+0012ffc0,_ZN10cGUIObject4vf1CEv,src/engine/cGUIObject
+00130144,_ZN10cGUIObject4vf20Ef,src/engine/cGUIObject
 001303d4,_ZN10cGUIObject3DtiD1Ev,src/engine/cGUIObject
 001303d8,_ZN10cGUIObject4vf2CEPv,src/engine/cGUIObject
 001305f0,_ZN10cGUIObject12FUN_001305f0Ev,src/engine/cGUIObject
@@ -162,6 +164,7 @@ address,name,unit
 00222bf0,_ZN14MtMemoryStreamC1EjjP11MtAllocator,src/engine/MtMemoryStream
 00222c4c,_ZN14MtMemoryStreamD0Ev,src/engine/MtMemoryStream
 00222cb0,_ZN14MtMemoryStreamD1Ev,src/engine/MtMemoryStream
+002233f0,_ZN14MtPropertyListC1Ev,src/engine/MtPropertyList
 002234b8,_ZN14MtPropertyList12FUN_002234b8ERK10MtProperty,src/engine/uColorCorrectFilter
 002261dc,_ZN14cGUIFontFilter4vf1CERNS_7ContextERKNS_8DrawInfoE,src/engine/cGUIFontFilter
 002261e4,_ZN14cGUIFontFilter4vf28ERNS_7ContextE,src/engine/cGUIFontFilter

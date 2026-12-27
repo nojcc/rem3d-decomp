@@ -243,8 +243,6 @@ void cGUIObject::setLoopStartFrame(u16 frame) {
 void cGUIObject::vf28(void* context) {
 }
 
-// The original calls the constructor of MtPropertyList, which is inline here.
-#ifdef NON_MATCHING
 void cGUIObject::vf1C() {
     mFrame = -1.0f;
     mMatrix = DAT_008edb80;
@@ -290,7 +288,7 @@ void cGUIObject::vf20(f32 delta) {
                 prevFrame = start + rest;
             }
         }
-        if (mFrame != prevFrame || (mFlag & FLAG_FRAME_CHANGED)) {
+        if (mFrame != prevFrame || isFrameChanged()) {
             Unk64* track = mpUnk64;
             for (u32 j = 0; j < mUnk64Num; j++, track++) {
                 track->FUN_00469b00(false, mFrame, prevFrame);
@@ -299,7 +297,6 @@ void cGUIObject::vf20(f32 delta) {
         }
     }
 }
-#endif
 
 // The registers of the original loops differ.
 #ifdef NON_MATCHING

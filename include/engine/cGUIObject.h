@@ -72,6 +72,10 @@ class cGUIObject : public MtObject {
     bool isVisible() const;
     void setFixFrame(bool fix);
     bool isFixFrame() const;
+    // Inline in the original, with no address: the name is ours.
+    bool isFrameChanged() const {
+        return (mFlag & FLAG_FRAME_CHANGED) != 0;
+    }
     void setLoop(bool loop);
     bool isLoop() const;
     void setPriority(u32 priority);

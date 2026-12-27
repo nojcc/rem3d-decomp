@@ -43,8 +43,8 @@ cSwitchParam::~cSwitchParam() {
 
 #ifdef NON_MATCHING
 // The compiler inlines the reset function, which the original calls, so the factory and the two functions that add
-// sets differ; their string assignments also differ, as the original checks the source for null. vf10 calls the
-// property list's constructor in the original, and its constant table there starts with a zero word that nothing reads.
+// sets differ; their string assignments also differ, as the original checks the source for null. The original's
+// constant table, which vf10 reads, starts with a zero word that nothing reads.
 MT_NEW_INSTANCE(cSwitchParam)
 
 void cSwitchParam::Set::FUN_00502314() {
