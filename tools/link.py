@@ -115,6 +115,9 @@ def link(layout, original):
     path = build / "code.bin"
     image = bytearray(path.read_bytes())
     inlined = armlink.apply(image, calls(layout, original))
+    for section, offset, _ in layout.string_references:  # check() compares the strings
+        at = section.address - layout.project.base + offset
+        image[at : at + 4] = original[at : at + 4]
     path.write_bytes(bytes(image))
     return inlined
 
@@ -146,6 +149,15 @@ def check(layout, original):
             bad.append(
                 "%s (%08x, %s): bytes differ; %s"
                 % (s.label, s.address, s.obj.unit.name, difference(built, original, s.address, s.size, project.base))
+            )
+    lo, hi = project.segments[".rodata"]
+    for section, offset, string in layout.string_references:
+        (address,) = struct.unpack_from("<I", original, section.address - project.base + offset)
+        at = address - project.base
+        if not (lo <= address < hi and original[at : at + len(string)] == string):
+            bad.append(
+                "%s (%s) +0x%x points at %08x; the original has no %r there"
+                % (section.label, section.obj.unit.name, offset, address, string[:-1].decode("latin-1"))
             )
     if len(built) != project.image_size:
         bad.append("the image is %d bytes; the original is %d" % (len(built), project.image_size))

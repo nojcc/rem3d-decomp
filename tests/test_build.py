@@ -284,6 +284,24 @@ def test_vtable_slots(game, compile_module):
 
 
 @needs_compiler
+def test_string_table(game, compile_module):
+    table = 'extern const char* const gNames[2] = { "one name", "another name" };\n'
+    game.edit("src/game/second.cpp", "int again() {", table + "int again() {")
+    with open(game.root / "symbols" / "data.csv", "a") as f:
+        f.write("00104100,gNames,\n")
+    data = bytearray(game.original)
+    for i, (address, name) in enumerate(((0x105000, b"one name\0"), (0x105020, b"another name\0"))):
+        data[address - 0x100000 : address - 0x100000 + len(name)] = name
+        struct.pack_into("<I", data, 0x4100 + 4 * i, address)
+    game.set_original(bytes(data))
+    assert game.run(compile_module).read_bytes() == bytes(data)
+    data[0x5020] = ord("A")
+    game.set_original(bytes(data))
+    with pytest.raises(BuildError, match="no 'another name' there"):
+        game.run(compile_module)
+
+
+@needs_compiler
 def test_unused(game, compile_module):
     config = game.root / "config" / "us" / "libraries.json"
     game.edit("src/game/second.cpp", "int again() {", "int dropped() {\n    return 9;\n}\nint again() {")

@@ -15,7 +15,8 @@ from project import BuildError
 SHF_WRITE, SHF_ALLOC, SHF_EXECINSTR = 1, 2, 4
 SHT_NOBITS, SHT_GROUP = 8, 17
 STT_OBJECT = 1
-R_ARM_NONE = 0
+R_ARM_NONE, R_ARM_ABS32 = 0, 2
+STRING_POOL = 0x30  # SHF_MERGE | SHF_STRINGS
 VTABLE = ".constdata__ZTV"  # armcc gives each vtable a section of its own
 DESTRUCTOR = re.compile(r"^(_ZN.*)D([012])(Ev)$")
 
@@ -45,6 +46,8 @@ class Section:
         self.label = "%s(%s)" % (obj.unit.name, self.name)
         self.context = False
         self.leaf = None  # the instruction of a one-instruction function
+        # String literals that data points at: the linker merges them with the program's others, one at a time.
+        self.strings = header["flags"] & STRING_POOL == STRING_POOL
         self.comdat = False
 
     @property
@@ -238,6 +241,7 @@ class Layout:
             for symbol, index in obj.defined.items():
                 self.definitions.setdefault(symbol, obj.sections[index])
         self.assignments = {}  # undefined name -> address
+        self.string_references = []  # (section, offset, the string with its terminator)
         self._resolve()
         if original is not None:
             self._check_vtables(original)
@@ -267,6 +271,9 @@ class Layout:
                     if address is None:
                         raise BuildError("%s refers to %s, which has no address" % (section.label, y["name"]))
                     self.assignments[y["name"]] = address
+                elif target.strings and typ == R_ARM_ABS32:
+                    if section.placed:
+                        self.string_references.append((section, offset, _string(section, offset, target, y)))
                 elif target.address is None:
                     referenced.add(target)
                     by_call = target.leaf is not None and typ in (R_ARM_PC24, R_ARM_CALL)
@@ -351,6 +358,14 @@ class Layout:
             for a, b in zip(group, group[1:]):
                 if a.address + a.size > b.address:
                     raise BuildError("%s (%08x) overlaps %s (%08x)" % (a.label, a.address, b.label, b.address))
+
+
+def _string(section, offset, pool, symbol):
+    """The string that the word at this offset of section points at, in its object's pool."""
+    (addend,) = struct.unpack_from("<I", section.obj.elf.data(section.index), offset)
+    data = pool.obj.elf.data(pool.index)
+    start = symbol["value"] + addend
+    return data[start : data.index(b"\0", start) + 1]
 
 
 def _at(section):

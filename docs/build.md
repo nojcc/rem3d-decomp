@@ -34,7 +34,9 @@ A function goes to the address of its name: its symbol (the mangled name for C++
 `FUN_<address>`, also as a C++ function or member. Data is found the same way, with `DAT_<address>` and
 `symbols/data.csv`. A file's `.data`, `.bss` or `.constdata` section is placed where its named objects say, and they
 must agree; a section without named objects can be named by its section name with a unit. Every reference from
-placed code or data must end at a named address, so a wrong call or a wrong global changes bytes and fails.
+placed code or data must end at a named address, so a wrong call or a wrong global changes bytes and fails. A
+table of strings is the exception: the linker merged string literals one at a time, so a placed pointer to one takes
+the original's address once the string there is the same.
 
 A file's static constructor (`__sti___...`) needs a name too; its entry in the constructor table is found in your
 `code.bin`.
