@@ -1,0 +1,75 @@
+# Writing source
+
+Write what the original programmer plausibly wrote. A function that only matches through pointer arithmetic on
+casts, `volatile` where nothing is volatile, unions, `goto` or needless temporaries is not finished: leave it out, or
+keep it under `#ifdef NON_MATCHING` if it is close and useful. No assembly, raw bytes or forced inlining tricks.
+
+## Names
+
+Use a real name only where the executable shows it: class registrations, property names, source paths, strings.
+
+| what | how it is written |
+| --- | --- |
+| function or data nobody can name | `FUN_00123456`, `DAT_008b1234` |
+| class nobody can name | `Unk00123456`, after the address of its data or of its first function |
+| unknown field | `unk1C`, its offset |
+| virtual function known only by its slot | `vf1C`, its offset in the vtable |
+| guessed purpose | a comment that says it is a guess |
+
+Type names the executable does not hold (`MtVector3`, `MtAABB`, `Dti`, `mpInstance`) are ours.
+
+## Where things go
+
+`config/us/libraries.json` gives each library its folder and address ranges; a function's address decides its library
+([executable.md](executable.md)). Sources are `src/<library>/<Class>.cpp` and headers `include/<library>/<Class>.h`.
+A header holds one class, or a few that only make sense together; a class nested in another is declared in the outer
+class's header. Each type is declared in one place.
+
+## The two programs
+
+The Mercenaries and the Revelations demo both define classes such as `uActionIcon`. Their symbols differ in an
+outermost name that the executable does not hold:
+
+- the game's classes are in `namespace mercs`, a placeholder;
+- the demo's are in `namespace app`, which is probably its real name;
+- the engine's are in no namespace.
+
+A class goes by the program its registration names (the last argument: 1 the game, 2 the demo, 0 the engine). The
+same class in both programs is declared twice, once in each folder, as the two can differ.
+
+## Finding a function's class
+
+The linker ordered functions by mangled name, so the members of one class sit together and an unknown function's
+neighbours limit its name: between two members of a class, it almost surely belongs to that class. This does not
+hold for static initialisers.
+
+## Adding a registered class
+
+```cpp
+class cExample : public cParent {   // the parent its registration names
+    MT_CLASS(cExample)              // registration, getDTI, operator new and delete
+
+    cExample() : unk04(0) {
+    }
+    virtual ~cExample();
+
+    u32 unk04;                      // sizeof(cExample) must be the registered size
+};
+```
+
+- In the `.cpp`, `MT_NEW_INSTANCE(cExample)` defines the factory and `cExample::~cExample() {}` the destructors.
+- A factory or destructor with `mov r0, r0` where a call would be calls an empty function. Declare that base or
+  member destructor and define it in another file, so that it is not inlined.
+- Add the symbols to `symbols/functions.csv`, the registration (`_ZN8cExample3DTIE`) to `symbols/data.csv`, and the
+  vtable if a placed function stores it. A vtable with an address is checked slot by slot, so declare the virtual
+  functions the class overrides.
+- A class with one instance read through a `volatile` pointer uses `MT_SINGLETON`.
+
+## Commands
+
+```bash
+python3 compile.py                             # build and compare
+python3 tools/words_off.py <object> <symbol>   # how far one function is from the original
+python3 tools/checks/matched_kept.py --write   # record new matches
+python3 tools/check.py --fix                   # everything a commit has to pass
+```

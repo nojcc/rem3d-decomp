@@ -22,7 +22,8 @@ damaged or unknown dump is rejected and nothing is written.
 ## Building
 
 With Docker, the extracted code and the compiler in `tools_cache/`, `python3 compile.py` rebuilds the executable
-from the sources and your `code.bin` and checks that it matches. See [docs/build.md](docs/build.md).
+from the sources and your `code.bin` and checks that it matches. See [docs/build.md](docs/build.md), and
+[docs/style.md](docs/style.md) for how the source is written.
 
 ## Legal
 
