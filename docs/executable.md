@@ -129,7 +129,11 @@ Within the C functions:
 
 - **zlib**, two copies: one with its public names unchanged (used by the engine) and one whose public names
   differ and sort later, as with a prefix (used by NEX). Both are found from their callers, their error strings and
-  each other: the `static` functions, which have the same name in both, sit in pairs.
+  each other: the `static` functions, which have the same name in both, sit in pairs. The first is zlib 1.2.1 and
+  the second 1.2.3; `src/zlib` has both, without their inflate sources yet: `inflate`, `inflateInit_`,
+  `inflateInit2_`, `inflateEnd`, `updatewindow`, `inflate_table` and `inflate_fast` of each copy, and 1.2.3's
+  `inflateReset`, are not built from source. A few of their functions lie outside the runs of the others, where the
+  linker moved a tail caller next to what it calls (`zcalloc` and `zcfree` beside `malloc` and `free`).
 - **Mobiclip** C functions, `7A13E8`-`7A259C`: called by the `mw` wrappers and the movie player (medium).
 - The rest is SDK, runtime and other C code that is not told apart.
 
@@ -139,7 +143,7 @@ About 4% of `.text` is left without an owner.
 
 | code | evidence | compiler |
 |---|---|---|
-| NEX's zlib | `adler32` (`0x7A6058`) matches | RVCT 4.0, `-O3 -Otime`; no 4.1 build does |
+| zlib, both copies | the functions built from `src/zlib` match (no inflate sources yet) | RVCT 4.0, `-O3 -Otime`, C90; for NEX's `adler32` no 4.1 build does |
 | SDK | service call wrappers such as `0x3206D4` match | RVCT 4.0 |
 | Mobiclip | the allocator helpers from `0x7A17BC` match | RVCT 4.0 |
 | NEX C++ | nothing matched that separates versions | probably 4.0, as its zlib |
