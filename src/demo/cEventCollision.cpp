@@ -1,8 +1,11 @@
 #include "demo/cEventCollision.h"
+#include "nex/Unk0039b810.h"
 
 namespace app {
 
 MT_NEW_INSTANCE(cEventCollision)
+
+cEventCollision::Dti cEventCollision::DTI("cEventCollision", dtiOf<MtObject>(), sizeof(cEventCollision), 0, 0, 0, 2);
 
 // Not exact: the original's constant table has four zero bytes before the accessors, and the arguments of "HitResult"
 // are loaded in pairs, which makes it two words shorter.
@@ -31,9 +34,6 @@ void cEventCollision::FUN_0045b744() {
     if (mpResource) {
         mpResource->unk80 = unk04;
     }
-}
-
-void cEventCollision::FUN_0045b758() {
 }
 
 // The registers of the original loop differ.

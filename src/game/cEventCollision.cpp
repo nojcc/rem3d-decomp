@@ -1,8 +1,11 @@
 #include "game/cEventCollision.h"
+#include "nex/Unk0039b810.h"
 
 namespace mercs {
 
 MT_NEW_INSTANCE(cEventCollision)
+
+cEventCollision::Dti cEventCollision::DTI("cEventCollision", dtiOf<MtObject>(), sizeof(cEventCollision), 0, 0, 0, 1);
 
 // Not exact: the original's constant table has four zero bytes before the accessors, and the arguments of "HitResult"
 // are loaded in pairs, which makes it two words shorter.
@@ -37,9 +40,6 @@ void cEventCollision::FUN_005eb6c4(s32 no, bool active) {
     if (no >= 0 && no < mActive.mNum) {
         mActive.mpData[no] = active;
     }
-}
-
-void cEventCollision::FUN_005eb6e0() {
 }
 
 // The registers of the original loop differ.

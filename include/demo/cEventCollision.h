@@ -22,8 +22,7 @@ class cEventCollision : public MtObject {
     virtual ~cEventCollision();
     virtual void vf10(MtPropertyList* list);
 
-    void FUN_0045b744(); // probably gives mpResource its parent
-    void FUN_0045b758();
+    void FUN_0045b744();                   // probably gives mpResource its parent
     void FUN_0045b75c();                   // clears the hit results
     void FUN_0045b788(s32 num);            // the setter of both arrays' lengths
     void FUN_0045b8f4(bool value, s32 no); // the setter of "HitResult"

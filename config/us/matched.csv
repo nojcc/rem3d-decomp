@@ -334,7 +334,7 @@ address,name,unit
 00449ae8,_ZN3app17rScrollVisibilityD0Ev,src/demo/rScrollVisibility
 00449b14,_ZN3app17rScrollVisibilityD1Ev,src/demo/rScrollVisibility
 0045b744,_ZN3app15cEventCollision12FUN_0045b744Ev,src/demo/cEventCollision
-0045b758,_ZN3app15cEventCollision12FUN_0045b758Ev,src/demo/cEventCollision
+0045b758,_ZN3app15cEventCollision3DtiD1Ev,src/demo/cEventCollision
 0045b788,_ZN3app15cEventCollision12FUN_0045b788Ei,src/demo/cEventCollision
 0045b8f4,_ZN3app15cEventCollision12FUN_0045b8f4Ebi,src/demo/cEventCollision
 0045b8f8,_ZN3app15cEventCollisionC1Ev,src/demo/cEventCollision
@@ -573,7 +573,7 @@ address,name,unit
 005cb1f0,_ZN5mercs17rScrollVisibilityD1Ev,src/game/rScrollVisibility
 005eb6b0,_ZN5mercs15cEventCollision12FUN_005eb6b0Ev,src/game/cEventCollision
 005eb6c4,_ZN5mercs15cEventCollision12FUN_005eb6c4Eib,src/game/cEventCollision
-005eb6e0,_ZN5mercs15cEventCollision12FUN_005eb6e0Ev,src/game/cEventCollision
+005eb6e0,_ZN5mercs15cEventCollision3DtiD1Ev,src/game/cEventCollision
 005eb710,_ZN5mercs15cEventCollision12FUN_005eb710Ei,src/game/cEventCollision
 005eb87c,_ZN5mercs15cEventCollision12FUN_005eb87cEbi,src/game/cEventCollision
 005eb880,_ZN5mercs15cEventCollisionC1Ev,src/game/cEventCollision
@@ -1072,6 +1072,8 @@ address,name,unit
 0071f914,_ZNK9cGUIObj2D3Dti11newInstanceEv,src/engine/cGUIObj2D
 00737d48,__sti___10_rModel_cpp,src/engine/rModel
 0073e30c,__sti___12_MtObject_cpp,src/engine/MtObject
+007679c4,__sti___19_cEventCollision_cpp,src/game/cEventCollision
+00767a64,__sti___19_cEventCollision_cpp,src/demo/cEventCollision
 00790880,_tr_align,src/zlib/1.2.1/trees
 00790b60,_tr_flush_block,src/zlib/1.2.1/trees
 0079120c,_tr_init,src/zlib/1.2.1/trees

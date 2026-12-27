@@ -223,6 +223,7 @@ vaddr,name,mangled
 0031f380,cGUIFontFilterTextureBlend::setType,_ZN26cGUIFontFilterTextureBlend7setTypeEj
 0031f398,cGUIFontFilterTextureBlend::vf20,_ZN26cGUIFontFilterTextureBlend4vf20Ev
 0031f510,cGUIFontFilterTextureBlend::~cGUIFontFilterTextureBlend,_ZN26cGUIFontFilterTextureBlendD0Ev
+0039b810,nn::nex::Unk0039b810::Unk0039b810,_ZN2nn3nex11Unk0039b810C1Eiiiiii
 003b6138,cGUIFontFilterGradationOverlay::vf1C,_ZN30cGUIFontFilterGradationOverlay4vf1CEv
 003b6280,cGUIFontFilterGradationOverlay::getTexture,_ZN30cGUIFontFilterGradationOverlay10getTextureEv
 003b6288,cGUIFontFilterGradationOverlay::setTexture,_ZN30cGUIFontFilterGradationOverlay10setTextureEP9cResource
@@ -378,7 +379,7 @@ vaddr,name,mangled
 00455380,app::Unk00455380::Unk00455380,_ZN3app11Unk00455380C1Ev
 0045b2c4,app::cEventCollision::vf10,_ZN3app15cEventCollision4vf10EP14MtPropertyList
 0045b744,app::cEventCollision::FUN_0045b744,_ZN3app15cEventCollision12FUN_0045b744Ev
-0045b758,app::cEventCollision::FUN_0045b758,_ZN3app15cEventCollision12FUN_0045b758Ev
+0045b758,app::cEventCollision::Dti::~Dti,_ZN3app15cEventCollision3DtiD1Ev
 0045b75c,app::cEventCollision::FUN_0045b75c,_ZN3app15cEventCollision12FUN_0045b75cEv
 0045b788,app::cEventCollision::FUN_0045b788,_ZN3app15cEventCollision12FUN_0045b788Ei
 0045b8f4,app::cEventCollision::FUN_0045b8f4,_ZN3app15cEventCollision12FUN_0045b8f4Ebi
@@ -605,7 +606,7 @@ vaddr,name,mangled
 005eb230,mercs::cEventCollision::vf10,_ZN5mercs15cEventCollision4vf10EP14MtPropertyList
 005eb6b0,mercs::cEventCollision::FUN_005eb6b0,_ZN5mercs15cEventCollision12FUN_005eb6b0Ev
 005eb6c4,mercs::cEventCollision::FUN_005eb6c4,_ZN5mercs15cEventCollision12FUN_005eb6c4Eib
-005eb6e0,mercs::cEventCollision::FUN_005eb6e0,_ZN5mercs15cEventCollision12FUN_005eb6e0Ev
+005eb6e0,mercs::cEventCollision::Dti::~Dti,_ZN5mercs15cEventCollision3DtiD1Ev
 005eb6e4,mercs::cEventCollision::FUN_005eb6e4,_ZN5mercs15cEventCollision12FUN_005eb6e4Ev
 005eb710,mercs::cEventCollision::FUN_005eb710,_ZN5mercs15cEventCollision12FUN_005eb710Ei
 005eb87c,mercs::cEventCollision::FUN_005eb87c,_ZN5mercs15cEventCollision12FUN_005eb87cEbi

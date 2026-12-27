@@ -1,5 +1,7 @@
 vaddr,name,unit
 00100000,__dso_handle,
+007679c4,__sti___19_cEventCollision_cpp,src/game/cEventCollision
+00767a64,__sti___19_cEventCollision_cpp,src/demo/cEventCollision
 00791680,build_tree,src/zlib/1.2.1/trees
 00791e04,build_tree,src/zlib/1.2.3/trees
 00792588,compress_block,src/zlib/1.2.1/trees
@@ -146,6 +148,7 @@ vaddr,name,unit
 00876ef0,_ZTVN3app16cPlaneVisibilityE,
 00876f14,_ZTVN3app17rScrollVisibility3DtiE,
 00876f28,_ZTVN3app17rScrollVisibilityE,
+00878008,_ZTVN3app15cEventCollision3DtiE,
 0087801c,_ZTVN3app15cEventCollisionE,
 008780ac,_ZTVN3app15rEventCollision13CollisionList3DtiE,
 008780c0,_ZTVN3app15rEventCollision13CollisionListE,
@@ -191,6 +194,7 @@ vaddr,name,unit
 0089795c,_ZTVN5mercs17rScrollVisibility3DtiE,
 00897970,_ZTVN5mercs17rScrollVisibilityE,
 00898010,_ZTVN5mercs14rStartPositionE,
+00899140,_ZTVN5mercs15cEventCollision3DtiE,
 00899154,_ZTVN5mercs15cEventCollisionE,
 008991e4,_ZTVN5mercs15rEventCollision13CollisionList3DtiE,
 008991f8,_ZTVN5mercs15rEventCollision13CollisionListE,
@@ -207,6 +211,7 @@ vaddr,name,unit
 0089c434,_ZTVN8sLtSound6ReverbE,
 008a4bd2,DAT_008a4bd2,
 008ab6d0,DAT_008ab6d0,
+008b5968,.data,src/game/cEventCollision
 008b6494,DAT_008b6494,
 008b6568,DAT_008b6568,
 008be710,DAT_008be710,
@@ -216,6 +221,7 @@ vaddr,name,unit
 008be7e4,_ZN5sMain13mBuildVersionE,
 008be7e8,_ZN5sMain10mpInstanceE,
 008bfe40,DAT_008bfe40,
+008cc248,.data,src/demo/cEventCollision
 008cd648,static_l_desc,src/zlib/1.2.1/trees
 008d5150,DAT_008d5150,
 008d5594,static_l_desc,src/zlib/1.2.3/trees
