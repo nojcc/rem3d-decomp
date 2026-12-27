@@ -40,9 +40,6 @@ template <class T, u32 N = 1> class MtSingleton : public cSystem {
         sInstances.set(unk14, 0);
         unk14 = N;
     }
-    // Slots the vtable of an instantiation has; nothing is known of these functions.
-    virtual void vf20();
-    virtual void vf24();
     static T* getInstance() {
         return sInstances.mp[0];
     }
