@@ -273,6 +273,49 @@ class cZoneShape : public MtObject {
     ShapeInfoBase* mpShapeInfo;
 };
 
+// A grid over the zones, each cell of which lists the layout entries that reach into it.
+class Grid : public MtObject {
+    MT_CLASS(Grid)
+
+    class Cell : public MtObject {
+        MT_CLASS(Cell)
+
+        Cell() : mpLayoutIDList(0), mLayoutIDNum(0) {
+        }
+        virtual ~Cell();
+        virtual void vf10(MtPropertyList* list); // not written yet
+
+        // Frees the list. The name is ours.
+        void clear() {
+            if (mpLayoutIDList) {
+                DTI.getAllocator()->memFree(mpLayoutIDList);
+                mpLayoutIDList = 0;
+                mLayoutIDNum = 0;
+            }
+        }
+        s32 getLayoutIDList(u32 index) const;
+        void setLayoutIDList(s32 id, u32 index);
+        u32 getLayoutIDListNum() const;
+        // Makes a list of num empty places.
+        void setLayoutIDListNum(u32 num);
+
+        s32* mpLayoutIDList;
+        u32 mLayoutIDNum;
+    };
+
+    Grid();
+    virtual ~Grid();
+    virtual void vf10(MtPropertyList* list); // not written yet
+
+    u32 getCellNum() const {
+        return sizeof(mCell) / sizeof(mCell[0]);
+    } // the name is ours
+
+    MtVector3 mMinGridPos;
+    MtVector3 mMaxGridPos;
+    Cell mCell[1024];
+};
+
 } // namespace nZone
 
 #endif

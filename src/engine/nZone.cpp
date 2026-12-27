@@ -1,6 +1,8 @@
 #include "engine/MtTriangle.h"
 #include "engine/nZone.h"
 
+#include <string.h>
+
 #include "engine/MtMatrix.h"
 #include "engine/MtPropertyList.h"
 
@@ -813,6 +815,47 @@ cZoneShape::~cZoneShape() {
         mpShapeInfo = 0;
     }
 }
+
+void Grid::Cell::setLayoutIDList(s32 id, u32 index) {
+    mpLayoutIDList[index] = id;
+}
+
+s32 Grid::Cell::getLayoutIDList(u32 index) const {
+    return mpLayoutIDList[index];
+}
+
+u32 Grid::Cell::getLayoutIDListNum() const {
+    return mLayoutIDNum;
+}
+
+void Grid::Cell::setLayoutIDListNum(u32 num) {
+    clear();
+    if (num) {
+        mpLayoutIDList = static_cast<s32*>(DTI.getAllocator()->memAlloc(num * sizeof(s32), 16));
+        mLayoutIDNum = num;
+        memset(mpLayoutIDList, -1, num * sizeof(s32));
+    }
+}
+
+Grid::Cell::~Cell() {
+    clear();
+}
+
+MT_NEW_INSTANCE(Grid::Cell)
+
+Grid::Grid() {
+    mMinGridPos = DAT_008edab0;
+    mMaxGridPos = DAT_008edab0;
+}
+
+Grid::~Grid() {
+    for (u32 i = 0, num = getCellNum(); i < num; ++i) {
+        mCell[i].clear();
+    }
+}
+
+// Not listed in the symbols yet.
+MT_NEW_INSTANCE(Grid)
 
 #ifdef NON_MATCHING
 // Not matching: the tables of constants do not have the same layout.
