@@ -1,0 +1,167 @@
+#ifndef ENGINE_U_EFFECT_H
+#define ENGINE_U_EFFECT_H
+
+#include "engine/uBaseEffect.h"
+
+// An effect. The members that are declared as properties have the engine's names; the others are named after their
+// offsets.
+class uEffect : public uBaseEffect {
+    MT_CLASS(uEffect)
+
+    // What the effect keeps in a chain at 0x1f0; probably a generator. The names are ours.
+    class Unk1F0 {
+      public:
+        virtual ~Unk1F0();
+        virtual void vf08(); // arguments not known
+        virtual void vf0C(); // arguments not known
+        virtual void vf10(); // arguments not known
+        virtual void vf14(); // arguments not known
+        virtual void vf18(); // arguments not known
+        virtual void vf1C(); // arguments not known
+        virtual void vf20(); // arguments not known
+        virtual void vf24(); // arguments not known
+        virtual void vf28(); // arguments not known
+        virtual void vf2C(u32 value);
+
+        u32 unk04;
+        Unk1F0* mpNext;
+        u32 unk0C;
+        char unk10[0x2c];
+        u32 unk3C;
+    };
+
+    // One for each joint, probably. The name is ours.
+    struct Unk1F4 {
+        ~Unk1F4();
+        char unk00[0x130];
+    };
+
+    uEffect();
+    virtual ~uEffect();
+    virtual void vf10(MtPropertyList* list);
+    virtual void vf20();
+    virtual void vf24();
+    virtual void vf28();
+    virtual void vf2C(void* context);
+    virtual bool vf30(MtSphere* sphere);
+    virtual void vf40(uCoord* parent, s32 no);
+    virtual void vf50(uCoord* parent);
+    virtual const MtMatrix& vf4C(s32 no) const;
+    virtual void vf6C();
+    virtual void vf70(); // probably clears the effect
+    virtual void vf74(); // probably stops the effect
+    virtual void vf78(); // probably starts it again
+    virtual void vf68(); // probably lets the effect finish
+    virtual uEffect* vf84();
+    virtual void vf88(); // arguments not known
+    virtual void vf8C(); // arguments not known
+    virtual bool vf90();
+    virtual void vf94(); // arguments not known
+    virtual void vf98();
+    virtual void vf9C();       // arguments not known
+    virtual void vfA0();       // arguments not known
+    virtual void vfA4() const; // arguments not known
+    virtual void vfA8() const; // arguments not known
+    virtual void vfAC();
+    virtual void vfB0();
+    virtual void vfB4();
+    virtual MtVector4 vfB8(u32 a, u32 b, const MtVector4& value); // hands back the value
+    virtual MtVector3 vfBC(u32 a, u32 b, const MtVector3& value); // hands back the value
+    virtual u32 vfC0() const;
+    virtual u32 vfC4() const;
+    virtual bool vfC8() const;
+    virtual bool vfCC() const;
+    virtual bool vfD0(u32 mode, const MtVector3& step, MtVector3& pos, f32 scale);
+    virtual void vfD4();
+    virtual bool vfD8();
+    virtual void vfDC();
+    virtual void vfE0();
+    virtual void vfE4();
+    virtual bool vfE8();
+    virtual void vfEC();
+    virtual void vfF0();
+    virtual void setEffectList(rEffectList* list);
+
+    // These two store what the effect is set up with and then call setEffectList.
+    void FUN_006647c4(rEffectList* list, u32 group, u32 material);
+    void FUN_006647ec(rEffectList* list, u32 group, u32 material, cUnit* a, s32 b, f32 c);
+    void FUN_0066418c(bool on, u32 no); // the setter of "Group"
+    void FUN_00664ce8(bool on, u32 no); // the setter of "Material"
+    void FUN_00665b04(bool mode);       // the setter of "ConstUpdateMode"
+    void FUN_006641c8(bool value);      // arguments not known
+    void setChainResetFlag(bool flag);
+    void setChildLifeFrame(u32 frame);
+    void setChildLoopFrame(u32 frame);
+    void setChildWaitFrame(u32 frame);
+    void setJointFixMode(bool mode);
+    void setJointUpdateFlag(bool flag);
+    void setLifeFrame(u32 frame);
+    void setLightPriority(u32 priority);
+    void setParticle3DScale(const MtVector3& scale);
+    void setParticleScale(f32 scale);
+    void setParentSymmetryMode(bool mode);
+    void setSeStopMode(bool mode);
+    void setUGInvalidMode(bool mode);
+    void setWaitFrame(u32 frame);
+
+    bool getChainResetFlag() const;
+    u32 getChildLifeFrame() const;
+    u32 getChildLoopFrame() const;
+    u32 getChildWaitFrame() const;
+    bool getConstUpdateMode() const;
+    u32 getGeneratorBuffSize() const;
+    u32 getGeneratorMoveNum() const;
+    u32 getGeneratorNum() const;
+    bool getJointFixMode() const;
+    u32 getJointMoveNum() const;
+    u32 getJointNum() const;
+    bool getJointUpdateFlag() const;
+    u32 getLifeFrame() const;
+    u32 getLightPriority() const;
+    MtVector3 getParticle3DScale() const;
+    f32 getParticleScale() const;
+    bool getParentSymmetryMode() const;
+    bool getSeStopMode() const;
+    bool getUGInvalidMode() const;
+    u32 getWaitFrame() const;
+    bool FUN_0071ab98(u32 no) const; // the getter of "Group"
+    u32 FUN_0071ab28() const;        // the number of groups and of materials
+    bool FUN_0071ad34(u32 no) const; // the getter of "Material"
+
+    MtVector3 mParticle3DScale;
+    f32 mParticleScale;
+    u32 unk1B4 : 16; // probably the frames of life that are left
+    u32 mLifeFrame : 16;
+    u32 mWaitFrame : 16;
+    u32 mLightPriority : 8;
+    u32 unk1BB : 8;
+    f32 mGravityCoef;
+    u32 unk1C0;
+    s32 unk1C4;
+    u32 mGroupFlag;
+    u32 mMaterialFlag;
+    cUnit* unk1D0;
+    u32 unk1D4;
+    u32 unk1D8 : 16;
+    u32 mChildLoopFrame : 16;
+    u32 mChildLifeFrame : 16;
+    u32 mChildWaitFrame : 16;
+    u32 mGeneratorNum : 16;
+    u32 mGeneratorMoveNum : 16;
+    u32 mJointNum : 16;
+    u32 mJointMoveNum : 16;
+    u32 unk1E8;
+    u32 mGeneratorBuffSize;
+    Unk1F0* unk1F0;
+    Unk1F4* unk1F4;
+    u32 unk1F8;
+    f32 unk1FC;
+    f32 unk200;
+    u32 unk204_0 : 4;
+    u32 unk204_4 : 28;
+    s32 mDrawDepthBias;
+    u16 unk20C;
+    u16 unk20E;
+};
+
+#endif
