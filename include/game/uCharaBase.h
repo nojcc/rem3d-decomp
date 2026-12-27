@@ -23,6 +23,9 @@ struct UnkAngle {
     UnkAngle(const MtVector3& v) : x(v.x), y(v.y), z(v.z) {
         unk0C.f = 0.0f;
     }
+    operator MtVector3() const {
+        return MtVector3(x, y, z);
+    }
 };
 
 // Objects a character points at whose classes are unknown.
@@ -53,7 +56,7 @@ class Unk005ed954 {
 
 class Unk005c4e58 {
   public:
-    void FUN_005c4e58(u32 arg1, s32 arg2, u32 arg3);
+    void FUN_005c4e58(u32 arg1, s32 arg2, void* arg3);
 };
 
 class Unk005ac85c {
@@ -81,6 +84,7 @@ struct UnkCF8 {
 
     void setUnk04(bool value);
     void setUnk71(bool value);
+    void setUnk130(bool value);
 };
 
 struct UnkD14 {

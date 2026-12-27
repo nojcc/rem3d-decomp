@@ -183,6 +183,15 @@ class uModel : public uBaseModel {
         return &mMotion[no];
     }
 
+    Joint* getJoint(u32 no) const { // the name is ours
+        Joint* joint = 0;
+        u8 index = unk260[no & 0xff];
+        if (index != 255) {
+            joint = &unk25C[index];
+        }
+        return joint;
+    }
+
     char unk238[0x258 - 0x238];
     u32 unk258;    // how many joints there are
     Joint* unk25C; // the joints

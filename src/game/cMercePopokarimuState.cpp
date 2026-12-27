@@ -1,5 +1,6 @@
 #include "game/cMercePopokarimuState.h"
 #include "game/FrameTime.h"
+#include "game/Unk005c68e4.h"
 #include "game/getPosition.h"
 
 namespace mercs {
@@ -815,6 +816,65 @@ void cMercePopokarimuStateDie::vf2C(uCharaBase* chara) {
 cMercePopokarimuStateWarpIn::~cMercePopokarimuStateWarpIn() {
 }
 
+#ifdef NON_MATCHING
+// One instruction short: the joint number is passed and the arguments of vf64 are loaded in another order.
+void cMercePopokarimuStateWarpIn::vf18(uCharaBase* chara, u32 arg, const void* param) {
+    cMercePopokarimuState::vf18(chara, arg, param);
+    uMercePopokarimu* enemy = static_cast<uMercePopokarimu*>(chara);
+    enemy->unk1154 = 2;
+    enemy->unk1394 = arg;
+    enemy->vf64(4, 0, 10.0f, 0.0f, 1.0f);
+    {
+        Unk005c68e4 effect;
+        enemy->unkD18->FUN_005c4e58(19, -1, &effect);
+        MtMatrix matrix = enemy->getJoint(0)->unk08;
+        effect.FUN_005c6694(matrix);
+        enemy->unkD1C->FUN_005ac85c(301, enemy->mPos);
+        unk30 = DAT_008ac6fc * 30.0f;
+        unk28 = enemy->mScale.x;
+        unk24 = DAT_008149e0;
+        unk2C = (unk28 - unk24) / unk30;
+        unk20 = DAT_008ac6f8;
+    }
+}
+
+// One instruction short; the loads of the timers and the call to vfC8 are set up in another order.
+void cMercePopokarimuStateWarpIn::vf2C(uCharaBase* chara) {
+    uMercePopokarimu* enemy = static_cast<uMercePopokarimu*>(chara);
+    switch (FUN_006ffb90()) {
+        case 0:
+            unk20 -= toSeconds(enemy->mDeltaTime);
+            if (unk20 < 0.0f) {
+                FUN_0050c860(1);
+            }
+            break;
+        case 1: {
+            MtVector3 scale = enemy->mScale;
+            unk30 -= enemy->mDeltaTime;
+            if (unk30 > 0.0f) {
+                f32 step = enemy->mDeltaTime * unk2C;
+                scale.x -= step;
+                scale.y -= step;
+                scale.z -= step;
+                if (scale.y <= DAT_008149e0) {
+                    scale = MtVector3(DAT_008149e0, DAT_008149e0, DAT_008149e0);
+                }
+            } else {
+                FUN_0050c860(2);
+                scale = MtVector3(DAT_008149e0, DAT_008149e0, DAT_008149e0);
+            }
+            enemy->mScale = scale;
+            break;
+        }
+        case 2:
+            if (enemy->FUN_006fcb10()) {
+                enemy->vfC8(34, 0, 0);
+            }
+            break;
+    }
+}
+#endif
+
 void cMercePopokarimuStateWarpIn::vf30(uCharaBase* chara) {
     chara->unk04_10 |= 2;
     chara->unkCF8->setUnk04(true);
@@ -824,6 +884,85 @@ void cMercePopokarimuStateWarpIn::vf30(uCharaBase* chara) {
 
 cMercePopokarimuStateWarpOut::~cMercePopokarimuStateWarpOut() {
 }
+
+#ifdef NON_MATCHING
+// Two instructions short: the address of unk13A8 is not kept and the stores after it are in another order.
+void cMercePopokarimuStateWarpOut::vf18(uCharaBase* chara, u32 arg, const void* param) {
+    cMercePopokarimuState::vf18(chara, arg, param);
+    uMercePopokarimu* enemy = static_cast<uMercePopokarimu*>(chara);
+    enemy->unk1154 = 2;
+    enemy->vf64(4, 0, 10.0f, 0.0f, 1.0f);
+    enemy->unk04_10 &= ~2;
+    enemy->unkCF8->setUnk04(false);
+    enemy->unkCF8->setUnk130(true);
+    enemy->FUN_005133b4(enemy->unk1394);
+    enemy->FUN_00513190();
+    unk28 = enemy->unk13A8.x;
+    unk30 = DAT_008ac708 * 30.0f;
+    unk24 = DAT_008149e0;
+    unk2C = (unk28 - unk24) / unk30;
+    unk20 = DAT_008ac700;
+    enemy->mScale = MtVector3(DAT_008149e0, DAT_008149e0, DAT_008149e0);
+}
+
+// One instruction short: the second clamp is predicated where the original branches, and registers differ.
+void cMercePopokarimuStateWarpOut::vf2C(uCharaBase* chara) {
+    uMercePopokarimu* enemy = static_cast<uMercePopokarimu*>(chara);
+    switch (FUN_006ffb90()) {
+        case 0:
+            unk20 -= toSeconds(enemy->mDeltaTime);
+            if (unk20 < 0.0f) {
+                Unk005c68e4 effect;
+                enemy->unkD18->FUN_005c4e58(20, -1, &effect);
+                MtMatrix matrix = enemy->getJoint(0)->unk08;
+                effect.FUN_005c6694(matrix);
+                enemy->unkD1C->FUN_005ac85c(302, enemy->mPos);
+                enemy->FUN_004fb868(0x1000, enemy->mPos);
+                unk20 = DAT_008ac704;
+                FUN_0050c860(1);
+            }
+            break;
+        case 1:
+            unk20 -= toSeconds(enemy->mDeltaTime);
+            if (unk20 < 0.0f) {
+                enemy->vf64(4, 0, 10.0f, 0.0f, 1.0f);
+                enemy->unk04_10 |= 2;
+                enemy->unkCF8->setUnk04(true);
+                uCoord* target = static_cast<uCoord*>(enemy->FUN_004fab58());
+                if (target) {
+                    UnkAngle angle = enemy->getAngle();
+                    angle.y = enemy->FUN_004e6cb4(target->mPos);
+                    enemy->FUN_00639878(angle);
+                }
+                FUN_0050c860(2);
+            }
+            break;
+        case 2: {
+            MtVector3 scale = enemy->mScale;
+            unk30 -= enemy->mDeltaTime;
+            if (unk30 >= 0.0f) {
+                f32 step = enemy->mDeltaTime * unk2C;
+                scale.x += step;
+                scale.y += step;
+                scale.z += step;
+                if (scale.y >= unk28) {
+                    scale = MtVector3(unk28, unk28, unk28);
+                }
+            } else {
+                FUN_0050c860(3);
+                scale = MtVector3(unk28, unk28, unk28);
+            }
+            enemy->mScale = scale;
+            break;
+        }
+        case 3:
+            if (enemy->mMotion[0].mState & 4) {
+                enemy->unk1150 = 1;
+            }
+            break;
+    }
+}
+#endif
 
 void cMercePopokarimuStateWarpOut::vf30(uCharaBase* chara) {
     chara->unk04_10 |= 2;

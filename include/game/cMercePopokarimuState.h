@@ -7,6 +7,13 @@
 
 namespace mercs {
 
+extern const f32 DAT_008149e0; // probably the scale of it while it warps
+extern f32 DAT_008ac6f8;
+extern f32 DAT_008ac6fc;
+extern f32 DAT_008ac700;
+extern f32 DAT_008ac704;
+extern f32 DAT_008ac708;
+
 extern const f32 DAT_008ac6f0;
 extern const f32 DAT_00814930[]; // probably how long it waits, by some level
 extern const f32 DAT_008149b4[]; // probably another time, by the same level
@@ -528,7 +535,12 @@ class cMercePopokarimuStateWarpIn : public cMercePopokarimuState {
     virtual void vf2C(uCharaBase* chara);
     virtual void vf30(uCharaBase* chara);
 
-    char unk20[0x18];
+    f32 unk20; // probably how long this step lasts
+    f32 unk24; // the scale it goes to
+    f32 unk28; // the scale it started with
+    f32 unk2C; // how much the scale changes a frame
+    f32 unk30; // how long the change still takes
+    char unk34[4];
 };
 
 class cMercePopokarimuStateWarpOut : public cMercePopokarimuState {
@@ -549,7 +561,12 @@ class cMercePopokarimuStateWarpOut : public cMercePopokarimuState {
     virtual void vf2C(uCharaBase* chara);
     virtual void vf30(uCharaBase* chara);
 
-    char unk20[0x18];
+    f32 unk20; // probably how long this step lasts
+    f32 unk24; // the scale it goes to
+    f32 unk28; // the scale it started with
+    f32 unk2C; // how much the scale changes a frame
+    f32 unk30; // how long the change still takes
+    char unk34[4];
 };
 
 } // namespace mercs

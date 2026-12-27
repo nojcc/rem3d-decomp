@@ -10,4 +10,8 @@ void UnkCF8::setUnk71(bool value) {
     unk71 = value;
 }
 
+void UnkCF8::setUnk130(bool value) {
+    unk130 = value;
+}
+
 } // namespace mercs

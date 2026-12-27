@@ -2136,8 +2136,10 @@ vaddr,name,mangled
 005c1644,mercs::cCameraControlInfo::cCameraControlInfo,_ZN5mercs18cCameraControlInfoC1Ev
 005c1688,mercs::cCameraControlInfo::~cCameraControlInfo,_ZN5mercs18cCameraControlInfoD0Ev
 005c16b0,mercs::cCameraControlInfo::~cCameraControlInfo,_ZN5mercs18cCameraControlInfoD1Ev
+005c4d64,mercs::Unk005c68e4::~Unk005c68e4,_ZN5mercs11Unk005c68e4D1Ev
 005c4e58,mercs::Unk005c4e58::FUN_005c4e58,_ZN5mercs11Unk005c4e5812FUN_005c4e58Ejij
 005c6668,mercs::Unk005c6668::FUN_005c6668,_ZN5mercs11Unk005c666812FUN_005c6668Ev
+005c68e4,mercs::Unk005c68e4::Unk005c68e4,_ZN5mercs11Unk005c68e4C1Ev
 005c76c8,mercs::rEffectParamList::EffectParam::vf10,_ZN5mercs16rEffectParamList11EffectParam4vf10EP14MtPropertyList
 005c7ae4,mercs::rEffectParamList::EffectParam::FUN_005c7ae4,_ZN5mercs16rEffectParamList11EffectParam12FUN_005c7ae4Ev
 005c7ae8,mercs::rEffectParamList::EffectParam::FUN_005c7ae8,_ZN5mercs16rEffectParamList11EffectParam12FUN_005c7ae8EPKc

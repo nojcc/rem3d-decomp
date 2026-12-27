@@ -27,7 +27,7 @@ class uMerceEnemy : public uEnemyBase {
     virtual void vfC0();
     virtual void vfC4() {
     } // empty here; uMajini's vtable has a function
-    virtual void vfC8();
+    virtual void vfC8(u32 arg1, u32 arg2, u32 arg3);
     virtual void vfCC() {
     } // removed from every vtable in the image
     virtual void vfD0();
@@ -72,6 +72,7 @@ class uMerceEnemy : public uEnemyBase {
     void FUN_004faac8();
     bool FUN_004fc878(uCharaBase* target, u32 arg1, u32 arg2); // probably whether an attack hits
     void* FUN_004fab58();
+    f32 FUN_004e6cb4(const MtVector3& pos); // probably the direction to a point
     void FUN_004f90e0();
     void FUN_004f9e5c();
     void FUN_004fa7a0(u32 arg1, u32 arg2, u32 arg3);

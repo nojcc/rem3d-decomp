@@ -9,12 +9,15 @@ class uMercePopokarimu : public uMerceEnemy {
     MT_CLASS(uMercePopokarimu)
 
     void FUN_005131a0();
+    void FUN_00513190();       // sets unk1394 to 7
+    void FUN_005133b4(u32 no); // probably moves it to place no of seven
 
     u8 unk1384;
     f32 unk1388; // probably how long it still waits
     f32 unk138C;
     f32 unk1390;
-    char unk1394[0x14];
+    u32 unk1394; // probably the place it warps to
+    char unk1398[0x10];
     MtVector3 unk13A8; // the scale it has outside a warp
 };
 
