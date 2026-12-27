@@ -1,0 +1,294 @@
+"""The whole build on a made-up game: a small program compiled by the real compiler is the "original".
+
+No game data is used. Needs wibo (run in the build image) and the compiler in tools_cache/.
+"""
+
+import hashlib
+import json
+import shutil
+import struct
+from pathlib import Path
+
+import compiler
+import matched_kept
+import pytest
+from elf import STT_FUNC, Elf
+from project import BuildError, Project
+
+ROOT = Path(__file__).resolve().parent.parent
+IMAGE_SIZE = 0x8000
+SEGMENTS = {
+    ".text": ["0x100000", "0x104000"],
+    ".rodata": ["0x104000", "0x106000"],
+    ".data": ["0x106000", "0x108000"],
+    ".bss": ["0x108000", "0x109000"],
+}
+INIT_ENTRY = 0x103F00
+
+HEADER = """struct Base {
+    Base();
+    virtual ~Base();
+    virtual int get();
+    int x;
+};
+inline int counter() {
+    static int count = 7;
+    return ++count;
+}
+struct Empty {
+    virtual void key();
+    ~Empty();
+};
+struct Holder : Empty {
+    virtual void key();
+    virtual ~Holder();
+};
+int external(int);
+int other(int);
+extern int gValue;
+extern int gStart;
+extern int gShared;
+extern int gUnrelated;
+"""
+
+FIRST = """#include "types.h"
+Holder::~Holder() {}
+Base::Base() : x(0) {}
+Base::~Base() {}
+int Base::get() {
+    return x;
+}
+int gValue;
+int gStart = 5;
+struct Registration {
+    Registration(const char* name, int size);
+    int kept;
+};
+static Registration s_registration("a made-up name", 16);
+__declspec(noinline) int one() {
+    return 1;
+}
+int caller(int a) {
+    return external(a) + gValue + gShared + counter() + one();
+}
+int tail(int a) {
+    return external(a + 2);
+}
+#ifdef NON_MATCHING
+int unfinished(int a) {
+    return a * 1234;
+}
+#endif
+"""
+
+SECOND = """#include "types.h"
+Empty::~Empty() {}
+int again() {
+    return counter() * 3;
+}
+"""
+
+# name -> address; "after" must follow tail(), so that the branch to it becomes a no-op
+FUNCTIONS = {
+    "_ZN4BaseC1Ev": 0x100100,
+    "_ZN4BaseD1Ev": 0x100140,
+    "_ZN4BaseD0Ev": 0x100180,
+    "_ZN4Base3getEv": 0x1001C0,
+    "_Z3onev": 0x100200,
+    "_ZN6HolderD0Ev": 0x100700,  # calls the empty ~Empty(), which has no address
+    "_Z6calleri": 0x100240,
+    "_Z5againv": 0x100300,
+    "_Z4taili": 0x100400,
+    "sti": 0x100500,
+    "_Z10unfinishedi": 0x100600,
+    "_Z5otheri": 0x102000,
+    "_ZN12RegistrationC1EPKci": 0x102100,
+    "_ZdlPv": 0x102200,
+    "__cxa_guard_acquire": 0x102300,
+    "__cxa_guard_release": 0x102400,
+    "__aeabi_atexit": 0x102500,
+}
+DATA = {
+    "_ZTV4Base": 0x104000,
+    "gStart": 0x106000,
+    "_ZZ7countervE5count": 0x106100,
+    "gValue": 0x106004,
+    "gShared": 0x106200,
+    "gUnrelated": 0x106300,
+    "_ZGVZ7countervE5count": 0x108004,
+    "__dso_handle": 0x108800,
+}
+
+needs_compiler = pytest.mark.skipif(
+    not (shutil.which("wibo") and (ROOT / "tools_cache" / "armcc").exists()), reason="needs wibo and the compiler"
+)
+
+
+def write_csv(path, header, rows):
+    path.write_text("\n".join([header, *rows]) + "\n")
+
+
+class Game:
+    """A project directory with its own sources, symbols, table and original."""
+
+    def __init__(self, root):
+        self.root = root
+        for folder in ("config/us", "symbols", "src/game", "include", "orig/us"):
+            (root / folder).mkdir(parents=True)
+        (root / "tools_cache").symlink_to((ROOT / "tools_cache").resolve())
+        config = json.loads((ROOT / "config" / "us" / "libraries.json").read_text())
+        config["default"]["flags"].append("--no_rtti_data")  # no type information beside the vtable
+        (root / "config" / "us" / "libraries.json").write_text(json.dumps(config))
+        (root / "include" / "types.h").write_text(HEADER)
+        (root / "src" / "game" / "first.cpp").write_text(FIRST)
+        (root / "src" / "game" / "second.cpp").write_text(SECOND)
+        self.set_original(bytes(IMAGE_SIZE))
+        self.describe()
+
+    def set_original(self, data):
+        (self.root / "orig" / "us" / "code.bin").write_bytes(data)
+        version = {
+            "code_bin": {"size": hex(len(data)), "sha256": hashlib.sha256(data).hexdigest()},
+            "segments": SEGMENTS,
+        }
+        (self.root / "config" / "versions.json").write_text(json.dumps({"us": version}))
+
+    def describe(self):
+        """Compile once to learn the sizes and the initialiser's name, then write symbols and table."""
+        project = Project(self.root)
+        units = compiler.units(project)
+        compiler.compile_all(project, units)
+        sizes = {}
+        functions = dict(FUNCTIONS)
+        for unit in units:
+            elf = Elf.load(unit.obj)
+            for y in elf.symbols():
+                if y["type"] == STT_FUNC and y["shndx"] and y["size"]:
+                    name = y["name"]
+                    if name.startswith("__sti___"):
+                        functions[name] = functions.pop("sti")
+                    sizes[name] = elf.sections[y["shndx"]]["size"]
+        self.sti = next(a for n, a in functions.items() if n.startswith("__sti___"))
+        functions["_Z8externali"] = functions["_Z4taili"] + sizes["_Z4taili"]
+        self.functions = functions
+        write_csv(
+            self.root / "symbols" / "functions.csv",
+            "vaddr,name,mangled",
+            ["%08x,%s," % (a, n) for n, a in functions.items()],
+        )
+        write_csv(self.root / "symbols" / "data.csv", "vaddr,name,unit", ["%08x,%s," % (a, n) for n, a in DATA.items()])
+        write_csv(
+            self.root / "config" / "us" / "functions.csv",
+            "address,size,code,thumb,kind",
+            sorted("%08x,%d,%d,0,func" % (a, sizes.get(n, 16), sizes.get(n, 16)) for n, a in functions.items()),
+        )
+
+    def run(self, compile_module, *extra):
+        args = compile_module.argparse.Namespace(
+            root=self.root, table=None, objects=False, no_check="--no-check" in extra, jobs=2
+        )
+        compile_module.build(args)
+        return self.root / "build" / "us" / "code.bin"
+
+    def make_original(self, compile_module):
+        """Link against zeros, add the initialiser's table entry and take the result as the original."""
+        image = bytearray(IMAGE_SIZE)
+        struct.pack_into("<I", image, INIT_ENTRY - 0x100000, (self.sti - INIT_ENTRY) & 0xFFFFFFFF)
+        self.set_original(bytes(image))
+        # Twice: the linker inlines one() only once its instructions are in the original.
+        for _ in range(2):
+            built = self.run(compile_module, "--no-check").read_bytes()
+            self.set_original(built)
+        return built
+
+    def edit(self, rel, old, new):
+        path = self.root / rel
+        text = path.read_text()
+        assert old in text
+        path.write_text(text.replace(old, new))
+
+
+@pytest.fixture(scope="module")
+def compile_module():
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("compile_entry", ROOT / "compile.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+@pytest.fixture
+def game(tmp_path, compile_module):
+    g = Game(tmp_path)
+    g.original = g.make_original(compile_module)
+    return g
+
+
+def word(data, address):
+    return struct.unpack_from("<I", data, address - 0x100000)[0]
+
+
+@needs_compiler
+def test_matching_build(game, compile_module):
+    built = game.run(compile_module).read_bytes()
+    assert built == game.original
+    report = json.loads((game.root / "build" / "us" / "report.json").read_text())
+    placed = {int(f["address"], 16) for f in report["functions"]}
+    assert game.functions["_Z6calleri"] in placed
+    assert game.functions["_Z10unfinishedi"] not in placed  # context only
+    words = [w for (w,) in struct.iter_unpack("<I", built)]
+    assert 0xE1A00000 in words  # the branch to the next function
+    assert 0xE3A00001 in words  # one() inlined by the linker
+    assert matched_kept.main(["--root", str(game.root), "--write"]) == 0
+
+
+@needs_compiler
+def test_call_to_empty_destructor(game, compile_module):
+    built = game.run(compile_module).read_bytes()
+    start = game.functions["_ZN6HolderD0Ev"]
+    body = [word(built, start + 4 * i) for i in range(4)]
+    assert 0xE1A00000 in body  # mov r0, r0 where the object has bl ~Empty()
+    assert not any(w >> 24 == 0xEB for w in body)
+
+
+@needs_compiler
+@pytest.mark.parametrize(
+    "old, new, message",
+    [
+        ("external(a) +", "external(a) -", "bytes differ"),
+        ("+ gShared", "", "size"),
+        ("external(a) +", "other(a) +", "bytes differ; first difference.*bl to 00102000"),
+        ("+ gShared", "+ gUnrelated", "bytes differ"),
+    ],
+    ids=["wrong-bytes", "shorter", "wrong-call", "wrong-data"],
+)
+def test_rejected(game, compile_module, old, new, message):
+    game.edit("src/game/first.cpp", old, new)
+    with pytest.raises(BuildError, match="(?s)" + message):
+        game.run(compile_module)
+    assert not (game.root / "build" / "us" / "report.json").exists()
+
+
+@needs_compiler
+def test_lost_match(game, compile_module):
+    game.run(compile_module)
+    assert matched_kept.main(["--root", str(game.root), "--write"]) == 0
+    game.edit("src/game/second.cpp", "int again() {\n    return counter() * 3;\n}\n", "")
+    game.run(compile_module)  # the image still matches, from the original's bytes
+    assert matched_kept.main(["--root", str(game.root)]) == 1
+
+
+@needs_compiler
+def test_refuses_wrong_inputs(game, compile_module):
+    path = game.root / "orig" / "us" / "code.bin"
+    path.write_bytes(b"\1" + game.original[1:])
+    with pytest.raises(BuildError, match="not the supported executable"):
+        game.run(compile_module)
+    path.write_bytes(game.original)
+    config = game.root / "config" / "us" / "libraries.json"
+    data = json.loads(config.read_text())
+    data["compilers"][data["default"]["compiler"]] = "0" * 64
+    config.write_text(json.dumps(data))
+    with pytest.raises(BuildError, match="sha256"):
+        game.run(compile_module)
