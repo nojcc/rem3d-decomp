@@ -12,16 +12,15 @@ class uActionIcon : public cUnit {
     class cIconParam : public MtObject {
         MT_CLASS(cIconParam)
 
-        virtual void vf10(MtPropertyList* list);
-
         cIconParam();
         virtual ~cIconParam();
+        virtual void vf10(MtPropertyList* list);
 
-        u16 unk04;
-        MtVector3 unk08;
-        MtVector3 unk18;
-        s32 unk28;
-        s32 unk2C;
+        u16 mType; // registered as a signed 32-bit value
+        MtVector3 mIconPos;
+        MtVector3 mIconNormal;
+        MtObject* mpParent;
+        s32 mParentNo;
     };
 
     char unk30[0x1d8];

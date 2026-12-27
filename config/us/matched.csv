@@ -492,6 +492,7 @@ address,name,unit
 006cef20,_ZNK19uColorCorrectFilter9Corrector8isEnableEv,src/engine/uColorCorrectFilter
 006d33f8,_ZNK19uGrassWindDirection3Dti11newInstanceEv,src/engine/uGrassWind
 006d3670,_ZNK20cAICopiableParameter3Dti11newInstanceEv,src/engine/cAICopiableParameter
+006dbe64,_ZNK3app11uActionIcon10cIconParam6getDTIEv,src/demo/uActionIcon
 006e0cf4,_ZNK3app17cFlowStateManager3Dti11newInstanceEv,src/demo/cFlowStateManager
 006e0d70,_ZNK3app17cFlowStateManager6getDTIEv,src/demo/cFlowStateManager
 006e3bb0,_ZNK3app11rEnemyParam6cParam3Dti11newInstanceEv,src/demo/rEnemyParam
@@ -594,6 +595,7 @@ address,name,unit
 006f12b0,_ZNK5cWind19getDirPitchCycleAddEv,src/engine/cWind
 006f12b8,_ZNK5cWind3Dti11newInstanceEv,src/engine/cWind
 006f12f8,_ZNK5cWind6getDTIEv,src/engine/cWind
+006f232c,_ZNK5mercs11uActionIcon10cIconParam6getDTIEv,src/game/uActionIcon
 006fac98,_ZNK5mercs17cFlowStateManager3Dti11newInstanceEv,src/game/cFlowStateManager
 006fad14,_ZNK5mercs17cFlowStateManager6getDTIEv,src/game/cFlowStateManager
 006fadd4,_ZN5mercs5aS00012FUN_006fadd4Ev,src/game/aS000

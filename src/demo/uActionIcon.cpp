@@ -1,8 +1,20 @@
 #include "demo/uActionIcon.h"
+#include "engine/MtPropertyList.h"
 
 namespace app {
 
-uActionIcon::cIconParam::cIconParam() : unk04(0), unk08(DAT_008edab0), unk18(DAT_008edb00), unk28(0), unk2C(-1) {
+#ifdef NON_MATCHING
+void uActionIcon::cIconParam::vf10(MtPropertyList* list) {
+    list->FUN_002234b8(MtProperty(this, "mType", reinterpret_cast<s32*>(&mType)));
+    list->FUN_002234b8(MtProperty(this, "mIconPos", &mIconPos));
+    list->FUN_002234b8(MtProperty(this, "mIconNormal", &mIconNormal));
+    list->FUN_002234b8(MtProperty(this, "mpParent", &mpParent, 0x10));
+    list->FUN_002234b8(MtProperty(this, "mParentNo", &mParentNo));
+}
+#endif
+
+uActionIcon::cIconParam::cIconParam()
+    : mType(0), mIconPos(DAT_008edab0), mIconNormal(DAT_008edb00), mpParent(0), mParentNo(-1) {
 }
 
 uActionIcon::cIconParam::~cIconParam() {
