@@ -25,6 +25,7 @@ vaddr,name,unit
 00815c9c,.constdata,src/game/rEventCollision
 00815de4,.constdata,src/game/rCollisionAdjust
 008396d8,.constdata,src/engine/cUnit
+0083e214,.constdata,src/engine/uModel
 0083fc50,.constdata,src/engine/cWind
 00841aa0,configuration_table,src/zlib/1.2.1/deflate
 00849d50,.constdata,src/demo/rEnemyParam
@@ -87,6 +88,8 @@ vaddr,name,unit
 00899278,_ZTVN5mercs16rCollisionAdjust13CollisionList3DtiE,
 0089928c,_ZTVN5mercs16rCollisionAdjust13CollisionListE,
 0089accc,_ZTVN6rModel3DtiE,
+0089af40,_ZTVN6uModel5Joint3DtiE,
+0089af54,_ZTVN6uModel5JointE,
 0089b390,_ZTVN8MtObject3DtiE,
 008cd648,static_l_desc,src/zlib/1.2.1/trees
 008d5594,static_l_desc,src/zlib/1.2.3/trees
@@ -115,6 +118,7 @@ vaddr,name,unit
 00910084,_ZN7uCamera3DTIE,
 00910258,_ZN11uConstraint3DTIE,
 00910570,_ZN12uCuboidLight3DTIE,
+00910850,_ZN6uModel5Joint3DTIE,
 0091094c,_ZN12uOrthoCamera3DTIE,
 009154b8,_ZN3app8rArrange11ArrangeList3DTIE,
 00916130,_ZN15MtCollisionUtil6MtList3DTIE,
