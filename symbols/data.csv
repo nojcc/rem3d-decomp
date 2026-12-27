@@ -17,6 +17,8 @@ vaddr,name,unit
 0074c35c,__sti___15_cRemoteCall_cpp,src/engine/cRemoteCall
 0074cf1c,__sti___15_rEnemyParam_cpp,src/game/rEnemyParam
 0074cff0,__sti___15_rEnemyParam_cpp,src/demo/rEnemyParam
+0074daa4,__sti___15_sGameConfig_cpp,src/game/sGameConfig
+0074dbc0,__sti___15_sGameConfig_cpp,src/demo/sGameConfig
 00755458,__sti___16_cNeckControl_cpp,src/game/cNeckControl
 00755590,__sti___16_cNeckControl_cpp,src/demo/cNeckControl
 00758480,__sti___16_rAttackParam_cpp,src/game/rAttackParam
@@ -159,6 +161,10 @@ vaddr,name,unit
 00862b78,_ZTVN19uColorCorrectFilter3DtiE,
 00862b8c,_ZTVN19uColorCorrectFilter9Corrector3DtiE,
 00862ba0,_ZTVN19uColorCorrectFilter9CorrectorE,
+008675f0,_ZTVN3app11sGameConfig3DtiE,
+00867604,_ZTVN3app11sGameConfig8cControl3DtiE,
+00867618,_ZTVN3app11sGameConfig8cControlE,
+00867638,_ZTVN3app11sGameConfigE,
 008677c0,_ZTVN3app11uActionIcon10cIconParamE,
 0086a080,_ZTVN3app17cFlowStateManagerE,
 0086ba1c,_ZTVN3app10rItemParam9ItemParamE,
@@ -205,6 +211,7 @@ vaddr,name,unit
 00876f28,_ZTVN3app17rScrollVisibilityE,
 0087766c,_ZTVN3app16cSessionListener3DtiE,
 00877680,_ZTVN3app16cSessionListenerE,
+008777a0,_ZTV11MtSingletonIN3app11sGameConfigELj1EE,
 00878008,_ZTVN3app15cEventCollision3DtiE,
 0087801c,_ZTVN3app15cEventCollisionE,
 008780ac,_ZTVN3app15rEventCollision13CollisionList3DtiE,
@@ -220,6 +227,10 @@ vaddr,name,unit
 00879754,_ZTVN5cArea3DtiE,
 008797a0,_ZTVN5cUnit3DtiE,
 008797b4,_ZTVN5cWind3DtiE,
+00879b7c,_ZTVN5mercs11sGameConfig3DtiE,
+00879b90,_ZTVN5mercs11sGameConfig8cControl3DtiE,
+00879ba4,_ZTVN5mercs11sGameConfig8cControlE,
+00879bc4,_ZTVN5mercs11sGameConfigE,
 00879d4c,_ZTVN5mercs11uActionIcon10cIconParamE,
 0087fb30,_ZTVN5mercs15cFlowManageArea3DtiE,
 0087fbc4,_ZTVN5mercs17cFlowStateManagerE,
@@ -266,6 +277,7 @@ vaddr,name,unit
 00898010,_ZTVN5mercs14rStartPositionE,
 008986b4,_ZTVN5mercs16cSessionListener3DtiE,
 008986c8,_ZTVN5mercs16cSessionListenerE,
+00898818,_ZTV11MtSingletonIN5mercs11sGameConfigELj1EE,
 00899140,_ZTVN5mercs15cEventCollision3DtiE,
 00899154,_ZTVN5mercs15cEventCollisionE,
 008991e4,_ZTVN5mercs15rEventCollision13CollisionList3DtiE,
@@ -321,9 +333,12 @@ vaddr,name,unit
 008cdcf0,.data,src/demo/cCharaStateBase
 008d5150,DAT_008d5150,
 008d5594,static_l_desc,src/zlib/1.2.3/trees
+008d5680,_ZGVN11MtSingletonIN3app11sGameConfigELj1EE10sInstancesE,
+008d5684,_ZN11MtSingletonIN3app11sGameConfigELj1EE10sInstancesE,
 008d56d0,_ZGVN11MtSingletonIN3app7sPlayerELj1EE10sInstancesE,
 008d56d4,_ZN11MtSingletonIN3app7sPlayerELj1EE10sInstancesE,
-008d5838,_ZN5mercs11Unk008d583810mpInstanceE,
+008d5834,_ZGVN11MtSingletonIN5mercs11sGameConfigELj1EE10sInstancesE,
+008d5838,_ZN11MtSingletonIN5mercs11sGameConfigELj1EE10sInstancesE,
 008d5894,_ZGVN11MtSingletonIN5mercs7sPlayerELj1EE10sInstancesE,
 008d5898,_ZN11MtSingletonIN5mercs7sPlayerELj1EE10sInstancesE,
 008d58d8,_ZN5mercs11Unk008d58d810mpInstanceE,
@@ -361,6 +376,8 @@ vaddr,name,unit
 008de144,_ZN5mercs16rCollisionAdjust3DTIE,
 008de168,_ZN5mercs16rCollisionAdjust13CollisionList3DTIE,
 008de2f4,_ZN5mercs16rEffectParamList11EffectParam3DTIE,
+008def9c,_ZN5mercs11sGameConfig3DTIE,
+008defc0,_ZN5mercs11sGameConfig8cControl3DTIE,
 008e08f8,_ZN5mercs14rStartPosition3DTIE,
 008e0a60,_ZN5mercs16cSessionListener3DTIE,
 008e0cf4,_ZN5mercs10cKillCount6cCount3DTIE,
@@ -449,6 +466,8 @@ vaddr,name,unit
 0091efe4,_ZN3app16rCollisionAdjust3DTIE,
 0091f008,_ZN3app16rCollisionAdjust13CollisionList3DTIE,
 0091f128,_ZN3app16rEffectParamList11EffectParam3DTIE,
+0091f6a4,_ZN3app11sGameConfig3DTIE,
+0091f6c8,_ZN3app11sGameConfig8cControl3DTIE,
 00923500,_ZN12cPrimTagList3DTIE,
 009235b4,_ZN8nNetwork6Member3DTIE,
 0092371c,_ZN10rGrassWind3DTIE,

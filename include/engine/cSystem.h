@@ -8,6 +8,7 @@ class cSystem : public MtObject {
 
     cSystem();
     virtual ~cSystem();
+    virtual void vf10(MtPropertyList* list);
     virtual void vf18();
     virtual void vf1C();
 
