@@ -3,9 +3,11 @@
 
 #include "engine/MtMatrix.h"
 #include "engine/MtQuaternion.h"
+#include "engine/MtVector.h"
 #include "engine/cUnit.h"
 
-// Probably a unit with a place in the world.
+// Probably a unit with a place in the world. The members that are declared as properties have the engine's names; the
+// others are named after their offsets.
 class uCoord : public cUnit {
     MT_CLASS(uCoord)
 
@@ -16,17 +18,26 @@ class uCoord : public cUnit {
     // Stores the parent and the number of its joint, as the constructor does with no parent.
     virtual void vf40(uCoord* parent, s32 no);
     // Slots the vtable has; nothing is known of these functions' arguments.
-    virtual void vf44();
+    virtual void vf44(); // probably works out the matrix at 0x70 from the place
     virtual void vf48();
-    virtual void vf4C() const; // const by the link order
+    // The matrix of the joint with a number; here the unit's world matrix, whatever the number.
+    virtual const MtMatrix& vf4C(s32 no) const;
 
-    uCoord* FUN_0063a028() {
-        return mpParent;
-    }
+    uCoord* getParent();
+    u32 getOrder();
+    void setOrder(u32 order);
+    u32 getParentFlags();
+    void setParentFlags(u32 flags);
+    MtVector3 getAngle() const;                // the angles of mQuat, in the order of mOrder
+    void FUN_00638ac4(const MtVector3& angle); // the setter of "mAngle"
+    void FUN_00639878(const MtVector3& angle); // sets mQuat from angles
+    void FUN_00639fe4(f32 angle);              // sets the angle about the y axis
 
     uCoord* mpParent;
     s32 mParentNo;
-    char unk38[8];
+    u32 mOrder : 16;
+    u32 mParentFlags : 16;
+    char unk3C[4];
     MtVector3 mPos;
     MtQuaternion mQuat;
     MtVector3 mScale;

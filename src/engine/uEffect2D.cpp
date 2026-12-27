@@ -185,7 +185,7 @@ void uEffect2D::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mPos", &mPos, 0x600));
     list->FUN_002234b8(MtProperty(this, "mParentNo", &mParentNo));
     list->FUN_002234b8(
-        MtProperty(this, "mpParent", MtProperty::TYPE_CLASS_REF, &uCoord::FUN_0063a028, &uEffect2D::vf50, 0x10));
+        MtProperty(this, "mpParent", MtProperty::TYPE_CLASS_REF, &uCoord::getParent, &uEffect2D::vf50, 0x10));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 0));
     list->FUN_002234b8(MtProperty(this, "mScreenPos", &mScreenPos, 0x600));
     list->FUN_002234b8(MtProperty(this, "Mode", MtProperty::TYPE_GROUP, 4));
