@@ -18,7 +18,7 @@ class uMerceThink : public uEnemyThink {
     virtual void vf40();
     virtual void vf44(void* target);
     virtual void vf48();
-    virtual void vf4C(u32 arg1, u32 arg2, u32 arg3);
+    virtual void vf4C(u32 no, u32 arg, const void* param); // probably enters the action of a number
     virtual void vf50() {
     } // removed from every vtable in the image
     virtual void vf54();
@@ -43,7 +43,9 @@ class uMerceThink : public uEnemyThink {
     uCharaBase* unk38; // the character it thinks for
     u8 unk3C;
     bool unk3D;
-    char unk3E[0xa];
+    char unk3E[2];
+    u32 unk40; // probably the number of the current action
+    char unk44[4];
     f32 unk48; // probably the time spent on the current action
     char unk4C[0x1c];
 };

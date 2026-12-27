@@ -1,6 +1,9 @@
 #include "game/uMercePopokarimuThink.h"
 #include "engine/sMain.h"
 #include "game/FrameTime.h"
+#include "game/getPosition.h"
+#include "game/cMercePopokarimuState.h"
+#include "game/cCharaStateManager.h"
 
 namespace mercs {
 
@@ -18,26 +21,313 @@ void uMercePopokarimuThink::vf68() {
 #endif
 
 #ifdef NON_MATCHING
-// The original calls FUN_0053301c and FUN_00532124, which are inlined here while the file has few calls of them.
+// The same number of instructions: the original stores the target's position after taking the offset.
 u32 uMercePopokarimuThink::FUN_00532d44() {
     uCharaBase* other = unk68->FUN_004f9f58();
     if (!other) {
         return FUN_00531eac();
     }
     const MtVector3& to = other->mPos;
-    MtVector3 offset = to - unk68->mPos;
     u32 no = 0;
     unk68->setUnk1128(to);
+    MtVector3 offset = to - unk68->mPos;
     FUN_00531368(unk68->mPos, to);
-    if (FUN_0053301c(0.5235988f, true)) {
+    if (FUN_0053301c(0.52359885f, true)) {
         no = FUN_00532124(0);
     }
-    if (offset.lengthSq() < DAT_008ac6a0 * DAT_008ac6a0 && unk68->FUN_004f8518(100) < 75) {
+    f32 distanceSq = offset.lengthSq();
+    if (DAT_008ac6a0 * DAT_008ac6a0 > distanceSq && unk68->FUN_004f8518(100) < 75) {
         no = 21;
     }
     return no;
 }
 #endif
+
+#ifdef NON_MATCHING
+// The same instructions but for one more in the original, with registers swapped after the distance is taken.
+u32 uMercePopokarimuThink::FUN_00531d0c() {
+    u32 no = 0;
+    if (unk68->unk1384 == 1) {
+        no = 16;
+    }
+    uCharaBase* target = static_cast<uCharaBase*>(unk68->mpTarget);
+    if (!target) {
+        return no;
+    }
+    const MtVector3& to = target->mPos;
+    MtVector3 offset = to - unk68->mPos;
+    u32 act = 1;
+    f32 distanceSq = offset.lengthSq();
+    if (DAT_008ac690 * DAT_008ac690 > distanceSq) {
+        act = 17;
+    }
+    if (unk68->unk1384 && !(unk68->unk1154 & 0x501060) && !isRunning(mLandCheckTimer)) {
+        u32 next = 17;
+        mLandCheckTimer = DAT_008ac6cc;
+        if (FUN_0053301c(0.52359885f, true)) {
+            next = FUN_00532124(next);
+        }
+        return next;
+    }
+    switch (act) {
+        case 0:
+            return FUN_00531eac();
+        case 1:
+            return FUN_005323d8();
+        case 17: {
+            void* other = FUN_00532e50(true);
+            if (other) {
+                vf44(other);
+                return FUN_00532d44();
+            }
+            if (vf94(true)) {
+                return FUN_00532200();
+            }
+            return FUN_005323d8();
+        }
+    }
+    return no;
+}
+#endif
+
+u32 uMercePopokarimuThink::FUN_00531eac() {
+    if (checkTakeOff()) {
+        return 15;
+    }
+    u32 no = 0;
+    if (unk68->unk1384 == 1) {
+        no = 16;
+    } else if (!FUN_0053301c(1.0471977f, false)) {
+        if (unk68->FUN_004f8518(100) < DAT_008ac6a8) {
+            no = 13;
+        }
+    }
+    uCharaBase* other = unk68->FUN_004f9f58();
+    if (other) {
+        const MtVector3& to = other->mPos;
+        unk68->setUnk1128(to);
+        FUN_00531368(unk68->mPos, to);
+        if (FUN_0053301c(0.52359885f, true)) {
+            no = FUN_00532124(no);
+        }
+    }
+    return no;
+}
+
+#ifdef NON_MATCHING
+// Two instructions short: the original has this and the other unit in each other's registers, and places the
+// early return after the arm that warps.
+u32 uMercePopokarimuThink::FUN_00532200() {
+    uCharaBase* other = unk68->FUN_004f9f58();
+    if (!other || !(other->getBeFlag() == 2 || other->getBeFlag() == 1)) {
+        return FUN_00531eac();
+    }
+    u32 no = 0;
+    if (unk68->unk1384 == 1) {
+        no = 16;
+        MtVector3 pos = other->mPos;
+        if (unk68->FUN_00514100(pos)) {
+            no = 22;
+        }
+    } else {
+        MtVector3 offset = other->mPos - unk68->mPos;
+        f32 distanceSq = offset.lengthSq();
+        if (DAT_008ac694 * DAT_008ac694 > distanceSq) {
+            no = 18;
+        } else if (DAT_008ac698 * DAT_008ac698 > distanceSq) {
+            if (!unk68->FUN_00514320()) {
+                no = 19;
+            } else {
+                no = 20;
+            }
+        } else if (DAT_008ac69c * DAT_008ac69c > distanceSq) {
+            no = 20;
+        }
+    }
+    const MtVector3& to = other->mPos;
+    unk68->setUnk1128(to);
+    FUN_00531368(unk68->mPos, to);
+    if (FUN_0053301c(0.52359885f, true)) {
+        return FUN_00532124(no);
+    }
+    return vf98(no);
+}
+#endif
+
+#ifdef NON_MATCHING
+// Three instructions short: the two positions handed to FUN_004f1ea0 are built in the other order.
+u32 uMercePopokarimuThink::FUN_005323d8() {
+    u32 no = 0;
+    if (unk68->unk1384 == 1) {
+        no = 16;
+    }
+    uCharaBase* other = unk68->FUN_004f9f58();
+    if (other) {
+        const MtVector3& to = other->mPos;
+        unk68->setUnk1128(to);
+        FUN_00531368(unk68->mPos, to);
+        if (FUN_00531a30(600.0f) && unk68->mpTarget) {
+            MtVector3 from = getPosition(unk68);
+            if (!unk68->FUN_004f1ea0(from, getPosition(static_cast<uCoord*>(unk68->mpTarget)))) {
+                return FUN_00531eac();
+            }
+        }
+        if (!unk68->unk1384) {
+            if (checkTakeOff()) {
+                return 15;
+            }
+            MtVector3 offset = to - unk68->mPos;
+            f32 distanceSq = offset.lengthSq();
+            u32 flag = unk68->unk1154 & 2;
+            if (DAT_008ac680 * DAT_008ac680 > distanceSq) {
+                if (!flag) {
+                    no = 1;
+                }
+            } else if (!flag) {
+                no = 5;
+            }
+        }
+        if (FUN_0053301c(0.52359885f, true)) {
+            no = FUN_00532124(no);
+        }
+    }
+    return no;
+}
+#endif
+
+#ifdef NON_MATCHING
+// Two instructions short: the original's frame is four bytes larger with the two vectors the other way round,
+// and the state of the player is tested with predicated instructions.
+void* uMercePopokarimuThink::FUN_00532e50(bool now) {
+    if (unk68->mVitality <= 0.0f) {
+        return 0;
+    }
+    if (!now) {
+        if (isRunning(mRearAttackTimer)) {
+            mRearAttackTimer -= toSeconds(unk68->mDeltaTime);
+        }
+        if (isRunning(mRearAttackTimer)) {
+            return 0;
+        }
+        f32 wait = 2.5f;
+        uCharaBase* other = unk68->FUN_004f9f58();
+        if (other && (other->getBeFlag() == 2 || other->getBeFlag() == 1)) {
+            wait = DAT_008ac874[unk68->unk1224];
+        }
+        mRearAttackTimer = wait;
+    }
+    if (DAT_0081495c[unk68->unk1224] > mRearAttackCount && unk68->unk1150 && (unk68->unk1154 & 0x1019) &&
+        unk68->unk1384 != 1) {
+        MtVector3 pos = unk68->mPos;
+        uCharaBase* target = static_cast<uCharaBase*>(unk68->FUN_004fab58());
+        if (target) {
+            if (fabsf(getDirection(pos, target->mPos, unk68->getAngle())) >= 2.3561947f) {
+                mRearAttackCount++;
+                return target;
+            }
+        }
+    }
+    return 0;
+}
+#endif
+
+#ifdef NON_MATCHING
+// Three instructions long: the original places the case of 20 after the call of vf4C.
+inline u32 uMercePopokarimuThink::pickNext() {
+    u32 no = 0;
+    if (unk68->unk1384 == 1) {
+        no = 16;
+    }
+    switch (unk40) {
+        case 19:
+            return FUN_00531d0c();
+        case 2: {
+            uCharaBase* other = unk68->FUN_004f9f58();
+            if (other) {
+                const MtVector3& to = other->mPos;
+                unk68->setUnk1128(to);
+                FUN_00531368(unk68->mPos, to);
+            }
+            return 2;
+        }
+        case 4: {
+            uCharaBase* other = unk68->FUN_004f9f58();
+            if (other) {
+                const MtVector3& to = other->mPos;
+                unk68->setUnk1128(to);
+                MtVector3 pos = unk68->unk1260;
+                FUN_00531368(unk68->mPos, pos);
+            }
+            if (!FUN_0053301c(1.0471977f, true)) {
+                return 4;
+            }
+        }
+        case 3:
+            return 3;
+        case 5: {
+            uCharaBase* other = unk68->FUN_004f9f58();
+            if (other) {
+                const MtVector3& to = other->mPos;
+                unk68->setUnk1128(to);
+                MtVector3 pos = unk68->unk1260;
+                FUN_00531368(unk68->mPos, pos);
+            }
+            if (!FUN_0053301c(1.0471977f, true)) {
+                return 6;
+            }
+        }
+        case 6:
+            return 7;
+        case 13: {
+            u32 next = 17;
+            if (FUN_0053301c(0.52359885f, true)) {
+                next = FUN_00532124(next);
+            }
+            return next;
+        }
+        case 9:
+            mDownTimer = DAT_00814988[unk68->unk1224];
+            return 28;
+        case 10:
+            return 29;
+        case 15:
+            return 31;
+        case 16:
+            return 32;
+        case 17:
+            return FUN_00532200();
+        case 18:
+            return FUN_00532d44();
+        case 20: {
+            no = unk68->mStateManager->unk3C;
+            uCharaBase* other = unk68->FUN_004f9f58();
+            if (!other) {
+                other = static_cast<uCharaBase*>(unk68->FUN_004fab58());
+                if (!other) {
+                    return no;
+                }
+                vf44(other);
+            }
+            MtVector3 pos = other->mPos;
+            if (unk68->FUN_00514428(pos)) {
+                no = 33;
+            }
+            return no;
+        }
+        default:
+            return no;
+    }
+}
+
+void uMercePopokarimuThink::vf8C() {
+    unk3D = false;
+    vf4C(pickNext(), 0, 0);
+}
+#endif
+
+u32 uMercePopokarimuThink::vf98(u32 no) {
+    return no;
+}
 
 void uMercePopokarimuThink::vf58() {
     unk28.unk28_0 = 1;
@@ -133,7 +423,7 @@ void uMercePopokarimuThink::FUN_00532044() {
     if (!unk68 || unk68->FUN_006fc884()) {
         return;
     }
-    f32 time = unk68->mDeltaTime * (1.0f / sMain::getInstance()->mFps);
+    f32 time = toSeconds(unk68->mDeltaTime);
     if (mTargetTimer > 0.0f) {
         mTargetTimer -= time;
     }

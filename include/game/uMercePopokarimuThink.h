@@ -7,7 +7,18 @@
 
 namespace mercs {
 
+extern const s32 DAT_0081495c[]; // probably how often it turns behind itself, by level
+extern f32 DAT_008ac874[];       // probably the time between those turns, by level
+extern const f32 DAT_00814988[]; // probably how long it stays down, by level
+extern f32 DAT_008ac680;         // probably how near it slashes
+extern f32 DAT_008ac690;         // probably how near it stamps
+extern f32 DAT_008ac694;         // probably three more ranges of attacks
+extern f32 DAT_008ac698;
 extern f32 DAT_008ac6a0; // probably how near it pounces
+extern u32 DAT_008ac6a8; // probably a chance in percent, as is the next
+extern u32 DAT_008ac6b4;
+extern f32 DAT_008ac6c0; // probably the time between take-off checks
+extern f32 DAT_008ac6cc; // probably the time between landing checks
 
 // The member names that are words are our translations of the property labels.
 class uMercePopokarimuThink : public uMerceThink {
@@ -37,15 +48,29 @@ class uMercePopokarimuThink : public uMerceThink {
     void FUN_00531368(const MtVector3& from, const MtVector3& to); // turns the enemy from one point to another
     bool FUN_00531594();
     bool FUN_00531a30(f32 range); // probably whether the target is in reach
+    u32 FUN_00531d0c();           // probably picks what to do about the unit it is after
     u32 FUN_00531eac();
-    void FUN_00532044();      // counts the timers down
-    u32 FUN_00532124(u32 no); // probably picks a turn or an attack by where it faces
+    u32 FUN_00532200();
+    u32 FUN_005323d8();
+    void* FUN_00532e50(bool now); // probably the player behind it that it will turn on
+    void FUN_00532044();          // counts the timers down
+    u32 FUN_00532124(u32 no);     // probably picks a turn or an attack by where it faces
     u32 FUN_00532d44();
     bool FUN_0053301c(f32 limit, bool wait); // probably whether it faces too far away
     bool FUN_00533458();                     // probably whether it can grab
 
     // How far the direction it faces is from the given angles. The name is ours.
     f32 getTurnFrom(UnkAngle angle) const;
+
+    // Takes off now and then, as if to land again later. The name is ours.
+    bool checkTakeOff();
+
+    // What to do after the current action. The name is ours.
+    u32 pickNext();
+
+    static bool isRunning(f32 timer) { // the name is ours
+        return timer > 0.0f;
+    }
 
     void init() { // the name is ours
         unk6C = -1;
@@ -78,6 +103,19 @@ class uMercePopokarimuThink : public uMerceThink {
 
 inline f32 uMercePopokarimuThink::getTurnFrom(UnkAngle angle) const {
     return FUN_004e6230(unk68->unk1124 - angle.y);
+}
+
+inline bool uMercePopokarimuThink::checkTakeOff() {
+    if (unk68->unk1384 != 1 && !(unk68->unk1154 & 0x501008) && !isRunning(mTakeOffCheckTimer)) {
+        mTakeOffCheckTimer = DAT_008ac6c0;
+        if (unk68->FUN_004f8518(100) <= DAT_008ac6b4) {
+            mLandCheckTimer = DAT_008ac6cc;
+            if (!unk68->FUN_005130a0()) {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 } // namespace mercs

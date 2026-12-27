@@ -9,6 +9,10 @@ class uMercePopokarimu : public uMerceEnemy {
     MT_CLASS(uMercePopokarimu)
 
     void FUN_005131a0();
+    bool FUN_005130a0();                     // probably whether something is above it
+    bool FUN_00514100(const MtVector3& pos); // probably whether the way there is clear
+    bool FUN_00514320();
+    bool FUN_00514428(const MtVector3& pos);
     void FUN_00513190();       // sets unk1394 to 7
     void FUN_005133b4(u32 no); // probably moves it to place no of seven
 

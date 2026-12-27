@@ -120,6 +120,8 @@ vaddr,name,unit
 00814594,_ZN5mercs12DAT_00814594E,
 008145a8,_ZN5mercs12DAT_008145a8E,
 00814930,_ZN5mercs12DAT_00814930E,
+0081495c,DAT_0081495c,
+00814988,DAT_00814988,
 008149b4,_ZN5mercs12DAT_008149b4E,
 00814b2c,.constdata,src/game/rEnemyParam
 00814b7c,.constdata,src/game/rLodParam
@@ -726,7 +728,17 @@ vaddr,name,unit
 008aba60,.data,src/game/uCameraManage
 008aba70,.data,src/game/cCharaStateBase
 008abad8,.data,src/game/cNeckControl
+008ac680,DAT_008ac680,
+008ac690,DAT_008ac690,
+008ac694,DAT_008ac694,
+008ac698,DAT_008ac698,
+008ac69c,DAT_008ac69c,
 008ac6a0,DAT_008ac6a0,
+008ac6a8,DAT_008ac6a8,
+008ac6b4,DAT_008ac6b4,
+008ac6c0,DAT_008ac6c0,
+008ac6cc,DAT_008ac6cc,
+008ac874,DAT_008ac874,
 008b4780,_ZN5mercs12DAT_008b4780E,
 008b5968,.data,src/game/cEventCollision
 008b5970,.data,src/game/rEventCollision
