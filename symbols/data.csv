@@ -2,6 +2,7 @@ vaddr,name,unit
 00100000,__dso_handle,
 007301a0,__sti___8_uGUI_cpp,src/engine/uGUI
 00733ef4,__sti___9_cArea_cpp,src/engine/cArea
+00734114,__sti___9_cPrim_cpp,src/engine/cPrim
 0073417c,__sti___9_cUnit_cpp,src/engine/cUnit
 007341ec,__sti___9_cWind_cpp,src/engine/cWind
 00734ba8,__sti___9_sArea_cpp,src/engine/sArea
@@ -215,6 +216,7 @@ vaddr,name,unit
 0085de18,_ZTV4uGUI,
 0085df18,_ZTV5MtDTI,
 0085df4c,_ZTV5cArea,
+0085dfa4,_ZTV5cPrim,
 0085dfd8,_ZTV5cUnit,
 0085e020,_ZTV5cWind,
 0085e088,_ZTV5sArea,
@@ -355,6 +357,7 @@ vaddr,name,unit
 00878f68,_ZTVN4uFog3DtiE,
 00878f7c,_ZTVN4uGUI3DtiE,
 00879754,_ZTVN5cArea3DtiE,
+0087977c,_ZTVN5cPrim3DtiE,
 008797a0,_ZTVN5cUnit3DtiE,
 008797b4,_ZTVN5cWind3DtiE,
 00879b7c,_ZTVN5mercs11sGameConfig3DtiE,
@@ -735,6 +738,7 @@ vaddr,name,unit
 00916f0c,_ZN26cGUIFontFilterTextureBlend3DTIE,
 00916f9c,_ZN16cParticleManager3DTIE,
 00916fc0,_ZN13cParticleNode3DTIE,
+00916fe4,_ZN5cPrim3DTIE,
 00917008,_ZN18cPrimBufferManager3DTIE,
 0091702c,_ZN8cPrimObj3DTIE,
 00917050,_ZN15cPrimTagManager3DTIE,

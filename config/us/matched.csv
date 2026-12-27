@@ -720,8 +720,15 @@ address,name,unit
 0048f528,_ZN5cDraw12FUN_0048f528Ev,src/engine/cDraw
 0048f538,_ZN5cDraw12FUN_0048f538Ev,src/engine/cDraw
 0048fdf4,_ZN5cDraw12FUN_0048fdf4Ev,src/engine/cDraw
+00491474,_ZN5cPrim4vf10EP14MtPropertyList,src/engine/cPrim
+004922d4,_ZN5cPrim12FUN_004922d4Ev,src/engine/cPrim
 0049230c,_ZN12sLtPrimitive4vf30Ev,src/engine/sLtPrimitive
+00492314,_ZN5cPrim12FUN_00492314Ev,src/engine/cPrim
+00492360,_ZN5cPrim3DtiD1Ev,src/engine/cPrim
 00492364,_ZN12sLtPrimitive4vf54Ev,src/engine/sLtPrimitive
+0049236c,_ZN5cPrim12FUN_0049236cEv,src/engine/cPrim
+00492968,_ZN5cPrimD0Ev,src/engine/cPrim
+004929e4,_ZN5cPrimnwEjj,src/engine/cPrim
 00492a1c,_ZN5cUnit4vf30EP8MtSphere,src/engine/cUnit
 00492a24,_ZN5cUnit11setDrawModeEj,src/engine/cUnit
 00492a2c,_ZN5cUnit11setDrawViewEj,src/engine/cUnit
@@ -1738,6 +1745,8 @@ address,name,unit
 006f0b18,_ZNK4uGUI12FUN_006f0b18Ev,src/engine/uGUI
 006f0e40,_ZNK5cArea3Dti11newInstanceEv,src/engine/cArea
 006f0e48,_ZNK5cArea6getDTIEv,src/engine/cArea
+006f0fe8,_ZNK5cPrim3Dti11newInstanceEv,src/engine/cPrim
+006f1028,_ZNK5cPrim6getDTIEv,src/engine/cPrim
 006f1034,_ZNK5cUnit11getDrawModeEv,src/engine/cUnit
 006f103c,_ZNK5cUnit11getDrawViewEv,src/engine/cUnit
 006f104c,_ZNK5cUnit11getMoveLineEv,src/engine/cUnit
@@ -2095,6 +2104,7 @@ address,name,unit
 00720a40,_ZNK9uEffect2D12FUN_00720a40Ev,src/engine/uEffect2D
 007301a0,__sti___8_uGUI_cpp,src/engine/uGUI
 00733ef4,__sti___9_cArea_cpp,src/engine/cArea
+00734114,__sti___9_cPrim_cpp,src/engine/cPrim
 0073417c,__sti___9_cUnit_cpp,src/engine/cUnit
 007341ec,__sti___9_cWind_cpp,src/engine/cWind
 00734ba8,__sti___9_sArea_cpp,src/engine/sArea

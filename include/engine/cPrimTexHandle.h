@@ -10,6 +10,14 @@ class cPrimTexHandle : public cPrimObj {
     cPrimTexHandle();
     virtual ~cPrimTexHandle();
 
+    // The name is ours.
+    void clear() {
+        unk04 = 0;
+        unk08 = 0;
+        unk0C = 0;
+        unk10 = 0;
+    }
+
     u32 unk04;
     u32 unk08;
     u32 unk0C;

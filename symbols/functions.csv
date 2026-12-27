@@ -268,6 +268,7 @@ vaddr,name,mangled
 001f05a0,cPrimTagList::FUN_001f05a0,_ZN12cPrimTagList12FUN_001f05a0Ev
 001f05d4,cPrimTagList::cPrimTagList,_ZN12cPrimTagListC1Ev
 001f0608,cPrimTagList::~cPrimTagList,_ZN12cPrimTagListD0Ev
+001f0630,cPrimTagList::operator new,_ZN12cPrimTagListnwEjj
 001f4e0c,sLtPrimitive::vf4C,_ZN12sLtPrimitive4vf4CEv
 001f4f94,sLtPrimitive::vf48,_ZN12sLtPrimitive4vf48Ev
 001f5414,sLtPrimitive::vf50,_ZN12sLtPrimitive4vf50Ev
@@ -872,13 +873,18 @@ vaddr,name,mangled
 0048f538,cDraw::FUN_0048f538,_ZN5cDraw12FUN_0048f538Ev
 0048fb9c,cDraw::FUN_0048fb9c,_ZN5cDraw12FUN_0048fb9cEij
 0048fdf4,cDraw::FUN_0048fdf4,_ZN5cDraw12FUN_0048fdf4Ev
+00491474,cPrim::vf10,_ZN5cPrim4vf10EP14MtPropertyList
 004922d4,cPrim::FUN_004922d4,_ZN5cPrim12FUN_004922d4Ev
 0049230c,sLtPrimitive::vf30,_ZN12sLtPrimitive4vf30Ev
 00492314,cPrim::FUN_00492314,_ZN5cPrim12FUN_00492314Ev
+00492360,cPrim::Dti::~Dti,_ZN5cPrim3DtiD1Ev
 00492364,sLtPrimitive::vf54,_ZN12sLtPrimitive4vf54Ev
 0049236c,cPrim::FUN_0049236c,_ZN5cPrim12FUN_0049236cEv
 004923d4,cPrim::FUN_004923d4,_ZN5cPrim12FUN_004923d4EPv
 004925e0,cPrim::FUN_004925e0,_ZN5cPrim12FUN_004925e0EPv
+00492828,cPrim::cPrim,_ZN5cPrimC1Ev
+00492968,cPrim::~cPrim,_ZN5cPrimD0Ev
+004929e4,cPrim::operator new,_ZN5cPrimnwEjj
 00492a1c,cUnit::vf30,_ZN5cUnit4vf30EP8MtSphere
 00492a24,cUnit::setDrawMode,_ZN5cUnit11setDrawModeEj
 00492a2c,cUnit::setDrawView,_ZN5cUnit11setDrawViewEj
@@ -2030,6 +2036,8 @@ vaddr,name,mangled
 006f0b18,uGUI::FUN_006f0b18,_ZNK4uGUI12FUN_006f0b18Ev
 006f0e40,cArea::Dti::newInstance,_ZNK5cArea3Dti11newInstanceEv
 006f0e48,cArea::getDTI,_ZNK5cArea6getDTIEv
+006f0fe8,cPrim::Dti::newInstance,_ZNK5cPrim3Dti11newInstanceEv
+006f1028,cPrim::getDTI,_ZNK5cPrim6getDTIEv
 006f1034,cUnit::getDrawMode,_ZNK5cUnit11getDrawModeEv
 006f103c,cUnit::getDrawView,_ZNK5cUnit11getDrawViewEv
 006f104c,cUnit::getMoveLine,_ZNK5cUnit11getMoveLineEv

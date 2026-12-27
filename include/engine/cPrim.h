@@ -1,13 +1,18 @@
 #ifndef ENGINE_C_PRIM_H
 #define ENGINE_C_PRIM_H
 
+#include "engine/cPrimBuffer.h"
 #include "engine/cPrimTagList.h"
+#include "engine/cPrimTexHandle.h"
 
-// Probably what primitives are drawn through. Only what is used is declared; the name of setState is ours.
+#include <string.h>
+
+// Probably what primitives are drawn through. The names of the nested types, of the inline helpers and of the
+// unknown members are ours.
 class cPrim : public cPrimObj {
     MT_CLASS(cPrim)
 
-    // The state word, built a field at a time; the type is its low five bits. The names are ours.
+    // The state word, built a field at a time; the type is its low five bits.
     struct State {
         State() : mValue(0) {
         }
@@ -20,8 +25,56 @@ class cPrim : public cPrimObj {
         u32 mValue;
     };
 
+    // One level of what FUN_00492314 saves.
+    struct Saved {
+        u32 unk0;
+        u32 unk4;
+    };
+
+    // Zeroed when made.
+    struct Pair {
+        Pair() : x(0), y(0) {
+        }
+        u32 x;
+        u32 y;
+    };
+    struct Block {
+        Block() {
+            memset(unk0, 0, sizeof(unk0));
+        }
+        u32 unk0[7];
+    };
+    struct Quad {
+        Quad() : unk0(0), unk4(0), unk8(0), unkC(0) {
+        }
+        u32 unk0;
+        u32 unk4;
+        u32 unk8;
+        u32 unkC;
+    };
+
+    struct Block1E8 {
+        Block1E8() {
+            unk00 = 0;
+            unk04 = 0;
+            unk0C = 0;
+            unk10 = 0;
+            unk18 = 0;
+            unk1C = 0;
+        }
+        u32 unk00;
+        u32 unk04;
+        u32 unk08;
+        u32 unk0C;
+        u32 unk10;
+        u32 unk14;
+        u32 unk18;
+        u32 unk1C;
+    };
+
     cPrim();
     virtual ~cPrim();
+    virtual void vf10(MtPropertyList* list);
 
     void setState(const State& state, u32 color) {
         unk5C = state.mValue;
@@ -35,10 +88,28 @@ class cPrim : public cPrimObj {
     void FUN_004925e0(void* work);       // probably: sort
 
     cPrimTagList* mpTagList;
-    char unk08[0x54];
+    cPrimBuffer* mpBuffer;
+    Saved unk0C[6];
+    u32 unk3C; // the levels saved
+    char unk40[0x10];
+    u32 unk50;
+    Pair unk54;
     u32 unk5C;
     u32 unk60;
-    char unk64[0x1d4];
+    s32 unk64;
+    u32 unk68;
+    u32 unk6C;
+    u32 unk70;
+    Block unk74;
+    u32 unk90;
+    bool unk94;
+    char unk95[0xc3];
+    Quad unk158;
+    char unk168[0x80];
+    Block1E8 unk1E8;
+    cPrimTexHandle unk208;
+    bool unk228;
+    char unk229[0xf];
 };
 
 #endif
