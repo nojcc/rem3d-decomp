@@ -103,8 +103,8 @@ edge; the other confidences are given per row.
 | `3A1A20`-`3B6138` | SDK (`nn`, after `nex`) | high, edges medium | service names (`nwm::UDS`, `frd:u`, `soc:U`) |
 | `3B6138`-`3B710C` | engine, `_ZN30`-`_ZN34` | medium | registered classes of those lengths |
 | `3B710C`-`46631C` | demo | high | tags, closed call graph, sizes that mirror the game's |
-| `46631C`-`494578` | engine, `_ZN3nAI`-`_ZN5cWind` | high | name order |
-| `494578`-`5F2320` | game | high | as for the demo |
+| `46631C`-`4945A0` | engine, `_ZN3nAI`-`_ZN5cWind` | high | name order |
+| `4945A0`-`5F2320` | game | high | as for the demo |
 | `5F2320`-`6D5BFC` | engine, `_ZN5nDraw` on, `_ZNK10`-`_ZNK29` | high | name order |
 | `6D5BFC`-`6D5F50` | SDK and Mobiclip `const` members | low | callers |
 | `6D5F50`-`6DABC4` | NEX `const` members | medium | callers |
