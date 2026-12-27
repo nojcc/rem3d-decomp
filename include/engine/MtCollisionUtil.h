@@ -8,7 +8,7 @@ namespace MtCollisionUtil {
 class MtDtiObject : public MtObject {
     MT_CLASS(MtDtiObject)
 
-    void setDtiID(u32 id);
+    void FUN_0023f57c(u32 id); // sets the property "DtiID"
 
     MtDTI* unk04; // the registration with the DtiID property's id
 };
