@@ -27,6 +27,7 @@ vaddr,name,unit
 00815c9c,.constdata,src/game/rEventCollision
 00815de4,.constdata,src/game/rCollisionAdjust
 008396d8,.constdata,src/engine/cUnit
+0083c1b8,.constdata,src/engine/sMain
 0083e214,.constdata,src/engine/uModel
 0083e3d4,.constdata,src/engine/uModelMotion
 0083fc50,.constdata,src/engine/cWind
@@ -53,13 +54,17 @@ vaddr,name,unit
 008596ec,_ZTV11uConstraint,
 00859ef0,_ZTV12cGUIInstNull,
 0085a01c,_ZTV12cGUIInstance,
+0085a6a8,_ZTV13MtPerformance,
 0085cfe0,_ZTV19uGrassWindDirection,
+0085d154,_ZTV20MtPerformanceCounter,
 0085d1b8,_ZTV20cAICopiableParameter,
 0085df18,_ZTV5MtDTI,
 0085dfd8,_ZTV5cUnit,
 0085e020,_ZTV5cWind,
+0085e0c0,_ZTV5sMain,
 0085e3c0,_ZTV6rModel,
 0085e870,_ZTV7MtArray,
+0085e8ec,_ZTV7cSystem,
 0085edbc,_ZTV8MtObject,
 0085f334,_ZTV9cAIObject,
 0085fb48,_ZTVN10nCollision16cScrCommonFilter3DtiE,
@@ -107,7 +112,11 @@ vaddr,name,unit
 0089af54,_ZTVN6uModel5JointE,
 0089af9c,_ZTVN6uModel6MotionE,
 0089b390,_ZTVN8MtObject3DtiE,
+008a4bd2,DAT_008a4bd2,
 008b6568,DAT_008b6568,
+008be7a0,DAT_008be7a0,
+008be7e4,_ZN5sMain13mBuildVersionE,
+008be7e8,_ZN5sMain10mpInstanceE,
 008cd648,static_l_desc,src/zlib/1.2.1/trees
 008d5594,static_l_desc,src/zlib/1.2.3/trees
 008d5838,_ZN5mercs11Unk008d583810mpInstanceE,
@@ -129,6 +138,7 @@ vaddr,name,unit
 008e08f8,_ZN5mercs14rStartPosition3DTIE,
 008e4cc4,_ZN7MtArray3DTIE,
 008edca0,DAT_008edca0,
+008ee120,DAT_008ee120,
 008f1b94,_ZN8MtObject3DTIE,
 0090e0c0,_ZN9cAIObject3DTIE,
 0090e420,_ZN20cAICopiableParameter3DTIE,
@@ -139,6 +149,7 @@ vaddr,name,unit
 0090e8e8,_ZN5cUnit3DTIE,
 0090f548,_ZN6rModel3DTIE,
 0090fd00,_ZN8sLtSound14CategoryFilter3DTIE,
+0090fd48,_ZN5sMain3DTIE,
 00910084,_ZN7uCamera3DTIE,
 00910258,_ZN11uConstraint3DTIE,
 00910570,_ZN12uCuboidLight3DTIE,
@@ -147,6 +158,8 @@ vaddr,name,unit
 0091094c,_ZN12uOrthoCamera3DTIE,
 009154b8,_ZN3app8rArrange11ArrangeList3DTIE,
 00916130,_ZN15MtCollisionUtil6MtList3DTIE,
+009165a8,_ZN20MtPerformanceCounter3DTIE,
+009165cc,_ZN13MtPerformance3DTIE,
 00916fc0,_ZN13cParticleNode3DTIE,
 00917098,_ZN5cWind3DTIE,
 009171a4,_ZN10nCollision16cScrCommonFilter3DTIE,

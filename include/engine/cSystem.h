@@ -6,7 +6,13 @@
 class cSystem : public MtObject {
     MT_CLASS(cSystem)
 
-    char unk04[0x10];
+    cSystem();
+    virtual ~cSystem();
+    virtual void vf18();
+    virtual void vf1C();
+
+    char unk04[0xc]; // probably a critical section
+    bool unk10;
 };
 
 #endif

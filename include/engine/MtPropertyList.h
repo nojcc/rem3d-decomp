@@ -17,6 +17,7 @@ class MtProperty {
         TYPE_U8 = 0x04,
         TYPE_U16 = 0x05,
         TYPE_U32 = 0x06,
+        TYPE_U64 = 0x07,
         TYPE_S32 = 0x0a,
         TYPE_S64 = 0x0b,
         TYPE_F32 = 0x0c,
@@ -30,6 +31,7 @@ class MtProperty {
         TYPE_PAGE_BEGIN = 0x1a,
         TYPE_PAGE_END = 0x1b,
         TYPE_GROUP_END = 0x1f,
+        TYPE_CSTRING = 0x20,
         TYPE_EASE_CURVE = 0x28,
         TYPE_RANGEF = 0x37
     };
@@ -67,6 +69,10 @@ class MtProperty {
         : mName(name), mType(TYPE_U32), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0), mSetCount(0),
           mIndex(0), mpNext(0), mpPrev(0) {
     }
+    MtProperty(MtObject* owner, const char* name, u64* data, u16 attr = 0, u32 count = 0)
+        : mName(name), mType(TYPE_U64), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0), mSetCount(0),
+          mIndex(0), mpNext(0), mpPrev(0) {
+    }
     MtProperty(MtObject* owner, const char* name, s32* data, u16 attr = 0, u32 count = 0)
         : mName(name), mType(TYPE_S32), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0), mSetCount(0),
           mIndex(0), mpNext(0), mpPrev(0) {
@@ -91,6 +97,10 @@ class MtProperty {
     MtProperty(MtObject* owner, const char* name, Func func, u16 attr = 0)
         : mName(name), mType(TYPE_EVENT), mAttr(attr), mpOwner(owner), mGet(func), mCount(0), mSet(0), mSetCount(0),
           mIndex(0), mpNext(0), mpPrev(0) {
+    }
+    MtProperty(MtObject* owner, const char* name, const char** data, u16 attr = 0, u32 count = 0)
+        : mName(name), mType(TYPE_CSTRING), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
+          mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
     }
     MtProperty(MtObject* owner, const char* name, MtEaseCurve* data, u16 attr = 0, u32 count = 0)
         : mName(name), mType(TYPE_EASE_CURVE), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),

@@ -29,6 +29,7 @@ address,name,unit
 001ee14c,_ZN12cGUIInstNull12FUN_001ee14cEf,src/engine/cGUIInstNull
 001ee260,_ZN12cGUIInstNullD0Ev,src/engine/cGUIInstNull
 001fa2a8,_ZN12uOrthoCameraD0Ev,src/engine/uOrthoCamera
+00201b38,_ZN13MtPerformanceD0Ev,src/engine/sMain
 0020cedc,_ZNK13uCnsTinyChain10cChainNode6getLenEv,src/engine/uCnsTinyChain
 002234b8,_ZN14MtPropertyList12FUN_002234b8ERK10MtProperty,src/engine/cUnit
 0023f57c,_ZN15MtCollisionUtil11MtDtiObject8setDtiIDEj,src/engine/MtCollisionUtil
@@ -272,6 +273,21 @@ address,name,unit
 005ef368,_ZN5mercs16rCollisionAdjust13CollisionListC1Ev,src/game/rCollisionAdjust
 005ef45c,_ZN5mercs16rCollisionAdjust13CollisionListD0Ev,src/game/rCollisionAdjust
 005ef484,_ZN5mercs16rCollisionAdjust4vf10EP14MtPropertyList,src/game/rCollisionAdjust
+00607f24,_ZN5sMain12FUN_00607f24Ev,src/engine/sMain
+00607f54,_ZN5sMain12FUN_00607f54Ev,src/engine/sMain
+00607fdc,_ZN5sMain12setFrameWaitEa,src/engine/sMain
+00608010,_ZN5sMain12FUN_00608010Ev,src/engine/sMain
+006080a8,_ZN5sMain12FUN_006080a8Ev,src/engine/sMain
+006081d8,_ZNK5sMain12FUN_006081d8Ev,src/engine/sMain
+00608c64,_ZN5sMain15setJobThreadNumEj,src/engine/sMain
+00608c80,_ZNK5sMain12FUN_00608c80Ev,src/engine/sMain
+00608cd0,_ZN5sMain12FUN_00608cd0Ev,src/engine/sMain
+00608cd8,_ZN5sMain12FUN_00608cd8Ev,src/engine/sMain
+00609310,_ZN5sMain12FUN_00609310Ev,src/engine/sMain
+00609320,_ZN5sMain4vf2CEv,src/engine/sMain
+00609334,_ZN5sMain12FUN_00609334Ev,src/engine/sMain
+006096c0,_ZN5sMainD0Ev,src/engine/sMain
+00609724,_ZN5sMainD1Ev,src/engine/sMain
 00618d60,_ZN6rModel3DtiD1Ev,src/engine/rModel
 0061902c,_ZN6rModelD0Ev,src/engine/rModel
 00643338,_ZN6uModel5Joint4vf10EP14MtPropertyList,src/engine/uModel
@@ -329,6 +345,7 @@ address,name,unit
 006bfb3c,_ZNK12cGUIInstNull12FUN_006bfb3cEv,src/engine/cGUIInstNull
 006bfb44,_ZNK12cGUIInstNull12FUN_006bfb44Ev,src/engine/cGUIInstNull
 006c0e14,_ZNK12uCuboidLight3Dti11newInstanceEv,src/engine/uLight
+006c1850,_ZNK13MtPerformance6getDTIEv,src/engine/sMain
 006c20a4,_ZNK13cParticleNode3Dti11newInstanceEv,src/engine/cParticleManager
 006c6a74,_ZNK15MtCollisionUtil6MtList3Dti11newInstanceEv,src/engine/MtCollisionUtil
 006ca344,_ZNK16rAIWayPointGraph4Link3Dti11newInstanceEv,src/engine/rAIWayPointGraph
@@ -440,6 +457,9 @@ address,name,unit
 00715ad8,_ZNK5mercs16rCollisionAdjust13CollisionList6getDTIEv,src/game/rCollisionAdjust
 00715ae4,_ZNK5mercs16rCollisionAdjust13CollisionList12FUN_00715ae4Ej,src/game/rCollisionAdjust
 00715b14,_ZNK5mercs16rCollisionAdjust13CollisionList12FUN_00715b14Ev,src/game/rCollisionAdjust
+007186c4,_ZNK5sMain12getFrameWaitEv,src/engine/sMain
+007186cc,_ZNK5sMain3Dti11newInstanceEv,src/engine/sMain
+0071870c,_ZNK5sMain6getDTIEv,src/engine/sMain
 007192dc,_ZNK6rModel3Dti11newInstanceEv,src/engine/rModel
 007193b8,_ZNK6rModel6getDTIEv,src/engine/rModel
 007193c4,_ZNK6rModel6getExtEv,src/engine/rModel
