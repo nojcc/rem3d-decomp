@@ -251,6 +251,16 @@ class ShapeInfoPanel : public ShapeInfoBase {
     MtVector3 mVertex[4];
 };
 
+// Everywhere: every position is inside.
+class ShapeInfoGlobal : public ShapeInfoBase {
+    MT_CLASS(ShapeInfoGlobal)
+
+    virtual ~ShapeInfoGlobal();
+    virtual u32 vf20() const;
+    virtual bool vf24(const MtVector3& pos) const;
+    virtual MtVector3 vf34() const;
+};
+
 } // namespace nZone
 
 #endif

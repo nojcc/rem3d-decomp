@@ -788,6 +788,23 @@ MtVector3 ShapeInfoPanel::vf34() const {
     return blend(mVertex[1], mVertex[3], 0.5f);
 }
 
+MT_NEW_INSTANCE(ShapeInfoGlobal)
+
+ShapeInfoGlobal::~ShapeInfoGlobal() {
+}
+
+u32 ShapeInfoGlobal::vf20() const {
+    return 11;
+}
+
+bool ShapeInfoGlobal::vf24(const MtVector3& pos) const {
+    return true;
+}
+
+MtVector3 ShapeInfoGlobal::vf34() const {
+    return DAT_008edab0;
+}
+
 #ifdef NON_MATCHING
 // Not matching: the tables of constants do not have the same layout.
 void ShapeInfoBase::vf10(MtPropertyList* list) {
