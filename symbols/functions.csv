@@ -100,6 +100,10 @@ vaddr,name,mangled
 003d8768,app::cFlowStateManager::~cFlowStateManager,_ZN3app17cFlowStateManagerD0Ev
 003d87f8,app::cFlowStateManager::~cFlowStateManager,_ZN3app17cFlowStateManagerD1Ev
 003d8870,app::cFlowStateManager::FUN_003d8870,_ZN3app17cFlowStateManager12FUN_003d8870EPKPK5MtDTIj
+003de450,app::rItemParam::vf10,_ZN3app10rItemParam4vf10EP14MtPropertyList
+003debc8,app::rItemParam::ItemParam::vf10,_ZN3app10rItemParam9ItemParam4vf10EP14MtPropertyList
+003deeb8,app::rItemParam::ItemParam::ItemParam,_ZN3app10rItemParam9ItemParamC1Ev
+003def5c,app::rItemParam::ItemParam::~ItemParam,_ZN3app10rItemParam9ItemParamD0Ev
 003e5604,app::rEnemyParam::vf10,_ZN3app11rEnemyParam4vf10EP14MtPropertyList
 003e57cc,app::rEnemyParam::cParam::vf10,_ZN3app11rEnemyParam6cParam4vf10EP14MtPropertyList
 003e6198,app::rEnemyParam::cParam::Dti::~Dti,_ZN3app11rEnemyParam6cParam3DtiD1Ev
@@ -277,6 +281,10 @@ vaddr,name,mangled
 004e42f4,mercs::cFlowStateManager::~cFlowStateManager,_ZN5mercs17cFlowStateManagerD0Ev
 004e4384,mercs::cFlowStateManager::~cFlowStateManager,_ZN5mercs17cFlowStateManagerD1Ev
 004e43fc,mercs::cFlowStateManager::FUN_004e43fc,_ZN5mercs17cFlowStateManager12FUN_004e43fcEPKPK5MtDTIj
+004ebe68,mercs::rItemParam::vf10,_ZN5mercs10rItemParam4vf10EP14MtPropertyList
+004ec5e0,mercs::rItemParam::ItemParam::vf10,_ZN5mercs10rItemParam9ItemParam4vf10EP14MtPropertyList
+004ec8d0,mercs::rItemParam::ItemParam::ItemParam,_ZN5mercs10rItemParam9ItemParamC1Ev
+004ec974,mercs::rItemParam::ItemParam::~ItemParam,_ZN5mercs10rItemParam9ItemParamD0Ev
 004f4458,mercs::rEnemyParam::vf10,_ZN5mercs11rEnemyParam4vf10EP14MtPropertyList
 004f4620,mercs::rEnemyParam::cParam::vf10,_ZN5mercs11rEnemyParam6cParam4vf10EP14MtPropertyList
 004f4fec,mercs::rEnemyParam::cParam::Dti::~Dti,_ZN5mercs11rEnemyParam6cParam3DtiD1Ev
@@ -481,6 +489,7 @@ vaddr,name,mangled
 006dbe64,app::uActionIcon::cIconParam::getDTI,_ZNK3app11uActionIcon10cIconParam6getDTIEv
 006e0cf4,app::cFlowStateManager::Dti::newInstance,_ZNK3app17cFlowStateManager3Dti11newInstanceEv
 006e0d70,app::cFlowStateManager::getDTI,_ZNK3app17cFlowStateManager6getDTIEv
+006e2fd8,app::rItemParam::ItemParam::getDTI,_ZNK3app10rItemParam9ItemParam6getDTIEv
 006e3bb0,app::rEnemyParam::cParam::Dti::newInstance,_ZNK3app11rEnemyParam6cParam3Dti11newInstanceEv
 006e3c04,app::rEnemyParam::cParam::getDTI,_ZNK3app11rEnemyParam6cParam6getDTIEv
 006e41bc,app::cNeckControl::NeckControlInfo::Dti::newInstance,_ZNK3app12cNeckControl15NeckControlInfo3Dti11newInstanceEv
@@ -563,6 +572,7 @@ vaddr,name,mangled
 006f232c,mercs::uActionIcon::cIconParam::getDTI,_ZNK5mercs11uActionIcon10cIconParam6getDTIEv
 006fac98,mercs::cFlowStateManager::Dti::newInstance,_ZNK5mercs17cFlowStateManager3Dti11newInstanceEv
 006fad14,mercs::cFlowStateManager::getDTI,_ZNK5mercs17cFlowStateManager6getDTIEv
+006fc738,mercs::rItemParam::ItemParam::getDTI,_ZNK5mercs10rItemParam9ItemParam6getDTIEv
 006fd3c8,mercs::rEnemyParam::cParam::Dti::newInstance,_ZNK5mercs11rEnemyParam6cParam3Dti11newInstanceEv
 006fd41c,mercs::rEnemyParam::cParam::getDTI,_ZNK5mercs11rEnemyParam6cParam6getDTIEv
 006fd9b0,mercs::cNeckControl::NeckControlInfo::Dti::newInstance,_ZNK5mercs12cNeckControl15NeckControlInfo3Dti11newInstanceEv

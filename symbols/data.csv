@@ -25,6 +25,7 @@ vaddr,name,unit
 00812c3c,.constdata,src/game/cFreeCamera
 00813694,_ZTVN5mercs10uCnsRotateE,
 00814b2c,.constdata,src/game/rEnemyParam
+00814cac,.constdata,src/game/rItemParam
 00815c9c,.constdata,src/game/rEventCollision
 00815de4,.constdata,src/game/rCollisionAdjust
 00816090,.constdata,src/game/rEffectParamList
@@ -48,6 +49,7 @@ vaddr,name,unit
 0084e4ec,extra_blbits,src/zlib/1.2.1/trees
 0084e538,z_errmsg,
 0084eec0,.constdata,src/demo/cFreeCamera
+0084f1dc,.constdata,src/demo/rItemParam
 0084fc60,.constdata,src/demo/cKillCount
 008523e4,.constdata,src/demo/cCameraControlInfo
 00853670,configuration_table,src/zlib/1.2.3/deflate
@@ -84,6 +86,7 @@ vaddr,name,unit
 00862ba0,_ZTVN19uColorCorrectFilter9CorrectorE,
 008677c0,_ZTVN3app11uActionIcon10cIconParamE,
 0086a080,_ZTVN3app17cFlowStateManagerE,
+0086ba1c,_ZTVN3app10rItemParam9ItemParamE,
 0086cb88,_ZTVN3app11rEnemyParam6cParam3DtiE,
 0086cb9c,_ZTVN3app11rEnemyParam6cParamE,
 0086d560,_ZTVN3app12cNeckControl15NeckControlInfo3DtiE,
@@ -118,6 +121,7 @@ vaddr,name,unit
 00878f34,_ZTVN4sPad3PadE,
 00879d4c,_ZTVN5mercs11uActionIcon10cIconParamE,
 0087fbc4,_ZTVN5mercs17cFlowStateManagerE,
+00880fec,_ZTVN5mercs10rItemParam9ItemParamE,
 00882300,_ZTVN5mercs11rEnemyParam6cParam3DtiE,
 00882314,_ZTVN5mercs11rEnemyParam6cParamE,
 00882e34,_ZTVN5mercs12cNeckControl15NeckControlInfo3DtiE,
@@ -180,6 +184,7 @@ vaddr,name,unit
 008d9468,_ZN5mercs20cMerceBuiKichwaState3DTIE,
 008d95ac,_ZN5mercs28cMerceBuiKichwaStateAtkCatch3DTIE,
 008db0c8,_ZN5mercs11rEnemyParam6cParam3DTIE,
+008db268,_ZN5mercs10rItemParam9ItemParam3DTIE,
 008dcca8,_ZN5mercs29cMajiniStateWindowClimbOver2F3DTIE,
 008ddfdc,_ZN5mercs15cEventCollision3DTIE,
 008de024,_ZN5mercs15rEventCollision13CollisionList3DTIE,
@@ -241,6 +246,7 @@ vaddr,name,unit
 0092675c,_ZN3app11cFreeCamera3DTIE,
 0092689c,_ZN3app10cPcsCamera15cPcsCameraParam3DTIE,
 009268c0,_ZN3app12cScopeCamera3DTIE,
+00926b58,_ZN3app10rItemParam9ItemParam3DTIE,
 0092846c,_ZN3app10cKillCount6cCount3DTIE,
 00928490,_ZN3app10cKillCount6cDeath3DTIE,
 009284b4,_ZN3app10cKillCount5cKill3DTIE,
