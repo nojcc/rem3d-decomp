@@ -950,6 +950,16 @@ address,name,unit
 005a775c,_ZN5mercs9rLodParam4vf10EP14MtPropertyList,src/game/rLodParam
 005a79cc,_ZN5mercs9rLodParam6cParam4vf10EP14MtPropertyList,src/game/rLodParam
 005a7c4c,_ZN5mercs9rLodParam6cParamD0Ev,src/game/rLodParam
+005a7dac,_ZN5mercs9uCnsScale4vf10EP14MtPropertyList,src/game/uCnsScale
+005a7ef8,_ZN5mercs9uCnsScale4vf2CEPv,src/game/uCnsScale
+005a7efc,_ZN5mercs9uCnsScale4vf3CEv,src/game/uCnsScale
+005a7f00,_ZN5mercs9uCnsScale4vf20Ev,src/game/uCnsScale
+005a7f04,_ZN5mercs9uCnsScale5MyDTID1Ev,src/game/uCnsScale
+005a7f08,_ZN5mercs9uCnsScale4vf18Ev,src/game/uCnsScale
+005a7f28,_ZN5mercs9uCnsScale4vf54EPN6uModel5JointEPS1_,src/game/uCnsScale
+005a7ff4,_ZN5mercs9uCnsScale4vf5CEv,src/game/uCnsScale
+005a7ff8,_ZN5mercs9uCnsScale4vf58Ev,src/game/uCnsScale
+005a8024,_ZN5mercs9uCnsScaleD0Ev,src/game/uCnsScale
 005a8b5c,_ZN5mercs10cSkillPack4vf10EP14MtPropertyList,src/game/cSkillPack
 005a8bb0,_ZN5mercs10cSkillPack12FUN_005a8bb0Ev,src/game/cSkillPack
 005a8bd4,_ZN5mercs10cSkillPack5MyDTID1Ev,src/game/cSkillPack
@@ -1979,6 +1989,8 @@ address,name,unit
 0070fdbc,_ZNK5mercs29cMajiniStateWindowClimbOver2F5MyDTI11newInstanceEv,src/game/cMajiniStateWindowClimbOver2F
 007109e0,_ZNK5mercs9rLodParam6cParam5MyDTI11newInstanceEv,src/game/rLodParam
 00710a34,_ZNK5mercs9rLodParam6cParam6getDTIEv,src/game/rLodParam
+00710a58,_ZNK5mercs9uCnsScale5MyDTI11newInstanceEv,src/game/uCnsScale
+00710ad8,_ZNK5mercs9uCnsScale6getDTIEv,src/game/uCnsScale
 007111e0,_ZNK5mercs10cSkillPack12FUN_007111e0Ej,src/game/cSkillPack
 00711334,_ZNK5mercs10cSkillPack5MyDTI11newInstanceEv,src/game/cSkillPack
 00711398,_ZNK5mercs10cSkillPack6getDTIEv,src/game/cSkillPack
@@ -2315,6 +2327,7 @@ address,name,unit
 0073ea40,__sti___12_cPrimObj_cpp,src/engine/cPrimObj
 00740174,__sti___12_sLtSound_cpp,src/engine/sLtSound
 00740434,__sti___15_uActorModel_cpp,src/engine/uActorModel
+00742684,__sti___13_uCnsScale_cpp,src/game/uCnsScale
 00742a6c,__sti___13_uEffect2D_cpp,src/engine/uEffect2D
 00742cd8,__sti___13_uLtFilter_cpp,src/engine/uLtFilter
 00746f74,__sti___14_cKillCount_cpp,src/game/cKillCount

@@ -16,6 +16,7 @@ vaddr,name,unit
 0073ea40,__sti___12_cPrimObj_cpp,src/engine/cPrimObj
 00740174,__sti___12_sLtSound_cpp,src/engine/sLtSound
 00741594,__sti___13_cResource_cpp,src/engine/cResource
+00742684,__sti___13_uCnsScale_cpp,src/game/uCnsScale
 00742a6c,__sti___13_uEffect2D_cpp,src/engine/uEffect2D
 00742cd8,__sti___13_uLtFilter_cpp,src/engine/uLtFilter
 00746f74,__sti___14_cKillCount_cpp,src/game/cKillCount
@@ -51,6 +52,8 @@ vaddr,name,unit
 0075faac,__sti___17_uCameraManage_cpp,src/game/uCameraManage
 0075fb90,__sti___17_uCameraManage_cpp,src/demo/uCameraManage
 00763cd4,__sti___18_cPrimTexHandle_cpp,src/engine/cPrimTexHandle
+007656b8,__sti___18_uCnsGlobalRotX_cpp,src/game/uCnsGlobalRotX
+0076572c,__sti___18_uCnsGlobalRotX_cpp,src/demo/uCnsGlobalRotX
 00767798,__sti___19_cCharaStateBase_cpp,src/game/cCharaStateBase
 00767834,__sti___19_cCharaStateBase_cpp,src/demo/cCharaStateBase
 007679c4,__sti___19_cEventCollision_cpp,src/game/cEventCollision
@@ -63,6 +66,7 @@ vaddr,name,unit
 00776418,__sti___20_cParticleManager_cpp,src/engine/cParticleManager
 007799dc,__sti___20_rCollisionAdjust_cpp,src/game/rCollisionAdjust
 00779ac4,__sti___20_rCollisionAdjust_cpp,src/demo/rCollisionAdjust
+0077a60c,__sti___20_uCnsGlobalOffset_cpp,src/game/uCnsGlobalOffset
 0077e998,__sti___22_cCameraControlInfo_cpp,src/game/cCameraControlInfo
 0077ea10,__sti___22_cCameraControlInfo_cpp,src/demo/cCameraControlInfo
 007805b8,__sti___22_cPrimBufferManager_cpp,src/engine/cPrimBufferManager
@@ -93,6 +97,9 @@ vaddr,name,unit
 00812a70,.constdata,src/game/rAttackParam
 00812ba8,.constdata,src/game/cCameraControlInfo
 00812c3c,.constdata,src/game/cFreeCamera
+008133ac,.constdata,src/game/uCnsGlobalOffset
+008133cc,.constdata,src/game/uCnsGlobalRotX
+0081341c,.constdata,src/game/uCnsScale
 008134d4,_ZTVN5mercs12cSwitchParamE,
 00813694,_ZTVN5mercs10uCnsRotateE,
 00814b2c,.constdata,src/game/rEnemyParam
@@ -174,6 +181,7 @@ vaddr,name,unit
 0084fc60,.constdata,src/demo/cKillCount
 0084fcb8,.constdata,src/demo/rScrollVisibility
 008523e4,.constdata,src/demo/cCameraControlInfo
+00852464,.constdata,src/demo/uCnsGlobalRotX
 00852624,_ZTVN3app10uCnsRotateE,
 00853670,configuration_table,src/zlib/1.2.3/deflate
 008536e8,lenfix,src/zlib/1.2.3/inflate
@@ -339,6 +347,8 @@ vaddr,name,unit
 0086d5a8,_ZTVN3app12cNeckControlE,
 0086d5f4,_ZTVN3app12cSwitchPartsE,
 0086d628,_ZTVN3app12rSwitchPartsE,
+0086ea6c,_ZTVN3app14uCnsGlobalRotX5MyDTIE,
+0086ea80,_ZTVN3app14uCnsGlobalRotXE,
 0086f190,_ZTVN3app15cCharaStateBase5MyDTIE,
 0087015c,_ZTVN3app20cZombieBaseStateTestE,
 00870c18,_ZTVN3app25cZombieBaseStateDeadHeadBE,
@@ -426,9 +436,15 @@ vaddr,name,unit
 00882e7c,_ZTVN5mercs12cNeckControlE,
 00882ec8,_ZTVN5mercs12cSwitchPartsE,
 00882efc,_ZTVN5mercs12rSwitchPartsE,
+00885f04,_ZTVN5mercs14uCnsGlobalRotX5MyDTIE,
+00885f18,_ZTVN5mercs14uCnsGlobalRotXE,
 00886e28,_ZTVN5mercs15cCharaStateBase5MyDTIE,
+00887608,_ZTVN5mercs16uCnsGlobalOffset5MyDTIE,
+0088761c,_ZTVN5mercs16uCnsGlobalOffsetE,
 00894a0c,_ZTVN5mercs29cMajiniStateWindowClimbOver2FE,
 00895658,_ZTVN5mercs9rLodParam6cParamE,
+008956c0,_ZTVN5mercs9uCnsScale5MyDTIE,
+008956d4,_ZTVN5mercs9uCnsScaleE,
 008963ec,_ZTVN5mercs10cSkillPack5MyDTIE,
 00896400,_ZTVN5mercs10cSkillPackE,
 00896420,_ZTVN5mercs11rSkillParam10SkillParam5MyDTIE,
@@ -637,6 +653,9 @@ vaddr,name,unit
 008d76a8,_ZN5mercs12cNeckControl3DTIE,
 008d76d0,_ZN5mercs12cNeckControl12DAT_008d76d0E,
 008d76e0,_ZN5mercs12cNeckControl15NeckControlInfo3DTIE,
+008d774c,_ZN5mercs16uCnsGlobalOffset3DTIE,
+008d7770,_ZN5mercs14uCnsGlobalRotX3DTIE,
+008d77b8,_ZN5mercs9uCnsScale3DTIE,
 008d77dc,_ZN5mercs12cSwitchParts3DTIE,
 008d7800,_ZN5mercs12rSwitchParts3DTIE,
 008d7824,_ZN5mercs12cSwitchParam3DTIE,
@@ -895,4 +914,5 @@ vaddr,name,unit
 0092a630,_ZN3app11cCameraBase3DTIE,
 0092a654,_ZN3app18cCameraControlInfo3DTIE,
 0092a6c0,_ZN3app11rCameraBase7cInterp3DTIE,
+0092a708,_ZN3app14uCnsGlobalRotX3DTIE,
 0092a7bc,_ZN3app10uCnsRotate3DTIE,

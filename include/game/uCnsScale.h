@@ -1,0 +1,34 @@
+#ifndef GAME_U_CNS_SCALE_H
+#define GAME_U_CNS_SCALE_H
+
+#include "engine/uConstraint.h"
+
+namespace mercs {
+
+class uCnsScale : public uConstraint {
+    MT_CLASS(uCnsScale)
+
+    uCnsScale() {
+        mJointNo = 0;
+        mScale = 1.0f;
+    }
+    virtual void vf10(MtPropertyList* list);
+    virtual void vf18();
+    virtual void vf20();
+    virtual void vf2C(void*) {
+    } // does nothing, instead of cUnit's
+    virtual void vf3C();
+    virtual void vf54(uModel::Joint* joint, uModel* model);
+    virtual void vf58();
+    virtual void vf5C();
+    virtual cResource* vf64() {
+        return 0;
+    } // removed from the vtable in the image
+
+    u32 mJointNo;
+    f32 mScale;
+};
+
+} // namespace mercs
+
+#endif
