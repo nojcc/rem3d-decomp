@@ -1565,6 +1565,9 @@ vaddr,name,mangled
 006026d8,nPrim::PrimVertex::vf10,_ZN5nPrim10PrimVertex4vf10EP14MtPropertyList
 00602a80,nPrim::PrimVertex::MyDTI::~MyDTI,_ZN5nPrim10PrimVertex5MyDTID1Ev
 00602a84,nPrim::PrimVertex::~PrimVertex,_ZN5nPrim10PrimVertexD0Ev
+00602c84,nZone::cZoneShape::vf10,_ZN5nZone10cZoneShape4vf10EP14MtPropertyList
+00602d0c,nZone::cZoneShape::MyDTI::~MyDTI,_ZN5nZone10cZoneShape5MyDTID1Ev
+00602d10,nZone::cZoneShape::~cZoneShape,_ZN5nZone10cZoneShapeD0Ev
 00602d64,nZone::ShapeInfoOBB::vf38,_ZN5nZone12ShapeInfoOBB4vf38ERK9MtVector3
 00602dec,nZone::ShapeInfoOBB::vf10,_ZN5nZone12ShapeInfoOBB4vf10EP14MtPropertyList
 006031a0,nZone::ShapeInfoOBB::vf18,_ZN5nZone12ShapeInfoOBB4vf18ERKNS_13ShapeInfoBaseE
@@ -2680,6 +2683,8 @@ vaddr,name,mangled
 00716ecc,nDraw::DMABuffer::getDTI,_ZNK5nDraw9DMABuffer6getDTIEv
 00716ed8,nPrim::PrimVertex::MyDTI::newInstance,_ZNK5nPrim10PrimVertex5MyDTI11newInstanceEv
 00716fb0,nPrim::PrimVertex::getDTI,_ZNK5nPrim10PrimVertex6getDTIEv
+00716fbc,nZone::cZoneShape::MyDTI::newInstance,_ZNK5nZone10cZoneShape5MyDTI11newInstanceEv
+00717050,nZone::cZoneShape::getDTI,_ZNK5nZone10cZoneShape6getDTIEv
 0071705c,nZone::ShapeInfoOBB::vf34,_ZNK5nZone12ShapeInfoOBB4vf34Ev
 00717088,nZone::ShapeInfoOBB::vf20,_ZNK5nZone12ShapeInfoOBB4vf20Ev
 00717090,nZone::ShapeInfoOBB::MyDTI::newInstance,_ZNK5nZone12ShapeInfoOBB5MyDTI11newInstanceEv

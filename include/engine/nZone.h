@@ -261,6 +261,18 @@ class ShapeInfoGlobal : public ShapeInfoBase {
     virtual MtVector3 vf34() const;
 };
 
+// A zone's shape, held by pointer so that it can be of any kind.
+class cZoneShape : public MtObject {
+    MT_CLASS(cZoneShape)
+
+    cZoneShape() : mpShapeInfo(new ShapeInfoBase) {
+    }
+    virtual ~cZoneShape();
+    virtual void vf10(MtPropertyList* list); // not written yet
+
+    ShapeInfoBase* mpShapeInfo;
+};
+
 } // namespace nZone
 
 #endif

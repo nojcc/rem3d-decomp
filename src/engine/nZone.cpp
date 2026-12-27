@@ -805,6 +805,15 @@ MtVector3 ShapeInfoGlobal::vf34() const {
     return DAT_008edab0;
 }
 
+MT_NEW_INSTANCE(cZoneShape)
+
+cZoneShape::~cZoneShape() {
+    if (mpShapeInfo) {
+        delete mpShapeInfo;
+        mpShapeInfo = 0;
+    }
+}
+
 #ifdef NON_MATCHING
 // Not matching: the tables of constants do not have the same layout.
 void ShapeInfoBase::vf10(MtPropertyList* list) {
