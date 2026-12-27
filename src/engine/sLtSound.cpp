@@ -13,6 +13,7 @@ void sLtSound::CategoryFilter::vf10(MtPropertyList* list) {
 }
 
 void sLtSound::vf10(MtPropertyList* list) {
+    cSystem::vf10(list);
     list->FUN_002234b8(MtProperty(this, "Listener0", MtProperty::TYPE_PAGE_BEGIN));
     list->FUN_002234b8(MtProperty(this, "ListeningMatrix[0]", MtProperty::TYPE_MATRIX, &sLtSound::FUN_0068a610,
                                   &sLtSound::FUN_006894b4));

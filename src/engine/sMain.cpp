@@ -141,6 +141,7 @@ sMain::sMain() {
 
 #ifdef NON_MATCHING
 void sMain::vf10(MtPropertyList* list) {
+    cSystem::vf10(list);
     list->FUN_002234b8(MtProperty(this, "Main", MtProperty::TYPE_PAGE_BEGIN));
     list->FUN_002234b8(MtProperty(this, "FrameRate", MtProperty::TYPE_GROUP, 4));
     list->FUN_002234b8(MtProperty(this, "mFps", &mFps, 0x300));
