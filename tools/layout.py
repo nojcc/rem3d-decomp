@@ -94,9 +94,10 @@ def plain_helper_names(obj, plain):
             y["name"] = found.get(y["index"], y["name"] + " (NON_MATCHING)")
 
 
-def load_objects(all_units, plain_of):
+def load_objects(all_units, plain_of, elsewhere_names=frozenset()):
     """The objects, one copy of each COMDAT group: the first object's, which is the one GNU ld keeps. The kept
-    sections list the others as their copies."""
+    sections list the others as their copies. The copies of a function that "elsewhere" lists may differ in the size
+    of its code: check_elsewhere compares each with the original."""
     objects, groups, kept = [], {}, {}
     for unit in all_units:
         obj = Object(unit, unit.obj)
@@ -112,6 +113,9 @@ def load_objects(all_units, plain_of):
                 for m in members
                 if obj.elf.sections[m]["flags"] & SHF_ALLOC
             }
+            if signature in elsewhere_names:
+                for code in ("i." + signature, "t." + signature):
+                    sizes.pop(code, None)
             if signature in groups:
                 discarded.update(dict.fromkeys(members, signature))
                 first_path, first_sizes = groups[signature]
@@ -182,7 +186,7 @@ def is_context(section):
     return not plain.intersection(names)
 
 
-def place_code(section, names, functions, original, base):
+def place_code(section, names, functions, original, base, elsewhere_names):
     obj = section.obj
     symbols = function_symbols(section)
     if not symbols or any(y["value"] > 1 for y in symbols):
@@ -208,6 +212,8 @@ def place_code(section, names, functions, original, base):
         raise BuildError("%s (%08x): ARM and Thumb differ from the function table" % (name, section.address))
     padding = entry["size"] - section.size
     # A Thumb function may end two bytes before the next one, which the linker aligned to four.
+    if section.label in elsewhere_names:  # _mark_elsewhere and check_elsewhere look at every copy's size
+        return
     if padding and not (thumb and padding == 2 and padded(original, section.address + section.size - base)):
         raise BuildError(
             "%s (%08x): size %d bytes; the original is %d" % (name, section.address, section.size, entry["size"])
@@ -288,11 +294,13 @@ class Layout:
             return Elf.load(unit.plain) if unit.plain else None
 
         self.project, self.names, self.functions = project, names, functions
-        self.objects = load_objects(all_units, plain_of)
+        listed = frozenset(project.config.get("elsewhere", ()))
+        self.far_copies = 0  # "elsewhere" copies too far from their constants for an ldrd
+        self.objects = load_objects(all_units, plain_of, listed)
         self.sections = [s for o in self.objects for s in o.sections.values()]
         for s in self.sections:
             if s.kind == "code":
-                place_code(s, names, functions, original, project.base)
+                place_code(s, names, functions, original, project.base, listed)
             elif s.kind == "init":
                 place_init(s, names, project, original)
             elif s.name.startswith(VTABLE):
@@ -337,10 +345,18 @@ class Layout:
                 raise BuildError("%s is listed as elsewhere but is not an inline function" % s.label)
             if s.address is None:
                 raise BuildError("%s is listed as elsewhere but has no address" % s.label)
+            entry = self.functions[s.address]
+            short = (0, 2) if entry["thumb"] else (0,)
+            if not any(entry["size"] - c.size in short for c in [s, *s.copies]):
+                raise BuildError(
+                    "no copy of %s passes the full comparison: size %d bytes; the original is %d"
+                    % (s.label, s.size, entry["size"])
+                )
             s.elsewhere = True
 
     def check_elsewhere(self, original):
-        """Every copy of a function that is not placed is the original's, but for where it finds its constants."""
+        """Every copy of a function that is not placed is the original's, but for where it finds its constants
+        (elsewhere.py)."""
 
         def resolve(obj, symbol):
             target = self.target(obj, symbol)
@@ -351,9 +367,11 @@ class Layout:
         for section in self.sections:
             if not section.elsewhere:
                 continue
-            code_size = self.functions[section.address]["code"]
-            for copy in [section, *section.copies]:
-                elsewhere.check(section.label, copy, section.address, code_size, original, self.project, resolve)
+            entry = self.functions[section.address]
+            copies = [section, *section.copies]
+            self.far_copies += elsewhere.check_all(
+                section.label, copies, section.address, entry["size"], entry["code"], original, self.project, resolve
+            )
 
     def _resolve(self):
         referenced = set()

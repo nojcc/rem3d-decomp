@@ -609,6 +609,132 @@ def test_elsewhere_undefined(elsewhere_game):
         elsewhere_game.build()
 
 
+# Constructors before Tagged whose constants push its own past the offset an ldrd reaches. They are only there for
+# the context function, so no other build needs their addresses.
+FAR = (
+    "#ifdef NON_MATCHING\n"
+    + "".join(
+        "struct P%d { void (P%d::*f)(); int a; __declspec(noinline) P%d() : f(0), a(%d) {} };\n" % (i, i, i, i)
+        for i in range(40)
+    )
+    + "void pad(const void*);\n"
+    + "void pads() {\n"
+    + "".join("    P%d p%d;\n    pad(&p%d);\n" % (i, i, i) for i in range(40))
+    + "}\n#endif\n"
+)
+
+
+def add_second(game):
+    """A second file with the same function as user.cpp, built into the original too."""
+    path = game.game.root / "src" / "game" / "zzz.cpp"
+    path.write_text(USER.replace("user(", "second("))
+    with open(game.game.root / "symbols" / "functions.csv", "a") as f:
+        f.write("00101600,_Z6secondPKcPKi,\n")
+    with open(game.game.root / "config" / "us" / "functions.csv", "a") as f:
+        f.write("00101600,52,52,0,func\n")
+    game.original = game.game.run(game.compile_module, "--no-check").read_bytes()
+    game.game.set_original(game.original)
+
+
+def make_far(game, unit, defines=""):
+    game.game.edit("src/game/%s.cpp" % unit, '#include "tagged.h"', FAR + defines + '#include "tagged.h"')
+
+
+@needs_compiler
+@pytest.mark.parametrize("unit", ["user", "zzz"], ids=["linked-copy", "discarded-copy"])
+def test_elsewhere_far_copy(elsewhere_game, unit, capsys):
+    """A file with a long table loads with two ldr what the original loads with an ldrd."""
+    add_second(elsewhere_game)
+    make_far(elsewhere_game, unit)
+    capsys.readouterr()
+    assert elsewhere_game.build() == elsewhere_game.original
+    assert "elsewhere: 2 copies accepted with two ldr" in capsys.readouterr().out
+
+
+@needs_compiler
+def test_elsewhere_far_other_reference(elsewhere_game):
+    add_second(elsewhere_game)
+    make_far(elsewhere_game, "zzz", "#define READ gShared\n#define FLAG 2\n#define NULLS f(0)\n")
+    with pytest.raises(BuildError, match=r"src/game/zzz.*refers to gShared"):
+        elsewhere_game.build()
+
+
+@needs_compiler
+def test_elsewhere_only_far_copies(elsewhere_game):
+    make_far(elsewhere_game, "user")
+    with pytest.raises(BuildError, match="no copy of .* passes the full comparison"):
+        elsewhere_game.build()
+
+
+def made_up_copy(unit, offset, loads, table, ends=()):
+    """A function that loads from its file's constants: `ldr r1, [pc, #...]`, the loads, bx lr, the address."""
+    words = [0xE59F1000 | 4 * len(loads), *loads, *(ends or (BX_LR,)), offset]
+    body = struct.pack("<%dI" % len(words), *words)
+    section = SimpleNamespace(name=".constdata", size=len(table), index=2)
+    obj = SimpleNamespace(
+        elf=SimpleNamespace(data=lambda index: body if index == 1 else table),
+        relocations={1: [(len(body) - 4, elsewhere.R_ARM_ABS32, 0)]},
+        symbols=[{"shndx": 2, "bind": 0, "value": 0, "name": ".constdata"}],
+        all={2: section},
+        unit=SimpleNamespace(name=unit),
+    )
+    section.obj = obj
+    return SimpleNamespace(obj=obj, index=1), body
+
+
+def ldr_pair(offset, first=2, second=3, base=1, step=4):
+    """ldr first, [base, #offset]; ldr second, [base, #offset + step]"""
+    return [0xE5900000 | base << 16 | first << 12 | offset, 0xE5900000 | base << 16 | second << 12 | offset + step]
+
+
+CONSTANT = bytes(range(1, 9))
+LDRD = 0xE1C120D8  # ldrd r2, [r1, #8]
+
+
+def check_made_up(loads, offset=0x140, constant=CONSTANT, alone=False, ends=()):
+    """Check a copy with these loads at offset, beside one that is the original."""
+    near, body = made_up_copy("near", 0, [LDRD], bytes(8) + CONSTANT)
+    other, _ = made_up_copy("other", 0, loads, bytes(offset) + constant, ends)
+    original = bytearray(0x2000)
+    original[: len(body)] = body[:-4] + struct.pack("<I", 0x101000)
+    original[0x1008:0x1010] = CONSTANT
+    project = SimpleNamespace(base=0x100000, segments={".rodata": (0x101000, 0x102000)})
+    copies = [other] if alone else [near, other]
+    size = len(body)
+    return elsewhere.check_all("made-up", copies, 0x100000, size, size - 4, bytes(original), project, lambda *a: None)
+
+
+def test_elsewhere_far_pc_relative():
+    """An instruction relative to pc reaches over one word more in the far copy."""
+    adr = 0xE28F0000  # add r0, pc, #...
+    assert elsewhere._same_reach(adr | 8, 0, adr | 4, lambda at: at - 4 * (at > 8))
+    assert not elsewhere._same_reach(adr | 8, 0, adr | 8, lambda at: at - 4 * (at > 8))
+
+
+def test_elsewhere_far_offset():
+    assert check_made_up(ldr_pair(0x140)) == 1
+    assert check_made_up(ldr_pair(0x144, 3, 2, step=-4)) == 1  # the higher word first
+    with pytest.raises(BuildError, match="no copy of made-up passes"):
+        check_made_up(ldr_pair(0x140), alone=True)
+
+
+@pytest.mark.parametrize(
+    "loads, offset, constant, ends, message",
+    [
+        (ldr_pair(0x40), 0x40, CONSTANT, (), "size 20 bytes"),
+        (ldr_pair(0x140), 0x140, CONSTANT[::-1], (), "loads .* from its file's constants"),
+        (ldr_pair(0x140, 2, 4), 0x140, CONSTANT, (), "size 20 bytes"),
+        (ldr_pair(0x140, step=8), 0x140, CONSTANT + bytes(8), (), "size 20 bytes"),
+        (ldr_pair(0x140) + [0xE3A00001], 0x140, CONSTANT, (), "size 24 bytes"),
+        (ldr_pair(0x140), 0x140, CONSTANT, (0xE1A0F00E,), "the original e12fff1e"),
+    ],
+    ids=["near-offset", "other-constant", "other-register", "not-neighbours", "one-more", "other-instruction"],
+)
+def test_elsewhere_far_rejected(loads, offset, constant, ends, message):
+    with pytest.raises(BuildError, match=message):
+        check_made_up(loads, offset, constant, ends=ends)
+
+
 def check_returning(*code):
     """Run the check on hand-made code that begins with `ldr r0, [pc, #...]` of its file's constants."""
     ldr = 0xE59F0000 | (4 * len(code) - 4)  # the word after the code holds the address
@@ -627,7 +753,7 @@ def check_returning(*code):
     original[: len(body)] = body[:-4] + struct.pack("<I", 0x101000)
     project = SimpleNamespace(base=0x100000, segments={".rodata": (0x101000, 0x102000)})
     copy = SimpleNamespace(obj=obj, index=1)
-    elsewhere.check("made-up", copy, 0x100000, len(body) - 4, bytes(original), project, lambda *a: None)
+    elsewhere.check("made-up", copy, 0x100000, len(body), len(body) - 4, bytes(original), project, lambda *a: None)
 
 
 def test_registration_tables():

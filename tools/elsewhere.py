@@ -4,6 +4,9 @@ The original linker kept one copy of an inline function. When that copy came fro
 file's constant table, and ours from our own file's. config/us/libraries.json names such functions under "elsewhere".
 Every copy we compile must then be the original's code, except for the address of its own file's constants and the
 offsets of the words it loads from there; what it loads must be what the original loads.
+
+An ldrd reaches 255 bytes into a table, so in a file with a longer one the compiler loads the same two words with two
+ldr, and the code is a word longer. Such a far copy is compared with each pair read as the ldrd it stands for.
 """
 
 import struct
@@ -12,6 +15,7 @@ from armlink import R_ARM_CALL, R_ARM_JUMP24, R_ARM_PC24
 from project import BuildError
 
 R_ARM_NONE, R_ARM_ABS32 = 0, 2
+NEAR = 255  # the largest offset an ldrd has
 BX_LR = 0xE12FFF1E
 MOV_PC_LR, POP_PC = 0xE1A0F00E, 0xE49DF004  # mov pc, lr; ldr pc, [sp], #4
 
@@ -25,9 +29,18 @@ def own_constants(obj, symbol):
     return None
 
 
-def check(name, copy, address, code_size, original, project, resolve):
+def check_all(name, copies, address, size, code_size, original, project, resolve):
+    """Raise unless every copy is the function at this address, one of them word for word in size too. Returns the
+    number of far copies."""
+    far = sum(check(name, copy, address, size, code_size, original, project, resolve) for copy in copies)
+    if far == len(copies):
+        raise BuildError("no copy of %s passes the full comparison: every one is too far from its constants" % name)
+    return far
+
+
+def check(name, copy, address, size, code_size, original, project, resolve):
     """Raise unless this copy is the function at this address. resolve(object, symbol) gives the address of anything
-    but the object's own constants, or None."""
+    but the object's own constants, or None. Returns whether it is a far copy."""
     obj = copy.obj
     body = obj.elf.data(copy.index)
     base = project.base
@@ -38,20 +51,30 @@ def check(name, copy, address, code_size, original, project, resolve):
     def word(data, offset):
         return struct.unpack_from("<I", data, offset)[0]
 
-    theirs = original[address - base : address - base + len(body)]
+    theirs = original[address - base : address - base + size]
+    split = _split_loads(body, theirs, code_size)  # offsets in the copy of the second ldr of each pair
+    if len(body) - 4 * len(split) != size:
+        raise BuildError(
+            "%s (%08x, %s): size %d bytes; the original is %d" % (name, address, obj.unit.name, len(body), size)
+        )
+
+    def there(offset):
+        """The offset in the original of an offset in the copy."""
+        return offset - 4 * sum(at < offset for at in split)
+
     references = {o: (t, obj.symbols[k]) for o, t, k in obj.relocations.get(copy.index, []) if t != R_ARM_NONE}
     literals = {}  # offset of a word that holds our constants' address -> (our table, offset in it, the original's)
     for offset, (typ, symbol) in references.items():
         table = own_constants(obj, symbol)
         if table and typ == R_ARM_ABS32:  # armcc puts these after the code
-            literals[offset] = (table, symbol["value"] + word(body, offset), word(theirs, offset))
+            literals[offset] = (table, symbol["value"] + word(body, offset), word(theirs, there(offset)))
 
     bases = {}  # register that holds the address of constants -> the entry of literals it was loaded from
     loaded = set()  # the literals that an ldr put in such a register
     for offset in range(0, len(body), 4):
-        ours, game = word(body, offset), word(theirs, offset)
-        if offset in literals:
+        if offset in literals or offset in split:
             continue
+        ours, game = word(body, offset), word(theirs, there(offset))
         if offset in references:
             typ, symbol = references[offset]
             target = resolve(obj, symbol)
@@ -61,15 +84,26 @@ def check(name, copy, address, code_size, original, project, resolve):
                 same = (target + ours) & 0xFFFFFFFF == game
             elif typ in (R_ARM_PC24, R_ARM_CALL, R_ARM_JUMP24):
                 imm = (game & 0xFFFFFF) - ((game & 0x800000) << 1)
-                same = ours >> 24 == game >> 24 and address + offset + 8 + 4 * imm == target and not bases
+                reached = address + there(offset) + 8 + 4 * imm
+                same = ours >> 24 == game >> 24 and reached == target and not bases
             else:
                 same = False
             if not same:
                 fail(offset, "refers to %s; the original has %08x" % (symbol["name"], game))
             continue
-        if offset >= code_size:
+        if there(offset) >= code_size:
             if ours != game:
                 fail(offset, "%08x, the original %08x" % (ours, game))
+            continue
+        if offset + 4 in split:  # two ldr for the original's ldrd
+            (rn, _, _, _, first), (_, _, _, _, second) = _load(ours), _load(word(body, offset + 4))
+            if rn not in bases:
+                fail(offset, "%08x, the original %08x" % (ours, game))
+            table, start, theirs_at = bases[rn]
+            at = theirs_at + _load(game)[4]
+            _same_constants(table, start + min(first, second), at, 8, original, project, offset, fail)
+            for w in (ours, word(body, offset + 4)):
+                bases.pop((w >> 12) & 0xF, None)
             continue
         load = _load(ours)
         if load and load[0] in bases:
@@ -81,7 +115,9 @@ def check(name, copy, address, code_size, original, project, resolve):
             for r in targets:
                 bases.pop(r, None)
             continue
-        if ours != game:
+        # past a split load, an instruction relative to pc has to reach the same word over another distance
+        moved = split and _reach(ours, offset)
+        if not (_same_reach(ours, offset, game, there) if moved else ours == game):
             fail(offset, "%08x, the original %08x" % (ours, game))
         if ours & 0x0F7F0000 == 0x051F0000:  # ldr rt, [pc, #...]
             rt = (ours >> 12) & 0xF
@@ -102,6 +138,53 @@ def check(name, copy, address, code_size, original, project, resolve):
             fail(offset, "returns the address of its file's constants")
     if loaded != set(literals):  # read some other way, which is not followed
         fail(min(set(literals) - loaded), "the address of its file's constants is not loaded by an ldr")
+    return bool(split)
+
+
+def _split_loads(body, theirs, code_size):
+    """Where the copy has two ldr for one ldrd of the original, with offsets an ldrd does not have: the offsets in the
+    copy of the second ones. The two read neighbouring words from the ldrd's base into its two registers."""
+    split, i = set(), 0
+    for j in range(0, min(code_size, len(theirs)), 4):
+        if i + 4 > len(body):
+            break
+        (game,), (first,) = struct.unpack_from("<I", theirs, j), struct.unpack_from("<I", body, i)
+        wanted = _load(game)
+        if wanted and wanted[3] == 8 and i + 8 <= len(body):
+            (second,) = struct.unpack_from("<I", body, i + 4)
+            pair = [_load(first), _load(second)]
+            if all(load and load[0] == wanted[0] and load[3] == 4 for load in pair):
+                (low, at), (high, next_) = sorted((load[1][0], load[4]) for load in pair)
+                if (low, high) == wanted[1] and next_ == at + 4 and at > NEAR:
+                    split.add(i + 4)
+                    i += 4
+        i += 4
+    return split
+
+
+def _reach(w, offset):
+    """(the instruction without its distance, the offset it reaches) of an instruction relative to pc; else None."""
+    if w & 0x0F7F0000 == 0x051F0000:  # ldr rt, [pc, #...]
+        return w & ~0x00800FFF, offset + 8 + (w & 0xFFF) * (1 if w & 0x00800000 else -1)
+    if w & 0x0F7F00F0 == 0x014F00D0:  # ldrd rt, [pc, #...]
+        value = (w >> 4) & 0xF0 | w & 0xF
+        return w & ~0x00800F0F, offset + 8 + (value if w & 0x00800000 else -value)
+    if w & 0x0F3F0E00 == 0x0D1F0A00:  # vldr, [pc, #...]
+        return w & ~0x008000FF, offset + 8 + 4 * (w & 0xFF) * (1 if w & 0x00800000 else -1)
+    if w & 0x0FFF0000 in (0x028F0000, 0x024F0000):  # add or sub rd, pc, #... (adr)
+        rotate, value = (w >> 7) & 0x1E, w & 0xFF
+        value = (value >> rotate | value << (32 - rotate)) & 0xFFFFFFFF
+        return w & 0xF000F000, offset + 8 + (value if w & 0x00800000 else -value)
+    if w & 0x0E000000 == 0x0A000000:  # a branch with no relocation
+        return w & 0xFF000000, offset + 8 + 4 * ((w & 0xFFFFFF) - ((w & 0x800000) << 1))
+    return None
+
+
+def _same_reach(ours, offset, game, there):
+    """Whether two instructions relative to pc are the same but for the words that lie between them and their target
+    in the copy."""
+    a, b = _reach(ours, offset), _reach(game, there(offset))
+    return bool(a and b and a[0] == b[0] and there(a[1]) == b[1])
 
 
 def _load(w):

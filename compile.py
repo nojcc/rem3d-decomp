@@ -78,6 +78,8 @@ def build(args):
     if args.no_check:
         return
     link.check(layout, original)
+    if project.config.get("elsewhere"):
+        print("elsewhere: %d copies accepted with two ldr for an ldrd" % layout.far_copies)
     report(layout)
     print("build/us/code.bin: OK")
 

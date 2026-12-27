@@ -72,8 +72,12 @@ Every copy we compile is still compared with the original, and must have its siz
 differences allowed are the word that holds the address of the file's own constants, and the offset of an `ldr` or
 `ldrd` from that address, where the bytes loaded are the original's. The address may be used for nothing else, and
 calls and other references must lead where the original's do. A function that returns the address is refused
-however it returns. The list takes inline functions that some file defines. A copy for which
-the compiler chose other instructions, say because its table is too far for the offset, fails the build.
+however it returns. The list takes inline functions that some file defines.
+
+An `ldrd` reaches only 255 bytes into a table. A copy that loads from its file's constants at a higher offset may
+load the same two words with two `ldr` in its place. Each such pair is read as the `ldrd` it stands for, and the copy
+must be the original's in everything else. Another copy must have the `ldrd`s. The build prints how many copies it
+accepted this way.
 
 When the file that the original copy came from is built, remove the name: the function is then placed and counted as
 any other.
