@@ -78,15 +78,15 @@ class uCnsIK : public uConstraint {
     virtual void vf10(MtPropertyList* list);
     virtual void vf2C(void* context);
     virtual const char* getName();
-    virtual void vf48();
-    virtual void vf4C();
-    virtual void vf50();
+    virtual u32 vf48();
+    virtual MtObject* vf4C(u32 no);
+    virtual void vf50(u32 value);
     virtual void vf54();
     virtual void vf58();
     virtual void vf5C();
     virtual void vf60(cResource* res);
     virtual cResource* vf64();
-    virtual void vf6C();
+    virtual void vf6C(uModel* model);
     virtual void vf74() {
     } // removed from the vtable in the image
     virtual void vf78() {

@@ -16,16 +16,16 @@ class uConstraint : public cUnit {
     virtual void vf3C();
     virtual void vf40();
     virtual void vf44();
-    virtual void vf48();
-    virtual void vf4C();
-    virtual void vf50();
+    virtual u32 vf48();             // probably how many targets it has
+    virtual MtObject* vf4C(u32 no); // probably the joint of target no
+    virtual void vf50(u32 value);
     virtual void vf54();
     virtual void vf58();
     virtual void vf5C();
     virtual void vf60(cResource* res); // probably sets the constraint's resource
     virtual cResource* vf64();
-    virtual uModel* vf68(); // probably the model the constraint acts on
-    virtual void vf6C();
+    virtual uModel* vf68();           // probably the model the constraint acts on
+    virtual void vf6C(uModel* model); // probably sets the models of the targets
     virtual void vf70();
     virtual void vf74() {
     } // removed from the vtable in the image
@@ -49,11 +49,14 @@ class uConstraint : public cUnit {
         FUN_001d419c();
     }
     void FUN_001d419c();
+    void FUN_001d4bb4();
     // Probably attaches the constraint to joint no of model; false if the model has no such joint.
     bool FUN_001d442c(uModel* model, u32 no);
 
     Unk30 unk30;
-    char unk34[0x34];
+    char unk34[0x1c];
+    u32 unk50; // vf50 stores it
+    char unk54[0x14];
 };
 
 #endif

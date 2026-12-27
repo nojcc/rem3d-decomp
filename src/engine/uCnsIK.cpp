@@ -1,6 +1,7 @@
 #include "engine/uCnsIK.h"
 
 #include "engine/MtPropertyList.h"
+#include "engine/cResource.h"
 
 MT_NEW_INSTANCE(uCnsIK::uCnsJoint)
 MT_NEW_INSTANCE(uCnsIK::JointInfo)
@@ -86,6 +87,60 @@ uCnsIK::JointInfo* uCnsIK::FUN_0062ea28(u32 index) {
 
 u32 uCnsIK::FUN_006324bc() {
     return 4;
+}
+
+void uCnsIK::vf50(u32 value) {
+    uConstraint::vf50(value);
+    for (s32 i = 0; i < 4; i++) {
+        if (mJointInfo[i].mJtNo == -1) {
+            break;
+        }
+        if (i >= 1) {
+            mJointInfo[i].mCnsJoint.vf50(unk50);
+        }
+    }
+}
+
+// The count of joints in use is compiled with conditional code instead of branches.
+#ifdef NON_MATCHING
+void uCnsIK::vf58() {
+    vf5C();
+    u32 num = count();
+    mJointNum = num;
+    if (num) {
+        mEffNo = num - 1;
+    }
+    for (s32 i = 0; i < mJointNum; i++) {
+        mJointInfo[i].FUN_00634dbc(mJointInfo[i].mJtNo);
+    }
+    for (s32 i = mJointNum; i < 4; i++) {
+        mJointInfo[i].FUN_00634dbc(-1);
+    }
+}
+#endif
+
+void uCnsIK::vf5C() {
+    for (s32 i = 0; i < 4; i++) {
+        if (i == 0) {
+            FUN_001d4bb4();
+        } else {
+            mJointInfo[i].mCnsJoint.FUN_001d4bb4();
+        }
+    }
+    unkCC4 = false;
+}
+
+void uCnsIK::vf6C(uModel* model) {
+    uConstraint::vf6C(model);
+    unkCB0 = model;
+    unkCB8 = model;
+}
+
+const char* uCnsIK::getName() {
+    if (mpCnsIKRes) {
+        return mpCnsIKRes->mPath;
+    }
+    return cUnit::getName();
 }
 
 void uCnsIK::FUN_006324c4(u32 num) {
@@ -248,12 +303,9 @@ void uCnsIK::vf10(MtPropertyList* list) {
 }
 #endif
 
-// FUN_00634dbc is inlined here; the image, which calls it from six more places, does not.
-#ifdef NON_MATCHING
 void uCnsIK::FUN_00634da4(JointInfo* info, u32 index) {
     mJointInfo[index].FUN_00634dbc(info->mJtNo);
 }
-#endif
 
 void uCnsIK::uCnsJoint::vf10(MtPropertyList* list) {
     uConstraint::vf10(list);
