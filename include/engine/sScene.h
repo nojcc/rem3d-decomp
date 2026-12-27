@@ -19,6 +19,10 @@ struct Unk00620178 {
         u32 unk7E0;
     };
 
+    // Called by the uniform shadow: probably the direction the view looks in, and where it is.
+    const MtVector3& FUN_0048dd54() const;
+    const MtVector3& FUN_0048dd64() const;
+
     char unk00[0x10];
     Unk10* unk10;
     char unk14[0xcc];

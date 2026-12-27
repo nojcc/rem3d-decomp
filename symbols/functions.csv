@@ -833,6 +833,8 @@ vaddr,name,mangled
 00488cf8,cArea::~cArea,_ZN5cAreaD0Ev
 00488d34,cArea::~cArea,_ZN5cAreaD1Ev
 0048993c,cGUIFontFilter::DrawBuffer::FUN_0048993c,_ZN14cGUIFontFilter10DrawBuffer12FUN_0048993cEv
+0048dd54,Unk00620178::FUN_0048dd54() const,_ZNK11Unk0062017812FUN_0048dd54Ev
+0048dd64,Unk00620178::FUN_0048dd64() const,_ZNK11Unk0062017812FUN_0048dd64Ev
 0048df98,cGUIFontFilter::DrawBuffer::FUN_0048df98,_ZN14cGUIFontFilter10DrawBuffer12FUN_0048df98Ejj
 0048fb9c,cGUIFontFilter::DrawBuffer::FUN_0048fb9c,_ZN14cGUIFontFilter10DrawBuffer12FUN_0048fb9cEij
 0048fdf4,cGUIFontFilter::DrawBuffer::FUN_0048fdf4,_ZN14cGUIFontFilter10DrawBuffer12FUN_0048fdf4Ev

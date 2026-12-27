@@ -440,3 +440,53 @@ void uPointShadow::vf24() {
     }
 }
 #endif
+
+#ifdef NON_MATCHING
+// 149 of 226 words differ, nearly all in which registers hold the values: the size is the original's, and so are the
+// calls and the constants. The products are spelled out because the vectors have no operators for them.
+void uUniformShadow::FUN_0023e3d8(void* context, MtMatrix* view, MtMatrix* proj) {
+    f32 width = (mShadowViewSize.x - mShadowViewSize.y) * 1.4142135f;
+    f32 nearSize = mShadowViewSize.x;
+    f32 farSize = mShadowViewSize.y;
+    MtVector3 dir(static_cast<Unk00620178*>(context)->FUN_0048dd54());
+    MtVector3 pos(static_cast<Unk00620178*>(context)->FUN_0048dd64());
+    MtVector3 nearOffset(dir.x * nearSize, dir.y * nearSize, dir.z * nearSize);
+    MtVector3 farOffset(dir.x * farSize, dir.y * farSize, dir.z * farSize);
+    MtVector3 nearPos(pos.x + nearOffset.x, pos.y + nearOffset.y, pos.z + nearOffset.z);
+    MtVector3 farPos(pos.x + farOffset.x, pos.y + farOffset.y, pos.z + farOffset.z);
+    MtVector3 center;
+    center.x = (nearPos.x + farPos.x) * 0.5f;
+    center.y = (nearPos.y + farPos.y) * 0.5f;
+    center.z = (nearPos.z + farPos.z) * 0.5f;
+    MtVector3 up;
+    if (fabsf(mLightDir.y) > 0.9999f) {
+        up = MtVector3(0.0f, 0.0f, 1.0f);
+    } else {
+        up = MtVector3(0.0f, 1.0f, 0.0f);
+    }
+    MtVector3 side = MtCross(mLightDir, up).getNormalized();
+    MtVector3 top = MtCross(side, mLightDir).getNormalized();
+    f32 step = width / mMapSize * 2.0f;
+    f32 y = floorf(MtDot(center, top) / step) * step;
+    f32 x = floorf(MtDot(center, side) / step) * step;
+    MtVector3 alongPart(mLightDir.x * MtDot(center, mLightDir), mLightDir.y * MtDot(center, mLightDir),
+                        mLightDir.z * MtDot(center, mLightDir));
+    MtVector3 topPart(top.x * y, top.y * y, top.z * y);
+    MtVector3 sidePart(side.x * x, side.y * x, side.z * x);
+    MtVector3 upper(alongPart.x + topPart.x, alongPart.y + topPart.y, alongPart.z + topPart.z);
+    center.x = upper.x + sidePart.x;
+    center.y = upper.y + sidePart.y;
+    center.z = upper.z + sidePart.z;
+    MtVector3 back(mLightDir.x * mBackforwardViewDistance, mLightDir.y * mBackforwardViewDistance,
+                   mLightDir.z * mBackforwardViewDistance);
+    MtVector3 eye(center.x + back.x, center.y + back.y, center.z + back.z);
+    view->FUN_0066c6f8(eye, center, top);
+    f32 nearZ = 100.0f;
+    f32 farZ = mBackforwardViewDistance + mShadowViewDistance;
+    *proj = MtMatrix::identity();
+    proj->v[0].x = 2.0f / width;
+    proj->v[1].y = 2.0f / width;
+    proj->v[2].z = 1.0f / (nearZ - farZ);
+    proj->v[3].z = nearZ / (nearZ - farZ);
+}
+#endif
