@@ -175,6 +175,15 @@ address,name,unit
 001ee884,_ZN12cGUIInstRoot4vf30EP11Unk0046b3d0,src/engine/cGUIInstance
 001ee888,_ZN12cGUIInstRoot4vf28Ef,src/engine/cGUIInstance
 001ee8b4,_ZN12cGUIInstRootD0Ev,src/engine/cGUIInstance
+001ee948,_ZN12cGUIInstText12FUN_001ee948Ev,src/engine/cGUIInstMessage
+001eea9c,_ZN12cGUIInstText4vf50EPKcj,src/engine/cGUIInstMessage
+001eed98,_ZN12cGUIInstText4vf70EP11Unk0046b3d0P13cGUITextStatej,src/engine/cGUIInstMessage
+001eed9c,_ZN12cGUIInstText4vf68Ef,src/engine/cGUIInstMessage
+001eeda4,_ZN12cGUIInstText12FUN_001eeda4Ev,src/engine/cGUIInstMessage
+001eedb4,_ZN12cGUIInstText4vf6CEj,src/engine/cGUIInstMessage
+001eedb8,_ZN12cGUIInstText12FUN_001eedb8Ev,src/engine/cGUIInstMessage
+001ef060,_ZN12cGUIInstText3DtiD1Ev,src/engine/cGUIInstMessage
+001ef064,_ZN12cGUIInstText4vf54EP11Unk0046b3d0P13cGUITextState,src/engine/cGUIInstMessage
 001ef210,_ZN12cGUIInstance12FUN_001ef210Eb,src/engine/cGUIInstance
 001ef40c,_ZN12cGUIInstance12FUN_001ef40cEj,src/engine/cGUIInstance
 001ef444,_ZN12cGUIInstance12FUN_001ef444Ev,src/engine/cGUIInstance
@@ -296,6 +305,7 @@ address,name,unit
 0024ba58,_ZN15cGUIInstMessage12FUN_0024ba58Eb,src/engine/cGUIInstMessage
 0024ba70,_ZN15cGUIInstMessage12FUN_0024ba70Ej,src/engine/cGUIInstMessage
 0024ba9c,_ZN15cGUIInstMessage4vf50EPKcj,src/engine/cGUIInstMessage
+0024bb64,_ZN15cGUIInstMessage4vf10EP14MtPropertyList,src/engine/cGUIInstMessage
 0024c530,_ZN15cGUIInstMessage12FUN_0024c530Ei,src/engine/cGUIInstMessage
 0024c538,_ZN15cGUIInstMessage12FUN_0024c538Ej,src/engine/cGUIInstMessage
 0024c554,_ZN15cGUIInstMessage12FUN_0024c554Ej,src/engine/cGUIInstMessage
@@ -1530,6 +1540,8 @@ address,name,unit
 006bfb3c,_ZNK12cGUIInstNull12FUN_006bfb3cEv,src/engine/cGUIInstance
 006bfb44,_ZNK12cGUIInstNull12FUN_006bfb44Ev,src/engine/cGUIInstance
 006bfba0,_ZNK12cGUIInstRoot6getDTIEv,src/engine/cGUIInstance
+006bfbac,_ZNK12cGUIInstText12FUN_006bfbacEv,src/engine/cGUIInstMessage
+006bfbb4,_ZNK12cGUIInstText3Dti11newInstanceEv,src/engine/cGUIInstMessage
 006bfc40,_ZNK12cGUIInstance12FUN_006bfc40Ev,src/engine/cGUIInstance
 006bfc48,_ZNK12cGUIInstance12FUN_006bfc48Ev,src/engine/cGUIInstance
 006bfc58,_ZNK12cGUIInstance12FUN_006bfc58Ev,src/engine/cGUIInstance
@@ -2174,6 +2186,7 @@ address,name,unit
 007679c4,__sti___19_cEventCollision_cpp,src/game/cEventCollision
 00767a64,__sti___19_cEventCollision_cpp,src/demo/cEventCollision
 00767f8c,__sti___19_cFlowManageArea_cpp,src/game/cFlowManageArea
+007680ec,__sti___19_cGUIInstMessage_cpp,src/engine/cGUIInstMessage
 007686c8,__sti___19_cPrimTagManager_cpp,src/engine/cPrimTagManager
 00769274,__sti___19_rEventCollision_cpp,src/game/rEventCollision
 00769384,__sti___19_rEventCollision_cpp,src/demo/rEventCollision

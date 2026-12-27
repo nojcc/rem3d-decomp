@@ -1,6 +1,9 @@
-#include "engine/cGUIInstMessage.h"
 #include "engine/MtPropertyList.h"
+#include "engine/cGUIInstText.h"
 #include "engine/Unk0046b3d0.h"
+
+cGUIInstMessage::Dti cGUIInstMessage::DTI("cGUIInstMessage", dtiOf<cGUIInstNull>(), sizeof(cGUIInstMessage));
+cGUIInstText::Dti cGUIInstText::DTI("cGUIInstText", dtiOf<cGUIInstMessage>(), sizeof(cGUIInstText));
 
 MtObject* cGUIInstMessage::Dti::newInstance() const {
     return new cGUIInstMessage;
@@ -20,8 +23,6 @@ cGUIInstMessage::~cGUIInstMessage() {
 }
 #endif
 
-// The words differ only in offsets into the table of member pointers that the file's property lists share.
-#ifdef NON_MATCHING
 void cGUIInstMessage::vf10(MtPropertyList* list) {
     cGUIInstNull::vf10(list);
     MtProperty* prop = list->FUN_006c34a8("SclX");
@@ -77,7 +78,6 @@ void cGUIInstMessage::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 2));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END, 2));
 }
-#endif
 
 void cGUIInstMessage::vf28(f32 delta) {
     cGUIInstNull::vf28(delta);
@@ -352,4 +352,244 @@ MtColor cGUIInstMessage::FUN_006c7f1c() const {
 
 u32 cGUIInstMessage::FUN_006c7f28() const {
     return mLayout;
+}
+
+MtObject* cGUIInstText::Dti::newInstance() const {
+    return new cGUIInstText;
+}
+
+// The same words, but it calls cGUIInstNull's destructor by name; see cGUIInstMessage's above.
+#ifdef NON_MATCHING
+cGUIInstText::~cGUIInstText() {
+}
+#endif
+
+// The same words, but the list of events below adds entries to the table of member pointers before these, and it does
+// not match.
+#ifdef NON_MATCHING
+void cGUIInstText::vf10(MtPropertyList* list) {
+    cGUIInstMessage::vf10(list);
+    list->FUN_002234b8(MtProperty(this, "Text Property", MtProperty::TYPE_PAGE_BEGIN, 6));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP, 6));
+    list->FUN_002234b8(
+        MtProperty(this, "TypingSpeed", MtProperty::TYPE_F32, &cGUIInstText::FUN_006bfbac, &cGUIInstText::vf68, 0x80));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 2));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END, 2));
+}
+#endif
+
+// Close: two constants are loaded in the other order.
+#ifdef NON_MATCHING
+void cGUIInstText::vf1C(MtPropertyList* list) {
+    cGUIInstMessage::vf1C(list);
+    list->FUN_002234b8(MtProperty(this, "StayCancel", static_cast<MtProperty::Func>(&cGUIInstText::FUN_001eedb8), 0xa));
+    list->FUN_002234b8(MtProperty(this, "NextPage", static_cast<MtProperty::Func>(&cGUIInstText::FUN_001eeda4), 0xa));
+}
+#endif
+
+f32 cGUIInstText::FUN_006bfbac() const {
+    return unkFC;
+}
+
+void cGUIInstText::vf68(f32 speed) {
+    unkFC = speed;
+}
+
+void cGUIInstText::FUN_001eeda4() {
+    unkF8 |= FLAG_NEXT_PAGE;
+}
+
+void cGUIInstText::FUN_001eedb8() {
+    unkF8 |= FLAG_STAY_CANCEL;
+}
+
+void cGUIInstText::vf6C(u32 value) {
+}
+
+void cGUIInstText::vf70(Unk0046b3d0* context, cGUITextState* state, u32 value) {
+}
+
+void cGUIInstText::FUN_001ee948() {
+    u32 count = unk10C;
+    bool waiting = false;
+    while (unk114) {
+        switch (unk114->mType) {
+            case 0: // these do nothing here; the original has them in its table
+            case 1:
+            case 2:
+            case 7:
+            case 8:
+            case 13:
+            case 15:
+            case 16:
+                break;
+            case 3:
+                unk108 = unk114->u.mInterval;
+                break;
+            case 4:
+            case 5:
+            case 6:
+                if (!waiting) {
+                    if (unk104 >= unk108) {
+                        unk10C++;
+                        unk104 -= unk108;
+                    }
+                    if (unk10C <= count) {
+                        return;
+                    }
+                    count++;
+                }
+                break;
+            case 9:
+                unk104 = 0.0f;
+                unk100 = STATE_WAIT;
+                return;
+            case 10:
+                unk100 = STATE_STAY;
+                return;
+            case 11:
+                unk100 = STATE_PAGE;
+                return;
+            case 12:
+                unk104 = 0.0f;
+                unk100 = STATE_CLOSE;
+                return;
+            case 14:
+                if (unk114->mFlag & 1) {
+                    waiting = false;
+                } else {
+                    waiting = true;
+                }
+                break;
+            case 17:
+                vf6C(unk114->unk18);
+                break;
+        }
+        unk114 = unk114->mpNext;
+    }
+    unk100 = STATE_END;
+}
+
+void cGUIInstText::vf50(const char* text, u32 arg) {
+    Unk008be7b8::getInstance()->FUN_004717f8(&mpText);
+    if (text) {
+        Unk002f6840 layout(this);
+        MtSize size = mFontSize;
+        layout.FUN_002f473c(FUN_0024d254(mFontNo));
+        layout.FUN_002f47d4(static_cast<f32>(size.w), static_cast<f32>(size.h));
+        layout.FUN_002f4e40(unkFC);
+        mpText = layout.FUN_002f654c(text, arg);
+        unkC4 = layout.unk10;
+        unkC8 = layout.unk14;
+        unk110 = mpText;
+        unk114 = mpText;
+        unk100 = STATE_TYPING;
+        unkF8 = 0;
+        unk104 = 0.0f;
+        unk10C = 0;
+    }
+}
+
+// Close: the original moves the constant 1 into its register before the addition of the time.
+#ifdef NON_MATCHING
+void cGUIInstText::vf28(f32 delta) {
+    cGUIInstMessage::vf28(delta);
+    if (!mpText) {
+        return;
+    }
+    if (unkF8 & FLAG_SKIP) {
+        bool going = true;
+        while (unk114 && going) {
+            if (unk114->mType == 11) {
+                going = false;
+                unk100 = STATE_PAGE;
+            }
+            if (going) {
+                unk114 = unk114->mpNext;
+            }
+        }
+        unkF8 &= ~FLAG_SKIP;
+        return;
+    }
+    unk104 += delta;
+    switch (unk100) {
+        case STATE_END:
+            break;
+        case STATE_TYPING:
+            FUN_001ee948();
+            break;
+        case STATE_WAIT:
+            if (static_cast<u32>(unk104) >= unk114->u.mTime) {
+                u32 time = unk114->u.mTime;
+                unk104 -= static_cast<f32>(time);
+                unk100 = STATE_TYPING;
+                unk114 = unk114->mpNext;
+                return;
+            }
+            break;
+        case STATE_STAY:
+            if (unkF8 & FLAG_STAY_CANCEL) {
+                unkF8 &= ~FLAG_STAY_CANCEL;
+                unk100 = STATE_TYPING;
+                unk104 = 0.0f;
+                unk114 = unk114->mpNext;
+            }
+            break;
+        case STATE_PAGE:
+            if (unkF8 & FLAG_NEXT_PAGE) {
+                unkF8 &= ~FLAG_NEXT_PAGE;
+                unk100 = STATE_TYPING;
+                unk104 = 0.0f;
+                unk10C = 0;
+                unk110 = unk114->mpNext;
+                unk114 = unk110;
+            }
+            break;
+        case STATE_CLOSE:
+            if (static_cast<u32>(unk104) >= unk114->u.mTime) {
+                mFlag &= ~1;
+                unk100 = STATE_END;
+            }
+            break;
+    }
+}
+#endif
+
+void cGUIInstText::vf54(Unk0046b3d0* context, cGUITextState* state) {
+    for (const cGUITextNode* node = unk110; node != unk114; node = node->mpNext) {
+        switch (node->mType) {
+            case 0:
+                vf58(context, state, &node->u.mColor);
+                break;
+            case 2:
+                vf5C(context, state, node);
+                break;
+            case 3: // the other types draw nothing; the original has them in its table
+            case 6:
+            case 7:
+            case 8:
+            case 9:
+            case 10:
+            case 11:
+            case 12:
+            case 13:
+            case 14:
+            case 15:
+                break;
+            case 4:
+            case 5:
+                vf64(context, state, node);
+                break;
+            case 16:
+                vf60(context, state, node);
+                break;
+            case 1:
+                state->mOffset[0] = node->u.mOffset[0];
+                state->mOffset[1] = node->u.mOffset[1];
+                break;
+            case 17:
+                vf70(context, state, node->unk18);
+                break;
+        }
+    }
 }

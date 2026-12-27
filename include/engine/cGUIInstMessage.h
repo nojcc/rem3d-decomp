@@ -8,7 +8,7 @@
 
 // One step of a laid out text. The steps make a list.
 struct cGUITextNode {
-    u32 mType : 8; // 0, 1, 2, 4, 5 and 16 are drawn
+    u32 mType : 8; // 0, 1, 2, 4, 5 and 16 are drawn, 3 and 9 to 17 time a text that is typed out
     u32 mFlag : 8;
     u32 : 16;
     u32 unk04;
@@ -16,9 +16,12 @@ struct cGUITextNode {
     cGUITextNode* mpNext;
     union {
         u32 mColor;     // of type 0
+        u32 mTime;      // of types 9 and 12
         f32 mWidth;     // of type 16
+        f32 mInterval;  // of type 3
         f32 mOffset[2]; // of type 1
     } u;
+    u32 unk18; // of type 17
 };
 
 // What drawing a text carries from one step to the next.
@@ -50,6 +53,7 @@ class Unk002f6840 {
     ~Unk002f6840();
     void FUN_002f473c(void* font);
     void FUN_002f47d4(f32 width, f32 height);
+    void FUN_002f4e40(f32 value);
     cGUITextNode* FUN_002f654c(const char* text, u32 arg);
 
     char unk00[0x10];

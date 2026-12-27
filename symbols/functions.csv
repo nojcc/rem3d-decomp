@@ -218,6 +218,7 @@ vaddr,name,mangled
 001ed548,cGUIInstNull::setRotationZ,_ZN12cGUIInstNull12setRotationZEf
 001ed578,cGUIInstNull::setColorScale,_ZN12cGUIInstNull13setColorScaleERK9MtVector4
 001ed5e0,cGUIInstNull::setDepthState,_ZN12cGUIInstNull13setDepthStateEj
+001ed5fc,cGUIInstNull::vf10,_ZN12cGUIInstNull4vf10EP14MtPropertyList
 001edfd8,cGUIInstNull::setAmbientColor,_ZN12cGUIInstNull15setAmbientColorERK7MtColor
 001edfe4,cGUIInstNull::setColorControl,_ZN12cGUIInstNull15setColorControlEj
 001ee00c,cGUIInstMessage::vf28,_ZN15cGUIInstMessage4vf28Ef
@@ -235,6 +236,19 @@ vaddr,name,mangled
 001ee888,cGUIInstRoot::vf28,_ZN12cGUIInstRoot4vf28Ef
 001ee890,cGUIInstRoot::cGUIInstRoot,_ZN12cGUIInstRootC1Ev
 001ee8b4,cGUIInstRoot::~cGUIInstRoot,_ZN12cGUIInstRootD0Ev
+001ee948,cGUIInstText::FUN_001ee948,_ZN12cGUIInstText12FUN_001ee948Ev
+001eea9c,cGUIInstText::vf50,_ZN12cGUIInstText4vf50EPKcj
+001eeb98,cGUIInstText::vf10,_ZN12cGUIInstText4vf10EP14MtPropertyList
+001eed98,cGUIInstText::vf70,_ZN12cGUIInstText4vf70EP11Unk0046b3d0P13cGUITextStatej
+001eed9c,cGUIInstText::vf68,_ZN12cGUIInstText4vf68Ef
+001eeda4,cGUIInstText::FUN_001eeda4,_ZN12cGUIInstText12FUN_001eeda4Ev
+001eedb4,cGUIInstText::vf6C,_ZN12cGUIInstText4vf6CEj
+001eedb8,cGUIInstText::FUN_001eedb8,_ZN12cGUIInstText12FUN_001eedb8Ev
+001eedc8,cGUIInstText::vf1C,_ZN12cGUIInstText4vf1CEP14MtPropertyList
+001eeecc,cGUIInstText::vf28,_ZN12cGUIInstText4vf28Ef
+001ef060,cGUIInstText::Dti::~Dti,_ZN12cGUIInstText3DtiD1Ev
+001ef064,cGUIInstText::vf54,_ZN12cGUIInstText4vf54EP11Unk0046b3d0P13cGUITextState
+001ef1a4,cGUIInstText::~cGUIInstText,_ZN12cGUIInstTextD0Ev
 001ef210,cGUIInstance::FUN_001ef210,_ZN12cGUIInstance12FUN_001ef210Eb
 001ef40c,cGUIInstance::FUN_001ef40c,_ZN12cGUIInstance12FUN_001ef40cEj
 001ef444,cGUIInstance::FUN_001ef444,_ZN12cGUIInstance12FUN_001ef444Ev
@@ -476,6 +490,7 @@ vaddr,name,mangled
 002f3c58,cGUIInstAnimControl::~cGUIInstAnimControl,_ZN19cGUIInstAnimControlD0Ev
 002f473c,Unk002f6840::FUN_002f473c,_ZN11Unk002f684012FUN_002f473cEPv
 002f47d4,Unk002f6840::FUN_002f47d4,_ZN11Unk002f684012FUN_002f47d4Eff
+002f4e40,Unk002f6840::FUN_002f4e40,_ZN11Unk002f684012FUN_002f4e40Ef
 002f654c,Unk002f6840::FUN_002f654c,_ZN11Unk002f684012FUN_002f654cEPKcj
 002f6840,Unk002f6840::Unk002f6840,_ZN11Unk002f6840C1EPK8MtObject
 002f6974,Unk002f6840::~Unk002f6840,_ZN11Unk002f6840D1Ev
@@ -1819,6 +1834,9 @@ vaddr,name,mangled
 006bfb44,cGUIInstNull::FUN_006bfb44,_ZNK12cGUIInstNull12FUN_006bfb44Ev
 006bfb4c,cGUIInstRoot::Dti::newInstance,_ZNK12cGUIInstRoot3Dti11newInstanceEv
 006bfba0,cGUIInstRoot::getDTI,_ZNK12cGUIInstRoot6getDTIEv
+006bfbac,cGUIInstText::FUN_006bfbac,_ZNK12cGUIInstText12FUN_006bfbacEv
+006bfbb4,cGUIInstText::Dti::newInstance,_ZNK12cGUIInstText3Dti11newInstanceEv
+006bfc34,cGUIInstText::getDTI,_ZNK12cGUIInstText6getDTIEv
 006bfc40,cGUIInstance::FUN_006bfc40,_ZNK12cGUIInstance12FUN_006bfc40Ev
 006bfc48,cGUIInstance::FUN_006bfc48,_ZNK12cGUIInstance12FUN_006bfc48Ev
 006bfc58,cGUIInstance::FUN_006bfc58,_ZNK12cGUIInstance12FUN_006bfc58Ev

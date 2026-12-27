@@ -50,6 +50,7 @@ vaddr,name,unit
 007679c4,__sti___19_cEventCollision_cpp,src/game/cEventCollision
 00767a64,__sti___19_cEventCollision_cpp,src/demo/cEventCollision
 00767f8c,__sti___19_cFlowManageArea_cpp,src/game/cFlowManageArea
+007680ec,__sti___19_cGUIInstMessage_cpp,src/engine/cGUIInstMessage
 007686c8,__sti___19_cPrimTagManager_cpp,src/engine/cPrimTagManager
 00769274,__sti___19_rEventCollision_cpp,src/game/rEventCollision
 00769384,__sti___19_rEventCollision_cpp,src/demo/rEventCollision
@@ -101,6 +102,7 @@ vaddr,name,unit
 0081829c,DAT_0081829c,
 008386e8,.constdata,src/engine/uMovie
 00838dbc,.constdata,src/engine/cArea
+00838e1c,.constdata,src/engine/cGUIInstMessage
 0083955c,.constdata,src/engine/cGUIVariable
 008396d8,.constdata,src/engine/cUnit
 0083997c,DAT_0083997c,
@@ -188,6 +190,7 @@ vaddr,name,unit
 00859a34,_ZTV12MtFileStream,
 00859ef0,_ZTV12cGUIInstNull,
 00859f48,_ZTV12cGUIInstRoot,
+00859fa0,_ZTV12cGUIInstText,
 0085a01c,_ZTV12cGUIInstance,
 0085a074,_ZTV12cGUIVarFloat,
 0085a0a0,_ZTV12cPrimTagList,
@@ -263,6 +266,7 @@ vaddr,name,unit
 00860adc,_ZTVN11cPrimBuffer3DtiE,
 00860af0,_ZTVN11cRemoteCall3DtiE,
 00860d38,_ZTVN11uConstraint5Unk30E,
+00860f7c,_ZTVN12cGUIInstText3DtiE,
 0086106c,_ZTVN12uGrassEffect3DtiE,
 00861094,_ZTVN12uOrthoCamera3DtiE,
 008611c8,_ZTVN13cParticleNode3DtiE,
@@ -659,6 +663,7 @@ vaddr,name,unit
 0090e420,_ZN20cAICopiableParameter3DTIE,
 0090e468,_ZN5cArea3DTIE,
 0090e4b0,_ZN15cGUIInstMessage3DTIE,
+0090e4d4,_ZN12cGUIInstText3DTIE,
 0090e4f8,_ZN12cGUIInstance3DTIE,
 0090e51c,_ZN12cGUIInstRoot3DTIE,
 0090e540,_ZN12cGUIInstNull3DTIE,
