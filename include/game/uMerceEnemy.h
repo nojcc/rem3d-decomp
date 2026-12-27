@@ -1,6 +1,7 @@
 #ifndef GAME_U_MERCE_ENEMY_H
 #define GAME_U_MERCE_ENEMY_H
 
+#include "engine/cUnit.h"
 #include "game/uEnemyBase.h"
 
 namespace mercs {
@@ -9,6 +10,15 @@ namespace mercs {
 class Unk005c6668 {
   public:
     void FUN_005c6668();
+};
+
+// What thinks for an enemy, probably a uMerceThink.
+class UnkThink : public cUnit {
+  public:
+    virtual void vf40();
+    virtual void vf44(void* arg);
+    virtual void vf48();
+    virtual void vf4C(u32 arg1, u32 arg2, u32 arg3);
 };
 
 class uMerceEnemy : public uEnemyBase {
@@ -60,6 +70,8 @@ class uMerceEnemy : public uEnemyBase {
     }
     void FUN_004f87e0(const MtVector3& pos, u32 arg);
     void FUN_004faac8();
+    bool FUN_004fc878(uCharaBase* target, u32 arg1, u32 arg2); // probably whether an attack hits
+    void* FUN_004fab58();
     void FUN_004f90e0();
     void FUN_004f9e5c();
     void FUN_004fa7a0(u32 arg1, u32 arg2, u32 arg3);
@@ -79,7 +91,10 @@ class uMerceEnemy : public uEnemyBase {
     char unk1185[0xf];
     u32 unk1194;
     u32 unk1198; // the value unk1194 had before
-    char unk119C[0xa8];
+    char unk119C[0x84];
+    UnkThink* unk1220;
+    u32 unk1224; // probably a level
+    char unk1228[0x1c];
     f32 unk1244;
     f32 unk1248;
     char unk124C[0x14];
@@ -87,6 +102,7 @@ class uMerceEnemy : public uEnemyBase {
     char unk1270[8];
     Unk005c6668 unk1278;
     char unk1279[0x10b];
+    // The members end here, at 0x1384: the first member of a derived class fills the padding up to sizeof.
 };
 
 } // namespace mercs

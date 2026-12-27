@@ -62,18 +62,25 @@ class Unk005ac85c {
     void FUN_005ac7f8(u32 arg);
 };
 
-// A part of a character whose class is unknown.
+// A part of a character whose class is unknown. The names of its members and setters are ours.
 struct UnkCF8 {
     char unk00[4];
     bool unk04;
-    char unk05[0x3f];
+    u8 unk05;
+    u8 unk06;
+    u8 unk07;
+    char unk08[0x3c];
     u32 unk44;
     char unk48[0x28];
     bool unk70;
-    char unk71[3];
+    u8 unk71;
+    char unk72[2];
     u32 unk74; // bit 0: probably whether it is on the ground
     char unk78[0xb8];
     bool unk130;
+
+    void setUnk04(bool value);
+    void setUnk71(bool value);
 };
 
 struct UnkD14 {
@@ -127,6 +134,9 @@ class uCharaBase : public uGameModel {
         FUN_00639fe4(angle.y);
     }
     void FUN_004fb7c0(u32 arg);
+    void FUN_005ed948(); // probably turns unkCFC off
+    bool FUN_006fcb10() const;
+    void FUN_004fb04c(u32 arg1, u32 arg2);
 
     // Probably the ID in the registration of the object's class. The class is inferred from
     // the neighbours in the image, which are members of uCharaBase.

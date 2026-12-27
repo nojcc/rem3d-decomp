@@ -1,0 +1,553 @@
+#ifndef GAME_C_MERCE_POPOKARIMU_STATE_H
+#define GAME_C_MERCE_POPOKARIMU_STATE_H
+
+#include "engine/MtVector.h"
+#include "game/cMerceState.h"
+#include "game/uMercePopokarimu.h"
+
+namespace mercs {
+
+extern const f32 DAT_008ac6f0;
+
+// What the states of Popokarimu derive from.
+class cMercePopokarimuState : public cMerceState {
+    MT_CLASS(cMercePopokarimuState)
+
+    // What a command hands to a state it enters; the name is ours.
+    struct Param {
+        u32 unk00[2];
+        MtVector3 unk08; // probably where the target is
+        f32 unk18;       // probably the direction to face
+        bool unk1C;
+    };
+
+    cMercePopokarimuState(u8 unk0C) : cMerceState(unk0C), unk0D(false) {
+    }
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+
+    bool unk0D; // probably whether unk10 is looked at
+    MtVector3 unk10;
+};
+
+class cMercePopokarimuStateWait : public cMercePopokarimuState {
+    MT_CLASS(cMercePopokarimuStateWait)
+
+    cMercePopokarimuStateWait() : cMercePopokarimuState(1) {
+    }
+    virtual ~cMercePopokarimuStateWait();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf1C() {
+    }
+    virtual void vf20() {
+    }
+    virtual void vf24() {
+    }
+    virtual void vf28() {
+    }
+    virtual void vf2C(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara);
+};
+
+class cMercePopokarimuStateWalkBgn : public cMercePopokarimuState {
+    MT_CLASS(cMercePopokarimuStateWalkBgn)
+
+    cMercePopokarimuStateWalkBgn() : cMercePopokarimuState(3) {
+    }
+    virtual ~cMercePopokarimuStateWalkBgn();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf1C() {
+    }
+    virtual void vf20() {
+    }
+    virtual void vf24() {
+    }
+    virtual void vf28() {
+    }
+    virtual void vf2C(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara);
+};
+
+class cMercePopokarimuStateWalk : public cMercePopokarimuState {
+    MT_CLASS(cMercePopokarimuStateWalk)
+
+    cMercePopokarimuStateWalk() : cMercePopokarimuState(3) {
+    }
+    virtual ~cMercePopokarimuStateWalk();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf1C() {
+    }
+    virtual void vf20() {
+    }
+    virtual void vf24() {
+    }
+    virtual void vf28() {
+    }
+    virtual void vf2C(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara);
+};
+
+class cMercePopokarimuStateWalkEnd : public cMercePopokarimuState {
+    MT_CLASS(cMercePopokarimuStateWalkEnd)
+
+    cMercePopokarimuStateWalkEnd() : cMercePopokarimuState(3) {
+    }
+    virtual ~cMercePopokarimuStateWalkEnd();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf1C() {
+    }
+    virtual void vf20() {
+    }
+    virtual void vf24() {
+    }
+    virtual void vf28() {
+    }
+    virtual void vf2C(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara);
+};
+
+class cMercePopokarimuStateWalkStop : public cMercePopokarimuState {
+    MT_CLASS(cMercePopokarimuStateWalkStop)
+
+    cMercePopokarimuStateWalkStop() : cMercePopokarimuState(3) {
+    }
+    virtual ~cMercePopokarimuStateWalkStop();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf1C() {
+    }
+    virtual void vf20() {
+    }
+    virtual void vf24() {
+    }
+    virtual void vf28() {
+    }
+    virtual void vf2C(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara);
+};
+
+class cMercePopokarimuStateRunBgn : public cMercePopokarimuState {
+    MT_CLASS(cMercePopokarimuStateRunBgn)
+
+    cMercePopokarimuStateRunBgn() : cMercePopokarimuState(3) {
+    }
+    virtual ~cMercePopokarimuStateRunBgn();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf1C() {
+    }
+    virtual void vf20() {
+    }
+    virtual void vf24() {
+    }
+    virtual void vf28() {
+    }
+    virtual void vf2C(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara);
+};
+
+class cMercePopokarimuStateRun : public cMercePopokarimuState {
+    MT_CLASS(cMercePopokarimuStateRun)
+
+    cMercePopokarimuStateRun() : cMercePopokarimuState(3) {
+    }
+    virtual ~cMercePopokarimuStateRun();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf1C() {
+    }
+    virtual void vf20() {
+    }
+    virtual void vf24() {
+    }
+    virtual void vf28() {
+    }
+    virtual void vf2C(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara);
+};
+
+class cMercePopokarimuStateRunEnd : public cMercePopokarimuState {
+    MT_CLASS(cMercePopokarimuStateRunEnd)
+
+    cMercePopokarimuStateRunEnd() : cMercePopokarimuState(3) {
+    }
+    virtual ~cMercePopokarimuStateRunEnd();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf1C() {
+    }
+    virtual void vf20() {
+    }
+    virtual void vf24() {
+    }
+    virtual void vf28() {
+    }
+    virtual void vf2C(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara);
+};
+
+class cMercePopokarimuStateStamp : public cMercePopokarimuState {
+    MT_CLASS(cMercePopokarimuStateStamp)
+
+    cMercePopokarimuStateStamp() : cMercePopokarimuState(3) {
+    }
+    virtual ~cMercePopokarimuStateStamp();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf1C() {
+    }
+    virtual void vf20() {
+    }
+    virtual void vf24() {
+    }
+    virtual void vf28() {
+    }
+    virtual void vf2C(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara) {
+    }
+};
+
+class cMercePopokarimuStateTurn : public cMercePopokarimuState {
+    MT_CLASS(cMercePopokarimuStateTurn)
+
+    cMercePopokarimuStateTurn() : cMercePopokarimuState(3) {
+    }
+    virtual ~cMercePopokarimuStateTurn();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf1C() {
+    }
+    virtual void vf20() {
+    }
+    virtual void vf24() {
+    }
+    virtual void vf28() {
+    }
+    virtual void vf2C(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara) {
+    }
+};
+
+class cMercePopokarimuStateThreat : public cMercePopokarimuState {
+    MT_CLASS(cMercePopokarimuStateThreat)
+
+    cMercePopokarimuStateThreat() : cMercePopokarimuState(3) {
+    }
+    virtual ~cMercePopokarimuStateThreat();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf1C() {
+    }
+    virtual void vf20() {
+    }
+    virtual void vf24() {
+    }
+    virtual void vf28() {
+    }
+    virtual void vf2C(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara);
+};
+
+class cMercePopokarimuStateTakeOff : public cMercePopokarimuState {
+    MT_CLASS(cMercePopokarimuStateTakeOff)
+
+    cMercePopokarimuStateTakeOff() : cMercePopokarimuState(3) {
+    }
+    virtual ~cMercePopokarimuStateTakeOff();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf1C() {
+    }
+    virtual void vf20() {
+    }
+    virtual void vf24() {
+    }
+    virtual void vf28() {
+    }
+    virtual void vf2C(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara) {
+    }
+};
+
+class cMercePopokarimuStateFly : public cMercePopokarimuState {
+    MT_CLASS(cMercePopokarimuStateFly)
+
+    cMercePopokarimuStateFly() : cMercePopokarimuState(3) {
+    }
+    virtual ~cMercePopokarimuStateFly();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf1C() {
+    }
+    virtual void vf20() {
+    }
+    virtual void vf24() {
+    }
+    virtual void vf28() {
+    }
+    virtual void vf2C(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara) {
+    }
+};
+
+class cMercePopokarimuStateLand : public cMercePopokarimuState {
+    MT_CLASS(cMercePopokarimuStateLand)
+
+    cMercePopokarimuStateLand() : cMercePopokarimuState(3) {
+    }
+    virtual ~cMercePopokarimuStateLand();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf1C() {
+    }
+    virtual void vf20() {
+    }
+    virtual void vf24() {
+    }
+    virtual void vf28() {
+    }
+    virtual void vf2C(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara);
+};
+
+class cMercePopokarimuStateAtckArm : public cMercePopokarimuState {
+    MT_CLASS(cMercePopokarimuStateAtckArm)
+
+    cMercePopokarimuStateAtckArm() : cMercePopokarimuState(5) {
+    }
+    virtual ~cMercePopokarimuStateAtckArm();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf1C() {
+    }
+    virtual void vf20() {
+    }
+    virtual void vf24() {
+    }
+    virtual void vf28() {
+    }
+    virtual void vf2C(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara);
+
+    bool unk20; // whether the hit was made
+};
+
+class cMercePopokarimuStateAtckJump : public cMercePopokarimuState {
+    MT_CLASS(cMercePopokarimuStateAtckJump)
+
+    cMercePopokarimuStateAtckJump() : cMercePopokarimuState(6) {
+    }
+    virtual ~cMercePopokarimuStateAtckJump();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf1C() {
+    }
+    virtual void vf20() {
+    }
+    virtual void vf24() {
+    }
+    virtual void vf28() {
+    }
+    virtual void vf2C(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara);
+
+    f32 unk20; // the height it jumped from
+};
+
+class cMercePopokarimuStateAtckDash : public cMercePopokarimuState {
+    MT_CLASS(cMercePopokarimuStateAtckDash)
+
+    cMercePopokarimuStateAtckDash() : cMercePopokarimuState(6) {
+    }
+    virtual ~cMercePopokarimuStateAtckDash();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf1C() {
+    }
+    virtual void vf20() {
+    }
+    virtual void vf24() {
+    }
+    virtual void vf28() {
+    }
+    virtual void vf2C(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara);
+
+    char unk20[8];
+};
+
+class cMercePopokarimuStateAtckDive : public cMercePopokarimuState {
+    MT_CLASS(cMercePopokarimuStateAtckDive)
+
+    cMercePopokarimuStateAtckDive() : cMercePopokarimuState(6) {
+    }
+    virtual ~cMercePopokarimuStateAtckDive();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf1C() {
+    }
+    virtual void vf20() {
+    }
+    virtual void vf24() {
+    }
+    virtual void vf28() {
+    }
+    virtual void vf2C(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara);
+
+    char unk20[8];
+};
+
+class cMercePopokarimuStateDamage : public cMercePopokarimuState {
+    MT_CLASS(cMercePopokarimuStateDamage)
+
+    cMercePopokarimuStateDamage() : cMercePopokarimuState(9) {
+    }
+    virtual ~cMercePopokarimuStateDamage();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf1C() {
+    }
+    virtual void vf20() {
+    }
+    virtual void vf24() {
+    }
+    virtual void vf28() {
+    }
+    virtual void vf2C(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara) {
+    }
+};
+
+class cMercePopokarimuStateToDown : public cMercePopokarimuState {
+    MT_CLASS(cMercePopokarimuStateToDown)
+
+    cMercePopokarimuStateToDown() : cMercePopokarimuState(9) {
+    }
+    virtual ~cMercePopokarimuStateToDown();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf1C() {
+    }
+    virtual void vf20() {
+    }
+    virtual void vf24() {
+    }
+    virtual void vf28() {
+    }
+    virtual void vf2C(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara) {
+    }
+};
+
+class cMercePopokarimuStateDown : public cMercePopokarimuState {
+    MT_CLASS(cMercePopokarimuStateDown)
+
+    cMercePopokarimuStateDown() : cMercePopokarimuState(9) {
+    }
+    virtual ~cMercePopokarimuStateDown();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf1C() {
+    }
+    virtual void vf20() {
+    }
+    virtual void vf24() {
+    }
+    virtual void vf28() {
+    }
+    virtual void vf2C(uCharaBase* chara) {
+    }
+    virtual void vf30(uCharaBase* chara) {
+    }
+};
+
+class cMercePopokarimuStateGetup : public cMercePopokarimuState {
+    MT_CLASS(cMercePopokarimuStateGetup)
+
+    cMercePopokarimuStateGetup() : cMercePopokarimuState(3) {
+    }
+    virtual ~cMercePopokarimuStateGetup();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf1C() {
+    }
+    virtual void vf20() {
+    }
+    virtual void vf24() {
+    }
+    virtual void vf28() {
+    }
+    virtual void vf2C(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara) {
+    }
+};
+
+class cMercePopokarimuStateDmgFall : public cMercePopokarimuState {
+    MT_CLASS(cMercePopokarimuStateDmgFall)
+
+    cMercePopokarimuStateDmgFall() : cMercePopokarimuState(9) {
+    }
+    virtual ~cMercePopokarimuStateDmgFall();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf1C() {
+    }
+    virtual void vf20() {
+    }
+    virtual void vf24() {
+    }
+    virtual void vf28() {
+    }
+    virtual void vf2C(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara) {
+    }
+};
+
+class cMercePopokarimuStateDie : public cMercePopokarimuState {
+    MT_CLASS(cMercePopokarimuStateDie)
+
+    cMercePopokarimuStateDie() : cMercePopokarimuState(11) {
+    }
+    virtual ~cMercePopokarimuStateDie();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf1C() {
+    }
+    virtual void vf20() {
+    }
+    virtual void vf24() {
+    }
+    virtual void vf28() {
+    }
+    virtual void vf2C(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara) {
+    }
+
+    char unk20[8];
+};
+
+class cMercePopokarimuStateWarpIn : public cMercePopokarimuState {
+    MT_CLASS(cMercePopokarimuStateWarpIn)
+
+    cMercePopokarimuStateWarpIn() : cMercePopokarimuState(4) {
+    }
+    virtual ~cMercePopokarimuStateWarpIn();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf1C() {
+    }
+    virtual void vf20() {
+    }
+    virtual void vf24() {
+    }
+    virtual void vf28() {
+    }
+    virtual void vf2C(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara);
+
+    char unk20[0x18];
+};
+
+class cMercePopokarimuStateWarpOut : public cMercePopokarimuState {
+    MT_CLASS(cMercePopokarimuStateWarpOut)
+
+    cMercePopokarimuStateWarpOut() : cMercePopokarimuState(4) {
+    }
+    virtual ~cMercePopokarimuStateWarpOut();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf1C() {
+    }
+    virtual void vf20() {
+    }
+    virtual void vf24() {
+    }
+    virtual void vf28() {
+    }
+    virtual void vf2C(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara);
+
+    char unk20[0x18];
+};
+
+} // namespace mercs
+
+#endif

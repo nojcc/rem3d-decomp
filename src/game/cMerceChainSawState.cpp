@@ -487,7 +487,7 @@ void cMerceChainSawStateDieLie::vf18(uCharaBase* chara, u32 arg, const void* par
 }
 
 void cMerceChainSawStateDieLie::vf2C(uCharaBase* chara) {
-    uMerceEnemy* enemy = static_cast<uMerceEnemy*>(chara);
+    uMerceChainSaw* enemy = static_cast<uMerceChainSaw*>(chara);
     enemy->unkD00->FUN_005ed954(false);
     switch (FUN_006ffb90()) {
         case 0:

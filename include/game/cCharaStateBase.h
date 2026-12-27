@@ -23,6 +23,7 @@ class cCharaStateBase : public MtObject {
 
     u32 FUN_006ffb90() const;    // probably the step of the state
     void FUN_0050c860(u32 step); // probably sets it
+    void FUN_0050c948(u32 arg);
 
     u32 unk04;
     u32 unk08;

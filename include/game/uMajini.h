@@ -13,6 +13,7 @@ class Unk00501774 {
 class uMajini : public uMerceEnemy {
     MT_CLASS(uMajini)
 
+    u32 mDominantArm;
     char unk1388[0x88];
     u32 unk1410; // flags
     char unk1414[0x64];

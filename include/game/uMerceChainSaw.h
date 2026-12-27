@@ -12,7 +12,7 @@ class uMerceChainSaw : public uMerceEnemy {
     virtual u32 vf118();
     virtual u32 vf11C();
 
-    f32 unk1384; // probably a time in seconds
+    f32 unk1384; // probably how long it plays dead
     s16 unk1388;
     char unk138A;
     u8 unk138B;
