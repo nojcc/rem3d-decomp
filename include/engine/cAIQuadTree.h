@@ -14,7 +14,13 @@ class cAITreeBase : public cAITask {
         }
         virtual ~Node();
 
-        char unk04[8];
+        Node() {
+            unk08 = 0;
+            unk04 = 0;
+        }
+
+        u32 unk04;
+        u32 unk08;
     };
 
     virtual ~cAITreeBase() {

@@ -1192,6 +1192,7 @@ address,name,unit
 006bcdc0,_ZNK11MtAllocator6getDTIEv,src/engine/MtAllocator
 006bd390,_ZNK11MtNetObject6getDTIEv,src/engine/MtNetObject
 006bd39c,_ZNK11MtNetObject4vf18Ev,src/engine/MtNetObject
+006bd4b8,_ZNK11cAITreeBase4Node3Dti11newInstanceEv,src/engine/cAIPacket
 006bdd30,_ZNK11rCameraList3Dti11newInstanceEv,src/engine/rCameraList
 006bdd88,_ZNK11rCameraList6getDTIEv,src/engine/rCameraList
 006bdd94,_ZNK11rCameraList6getExtEv,src/engine/rCameraList

@@ -1405,6 +1405,7 @@ vaddr,name,mangled
 006bcdc0,MtAllocator::getDTI,_ZNK11MtAllocator6getDTIEv
 006bd390,MtNetObject::getDTI,_ZNK11MtNetObject6getDTIEv
 006bd39c,MtNetObject::vf18,_ZNK11MtNetObject4vf18Ev
+006bd4b8,cAITreeBase::Node::Dti::newInstance,_ZNK11cAITreeBase4Node3Dti11newInstanceEv
 006bdd30,rCameraList::Dti::newInstance,_ZNK11rCameraList3Dti11newInstanceEv
 006bdd88,rCameraList::getDTI,_ZNK11rCameraList6getDTIEv
 006bdd94,rCameraList::getExt,_ZNK11rCameraList6getExtEv

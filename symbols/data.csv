@@ -204,6 +204,7 @@ vaddr,name,unit
 00860860,_ZTVN10sVibration15CameraVibrationE,
 00860870,_ZTVN10sVibration3DtiE,
 00860988,_ZTVN11MtAllocator3DtiE,
+00860a58,_ZTVN11cAITreeBase4NodeE,
 00860af0,_ZTVN11cRemoteCall3DtiE,
 00860d38,_ZTVN11uConstraint5Unk30E,
 0086106c,_ZTVN12uGrassEffect3DtiE,
