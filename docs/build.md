@@ -95,6 +95,9 @@ must be the same: the same bytes and the same references. A function with severa
 `tools/progress.py` counts a function for the library that owns its address, and for its unit's library only where
 no range holds it.
 
+The README's badges read `progress/code.json` and `progress/functions.json`, which `python3 tools/badges.py` writes
+from the last build's report; `--check` tells whether the committed ones are current (no other check asks for that).
+
 ## Checks
 
 ```bash
