@@ -2,6 +2,7 @@
 #define ENGINE_MT_GEOM_RAY_H
 
 #include "engine/MtGeometry.h"
+#include "engine/MtIntersect.h"
 #include "engine/MtRay.h"
 #include "engine/MtRayY.h"
 #include "engine/MtIntersect.h"

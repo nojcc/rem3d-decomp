@@ -22,6 +22,7 @@ struct MtPlane;
 struct MtPlaneXZ;
 struct MtRay;
 struct MtTriangle;
+struct MtSphere;
 
 // One property of an object: either a member at mpData, or functions that read and write the value.
 class MtProperty {

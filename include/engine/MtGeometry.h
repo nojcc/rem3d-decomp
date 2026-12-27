@@ -94,8 +94,11 @@ class MtGeometry : public MtObject {
     virtual bool vfAC(const MtPlane& plane, const MtVector3& move, MtRayHit* hit) const;
     virtual bool vfB0(const MtPlaneXZ& plane, const MtVector3& move, MtRayHit* hit) const;
     virtual bool vfB4(const MtTriangle& triangle, const MtVector3& move, MtRayHit* hit) const;
-    virtual void vfB8();
-    virtual void vfBC();
+    // Probably the tests of this shape and another, each moving; the hits may be null.
+    virtual bool vfB8(const MtSphere& sphere, const MtVector3& move, const MtVector3& sphereMove, MtRayHit* hit,
+                      MtRayHit* sphereHit) const;
+    virtual bool vfBC(const MtCapsule& capsule, const MtVector3& move, const MtVector3& capsuleMove, MtRayHit* hit,
+                      MtRayHit* capsuleHit) const;
 
     u32 mType; // Probably which shape it is
 };

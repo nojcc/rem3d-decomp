@@ -1,7 +1,7 @@
 #ifndef ENGINE_MT_GEOM_TRIANGLE_H
 #define ENGINE_MT_GEOM_TRIANGLE_H
 
-#include "engine/MtGeomRay.h"
+#include "engine/MtIntersect.h"
 #include "engine/MtGeometry.h"
 #include "engine/MtRayY.h"
 #include "engine/MtIntersect.h"
