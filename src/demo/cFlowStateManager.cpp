@@ -15,7 +15,7 @@ static inline cFlowStateBase* toState(MtObject* object) {
     return object ? (isState(object) ? static_cast<cFlowStateBase*>(object) : 0) : 0;
 }
 
-cFlowStateManager::StatePtr::StatePtr() : mp(0) {
+cFlowStateManager::Unk00123e30::Unk00123e30() : mp(0) {
 }
 
 #ifdef NON_MATCHING

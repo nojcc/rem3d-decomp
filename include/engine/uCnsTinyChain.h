@@ -9,7 +9,7 @@ class uCnsTinyChain : public uCnsGroup {
     class cChainNode : public cNode {
         MT_CLASS(cChainNode)
 
-        f32 getLen() const;
+        f32 FUN_0020cedc() const; // returns mLen
 
         char unk08[0xe8];
         f32 mLen;

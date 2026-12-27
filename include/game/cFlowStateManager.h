@@ -14,11 +14,11 @@ namespace mercs {
 class cFlowStateManager : public MtObject {
     MT_CLASS(cFlowStateManager)
 
-    // Owns one state.
-    class StatePtr {
+    // Owns one state. Where its constructor lies, no name nested here could be, so it has a placeholder.
+    class Unk00123e24 {
       public:
-        StatePtr();
-        ~StatePtr() {
+        Unk00123e24();
+        ~Unk00123e24() {
             delete mp;
         }
         void reset(cFlowStateBase* state) {
@@ -47,14 +47,14 @@ class cFlowStateManager : public MtObject {
             delete[] mpArray;
         }
         void alloc(u32 num) {
-            StatePtr* array = new StatePtr[num];
+            Unk00123e24* array = new Unk00123e24[num];
             delete[] mpArray;
             mpArray = array;
             mNum = num;
         }
         // Takes the other's states and their number, and leaves it the old ones to delete.
         void take(StateArray& other) {
-            StatePtr* array = mpArray;
+            Unk00123e24* array = mpArray;
             mpArray = other.mpArray;
             other.mpArray = array;
             mNum = other.mNum;
@@ -64,7 +64,7 @@ class cFlowStateManager : public MtObject {
             return mpArray[index].get();
         }
 
-        StatePtr* mpArray;
+        Unk00123e24* mpArray;
         s32 mNum;
     };
 

@@ -1,8 +1,8 @@
 vaddr,name,mangled
 00102110,__aeabi_memset,__aeabi_memset
 0010245c,__aeabi_vec_dtor_cookie,__aeabi_vec_dtor_cookie
-00123e24,mercs::cFlowStateManager::StatePtr::StatePtr,_ZN5mercs17cFlowStateManager8StatePtrC1Ev
-00123e30,app::cFlowStateManager::StatePtr::StatePtr,_ZN3app17cFlowStateManager8StatePtrC1Ev
+00123e24,mercs::cFlowStateManager::Unk00123e24::Unk00123e24,_ZN5mercs17cFlowStateManager11Unk00123e24C1Ev
+00123e30,app::cFlowStateManager::Unk00123e30::Unk00123e30,_ZN3app17cFlowStateManager11Unk00123e30C1Ev
 001254cc,FUN_001254cc,_Z12FUN_001254ccPx
 001254e4,FUN_001254e4,_Z12FUN_001254e4Px
 0012dd2c,MtProperty::MtProperty,_ZN10MtPropertyC1EP8MtObjectPKcNS_4TypeEt
@@ -92,7 +92,7 @@ vaddr,name,mangled
 001fa2a8,uOrthoCamera::~uOrthoCamera,_ZN12uOrthoCameraD0Ev
 00201b38,MtPerformance::~MtPerformance,_ZN13MtPerformanceD0Ev
 00208ff8,cParticleNode::cParticleNode,_ZN13cParticleNodeC1Ej
-0020cedc,uCnsTinyChain::cChainNode::getLen,_ZNK13uCnsTinyChain10cChainNode6getLenEv
+0020cedc,uCnsTinyChain::cChainNode::FUN_0020cedc,_ZNK13uCnsTinyChain10cChainNode12FUN_0020cedcEv
 0022296c,MtMemoryStream::vf18,_ZN14MtMemoryStream4vf18Ev
 00222998,MtMemoryStream::vf1C,_ZN14MtMemoryStream4vf1CEv
 002229b4,MtMemoryStream::vf28,_ZN14MtMemoryStream4vf28Ev
@@ -800,9 +800,9 @@ vaddr,name,mangled
 007b14e8,uGsParticle::FUN_007b147c<1>,_ZN11uGsParticle12FUN_007b147cILj1EEEvRK7MtColor
 007b1554,uGsParticle::FUN_007b147c<2>,_ZN11uGsParticle12FUN_007b147cILj2EEEvRK7MtColor
 007b15c0,uGsParticle::FUN_007b147c<3>,_ZN11uGsParticle12FUN_007b147cILj3EEEvRK7MtColor
-007d7fa8,app::cFlowStateManager::StatePtr::~StatePtr,_ZN3app17cFlowStateManager8StatePtrD1Ev
+007d7fa8,app::cFlowStateManager::Unk00123e30::~Unk00123e30,_ZN3app17cFlowStateManager11Unk00123e30D1Ev
 007d8014,app::Unk007d8014::~Unk007d8014,_ZN3app11Unk007d8014D1Ev
-007f8320,mercs::cFlowStateManager::StatePtr::~StatePtr,_ZN5mercs17cFlowStateManager8StatePtrD1Ev
+007f8320,mercs::cFlowStateManager::Unk00123e24::~Unk00123e24,_ZN5mercs17cFlowStateManager11Unk00123e24D1Ev
 007f838c,mercs::Unk007f838c::~Unk007f838c,_ZN5mercs11Unk007f838cD1Ev
 007fbdb4,uGsParticle::FUN_007fbdb4<0>,_ZNK11uGsParticle12FUN_007fbdb4ILj0EEEfv
 007fbdc0,uGsParticle::FUN_007fbdb4<1>,_ZNK11uGsParticle12FUN_007fbdb4ILj1EEEfv
