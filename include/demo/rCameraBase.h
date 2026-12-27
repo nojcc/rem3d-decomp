@@ -1,12 +1,31 @@
 #ifndef DEMO_R_CAMERA_BASE_H
 #define DEMO_R_CAMERA_BASE_H
 
+#include "engine/MtHermiteCurve.h"
+#include "engine/Unk001ddd30.h"
 #include "engine/cResource.h"
 
 namespace app {
 
 class rCameraBase : public cResource {
     MT_CLASS(rCameraBase)
+
+    // How a camera moves from one setting to the next.
+    class cInterp : public MtObject {
+        MT_CLASS(cInterp)
+
+        cInterp();
+        virtual ~cInterp();
+        virtual void vf10(MtPropertyList* list);
+        virtual bool vf18(Unk001ddd30& reader); // loads the members
+
+        f32 mLagInterpGamma;
+        f32 mLagMainGamma;
+        f32 mLagWaitEpsilon;
+        f32 mLagMoveEpsilon;
+        f32 mInterpSec;
+        MtHermiteCurve mHermiteCurve;
+    };
 
     virtual void vf30();
     virtual void vf34();

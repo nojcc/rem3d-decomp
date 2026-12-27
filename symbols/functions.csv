@@ -270,6 +270,10 @@ vaddr,name,mangled
 00437488,app::cFreeCamera::vf1C,_ZN3app11cFreeCamera4vf1CEv
 00437498,app::cFreeCamera::cFreeCamera,_ZN3app11cFreeCameraC1EPNS_13uCameraManageE
 004374fc,app::cFreeCamera::~cFreeCamera,_ZN3app11cFreeCameraD0Ev
+00438ae8,app::rCameraBase::cInterp::vf18,_ZN3app11rCameraBase7cInterp4vf18ER11Unk001ddd30
+00438b78,app::rCameraBase::cInterp::Dti::~Dti,_ZN3app11rCameraBase7cInterp3DtiD1Ev
+00438b7c,app::rCameraBase::cInterp::cInterp,_ZN3app11rCameraBase7cInterpC2Ev
+00438be4,app::rCameraBase::cInterp::~cInterp,_ZN3app11rCameraBase7cInterpD0Ev
 004402dc,app::cCameraControlInfo::vf10,_ZN3app18cCameraControlInfo4vf10EP14MtPropertyList
 004405d8,app::cCameraControlInfo::FUN_004405d8,_ZN3app18cCameraControlInfo12FUN_004405d8Ev
 004405dc,app::cCameraControlInfo::cCameraControlInfo,_ZN3app18cCameraControlInfoC1ERKS0_
@@ -461,6 +465,10 @@ vaddr,name,mangled
 005b7740,mercs::cFreeCamera::vf1C,_ZN5mercs11cFreeCamera4vf1CEv
 005b7750,mercs::cFreeCamera::cFreeCamera,_ZN5mercs11cFreeCameraC1EPNS_13uCameraManageE
 005b77b4,mercs::cFreeCamera::~cFreeCamera,_ZN5mercs11cFreeCameraD0Ev
+005b95f0,mercs::rCameraBase::cInterp::vf18,_ZN5mercs11rCameraBase7cInterp4vf18ER11Unk001ddd30
+005b9680,mercs::rCameraBase::cInterp::Dti::~Dti,_ZN5mercs11rCameraBase7cInterp3DtiD1Ev
+005b9684,mercs::rCameraBase::cInterp::cInterp,_ZN5mercs11rCameraBase7cInterpC2Ev
+005b96ec,mercs::rCameraBase::cInterp::~cInterp,_ZN5mercs11rCameraBase7cInterpD0Ev
 005c1298,mercs::cCameraControlInfo::vf10,_ZN5mercs18cCameraControlInfo4vf10EP14MtPropertyList
 005c1594,mercs::cCameraControlInfo::FUN_005c1594,_ZN5mercs18cCameraControlInfo12FUN_005c1594Ev
 005c1598,mercs::cCameraControlInfo::cCameraControlInfo,_ZN5mercs18cCameraControlInfoC1ERKS0_
@@ -716,6 +724,8 @@ vaddr,name,mangled
 006ec20c,app::cCameraBase::getDTI,_ZNK3app11cCameraBase6getDTIEv
 006ec22c,app::cFreeCamera::Dti::newInstance,_ZNK3app11cFreeCamera3Dti11newInstanceEv
 006ec284,app::cFreeCamera::getDTI,_ZNK3app11cFreeCamera6getDTIEv
+006ec444,app::rCameraBase::cInterp::Dti::newInstance,_ZNK3app11rCameraBase7cInterp3Dti11newInstanceEv
+006ec4d0,app::rCameraBase::cInterp::getDTI,_ZNK3app11rCameraBase7cInterp6getDTIEv
 006ec570,app::cScopeCamera::Dti::newInstance,_ZNK3app12cScopeCamera3Dti11newInstanceEv
 006ec8c8,app::cCameraControlInfo::Dti::newInstance,_ZNK3app18cCameraControlInfo3Dti11newInstanceEv
 006ec940,app::cCameraControlInfo::getDTI,_ZNK3app18cCameraControlInfo6getDTIEv
@@ -805,6 +815,8 @@ vaddr,name,mangled
 00711f38,mercs::cCameraBase::getDTI,_ZNK5mercs11cCameraBase6getDTIEv
 00711f58,mercs::cFreeCamera::Dti::newInstance,_ZNK5mercs11cFreeCamera3Dti11newInstanceEv
 00711fb0,mercs::cFreeCamera::getDTI,_ZNK5mercs11cFreeCamera6getDTIEv
+00712204,mercs::rCameraBase::cInterp::Dti::newInstance,_ZNK5mercs11rCameraBase7cInterp3Dti11newInstanceEv
+00712290,mercs::rCameraBase::cInterp::getDTI,_ZNK5mercs11rCameraBase7cInterp6getDTIEv
 00712754,mercs::cCameraControlInfo::Dti::newInstance,_ZNK5mercs18cCameraControlInfo3Dti11newInstanceEv
 007127cc,mercs::cCameraControlInfo::getDTI,_ZNK5mercs18cCameraControlInfo6getDTIEv
 00712c04,mercs::rEffectParamList::EffectParam::FUN_00712c04,_ZNK5mercs16rEffectParamList11EffectParam12FUN_00712c04Ev
