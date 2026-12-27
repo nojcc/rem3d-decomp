@@ -86,6 +86,9 @@ vaddr,name,mangled
 0042d7e8,app::rAttackParam::AttackParam::AttackParam,_ZN3app12rAttackParam11AttackParamC1Ev
 0042d85c,app::rAttackParam::AttackParam::~AttackParam,_ZN3app12rAttackParam11AttackParamD0Ev
 0042da1c,app::rAttackParam::vf10,_ZN3app12rAttackParam4vf10EP14MtPropertyList
+0042ffb4,app::cPcsCamera::cPcsCameraParam::vf10,_ZN3app10cPcsCamera15cPcsCameraParam4vf10EP14MtPropertyList
+004304a0,app::cPcsCamera::cPcsCameraParam::cPcsCameraParam,_ZN3app10cPcsCamera15cPcsCameraParamC1Ev
+004304e0,app::cPcsCamera::cPcsCameraParam::~cPcsCameraParam,_ZN3app10cPcsCamera15cPcsCameraParamD0Ev
 00435124,app::cCameraBase::vf50,_ZN3app11cCameraBase4vf50EP8MtMatrix
 00435150,app::cCameraBase::vf3C,_ZN3app11cCameraBase4vf3CEi
 00435454,app::cCameraBase::vf10,_ZN3app11cCameraBase4vf10EP14MtPropertyList
@@ -234,6 +237,9 @@ vaddr,name,mangled
 005adb34,mercs::rAttackParam::AttackParam::AttackParam,_ZN5mercs12rAttackParam11AttackParamC1Ev
 005adba8,mercs::rAttackParam::AttackParam::~AttackParam,_ZN5mercs12rAttackParam11AttackParamD0Ev
 005add68,mercs::rAttackParam::vf10,_ZN5mercs12rAttackParam4vf10EP14MtPropertyList
+005b0300,mercs::cPcsCamera::cPcsCameraParam::vf10,_ZN5mercs10cPcsCamera15cPcsCameraParam4vf10EP14MtPropertyList
+005b07ec,mercs::cPcsCamera::cPcsCameraParam::cPcsCameraParam,_ZN5mercs10cPcsCamera15cPcsCameraParamC1Ev
+005b082c,mercs::cPcsCamera::cPcsCameraParam::~cPcsCameraParam,_ZN5mercs10cPcsCamera15cPcsCameraParamD0Ev
 005b53c0,mercs::cCameraBase::vf50,_ZN5mercs11cCameraBase4vf50EP8MtMatrix
 005b53ec,mercs::cCameraBase::vf4C,_ZN5mercs11cCameraBase4vf4CEP8MtMatrix
 005b5408,mercs::cCameraBase::vf3C,_ZN5mercs11cCameraBase4vf3CEi
@@ -415,6 +421,8 @@ vaddr,name,mangled
 006e6b24,app::cZombieBaseStateDeadHeadB::Dti::newInstance,_ZNK3app25cZombieBaseStateDeadHeadB3Dti11newInstanceEv
 006ebb70,app::rAttackParam::AttackParam::Dti::newInstance,_ZNK3app12rAttackParam11AttackParam3Dti11newInstanceEv
 006ebc18,app::rAttackParam::AttackParam::getDTI,_ZNK3app12rAttackParam11AttackParam6getDTIEv
+006ebd58,app::cPcsCamera::cPcsCameraParam::Dti::newInstance,_ZNK3app10cPcsCamera15cPcsCameraParam3Dti11newInstanceEv
+006ebdcc,app::cPcsCamera::cPcsCameraParam::getDTI,_ZNK3app10cPcsCamera15cPcsCameraParam6getDTIEv
 006ec1f0,app::cCameraBase::vf40,_ZNK3app11cCameraBase4vf40Ev
 006ec204,app::cCameraBase::Dti::newInstance,_ZNK3app11cCameraBase3Dti11newInstanceEv
 006ec20c,app::cCameraBase::getDTI,_ZNK3app11cCameraBase6getDTIEv
@@ -489,6 +497,8 @@ vaddr,name,mangled
 0070fdbc,mercs::cMajiniStateWindowClimbOver2F::Dti::newInstance,_ZNK5mercs29cMajiniStateWindowClimbOver2F3Dti11newInstanceEv
 0071189c,mercs::rAttackParam::AttackParam::Dti::newInstance,_ZNK5mercs12rAttackParam11AttackParam3Dti11newInstanceEv
 00711944,mercs::rAttackParam::AttackParam::getDTI,_ZNK5mercs12rAttackParam11AttackParam6getDTIEv
+00711a84,mercs::cPcsCamera::cPcsCameraParam::Dti::newInstance,_ZNK5mercs10cPcsCamera15cPcsCameraParam3Dti11newInstanceEv
+00711af8,mercs::cPcsCamera::cPcsCameraParam::getDTI,_ZNK5mercs10cPcsCamera15cPcsCameraParam6getDTIEv
 00711f1c,mercs::cCameraBase::vf40,_ZNK5mercs11cCameraBase4vf40Ev
 00711f30,mercs::cCameraBase::Dti::newInstance,_ZNK5mercs11cCameraBase3Dti11newInstanceEv
 00711f38,mercs::cCameraBase::getDTI,_ZNK5mercs11cCameraBase6getDTIEv
