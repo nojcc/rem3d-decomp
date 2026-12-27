@@ -9,7 +9,7 @@ class cAIUserProcessReference : public cAIObject {
 
     cAIUserProcessReference() : mContainerName(""), mCategoryName("") {
     }
-    virtual void vf10(MtPropertyList* list); // not written
+    virtual void vf10(MtPropertyList* list);
 
     void FUN_0031a670(); // not written
 

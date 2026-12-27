@@ -59,6 +59,10 @@ class MtString {
         return mpData ? mpData->mStr : "";
     }
 
+    // Assigns, and takes a null pointer too. The original keeps it out of line where a file assigns often: it is
+    // probably the assignment above, whose inline form here does not check for null.
+    void FUN_0066e958(const char* str);
+
     Data* mpData;
 
   private:

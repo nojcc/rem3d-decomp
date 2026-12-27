@@ -33,6 +33,12 @@ vaddr,name,mangled
 0012e978,cAIFSMData::Cluster::~Cluster,_ZN10cAIFSMData7ClusterD0Ev
 0012e9a0,cAIFSMData::FUN_0012e9a0,_ZN10cAIFSMData12FUN_0012e9a0EP8MtObjectj
 0012e9b8,cAIFSMData::~cAIFSMData,_ZN10cAIFSMDataD0Ev
+0012ea7c,cAIFSMLink::vf10,_ZN10cAIFSMLink4vf10EP14MtPropertyList
+0012ebd8,cAIFSMLink::MyDTI::~MyDTI,_ZN10cAIFSMLink5MyDTID1Ev
+0012ebdc,cAIFSMLink::~cAIFSMLink,_ZN10cAIFSMLinkD0Ev
+0012ed18,cAIFSMNode::vf10,_ZN10cAIFSMNode4vf10EP14MtPropertyList
+0012f1e8,cAIFSMNode::MyDTI::~MyDTI,_ZN10cAIFSMNode5MyDTID1Ev
+0012f3d0,cAIFSMNode::~cAIFSMNode,_ZN10cAIFSMNodeD0Ev
 0012f6d0,cGUIObject::vf30,_ZN10cGUIObject4vf30ERK8MtMatrix
 0012f75c,cGUIObject::setVisible,_ZN10cGUIObject10setVisibleEb
 0012f918,cGUIObject::setFixFrame,_ZN10cGUIObject11setFixFrameEb
@@ -71,6 +77,12 @@ vaddr,name,mangled
 001385f4,nCollision::cScrCommonFilter::MyDTI::~MyDTI,_ZN10nCollision16cScrCommonFilter5MyDTID1Ev
 001385f8,nCollision::cScrCommonFilter::cScrCommonFilter,_ZN10nCollision16cScrCommonFilterC1Ev
 00138620,nCollision::cScrCommonFilter::~cScrCommonFilter,_ZN10nCollision16cScrCommonFilterD0Ev
+0013e40c,rAIFSMList::vf10,_ZN10rAIFSMList4vf10EP14MtPropertyList
+0013e4ac,rAIFSMList::Info::vf10,_ZN10rAIFSMList4Info4vf10EP14MtPropertyList
+0013e5bc,rAIFSMList::Info::MyDTI::~MyDTI,_ZN10rAIFSMList4Info5MyDTID1Ev
+0013e5c0,rAIFSMList::Info::~Info,_ZN10rAIFSMList4InfoD0Ev
+0013e6c8,rAIFSMList::MyDTI::~MyDTI,_ZN10rAIFSMList5MyDTID1Ev
+0013e750,rAIFSMList::~rAIFSMList,_ZN10rAIFSMListD0Ev
 0013e810,rCnsMatrix::vf10,_ZN10rCnsMatrix4vf10EP14MtPropertyList
 0013e958,rCnsMatrix::vf2C,_ZN10rCnsMatrix4vf2CER8MtStream
 0013e9c0,rCnsMatrix::MyDTI::~MyDTI,_ZN10rCnsMatrix5MyDTID1Ev
@@ -173,6 +185,11 @@ vaddr,name,mangled
 001c74e4,MtNetObject::~MtNetObject,_ZN11MtNetObjectD0Ev
 001c7524,MtNetObject::~MtNetObject,_ZN11MtNetObjectD1Ev
 001c8c24,cAIQuadTree::~cAIQuadTree,_ZN11cAIQuadTreeD0Ev
+001c8d0c,cAIResource::vf10,_ZN11cAIResource4vf10EP14MtPropertyList
+001c8d10,cAIResource::MyDTI::~MyDTI,_ZN11cAIResource5MyDTID1Ev
+001c8d14,cAIResource::cAIResource,_ZN11cAIResourceC1Ev
+001c8d24,cAIResource::~cAIResource,_ZN11cAIResourceD0Ev
+001c8d4c,cAIResource::~cAIResource,_ZN11cAIResourceD1Ev
 001c8e5c,cAITreeBase::Node::~Node,_ZN11cAITreeBase4NodeD1Ev
 001c8efc,cBlendState::MyDTI::~MyDTI,_ZN11cBlendState5MyDTID1Ev
 001c8f00,cBlendState::cBlendState,_ZN11cBlendStateC1Ev
@@ -503,6 +520,10 @@ vaddr,name,mangled
 00201a68,MtNetUniqueId::MtNetUniqueId,_ZN13MtNetUniqueIdC1Ev
 00201ad4,MtNetUniqueId::~MtNetUniqueId,_ZN13MtNetUniqueIdD1Ev
 00201b38,MtPerformance::~MtPerformance,_ZN13MtPerformanceD0Ev
+00201bf4,cAIFSMCluster::vf10,_ZN13cAIFSMCluster4vf10EP14MtPropertyList
+00201d80,cAIFSMCluster::MyDTI::~MyDTI,_ZN13cAIFSMCluster5MyDTID1Ev
+00201d84,cAIFSMCluster::vf18,_ZN13cAIFSMCluster4vf18Ev
+00201df8,cAIFSMCluster::~cAIFSMCluster,_ZN13cAIFSMClusterD0Ev
 00201e3c,cAIPacketList::vf10,_ZN13cAIPacketList4vf10EP14MtPropertyList
 00201f24,cAIPacketList::~cAIPacketList,_ZN13cAIPacketListD0Ev
 00208aac,cParticleNode::MyDTI::~MyDTI,_ZN13cParticleNode5MyDTID1Ev
@@ -694,6 +715,10 @@ vaddr,name,mangled
 0025e010,cParticleManager::MyDTI::~MyDTI,_ZN16cParticleManager5MyDTID1Ev
 00266520,Unk00266520::FUN_00266520,_ZN11Unk0026652012FUN_00266520EPKjj
 00267658,Unk00267658::Unk00267658,_ZN11Unk00267658C1Ev
+00267d20,cAIFSMNodeProcess::vf10,_ZN17cAIFSMNodeProcess4vf10EP14MtPropertyList
+00267e60,cAIFSMNodeProcess::MyDTI::~MyDTI,_ZN17cAIFSMNodeProcess5MyDTID1Ev
+00267e64,cAIFSMNodeProcess::cAIFSMNodeProcess,_ZN17cAIFSMNodeProcessC1EPKc
+00267f98,cAIFSMNodeProcess::~cAIFSMNodeProcess,_ZN17cAIFSMNodeProcessD0Ev
 002686cc,cGUIInstAnimation::vf38,_ZN17cGUIInstAnimation4vf38ERK8MtMatrixPKi
 00268770,cGUIInstAnimation::FUN_00268770,_ZN17cGUIInstAnimation12FUN_00268770Efb
 002687fc,cGUIInstAnimation::FUN_002687fc,_ZN17cGUIInstAnimation12FUN_002687fcEj
@@ -811,9 +836,8 @@ vaddr,name,mangled
 0031a3a0,cAIUserProcessContainer::MyDTI::~MyDTI,_ZN23cAIUserProcessContainer5MyDTID1Ev
 0031a44c,cAIUserProcessContainer::cAIUserProcessContainer,_ZN23cAIUserProcessContainerC2EPKc
 0031a4e8,cAIUserProcessContainer::~cAIUserProcessContainer,_ZN23cAIUserProcessContainerD0Ev
+0031a58c,cAIUserProcessReference::vf10,_ZN23cAIUserProcessReference4vf10EP14MtPropertyList
 0031a730,cAIUserProcessReference::MyDTI::~MyDTI,_ZN23cAIUserProcessReference5MyDTID1Ev
-0031a734,cAIUserProcessReference::~cAIUserProcessReference,_ZN23cAIUserProcessReferenceD0Ev
-0031a7c8,cAIUserProcessReference::operator delete,_ZN23cAIUserProcessReferencedlEPv
 0031f004,cGUIFontFilterTextureBlend::vf1C,_ZN26cGUIFontFilterTextureBlend4vf1CERN14cGUIFontFilter7ContextERKNS0_8DrawInfoE
 0031f174,cGUIFontFilterTextureBlend::getTexture,_ZN26cGUIFontFilterTextureBlend10getTextureEv
 0031f17c,cGUIFontFilterTextureBlend::setTexture,_ZN26cGUIFontFilterTextureBlend10setTextureEP9cResource
@@ -1966,6 +1990,9 @@ vaddr,name,mangled
 00613650,cAIFSM::cAIFSM,_ZN6cAIFSMC1Ev
 006137b4,cAIFSM::~cAIFSM,_ZN6cAIFSMD0Ev
 00613838,cAIFSM::~cAIFSM,_ZN6cAIFSMD1Ev
+00613ef0,rAIFSM::vf10,_ZN6rAIFSM4vf10EP14MtPropertyList
+006141f8,rAIFSM::MyDTI::~MyDTI,_ZN6rAIFSM5MyDTID1Ev
+00614218,rAIFSM::~rAIFSM,_ZN6rAIFSMD0Ev
 006142c8,rCnsIK::vf10,_ZN6rCnsIK4vf10EP14MtPropertyList
 00614d8c,rCnsIK::vf2C,_ZN6rCnsIK4vf2CER8MtStream
 00614df4,rCnsIK::MyDTI::~MyDTI,_ZN6rCnsIK5MyDTID1Ev
@@ -2251,6 +2278,7 @@ vaddr,name,mangled
 0066dcc0,Unk0066de50::FUN_0066dcc0,_ZN11Unk0066de5012FUN_0066dcc0Ej
 0066dd6c,Unk0066de50::FUN_0066dd6c,_ZN11Unk0066de5012FUN_0066dd6cEv
 0066de50,Unk0066de50::Unk0066de50,_ZN11Unk0066de50C1Ev
+0066e958,MtString::FUN_0066e958,_ZN8MtString12FUN_0066e958EPKc
 0066ee38,Unk0066ee18::~Unk0066ee18,_ZN11Unk0066ee18D1Ev
 0066ef98,cAIAStar::vf18,_ZN8cAIAStar4vf18EP11Unk00273e18
 0066f278,cAIAStar::vf10,_ZN8cAIAStar4vf10EP14MtPropertyList
@@ -2446,6 +2474,10 @@ vaddr,name,mangled
 006b5ed4,cAIFSMData::Cluster::MyDTI::newInstance,_ZNK10cAIFSMData7Cluster5MyDTI11newInstanceEv
 006b5f28,cAIFSMData::Cluster::getDTI,_ZNK10cAIFSMData7Cluster6getDTIEv
 006b5f34,cAIFSMData::FUN_006b5f34,_ZNK10cAIFSMData12FUN_006b5f34Ej
+006b5f50,cAIFSMLink::MyDTI::newInstance,_ZNK10cAIFSMLink5MyDTI11newInstanceEv
+006b6010,cAIFSMLink::getDTI,_ZNK10cAIFSMLink6getDTIEv
+006b601c,cAIFSMNode::MyDTI::newInstance,_ZNK10cAIFSMNode5MyDTI11newInstanceEv
+006b60b0,cAIFSMNode::getDTI,_ZNK10cAIFSMNode6getDTIEv
 006b61f4,cGUIObject::isFixFrame,_ZNK10cGUIObject10isFixFrameEv
 006b6204,cGUIObject::getPriority,_ZNK10cGUIObject11getPriorityEv
 006b620c,cGUIObject::getLoopStartFrame,_ZNK10cGUIObject17getLoopStartFrameEv
@@ -2463,6 +2495,11 @@ vaddr,name,mangled
 006b698c,nCollision::cScrCommonFilter::FUN_006b698c,_ZNK10nCollision16cScrCommonFilter12FUN_006b698cEv
 006b6994,nCollision::cScrCommonFilter::MyDTI::newInstance,_ZNK10nCollision16cScrCommonFilter5MyDTI11newInstanceEv
 006b69f0,nCollision::cScrCommonFilter::getDTI,_ZNK10nCollision16cScrCommonFilter6getDTIEv
+006b7220,rAIFSMList::Info::MyDTI::newInstance,_ZNK10rAIFSMList4Info5MyDTI11newInstanceEv
+006b7270,rAIFSMList::Info::getDTI,_ZNK10rAIFSMList4Info6getDTIEv
+006b727c,rAIFSMList::MyDTI::newInstance,_ZNK10rAIFSMList5MyDTI11newInstanceEv
+006b72d8,rAIFSMList::getDTI,_ZNK10rAIFSMList6getDTIEv
+006b72e4,rAIFSMList::getExt,_ZNK10rAIFSMList6getExtEv
 006b72f0,rCnsMatrix::MyDTI::newInstance,_ZNK10rCnsMatrix5MyDTI11newInstanceEv
 006b73d8,rCnsMatrix::getDTI,_ZNK10rCnsMatrix6getDTIEv
 006b73e4,rCnsMatrix::getExt,_ZNK10rCnsMatrix6getExtEv
@@ -2493,6 +2530,8 @@ vaddr,name,mangled
 006bcdc0,MtAllocator::getDTI,_ZNK11MtAllocator6getDTIEv
 006bd390,MtNetObject::getDTI,_ZNK11MtNetObject6getDTIEv
 006bd39c,MtNetObject::vf18,_ZNK11MtNetObject4vf18Ev
+006bd46c,cAIResource::MyDTI::newInstance,_ZNK11cAIResource5MyDTI11newInstanceEv
+006bd4ac,cAIResource::getDTI,_ZNK11cAIResource6getDTIEv
 006bd4b8,cAITreeBase::Node::MyDTI::newInstance,_ZNK11cAITreeBase4Node5MyDTI11newInstanceEv
 006bd514,cAITreeBase::MyDTI::newInstance,_ZNK11cAITreeBase5MyDTI11newInstanceEv
 006bd5e0,cBlendState::getDTI,_ZNK11cBlendState6getDTIEv
@@ -2626,6 +2665,8 @@ vaddr,name,mangled
 006c0f2c,uPointShadow::MyDTI::newInstance,_ZNK12uPointShadow5MyDTI11newInstanceEv
 006c0fb4,uPointShadow::getDTI,_ZNK12uPointShadow6getDTIEv
 006c1850,MtPerformance::getDTI,_ZNK13MtPerformance6getDTIEv
+006c185c,cAIFSMCluster::MyDTI::newInstance,_ZNK13cAIFSMCluster5MyDTI11newInstanceEv
+006c18b8,cAIFSMCluster::getDTI,_ZNK13cAIFSMCluster6getDTIEv
 006c18c4,cAIPacketList::MyDTI::newInstance,_ZNK13cAIPacketList5MyDTI11newInstanceEv
 006c1914,cAIPacketList::getDTI,_ZNK13cAIPacketList6getDTIEv
 006c20a4,cParticleNode::MyDTI::newInstance,_ZNK13cParticleNode5MyDTI11newInstanceEv
@@ -2706,6 +2747,8 @@ vaddr,name,mangled
 006c8ec8,MtBlockAllocator::MyDTI::newInstance,_ZNK16MtBlockAllocator5MyDTI11newInstanceEv
 006c8f50,MtBlockAllocator::getDTI,_ZNK16MtBlockAllocator6getDTIEv
 006ca344,rAIWayPointGraph::Link::MyDTI::newInstance,_ZNK16rAIWayPointGraph4Link5MyDTI11newInstanceEv
+006cb238,cAIFSMNodeProcess::MyDTI::newInstance,_ZNK17cAIFSMNodeProcess5MyDTI11newInstanceEv
+006cb278,cAIFSMNodeProcess::getDTI,_ZNK17cAIFSMNodeProcess6getDTIEv
 006cb38c,cGUIInstAnimation::FUN_006cb38c,_ZNK17cGUIInstAnimation12FUN_006cb38cEv
 006cb398,cGUIInstAnimation::FUN_006cb398,_ZNK17cGUIInstAnimation12FUN_006cb398Ev
 006cb3a8,cGUIInstAnimation::FUN_006cb3a8,_ZNK17cGUIInstAnimation12FUN_006cb3a8Ev
@@ -3175,6 +3218,9 @@ vaddr,name,mangled
 00718e40,cAIFSM::Core::MyDTI::newInstance,_ZNK6cAIFSM4Core5MyDTI11newInstanceEv
 00718f04,cAIFSM::MyDTI::newInstance,_ZNK6cAIFSM5MyDTI11newInstanceEv
 00718f44,cAIFSM::getDTI,_ZNK6cAIFSM6getDTIEv
+00718fc0,rAIFSM::MyDTI::newInstance,_ZNK6rAIFSM5MyDTI11newInstanceEv
+00719038,rAIFSM::getDTI,_ZNK6rAIFSM6getDTIEv
+00719044,rAIFSM::getExt,_ZNK6rAIFSM6getExtEv
 00719050,rCnsIK::MyDTI::newInstance,_ZNK6rCnsIK5MyDTI11newInstanceEv
 00719090,rCnsIK::getDTI,_ZNK6rCnsIK6getDTIEv
 0071909c,rCnsIK::getExt,_ZNK6rCnsIK6getExtEv
