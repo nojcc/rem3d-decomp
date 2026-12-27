@@ -1,7 +1,9 @@
 #include "engine/cAIPacket.h"
 #include "engine/cAIGraph.h"
 
+// cAIGraph's own factory is left out: with this name for the factory's class it does not fit the link order.
 MT_NEW_INSTANCE(cAIGraph::Node)
+MT_NEW_INSTANCE(cAIGraph::Area)
 MT_NEW_INSTANCE(cAIPacketList)
 MT_NEW_INSTANCE(cAIPacketQueue)
 
@@ -53,6 +55,12 @@ cAIGraph::Node::~Node() {
             link->unlink();
             cAIGraph::DTI.getAllocator()->free(link);
         }
+    }
+}
+
+cAIGraph::Area::~Area() {
+    if (unk19 == 1) {
+        freeMemory(unk14);
     }
 }
 

@@ -1071,6 +1071,8 @@ address,name,unit
 0066dba0,_ZN8MtObject12FUN_0066dba0ERK5MtDTI,src/engine/MtObject
 0066dc38,_ZN8MtObject3DtiD1Ev,src/engine/MtObject
 0066dc3c,_ZN8MtObjectD0Ev,src/engine/MtObject
+00670d38,_ZN8cAIGraph4AreaD0Ev,src/engine/cAIPacket
+00670e00,_ZN8cAIGraph4AreaD1Ev,src/engine/cAIPacket
 00670fe8,_ZN8cAIGraph4NodeD0Ev,src/engine/cAIPacket
 00671074,_ZN8cAIGraph4NodeD1Ev,src/engine/cAIPacket
 00676ea0,_ZN8nNetwork15SessionListener4vf4CEv,src/engine/SessionListener
@@ -1646,6 +1648,8 @@ address,name,unit
 0071b95c,_ZNK8MtObject3Dti11newInstanceEv,src/engine/MtObject
 0071b994,_ZNK8MtObject6getDTIEv,src/engine/MtObject
 0071b9a0,_ZNK8MtObject12FUN_0071b9a0ERK5MtDTI,src/engine/MtObject
+0071bc28,_ZNK8cAIGraph4Area3Dti11newInstanceEv,src/engine/cAIPacket
+0071bc94,_ZNK8cAIGraph4Area6getDTIEv,src/engine/cAIPacket
 0071bca0,_ZNK8cAIGraph4Node3Dti11newInstanceEv,src/engine/cAIPacket
 0071bd00,_ZNK8cAIGraph4Node6getDTIEv,src/engine/cAIPacket
 0071c670,_ZNK8nNetwork15SessionListener3Dti11newInstanceEv,src/engine/SessionListener

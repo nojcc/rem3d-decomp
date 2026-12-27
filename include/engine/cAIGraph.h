@@ -8,6 +8,13 @@
 class cAIGraph : public cAITask {
     MT_CLASS(cAIGraph)
 
+    // Frees memory with the graph's allocator. The name is ours.
+    static void freeMemory(void* p) {
+        if (p) {
+            DTI.getAllocator()->free(p);
+        }
+    }
+
     class Node : public MtObject {
         MT_CLASS(Node)
 
@@ -44,10 +51,39 @@ class cAIGraph : public cAITask {
         u8 unk13; // 1 if the node frees its links
     };
 
+    class Area : public Node {
+        MT_CLASS(Area)
+
+        virtual ~Area();
+
+        Area() {
+            unk14 = 0;
+            unk18 = 0;
+            unk19 = 0;
+        }
+
+        void* unk14;
+        u8 unk18;
+        u8 unk19; // 1 if the area frees unk14
+    };
+
     virtual ~cAIGraph();
     virtual void vf10(MtPropertyList* list);
 
-    char unk50[0x2c];
+    u8 unk50;
+    u8 unk51;
+    u32 unk54;
+    u32 unk58;
+    u32 unk5C;
+    u16 unk60;
+    u16 unk62;
+    u16 unk64;
+    u16 unk66;
+    char unk68[4];
+    u32 unk6C;
+    u32 unk70;
+    u32 unk74;
+    u32 unk78;
 };
 
 #endif
