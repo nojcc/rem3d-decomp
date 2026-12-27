@@ -4,6 +4,10 @@ Write what the original programmer plausibly wrote. A function that only matches
 casts, `volatile` where nothing is volatile, unions, `goto` or needless temporaries is not finished: leave it out, or
 keep it under `#ifdef NON_MATCHING` if it is close and useful. No assembly, raw bytes or forced inlining tricks.
 
+One exception: a function that does not match may stay outside `NON_MATCHING` when the file's shared table of constants
+needs it, that is, when functions that do match read entries after its own. It then has no row in
+`symbols/functions.csv`, so it is not counted, and a comment on it says why it is there.
+
 ## Names
 
 Use a real name only where the executable shows it: class registrations, property names, source paths, strings.
