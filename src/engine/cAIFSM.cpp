@@ -41,6 +41,100 @@ MT_NEW_INSTANCE(cAIFSM::Core)
 // 006132c4 and 0061335c, the destructors of Core, are not written: they match, but the destructor the original passes
 // for the array of ClusterInfo is cAIObject's D1, 006965a8, where the compiler here passes one of ClusterInfo's own.
 
+// 00612778. Five words off: the original loads the array into r3 and the offset of the entry into r2, here the other
+// way round.
+#ifdef NON_MATCHING
+bool cAIFSM::Core::FUN_00612778(cAIFSMCluster* cluster) {
+    if (!mpClusterInfo || unk18 >= unk10 || !cluster) {
+        return false;
+    }
+    ClusterInfo* info = &mpClusterInfo[unk18];
+    info->unk08 = 0;
+    info->unk0C = 0;
+    info->unk14 = 0;
+    info->unk18 = -1.0f;
+    info->unk04 = cluster;
+    info->unk1C = 0;
+    info->unk10 = true;
+    info->unk11 = true;
+    cAIFSMNode* node = cluster->FUN_00201b74(cluster->mInitialStateId);
+    u32 level = unk18;
+    if (mpClusterInfo[level].unk08 == node) {
+        unk18 = level + 1;
+    } else {
+        mpClusterInfo[level].unk08 = node;
+        mpClusterInfo[level].unk0C = 0;
+        unk18 = level + 1;
+        if (node->mpSubCluster) {
+            FUN_00612778(node->mpSubCluster);
+        }
+    }
+    return true;
+}
+#endif
+
+// 00613228. The original calls the node's getter of a process, FUN_0012ec5c; here it is inlined.
+#ifdef NON_MATCHING
+void cAIFSM::Core::FUN_00613228(u32 status) {
+    u32 old = mStatus;
+    mStatus = status;
+    if (status == old) {
+        return;
+    }
+    for (u32 i = 0; i < unk18; i++) {
+        ClusterInfo* info = &mpClusterInfo[i];
+        unk1C = info;
+        cAIFSMNode* node = info->unk08;
+        for (u32 j = 0; j < node->mProcessNum; j++) {
+            info->unk1C = j;
+            cAIFSMNodeProcess* process = node->FUN_0012ec5c(j);
+            if (process->unk1C) {
+                process->unk1C->FUN_00225f40(unk20->unk04, process->mpParameter, this);
+            }
+        }
+    }
+}
+#endif
+
+void cAIFSM::FUN_00613450(u32 index) {
+    mStatus = 0;
+    Core* core = &mCoreList[index];
+    core->unk18 = 0;
+    if (core->mpResource) {
+        core->FUN_00612778(core->mpResource->mpRootCluster);
+    }
+    core->unk0C = true;
+    core->unk0E = false;
+}
+
+void cAIFSM::FUN_006134ac() {
+    mStatus = 0;
+    for (u32 i = 0; i < unk08; i++) {
+        Core* core = &mCoreList[i];
+        core->unk18 = 0;
+        if (core->mpResource) {
+            core->FUN_00612778(core->mpResource->mpRootCluster);
+        }
+        core->unk0C = true;
+        core->unk0E = false;
+    }
+}
+
+// 00613514. It holds FUN_00613228 inline, with the same difference.
+#ifdef NON_MATCHING
+bool cAIFSM::FUN_00613514(MtObject* object, rAIFSM* resource, u32 index, u32 status) {
+    unk04 = object;
+    if (mCoreList && index < unk08) {
+        mCoreList[index].FUN_00612840(resource);
+    }
+    vf1C(index);
+    if (mCoreList && index < unk08) {
+        mCoreList[index].FUN_00613228(status);
+    }
+    return true;
+}
+#endif
+
 void cAIFSM::Core::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mpResource", "resource", &mpResource, 0, 0));
     list->FUN_002234b8(

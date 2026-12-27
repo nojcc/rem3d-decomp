@@ -4,7 +4,7 @@
 #include "engine/cAIConditionTree.h"
 #include "engine/cAIObject.h"
 #include "engine/cAIUserProcessContainer.h"
-#include "engine/cResource.h"
+#include "engine/rAIFSM.h"
 
 class cAIFSM : public cAIObject {
     MT_CLASS(cAIFSM)
@@ -23,8 +23,8 @@ class cAIFSM : public cAIObject {
                 DTI.getAllocator()->memFree(p);
             }
 
-            u32 unk04;
-            void* unk08;
+            cAIFSMCluster* unk04;
+            cAIFSMNode* unk08;
             u32 unk0C;
             bool unk10;
             bool unk11;
@@ -43,11 +43,14 @@ class cAIFSM : public cAIObject {
         }
 
         void FUN_00612b98(); // not written
+        // Enters a cluster and the clusters under its initial node.
+        bool FUN_00612778(cAIFSMCluster* cluster);
+        void FUN_00612840(rAIFSM* resource); // not written
         u32 FUN_00613220();
-        void FUN_00613228(u32 status); // not written
+        void FUN_00613228(u32 status);
 
         u32 unk04;
-        cResource* mpResource;
+        rAIFSM* mpResource;
         bool unk0C;
         bool unk0D;
         bool unk0E;
@@ -72,6 +75,11 @@ class cAIFSM : public cAIObject {
     virtual void vf24(Core* core);
     virtual void vf28(Core* core);
 
+    // Restarts one core, or every one, at its machine's root.
+    void FUN_00613450(u32 index);
+    void FUN_006134ac();
+    bool FUN_00613514(MtObject* object, rAIFSM* resource, u32 index, u32 status);
+
     // Its name is ours.
     void clearCores() {
         if (mCoreList) {
@@ -87,8 +95,8 @@ class cAIFSM : public cAIObject {
     MtObject* FUN_0061361c(u32 index);
     void FUN_00613648(MtObject* core, u32 index);
 
-    u32 unk04;
-    u32 unk08; // the number of cores
+    MtObject* unk04; // what the processes are run on
+    u32 unk08;       // the number of cores
     Core* mCoreList;
     Core* unk10; // the core that vf20 is at
     f32 unk14;
