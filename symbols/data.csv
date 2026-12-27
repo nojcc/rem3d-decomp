@@ -27,6 +27,7 @@ vaddr,name,unit
 00814b2c,.constdata,src/game/rEnemyParam
 00815c9c,.constdata,src/game/rEventCollision
 00815de4,.constdata,src/game/rCollisionAdjust
+00816090,.constdata,src/game/rEffectParamList
 008396d8,.constdata,src/engine/cUnit
 0083c1b8,.constdata,src/engine/sMain
 0083cf74,.constdata,src/engine/uColorCorrectFilter
@@ -38,6 +39,7 @@ vaddr,name,unit
 00849d50,.constdata,src/demo/rEnemyParam
 0084a258,.constdata,src/demo/rEventCollision
 0084a3a0,.constdata,src/demo/rCollisionAdjust
+0084a5f0,.constdata,src/demo/rEffectParamList
 0084b324,.constdata,src/engine/cPrimTagList
 0084ba0c,crc_table,src/zlib/1.2.1/crc32
 0084db08,extra_lbits,src/zlib/1.2.1/trees
@@ -97,6 +99,7 @@ vaddr,name,unit
 008762d4,_ZTVN3app11cFreeCameraE,
 00876550,_ZTVN3app12cScopeCameraE,
 008767c4,_ZTVN3app18cCameraControlInfoE,
+00876b44,_ZTVN3app16rEffectParamList11EffectParamE,
 00876c08,_ZTVN3app10cKillCount5cKill3DtiE,
 00876c1c,_ZTVN3app10cKillCount5cKillE,
 00876c44,_ZTVN3app10cKillCount6cCount3DtiE,
@@ -127,6 +130,7 @@ vaddr,name,unit
 00896b6c,_ZTVN5mercs11cCameraBaseE,
 00896c4c,_ZTVN5mercs11cFreeCameraE,
 0089720c,_ZTVN5mercs18cCameraControlInfoE,
+0089758c,_ZTVN5mercs16rEffectParamList11EffectParamE,
 00897650,_ZTVN5mercs10cKillCount5cKill3DtiE,
 00897664,_ZTVN5mercs10cKillCount5cKillE,
 0089768c,_ZTVN5mercs10cKillCount6cCount3DtiE,
@@ -150,6 +154,7 @@ vaddr,name,unit
 0089c434,_ZTVN8sLtSound6ReverbE,
 008a4bd2,DAT_008a4bd2,
 008b6568,DAT_008b6568,
+008be710,DAT_008be710,
 008be7a0,DAT_008be7a0,
 008be7e4,_ZN5sMain13mBuildVersionE,
 008be7e8,_ZN5sMain10mpInstanceE,
@@ -173,6 +178,7 @@ vaddr,name,unit
 008ddfdc,_ZN5mercs15cEventCollision3DTIE,
 008de024,_ZN5mercs15rEventCollision13CollisionList3DTIE,
 008de168,_ZN5mercs16rCollisionAdjust13CollisionList3DTIE,
+008de2f4,_ZN5mercs16rEffectParamList11EffectParam3DTIE,
 008e08f8,_ZN5mercs14rStartPosition3DTIE,
 008e0cf4,_ZN5mercs10cKillCount6cCount3DTIE,
 008e0d18,_ZN5mercs10cKillCount6cDeath3DTIE,
@@ -220,6 +226,7 @@ vaddr,name,unit
 0091eec4,_ZN3app15cEventCollision3DTIE,
 0091ef0c,_ZN3app15rEventCollision13CollisionList3DTIE,
 0091f008,_ZN3app16rCollisionAdjust13CollisionList3DTIE,
+0091f128,_ZN3app16rEffectParamList11EffectParam3DTIE,
 00923500,_ZN12cPrimTagList3DTIE,
 00923740,_ZN10rGrassWind9cParamSet3DTIE,
 00925848,_ZN3app11uActionIcon10cIconParam3DTIE,

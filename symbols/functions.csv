@@ -126,6 +126,12 @@ vaddr,name,mangled
 00440688,app::cCameraControlInfo::cCameraControlInfo,_ZN3app18cCameraControlInfoC1Ev
 004406cc,app::cCameraControlInfo::~cCameraControlInfo,_ZN3app18cCameraControlInfoD0Ev
 004406f4,app::cCameraControlInfo::~cCameraControlInfo,_ZN3app18cCameraControlInfoD1Ev
+00446448,app::rEffectParamList::EffectParam::vf10,_ZN3app16rEffectParamList11EffectParam4vf10EP14MtPropertyList
+00446864,app::rEffectParamList::EffectParam::FUN_00446864,_ZN3app16rEffectParamList11EffectParam12FUN_00446864Ev
+00446868,app::rEffectParamList::EffectParam::FUN_00446868,_ZN3app16rEffectParamList11EffectParam12FUN_00446868EPKc
+00446870,app::rEffectParamList::EffectParam::EffectParam,_ZN3app16rEffectParamList11EffectParamC1Ev
+00446900,app::rEffectParamList::EffectParam::~EffectParam,_ZN3app16rEffectParamList11EffectParamD0Ev
+00446ce8,app::rEffectParamList::vf10,_ZN3app16rEffectParamList4vf10EP14MtPropertyList
 004474a4,app::cKillCount::vf10,_ZN3app10cKillCount4vf10EP14MtPropertyList
 004475e8,app::cKillCount::cKill::vf10,_ZN3app10cKillCount5cKill4vf10EP14MtPropertyList
 00447750,app::cKillCount::cKill::Dti::~Dti,_ZN3app10cKillCount5cKill3DtiD1Ev
@@ -147,6 +153,7 @@ vaddr,name,mangled
 00448fd4,app::cUnitVisibility::~cUnitVisibility,_ZN3app15cUnitVisibilityD0Ev
 0044df38,app::cArrangeInfoMajini::cArrangeInfoMajini,_ZN3app18cArrangeInfoMajiniC1Ev
 0044e658,app::rArrange::ArrangeList::ArrangeList,_ZN3app8rArrange11ArrangeListC1Ev
+00452184,app::FUN_00452184,_ZN3app12FUN_00452184Eh
 00455380,app::Unk00455380::Unk00455380,_ZN3app11Unk00455380C1Ev
 0045b2c4,app::cEventCollision::vf10,_ZN3app15cEventCollision4vf10EP14MtPropertyList
 0045b744,app::cEventCollision::FUN_0045b744,_ZN3app15cEventCollision12FUN_0045b744Ev
@@ -278,6 +285,12 @@ vaddr,name,mangled
 005c1644,mercs::cCameraControlInfo::cCameraControlInfo,_ZN5mercs18cCameraControlInfoC1Ev
 005c1688,mercs::cCameraControlInfo::~cCameraControlInfo,_ZN5mercs18cCameraControlInfoD0Ev
 005c16b0,mercs::cCameraControlInfo::~cCameraControlInfo,_ZN5mercs18cCameraControlInfoD1Ev
+005c76c8,mercs::rEffectParamList::EffectParam::vf10,_ZN5mercs16rEffectParamList11EffectParam4vf10EP14MtPropertyList
+005c7ae4,mercs::rEffectParamList::EffectParam::FUN_005c7ae4,_ZN5mercs16rEffectParamList11EffectParam12FUN_005c7ae4Ev
+005c7ae8,mercs::rEffectParamList::EffectParam::FUN_005c7ae8,_ZN5mercs16rEffectParamList11EffectParam12FUN_005c7ae8EPKc
+005c7af0,mercs::rEffectParamList::EffectParam::EffectParam,_ZN5mercs16rEffectParamList11EffectParamC1Ev
+005c7b80,mercs::rEffectParamList::EffectParam::~EffectParam,_ZN5mercs16rEffectParamList11EffectParamD0Ev
+005c7f68,mercs::rEffectParamList::vf10,_ZN5mercs16rEffectParamList4vf10EP14MtPropertyList
 005c8ae8,mercs::cKillCount::cKill::Dti::~Dti,_ZN5mercs10cKillCount5cKill3DtiD1Ev
 005c8aec,mercs::cKillCount::cKill::~cKill,_ZN5mercs10cKillCount5cKillD0Ev
 005c8c60,mercs::cKillCount::cCount::vf18,_ZN5mercs10cKillCount6cCount4vf18Ev
@@ -293,6 +306,7 @@ vaddr,name,mangled
 005ca194,mercs::cUnitVisibility::vf10,_ZN5mercs15cUnitVisibility4vf10EP14MtPropertyList
 005ca604,mercs::cUnitVisibility::vf18,_ZN5mercs15cUnitVisibility4vf18Ev
 005ca6b0,mercs::cUnitVisibility::~cUnitVisibility,_ZN5mercs15cUnitVisibilityD0Ev
+005d9b60,mercs::FUN_005d9b60,_ZN5mercs12FUN_005d9b60Eh
 005e535c,mercs::Unk005e535c::Unk005e535c,_ZN5mercs11Unk005e535cC1Ev
 005eb230,mercs::cEventCollision::vf10,_ZN5mercs15cEventCollision4vf10EP14MtPropertyList
 005eb6b0,mercs::cEventCollision::FUN_005eb6b0,_ZN5mercs15cEventCollision12FUN_005eb6b0Ev
@@ -441,6 +455,9 @@ vaddr,name,mangled
 006ec570,app::cScopeCamera::Dti::newInstance,_ZNK3app12cScopeCamera3Dti11newInstanceEv
 006ec8c8,app::cCameraControlInfo::Dti::newInstance,_ZNK3app18cCameraControlInfo3Dti11newInstanceEv
 006ec940,app::cCameraControlInfo::getDTI,_ZNK3app18cCameraControlInfo6getDTIEv
+006ecd48,app::rEffectParamList::EffectParam::FUN_006ecd48,_ZNK3app16rEffectParamList11EffectParam12FUN_006ecd48Ev
+006ecd54,app::rEffectParamList::EffectParam::Dti::newInstance,_ZNK3app16rEffectParamList11EffectParam3Dti11newInstanceEv
+006ecd94,app::rEffectParamList::EffectParam::getDTI,_ZNK3app16rEffectParamList11EffectParam6getDTIEv
 006ecf18,app::cKillCount::cKill::Dti::newInstance,_ZNK3app10cKillCount5cKill3Dti11newInstanceEv
 006ecf78,app::cKillCount::cKill::getDTI,_ZNK3app10cKillCount5cKill6getDTIEv
 006ecf84,app::cKillCount::cCount::FUN_006ecf84,_ZNK3app10cKillCount6cCount12FUN_006ecf84Ev
@@ -516,6 +533,9 @@ vaddr,name,mangled
 00711fb0,mercs::cFreeCamera::getDTI,_ZNK5mercs11cFreeCamera6getDTIEv
 00712754,mercs::cCameraControlInfo::Dti::newInstance,_ZNK5mercs18cCameraControlInfo3Dti11newInstanceEv
 007127cc,mercs::cCameraControlInfo::getDTI,_ZNK5mercs18cCameraControlInfo6getDTIEv
+00712c04,mercs::rEffectParamList::EffectParam::FUN_00712c04,_ZNK5mercs16rEffectParamList11EffectParam12FUN_00712c04Ev
+00712c10,mercs::rEffectParamList::EffectParam::Dti::newInstance,_ZNK5mercs16rEffectParamList11EffectParam3Dti11newInstanceEv
+00712c50,mercs::rEffectParamList::EffectParam::getDTI,_ZNK5mercs16rEffectParamList11EffectParam6getDTIEv
 00712da4,mercs::cKillCount::cKill::Dti::newInstance,_ZNK5mercs10cKillCount5cKill3Dti11newInstanceEv
 00712e04,mercs::cKillCount::cKill::getDTI,_ZNK5mercs10cKillCount5cKill6getDTIEv
 00712e10,mercs::cKillCount::cCount::FUN_00712e10,_ZNK5mercs10cKillCount6cCount12FUN_00712e10Ev
@@ -615,6 +635,7 @@ vaddr,name,mangled
 00801030,__aeabi_f2lz,__aeabi_f2lz
 00804444,cSystem::cSystem,_ZN7cSystemC2Ev
 00804498,cSystem::~cSystem,_ZN7cSystemD2Ev
+00804508,FUN_00804508,_Z12FUN_00804508Pi
 008048e0,MtDTI::getAllocator,_ZNK5MtDTI12getAllocatorEv
 0080723c,FUN_0080723c,_Z12FUN_0080723cPj6Handle
 008073fc,strcpy,strcpy
