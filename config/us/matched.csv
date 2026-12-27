@@ -1146,6 +1146,10 @@ address,name,unit
 004ec5e0,_ZN5mercs10rItemParam9ItemParam4vf10EP14MtPropertyList,src/game/rItemParam
 004ec8d0,_ZN5mercs10rItemParam9ItemParamC1Ev,src/game/rItemParam
 004ec974,_ZN5mercs10rItemParam9ItemParamD0Ev,src/game/rItemParam
+004f4448,_ZN5mercs11cMerceState4vf24Ev,src/game/cMerceState
+004f444c,_ZN5mercs11cMerceState4vf28Ev,src/game/cMerceState
+004f4450,_ZN5mercs11cMerceState4vf20Ev,src/game/cMerceState
+004f4454,_ZN5mercs11cMerceState4vf1CEv,src/game/cMerceState
 004f4458,_ZN5mercs11rEnemyParam4vf10EP14MtPropertyList,src/game/rEnemyParam
 004f461c,_ZN5mercs11rEnemyParam5MyDTID1Ev,src/game/rEnemyParam
 004f4620,_ZN5mercs11rEnemyParam6cParam4vf10EP14MtPropertyList,src/game/rEnemyParam

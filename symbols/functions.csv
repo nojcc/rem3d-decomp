@@ -1409,6 +1409,10 @@ vaddr,name,mangled
 004ed208,mercs::uMerceEnemy::FUN_004ed208,_ZN5mercs11uMerceEnemy12FUN_004ed208Ef
 004f435c,mercs::cMerceState::vf18,_ZN5mercs11cMerceState4vf18EPNS_10uCharaBaseEjPKv
 004f4438,mercs::cMerceState::vf2C,_ZN5mercs11cMerceState4vf2CEPNS_10uCharaBaseE
+004f4448,mercs::cMerceState::vf24,_ZN5mercs11cMerceState4vf24Ev
+004f444c,mercs::cMerceState::vf28,_ZN5mercs11cMerceState4vf28Ev
+004f4450,mercs::cMerceState::vf20,_ZN5mercs11cMerceState4vf20Ev
+004f4454,mercs::cMerceState::vf1C,_ZN5mercs11cMerceState4vf1CEv
 004f4458,mercs::rEnemyParam::vf10,_ZN5mercs11rEnemyParam4vf10EP14MtPropertyList
 004f461c,mercs::rEnemyParam::MyDTI::~MyDTI,_ZN5mercs11rEnemyParam5MyDTID1Ev
 004f4620,mercs::rEnemyParam::cParam::vf10,_ZN5mercs11rEnemyParam6cParam4vf10EP14MtPropertyList
