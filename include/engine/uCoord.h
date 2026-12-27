@@ -9,6 +9,11 @@
 class uCoord : public cUnit {
     MT_CLASS(uCoord)
 
+    virtual void vf40();
+    virtual void vf44();
+    virtual void vf48();
+    virtual void vf4C();
+
     char unk30[0x10];
     MtVector3 mPos;
     MtQuaternion mQuat;

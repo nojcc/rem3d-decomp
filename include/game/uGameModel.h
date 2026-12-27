@@ -7,6 +7,13 @@ namespace mercs {
 
 class uGameModel : public uModel {
     MT_CLASS(uGameModel)
+
+    virtual void vf6C() {
+    } // removed from every vtable in the image
+    virtual void vf70();
+    virtual void vf74();
+    virtual void vf78();
+    virtual void vf7C();
 };
 
 } // namespace mercs

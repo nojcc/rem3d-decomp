@@ -8,6 +8,34 @@ namespace mercs {
 class uMerceEnemy : public uEnemyBase {
     MT_CLASS(uMerceEnemy)
 
+    virtual void vfC0();
+    virtual void vfC4() {
+    } // empty here; uMajini's vtable has a function
+    virtual void vfC8();
+    virtual void vfCC() {
+    } // removed from every vtable in the image
+    virtual void vfD0();
+    virtual void vfD4();
+    virtual void vfD8();
+    virtual void vfDC();
+    virtual void vfE0();
+    virtual void vfE4() {
+    } // removed from every vtable in the image
+    virtual void vfE8() {
+    } // removed from every vtable in the image
+    virtual void vfEC() {
+    } // removed from every vtable in the image
+    virtual void vfF0() {
+    } // removed from every vtable in the image
+    virtual void vfF4();
+    virtual void vfF8();
+    virtual void vfFC();
+    virtual void vf100();
+    virtual void vf104();
+    virtual void vf108();
+    virtual void vf10C();
+    virtual void vf110();
+
     void FUN_004f7e14(s8 layer, u16 no, f32 interp, f32 speed, f32 frame, u32 attr); // probably sets a motion
     void setUnk1124(f32 direction) {
         unk1124 = direction;

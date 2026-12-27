@@ -134,6 +134,11 @@ class uModel : public uBaseModel {
         uModel* unk9C; // probably the model the joint belongs to
     };
 
+    virtual void vf60();
+    // Probably starts a motion.
+    virtual void vf64(u32 no, u32 mode, f32 interp, f32 frame, f32 speed);
+    virtual void vf68();
+
     char unk238[0x25c - 0x238];
     Joint* unk25C; // the joints
     char unk260[0xca0 - 0x260];
