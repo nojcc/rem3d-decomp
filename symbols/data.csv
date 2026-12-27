@@ -137,6 +137,7 @@ vaddr,name,unit
 0081798c,DAT_0081798c,
 008181cc,.constdata,src/engine/MtAllocator
 0081829c,DAT_0081829c,
+0083866c,.constdata,src/engine/MtGeomConvex
 008386e8,.constdata,src/engine/uMovie
 00838b28,.constdata,src/engine/cAIFSM
 00838d7c,.constdata,src/engine/cAIUserProcessContainer
@@ -173,6 +174,8 @@ vaddr,name,unit
 0083ef84,.constdata,src/engine/nHIDCameraParam
 0083f01c,.constdata,src/engine/nYuv
 0083f04c,.constdata,src/engine/nYuvEncodeParam
+0083f418,.constdata,src/engine/MtGeomRay
+0083f468,.constdata,src/engine/MtGeomTriangle
 0083f714,.constdata,src/engine/MtNetObject
 0083f748,.constdata,src/engine/cAIPacket
 0083fa38,.constdata,src/engine/cGUIFontFilter
@@ -198,6 +201,8 @@ vaddr,name,unit
 0084a258,.constdata,src/demo/rEventCollision
 0084a3a0,.constdata,src/demo/rCollisionAdjust
 0084a5f0,.constdata,src/demo/rEffectParamList
+0084b060,.constdata,src/engine/MtGeomAABB4
+0084b0a0,.constdata,src/engine/MtGeomPlane
 0084b324,.constdata,src/engine/cPrimTagList
 0084b354,.constdata,src/engine/nDrawBuffer
 0084b390,.constdata,src/engine/Member
@@ -238,6 +243,7 @@ vaddr,name,unit
 00857380,unk__length_code,
 0085756c,extra_blbits,src/zlib/1.2.3/trees
 008575b8,unk_z_errmsg,
+0085859c,_ZTV10MtGeomRayY,
 008586e0,_ZTV10cAIFSMData,
 00858700,_ZTV10cAIFSMLink,
 00858724,_ZTV10cAIFSMNode,
@@ -249,6 +255,8 @@ vaddr,name,unit
 00858b40,_ZTV10uBaseModel,
 00858ba8,_ZTV10uCnsMatrix,
 00858e08,_ZTV11MtAllocator,
+00858e44,_ZTV11MtGeomAABB4,
+00858f0c,_ZTV11MtGeomPlane,
 00859050,_ZTV11MtNetObject,
 00859114,_ZTV11cAIQuadTree,
 00859138,_ZTV11cAIResource,
@@ -265,6 +273,7 @@ vaddr,name,unit
 00859810,_ZTV11uGsParticle,
 008598f8,_ZTV11uSpotShadow,
 00859a34,_ZTV12MtFileStream,
+00859a94,_ZTV12MtGeomConvex,
 00859ef0,_ZTV12cGUIInstNull,
 00859f48,_ZTV12cGUIInstRoot,
 00859fa0,_ZTV12cGUIInstText,
@@ -273,6 +282,7 @@ vaddr,name,unit
 0085a0a0,_ZTV12cPrimTagList,
 0085a1f0,_ZTV12sLtPrimitive,
 0085a38c,_ZTV12uPointShadow,
+0085a550,_ZTV13MtGeomPlaneXZ,
 0085a6a8,_ZTV13MtPerformance,
 0085a6c8,_ZTV13cAIFSMCluster,
 0085a6f0,_ZTV13cAIPacketList,
@@ -280,6 +290,7 @@ vaddr,name,unit
 0085ab6c,_ZTV13uGUIScheduler,
 0085ac24,_ZTV13uGUISubtitles,
 0085acdc,_ZTV13uMotionCamera,
+0085afa8,_ZTV14MtGeomTriangle,
 0085b090,_ZTV14MtMemoryStream,
 0085b0f0,_ZTV14MtPropertyList,
 0085b110,_ZTV14cAIPacketQueue,
@@ -341,6 +352,7 @@ vaddr,name,unit
 0085ee6c,_ZTV8cAIAStar,
 0085eeb0,_ZTV8cAIGraph,
 0085eed4,_ZTV8cPrimObj,
+0085f228,_ZTV9MtGeomRay,
 0085f334,_ZTV9cAIObject,
 0085f354,_ZTV9cAIPacket,
 0085f374,_ZTV9cGUIObj2D,
@@ -792,6 +804,7 @@ vaddr,name,unit
 008b6490,DAT_008b6490,
 008b6494,DAT_008b6494,
 008b6568,DAT_008b6568,
+008b6584,DAT_008b6584,
 008b6588,DAT_008b6588,
 008be710,DAT_008be710,
 008be728,DAT_008be728,
@@ -1011,6 +1024,7 @@ vaddr,name,unit
 008e4bc8,_ZN16MtBlockAllocator3DTIE,
 008e4bec,_ZN18MtVirtualAllocator3DTIE,
 008e4cc4,_ZN7MtArray3DTIE,
+008e596c,_ZN12MtGeomConvex3DTIE,
 008e5990,DAT_008e5990,
 008ed9b0,DAT_008ed9b0,
 008eda00,DAT_008eda00,
@@ -1159,6 +1173,9 @@ vaddr,name,unit
 00915c0c,_ZN4nYuv11EncodeParam3DTIE,
 00916130,_ZN15MtCollisionUtil6MtList3DTIE,
 00916178,DAT_00916178,
+00916254,_ZN9MtGeomRay3DTIE,
+00916278,_ZN10MtGeomRayY3DTIE,
+0091629c,_ZN14MtGeomTriangle3DTIE,
 00916584,_ZN11MtNetObject3DTIE,
 009165a8,_ZN20MtPerformanceCounter3DTIE,
 009165cc,_ZN13MtPerformance3DTIE,
@@ -1233,6 +1250,9 @@ vaddr,name,unit
 0091f8c0,_ZN3app11cGameRecord3DTIE,
 0091f8e4,_ZN3app11cUserRecord3DTIE,
 0091f908,_ZN3app7sRecord3DTIE,
+0091fab8,_ZN11MtGeomAABB43DTIE,
+0091fb00,_ZN11MtGeomPlane3DTIE,
+0091fb24,_ZN13MtGeomPlaneXZ3DTIE,
 00923500,_ZN12cPrimTagList3DTIE,
 0092356c,_ZN5nDraw6Buffer3DTIE,
 00923590,_ZN5nDraw9DMABuffer3DTIE,

@@ -69,6 +69,10 @@ struct __attribute__((aligned(8))) MtVector3 {
         pad = 0.0f;
         return *this;
     }
+    // The i-th of x, y, z and the padding.
+    f32& operator[](u32 i) {
+        return (&x)[i];
+    }
     MtVector3 operator-(const MtVector3& v) const {
         return MtVector3(x - v.x, y - v.y, z - v.z);
     }

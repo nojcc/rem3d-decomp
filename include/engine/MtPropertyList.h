@@ -17,6 +17,11 @@
 #include "engine/MtVector.h"
 
 class cResource;
+struct MtAABB4;
+struct MtPlane;
+struct MtPlaneXZ;
+struct MtRay;
+struct MtTriangle;
 
 // One property of an object: either a member at mpData, or functions that read and write the value.
 class MtProperty {
@@ -54,14 +59,19 @@ class MtProperty {
         TYPE_FLOAT2 = 0x22,
         TYPE_FLOAT3 = 0x23,
         TYPE_EASE_CURVE = 0x28,
+        TYPE_RAY = 0x2b,
+        TYPE_PLANE = 0x2c,
         TYPE_SPHERE = 0x2d,
         TYPE_CAPSULE = 0x2e,
         TYPE_AABB = 0x2f,
         TYPE_OBB = 0x30,
         TYPE_CYLINDER = 0x31,
+        TYPE_TRIANGLE = 0x32,
         TYPE_RANGEF = 0x37,
         TYPE_HERMITE_CURVE = 0x39,
+        TYPE_AABB4 = 0x3d,
         TYPE_VECTOR2 = 0x40,
+        TYPE_PLANE_XZ = 0x45,
         TYPE_SEPARATOR = 0x46, // past the end of the table; a guess
         TYPE_RESOURCE = 0x80   // plus the kind of resource; a guess
     };
@@ -70,7 +80,8 @@ class MtProperty {
         ATTR_GROUP = 0x02,     // on the entries that open and close a group, and some members; a guess
         ATTR_BUTTON = 0x08,    // a guess
         ATTR_ARRAY = 0x20,     // a guess
-        ATTR_ACCESSOR = 0x80   // a guess
+        ATTR_ACCESSOR = 0x80,  // a guess
+        ATTR_2000 = 0x2000     // its meaning is unknown
     };
     typedef void (MtObject::*Func)();
     typedef void (MtObject::*Event32)(u32);
@@ -193,6 +204,14 @@ class MtProperty {
         : mName(name), mType(TYPE_EASE_CURVE), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
           mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
     }
+    MtProperty(MtObject* owner, const char* name, MtRay* data, u16 attr = 0, u32 count = 0)
+        : mName(name), mType(TYPE_RAY), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0), mSetCount(0),
+          mIndex(0), mpNext(0), mpPrev(0) {
+    }
+    MtProperty(MtObject* owner, const char* name, MtPlane* data, u16 attr = 0, u32 count = 0)
+        : mName(name), mType(TYPE_PLANE), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
+          mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
+    }
     MtProperty(MtObject* owner, const char* name, MtAABB* data, u16 attr = 0, u32 count = 0)
         : mName(name), mType(TYPE_AABB), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
           mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
@@ -215,6 +234,18 @@ class MtProperty {
     }
     MtProperty(MtObject* owner, const char* name, MtCylinder* data, u16 attr = 0, u32 count = 0)
         : mName(name), mType(TYPE_CYLINDER), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
+          mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
+    }
+    MtProperty(MtObject* owner, const char* name, MtTriangle* data, u16 attr = 0, u32 count = 0)
+        : mName(name), mType(TYPE_TRIANGLE), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
+          mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
+    }
+    MtProperty(MtObject* owner, const char* name, MtAABB4* data, u16 attr = 0, u32 count = 0)
+        : mName(name), mType(TYPE_AABB4), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
+          mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
+    }
+    MtProperty(MtObject* owner, const char* name, MtPlaneXZ* data, u16 attr = 0, u32 count = 0)
+        : mName(name), mType(TYPE_PLANE_XZ), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
           mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
     }
     // The start or end of a group.
