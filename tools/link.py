@@ -141,6 +141,7 @@ def difference(built, original, address, size, base):
 def check(layout, original):
     """Every piece's bytes are the original's, and the image's hash is the version's."""
     project = layout.project
+    layout.check_elsewhere(original)
     built = (project.build / "code.bin").read_bytes()
     bad = []
     for s in layout.pieces():

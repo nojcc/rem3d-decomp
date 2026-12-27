@@ -8,6 +8,7 @@ nothing placed (an unused inline copy, say) is linked past the image, where it i
 import re
 import struct
 
+import elsewhere
 from armlink import R_ARM_CALL, R_ARM_PC24, leaf_instruction
 from elf import SHN_UNDEF, STT_FUNC, Elf
 from project import BuildError, owner
@@ -49,6 +50,7 @@ class Section:
         self.label = "%s(%s)" % (obj.unit.name, self.name)
         self.unit = obj.unit  # the unit the function is counted in, where there are several copies
         self.context = False
+        self.elsewhere = False  # the linked copy is another file's (elsewhere.py)
         self.leaf = None  # the instruction of a one-instruction function
         # String literals that data points at: the linker merges them with the program's others, one at a time.
         self.strings = header["flags"] & STRING_POOL == STRING_POOL
@@ -57,7 +59,7 @@ class Section:
 
     @property
     def placed(self):
-        return self.address is not None and not self.context
+        return self.address is not None and not self.context and not self.elsewhere
 
 
 def load_objects(all_units, names_of_plain):
@@ -261,6 +263,7 @@ class Layout:
                 place_vtable(s, names)
             else:
                 place_data(s, names, project)
+        self._mark_elsewhere()
         self.definitions = {}
         for obj in self.objects:
             for symbol, index in obj.defined.items():
@@ -274,6 +277,37 @@ class Layout:
             self._check_vtables(original)
         self._check_unused()
         self._check_overlaps()
+
+    def _mark_elsewhere(self):
+        """The functions that "elsewhere" names are not placed: references to them go to the original's code."""
+        listed = set(self.project.config.get("elsewhere", ()))
+        missing = listed - {s.label for s in self.sections if s.kind == "code"}
+        if missing:
+            raise BuildError("%s is listed as elsewhere but no file defines it" % ", ".join(sorted(missing)))
+        for s in self.sections:
+            if s.kind != "code" or s.label not in listed:
+                continue
+            if not s.comdat:
+                raise BuildError("%s is listed as elsewhere but is not an inline function" % s.label)
+            if s.address is None:
+                raise BuildError("%s is listed as elsewhere but has no address" % s.label)
+            s.elsewhere = True
+
+    def check_elsewhere(self, original):
+        """Every copy of a function that is not placed is the original's, but for where it finds its constants."""
+
+        def resolve(obj, symbol):
+            target = self.target(obj, symbol)
+            if target is not None:
+                return None if target.address is None else target.address + symbol["value"]
+            return self.names.lookup(symbol["name"], obj.unit.name)
+
+        for section in self.sections:
+            if not section.elsewhere:
+                continue
+            code_size = self.functions[section.address]["code"]
+            for copy in [section, *section.copies]:
+                elsewhere.check(section.label, copy, section.address, code_size, original, self.project, resolve)
 
     def _resolve(self):
         referenced = set()
@@ -368,6 +402,8 @@ class Layout:
     def _check_copies(self):
         """The copies the linker discards are the linked one, which is compared with the original."""
         for section in self.sections:
+            if section.elsewhere:  # each copy loads from its own file; each is compared with the original
+                continue
             for copy in section.copies:
                 if _contents(copy) != _contents(section):
                     raise BuildError(

@@ -8,8 +8,10 @@ import json
 import shutil
 import struct
 from pathlib import Path
+from types import SimpleNamespace
 
 import compiler
+import elsewhere
 import matched_kept
 import pytest
 import registrations
@@ -137,7 +139,9 @@ class Game:
         for folder in ("config/us", "symbols", "src/game", "include", "orig/us"):
             (root / folder).mkdir(parents=True)
         (root / "tools_cache").symlink_to((ROOT / "tools_cache").resolve())
-        shutil.copy(ROOT / "config" / "us" / "libraries.json", root / "config" / "us")
+        libraries = json.loads((ROOT / "config" / "us" / "libraries.json").read_text())
+        libraries.pop("elsewhere", None)  # the made-up game has none of these functions
+        (root / "config" / "us" / "libraries.json").write_text(json.dumps(libraries))
         (root / "include" / "types.h").write_text(HEADER)
         (root / "src" / "game" / "first.cpp").write_text(FIRST)
         (root / "src" / "game" / "second.cpp").write_text(SECOND)
@@ -435,6 +439,198 @@ def test_copies_differ(copies):
     copies.keep("game/aaa", "game/bbb")
     with pytest.raises(BuildError, match="%s differs between src/game/aaa and src/game/bbb" % GET):
         copies.unit()
+
+
+# A constructor that loads a null member pointer from its file's constants, and one global. The constructors' constants
+# are laid out in the order they are declared in, so a file that uses other ones too loads from another offset.
+TAGGED = """#ifndef READ
+#define READ gValue
+#define FLAG 2
+#define NULLS f(0)
+#endif
+struct Tagged {
+    void (Tagged::*f)();
+    const void* p;
+    int tag;
+    int read;
+    void method();
+    __declspec(noinline) Tagged(const char* q) : f(0), p(q), tag(FLAG), read(0) {
+    }
+    __declspec(noinline) Tagged(const short* q) : f(0), p(q), tag(FLAG), read(1) {
+    }
+    __declspec(noinline) Tagged(const int* q) : NULLS, p(q), tag(FLAG), read(READ) {
+#ifdef LONGER
+        gShared = tag;
+#endif
+    }
+};
+void take(const Tagged&);
+"""
+ORIGIN = """#include "types.h"
+#include "tagged.h"
+void origin(const char* c, const short* s, const int* i) {
+    take(Tagged(c));
+    take(Tagged(s));
+    take(Tagged(i));
+}
+"""
+USER = """#include "types.h"
+#include "tagged.h"
+void user(const char* c, const int* i) {
+    take(Tagged(c));
+    take(Tagged(i));
+}
+"""
+ELSEWHERE = "_ZN6TaggedC1EPKi"
+
+
+class Elsewhere:
+    """The made-up game with inline constructors that the original has from a file we do not build."""
+
+    def __init__(self, game, compile_module):
+        self.game, self.compile_module = game, compile_module
+        (game.root / "include" / "tagged.h").write_text(TAGGED)
+        origin, user = (game.root / "src" / "game" / name for name in ("origin.cpp", "user.cpp"))
+        origin.write_text(ORIGIN)
+        user.write_text(USER)
+        game.describe(
+            {
+                ELSEWHERE: 0x101000,
+                "_ZN6TaggedC1EPKc": 0x101100,
+                "_ZN6TaggedC1EPKs": 0x101200,
+                "_Z6originPKcPKsPKi": 0x101300,
+                "_Z4userPKcPKi": 0x101400,
+                "_Z4takeRK6Tagged": 0x101500,
+            }
+        )
+        with open(game.root / "symbols" / "data.csv", "a") as f:
+            f.write("00104200,.constdata,src/game/origin\n")
+        # The original takes the constructors and their table from origin.cpp, which is then taken away.
+        user.unlink()
+        built = game.make_original(compile_module)
+        game.set_original(built)
+        origin.unlink()
+        user.write_text(USER)
+        game.edit("symbols/data.csv", "00104200,.constdata,src/game/origin\n", "")
+        self.list(ELSEWHERE, "_ZN6TaggedC1EPKc")
+        self.original = game.run(compile_module, "--no-check").read_bytes()
+        game.set_original(self.original)
+
+    def list(self, *names):
+        path = self.game.root / "config" / "us" / "libraries.json"
+        config = json.loads(path.read_text())
+        config["elsewhere"] = list(names)
+        path.write_text(json.dumps(config))
+
+    def build(self):
+        return self.game.run(self.compile_module).read_bytes()
+
+
+@pytest.fixture
+def elsewhere_game(game, compile_module):
+    return Elsewhere(game, compile_module)
+
+
+@needs_compiler
+def test_elsewhere(elsewhere_game):
+    assert elsewhere_game.build() == elsewhere_game.original
+    report = json.loads((elsewhere_game.game.root / "build" / "us" / "report.json").read_text())
+    placed = {f["name"] for f in report["functions"]}
+    assert "_Z4userPKcPKi" in placed
+    assert ELSEWHERE not in placed
+    elsewhere_game.list()
+    with pytest.raises(BuildError, match="refers to .constdata, which has no address"):
+        elsewhere_game.build()
+
+
+@needs_compiler
+@pytest.mark.parametrize(
+    "defines, message",
+    [
+        ("#define READ gValue\n#define FLAG 4\n#define NULLS f(0)\n", "the original"),
+        ("#define READ gShared\n#define FLAG 2\n#define NULLS f(0)\n", "refers to gShared"),
+        ("#define READ gValue\n#define FLAG 2\n#define NULLS f(0)\n#define LONGER\n", "size"),
+        ("#define READ gValue\n#define FLAG 2\n#define NULLS f(&Tagged::method)\n", "loads an address|loads .* from"),
+    ],
+    ids=["changed-instruction", "wrong-reference", "changed-size", "wrong-constant"],
+)
+def test_elsewhere_rejected(elsewhere_game, defines, message):
+    elsewhere_game.game.edit("src/game/user.cpp", '#include "tagged.h"', defines + '#include "tagged.h"')
+    with pytest.raises(BuildError, match="(?s)" + message):
+        elsewhere_game.build()
+
+
+@needs_compiler
+def test_elsewhere_every_copy(elsewhere_game):
+    """A later file's copy, which the linker discards, is compared with the original too."""
+    root = elsewhere_game.game.root
+    source = USER.replace("user(", "second(")
+    defines = "#define READ gValue\n#define FLAG 4\n#define NULLS f(0)\n"
+    (root / "src" / "game" / "zzz.cpp").write_text(
+        source.replace('#include "tagged.h"', defines + '#include "tagged.h"')
+    )
+    with open(root / "symbols" / "functions.csv", "a") as f:
+        f.write("00101600,_Z6secondPKcPKi,\n")
+    with open(root / "config" / "us" / "functions.csv", "a") as f:
+        f.write("00101600,52,52,0,func\n")
+    with pytest.raises(BuildError, match="src/game/zzz"):
+        elsewhere_game.build()
+
+
+@needs_compiler
+def test_elsewhere_undefined(elsewhere_game):
+    elsewhere_game.list(ELSEWHERE, "_ZN6TaggedC1EPKc", "_ZN6TaggedC1EPKf")
+    with pytest.raises(BuildError, match="_ZN6TaggedC1EPKf is listed as elsewhere but no file defines it"):
+        elsewhere_game.build()
+
+
+def check_returning(*code):
+    """Run the check on hand-made code that begins with `ldr r0, [pc, #...]` of its file's constants."""
+    ldr = 0xE59F0000 | (4 * len(code) - 4)  # the word after the code holds the address
+    body = struct.pack("<%dI" % (len(code) + 2), ldr, *code, 0)
+    table = SimpleNamespace(name=".constdata", size=8, index=2)
+    symbol = {"shndx": 2, "bind": 0, "value": 0, "name": ".constdata"}
+    obj = SimpleNamespace(
+        elf=SimpleNamespace(data=lambda index: body if index == 1 else bytes(8)),
+        relocations={1: [(len(body) - 4, elsewhere.R_ARM_ABS32, 0)]},
+        symbols=[symbol],
+        all={2: table},
+        unit=SimpleNamespace(name="made-up"),
+    )
+    table.obj = obj
+    original = bytearray(0x2000)
+    original[: len(body)] = body[:-4] + struct.pack("<I", 0x101000)
+    project = SimpleNamespace(base=0x100000, segments={".rodata": (0x101000, 0x102000)})
+    copy = SimpleNamespace(obj=obj, index=1)
+    elsewhere.check("made-up", copy, 0x100000, len(body) - 4, bytes(original), project, lambda *a: None)
+
+
+BX_LR, LOAD_R0 = 0xE12FFF1E, 0xE5900000  # bx lr; ldr r0, [r0]
+
+
+@pytest.mark.parametrize(
+    "code",
+    [(BX_LR,), (0xE8BD8010,), (0xE8BD8000 | 0x400E,), (0xE1A0F00E,), (0xE49DF004,)],
+    ids=["bx-lr", "pop", "pop-other-registers", "mov-pc-lr", "ldr-pc"],
+)
+def test_elsewhere_returned_address(code):
+    with pytest.raises(BuildError, match="returns the address"):
+        check_returning(*code)
+    check_returning(LOAD_R0, *code)  # r0 holds what was loaded by then
+
+
+def test_elsewhere_restored_register():
+    check_returning(0xE8BD8001)  # pop {r0, pc}
+
+
+@needs_compiler
+def test_elsewhere_inline_only(game, compile_module):
+    path = game.root / "config" / "us" / "libraries.json"
+    config = json.loads(path.read_text())
+    config["elsewhere"] = ["_Z6calleri"]
+    path.write_text(json.dumps(config))
+    with pytest.raises(BuildError, match="_Z6calleri is listed as elsewhere but is not an inline function"):
+        game.run(compile_module)
 
 
 @needs_compiler

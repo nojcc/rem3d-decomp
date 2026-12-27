@@ -47,6 +47,23 @@ checked against the address of the function the compiled vtable has there, when 
 
 Code under `#ifdef NON_MATCHING` is compiled with its file but never placed or counted.
 
+## Functions linked from another file
+
+The original linker kept one copy of an inline function. If that copy came from a file that is not built from source
+yet, it loads from that file's constant table, while the copy we compile loads from ours. Such a function is named,
+by its symbol, in the `elsewhere` list of `config/us/libraries.json`, and has its address in
+`symbols/functions.csv`. Calls then go to the original's code. It is neither written nor counted as matched.
+
+Every copy we compile is still compared with the original, and must have its size and its words. The only
+differences allowed are the word that holds the address of the file's own constants, and the offset of an `ldr` or
+`ldrd` from that address, where the bytes loaded are the original's. The address may be used for nothing else, and
+calls and other references must lead where the original's do. A function that returns the address is refused
+however it returns. The list takes inline functions that some file defines. A copy for which
+the compiler chose other instructions, say because its table is too far for the offset, fails the build.
+
+When the file that the original copy came from is built, remove the name: the function is then placed and counted as
+any other.
+
 ## Linker
 
 GNU ld links the objects. Two things the original linker did are applied afterwards (`tools/armlink.py`):
