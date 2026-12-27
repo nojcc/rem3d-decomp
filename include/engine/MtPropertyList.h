@@ -77,11 +77,12 @@ class MtProperty {
         : mName(name), mType(type), mAttr(attr | ATTR_GROUP), mpOwner(owner), mpData(0), mSet(0), mSetCount(0),
           mIndex(0), mpNext(0), mpPrev(0) {
     }
-    // The start or end of a group, and a float, naming the owner first. These two are not inline.
+    // The start or end of a group, a float and an integer, naming the owner first. These are not inline.
     MtProperty(MtObject* owner, const char* name, Type type, u16 attr = 0);
     MtProperty(MtObject* owner, const char* name, f32* data, u16 attr = 0, u32 count = 0);
     // A resource of the named class. Not inline.
     MtProperty(MtObject* owner, const char* name, const char* typeName, void* data, u16 attr, u32 count);
+    MtProperty(MtObject* owner, const char* name, s32* data, u16 attr = 0, u32 count = 0);
     // A value behind a getter and a setter.
     template <class Get, class Set>
     MtProperty(const char* name, Type type, MtObject* owner, Get get, Set set, u16 attr = 0, Func getCount = 0,

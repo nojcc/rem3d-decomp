@@ -59,6 +59,12 @@ vaddr,name,mangled
 00437488,app::cFreeCamera::vf1C,_ZN3app11cFreeCamera4vf1CEv
 00437498,app::cFreeCamera::cFreeCamera,_ZN3app11cFreeCameraC1EPNS_13uCameraManageE
 004374fc,app::cFreeCamera::~cFreeCamera,_ZN3app11cFreeCameraD0Ev
+004405d8,app::cCameraControlInfo::FUN_004405d8,_ZN3app18cCameraControlInfo12FUN_004405d8Ev
+004405dc,app::cCameraControlInfo::cCameraControlInfo,_ZN3app18cCameraControlInfoC1ERKS0_
+0044063c,app::cCameraControlInfo::cCameraControlInfo,_ZN3app18cCameraControlInfoC1Eiiiiiiiiif
+00440688,app::cCameraControlInfo::cCameraControlInfo,_ZN3app18cCameraControlInfoC1Ev
+004406cc,app::cCameraControlInfo::~cCameraControlInfo,_ZN3app18cCameraControlInfoD0Ev
+004406f4,app::cCameraControlInfo::~cCameraControlInfo,_ZN3app18cCameraControlInfoD1Ev
 0044df38,app::cArrangeInfoMajini::cArrangeInfoMajini,_ZN3app18cArrangeInfoMajiniC1Ev
 0044e658,app::rArrange::ArrangeList::ArrangeList,_ZN3app8rArrange11ArrangeListC1Ev
 00455380,app::Unk00455380::Unk00455380,_ZN3app11Unk00455380C1Ev
@@ -164,6 +170,12 @@ vaddr,name,mangled
 005b7740,mercs::cFreeCamera::vf1C,_ZN5mercs11cFreeCamera4vf1CEv
 005b7750,mercs::cFreeCamera::cFreeCamera,_ZN5mercs11cFreeCameraC1EPNS_13uCameraManageE
 005b77b4,mercs::cFreeCamera::~cFreeCamera,_ZN5mercs11cFreeCameraD0Ev
+005c1594,mercs::cCameraControlInfo::FUN_005c1594,_ZN5mercs18cCameraControlInfo12FUN_005c1594Ev
+005c1598,mercs::cCameraControlInfo::cCameraControlInfo,_ZN5mercs18cCameraControlInfoC1ERKS0_
+005c15f8,mercs::cCameraControlInfo::cCameraControlInfo,_ZN5mercs18cCameraControlInfoC1Eiiiiiiiiif
+005c1644,mercs::cCameraControlInfo::cCameraControlInfo,_ZN5mercs18cCameraControlInfoC1Ev
+005c1688,mercs::cCameraControlInfo::~cCameraControlInfo,_ZN5mercs18cCameraControlInfoD0Ev
+005c16b0,mercs::cCameraControlInfo::~cCameraControlInfo,_ZN5mercs18cCameraControlInfoD1Ev
 005e535c,mercs::Unk005e535c::Unk005e535c,_ZN5mercs11Unk005e535cC1Ev
 005eb230,mercs::cEventCollision::vf10,_ZN5mercs15cEventCollision4vf10EP14MtPropertyList
 005eb6b0,mercs::cEventCollision::FUN_005eb6b0,_ZN5mercs15cEventCollision12FUN_005eb6b0Ev
@@ -239,6 +251,8 @@ vaddr,name,mangled
 006ec22c,app::cFreeCamera::Dti::newInstance,_ZNK3app11cFreeCamera3Dti11newInstanceEv
 006ec284,app::cFreeCamera::getDTI,_ZNK3app11cFreeCamera6getDTIEv
 006ec570,app::cScopeCamera::Dti::newInstance,_ZNK3app12cScopeCamera3Dti11newInstanceEv
+006ec8c8,app::cCameraControlInfo::Dti::newInstance,_ZNK3app18cCameraControlInfo3Dti11newInstanceEv
+006ec940,app::cCameraControlInfo::getDTI,_ZNK3app18cCameraControlInfo6getDTIEv
 006edb9c,app::cArrangeInfoMajini::Dti::newInstance,_ZNK3app18cArrangeInfoMajini3Dti11newInstanceEv
 006edbe8,app::rArrange::ArrangeList::Dti::newInstance,_ZNK3app8rArrange11ArrangeList3Dti11newInstanceEv
 006eeaa8,app::cEventCollision::FUN_006eeaa8,_ZNK3app15cEventCollision12FUN_006eeaa8Ev
@@ -291,6 +305,8 @@ vaddr,name,mangled
 00711f38,mercs::cCameraBase::getDTI,_ZNK5mercs11cCameraBase6getDTIEv
 00711f58,mercs::cFreeCamera::Dti::newInstance,_ZNK5mercs11cFreeCamera3Dti11newInstanceEv
 00711fb0,mercs::cFreeCamera::getDTI,_ZNK5mercs11cFreeCamera6getDTIEv
+00712754,mercs::cCameraControlInfo::Dti::newInstance,_ZNK5mercs18cCameraControlInfo3Dti11newInstanceEv
+007127cc,mercs::cCameraControlInfo::getDTI,_ZNK5mercs18cCameraControlInfo6getDTIEv
 007140a8,mercs::rStartPosition::Dti::newInstance,_ZNK5mercs14rStartPosition3Dti11newInstanceEv
 00715770,mercs::cEventCollision::FUN_00715770,_ZNK5mercs15cEventCollision12FUN_00715770Ev
 00715780,mercs::cEventCollision::FUN_00715780,_ZNK5mercs15cEventCollision12FUN_00715780Ei
