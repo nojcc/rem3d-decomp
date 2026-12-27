@@ -314,6 +314,10 @@ class Grid : public MtObject {
     Grid();
     virtual ~Grid();
     Grid& operator=(const Grid& other);
+    // Probably empties every cell.
+    void FUN_00606a2c();
+    // Probably the cell over the position, or null when the grid does not cover it.
+    const Cell* FUN_007182fc(const MtVector3& pos) const;
     virtual void vf10(MtPropertyList* list); // not written yet
 
     u32 getCellNum() const {

@@ -1661,6 +1661,7 @@ vaddr,name,mangled
 0060695c,nZone::ShapeInfoCylinder::ShapeInfoCylinder,_ZN5nZone17ShapeInfoCylinderC1Ev
 006069cc,nZone::ShapeInfoCylinder::~ShapeInfoCylinder,_ZN5nZone17ShapeInfoCylinderD0Ev
 006069f4,nZone::ShapeInfoCylinder::operator new,_ZN5nZone17ShapeInfoCylindernwEjj
+00606a2c,nZone::Grid::FUN_00606a2c,_ZN5nZone4Grid12FUN_00606a2cEv
 00606a8c,nZone::Grid::vf10,_ZN5nZone4Grid4vf10EP14MtPropertyList
 00606b88,nZone::Grid::Cell::setLayoutIDList,_ZN5nZone4Grid4Cell15setLayoutIDListEij
 00606b94,nZone::Grid::Cell::vf10,_ZN5nZone4Grid4Cell4vf10EP14MtPropertyList
@@ -2784,6 +2785,7 @@ vaddr,name,mangled
 00718244,nZone::ShapeInfoCylinder::MyDTI::newInstance,_ZNK5nZone17ShapeInfoCylinder5MyDTI11newInstanceEv
 007182e8,nZone::ShapeInfoCylinder::vf24,_ZNK5nZone17ShapeInfoCylinder4vf24ERK9MtVector3
 007182f0,nZone::ShapeInfoCylinder::getDTI,_ZNK5nZone17ShapeInfoCylinder6getDTIEv
+007182fc,nZone::Grid::FUN_007182fc,_ZNK5nZone4Grid12FUN_007182fcERK9MtVector3
 007183c0,nZone::Grid::Cell::getLayoutIDList,_ZNK5nZone4Grid4Cell15getLayoutIDListEj
 007183cc,nZone::Grid::Cell::getLayoutIDListNum,_ZNK5nZone4Grid4Cell18getLayoutIDListNumEv
 007183d4,nZone::Grid::Cell::MyDTI::newInstance,_ZNK5nZone4Grid4Cell5MyDTI11newInstanceEv

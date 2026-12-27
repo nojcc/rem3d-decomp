@@ -1363,6 +1363,7 @@ address,name,unit
 0060695c,_ZN5nZone17ShapeInfoCylinderC1Ev,src/engine/nZone
 006069cc,_ZN5nZone17ShapeInfoCylinderD0Ev,src/engine/nZone
 006069f4,_ZN5nZone17ShapeInfoCylindernwEjj,src/engine/nZone
+00606a2c,_ZN5nZone4Grid12FUN_00606a2cEv,src/engine/nZone
 00606b88,_ZN5nZone4Grid4Cell15setLayoutIDListEij,src/engine/nZone
 00606c38,_ZN5nZone4Grid4Cell18setLayoutIDListNumEj,src/engine/nZone
 00606cb8,_ZN5nZone4Grid4Cell5MyDTID1Ev,src/engine/nZone
@@ -2376,6 +2377,7 @@ address,name,unit
 0071823c,_ZNK5nZone17ShapeInfoCylinder4vf20Ev,src/engine/nZone
 007182e8,_ZNK5nZone17ShapeInfoCylinder4vf24ERK9MtVector3,src/engine/nZone
 007182f0,_ZNK5nZone17ShapeInfoCylinder6getDTIEv,src/engine/nZone
+007182fc,_ZNK5nZone4Grid12FUN_007182fcERK9MtVector3,src/engine/nZone
 007183c0,_ZNK5nZone4Grid4Cell15getLayoutIDListEj,src/engine/nZone
 007183cc,_ZNK5nZone4Grid4Cell18getLayoutIDListNumEv,src/engine/nZone
 007183d4,_ZNK5nZone4Grid4Cell5MyDTI11newInstanceEv,src/engine/nZone

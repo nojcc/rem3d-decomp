@@ -864,6 +864,35 @@ Grid& Grid::operator=(const Grid& other) {
     return *this;
 }
 
+void Grid::FUN_00606a2c() {
+    for (u32 i = 0, num = getCellNum(); i < num; ++i) {
+        mCell[i].clear();
+    }
+}
+
+const Grid::Cell* Grid::FUN_007182fc(const MtVector3& pos) const {
+    if (!(mMinGridPos.x < pos.x && mMinGridPos.z < pos.z && mMaxGridPos.x > pos.x && mMaxGridPos.z > pos.z)) {
+        return 0;
+    }
+    f32 width = (mMaxGridPos.x - mMinGridPos.x) * (1.0f / 32.0f);
+    if (!(width > 0.0f)) {
+        return 0;
+    }
+    s32 x = 31 - static_cast<s32>((mMaxGridPos.x - pos.x) / width);
+    if (x < 0) {
+        return 0;
+    }
+    f32 depth = (mMaxGridPos.z - mMinGridPos.z) * (1.0f / 32.0f);
+    if (!(depth > 0.0f)) {
+        return 0;
+    }
+    s32 z = 31 - static_cast<s32>((mMaxGridPos.z - pos.z) / depth);
+    if (z < 0) {
+        return 0;
+    }
+    return &mCell[z * 32 + x];
+}
+
 // Not listed in the symbols yet.
 MT_NEW_INSTANCE(Grid)
 
