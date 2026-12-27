@@ -9,7 +9,8 @@ class MtGeomCapsule : public MtGeomConvex {
 
     MtGeomCapsule() : MtGeomConvex(6) {
     }
-    virtual ~MtGeomCapsule();
+    virtual ~MtGeomCapsule() {
+    }
     virtual void vf10(MtPropertyList* list);
     virtual void vf18(Unk002223f4& source);
     virtual void vf20(MtAABB* box) const;

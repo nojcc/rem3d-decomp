@@ -35,9 +35,6 @@ static inline MtVector3& operator+=(MtVector3& v, f32 amount) {
 
 MT_NEW_INSTANCE(MtGeomCapsule)
 
-MtGeomCapsule::~MtGeomCapsule() {
-}
-
 void MtGeomCapsule::vf10(MtPropertyList* list) {
     MtGeomConvex::vf10(list);
     list->FUN_002234b8(MtProperty(this, "Single Param", MtProperty::TYPE_PAGE_BEGIN));

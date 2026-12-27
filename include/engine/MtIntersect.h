@@ -17,7 +17,7 @@ struct MtRayY;
 struct MtTriangle;
 
 // The tests of one shape against another. No function without a class lies where these do in the link order, so a
-// class holds them; its name is not known.
+// class holds them: the order shows they are members and not free functions. The class's name is ours.
 class Unk001a0bcc {
   public:
     // The triangle's tests against a box and another triangle.
