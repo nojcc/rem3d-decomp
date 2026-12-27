@@ -59,6 +59,8 @@ class MtArray : public MtObject {
         mpArray = array;
         unk08 = num;
     }
+    // Puts element at the end, as push does, out of line.
+    void FUN_0064d7a4(MtObject* element);
     // Takes out the element at index, deleting it if the array owns its elements.
     void FUN_0064dab0(s32 index);
     // Takes out the element at index as FUN_0064dab0 does, inline.

@@ -185,6 +185,7 @@ inline MtFloat3::MtFloat3(const MtVector3& v) {
 extern const MtVector3 DAT_008edab0; // zero
 extern const MtVector3 DAT_008edac0;
 extern const MtVector4 DAT_008eda00; // zero
+extern const MtAABB DAT_00916648;    // Probably the box that holds nothing
 extern const MtVector3 DAT_008edaf0; // Probably the up axis
 extern const MtVector3 DAT_008edb00;
 

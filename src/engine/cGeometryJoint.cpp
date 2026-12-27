@@ -1,0 +1,406 @@
+// One original file: one static initialiser registers these classes, with cMotionSequenceSupport,
+// cCollisionNodeObject and cCollisionNodeGroup, which are not here yet: the registrations follow once all of them
+// are. The file's name is a guess within the length the order of the initialisers allows.
+#include "engine/cCollisionNode.h"
+#include "engine/cGeometryExpansion.h"
+#include "engine/cGeometryJoint.h"
+
+#include "engine/MtPropertyList.h"
+
+#include <string.h>
+
+namespace nCollision {
+
+MT_NEW_INSTANCE(cObjectBase)
+MT_NEW_INSTANCE(cGeometry)
+MT_NEW_INSTANCE(cGeometryExpansion)
+MT_NEW_INSTANCE_ARGS(cCollisionNode, (&cGeometry::DTI))
+MT_NEW_INSTANCE_ARGS(cGeometryJointGroup, (&cGeometryJoint::DTI))
+
+MT_NEW_INSTANCE(cGeometryJoint)
+
+// The property lists are right but for the offsets into the file's constant table, which the classes not yet here
+// fill first.
+#ifdef NON_MATCHING
+void cObjectBase::vf10(MtPropertyList* list) {
+    list->FUN_002234b8(MtProperty(this, "Active", &mbActive));
+}
+#endif
+
+bool cObjectBase::vf30() const {
+    return mbActive;
+}
+
+void cObjectBase::vf34(bool active) {
+    mbActive = active;
+}
+
+void cGeometry::FUN_0013d08c() {
+    if (mbLocalAllocate) {
+        if (mpGeometry) {
+            delete mpGeometry;
+            mpGeometry = 0;
+        }
+    } else {
+        mpGeometry = 0;
+    }
+    mbLocalAllocate = false;
+}
+
+cGeometry::~cGeometry() {
+    FUN_0013d08c();
+}
+
+cGeometry::cGeometry() {
+    mpGeometry = 0;
+    mbLocalAllocate = false;
+    mGeometryAABB = DAT_00916648;
+}
+
+#ifdef NON_MATCHING
+void cGeometry::vf10(MtPropertyList* list) {
+    list->FUN_002234b8(MtProperty(this, "Type", MtProperty::TYPE_U32, &cGeometry::FUN_006b711c, MtProperty::ATTR_GROUP,
+                                  MtProperty::Func()));
+    list->FUN_002234b8(MtProperty(this, "Active", &mbActive));
+    list->FUN_002234b8(MtProperty(this, "LocalAllocate", &mbLocalAllocate, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "GeometryAABB", &mGeometryAABB, 0x2000));
+    list->FUN_002234b8(
+        MtProperty(this, "Geometry", MtProperty::TYPE_CLASS_REF, &cGeometry::getGeometry, &cGeometry::setGeometry, 4));
+}
+#endif
+
+// One branch and the order of two instructions differ: the original has the last store after the copy's branch.
+#ifdef NON_MATCHING
+void cGeometry::FUN_0013cf64(MtGeometry* geometry, bool localAllocate) {
+    if (!geometry) {
+        FUN_0013d08c();
+    } else if (!localAllocate) {
+        FUN_0013d08c();
+        mpGeometry = geometry;
+    } else {
+        if (!mbLocalAllocate || static_cast<u8>(mpGeometry->mType) != static_cast<u8>(geometry->mType)) {
+            FUN_0013d08c();
+            mpGeometry = static_cast<MtGeometry*>(geometry->getDTI()->newInstance());
+            mpGeometry->vf30(*geometry);
+            vf3C();
+            mbLocalAllocate = true;
+        } else {
+            mpGeometry->vf30(*geometry);
+            mbLocalAllocate = true;
+        }
+    }
+}
+#endif
+
+MtGeometry* cGeometry::getGeometry() {
+    return mpGeometry;
+}
+
+void cGeometry::vf38() {
+    if (mpGeometry) {
+        mpGeometry->vf20(&mGeometryAABB);
+    }
+}
+
+void cGeometry::setGeometry(MtGeometry* geometry) {
+    if (mbLocalAllocate && geometry) {
+        mpGeometry = geometry;
+        mbLocalAllocate = true;
+    }
+}
+
+void cGeometry::vf3C() {
+}
+
+void cGeometry::FUN_0013e108(u32 type) {
+    vf40(type);
+}
+
+void cGeometry::vf2C(const MtObject* source) {
+    const MtDTI* dti = source->getDTI();
+    const cGeometry* geometry = static_cast<const cGeometry*>(source);
+    bool other = !dti->isKindOf(cGeometry::DTI);
+    if (other) {
+        return;
+    }
+    mbActive = geometry->mbActive;
+    FUN_0013cf64(geometry->mpGeometry, geometry->mbLocalAllocate);
+    mGeometryAABB = geometry->mGeometryAABB;
+}
+
+void cGeometry::vf20() {
+    if (mbActive) {
+        vf38();
+    }
+}
+
+u32 cGeometry::FUN_006b711c() const {
+    return mpGeometry ? static_cast<u8>(mpGeometry->mType) : 0;
+}
+
+// Three words off: the original loads both shapes before it tests either.
+#ifdef NON_MATCHING
+bool cGeometry::FUN_006b7130(const cGeometry* other) const {
+    if (mpGeometry && other->mpGeometry) {
+        const MtAABB& a = mGeometryAABB;
+        const MtAABB& b = other->mGeometryAABB;
+        if (a.min.x > b.max.x || a.max.x < b.min.x || a.min.z > b.max.z || a.max.z < b.min.z || a.min.y > b.max.y ||
+            a.max.y < b.min.y) {
+            return false;
+        }
+        return true;
+    }
+    return false;
+}
+#endif
+
+void cGeometryJoint::setAttachMode(u8 mode) {
+    mAttachMode = mode;
+}
+
+void cGeometryJoint::vf3C() {
+    if (mpAttachGeometry) {
+        delete mpAttachGeometry;
+        mpAttachGeometry = 0;
+    }
+    MtGeometry* geometry = mpGeometry;
+    if (geometry) {
+        mpAttachGeometry = static_cast<MtGeometry*>(geometry->getDTI()->newInstance());
+        mpAttachGeometry->vf30(*geometry);
+    }
+}
+
+void cGeometryJoint::vf40(u32 type) {
+    if (!mbLocalAllocate || static_cast<u8>(mpGeometry->mType) != static_cast<u8>(type)) {
+        FUN_0013d08c();
+        mpGeometry = FUN_002441dc(type);
+        mbLocalAllocate = true;
+        vf3C();
+    } else {
+        mbLocalAllocate = true;
+    }
+}
+
+void cGeometryJoint::vf20() {
+    // The original tests both without a branch between them.
+    if (!mbActive | !mpGeometry) {
+        return;
+    }
+    FUN_001339c8();
+    vf38();
+}
+
+void cGeometryJoint::vf44(const cGeometryJoint* source, bool copyFree, bool copyFreeObject) {
+    vf2C(source);
+    if (copyFree) {
+        mFree = source->mFree;
+    }
+    if (copyFreeObject) {
+        if (mpFreeObject) {
+            delete mpFreeObject;
+            mpFreeObject = 0;
+        }
+        mpFreeObject = FUN_00138aac(source->mpFreeObject, 0);
+    }
+    unk68 = source->unk68;
+}
+
+void cGeometryJoint::vf34(bool active) {
+    if (!vf30() && active) {
+        FUN_001339c8();
+    }
+    mbActive = active;
+}
+
+u8 cGeometryJoint::getAttachMode() const {
+    return mAttachMode;
+}
+
+f32 cGeometryJoint::FUN_00134e14() {
+    if (!unk68 || !unk40) {
+        return 1.0f;
+    }
+    f32 x = unk68->unk60;
+    f32 y = unk68->unk64;
+    f32 z = unk68->unk68;
+    f32 scale = x > y ? x : y;
+    return z < scale ? scale : z;
+}
+
+bool cGeometryJoint::vf30() const {
+    return mbActive;
+}
+
+void cGeometryExpansion::vf20() {
+    if (mbActive) {
+        vf38();
+    }
+}
+
+void cGeometryExpansion::FUN_00138b00(MtObject* userPtr) {
+    if (mpUserPtr != userPtr) {
+        releaseUserPtr();
+        mpUserPtr = userPtr;
+    }
+}
+
+// The original also compares the pointer with zero and uses nothing of it.
+#ifdef NON_MATCHING
+u32 cGeometryExpansion::FUN_00138e18() {
+    return mpUserPtr ? reinterpret_cast<u32>(mpUserPtr) : 0;
+}
+#endif
+
+// The original calls cGeometry::vf2C, which is inline here until the file has its other caller.
+#ifdef NON_MATCHING
+static inline bool isGeometryExpansion(const MtObject* object) {
+    return object->getDTI()->isKindOf(cGeometryExpansion::DTI);
+}
+
+void cGeometryExpansion::vf2C(const MtObject* source) {
+    bool other = !isGeometryExpansion(source);
+    if (other) {
+        return;
+    }
+    const cGeometryExpansion* geometry = static_cast<const cGeometryExpansion*>(source);
+    cGeometry::vf2C(source);
+    mAttribute = geometry->mAttribute;
+    mUserID = geometry->mUserID;
+    mpUserPtr = geometry->mpUserPtr;
+}
+#endif
+
+// The array's members and the result of the class check are stored and tested in another order.
+#ifdef NON_MATCHING
+cCollisionNode::cCollisionNode(const MtDTI* geometryDTI) {
+    mpEditDTI = geometryDTI && geometryDTI->isKindOf(cGeometry::DTI) ? geometryDTI : 0;
+    mGeometryArray.mAutoDelete = true;
+    mBoundingAABB.min = DAT_008edab0;
+    mBoundingAABB.max = DAT_008edac0;
+    unk48 = DAT_008b6488;
+}
+#endif
+
+cCollisionNode::~cCollisionNode() {
+    vf5C();
+}
+
+void cCollisionNode::FUN_00131404(const char* name) {
+}
+
+const char* cCollisionNode::FUN_006b6464() const {
+    return mpEditDTI ? mpEditDTI->mName : "NoRegist";
+}
+
+cGeometry* cCollisionNode::FUN_00131a04(u32 index) {
+    u32 num = mGeometryArray.mLength;
+    if (index >= num) {
+        return 0;
+    }
+    MtObject* object = mGeometryArray.mpArray[index];
+    if (!object) {
+        return 0;
+    }
+    return static_cast<cGeometry*>(object);
+}
+
+u32 cCollisionNode::vf44(MtGeometry* geometry, bool localAllocate) {
+    cGeometry* added;
+    if (!mpEditDTI || !(added = static_cast<cGeometry*>(mpEditDTI->newInstance()))) {
+        return 0xffffffff;
+    }
+    added->FUN_0013cf64(geometry, localAllocate);
+    u32 num = mGeometryArray.mLength;
+    u32 index;
+    for (index = 0; index < num; index++) {
+        if (!mGeometryArray.mpArray[index]) {
+            break;
+        }
+    }
+    if (index < num) {
+        mGeometryArray.mpArray[index] = added;
+    } else {
+        mGeometryArray.FUN_0064d7a4(added);
+    }
+    return index;
+}
+
+// Seven words off: the inlined element access takes other registers.
+#ifdef NON_MATCHING
+u32 cCollisionNode::vf48(MtGeometry* geometry, u32 index, bool localAllocate) {
+    if (!mpEditDTI) {
+        return 0xffffffff;
+    }
+    cGeometry* current = FUN_00131a04(index);
+    if (current) {
+        current->FUN_0013cf64(geometry, localAllocate);
+    } else {
+        vf44(geometry, localAllocate);
+    }
+    return index;
+}
+#endif
+
+MtGeometry* cCollisionNode::vf50(u32 index) {
+    cGeometry* geometry = FUN_00131a04(index);
+    return geometry ? geometry->mpGeometry : 0;
+}
+
+void cCollisionNode::vf5C() {
+    mGeometryArray.deleteAll();
+}
+
+cGeometryJointGroup::cGeometryJointGroup(const MtDTI* geometryDTI) : cCollisionNode(geometryDTI) {
+    mpFreeObject = 0;
+    unk64 = 0;
+    memset(&mFree, 0, sizeof(mFree));
+    mID = 0xffffffff;
+    mpUniqueID = 0;
+    mUniqueIDNum = 0;
+    mpMotionSequenceSupport = 0;
+}
+
+cGeometryJointGroup::~cGeometryJointGroup() {
+    if (mpFreeObject) {
+        delete mpFreeObject;
+    }
+    if (mpUniqueID) {
+        cObjectBase::DTI.getAllocator()->memFree(mpUniqueID);
+    }
+    if (mpMotionSequenceSupport) {
+        delete mpMotionSequenceSupport;
+    }
+}
+
+bool cGeometryJointGroup::vf30() const {
+    return mbActive;
+}
+
+u32 cGeometryJointGroup::getUniqueID(u32 index) {
+    return mpUniqueID[index];
+}
+
+void cGeometryJointGroup::setUniqueID(u32 id, u32 index) {
+    if (mUniqueIDNum > index) {
+        mpUniqueID[index] = id;
+    }
+}
+
+u32 cGeometryJointGroup::FUN_00139a2c() {
+    return mUniqueIDNum;
+}
+
+// The original keeps the old array in a register across the allocator's lookup.
+#ifdef NON_MATCHING
+void cGeometryJointGroup::FUN_00139a34(u32 number) {
+    if (mUniqueIDNum != number) {
+        if (mpUniqueID) {
+            cObjectBase::DTI.getAllocator()->memFree(mpUniqueID);
+            mpUniqueID = 0;
+        }
+        mpUniqueID = static_cast<u32*>(cObjectBase::DTI.getAllocator()->memAlloc(number * 4, 16));
+        mUniqueIDNum = number;
+    }
+}
+#endif
+} // namespace nCollision
