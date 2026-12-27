@@ -173,6 +173,7 @@ vaddr,name,mangled
 001ccf80,rAIWayPoint::Node::getLink,_ZN11rAIWayPoint4Node7getLinkEj
 001ccf9c,rAIWayPoint::Node::setLink,_ZN11rAIWayPoint4Node7setLinkEPNS_4LinkEj
 001cd0a0,rAIWayPoint::Node::~Node,_ZN11rAIWayPoint4NodeD0Ev
+001cda10,rAIWayPoint::MyDTI::~MyDTI,_ZN11rAIWayPoint5MyDTID1Ev
 001cda14,rAIWayPoint::~rAIWayPoint,_ZN11rAIWayPointD0Ev
 001cda40,rAIWayPoint::~rAIWayPoint,_ZN11rAIWayPointD1Ev
 001cdca4,rCameraList::MyDTI::~MyDTI,_ZN11rCameraList5MyDTID1Ev
@@ -1850,6 +1851,7 @@ vaddr,name,mangled
 006bdbd4,rAIWayPoint::Link::getDTI,_ZNK11rAIWayPoint4Link6getDTIEv
 006bdbe0,rAIWayPoint::Node::MyDTI::newInstance,_ZNK11rAIWayPoint4Node5MyDTI11newInstanceEv
 006bdc7c,rAIWayPoint::Node::getDTI,_ZNK11rAIWayPoint4Node6getDTIEv
+006bdc88,rAIWayPoint::MyDTI::newInstance,_ZNK11rAIWayPoint5MyDTI11newInstanceEv
 006bdd18,rAIWayPoint::getDTI,_ZNK11rAIWayPoint6getDTIEv
 006bdd24,rAIWayPoint::getExt,_ZNK11rAIWayPoint6getExtEv
 006bdd30,rCameraList::MyDTI::newInstance,_ZNK11rCameraList5MyDTI11newInstanceEv

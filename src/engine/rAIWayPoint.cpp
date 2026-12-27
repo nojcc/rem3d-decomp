@@ -2,16 +2,11 @@
 #include "engine/MtPropertyList.h"
 #include <string.h>
 
-// Not matching: the initialiser and rAIWayPoint's own factory. The registration class of rAIWayPoint itself has
-// another name in the image than the one MT_CLASS gives it: with ours, its two functions do not fit the link order
-// beside those of the nested classes. The three registrations are of one initialiser, so they wait together.
-#ifdef NON_MATCHING
 rAIWayPoint::Link::MyDTI rAIWayPoint::Link::DTI("rAIWayPoint::Link", dtiOf<MtObject>(), sizeof(rAIWayPoint::Link));
 rAIWayPoint::Node::MyDTI rAIWayPoint::Node::DTI("rAIWayPoint::Node", dtiOf<MtObject>(), sizeof(rAIWayPoint::Node));
 rAIWayPoint::MyDTI rAIWayPoint::DTI("rAIWayPoint", dtiOf<cResource>(), sizeof(rAIWayPoint));
-MT_NEW_INSTANCE(rAIWayPoint)
-#endif
 
+MT_NEW_INSTANCE(rAIWayPoint)
 MT_NEW_INSTANCE(rAIWayPoint::Link)
 MT_NEW_INSTANCE(rAIWayPoint::Node)
 
