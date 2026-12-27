@@ -88,7 +88,7 @@ GNU ld links the objects. Two things the original linker did are applied afterwa
 
 - a branch to the next instruction is `mov r0, r0`, whether it is conditional or not;
 - a `bl` to a function of one instruction and `bx lr` is that instruction, and a `bl` to a function that is only
-  `bx lr` is `mov r0, r0`.
+  `bx lr` or `mov pc, lr` is `mov r0, r0`. One instruction and `mov pc, lr` is still called.
 
 A compiled function without an address is left out if it is unused: an inline copy, a destructor whose other
 variant is placed, or a one-instruction function that only placed `bl`s call. A third-party library also has

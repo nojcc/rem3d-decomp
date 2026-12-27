@@ -1,17 +1,23 @@
 """armlink.py: the two things the game's linker did to the code that GNU ld does not do.
 
 --branchnop: a branch to the next instruction, conditional or not, is mov r0, r0.
---inline: an unconditional BL to a function of one instruction and bx lr (or of bx lr alone) is that instruction,
-and mov r0, r0 for bx lr alone. (nop, e320f000, is not the linker's: armcc emits it.)
+--inline: an unconditional BL to a function of one instruction and bx lr (or of bx lr or mov pc, lr alone) is that
+instruction, and mov r0, r0 for the lone return. (nop, e320f000, is not the linker's: armcc emits it.)
 
 What the executable shows: no BL reaches a lone bx lr, a one-instruction function or an svc stub, while branches
 (tail calls) reach all three, so tail calls are left alone. BLs do reach functions that load from their literal
 pool. No conditional BL reaches any of them, so what --inline does with one is unknown; it is left as it is.
+
+A lone mov pc, lr counts too: __cxa_guard_release (0x72500c) is one, and no BL reaches it. Of its 733 guards, in 313
+functions, the 420 that another guard follows in the same function all have mov r0, r0 where the call would be; the
+calls at the end of a function are branches (287), left alone. One instruction and mov pc, lr is not replaced: four of
+the five such functions are reached by BL (0x80cd90 16 times, 0x80d0e0 11, 0x102ebc and 0x103b2c once each).
 """
 
 import struct
 
 BX_LR = 0xE12FFF1E
+MOV_PC_LR = 0xE1A0F00E
 MOV_R0_R0 = 0xE1A00000
 BRANCH_TO_NEXT = 0x0AFFFFFF  # a B without its condition
 R_ARM_PC24, R_ARM_CALL, R_ARM_JUMP24 = 1, 28, 29
@@ -27,7 +33,7 @@ def leaf_instruction(body):
     acceptance is assumed too, as is that of coprocessor instructions other than VFP loads and stores.
     """
     words = [w for (w,) in struct.iter_unpack("<I", body[: len(body) & ~3])]
-    if len(body) == 4 and words == [BX_LR]:
+    if len(body) == 4 and words[0] in (BX_LR, MOV_PC_LR):
         return MOV_R0_R0
     if len(body) != 8 or words[1] != BX_LR:
         return None

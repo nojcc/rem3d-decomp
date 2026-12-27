@@ -37,6 +37,8 @@ def test_one_instruction_functions():
     assert armlink.leaf_instruction(words(0xE1A00000, BX_LR)) is None  # a removed tail call
     assert armlink.leaf_instruction(words(0x03A00001, BX_LR)) is None  # conditional
     assert armlink.leaf_instruction(words(0xEF000023, BX_LR)) == 0xEF000023  # svc 0x23
+    assert armlink.leaf_instruction(words(0xE1A0F00E)) == 0xE1A00000  # a lone mov pc, lr
+    assert armlink.leaf_instruction(words(0xE3A00001, 0xE1A0F00E)) is None  # but after an instruction it is called
     assert armlink.leaf_instruction(words(0xE59F0000, BX_LR, 0x100000)) is None  # with its literal pool
     assert armlink.leaf_instruction(words(0xE3A00001, 0xE3A00002, BX_LR)) is None
 
