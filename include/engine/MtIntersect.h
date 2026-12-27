@@ -5,6 +5,7 @@
 
 struct MtAABB;
 struct MtCapsule;
+struct MtCylinder;
 struct MtLine;
 struct MtLineSegment;
 struct MtOBB;
@@ -62,6 +63,15 @@ class Unk001a0bcc {
     static bool FUN_001c0af8(const MtLineSegment& segment, const MtPlane& plane);
     static bool FUN_001c0c3c(const MtLineSegment& segment, const MtLineSegment& other);
     static bool FUN_001c3bd0(const MtAABB& box, const MtLineSegment& segment);
+    static bool FUN_001bd6a0(const MtCylinder& cylinder, const MtLine& line);
+    static bool FUN_001bd024(const MtCylinder& cylinder, const MtRay& ray);
+    static bool FUN_001bc590(const MtCylinder& cylinder, const MtLineSegment& segment);
+    static bool FUN_001bdbf8(const MtCylinder& cylinder, const MtSphere& sphere);
+    static bool FUN_001bdcf4(const MtCylinder& cylinder, const MtCapsule& capsule);
+    static bool FUN_001bd298(const MtCylinder& cylinder, const MtAABB& box);
+    static bool FUN_001bc8c8(const MtCylinder& cylinder, const MtOBB& box);
+    static bool FUN_001bd914(const MtCylinder& cylinder, const MtPlane& plane);
+    static bool FUN_001bbfe8(const MtCylinder& cylinder, const MtTriangle& triangle);
 
     // The same, telling where.
     static bool FUN_001a9f90(const MtTriangle& triangle, const MtSphere& sphere, MtRayHit* hit, MtRayHit* sphereHit);
@@ -107,6 +117,11 @@ class Unk001a0bcc {
     static f32 FUN_00192814(const MtLineSegment& segment, const MtLine& line, f32* segmentT, f32* lineT);
     static f32 FUN_00192c88(const MtLineSegment& segment, const MtLineSegment& other, f32* segmentT, f32* otherT);
     static f32 FUN_00193998(const MtRay& ray, const MtLineSegment& segment, f32* rayT, f32* segmentT);
+    static bool FUN_001a72a0(const MtCylinder& cylinder, const MtLine& line, MtRayHit* hit, MtRayHit* lineHit);
+    static bool FUN_001a6a80(const MtCylinder& cylinder, const MtRay& ray, MtRayHit* hit, MtRayHit* rayHit);
+    static bool FUN_001a5c94(const MtCylinder& cylinder, const MtLineSegment& segment, MtRayHit* hit, f32* segmentT);
+    static bool FUN_001a75f4(const MtCylinder& cylinder, const MtSphere& sphere, MtRayHit* hit, MtRayHit* sphereHit);
+    static bool FUN_001a7740(const MtCylinder& cylinder, const MtCapsule& capsule, MtRayHit* hit, MtRayHit* capsuleHit);
 
     // The tests of MtGeometry's vf9C to vfB4, of a first shape that moves against a second one that does not; t is
     // probably when they meet.

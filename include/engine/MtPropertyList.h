@@ -24,6 +24,7 @@ struct MtRay;
 struct MtTriangle;
 struct MtSphere;
 struct MtCapsule;
+struct MtCylinder;
 struct MtLineSegment;
 struct MtOBB;
 struct MtMatrix;

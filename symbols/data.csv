@@ -177,6 +177,7 @@ vaddr,name,unit
 0083ef84,.constdata,src/engine/nHIDCameraParam
 0083f01c,.constdata,src/engine/nYuv
 0083f04c,.constdata,src/engine/nYuvEncodeParam
+0083f3c8,.constdata,src/engine/MtGeomCylinder
 0083f3d8,.constdata,src/engine/MtGeomLineSegment
 0083f418,.constdata,src/engine/MtGeomRay
 0083f468,.constdata,src/engine/MtGeomTriangle
@@ -296,6 +297,7 @@ vaddr,name,unit
 0085ab6c,_ZTV13uGUIScheduler,
 0085ac24,_ZTV13uGUISubtitles,
 0085acdc,_ZTV13uMotionCamera,
+0085aec0,_ZTV14MtGeomCylinder,
 0085afa8,_ZTV14MtGeomTriangle,
 0085b090,_ZTV14MtMemoryStream,
 0085b0f0,_ZTV14MtPropertyList,
@@ -1185,6 +1187,7 @@ vaddr,name,unit
 00915c0c,_ZN4nYuv11EncodeParam3DTIE,
 00916130,_ZN15MtCollisionUtil6MtList3DTIE,
 00916178,DAT_00916178,
+009161c4,_ZN14MtGeomCylinder3DTIE,
 009161e8,_ZN17MtGeomLineSegment3DTIE,
 00916230,_ZN21MtGeomLineSweptSphere3DTIE,
 00916254,_ZN9MtGeomRay3DTIE,
