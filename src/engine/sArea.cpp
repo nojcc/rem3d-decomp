@@ -53,6 +53,7 @@ void sArea::FUN_006076f4(const MtDTI* dti) {
 #ifdef NON_MATCHING
 // The original calls the list's adding function here; this file's two calls are few enough that it is inlined.
 void sArea::vf10(MtPropertyList* list) {
+    cSystem::vf10(list);
     list->FUN_002234b8(MtProperty(this, "mpArea", MtProperty::TYPE_CLASS_REF, &sArea::getArea, &sArea::setArea, 0,
                                   &sArea::getAreaNum, &sArea::FUN_00607634));
     list->FUN_002234b8(MtProperty(this, "mAreaPt", &mAreaPt, MtProperty::ATTR_READ_ONLY));
