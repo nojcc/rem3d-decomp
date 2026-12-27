@@ -563,12 +563,30 @@ def _contents(section):
             meaning = (symbol["name"], addend)
         elif target.strings:
             meaning = ("string", _string(section, offset, target, symbol))
-        elif target.address is not None:
-            meaning = ("address", target.address + symbol["value"] + addend)
         else:
-            meaning = (target.name, symbol["value"] + addend)
+            offset_there = symbol["value"] + addend
+            named = _global_at(obj, target, offset_there) if typ == R_ARM_ABS32 else None
+            if named:  # as a file that does not define the object refers to it
+                meaning = named
+            elif target.address is not None:
+                meaning = ("address", target.address + offset_there)
+            else:
+                meaning = (target.name, offset_there)
         references.append((offset, typ, meaning))
     return bytes(data), sorted(references)
+
+
+def _global_at(obj, section, offset):
+    """The global symbol of obj whose object holds this offset of section, and the offset in the object; or None."""
+    found = sorted(
+        (offset - y["value"], y["name"])
+        for y in obj.symbols
+        if y["shndx"] == section.index
+        and y["bind"] != 0
+        and y["name"]
+        and y["value"] <= offset < y["value"] + y["size"]
+    )
+    return (found[0][1], found[0][0]) if found else None
 
 
 def _string(section, offset, pool, symbol):

@@ -3,16 +3,19 @@
 import json
 import struct
 import subprocess
+from types import SimpleNamespace
 
 import armlink
 import duplicate_types
 import game_data
+import layout
 import matched_kept
 import pytest
 import registrations
 import symbol_tables
 import vtables
 import words_off
+from layout import R_ARM_ABS32
 from project import BuildError
 
 import progress
@@ -300,3 +303,44 @@ def test_symbol_tables(tmp_path):
         table.write_text("vaddr,name,mangled\n00100000,a,\n00100010,b,\n%s\n" % extra)
         found = symbol_tables.problems(table, "symbols/functions.csv")
         assert len(found) == 1 and problem in found[0]
+
+
+def _referring(symbols, word, target=None, shndx=1):
+    """The contents of a section with one address word, which refers to symbols[1] with this addend."""
+    data = {1: struct.pack("<I", word), 2: b"text\0"}
+    obj = SimpleNamespace(symbols=symbols, relocations={1: [(0, R_ARM_ABS32, 1)]}, all={})
+    obj.elf = SimpleNamespace(data=data.get)
+    if target:
+        obj.all[shndx] = target(obj)
+    return layout._contents(SimpleNamespace(obj=obj, index=1))
+
+
+def _symbol(name, shndx, value=0, size=0, bind=1):
+    return {"name": name, "shndx": shndx, "value": value, "size": size, "bind": bind}
+
+
+def test_copies_refer_to_one_object_by_its_name_or_its_section():
+    def section(address=None, strings=False, name=".bss"):
+        return lambda obj: SimpleNamespace(obj=obj, index=2, name=name, address=address, strings=strings)
+
+    none, base = _symbol("", 0, bind=0), _symbol(".bss", 2, bind=0)
+    objects = [_symbol("first", 2, 0, 16), _symbol("second", 2, 16, 16), _symbol("local", 2, 32, 16, bind=0)]
+
+    def by_section(word, **kind):
+        return _referring([none, base, *objects], word, section(**kind), shndx=2)
+
+    def by_name(name, addend=0):
+        return _referring([none, _symbol(name, 0)], addend)
+
+    # The file that defines the object refers to it through its section, placed or not; another by its name.
+    for address in (None, 0x1000):
+        assert by_section(16, address=address) == by_name("second")
+        assert by_section(20, address=address) == by_name("second", 4)
+    assert by_section(0) != by_name("second")  # the neighbour
+    assert by_section(20) != by_name("second")  # another offset
+    # No global symbol holds the offset: a local's, or past the last object.
+    for offset in (32, 48):
+        assert by_section(offset) != by_name("local") and by_section(offset) != by_name("second", offset - 16)
+        assert by_section(offset)[1] == [(0, R_ARM_ABS32, (".bss", offset))]
+        assert by_section(offset, address=0x1000)[1] == [(0, R_ARM_ABS32, ("address", 0x1000 + offset))]
+    assert by_section(0, strings=True)[1] == [(0, R_ARM_ABS32, ("string", b"text\0"))]
