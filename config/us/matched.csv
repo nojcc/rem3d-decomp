@@ -555,7 +555,7 @@ address,name,unit
 00488c84,_ZN5cArea4vf2CEv,src/engine/cArea
 00488cf8,_ZN5cAreaD0Ev,src/engine/cArea
 00488d34,_ZN5cAreaD1Ev,src/engine/cArea
-00492a1c,_ZN5cUnit4vf30Ev,src/engine/cUnit
+00492a1c,_ZN5cUnit4vf30EP8MtSphere,src/engine/cUnit
 00492a24,_ZN5cUnit11setDrawModeEj,src/engine/cUnit
 00492a2c,_ZN5cUnit11setDrawViewEj,src/engine/cUnit
 00492a4c,_ZN5cUnit11setMoveLineEj,src/engine/cUnit

@@ -10,6 +10,7 @@ class uCoord : public cUnit {
     MT_CLASS(uCoord)
 
     virtual void vf10(MtPropertyList* list);
+    virtual bool vf30(MtSphere* sphere);
     virtual void vf40();
     virtual void vf44();
     virtual void vf48();

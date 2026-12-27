@@ -3,6 +3,8 @@
 
 #include "engine/MtObject.h"
 
+struct MtSphere;
+
 // The base of the objects that are updated and drawn every frame.
 class cUnit : public MtObject {
     MT_CLASS(cUnit)
@@ -26,8 +28,9 @@ class cUnit : public MtObject {
     }
     virtual void vf2C(void* context) {
     } // probably draws; the context's class is unknown
-    virtual u32 vf30() {
-        return 0;
+    // Stores a sphere around the unit in *sphere and returns true, if the unit has one.
+    virtual bool vf30(MtSphere* sphere) {
+        return false;
     }
     virtual const char* getName();
     virtual void vf38() {
