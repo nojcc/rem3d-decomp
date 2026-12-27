@@ -85,7 +85,7 @@ vaddr,name,mangled
 007192dc,rModel::Dti::newInstance,_ZNK6rModel3Dti11newInstanceEv
 007193b8,rModel::getDTI,_ZNK6rModel6getDTIEv
 007193c4,rModel::getExt,_ZNK6rModel6getExtEv
-0071b954,MtObject::vf0C,_ZN8MtObject4vf0CEv
+0071b954,MtObject::vf0C,_ZNK8MtObject4vf0CEv
 0071b95c,MtObject::Dti::newInstance,_ZNK8MtObject3Dti11newInstanceEv
 0071b994,MtObject::getDTI,_ZNK8MtObject6getDTIEv
 00724be4,__aeabi_atexit,

@@ -139,7 +139,7 @@ address,name,unit
 007192dc,_ZNK6rModel3Dti11newInstanceEv,src/engine/rModel
 007193b8,_ZNK6rModel6getDTIEv,src/engine/rModel
 007193c4,_ZNK6rModel6getExtEv,src/engine/rModel
-0071b954,_ZN8MtObject4vf0CEv,src/engine/MtObject
+0071b954,_ZNK8MtObject4vf0CEv,src/engine/MtObject
 0071b95c,_ZNK8MtObject3Dti11newInstanceEv,src/engine/MtObject
 0071b994,_ZNK8MtObject6getDTIEv,src/engine/MtObject
 0071b9a0,_ZNK8MtObject12FUN_0071b9a0ERK5MtDTI,src/engine/MtObject

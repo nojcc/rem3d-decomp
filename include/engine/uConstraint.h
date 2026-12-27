@@ -6,7 +6,7 @@
 class uConstraint : public cUnit {
     MT_CLASS(uConstraint)
 
-    virtual bool vf0C();
+    virtual bool vf0C() const;
 
     class Unk30 {
       public:

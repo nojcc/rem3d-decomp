@@ -22,7 +22,7 @@ class uGrassWind : public uGrassEffect {
 class uGrassWindDirection : public uGrassWind {
     MT_CLASS(uGrassWindDirection)
 
-    virtual bool vf0C();
+    virtual bool vf0C() const;
 
     class Unk7F8 {
       public:

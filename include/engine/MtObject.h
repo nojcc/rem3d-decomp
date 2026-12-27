@@ -15,7 +15,7 @@ class MtObject {
     }
     virtual void vf08() {
     } // removed from every vtable in the image
-    virtual bool vf0C() {
+    virtual bool vf0C() const {
         return true;
     }
     virtual void vf10(MtPropertyList* list); // declares the class's properties
