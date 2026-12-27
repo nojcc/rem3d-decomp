@@ -1,0 +1,94 @@
+#ifndef ENGINE_MT_ALLOCATORS_H
+#define ENGINE_MT_ALLOCATORS_H
+
+// The engine's allocators, in the order they are declared in: their registrations lie in that order.
+#include "engine/MtAllocator.h"
+
+// Allocates from the C library's heap. Before each block it keeps the block's address and size.
+class MtDefaultAllocator : public MtAllocator {
+    MT_CLASS(MtDefaultAllocator)
+
+    virtual void* alloc(u32 size, u32 align);
+    virtual void* alloc(u32 size, u32 align, u32 id);
+    virtual void* vf28(u32 size, u32 align, u32 id, u32 flags);
+    virtual void free(void* p);
+    virtual u32 vf30(void* p);
+};
+
+// A heap in an area of its own.
+class MtHeapAllocator : public MtAllocator {
+    MT_CLASS(MtHeapAllocator)
+
+    virtual ~MtHeapAllocator();
+    virtual void vf10(MtPropertyList* list);
+    virtual void* alloc(u32 size, u32 align);
+    virtual void* alloc(u32 size, u32 align, u32 id);
+    virtual void* vf28(u32, u32, u32, u32) {
+        return 0;
+    } // removed from the vtable in the image
+    virtual void free(void* p);
+    virtual u32 vf30(void* p);
+
+    // The heap's own record, at the start of its area.
+    struct Area {
+        char unk00[0x1c];
+        u32 mCalledNo;
+    };
+    // What precedes a block. The sizes are in units of 16 bytes and in bytes.
+    struct Block {
+        u32 mUnits;
+        u32 unk4;
+        u32 unk8 : 16;
+        u32 mSlack : 16;
+        u32 unkC;
+    };
+
+    Area* mpArea;
+    char unk50[0x240];
+    u32 mRealSize;
+    u32 mBreakNo;
+};
+
+// Hands out blocks of one size.
+class MtBlockAllocator : public MtAllocator {
+    MT_CLASS(MtBlockAllocator)
+
+    virtual ~MtBlockAllocator();
+    virtual void vf10(MtPropertyList* list);
+    virtual void* alloc(u32 size, u32 align);
+    virtual void* alloc(u32 size, u32 align, u32 id);
+    virtual void* vf28(u32, u32, u32, u32) {
+        return 0;
+    } // removed from the vtable in the image
+    virtual void free(void* p);
+    virtual u32 vf30(void* p);
+    virtual void vf34(); // arguments not known
+
+    void* mpArea;
+    u32 mBlockSize;
+    u32 mBlockNum;
+    u32 mEmptyPt; // how many of mpEmpty hold a block
+    void** mpEmpty;
+};
+
+// Another heap in an area of its own.
+class MtVirtualAllocator : public MtAllocator {
+    MT_CLASS(MtVirtualAllocator)
+
+    virtual ~MtVirtualAllocator();
+    virtual void vf10(MtPropertyList* list);
+    virtual void* alloc(u32 size, u32 align);
+    virtual void* alloc(u32 size, u32 align, u32 id);
+    virtual void* vf28(u32, u32, u32, u32) {
+        return 0;
+    } // removed from the vtable in the image
+    virtual void free(void* p);
+    virtual u32 vf30(void* p);
+    virtual void vf34(); // arguments not known
+
+    char unk4c[0x24c];
+    void* mpArea;
+    char unk29c[0x10];
+};
+
+#endif

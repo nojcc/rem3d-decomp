@@ -17,4 +17,20 @@ __svc(0x23) void svcCloseHandle(u32 handle);
 // Probably sleeps for the given number of nanoseconds.
 void FUN_008085f4(s64 nanoSeconds);
 
+// The names of this constant and this helper are ours.
+static const Handle CURRENT_THREAD = { 0xffff8000 };
+
+static inline u32 getCurrentThreadId() {
+    u32 id;
+    s32 result = FUN_0080723c(&id, CURRENT_THREAD);
+    s32 level = static_cast<u32>(result) >> 27;
+    if (result & 0x80000000) {
+        level -= 32;
+    }
+    if (level != -7 && level != 0 && level != 1) {
+        FUN_008088d8(result);
+    }
+    return id;
+}
+
 #endif
