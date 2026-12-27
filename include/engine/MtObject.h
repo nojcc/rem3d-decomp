@@ -1,0 +1,52 @@
+#ifndef ENGINE_MT_OBJECT_H
+#define ENGINE_MT_OBJECT_H
+
+#include "engine/MtDTI.h"
+
+class MtPropertyList;
+
+// The root of the engine's classes.
+class MtObject {
+  public:
+    static void* operator new(size_t size) throw();
+    static void operator delete(void* p);
+
+    virtual ~MtObject() {
+    }
+    virtual void vf08() {
+    } // removed from every vtable in the image
+    virtual bool vf0C() {
+        return true;
+    }
+    virtual void vf10(MtPropertyList* list); // declares the class's properties
+    virtual const MtDTI* getDTI() const {
+        return &DTI;
+    }
+
+    // Whether the object's class is type or derives from it.
+    bool FUN_0071b9a0(const MtDTI& type) const;
+    // This object if its class is type or derives from it, else null.
+    MtObject* FUN_0066dba0(const MtDTI& type);
+
+    class Dti : public MtDTI {
+      public:
+        Dti(const char* name, const MtDTI* parent, u32 size, u32 id = 0, u32 attr = 0, u32 allocator = 0,
+            u32 program = 0)
+            : MtDTI(name, parent, size, id, attr, allocator, program) {
+        }
+        virtual MtObject* newInstance() const;
+    };
+    static Dti DTI;
+};
+
+#include "engine/MtAllocator.h"
+
+inline void* MtObject::operator new(size_t size) throw() {
+    return DAT_008ee120[1]->alloc(size, 16);
+}
+
+inline void MtObject::operator delete(void* p) {
+    DAT_008ee120[1]->free(p);
+}
+
+#endif

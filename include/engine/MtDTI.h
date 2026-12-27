@@ -1,0 +1,101 @@
+#ifndef ENGINE_MT_DTI_H
+#define ENGINE_MT_DTI_H
+
+#include "types.h"
+
+class MtAllocator;
+class MtObject;
+
+extern bool DAT_008b6550; // set once the registration tree is sorted
+// The running program: 1 in The Mercenaries, 2 in the Revelations demo.
+extern u32 DAT_008b6554;
+
+// A class registration. Each registered class has one, in a tree that follows inheritance.
+class MtDTI {
+  public:
+    MtDTI(const char* name, const MtDTI* parent, u32 size, u32 id, u32 attr, u32 allocator, u32 program);
+    MtDTI(const MtDTI& other);
+    virtual ~MtDTI() {
+    }
+    virtual MtObject* newInstance() const;
+
+    MtAllocator* getAllocator() const;
+    const char* getName() const {
+        return mName;
+    }
+
+    // Sorts the whole tree by class name, once.
+    static void FUN_00478ca4();
+    // Sorts the children of this registration and theirs.
+    void FUN_00478d7c();
+
+    // Whether this registration stands for the class that type registers, in the running program.
+    bool isSame(const MtDTI& type) const {
+        if ((unk20 == 0 || unk20 == DAT_008b6554) && mName == type.mName) {
+            return true;
+        }
+        return false;
+    }
+
+    // Whether this class is type or derives from it.
+    bool isKindOf(const MtDTI& type) const {
+        if (isSame(type)) {
+            return true;
+        }
+        for (const MtDTI* dti = mpParent; dti; dti = dti->mpParent) {
+            if (dti->isSame(type)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    const char* mName;
+    MtDTI* mpNext;
+    MtDTI* mpChild;
+    MtDTI* mpParent;
+    MtDTI* mpLink; // the next one with the same hash
+    u32 mSize : 23;
+    u32 mAllocator : 6;
+    u32 mAttr : 3;
+    u32 mID;
+    u32 unk20; // the program that registered the class, 0 for both
+};
+
+// The registration of T, for naming a parent.
+template <class T> inline const MtDTI* dtiOf() {
+    return &T::DTI;
+}
+
+MtDTI* FUN_00478c4c(u32 id);
+u32 FUN_00478bfc(const char* str, u32 crc);
+
+// What a registered class declares: its registration, the factory it holds, and allocation through the allocator
+// the registration names. MT_NEW_INSTANCE defines the factory.
+#define MT_CLASS(T)                                                                                       \
+  public:                                                                                                 \
+    class Dti : public MtDTI {                                                                            \
+      public:                                                                                             \
+        Dti(const char* name, const MtDTI* parent, u32 size, u32 id = 0, u32 attr = 0, u32 allocator = 0, \
+            u32 program = 0)                                                                              \
+            : MtDTI(name, parent, size, id, attr, allocator, program) {                                   \
+        }                                                                                                 \
+        virtual MtObject* newInstance() const;                                                            \
+    };                                                                                                    \
+    static Dti DTI;                                                                                       \
+    virtual const MtDTI* getDTI() const {                                                                 \
+        return &DTI;                                                                                      \
+    }                                                                                                     \
+    static void* operator new(size_t size) throw() {                                                      \
+        return DTI.getAllocator()->alloc(size, 16, DTI.mID);                                              \
+    }                                                                                                     \
+    static void operator delete(void* p) {                                                                \
+        DTI.getAllocator()->free(p);                                                                      \
+    }
+
+#define MT_NEW_INSTANCE(T)                  \
+    MtObject* T::Dti::newInstance() const { \
+        return new T;                       \
+    }
+
+#endif

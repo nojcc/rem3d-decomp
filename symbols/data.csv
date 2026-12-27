@@ -1,1 +1,6 @@
 vaddr,name,unit
+00100000,__dso_handle,
+0085df18,_ZTV5MtDTI,
+0085edbc,_ZTV8MtObject,
+0089b390,_ZTVN8MtObject3DtiE,
+008f1b94,_ZN8MtObject3DTIE,

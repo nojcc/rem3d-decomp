@@ -2,7 +2,8 @@
 """symbol_tables.py: symbols/*.csv and the matched list are sorted by address and hold nothing twice.
 
 These files are merged line by line (.gitattributes), so two branches that add rows never conflict; what such a merge
-can leave behind is caught here. An address may have one row, and a name one row (in data.csv, one row for each unit).
+can leave behind is caught here. An address may have one row, and a symbol one row: the mangled name, or the name where
+there is none (in data.csv, one row for each unit).
 
     python3 tools/checks/symbol_tables.py          check
     python3 tools/checks/symbol_tables.py --fix    sort the rows and drop identical ones
@@ -50,11 +51,11 @@ def problems(path, rel):
             addresses[address] = reader.line_num
             if rel == "config/us/matched.csv":
                 continue  # its names are the compiler's, and a unit's static functions may share one
-            for name in {record.get("name"), record.get("mangled")} - {None, ""}:
-                key = (name, record.get("unit") if rel.endswith("data.csv") else None)
-                if key in names:
-                    found.append("%s: %s is also on line %d" % (where, name, names[key]))
-                names[key] = reader.line_num
+            symbol = record.get("mangled") or record.get("name")  # overloads share a name
+            key = (symbol, record.get("unit") if rel.endswith("data.csv") else None)
+            if key in names:
+                found.append("%s: %s is also on line %d" % (where, symbol, names[key]))
+            names[key] = reader.line_num
     return found
 
 

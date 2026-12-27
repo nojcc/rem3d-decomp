@@ -1,1 +1,16 @@
 vaddr,name,mangled
+0012f75c,cGUIObject::setVisible,_ZN10cGUIObject10setVisibleEb
+0020cedc,uCnsTinyChain::cChainNode::getLen,_ZNK13uCnsTinyChain10cChainNode6getLenEv
+0023f57c,MtCollisionUtil::MtDtiObject::setDtiID,_ZN15MtCollisionUtil11MtDtiObject8setDtiIDEj
+00478e34,MtDTI::MtDTI,_ZN5MtDTIC1EPKcPKS_jjjjj
+00478f64,MtDTI::MtDTI,_ZN5MtDTIC1ERKS_
+0066db9c,MtObject::vf10,_ZN8MtObject4vf10EP14MtPropertyList
+0066dc38,MtObject::Dti::~Dti,_ZN8MtObject3DtiD1Ev
+0066dc3c,MtObject::~MtObject,_ZN8MtObjectD0Ev
+0071b954,MtObject::vf0C,_ZN8MtObject4vf0CEv
+0071b95c,MtObject::Dti::newInstance,_ZNK8MtObject3Dti11newInstanceEv
+0071b994,MtObject::getDTI,_ZNK8MtObject6getDTIEv
+00724be4,__aeabi_atexit,
+0073e30c,__sti___12_MtObject_cpp,__sti___12_MtObject_cpp
+008048e0,MtDTI::getAllocator,_ZNK5MtDTI12getAllocatorEv
+00807628,strcmp,
