@@ -240,6 +240,13 @@ vaddr,name,mangled
 006439a0,uModel::Joint::Joint,_ZN6uModel5JointC1Ev
 006439d8,uModel::Joint::~Joint,_ZN6uModel5JointD0Ev
 00643a14,uModel::Joint::~Joint,_ZN6uModel5JointD1Ev
+00643a90,uModel::Motion::setMotionNo,_ZN6uModel6Motion11setMotionNoEj
+00643aac,uModel::Motion::FUN_00643aac,_ZN6uModel6Motion12FUN_00643aacEjii
+00644300,uModel::Motion::FUN_00644300,_ZN6uModel6Motion12FUN_00644300Ev
+00644304,uModel::Motion::setFrame,_ZN6uModel6Motion8setFrameEf
+00644310,uModel::Motion::Motion,_ZN6uModel6MotionC1Ev
+00644428,uModel::Motion::~Motion,_ZN6uModel6MotionD0Ev
+00644474,uModel::Motion::~Motion,_ZN6uModel6MotionD1Ev
 0066c6dc,app::cCameraBase::vf4C,_ZN3app11cCameraBase4vf4CEP8MtMatrix
 0066db9c,MtObject::vf10,_ZN8MtObject4vf10EP14MtPropertyList
 0066dc38,MtObject::Dti::~Dti,_ZN8MtObject3DtiD1Ev
@@ -364,6 +371,7 @@ vaddr,name,mangled
 007192dc,rModel::Dti::newInstance,_ZNK6rModel3Dti11newInstanceEv
 007193b8,rModel::getDTI,_ZNK6rModel6getDTIEv
 007193c4,rModel::getExt,_ZNK6rModel6getExtEv
+00719ba0,uModel::Constraint::Dti::newInstance,_ZNK6uModel10Constraint3Dti11newInstanceEv
 00719cac,uModel::Joint::getChildNum,_ZNK6uModel5Joint11getChildNumEv
 00719cbc,uModel::Joint::FUN_00719cbc,_ZNK6uModel5Joint12FUN_00719cbcEv
 00719d9c,uModel::Joint::FUN_00719d9c,_ZNK6uModel5Joint12FUN_00719d9cEv
@@ -373,6 +381,9 @@ vaddr,name,mangled
 00719e30,uModel::Joint::getDTI,_ZNK6uModel5Joint6getDTIEv
 00719e3c,uModel::Joint::getAttr,_ZNK6uModel5Joint7getAttrEv
 00719e48,uModel::Joint::getType,_ZNK6uModel5Joint7getTypeEv
+00719ea0,uModel::Motion::FUN_00719ea0,_ZNK6uModel6Motion12FUN_00719ea0Ev
+00719eb8,uModel::Motion::Dti::newInstance,_ZNK6uModel6Motion3Dti11newInstanceEv
+00719ef8,uModel::Motion::getDTI,_ZNK6uModel6Motion6getDTIEv
 0071b954,MtObject::vf0C,_ZNK8MtObject4vf0CEv
 0071b95c,MtObject::Dti::newInstance,_ZNK8MtObject3Dti11newInstanceEv
 0071b994,MtObject::getDTI,_ZNK8MtObject6getDTIEv

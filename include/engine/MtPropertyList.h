@@ -1,6 +1,7 @@
 #ifndef ENGINE_MT_PROPERTY_LIST_H
 #define ENGINE_MT_PROPERTY_LIST_H
 
+#include "engine/MtEaseCurve.h"
 #include "engine/MtObject.h"
 #include "engine/MtQuaternion.h"
 #include "engine/MtVector.h"
@@ -15,6 +16,7 @@ class MtProperty {
         TYPE_CLASS_PTR = 0x02,
         TYPE_BOOL = 0x03,
         TYPE_U8 = 0x04,
+        TYPE_U16 = 0x05,
         TYPE_U32 = 0x06,
         TYPE_S32 = 0x0a,
         TYPE_F32 = 0x0c,
@@ -28,7 +30,8 @@ class MtProperty {
         TYPE_PAGE_BEGIN = 0x1a,
         TYPE_PAGE_END = 0x1b,
         TYPE_GROUP_END = 0x1f, // a guess
-        TYPE_RANGE = 0x37      // a guess
+        TYPE_EASE_CURVE = 0x28,
+        TYPE_RANGE = 0x37 // a guess
     };
     enum Attr {
         ATTR_READ_ONLY = 0x01, // a guess
@@ -48,6 +51,10 @@ class MtProperty {
     }
     MtProperty(const char* name, bool* data, MtObject* owner, u16 attr = 0)
         : mName(name), mType(TYPE_BOOL), mAttr(attr), mpOwner(owner), mpData(data), mCount(0), mSet(0), mSetCount(0),
+          mIndex(0), mpNext(0), mpPrev(0) {
+    }
+    MtProperty(const char* name, u16* data, MtObject* owner, u16 attr = 0)
+        : mName(name), mType(TYPE_U16), mAttr(attr), mpOwner(owner), mpData(data), mCount(0), mSet(0), mSetCount(0),
           mIndex(0), mpNext(0), mpPrev(0) {
     }
     // count: the length of an array, else 0.
@@ -75,6 +82,10 @@ class MtProperty {
     MtProperty(const char* name, Func func, MtObject* owner, u16 attr)
         : mName(name), mType(TYPE_BUTTON), mAttr(attr), mpOwner(owner), mGet(func), mCount(0), mSet(0), mSetCount(0),
           mIndex(0), mpNext(0), mpPrev(0) {
+    }
+    MtProperty(const char* name, MtEaseCurve* data, MtObject* owner, u16 attr = 0)
+        : mName(name), mType(TYPE_EASE_CURVE), mAttr(attr), mpOwner(owner), mpData(data), mCount(0), mSet(0),
+          mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
     }
     // The start or end of a group.
     MtProperty(const char* name, Type type, MtObject* owner, u16 attr = 0)

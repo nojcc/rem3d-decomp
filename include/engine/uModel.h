@@ -1,14 +1,85 @@
 #ifndef ENGINE_U_MODEL_H
 #define ENGINE_U_MODEL_H
 
+#include "engine/MtEaseCurve.h"
 #include "engine/MtPropertyList.h"
 #include "engine/MtMatrix.h"
 #include "engine/MtQuaternion.h"
 #include "engine/uBaseModel.h"
 
-// A model in the world. Of its members only the joints are declared so far.
+// A model in the world. Of its own members only the joints are declared so far.
 class uModel : public uBaseModel {
     MT_CLASS(uModel)
+
+    class Constraint : public MtObject {
+        MT_CLASS(Constraint)
+    };
+
+    // Probably one motion being played on the model.
+    class Motion : public MtObject {
+        MT_CLASS(Motion)
+
+        // Probably what a sequence says for a number of frames.
+        struct SequenceKey {
+            u32 value;
+            s32 frames;
+        };
+        struct Sequence {
+            char unk00[0x40];
+            s32 mKeyNum;
+            SequenceKey* mpKey;
+        };
+
+        Motion();
+        virtual ~Motion();
+        virtual void vf10(MtPropertyList* list);
+
+        u32 getMotionNo() const {
+            return mMotionNo;
+        }
+        void setMotionNo(u32 no);
+        f32 getFrame() const {
+            return mFrame;
+        }
+        void setFrame(f32 frame);
+        bool FUN_00719ea0() const; // bit 2 of mState
+        // The values of sequence no that are set in the frames after from and up to to.
+        u32 FUN_00643aac(u32 no, s32 from, s32 to);
+        void FUN_00644300(); // empty
+
+        u16 mMotionNo;
+        u16 mState;
+        u16 unk08;
+        u32 mAttr;
+        f32 unk10;
+        f32 unk14;
+        f32 unk18;
+        MtQuaternion unk20;
+        MtVector3 unk30;
+        f32 mInterFrame;
+        f32 mInterCount;
+        f32 mBlend;
+        f32 mPrevFrame; // probably the frame before mFrame
+        f32 mFrame;
+        f32 mFrameMax;
+        f32 mLoopFrame;
+        f32 mSpeed;
+        f32 unk60;
+        char unk64[8];
+        MtEaseCurve mInterCurve;
+        MtQuaternion mPrevQuat;
+        MtQuaternion mBaseQuat;
+        char unk98[0x10];
+        MtVector3 mPrevTrans;
+        MtVector3 mBaseTrans;
+        MtVector3 unkC8;
+        u32 unkD8[4];
+        char unkE8[0x10];
+        const Sequence* mpSequence[4];
+        u32 mSequence[4];
+        u32 mPrevSequence[4];
+        void* unk128;
+    };
 
     class Joint : public MtObject {
         MT_CLASS(Joint)

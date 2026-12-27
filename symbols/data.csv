@@ -102,7 +102,9 @@ vaddr,name,unit
 0089accc,_ZTVN6rModel3DtiE,
 0089af40,_ZTVN6uModel5Joint3DtiE,
 0089af54,_ZTVN6uModel5JointE,
+0089af9c,_ZTVN6uModel6MotionE,
 0089b390,_ZTVN8MtObject3DtiE,
+008b6568,DAT_008b6568,
 008cd648,static_l_desc,src/zlib/1.2.1/trees
 008d5594,static_l_desc,src/zlib/1.2.3/trees
 008d5838,_ZN5mercs11Unk008d583810mpInstanceE,
@@ -123,6 +125,7 @@ vaddr,name,unit
 008de168,_ZN5mercs16rCollisionAdjust13CollisionList3DTIE,
 008e08f8,_ZN5mercs14rStartPosition3DTIE,
 008e4cc4,_ZN7MtArray3DTIE,
+008edca0,DAT_008edca0,
 008f1b94,_ZN8MtObject3DTIE,
 0090e0c0,_ZN9cAIObject3DTIE,
 0090e420,_ZN20cAICopiableParameter3DTIE,
@@ -137,6 +140,7 @@ vaddr,name,unit
 00910258,_ZN11uConstraint3DTIE,
 00910570,_ZN12uCuboidLight3DTIE,
 00910850,_ZN6uModel5Joint3DTIE,
+009108bc,_ZN6uModel6Motion3DTIE,
 0091094c,_ZN12uOrthoCamera3DTIE,
 009154b8,_ZN3app8rArrange11ArrangeList3DTIE,
 00916130,_ZN15MtCollisionUtil6MtList3DTIE,

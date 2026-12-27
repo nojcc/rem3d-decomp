@@ -284,6 +284,12 @@ address,name,unit
 006439a0,_ZN6uModel5JointC1Ev,src/engine/uModel
 006439d8,_ZN6uModel5JointD0Ev,src/engine/uModel
 00643a14,_ZN6uModel5JointD1Ev,src/engine/uModel
+00643a90,_ZN6uModel6Motion11setMotionNoEj,src/engine/uModel
+00644300,_ZN6uModel6Motion12FUN_00644300Ev,src/engine/uModel
+00644304,_ZN6uModel6Motion8setFrameEf,src/engine/uModel
+00644310,_ZN6uModel6MotionC1Ev,src/engine/uModel
+00644428,_ZN6uModel6MotionD0Ev,src/engine/uModel
+00644474,_ZN6uModel6MotionD1Ev,src/engine/uModel
 0064dab0,_ZN7MtArray12FUN_0064dab0Ei,src/engine/MtArray
 0066c6dc,_ZN3app11cCameraBase4vf4CEP8MtMatrix,src/demo/cCameraBase
 0066db9c,_ZN8MtObject4vf10EP14MtPropertyList,src/engine/MtObject
@@ -434,6 +440,7 @@ address,name,unit
 007192dc,_ZNK6rModel3Dti11newInstanceEv,src/engine/rModel
 007193b8,_ZNK6rModel6getDTIEv,src/engine/rModel
 007193c4,_ZNK6rModel6getExtEv,src/engine/rModel
+00719ba0,_ZNK6uModel10Constraint3Dti11newInstanceEv,src/engine/uModel
 00719cac,_ZNK6uModel5Joint11getChildNumEv,src/engine/uModel
 00719d9c,_ZNK6uModel5Joint12FUN_00719d9cEv,src/engine/uModel
 00719dac,_ZNK6uModel5Joint11getSymmetryEv,src/engine/uModel
@@ -442,6 +449,9 @@ address,name,unit
 00719e30,_ZNK6uModel5Joint6getDTIEv,src/engine/uModel
 00719e3c,_ZNK6uModel5Joint7getAttrEv,src/engine/uModel
 00719e48,_ZNK6uModel5Joint7getTypeEv,src/engine/uModel
+00719ea0,_ZNK6uModel6Motion12FUN_00719ea0Ev,src/engine/uModel
+00719eb8,_ZNK6uModel6Motion3Dti11newInstanceEv,src/engine/uModel
+00719ef8,_ZNK6uModel6Motion6getDTIEv,src/engine/uModel
 0071b954,_ZNK8MtObject4vf0CEv,src/engine/MtObject
 0071b95c,_ZNK8MtObject3Dti11newInstanceEv,src/engine/MtObject
 0071b994,_ZNK8MtObject6getDTIEv,src/engine/MtObject

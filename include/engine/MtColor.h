@@ -4,7 +4,8 @@
 #include "types.h"
 
 // A colour of four bytes, copied as one word. The name is ours, after the property type. The name is ours, after the
-// property type. The name is ours, after the property type. The name is ours, after the property type.
+// property type. The name is ours, after the property type. The name is ours, after the property type. The name is
+// ours, after the property type.
 struct MtColor {
     union {
         u32 rgba;

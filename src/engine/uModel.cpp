@@ -1,5 +1,7 @@
 #include "engine/uModel.h"
 
+#include <string.h>
+
 MT_NEW_INSTANCE(uModel::Joint)
 
 uModel::Joint::Joint() {
@@ -97,3 +99,83 @@ MtMatrix uModel::Joint::FUN_00719cbc() const {
     return m;
 }
 #endif
+
+void uModel::Motion::setMotionNo(u32 no) {
+    mMotionNo = no;
+    mState |= 2;
+    mInterCount = mInterFrame;
+}
+
+#ifdef NON_MATCHING
+u32 uModel::Motion::FUN_00643aac(u32 no, s32 from, s32 to) {
+    const Sequence* sequence = mpSequence[no];
+    if (!sequence) {
+        return 0;
+    }
+    s32 num = sequence->mKeyNum;
+    const SequenceKey* key = sequence->mpKey;
+    s32 frame = 0;
+    u32 value = 0;
+    for (s32 i = 0; i < num; i++) {
+        frame += key[i].frames;
+        if (frame > from) {
+            value |= key[i].value;
+        }
+        if (frame > to) {
+            break;
+        }
+    }
+    return value;
+}
+#endif
+
+void uModel::Motion::FUN_00644300() {
+}
+
+void uModel::Motion::setFrame(f32 frame) {
+    mPrevFrame = frame;
+    mFrame = frame;
+}
+
+uModel::Motion::Motion() {
+    mMotionNo = -1;
+    mBlend = 1.0f;
+    mInterCount = 0.0f;
+    mInterFrame = 0.0f;
+    unk60 = 0.0f;
+    mState = 0;
+    unk08 = 0;
+    mAttr = 0;
+    mPrevFrame = 0.0f;
+    mFrame = 0.0f;
+    unk14 = 0.0f;
+    mSpeed = 1.0f;
+    mFrameMax = 0.0f;
+    unk10 = 0.0f;
+    unk128 = 0;
+    unk18 = 1.0f;
+    unk20 = DAT_008edca0;
+    unk30 = DAT_008edab0;
+    memset(mSequence, 0, sizeof(mSequence));
+    memset(mPrevSequence, 0, sizeof(mPrevSequence));
+    memset(mpSequence, 0, sizeof(mpSequence));
+    mInterCurve = DAT_008b6568;
+    memset(unkD8, 0, sizeof(unkD8));
+}
+
+uModel::Motion::~Motion() {
+    DTI.getAllocator()->free(unk128);
+}
+
+MtObject* uModel::Constraint::Dti::newInstance() const {
+    return 0;
+}
+
+bool uModel::Motion::FUN_00719ea0() const {
+    if (mState & 4) {
+        return true;
+    }
+    return false;
+}
+
+MT_NEW_INSTANCE(uModel::Motion)
