@@ -206,15 +206,15 @@ cGUIObject* cGUIObject::vf18(u32 id) {
     return 0;
 }
 
-// The registers of the original differ.
-#ifdef NON_MATCHING
 void cGUIObject::FUN_0012fe74(bool force, f32 frame) {
     if (!force && (mFlag & FLAG_FIX_FRAME)) {
         return;
     }
     if (mFlag & FLAG_LOOP) {
         if (mFrameNum < static_cast<u32>(frame)) {
-            frame = mLoopStartFrame + fmodf(frame, mFrameNum + 1);
+            f32 start = mLoopStartFrame;
+            f32 rest = fmodf(frame, mFrameNum + 1);
+            frame = start + rest;
         }
     }
     f32 prevFrame = mFrame;
@@ -235,7 +235,6 @@ void cGUIObject::FUN_0012fe74(bool force, f32 frame) {
         }
     }
 }
-#endif
 
 void cGUIObject::setLoopStartFrame(u16 frame) {
     mLoopStartFrame = frame;
@@ -244,7 +243,7 @@ void cGUIObject::setLoopStartFrame(u16 frame) {
 void cGUIObject::vf28(void* context) {
 }
 
-// Both make a property list in a way not yet matched.
+// The original calls the constructor of MtPropertyList, which is inline here.
 #ifdef NON_MATCHING
 void cGUIObject::vf1C() {
     mFrame = -1.0f;
@@ -283,8 +282,12 @@ void cGUIObject::vf20(f32 delta) {
         }
         if (mFlag & FLAG_LOOP) {
             if (mFrameNum < static_cast<u32>(mFrame)) {
-                mFrame = mLoopStartFrame + fmodf(mFrame, mFrameNum + 1);
-                prevFrame = mLoopStartFrame + fmodf(prevFrame, mFrameNum + 1);
+                f32 start = mLoopStartFrame;
+                f32 rest = fmodf(mFrame, mFrameNum + 1);
+                mFrame = start + rest;
+                start = mLoopStartFrame;
+                rest = fmodf(prevFrame, mFrameNum + 1);
+                prevFrame = start + rest;
             }
         }
         if (mFrame != prevFrame || (mFlag & FLAG_FRAME_CHANGED)) {

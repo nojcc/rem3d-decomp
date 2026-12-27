@@ -8,6 +8,7 @@ address,name,unit
 0012fa94,_ZN10cGUIObject4vf40Ev,src/engine/cGUIObject
 0012fdf4,_ZN10cGUIObject12FUN_0012fdf4Ej,src/engine/cGUIObject
 0012fe24,_ZN10cGUIObject4vf18Ej,src/engine/cGUIObject
+0012fe74,_ZN10cGUIObject12FUN_0012fe74Ebf,src/engine/cGUIObject
 0012ffb4,_ZN10cGUIObject17setLoopStartFrameEt,src/engine/cGUIObject
 0012ffbc,_ZN10cGUIObject4vf28EPv,src/engine/cGUIObject
 001303d4,_ZN10cGUIObject12FUN_001303d4Ev,src/engine/cGUIObject

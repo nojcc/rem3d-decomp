@@ -18,6 +18,7 @@ vaddr,name,mangled
 0012fa94,cGUIObject::vf40,_ZN10cGUIObject4vf40Ev
 0012fdf4,cGUIObject::FUN_0012fdf4,_ZN10cGUIObject12FUN_0012fdf4Ej
 0012fe24,cGUIObject::vf18,_ZN10cGUIObject4vf18Ej
+0012fe74,cGUIObject::FUN_0012fe74,_ZN10cGUIObject12FUN_0012fe74Ebf
 0012ffb4,cGUIObject::setLoopStartFrame,_ZN10cGUIObject17setLoopStartFrameEt
 0012ffbc,cGUIObject::vf28,_ZN10cGUIObject4vf28EPv
 001303d4,cGUIObject::FUN_001303d4,_ZN10cGUIObject12FUN_001303d4Ev
@@ -287,6 +288,7 @@ vaddr,name,mangled
 0045f4e4,app::rCollisionAdjust::vf10,_ZN3app16rCollisionAdjust4vf10EP14MtPropertyList
 004662dc,app::Unk004662dc::Unk004662dc,_ZN3app11Unk004662dcC1Ev
 00466304,app::Unk004662dc::~Unk004662dc,_ZN3app11Unk004662dcD1Ev
+00469b00,cGUIObject::Unk64::FUN_00469b00,_ZN10cGUIObject5Unk6412FUN_00469b00Ebff
 0046b3d0,Unk0046b3d0::FUN_0046b3d0,_ZN11Unk0046b3d012FUN_0046b3d0Ev
 0046b5e8,Unk0046b3d0::FUN_0046b5e8,_ZN11Unk0046b3d012FUN_0046b5e8ERK9MtVector4S2_
 00470ae8,Unk008be7a0::FUN_00470ae8,
