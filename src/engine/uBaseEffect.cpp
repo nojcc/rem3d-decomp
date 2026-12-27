@@ -89,14 +89,14 @@ inline void uBaseEffect::releaseEffectList() {
 }
 
 #ifdef NON_MATCHING
-// Not matching: the image has a nop before the call that adds the reference, and takes the list's data from r0
-// after it (38 words).
+// Not matching: the compiler here reads the unit's word before the header's for the draw view, and loads the
+// address of sMain's pointer before it stores the flags (9 words).
 void uBaseEffect::setEffectList(rEffectList* list) {
     releaseEffectList();
     mpEffectList = list;
     unk118_27 = 0;
-    if (list) {
-        const rEffectList::Header* header = list->getHeader();
+    if (mpEffectList) {
+        const rEffectList::Header* header = mpEffectList->getHeader();
         if (header) {
             if (header->unk00_0) {
                 mDrawView = header->mDrawView;
@@ -108,7 +108,7 @@ void uBaseEffect::setEffectList(rEffectList* list) {
                 unk118_27 = 1;
             }
         }
-        list->FUN_00697924();
+        mpEffectList->FUN_00697924();
         mBaseFps = mpEffectList->mBaseFps;
         mDrawMode = 0;
     } else {
