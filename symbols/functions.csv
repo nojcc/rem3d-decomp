@@ -20,7 +20,7 @@ vaddr,name,mangled
 001385f8,nCollision::cScrCommonFilter::cScrCommonFilter,_ZN10nCollision16cScrCommonFilterC1Ev
 00138620,nCollision::cScrCommonFilter::~cScrCommonFilter,_ZN10nCollision16cScrCommonFilterD0Ev
 0014bdf4,rGrassWind::cParamSet::cParamSet,_ZN10rGrassWind9cParamSetC1Ej
-00189d38,uGrassWindDirection::Unk7F8::Unk7F8,_ZN19uGrassWindDirection6Unk7F8C1Ev
+00189d38,Unk00189d38::Unk00189d38,_ZN11Unk00189d38C1Ev
 00189f88,uGrassWind::uGrassWind,_ZN10uGrassWindC1Ejfff
 001c6cb8,MtNetObject::vf20,_ZN11MtNetObject4vf20Ev
 001c6d48,MtNetObject::vf10,_ZN11MtNetObject4vf10EP14MtPropertyList
