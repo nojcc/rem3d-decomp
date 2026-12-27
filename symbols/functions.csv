@@ -126,6 +126,9 @@ vaddr,name,mangled
 00447ca0,app::cKillCount::cDeath::vf10,_ZN3app10cKillCount6cDeath4vf10EP14MtPropertyList
 00447d70,app::cKillCount::cDeath::Dti::~Dti,_ZN3app10cKillCount6cDeath3DtiD1Ev
 00447d74,app::cKillCount::cDeath::~cDeath,_ZN3app10cKillCount6cDeathD0Ev
+00448ab8,app::cUnitVisibility::vf10,_ZN3app15cUnitVisibility4vf10EP14MtPropertyList
+00448f28,app::cUnitVisibility::vf18,_ZN3app15cUnitVisibility4vf18Ev
+00448fd4,app::cUnitVisibility::~cUnitVisibility,_ZN3app15cUnitVisibilityD0Ev
 0044df38,app::cArrangeInfoMajini::cArrangeInfoMajini,_ZN3app18cArrangeInfoMajiniC1Ev
 0044e658,app::rArrange::ArrangeList::ArrangeList,_ZN3app8rArrange11ArrangeListC1Ev
 00455380,app::Unk00455380::Unk00455380,_ZN3app11Unk00455380C1Ev
@@ -264,6 +267,9 @@ vaddr,name,mangled
 005c902c,mercs::cKillCount::cCount::~cCount,_ZN5mercs10cKillCount6cCountD0Ev
 005c911c,mercs::cKillCount::cDeath::Dti::~Dti,_ZN5mercs10cKillCount6cDeath3DtiD1Ev
 005c9120,mercs::cKillCount::cDeath::~cDeath,_ZN5mercs10cKillCount6cDeathD0Ev
+005ca194,mercs::cUnitVisibility::vf10,_ZN5mercs15cUnitVisibility4vf10EP14MtPropertyList
+005ca604,mercs::cUnitVisibility::vf18,_ZN5mercs15cUnitVisibility4vf18Ev
+005ca6b0,mercs::cUnitVisibility::~cUnitVisibility,_ZN5mercs15cUnitVisibilityD0Ev
 005e535c,mercs::Unk005e535c::Unk005e535c,_ZN5mercs11Unk005e535cC1Ev
 005eb230,mercs::cEventCollision::vf10,_ZN5mercs15cEventCollision4vf10EP14MtPropertyList
 005eb6b0,mercs::cEventCollision::FUN_005eb6b0,_ZN5mercs15cEventCollision12FUN_005eb6b0Ev
@@ -414,6 +420,8 @@ vaddr,name,mangled
 006ecffc,app::cKillCount::cCount::getDTI,_ZNK3app10cKillCount6cCount6getDTIEv
 006ed008,app::cKillCount::cDeath::Dti::newInstance,_ZNK3app10cKillCount6cDeath3Dti11newInstanceEv
 006ed068,app::cKillCount::cDeath::getDTI,_ZNK3app10cKillCount6cDeath6getDTIEv
+006ed564,app::cUnitVisibility::Dti::newInstance,_ZNK3app15cUnitVisibility3Dti11newInstanceEv
+006ed5e4,app::cUnitVisibility::getDTI,_ZNK3app15cUnitVisibility6getDTIEv
 006edb9c,app::cArrangeInfoMajini::Dti::newInstance,_ZNK3app18cArrangeInfoMajini3Dti11newInstanceEv
 006edbe8,app::rArrange::ArrangeList::Dti::newInstance,_ZNK3app8rArrange11ArrangeList3Dti11newInstanceEv
 006eeaa8,app::cEventCollision::FUN_006eeaa8,_ZNK3app15cEventCollision12FUN_006eeaa8Ev
@@ -483,6 +491,8 @@ vaddr,name,mangled
 00712e88,mercs::cKillCount::cCount::getDTI,_ZNK5mercs10cKillCount6cCount6getDTIEv
 00712e94,mercs::cKillCount::cDeath::Dti::newInstance,_ZNK5mercs10cKillCount6cDeath3Dti11newInstanceEv
 00712ef4,mercs::cKillCount::cDeath::getDTI,_ZNK5mercs10cKillCount6cDeath6getDTIEv
+007133f0,mercs::cUnitVisibility::Dti::newInstance,_ZNK5mercs15cUnitVisibility3Dti11newInstanceEv
+00713470,mercs::cUnitVisibility::getDTI,_ZNK5mercs15cUnitVisibility6getDTIEv
 007140a8,mercs::rStartPosition::Dti::newInstance,_ZNK5mercs14rStartPosition3Dti11newInstanceEv
 00715770,mercs::cEventCollision::FUN_00715770,_ZNK5mercs15cEventCollision12FUN_00715770Ev
 00715780,mercs::cEventCollision::FUN_00715780,_ZNK5mercs15cEventCollision12FUN_00715780Ei
@@ -573,6 +583,8 @@ vaddr,name,mangled
 00804498,cSystem::~cSystem,_ZN7cSystemD2Ev
 008048e0,MtDTI::getAllocator,_ZNK5MtDTI12getAllocatorEv
 0080723c,FUN_0080723c,_Z12FUN_0080723cPj6Handle
+008073fc,strcpy,strcpy
+0080746c,strlen,strlen
 00807544,__aeabi_memclr4,__aeabi_memclr4
 00807628,strcmp,
 008085f4,FUN_008085f4,_Z12FUN_008085f4x
