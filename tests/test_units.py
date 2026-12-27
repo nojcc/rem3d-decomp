@@ -188,12 +188,14 @@ def test_lost_match(tmp_path, capsys):
 
 def test_progress_counts_bytes():
     functions = {0x100000: {"code": 8}, 0x200000: {"code": 100}}
-    report = {"functions": [{"library": "game", "code": 8}]}
-    matched, total, rows = progress.summarize(
-        report, functions, {"game": {}, "sdk": {"ranges": [["0x200000", "0x300000"]]}}
-    )
+    libraries = {"game": {}, "sdk": {"ranges": [["0x200000", "0x300000"]]}}
+    report = {"functions": [{"address": "00100000", "library": "game", "code": 8}]}
+    matched, total, rows = progress.summarize(report, functions, libraries)
     assert (matched, total) == (8, 108)
     assert rows == [("game", 8, None, 1), ("sdk", 0, 100, 0)]
+    # A game unit's function in the SDK's range is the SDK's.
+    report["functions"].append({"address": "00200000", "library": "game", "code": 100})
+    assert progress.summarize(report, functions, libraries)[2] == [("game", 8, None, 1), ("sdk", 100, 100, 1)]
 
 
 def test_symbol_tables(tmp_path):

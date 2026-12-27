@@ -61,6 +61,9 @@ functions that the original linker removed; its `unused` list in `libraries.json
 
 One copy of each COMDAT group is kept, the first in path order.
 
+`tools/progress.py` counts a function for the library that owns its address, and for its unit's library only where
+no range holds it.
+
 ## Checks
 
 ```bash

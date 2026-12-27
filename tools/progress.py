@@ -13,14 +13,16 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from project import BuildError, Project  # noqa: E402
+from project import BuildError, Project, owner  # noqa: E402
 
 
 def summarize(report, functions, libraries):
     """(matched, total, [(library, matched, total or None, functions)])."""
     rows = []
+    # A function counts for the library that owns its address; where no range covers it, for its unit's.
+    owned = [(owner(libraries, int(f["address"], 16)) or f["library"], f) for f in report["functions"]]
     for name, lib in libraries.items():
-        placed = [f for f in report["functions"] if f["library"] == name]
+        placed = [f for library, f in owned if library == name]
         total = None
         if lib.get("ranges"):
             ranges = [(int(a, 16), int(b, 16)) for a, b in lib["ranges"]]

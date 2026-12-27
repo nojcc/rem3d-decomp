@@ -12,6 +12,14 @@ class BuildError(Exception):
     pass
 
 
+def owner(libraries, address):
+    """The library whose ranges hold the address, or None."""
+    for name, lib in libraries.items():
+        if any(int(lo, 16) <= address < int(hi, 16) for lo, hi in lib.get("ranges", ())):
+            return name
+    return None
+
+
 class Project:
     def __init__(self, root, table=None):
         self.root = Path(root).resolve()
