@@ -27,6 +27,9 @@ To use another compiler or other flags, edit `default` in `libraries.json`, or g
 
 ## Names
 
+The rows of the two tables in `symbols/` and of `matched.csv` are sorted by address, and nothing is in them twice.
+git merges these files line by line (`.gitattributes`), so branches that add rows do not conflict.
+
 A function goes to the address of its name: its symbol (the mangled name for C++) in `symbols/functions.csv`, or
 `FUN_<address>`, also as a C++ function or member. Data is found the same way, with `DAT_<address>` and
 `symbols/data.csv`. A file's `.data`, `.bss` or `.constdata` section is placed where its named objects say, and they
@@ -54,8 +57,8 @@ One copy of each COMDAT group is kept, the first in path order.
 ## Checks
 
 ```bash
-python3 tools/check.py                # formatting, lint, duplicate declarations, game data, tests, build
-python3 tools/check.py --fix          # apply the formatters first
+python3 tools/check.py                # formatting, lint, duplicate declarations, tables, game data, tests, build
+python3 tools/check.py --fix          # apply the formatters and sort the tables first
 python3 tools/progress.py             # matched code bytes
 python3 tools/checks/matched_kept.py --write   # after matching new functions
 python3 tools/words_off.py build/us/obj/src/....o <symbol>   # how far a function is from the original

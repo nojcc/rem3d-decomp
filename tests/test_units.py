@@ -8,6 +8,7 @@ import duplicate_types
 import game_data
 import matched_kept
 import progress
+import symbol_tables
 import words_off
 
 import symbols
@@ -103,3 +104,16 @@ def test_progress_counts_bytes():
     )
     assert (matched, total) == (8, 108)
     assert rows == [("game", 8, None, 1), ("sdk", 0, 100, 0)]
+
+
+def test_symbol_tables(tmp_path):
+    (tmp_path / "symbols").mkdir()
+    table = tmp_path / "symbols" / "functions.csv"
+    table.write_text("vaddr,name,mangled\n00100010,b,\n00100000,a,\n00100000,a,\n")
+    assert symbol_tables.main(["--root", str(tmp_path)]) == 1
+    assert symbol_tables.main(["--root", str(tmp_path), "--fix"]) == 0
+    assert table.read_text() == "vaddr,name,mangled\n00100000,a,\n00100010,b,\n"
+    for extra, problem in (("00100010,c,", "00100010 is also"), ("00100020,a,", "a is also")):
+        table.write_text("vaddr,name,mangled\n00100000,a,\n00100010,b,\n%s\n" % extra)
+        found = symbol_tables.problems(table, "symbols/functions.csv")
+        assert len(found) == 1 and problem in found[0]

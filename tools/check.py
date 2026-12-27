@@ -74,6 +74,10 @@ def types(args):
     return run(sys.executable, "tools/checks/duplicate_types.py")
 
 
+def tables(args):
+    return run(sys.executable, "tools/checks/symbol_tables.py", *(["--fix"] if args.fix else []))
+
+
 def game_data(args):
     return run(sys.executable, "tools/checks/game_data.py")
 
@@ -110,6 +114,7 @@ CHECKS = {
     "format-py": format_py,
     "lint-py": lint_py,
     "types": types,
+    "tables": tables,
     "game-data": game_data,
     "tests": tests,
     "build": build,
