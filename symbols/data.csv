@@ -25,6 +25,7 @@ vaddr,name,unit
 00815c9c,.constdata,src/game/rEventCollision
 00815de4,.constdata,src/game/rCollisionAdjust
 008396d8,.constdata,src/engine/cUnit
+0083fc50,.constdata,src/engine/cWind
 00841aa0,configuration_table,src/zlib/1.2.1/deflate
 00849d50,.constdata,src/demo/rEnemyParam
 0084a258,.constdata,src/demo/rEventCollision
@@ -48,6 +49,7 @@ vaddr,name,unit
 0085d1b8,_ZTV20cAICopiableParameter,
 0085df18,_ZTV5MtDTI,
 0085dfd8,_ZTV5cUnit,
+0085e020,_ZTV5cWind,
 0085e3c0,_ZTV6rModel,
 0085e870,_ZTV7MtArray,
 0085edbc,_ZTV8MtObject,
@@ -104,6 +106,7 @@ vaddr,name,unit
 009154b8,_ZN3app8rArrange11ArrangeList3DTIE,
 00916130,_ZN15MtCollisionUtil6MtList3DTIE,
 00916fc0,_ZN13cParticleNode3DTIE,
+00917098,_ZN5cWind3DTIE,
 00917cb4,_ZN16rAIWayPointGraph4Link3DTIE,
 00918524,_ZN19uGrassWindDirection3DTIE,
 0091e0b8,_ZN3app11rEnemyParam6cParam3DTIE,

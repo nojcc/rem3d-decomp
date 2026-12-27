@@ -3,6 +3,9 @@
 
 #include "types.h"
 
+#include <float.h>
+#include <math.h>
+
 // Vectors as the engine copies them: component by component, the three-component one with its padding zeroed.
 struct MtFloat3 {
     f32 x, y, z;
@@ -10,6 +13,24 @@ struct MtFloat3 {
     MtFloat3() {
     }
     MtFloat3(f32 x, f32 y, f32 z) : x(x), y(y), z(z) {
+    }
+};
+
+// A least value and how far above it to go.
+struct MtRange {
+    f32 low, width;
+
+    MtRange() {
+    }
+    MtRange(f32 low, f32 width) : low(low), width(width) {
+    }
+    MtRange(const MtRange& r) : low(r.low), width(r.width) {
+    }
+    f32 middle() const {
+        return low + width * 0.5f;
+    }
+    f32 halfWidth() const {
+        return width * 0.5f;
     }
 };
 
@@ -35,6 +56,15 @@ struct __attribute__((aligned(8))) MtVector3 {
         z = v.z;
         pad = 0.0f;
         return *this;
+    }
+    // The vector at length 1, or itself when it has none.
+    MtVector3 getNormalized() const {
+        f32 length = sqrtf(x * x + y * y + z * z);
+        if (length < FLT_EPSILON) {
+            return *this;
+        }
+        f32 inverse = 1.0f / length;
+        return MtVector3(x * inverse, y * inverse, z * inverse);
     }
 };
 
