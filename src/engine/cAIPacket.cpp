@@ -1,7 +1,9 @@
 #include "engine/cAIPacket.h"
+#include "engine/cAIAStar.h"
 #include "engine/cAIGraph.h"
 
 // cAIGraph's own factory is left out: with this name for the factory's class it does not fit the link order.
+MT_NEW_INSTANCE(cAIAStar)
 MT_NEW_INSTANCE(cAIGraph::Node)
 MT_NEW_INSTANCE(cAIGraph::Area)
 MT_NEW_INSTANCE(cAIPacketList)
@@ -68,5 +70,12 @@ cAIGraph::Area::~Area() {
 void cAIGraph::Node::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mID", &mID, MtProperty::ATTR_READ_ONLY));
     list->FUN_002234b8(MtProperty(this, "mNumberOfLink", &mNumberOfLink, MtProperty::ATTR_READ_ONLY));
+}
+#endif
+
+#ifdef NON_MATCHING
+void cAIAStar::vf10(MtPropertyList* list) {
+    cAITask::vf10(list);
+    list->FUN_002234b8(MtProperty(this, "mSecurityCost", &mSecurityCost));
 }
 #endif
