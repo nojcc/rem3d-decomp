@@ -1,0 +1,26 @@
+{
+  "us": {
+    "title": "Resident Evil: The Mercenaries 3D",
+    "region": "USA",
+    "version": "1.0",
+    "title_id": "0004000000035900",
+    "product_code": "CTR-P-ABME",
+    "remaster_version": 0,
+    "code_bin": {
+      "size": "0x7D6000",
+      "md5": "304b8812ecd2fec9f9fa6abd5c6c2d4b",
+      "sha1": "c8d83b0f40edb2f5007c84cf46ac7d397ecb0b06",
+      "sha256": "5dcecc966ecae6486a02cd29e59cb6ad4fdc9e5ce57b65e993235a83ba1875e2"
+    },
+    "exheader_bin": {
+      "size": "0x400",
+      "sha256": "30f4258e77d2dc47f6c9492921bf8d70cb11a2ccd01b0e7498a3ddad765d0897"
+    },
+    "segments": {
+      ".text": ["0x100000", "0x8111AC"],
+      ".rodata": ["0x812000", "0x8A9EE4"],
+      ".data": ["0x8AA000", "0x8D59E0"],
+      ".bss": ["0x8D59E0", "0x92D9FC"]
+    }
+  }
+}
