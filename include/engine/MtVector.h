@@ -86,7 +86,7 @@ struct MtAABB {
     MtVector3 max;
 };
 
-struct MtVector4 {
+struct __attribute__((aligned(8))) MtVector4 {
     f32 x, y, z, w;
 
     MtVector4() {
@@ -101,6 +101,9 @@ struct MtVector4 {
         z = v.z;
         w = v.w;
         return *this;
+    }
+    bool operator!=(const MtVector4& v) const {
+        return x != v.x || y != v.y || z != v.z || w != v.w;
     }
 };
 
