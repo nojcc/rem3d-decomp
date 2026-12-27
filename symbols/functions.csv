@@ -1605,6 +1605,12 @@ vaddr,name,mangled
 006047e8,nZone::ShapeInfoCone::setHeight,_ZN5nZone13ShapeInfoCone9setHeightEf
 00604804,nZone::ShapeInfoCone::ShapeInfoCone,_ZN5nZone13ShapeInfoConeC1Ev
 00604868,nZone::ShapeInfoCone::~ShapeInfoCone,_ZN5nZone13ShapeInfoConeD0Ev
+00605698,nZone::ShapeInfoPoint::vf38,_ZN5nZone14ShapeInfoPoint4vf38ERK9MtVector3
+006056c4,nZone::ShapeInfoPoint::vf10,_ZN5nZone14ShapeInfoPoint4vf10EP14MtPropertyList
+0060576c,nZone::ShapeInfoPoint::vf18,_ZN5nZone14ShapeInfoPoint4vf18ERKNS_13ShapeInfoBaseE
+006057a4,nZone::ShapeInfoPoint::MyDTI::~MyDTI,_ZN5nZone14ShapeInfoPoint5MyDTID1Ev
+006057a8,nZone::ShapeInfoPoint::ShapeInfoPoint,_ZN5nZone14ShapeInfoPointC1Ev
+006057f0,nZone::ShapeInfoPoint::~ShapeInfoPoint,_ZN5nZone14ShapeInfoPointD0Ev
 00606114,nZone::ShapeInfoSphere::vf38,_ZN5nZone15ShapeInfoSphere4vf38ERK9MtVector3
 00606130,nZone::ShapeInfoSphere::vf10,_ZN5nZone15ShapeInfoSphere4vf10EP14MtPropertyList
 00606214,nZone::ShapeInfoSphere::vf18,_ZN5nZone15ShapeInfoSphere4vf18ERKNS_13ShapeInfoBaseE
@@ -2697,6 +2703,11 @@ vaddr,name,mangled
 00717840,nZone::ShapeInfoCone::vf24,_ZNK5nZone13ShapeInfoCone4vf24ERK9MtVector3
 00717908,nZone::ShapeInfoCone::getDTI,_ZNK5nZone13ShapeInfoCone6getDTIEv
 00717914,nZone::ShapeInfoCone::getHeight,_ZNK5nZone13ShapeInfoCone9getHeightEv
+00717ce8,nZone::ShapeInfoPoint::vf34,_ZNK5nZone14ShapeInfoPoint4vf34Ev
+00717d10,nZone::ShapeInfoPoint::vf20,_ZNK5nZone14ShapeInfoPoint4vf20Ev
+00717d18,nZone::ShapeInfoPoint::MyDTI::newInstance,_ZNK5nZone14ShapeInfoPoint5MyDTI11newInstanceEv
+00717d94,nZone::ShapeInfoPoint::vf24,_ZNK5nZone14ShapeInfoPoint4vf24ERK9MtVector3
+00717dd8,nZone::ShapeInfoPoint::getDTI,_ZNK5nZone14ShapeInfoPoint6getDTIEv
 00717ff8,nZone::ShapeInfoSphere::vf34,_ZNK5nZone15ShapeInfoSphere4vf34Ev
 00718020,nZone::ShapeInfoSphere::vf20,_ZNK5nZone15ShapeInfoSphere4vf20Ev
 00718028,nZone::ShapeInfoSphere::MyDTI::newInstance,_ZNK5nZone15ShapeInfoSphere5MyDTI11newInstanceEv

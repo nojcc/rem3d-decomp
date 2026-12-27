@@ -632,6 +632,39 @@ void ShapeInfoCone::setHeight(f32 height) {
     mHeight = atLeast(height, 0.001f);
 }
 
+ShapeInfoPoint::ShapeInfoPoint() {
+    mPos = DAT_008edab0;
+}
+
+MT_NEW_INSTANCE(ShapeInfoPoint)
+
+void ShapeInfoPoint::vf38(const MtVector3& pos) {
+    mPos = pos;
+}
+
+bool ShapeInfoPoint::vf18(const ShapeInfoBase& other) {
+    const ShapeInfoPoint& point = static_cast<const ShapeInfoPoint&>(other);
+    mDecay = point.mDecay;
+    mPos = point.mPos;
+    return true;
+}
+
+ShapeInfoPoint::~ShapeInfoPoint() {
+}
+
+u32 ShapeInfoPoint::vf20() const {
+    return 7;
+}
+
+bool ShapeInfoPoint::vf24(const MtVector3& pos) const {
+    f32 x = mPos.x - pos.x, y = mPos.y - pos.y, z = mPos.z - pos.z;
+    return x * x + y * y + z * z < FLT_EPSILON;
+}
+
+MtVector3 ShapeInfoPoint::vf34() const {
+    return mPos;
+}
+
 #ifdef NON_MATCHING
 // Not matching: the tables of constants do not have the same layout.
 void ShapeInfoBase::vf10(MtPropertyList* list) {
@@ -741,6 +774,13 @@ void ShapeInfoCone::vf10(MtPropertyList* list) {
         MtProperty(this, "mHeight", MtProperty::TYPE_F32, &ShapeInfoCone::getHeight, &ShapeInfoCone::setHeight, 0x80));
     list->FUN_002234b8(MtProperty(this, "mTopRadius", &mTopRadius));
     list->FUN_002234b8(MtProperty(this, "mBottomRadius", &mBottomRadius));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+}
+
+void ShapeInfoPoint::vf10(MtPropertyList* list) {
+    ShapeInfoBase::vf10(list);
+    list->FUN_002234b8(MtProperty(this, "Shape", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "mPos", &mPos));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }
 #endif

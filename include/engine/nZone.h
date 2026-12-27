@@ -199,6 +199,22 @@ class ShapeInfoCone : public ShapeInfoBase {
     f32 mBottomRadius;
 };
 
+// A single point.
+class ShapeInfoPoint : public ShapeInfoBase {
+    MT_CLASS(ShapeInfoPoint)
+
+    ShapeInfoPoint();
+    virtual ~ShapeInfoPoint();
+    virtual void vf10(MtPropertyList* list);
+    virtual bool vf18(const ShapeInfoBase& other);
+    virtual u32 vf20() const;
+    virtual bool vf24(const MtVector3& pos) const;
+    virtual MtVector3 vf34() const;
+    virtual void vf38(const MtVector3& pos);
+
+    MtVector3 mPos;
+};
+
 } // namespace nZone
 
 #endif
