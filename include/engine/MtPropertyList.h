@@ -3,6 +3,7 @@
 
 #include "engine/MtColor.h"
 #include "engine/MtEaseCurve.h"
+#include "engine/MtFloat2.h"
 #include "engine/MtHermiteCurve.h"
 #include "engine/MtObject.h"
 #include "engine/MtQuaternion.h"
@@ -45,6 +46,7 @@ class MtProperty {
         TYPE_EVENT32 = 0x1c, // an event that passes a number
         TYPE_GROUP_END = 0x1f,
         TYPE_CSTRING = 0x20,
+        TYPE_FLOAT2 = 0x22,
         TYPE_FLOAT3 = 0x23,
         TYPE_EASE_CURVE = 0x28,
         TYPE_AABB = 0x2f,
@@ -155,6 +157,10 @@ class MtProperty {
         : mName(name), mType(TYPE_QUATERNION), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
           mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
     }
+    MtProperty(MtObject* owner, const char* name, MtFloat2* data, u16 attr = 0, u32 count = 0)
+        : mName(name), mType(TYPE_FLOAT2), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
+          mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
+    }
     // An event: a function to call, with no value.
     MtProperty(MtObject* owner, const char* name, Func func, u16 attr = 0)
         : mName(name), mType(TYPE_EVENT), mAttr(attr), mpOwner(owner), mGet(func), mCount(0), mSet(0), mSetCount(0),
@@ -200,6 +206,14 @@ class MtProperty {
                Func getCount = 0, Func setCount = 0)
         : mName(name), mType(type), mAttr(attr | ATTR_ACCESSOR), mpOwner(owner), mGet(reinterpret_cast<Func>(get)),
           mGetCount(getCount), mSet(set), mSetCount(setCount), mIndex(0), mpNext(0), mpPrev(0) {
+    }
+    // A value behind a getter, with a function in place of a setter. set is a plain template argument, as in the
+    // arrays' constructor: the image's read-only properties share that constructor's constant.
+    template <class R, class C, class Set>
+    MtProperty(MtObject* owner, const char* name, Type type, R (C::*get)() const, u16 attr, Set set, Func getCount = 0,
+               Func setCount = 0)
+        : mName(name), mType(type), mAttr(attr | ATTR_ACCESSOR), mpOwner(owner), mGet(reinterpret_cast<Func>(get)),
+          mGetCount(getCount), mSet(reinterpret_cast<Func>(set)), mSetCount(setCount), mIndex(0), mpNext(0), mpPrev(0) {
     }
     // A value behind a getter and a setter.
     template <class Get, class C, class V>

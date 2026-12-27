@@ -20,6 +20,10 @@ class uCoord : public cUnit {
     virtual void vf48();
     virtual void vf4C() const; // const by the link order
 
+    uCoord* FUN_0063a028() {
+        return mpParent;
+    }
+
     uCoord* mpParent;
     s32 mParentNo;
     char unk38[8];

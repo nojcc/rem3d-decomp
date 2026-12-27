@@ -14,6 +14,7 @@ vaddr,name,unit
 0073ea40,__sti___12_cPrimObj_cpp,src/engine/cPrimObj
 00740174,__sti___12_sLtSound_cpp,src/engine/sLtSound
 00741594,__sti___13_cResource_cpp,src/engine/cResource
+00742a6c,__sti___13_uEffect2D_cpp,src/engine/uEffect2D
 00742cd8,__sti___13_uLtFilter_cpp,src/engine/uLtFilter
 00746f74,__sti___14_cKillCount_cpp,src/game/cKillCount
 0074716c,__sti___14_cKillCount_cpp,src/demo/cKillCount
@@ -230,6 +231,7 @@ vaddr,name,unit
 0085f374,_ZTV9cGUIObj2D,
 0085f564,_ZTV9sLtRender,
 0085f718,_ZTV9uColorFog,
+0085f764,_ZTV9uEffect2D,
 0085fb48,_ZTVN10nCollision16cScrCommonFilter3DtiE,
 0085fb5c,_ZTVN10nCollision16cScrCommonFilterE,
 00860018,_ZTVN10rGrassWind3DtiE,
@@ -483,6 +485,7 @@ vaddr,name,unit
 0089c474,_ZTV11Unk00692c00,
 0089c590,_ZTVN9cResource3DtiE,
 0089c88c,_ZTVN9uColorFog3DtiE,
+0089c8a0,_ZTVN9uEffect2D3DtiE,
 008a4bd2,DAT_008a4bd2,
 008ab6d0,DAT_008ab6d0,
 008aba60,.data,src/game/uCameraManage
@@ -738,6 +741,7 @@ vaddr,name,unit
 00917470,_ZN5nDraw7Texture3DTIE,
 00917cb4,_ZN16rAIWayPointGraph4Link3DTIE,
 00918350,_ZN10sVibration3DTIE,
+00918428,_ZN9uEffect2D3DTIE,
 009184b8,_ZN12uGrassEffect3DTIE,
 009184dc,_ZN10uGrassWind3DTIE,
 00918524,_ZN19uGrassWindDirection3DTIE,
