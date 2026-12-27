@@ -922,8 +922,12 @@ address,name,unit
 0064b19c,_ZN6uMovieC1Ev,src/engine/uMovie
 0064b1e8,_ZN6uMovieD0Ev,src/engine/uMovie
 0064dab0,_ZN7MtArray12FUN_0064dab0Ei,src/engine/MtArray
+0064eee0,_ZN7cSystem4vf10EP14MtPropertyList,src/engine/cSystem
+0064ef70,_ZN7cSystem4vf1CEv,src/engine/cSystem
 0064ef74,_ZN7cSystem3DtiD1Ev,src/engine/cSystem
+0064ef78,_ZN7cSystem4vf18Ev,src/engine/cSystem
 0064f028,_ZN7cSystemdlEPv,src/engine/cSystem
+0064f050,_ZN7cSystemnwEjj,src/engine/cSystem
 006616e8,_ZN7uCamera3DtiD1Ev,src/engine/uCamera
 006616ec,_ZN7uCameraC1Ev,src/engine/uCamera
 00668ba0,_ZN7uFilter3DtiD1Ev,src/engine/uLtFilter
@@ -1448,6 +1452,7 @@ address,name,unit
 0071a084,_ZNK6uMovie6Player7Decoder3Dti11newInstanceEv,src/engine/uMovie
 0071a0c4,_ZNK6uMovie6Player7Decoder6getDTIEv,src/engine/uMovie
 0071a0d0,_ZNK6uMovie6getDTIEv,src/engine/uMovie
+0071a2c0,_ZNK7cSystem3Dti11newInstanceEv,src/engine/cSystem
 0071aaf0,_ZNK7uCamera3Dti11newInstanceEv,src/engine/uCamera
 0071b954,_ZNK8MtObject4vf0CEv,src/engine/MtObject
 0071b95c,_ZNK8MtObject3Dti11newInstanceEv,src/engine/MtObject

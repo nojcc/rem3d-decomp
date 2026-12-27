@@ -1073,9 +1073,12 @@ vaddr,name,mangled
 0064edc4,cAITask::~cAITask,_ZN7cAITaskD2Ev
 0064eee0,cSystem::vf10,_ZN7cSystem4vf10EP14MtPropertyList
 0064eee4,cSystem::FUN_0064eee4,_ZN7cSystem12FUN_0064eee4Ev
+0064ef70,cSystem::vf1C,_ZN7cSystem4vf1CEv
 0064ef74,cSystem::Dti::~Dti,_ZN7cSystem3DtiD1Ev
+0064ef78,cSystem::vf18,_ZN7cSystem4vf18Ev
 0064ef7c,cSystem::FUN_0064ef7c,_ZN7cSystem12FUN_0064ef7cEv
 0064f028,cSystem::operator delete,_ZN7cSystemdlEPv
+0064f050,cSystem::operator new,_ZN7cSystemnwEjj
 0065fd78,uCamera::vf10,_ZN7uCamera4vf10EP14MtPropertyList
 00660db0,uCamera::vf20,_ZN7uCamera4vf20Ev
 006616e8,uCamera::Dti::~Dti,_ZN7uCamera3DtiD1Ev
@@ -1594,6 +1597,7 @@ vaddr,name,mangled
 0071a084,uMovie::Player::Decoder::Dti::newInstance,_ZNK6uMovie6Player7Decoder3Dti11newInstanceEv
 0071a0c4,uMovie::Player::Decoder::getDTI,_ZNK6uMovie6Player7Decoder6getDTIEv
 0071a0d0,uMovie::getDTI,_ZNK6uMovie6getDTIEv
+0071a2c0,cSystem::Dti::newInstance,_ZNK7cSystem3Dti11newInstanceEv
 0071aaf0,uCamera::Dti::newInstance,_ZNK7uCamera3Dti11newInstanceEv
 0071b398,MtColorF::FUN_0071b398,_ZNK8MtColorF12FUN_0071b398Ev
 0071b954,MtObject::vf0C,_ZNK8MtObject4vf0CEv

@@ -2,6 +2,9 @@
 #define ENGINE_C_SYSTEM_H
 
 #include "engine/MtObject.h"
+#include "engine/Unk00267658.h"
+
+extern s8 DAT_008be744; // probably set when every system is shared between threads
 
 // What MT_CLASS declares, written out: operator delete is not inline here. The systems that declare none of their own
 // call it.
@@ -31,11 +34,12 @@ class cSystem : public MtObject {
     virtual void vf18();
     virtual void vf1C();
 
-    void FUN_0064eee4(); // probably enters the critical section
-    void FUN_0064ef7c(); // probably leaves it
+    // Probably enter and leave the critical section, if this system or every system is shared between threads.
+    void FUN_0064eee4();
+    void FUN_0064ef7c();
 
-    char unk04[0xc]; // probably a critical section
-    bool unk10;
+    Unk00267658 mCriticalSection;
+    s8 unk10; // probably set for a system that several threads use
 };
 
 #endif
