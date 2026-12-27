@@ -581,6 +581,7 @@ vaddr,name,mangled
 004ab1a4,mercs::cArrangeListParam::cArrangeList::Dti::~Dti,_ZN5mercs17cArrangeListParam12cArrangeList3DtiD1Ev
 004ab1a8,mercs::cArrangeListParam::cArrangeList::~cArrangeList,_ZN5mercs17cArrangeListParam12cArrangeListD0Ev
 004ba594,mercs::Unk004ba594::FUN_004ba594,_ZN5mercs11Unk004ba59412FUN_004ba594Ev
+004ba620,mercs::cOptionMerceParameter::FUN_004ba620,_ZN5mercs21cOptionMerceParameter12FUN_004ba620Eb
 004e3980,mercs::cFlowManageArea::Dti::~Dti,_ZN5mercs15cFlowManageArea3DtiD1Ev
 004e3a48,mercs::cFlowStateManager::FUN_004e3a48,_ZN5mercs17cFlowStateManager12FUN_004e3a48EPKPK5MtDTIj
 004e3bf0,mercs::cFlowStateManager::vf10,_ZN5mercs17cFlowStateManager4vf10EP14MtPropertyList
@@ -658,6 +659,7 @@ vaddr,name,mangled
 005a98a0,mercs::cSkillEffect::Dti::~Dti,_ZN5mercs12cSkillEffect3DtiD1Ev
 005a98a4,mercs::cSkillEffect::~cSkillEffect,_ZN5mercs12cSkillEffectD0Ev
 005a99a0,mercs::uCharaBase::FUN_005a99a0,_ZN5mercs10uCharaBase12FUN_005a99a0Ev
+005ab960,mercs::Unk005ab960::FUN_005ab960,_ZN5mercs11Unk005ab96012FUN_005ab960Eff
 005ad5b0,mercs::rAttackParam::AttackParam::vf10,_ZN5mercs12rAttackParam11AttackParam4vf10EP14MtPropertyList
 005adb30,mercs::rAttackParam::AttackParam::Dti::~Dti,_ZN5mercs12rAttackParam11AttackParam3DtiD1Ev
 005adb34,mercs::rAttackParam::AttackParam::AttackParam,_ZN5mercs12rAttackParam11AttackParamC1Ev
@@ -988,6 +990,7 @@ vaddr,name,mangled
 00678b48,nNetwork::Member::~Member,_ZN8nNetwork6MemberD1Ev
 00686738,sLtSound::CategoryFilter::Dti::~Dti,_ZN8sLtSound14CategoryFilter3DtiD1Ev
 00686778,sLtSound::CategoryFilter::~CategoryFilter,_ZN8sLtSound14CategoryFilterD0Ev
+006893a4,Unk0068d00c::FUN_006893a4,_ZN11Unk0068d00c12FUN_006893a4Efb
 0068d00c,Unk0068d00c::FUN_0068d00c,_ZN11Unk0068d00c12FUN_0068d00cEP8MtObjectMS1_FvvE
 0068da88,sLtSound::Dti::~Dti,_ZN8sLtSound3DtiD1Ev
 0068eb94,sLtSound::Reverb::setDensity,_ZN8sLtSound6Reverb10setDensityEf

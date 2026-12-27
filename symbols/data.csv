@@ -394,6 +394,7 @@ vaddr,name,unit
 008d5838,_ZN11MtSingletonIN5mercs11sGameConfigELj1EE10sInstancesE,
 008d5894,_ZGVN11MtSingletonIN5mercs7sPlayerELj1EE10sInstancesE,
 008d5898,_ZN11MtSingletonIN5mercs7sPlayerELj1EE10sInstancesE,
+008d58a8,_ZN5mercs11Unk005ab96010mpInstanceE,
 008d58d8,_ZN5mercs11Unk008d58d810mpInstanceE,
 008d5948,_ZN5mercs11Unk008d594810mpInstanceE,
 008d5da0,_ZN5mercs11uActionIcon10cIconParam3DTIE,

@@ -2,16 +2,9 @@
 #define ENGINE_U_MOVIE_H
 
 #include "engine/MtStream.h"
+#include "engine/Unk0068d00c.h"
 #include "engine/cUnit.h"
 #include "sdk/svc.h"
-
-// Probably runs and removes tasks: a member function of an object that a thread calls.
-class Unk0068d00c {
-  public:
-    void FUN_0068d00c(MtObject* object, void (MtObject::*task)()); // not written; probably removes it
-};
-
-extern Unk0068d00c* DAT_008be7e0;
 
 // Probably destroys a thread. It hands the handle to the object whose pointer is at 0x91bd2c, so it is taken to be a
 // static member of that object's class: the link order does not allow a free function here.
