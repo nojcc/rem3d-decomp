@@ -68,7 +68,7 @@ void sMain::FUN_006080a8() {
     unkF0.unk4 = (f32)unkF0.unk10.unk08 - (f32)since;
 }
 
-bool sMain::FUN_006081d8() const {
+bool sMain::FUN_006081d8() {
     u32 id = getCurrentThreadId();
     return unk70 == id;
 }
@@ -80,7 +80,7 @@ void sMain::setJobThreadNum(u32 num) {
     mJobThreadNum = mCPULogicalProcessorNum < num ? mCPULogicalProcessorNum : num;
 }
 
-s32 sMain::FUN_00608c80() const {
+s32 sMain::FUN_00608c80() {
     u32 id = getCurrentThreadId();
     return unk70 == id ? 0 : -1;
 }

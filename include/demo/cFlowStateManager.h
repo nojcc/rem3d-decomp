@@ -49,15 +49,15 @@ class cFlowStateManager : public MtObject {
     // state.
     void FUN_003d7ed4(const MtDTI* const* dtis, u32 num);
     // The accessors of the property mParam.
-    MtObject* FUN_003d84c0() const;
+    MtObject* FUN_003d84c0();
     void FUN_003d84e0(MtObject* param);
     // The accessors of the property mArray.
-    cFlowStateBase* FUN_003d84c8(u32 index) const;
+    cFlowStateBase* FUN_003d84c8(u32 index);
     void FUN_003d84e4(cFlowStateBase* state, u32 index);
-    u32 FUN_003d84e8() const;
+    u32 FUN_003d84e8();
     void FUN_003d84f0(u32 num);
     // The accessors of the property mActiveState.
-    cFlowStateBase* FUN_003d84f4() const;
+    cFlowStateBase* FUN_003d84f4();
     void FUN_003d8510(cFlowStateBase* state);
     // Goes on to the next state, or ends after the last.
     void FUN_003d8674();

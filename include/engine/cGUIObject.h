@@ -62,7 +62,7 @@ class cGUIObject : public MtObject {
     virtual void vf28(void* context);
     virtual void vf2C(void* context);
     virtual void vf30(const MtMatrix& matrix); // sets the matrix
-    virtual bool vf34(s32 x, s32 y);           // probably whether the point is on the object
+    virtual bool vf34(s32 x, s32 y) const;     // probably whether the point is on the object
     virtual void* vf38(u32 size);              // allocates for the object
     virtual void vf3C() {
     } // removed from every vtable in the image

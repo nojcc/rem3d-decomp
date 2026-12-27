@@ -13,11 +13,11 @@ inline uGsParticle::uGsParticle() : unk30(0), mDrawPass(6), mpTexture(0), mpProc
 uGsParticle::~uGsParticle() {
     sLtGpuParticle::getInstance()->FUN_00233620(unk30);
     if (mpTexture) {
-        FUN_00697960(mpTexture);
+        mpTexture->FUN_00697960();
         mpTexture = 0;
     }
     if (mpProcTex) {
-        FUN_00697960(mpProcTex);
+        mpProcTex->FUN_00697960();
         mpProcTex = 0;
     }
 }
@@ -46,11 +46,11 @@ void uGsParticle::FUN_001d7f40(bool clip) {
 void uGsParticle::setTexture(cResource* texture) {
     if (mpTexture != texture) {
         if (mpTexture) {
-            FUN_00697960(mpTexture);
+            mpTexture->FUN_00697960();
             mpTexture = 0;
         }
         if (texture) {
-            FUN_00697924(texture);
+            texture->FUN_00697924();
         }
         mpTexture = texture;
     }
@@ -124,11 +124,11 @@ void uGsParticle::FUN_001d9e54(bool pointSampling) {
 void uGsParticle::FUN_001d9e6c(cResource* procTex) {
     if (mpProcTex != procTex) {
         if (mpProcTex) {
-            FUN_00697960(mpProcTex);
+            mpProcTex->FUN_00697960();
             mpProcTex = 0;
         }
         if (procTex) {
-            FUN_00697924(procTex);
+            procTex->FUN_00697924();
         }
         mpProcTex = procTex;
     }

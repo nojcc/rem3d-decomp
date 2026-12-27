@@ -28,7 +28,7 @@ class sVibration : public cSystem {
         }
         void release() {
             if (mpVibration) {
-                FUN_00697960(mpVibration);
+                mpVibration->FUN_00697960();
                 mpVibration = 0;
             }
         }

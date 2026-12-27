@@ -112,7 +112,7 @@ void sVibration::FUN_00181924(cResource* res) {
     mpVibration.release();
     mpVibration.mp = res;
     if (mpVibration.mp) {
-        FUN_00697924(mpVibration.mp);
+        mpVibration.mp->FUN_00697924();
     }
 }
 

@@ -31,7 +31,7 @@ uMotionCamera::uMotionCamera() {
 
 uMotionCamera::~uMotionCamera() {
     if (mpCameraList) {
-        FUN_00697960(mpCameraList);
+        mpCameraList->FUN_00697960();
         mpCameraList = 0;
     }
 }
@@ -49,12 +49,12 @@ f32 uMotionCamera::FUN_00218350() {
 
 void uMotionCamera::FUN_002183a8(rCameraList* list) {
     if (mpCameraList) {
-        FUN_00697960(mpCameraList);
+        mpCameraList->FUN_00697960();
         mpCameraList = 0;
     }
     mpCameraList = list;
     if (mpCameraList) {
-        FUN_00697924(mpCameraList);
+        mpCameraList->FUN_00697924();
     }
 }
 

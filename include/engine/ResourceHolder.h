@@ -12,13 +12,13 @@ struct ResourceHolder {
             release();
             mp = res;
             if (mp) {
-                FUN_00697924(mp);
+                mp->FUN_00697924();
             }
         }
     }
     void release() {
         if (mp) {
-            FUN_00697960(mp);
+            mp->FUN_00697960();
             mp = 0;
         }
     }

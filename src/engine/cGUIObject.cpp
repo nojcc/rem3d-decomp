@@ -472,7 +472,7 @@ bool cGUIObject::isLoop() const {
     return mFlag & FLAG_LOOP ? true : false;
 }
 
-bool cGUIObject::vf34(s32 x, s32 y) {
+bool cGUIObject::vf34(s32 x, s32 y) const {
     return false;
 }
 

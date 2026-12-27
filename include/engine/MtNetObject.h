@@ -29,7 +29,7 @@ class MtNetObject : public MtObject {
     MtNetObject();
     virtual ~MtNetObject();
     virtual void vf10(MtPropertyList* list);
-    virtual bool vf18();                              // probably whether there is an error
+    virtual bool vf18() const;                        // probably whether there is an error
     virtual void vf1C(Fatal* out);                    // probably copies the error
     virtual void vf20();                              // probably clears the error
     virtual void vf24(const Fatal* fatal);            // probably records an error, if there is none yet

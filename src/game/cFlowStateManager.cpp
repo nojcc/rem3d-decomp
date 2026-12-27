@@ -52,11 +52,11 @@ void cFlowStateManager::vf10(MtPropertyList* list) {
 }
 #endif
 
-MtObject* cFlowStateManager::FUN_004e4034() const {
+MtObject* cFlowStateManager::FUN_004e4034() {
     return mParam.get();
 }
 
-cFlowStateBase* cFlowStateManager::FUN_004e403c(u32 index) const {
+cFlowStateBase* cFlowStateManager::FUN_004e403c(u32 index) {
     return index < static_cast<u32>(mArray.mNum) ? mArray.get(index) : 0;
 }
 
@@ -66,14 +66,14 @@ void cFlowStateManager::FUN_004e4054(MtObject* param) {
 void cFlowStateManager::FUN_004e4058(cFlowStateBase* state, u32 index) {
 }
 
-u32 cFlowStateManager::FUN_004e405c() const {
+u32 cFlowStateManager::FUN_004e405c() {
     return mArray.mNum;
 }
 
 void cFlowStateManager::FUN_004e4064(u32 num) {
 }
 
-cFlowStateBase* cFlowStateManager::FUN_004e4068() const {
+cFlowStateBase* cFlowStateManager::FUN_004e4068() {
     return mStateNo < mArray.mNum ? mArray.get(mStateNo) : 0;
 }
 

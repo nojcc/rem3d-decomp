@@ -69,7 +69,7 @@ cEventCollision::cEventCollision() {
 
 cEventCollision::~cEventCollision() {
     if (mpResource) {
-        FUN_00697960(mpResource);
+        mpResource->FUN_00697960();
         mpResource = 0;
     }
     mHit.clear();

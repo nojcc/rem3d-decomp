@@ -22,7 +22,7 @@ void MtNetObject::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }
 
-bool MtNetObject::vf18() {
+bool MtNetObject::vf18() const {
     return mFatal.mNo != 0;
 }
 

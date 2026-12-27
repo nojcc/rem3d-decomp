@@ -66,9 +66,9 @@ class sMain : public cSystem {
     s8 getFrameWait() const;
     void FUN_00608010();
     void FUN_006080a8();
-    bool FUN_006081d8() const; // whether this is the thread that made the object
+    bool FUN_006081d8(); // whether this is the thread that made the object
     void setJobThreadNum(u32 num);
-    s32 FUN_00608c80() const;
+    s32 FUN_00608c80();
     u32 FUN_00608cd0();
     void FUN_00608cd8();
     void FUN_00609310();

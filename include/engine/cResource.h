@@ -19,6 +19,11 @@ class cResource : public MtObject {
     virtual void vf28();
     virtual bool vf2C(MtStream& stream); // probably loads the file
 
+    // Probably releases a loaded resource.
+    void FUN_00697960();
+    // Probably adds a reference to a loaded resource.
+    void FUN_00697924();
+
     char mPath[0x40];
     s32 mRefCount;
     u32 mAttr;
@@ -28,11 +33,5 @@ class cResource : public MtObject {
     u32 unk54;
     u64 mID;
 };
-
-// Probably releases a loaded resource.
-void FUN_00697960(cResource* res);
-
-// Probably adds a reference to a loaded resource.
-void FUN_00697924(cResource* res);
 
 #endif
