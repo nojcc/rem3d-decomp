@@ -214,6 +214,8 @@ address,name,unit
 0042d85c,_ZN3app12rAttackParam11AttackParamD0Ev,src/demo/rAttackParam
 004304a0,_ZN3app10cPcsCamera15cPcsCameraParamC1Ev,src/demo/cPcsCamera
 004304e0,_ZN3app10cPcsCamera15cPcsCameraParamD0Ev,src/demo/cPcsCamera
+0043350c,_ZN3app10rTPSCamera8cElement4vf18ER11Unk001ddd30,src/demo/rTPSCamera
+00433614,_ZN3app10rTPSCamera8cElement3DtiD1Ev,src/demo/rTPSCamera
 00435124,_ZN3app11cCameraBase4vf50EP8MtMatrix,src/demo/cCameraBase
 00435150,_ZN3app11cCameraBase4vf3CEi,src/demo/cCameraBase
 00435900,_ZN3app11cCameraBase12FUN_00435900Ev,src/demo/cCameraBase
@@ -426,6 +428,8 @@ address,name,unit
 005adba8,_ZN5mercs12rAttackParam11AttackParamD0Ev,src/game/rAttackParam
 005b07ec,_ZN5mercs10cPcsCamera15cPcsCameraParamC1Ev,src/game/cPcsCamera
 005b082c,_ZN5mercs10cPcsCamera15cPcsCameraParamD0Ev,src/game/cPcsCamera
+005b3794,_ZN5mercs10rTPSCamera8cElement4vf18ER11Unk001ddd30,src/game/rTPSCamera
+005b389c,_ZN5mercs10rTPSCamera8cElement3DtiD1Ev,src/game/rTPSCamera
 005b53c0,_ZN5mercs11cCameraBase4vf50EP8MtMatrix,src/game/cCameraBase
 005b53ec,_ZN5mercs11cCameraBase4vf4CEP8MtMatrix,src/game/cCameraBase
 005b5408,_ZN5mercs11cCameraBase4vf3CEi,src/game/cCameraBase
@@ -710,6 +714,7 @@ address,name,unit
 006ebc18,_ZNK3app12rAttackParam11AttackParam6getDTIEv,src/demo/rAttackParam
 006ebd58,_ZNK3app10cPcsCamera15cPcsCameraParam3Dti11newInstanceEv,src/demo/cPcsCamera
 006ebdcc,_ZNK3app10cPcsCamera15cPcsCameraParam6getDTIEv,src/demo/cPcsCamera
+006ec0f4,_ZNK3app10rTPSCamera8cElement3Dti11newInstanceEv,src/demo/rTPSCamera
 006ec1f0,_ZNK3app11cCameraBase4vf40Ev,src/demo/cCameraBase
 006ec204,_ZNK3app11cCameraBase3Dti11newInstanceEv,src/demo/cCameraBase
 006ec20c,_ZNK3app11cCameraBase6getDTIEv,src/demo/cCameraBase
@@ -823,6 +828,7 @@ address,name,unit
 00711944,_ZNK5mercs12rAttackParam11AttackParam6getDTIEv,src/game/rAttackParam
 00711a84,_ZNK5mercs10cPcsCamera15cPcsCameraParam3Dti11newInstanceEv,src/game/cPcsCamera
 00711af8,_ZNK5mercs10cPcsCamera15cPcsCameraParam6getDTIEv,src/game/cPcsCamera
+00711e20,_ZNK5mercs10rTPSCamera8cElement3Dti11newInstanceEv,src/game/rTPSCamera
 00711f1c,_ZNK5mercs11cCameraBase4vf40Ev,src/game/cCameraBase
 00711f30,_ZNK5mercs11cCameraBase3Dti11newInstanceEv,src/game/cCameraBase
 00711f38,_ZNK5mercs11cCameraBase6getDTIEv,src/game/cCameraBase
