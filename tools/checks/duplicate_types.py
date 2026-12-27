@@ -3,7 +3,7 @@
 
 Reads src/ and include/ as text and fails on a struct, class, union or enum name with more than one definition,
 and on a global or function declared in more than one place or with more than one type. A function's definition
-does not count.
+does not count. Names are told apart by the namespaces, and for types the classes, that they are in.
 """
 
 import collections
@@ -46,8 +46,42 @@ def closing(text, i):
     return len(text)
 
 
+# What a brace opens, from the text before it.
+NAMESPACE = re.compile(r"\bnamespace\s+([A-Za-z_]\w*)\s*$")
+CLASS = re.compile(r"\b(?:struct|class|union)\s+([A-Za-z_]\w*(?:::\w+)*)\s*(?::(?!:)[^;{()]*)?$")
+DIRECTIVE = re.compile(r"^[ \t]*#(?:[^\n]*\\\n)*[^\n]*", re.M)
+
+
+def spaces(m):
+    return re.sub(r"[^\n]", " ", m.group())
+
+
+def scopes(text):
+    """[(start, end, name, is a namespace)] of each namespace and class body, the outer ones first."""
+    found, stack = [], []
+    last = 0
+    for m in re.finditer(r"[{};]", text):
+        head = text[last : m.start()]
+        last = m.end()
+        if m.group() == "{":
+            space, cls = NAMESPACE.search(head), CLASS.search(head)
+            named = space or cls
+            stack.append((m.end(), named.group(1) if named else None, bool(space)))
+        elif m.group() == "}" and stack:
+            start, name, space = stack.pop()
+            if name:
+                found.append((start, m.start(), name, space))
+    return sorted(found)
+
+
+def qualified(name, offset, found, namespaces_only=False):
+    outer = [n for start, end, n, space in found if start <= offset < end and (space or not namespaces_only)]
+    return "::".join([*outer, name])
+
+
 def definitions(text):
     """(name, offset) of each named type the text defines; a typedef that repeats its tag counts once."""
+    text = DIRECTIVE.sub(spaces, text)
     found = []
     typedefs = {}
     for m in TYPEDEF.finditer(text):
@@ -63,14 +97,14 @@ def definitions(text):
 
 
 def top_level(text):
-    """The text with preprocessor lines and what is in braces blanked, except the braces of extern "C"."""
-    text = re.sub(r"^[ \t]*#(?:[^\n]*\\\n)*[^\n]*", lambda m: re.sub(r"[^\n]", " ", m.group()), text, flags=re.M)
+    """The text with preprocessor lines and what is in braces blanked, except in namespaces and extern "C"."""
+    text = DIRECTIVE.sub(spaces, text)
     out = []
     linkage = []
     for part in re.split(r"([{}])", text):
         inside = not all(linkage)
         if part == "{":
-            linkage.append(not inside and bool(re.search(r"\bextern\s*$", out[-1])))
+            linkage.append(not inside and bool(re.search(r"\bextern\s*$", out[-1]) or NAMESPACE.search(out[-1])))
         elif part == "}":
             if linkage:
                 linkage.pop()
@@ -114,12 +148,15 @@ def duplicates(paths, root):
         def place(i, text=text, path=path):
             return "%s:%d" % (path, text.count("\n", 0, i) + 1)
 
+        inside = scopes(DIRECTIVE.sub(spaces, text))
         for name, i in definitions(text):
-            found["type", name].append((place(i), ""))
+            found["type", qualified(name, i, inside)].append((place(i), ""))
         for m in EXTERN.finditer(text):
-            found["global", m.group(2)].append((place(m.start()), type_of(m.group(1), m.group(3))))
+            found["global", qualified(m.group(2), m.start(), inside, True)].append(
+                (place(m.start()), type_of(m.group(1), m.group(3)))
+            )
         for name, i in prototypes(text):
-            found["function", name].append((place(i), ""))
+            found["function", qualified(name, i, inside, True)].append((place(i), ""))
     return [
         "%s %s is %s %d times: %s"
         % (kind, name, "defined" if kind == "type" else "declared", len(v), ", ".join(p for p, _ in v))

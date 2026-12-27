@@ -67,6 +67,15 @@ def test_duplicate_types(tmp_path):
     assert [line.split()[:2] for line in found] == [["global", "gX"], ["type", "A"]]
 
 
+def test_duplicate_types_by_scope(tmp_path):
+    (tmp_path / "a.h").write_text("namespace one {\nstruct A { struct In {}; };\nvoid f(int);\n}\n")
+    (tmp_path / "b.h").write_text("namespace two {\nstruct A { struct In {}; };\nvoid f(int);\n}\n")
+    assert duplicate_types.duplicates(["a.h", "b.h"], tmp_path) == []
+    (tmp_path / "c.h").write_text("namespace one {\nclass A {};\nvoid f(int);\n}\n")
+    found = duplicate_types.duplicates(["a.h", "c.h"], tmp_path)
+    assert [line.split()[:2] for line in found] == [["function", "one::f"], ["type", "one::A"]]
+
+
 def test_game_data():
     assert game_data.problems("src/a.cpp", b"int f() {\n    return 0x12345678;\n}\n") == []
     assert game_data.problems("orig/us/code.bin", b"x")

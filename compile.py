@@ -55,7 +55,7 @@ def build(args):
     print("compiled %d of %d objects, the rest current" % (compiled, total))
     layout = Layout(project, symbols.Names(project.root), project.functions(), all_units, original)
     placed = layout.placed_functions()
-    context = sum(s.context for s in layout.sections)
+    context = sum(s.context for s in layout.sections if s.kind == "code")
     if args.objects:
         print("checked %d functions (%d more as NON_MATCHING context)" % (len(placed), context))
         return

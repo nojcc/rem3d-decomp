@@ -269,6 +269,20 @@ def test_rejected(game, compile_module, old, new, message):
 
 
 @needs_compiler
+def test_vtable_slots(game, compile_module):
+    data = bytearray(game.original)
+    slot = DATA["_ZTV4Base"] - 0x100000 + 16  # get(), after two words and the two destructors
+    for target, message in ((game.functions["_ZN4Base3getEv"], None), (0x102000, "the original has 00102000")):
+        struct.pack_into("<I", data, slot, target)
+        game.set_original(bytes(data))
+        if message:
+            with pytest.raises(BuildError, match=message):
+                game.run(compile_module)
+        else:
+            game.run(compile_module)
+
+
+@needs_compiler
 def test_lost_match(game, compile_module):
     game.run(compile_module)
     assert matched_kept.main(["--root", str(game.root), "--write"]) == 0

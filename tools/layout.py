@@ -16,6 +16,7 @@ SHF_WRITE, SHF_ALLOC, SHF_EXECINSTR = 1, 2, 4
 SHT_NOBITS, SHT_GROUP = 8, 17
 STT_OBJECT = 1
 R_ARM_NONE = 0
+VTABLE = ".constdata__ZTV"  # armcc gives each vtable a section of its own
 DESTRUCTOR = re.compile(r"^(_ZN.*)D([012])(Ev)$")
 
 
@@ -151,6 +152,18 @@ def padded(original, offset):
     return original is None or original[offset : offset + 2] in (b"\0\0", b"\x00\xbf", b"\xc0\x46")
 
 
+def place_vtable(section, names):
+    """A vtable is linked at its address and not written: the original linker zeroed the slots of the virtual functions
+    that nothing calls, which GNU ld does not do. Layout checks the slots that are left."""
+    section.context = True
+    for y in section.obj.symbols:
+        if y["shndx"] == section.index and y["type"] == STT_OBJECT and y["name"]:
+            section.label = y["name"]
+            address = names.lookup(y["name"], section.obj.unit.name)
+            if address is not None:
+                section.address = address - y["value"]
+
+
 def place_data(section, names, project):
     obj = section.obj
     unit = obj.unit.name
@@ -216,6 +229,8 @@ class Layout:
                 place_code(s, names, functions, original, project.base)
             elif s.kind == "init":
                 place_init(s, names, project, original)
+            elif s.name.startswith(VTABLE):
+                place_vtable(s, names)
             else:
                 place_data(s, names, project)
         self.definitions = {}
@@ -224,12 +239,15 @@ class Layout:
                 self.definitions.setdefault(symbol, obj.sections[index])
         self.assignments = {}  # undefined name -> address
         self._resolve()
+        if original is not None:
+            self._check_vtables(original)
         self._check_overlaps()
 
     def _resolve(self):
         referenced = set()
         for section in self.sections:
             obj = section.obj
+            vtable = section.name.startswith(VTABLE)
             for offset, typ, k in obj.relocations.get(section.index, []):
                 y = obj.symbols[k]
                 if typ == R_ARM_NONE:  # armcc's requests to the linker change no bytes
@@ -241,6 +259,10 @@ class Layout:
                     if y["shndx"] != SHN_UNDEF or y["name"].startswith("Lib$$"):
                         continue
                     address = self.names.lookup(y["name"], obj.unit.name)
+                    # A vtable, or a section without an address, is not written: any value will do.
+                    if address is None and (vtable or section.address is None):
+                        self.assignments.setdefault(y["name"], 0)
+                        continue
                     if address is None:
                         raise BuildError("%s refers to %s, which has no address" % (section.label, y["name"]))
                     self.assignments[y["name"]] = address
@@ -259,6 +281,30 @@ class Layout:
                     "%s: %s has no address and nothing calls it: add it to symbols/functions.csv"
                     % (s.obj.unit.name, s.label)
                 )
+
+    def _check_vtables(self, original):
+        """Each slot of a vtable that names a function with an address holds that address, or zero in the original."""
+        for section in self.sections:
+            if not section.name.startswith(VTABLE) or section.address is None:
+                continue
+            obj = section.obj
+            for offset, typ, k in obj.relocations.get(section.index, []):
+                if typ == R_ARM_NONE:
+                    continue
+                y = obj.symbols[k]
+                target = self.target(obj, y)
+                address = target.address if target is not None else None
+                if address is None:
+                    address = self.names.lookup(y["name"], obj.unit.name)
+                if address is None:
+                    continue
+                at = section.address - self.project.base + offset
+                (slot,) = struct.unpack_from("<I", original, at)
+                if slot and slot & ~1 != address:
+                    raise BuildError(
+                        "%s: %s +0x%x is %s (%08x); the original has %08x"
+                        % (obj.unit.name, section.label, offset, y["name"], address, slot)
+                    )
 
     def _other_destructor_placed(self, section):
         """Whether section is a destructor that armcc emitted beside the placed one (D0 beside D1, or D1 beside D0):

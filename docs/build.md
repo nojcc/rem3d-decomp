@@ -39,6 +39,10 @@ placed code or data must end at a named address, so a wrong call or a wrong glob
 A file's static constructor (`__sti___...`) needs a name too; its entry in the constructor table is found in your
 `code.bin`.
 
+A vtable is given the address of its `_ZTV...` name in `symbols/data.csv` (two words before its first slot) but is not
+written: the original linker zeroed the slots of the virtual functions nothing calls. Every slot the original kept is
+checked against the address of the function the compiled vtable has there, when that function has one.
+
 Code under `#ifdef NON_MATCHING` is compiled with its file but never placed or counted.
 
 ## Linker
