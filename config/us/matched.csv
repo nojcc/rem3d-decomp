@@ -88,6 +88,7 @@ address,name,unit
 001c74e4,_ZN11MtNetObjectD0Ev,src/engine/MtNetObject
 001c7524,_ZN11MtNetObjectD1Ev,src/engine/MtNetObject
 001c8c24,_ZN11cAIQuadTreeD0Ev,src/engine/cAIPacket
+001c8f30,_ZN11cBlendStateD0Ev,src/engine/cBlendState
 001ca690,_ZN11cRemoteCall3DtiD1Ev,src/engine/cRemoteCall
 001ca8a0,_ZN11cRemoteCallC1Ev,src/engine/cRemoteCall
 001cdca4,_ZN11rCameraList3DtiD1Ev,src/engine/rCameraList
@@ -189,6 +190,17 @@ address,name,unit
 001f05a0,_ZN12cPrimTagList12FUN_001f05a0Ev,src/engine/cPrimTagList
 001f05d4,_ZN12cPrimTagListC1Ev,src/engine/cPrimTagList
 001f0608,_ZN12cPrimTagListD0Ev,src/engine/cPrimTagList
+001f5e04,_ZN12sLtPrimitive4vf10EP14MtPropertyList,src/engine/sLtPrimitive
+001f6784,_ZN12sLtPrimitive4vf2CEv,src/engine/sLtPrimitive
+001f6788,_ZN12sLtPrimitive4vf1CEv,src/engine/sLtPrimitive
+001f678c,_ZN12sLtPrimitive3DtiD1Ev,src/engine/sLtPrimitive
+001f6790,_ZN12sLtPrimitive4vf28Ev,src/engine/sLtPrimitive
+001f7714,_ZN12sLtPrimitive12FUN_001f7714EPvjj,src/engine/sLtPrimitive
+001f774c,_ZN12sLtPrimitive12FUN_001f774cEPvjj,src/engine/sLtPrimitive
+001f7798,_ZN12sLtPrimitive4vf34EPv,src/engine/sLtPrimitive
+001f7850,_ZN12sLtPrimitiveC1Ejjj,src/engine/sLtPrimitive
+001f7918,_ZN12sLtPrimitiveD0Ev,src/engine/sLtPrimitive
+001f7944,_ZN12sLtPrimitiveD1Ev,src/engine/sLtPrimitive
 001f9854,_ZN12uGrassEffect3DtiD1Ev,src/engine/uGrassEffect
 001fa2a4,_ZN12uOrthoCamera3DtiD1Ev,src/engine/uOrthoCamera
 001fa2a8,_ZN12uOrthoCameraD0Ev,src/engine/uOrthoCamera
@@ -635,6 +647,8 @@ address,name,unit
 00488c84,_ZN5cArea4vf2CEv,src/engine/cArea
 00488cf8,_ZN5cAreaD0Ev,src/engine/cArea
 00488d34,_ZN5cAreaD1Ev,src/engine/cArea
+0049230c,_ZN12sLtPrimitive4vf30Ev,src/engine/sLtPrimitive
+00492364,_ZN12sLtPrimitive4vf54Ev,src/engine/sLtPrimitive
 00492a1c,_ZN5cUnit4vf30EP8MtSphere,src/engine/cUnit
 00492a24,_ZN5cUnit11setDrawModeEj,src/engine/cUnit
 00492a2c,_ZN5cUnit11setDrawViewEj,src/engine/cUnit
@@ -1247,6 +1261,7 @@ address,name,unit
 006bd390,_ZNK11MtNetObject6getDTIEv,src/engine/MtNetObject
 006bd39c,_ZNK11MtNetObject4vf18Ev,src/engine/MtNetObject
 006bd4b8,_ZNK11cAITreeBase4Node3Dti11newInstanceEv,src/engine/cAIPacket
+006bd5e0,_ZNK11cBlendState6getDTIEv,src/engine/cBlendState
 006bdd30,_ZNK11rCameraList3Dti11newInstanceEv,src/engine/rCameraList
 006bdd88,_ZNK11rCameraList6getDTIEv,src/engine/rCameraList
 006bdd94,_ZNK11rCameraList6getExtEv,src/engine/rCameraList
@@ -1316,6 +1331,8 @@ address,name,unit
 006c06c4,_ZNK12cGUIVariable3Dti11newInstanceEv,src/engine/cGUIVariable
 006c06cc,_ZNK12cPrimTagList3Dti11newInstanceEv,src/engine/cPrimTagList
 006c0734,_ZNK12cPrimTagList6getDTIEv,src/engine/cPrimTagList
+006c0d68,_ZNK12sLtPrimitive3Dti11newInstanceEv,src/engine/sLtPrimitive
+006c0dbc,_ZNK12sLtPrimitive6getDTIEv,src/engine/sLtPrimitive
 006c0e14,_ZNK12uCuboidLight3Dti11newInstanceEv,src/engine/uLight
 006c1850,_ZNK13MtPerformance6getDTIEv,src/engine/sMain
 006c18c4,_ZNK13cAIPacketList3Dti11newInstanceEv,src/engine/cAIPacket
