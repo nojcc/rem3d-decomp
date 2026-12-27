@@ -6,12 +6,6 @@
 
 namespace mercs {
 
-// A word read as an integer or as a number; probably what a command carries. The names are ours.
-union UnkValue {
-    u32 i;
-    f32 f;
-};
-
 class uEnemyBase : public uCharaBase {
     MT_CLASS(uEnemyBase)
 

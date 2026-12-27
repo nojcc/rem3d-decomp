@@ -6,14 +6,22 @@
 
 namespace mercs {
 
-// The angles a unit is turned by; unlike MtVector3, probably copied as a block. The name is ours.
+// A word read as an integer or as a number. The names are ours.
+union UnkValue {
+    u32 i;
+    f32 f;
+};
+
+// Three numbers that, unlike MtVector3, are copied and returned as a block: the angles a unit is turned by, and
+// also a velocity. The name is ours.
 struct UnkAngle {
     f32 x, y, z;
-    u32 unk0C; // probably padding
+    UnkValue unk0C; // probably padding
 
     UnkAngle() {
     }
-    UnkAngle(const MtVector3& v) : x(v.x), y(v.y), z(v.z), unk0C(0) {
+    UnkAngle(const MtVector3& v) : x(v.x), y(v.y), z(v.z) {
+        unk0C.f = 0.0f;
     }
 };
 

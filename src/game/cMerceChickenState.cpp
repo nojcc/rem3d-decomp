@@ -3,6 +3,11 @@
 
 namespace mercs {
 
+// The name is ours.
+static inline bool isFalling(UnkAngle velocity) {
+    return velocity.y < 0.0f;
+}
+
 MtObject* cMerceChickenState::MyDTI::newInstance() const {
     return 0;
 }
@@ -137,8 +142,7 @@ void cMerceChickenStateJump::vf18(uCharaBase* chara, u32 arg, const void* param)
 }
 
 #ifdef NON_MATCHING
-// The original copies the velocity and then copies that copy as a block, in 36 bytes of stack; the statement that
-// does this is not known. 120 instructions against 134.
+// Same length; the order of the stores of the two vectors and the places of the velocity's copies on the stack differ.
 void cMerceChickenStateJump::vf2C(uCharaBase* chara) {
     uMerceChicken* chicken = static_cast<uMerceChicken*>(chara);
     chicken->FUN_0050582c(chicken->unk14ac * (chicken->mStateManager->unk3C != 6 ? 1.0f : 1.5f));
@@ -156,8 +160,7 @@ void cMerceChickenStateJump::vf2C(uCharaBase* chara) {
             break;
         case 1: {
             chicken->FUN_0050524c();
-            MtVector3 velocity = chicken->unk14c0;
-            if (velocity.y < 0.0f && (chicken->unkCF8->unk74 & 1)) {
+            if (isFalling(chicken->unk14c0) && (chicken->unkCF8->unk74 & 1)) {
                 chicken->FUN_004f7e14(0, 15, 15.0f, 0.0f, 1.0f, 0);
                 chicken->FUN_00505410(false);
                 FUN_0050c860(2);
