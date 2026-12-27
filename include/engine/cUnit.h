@@ -76,7 +76,17 @@ class cUnit : public MtObject {
     cUnit* mpPrev;
     f32 mDeltaTime;
     u32 mUnitGroup[4];
-    u32 mRno;
+    // The property mRno covers the whole word; the function at 0x5197b0 reads and writes its
+    // bytes on their own.
+    union {
+        u32 mRno;
+        struct {
+            u32 unk28_0 : 8;
+            u32 unk28_8 : 8;
+            u32 unk28_16 : 8;
+            u32 unk28_24 : 8;
+        } unk28; // named: the compiler has no unnamed structs
+    };
     u32 mUnitParam;
 };
 
