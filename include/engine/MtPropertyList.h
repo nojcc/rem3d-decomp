@@ -67,6 +67,10 @@ class MtProperty {
 
     // Every constructor takes the object first. A member's constructor also takes the length of an array, else 0.
     // Keep the order of those of the members: their constants are laid out in it, and the original's tables fix it.
+    MtProperty()
+        : mName(""), mType(0), mAttr(0), mpOwner(0), mpData(0), mCount(0), mSet(0), mSetCount(0), mIndex(0), mpNext(0),
+          mpPrev(0) {
+    }
     MtProperty(MtObject* owner, const char* name, MtObject& data, u16 attr = 0, u32 count = 0)
         : mName(name), mType(TYPE_CLASS), mAttr(attr), mpOwner(owner), mpData(&data), mCount(count), mSet(0),
           mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {

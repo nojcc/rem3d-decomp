@@ -4,6 +4,9 @@
 #include "engine/MtPropertyList.h"
 #include "engine/cAIObject.h"
 
+// What a new packet's value is set from.
+extern MtProperty DAT_008f1bb8;
+
 // A named value in a list of packets.
 class cAIPacket : public cAIObject {
     MT_CLASS(cAIPacket)
@@ -11,7 +14,11 @@ class cAIPacket : public cAIObject {
     virtual ~cAIPacket();
     virtual void vf10(MtPropertyList* list);
 
-    cAIPacket();
+    cAIPacket() {
+        mParam = DAT_008f1bb8;
+        mName = MtString("none");
+        unlink();
+    }
     // Takes the packet out of its chain. The name is ours.
     void unlink() {
         mpNextPacket = 0;

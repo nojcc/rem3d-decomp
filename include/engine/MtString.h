@@ -2,6 +2,7 @@
 #define ENGINE_MT_STRING_H
 
 #include "engine/MtObject.h"
+#include "engine/Unk00804524.h"
 #include <string.h>
 
 extern MtAllocator* DAT_008be710; // Probably the strings' allocator
@@ -21,6 +22,17 @@ class MtString {
 
     MtString() : mpData(0) {
     }
+    MtString(const char* str) {
+        u32 length = strlen(str);
+        if (length == 0) {
+            mpData = 0;
+        } else {
+            mpData = static_cast<Data*>(DAT_008be710->alloc(length + 12, 16));
+            mpData->mRefCount = 1;
+            mpData->mLength = length;
+            strcpy(mpData->mStr, str);
+        }
+    }
     ~MtString() {
         release();
     }
@@ -35,6 +47,17 @@ class MtString {
             mpData->mRefCount = 1;
             mpData->mLength = length;
             strcpy(mpData->mStr, str);
+        }
+        return *this;
+    }
+
+    MtString& operator=(const MtString& other) {
+        if (this != &other) {
+            release();
+            mpData = other.mpData;
+            if (mpData) {
+                FUN_00804524(&mpData->mRefCount);
+            }
         }
         return *this;
     }

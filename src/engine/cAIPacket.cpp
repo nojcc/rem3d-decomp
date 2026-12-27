@@ -6,6 +6,9 @@
 
 // cAIGraph's own factory is left out: with this name for the factory's class it does not fit the link order.
 MT_NEW_INSTANCE(cAIAStar)
+// cAIPacket's factory has no row: it does not match yet, having two registers exchanged. It is compiled all the
+// same, because the file's table of constants, which the property lists read, has entries from it.
+MT_NEW_INSTANCE(cAIPacket)
 MT_NEW_INSTANCE(cAIGraph::Node)
 MT_NEW_INSTANCE(cAIGraph::Area)
 MT_NEW_INSTANCE(cAITreeBase::Node)
@@ -22,27 +25,20 @@ cAIQuadTree::~cAIQuadTree() {
 cAIPacket::~cAIPacket() {
 }
 
-#ifdef NON_MATCHING
-// The file's table of constants is not the original's until the other classes of its source file
-// are here: cAIPacketList, cAIPacketQueue, cAIGraph, cAIAStar, cAITreeBase and cAIQuadTree. The
-// original also calls FUN_002234b8, which is inlined while the file has so few calls of it.
 void cAIPacket::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mName", &mName));
     list->FUN_002234b8(mParam);
     list->FUN_002234b8(MtProperty(this, "mpNextPacket", &mpNextPacket, MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "mpPrevPacket", &mpPrevPacket, MtProperty::ATTR_GROUP));
 }
-#endif
 
 cAIPacketList::~cAIPacketList() {
 }
 
-#ifdef NON_MATCHING
 void cAIPacketList::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mNumberOfPacket", &mNumberOfPacket));
     list->FUN_002234b8(MtProperty(this, "mpList", mpList, MtProperty::ATTR_ARRAY, 32));
 }
-#endif
 
 cAIPacketQueue::~cAIPacketQueue() {
     cAIPacket* next = unk4;
@@ -137,16 +133,12 @@ cAIGraph::Area::~Area() {
     }
 }
 
-#ifdef NON_MATCHING
 void cAIGraph::Node::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mID", &mID, MtProperty::ATTR_READ_ONLY));
     list->FUN_002234b8(MtProperty(this, "mNumberOfLink", &mNumberOfLink, MtProperty::ATTR_READ_ONLY));
 }
-#endif
 
-#ifdef NON_MATCHING
 void cAIAStar::vf10(MtPropertyList* list) {
     cAITask::vf10(list);
     list->FUN_002234b8(MtProperty(this, "mSecurityCost", &mSecurityCost));
 }
-#endif

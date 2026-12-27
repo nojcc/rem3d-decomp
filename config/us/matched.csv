@@ -192,6 +192,7 @@ address,name,unit
 001fa2a4,_ZN12uOrthoCamera3DtiD1Ev,src/engine/uOrthoCamera
 001fa2a8,_ZN12uOrthoCameraD0Ev,src/engine/uOrthoCamera
 00201b38,_ZN13MtPerformanceD0Ev,src/engine/sMain
+00201e3c,_ZN13cAIPacketList4vf10EP14MtPropertyList,src/engine/cAIPacket
 00201f24,_ZN13cAIPacketListD0Ev,src/engine/cAIPacket
 00208aac,_ZN13cParticleNode3DtiD1Ev,src/engine/cParticleNode
 0020cedc,_ZN13uCnsTinyChain10cChainNode12FUN_0020cedcEv,src/engine/uCnsTinyChain
@@ -1073,11 +1074,13 @@ address,name,unit
 0066dc3c,_ZN8MtObjectD0Ev,src/engine/MtObject
 0066ee38,_ZN11Unk0066ee18D1Ev,src/engine/cAIPacket
 0066ef98,_ZN8cAIAStar4vf18EP11Unk00273e18,src/engine/cAIPacket
+0066f278,_ZN8cAIAStar4vf10EP14MtPropertyList,src/engine/cAIPacket
 0066fe68,_ZN8cAIAStarC1Ev,src/engine/cAIPacket
 0066ff3c,_ZN8cAIAStarD0Ev,src/engine/cAIPacket
 0067002c,_ZN8cAIAStarD1Ev,src/engine/cAIPacket
 00670d38,_ZN8cAIGraph4AreaD0Ev,src/engine/cAIPacket
 00670e00,_ZN8cAIGraph4AreaD1Ev,src/engine/cAIPacket
+00670ed8,_ZN8cAIGraph4Node4vf10EP14MtPropertyList,src/engine/cAIPacket
 00670fe8,_ZN8cAIGraph4NodeD0Ev,src/engine/cAIPacket
 00671074,_ZN8cAIGraph4NodeD1Ev,src/engine/cAIPacket
 00671310,_ZN8cAIGraphD0Ev,src/engine/cAIPacket
@@ -1134,6 +1137,7 @@ address,name,unit
 00696570,_ZN9cAIObjectC1Ev,src/engine/cAIObject
 00696580,_ZN9cAIObjectD0Ev,src/engine/cAIObject
 006965ac,_ZN9cAIObjectD1Ev,src/engine/cAIObject
+006965b0,_ZN9cAIPacket4vf10EP14MtPropertyList,src/engine/cAIPacket
 006966fc,_ZN9cAIPacketD0Ev,src/engine/cAIPacket
 00696ca0,_ZN9cGUIObj2D12FUN_00696ca0Ef,src/engine/cGUIObj2D
 00696cd4,_ZN9cGUIObj2D12FUN_00696cd4Ef,src/engine/cGUIObj2D
