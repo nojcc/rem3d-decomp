@@ -345,6 +345,31 @@ template <u32 N> void uGsParticle::FUN_007b147c(const MtColor& color) {
                                 ((color.rgba >> 16) & 0xff) * (1.0f / 255.0f), (color.rgba >> 24) * (1.0f / 255.0f)));
 }
 
+// One of each node accessor for each of the four nodes. vf10, below, is what uses them, and it is not built yet, so
+// they are instantiated here.
+#define INSTANTIATE_NODE(N)                                             \
+    template f32 uGsParticle::FUN_007fbdb4<N>() const;                  \
+    template void uGsParticle::FUN_007b0ecc<N>(f32);                    \
+    template MtVector3 uGsParticle::FUN_007fbde4<N>() const;            \
+    template void uGsParticle::FUN_007fbea4<N>(const MtVector3&) const; \
+    template MtVector3 uGsParticle::FUN_007fbf64<N>() const;            \
+    template void uGsParticle::FUN_007b0f8c<N>(const MtVector3&);       \
+    template f32 uGsParticle::FUN_007fc024<N>() const;                  \
+    template void uGsParticle::FUN_007b104c<N>(f32);                    \
+    template f32 uGsParticle::FUN_007fc054<N>() const;                  \
+    template void uGsParticle::FUN_007b114c<N>(f32);                    \
+    template f32 uGsParticle::FUN_007fc084<N>() const;                  \
+    template void uGsParticle::FUN_007b129c<N>(f32);                    \
+    template MtColor uGsParticle::FUN_007fc0e4<N>() const;              \
+    template void uGsParticle::FUN_007b147c<N>(const MtColor&);
+
+INSTANTIATE_NODE(0)
+INSTANTIATE_NODE(1)
+INSTANTIATE_NODE(2)
+INSTANTIATE_NODE(3)
+
+// 001d80e4. The original builds the properties that hold pointers to members in one place on the stack and the
+// others in a second one; here they share one, so the function is shorter and its registers differ.
 #ifdef NON_MATCHING
 void uGsParticle::vf10(MtPropertyList* list) {
     cUnit::vf10(list);
