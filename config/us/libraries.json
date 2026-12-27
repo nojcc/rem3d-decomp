@@ -108,10 +108,13 @@
       ],
       "unused": [
         "_tr_tally", "deflateBound", "deflateCopy", "deflateParams", "deflatePrime", "deflateSetDictionary",
-        "get_crc_table", "unk__tr_tally", "unk_adler32_combine", "unk_crc32_combine", "unk_deflateBound",
+        "get_crc_table", "inflateCopy", "inflateReset", "inflateSetDictionary", "inflateSync",
+        "inflateSyncPoint", "unk__tr_tally", "unk_adler32_combine", "unk_crc32_combine", "unk_deflateBound",
         "unk_deflateCopy", "unk_deflateInit_", "unk_deflateParams", "unk_deflatePrime",
         "unk_deflateSetDictionary", "unk_deflateSetHeader", "unk_deflateTune", "unk_get_crc_table",
-        "unk_zError", "unk_zlibCompileFlags", "unk_zlibVersion", "zError", "zlibCompileFlags", "zlibVersion"
+        "unk_inflateCopy", "unk_inflateGetHeader", "unk_inflatePrime", "unk_inflateSetDictionary",
+        "unk_inflateSync", "unk_inflateSyncPoint", "unk_zError", "unk_zlibCompileFlags", "unk_zlibVersion",
+        "zError", "zlibCompileFlags", "zlibVersion"
       ],
       "ranges": [
         ["0x790880", "0x796790"],

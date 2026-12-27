@@ -81,6 +81,8 @@ vaddr,name,unit
 007aa12c,scan_tree,src/zlib/1.2.3/trees
 007aa244,send_tree,src/zlib/1.2.1/trees
 007aa7b8,send_tree,src/zlib/1.2.3/trees
+007adcf0,updatewindow,src/zlib/1.2.1/inflate
+007ade1c,updatewindow,src/zlib/1.2.3/inflate
 00812a70,.constdata,src/game/rAttackParam
 00812ba8,.constdata,src/game/cCameraControlInfo
 00812c3c,.constdata,src/game/cFreeCamera
@@ -134,6 +136,7 @@ vaddr,name,unit
 00841054,.constdata,src/engine/sVibration
 00841768,.constdata,src/engine/uFog
 00841aa0,configuration_table,src/zlib/1.2.1/deflate
+00841b18,lenfix,src/zlib/1.2.1/inflate
 00849848,.constdata,src/demo/rAttackParam
 00849d30,_ZTVN3app12cSwitchParamE,
 00849d50,.constdata,src/demo/rEnemyParam
@@ -144,6 +147,7 @@ vaddr,name,unit
 0084b354,.constdata,src/engine/nDrawBuffer
 0084b390,.constdata,src/engine/Member
 0084ba0c,crc_table,src/zlib/1.2.1/crc32
+0084da0c,lbase,src/zlib/1.2.1/inftrees
 0084db08,extra_lbits,src/zlib/1.2.1/trees
 0084e100,_dist_code,
 0084e300,_length_code,
@@ -158,7 +162,9 @@ vaddr,name,unit
 008523e4,.constdata,src/demo/cCameraControlInfo
 00852624,_ZTVN3app10uCnsRotateE,
 00853670,configuration_table,src/zlib/1.2.3/deflate
+008536e8,lenfix,src/zlib/1.2.3/inflate
 00854a8c,crc_table,src/zlib/1.2.3/crc32
+00856a8c,lbase,src/zlib/1.2.3/inftrees
 00856b88,extra_lbits,src/zlib/1.2.3/trees
 00857180,unk__dist_code,
 00857380,unk__length_code,
