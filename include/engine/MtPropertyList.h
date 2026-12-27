@@ -24,6 +24,7 @@ struct MtRay;
 struct MtTriangle;
 struct MtSphere;
 struct MtCapsule;
+struct MtLineSegment;
 struct MtOBB;
 struct MtMatrix;
 
@@ -63,6 +64,7 @@ class MtProperty {
         TYPE_FLOAT2 = 0x22,
         TYPE_FLOAT3 = 0x23,
         TYPE_EASE_CURVE = 0x28,
+        TYPE_LINESEGMENT = 0x2a,
         TYPE_RAY = 0x2b,
         TYPE_PLANE = 0x2c,
         TYPE_SPHERE = 0x2d,
@@ -206,6 +208,10 @@ class MtProperty {
     }
     MtProperty(MtObject* owner, const char* name, MtEaseCurve* data, u16 attr = 0, u32 count = 0)
         : mName(name), mType(TYPE_EASE_CURVE), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
+          mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
+    }
+    MtProperty(MtObject* owner, const char* name, MtLineSegment* data, u16 attr = 0, u32 count = 0)
+        : mName(name), mType(TYPE_LINESEGMENT), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
           mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
     }
     MtProperty(MtObject* owner, const char* name, MtRay* data, u16 attr = 0, u32 count = 0)

@@ -177,6 +177,7 @@ vaddr,name,unit
 0083ef84,.constdata,src/engine/nHIDCameraParam
 0083f01c,.constdata,src/engine/nYuv
 0083f04c,.constdata,src/engine/nYuvEncodeParam
+0083f3d8,.constdata,src/engine/MtGeomLineSegment
 0083f418,.constdata,src/engine/MtGeomRay
 0083f468,.constdata,src/engine/MtGeomTriangle
 0083f714,.constdata,src/engine/MtNetObject
@@ -310,6 +311,7 @@ vaddr,name,unit
 0085bc2c,_ZTV15rCnsJointOffset,
 0085bda0,_ZTV15uCnsJointOffset,
 0085bed0,_ZTV16MtBlockAllocator,
+0085c4c8,_ZTV17MtGeomLineSegment,
 0085c5d8,_ZTV17cAIFSMNodeProcess,
 0085c65c,_ZTV17cGUIInstAnimation,
 0085c8dc,_ZTV18MtDefaultAllocator,
@@ -1183,6 +1185,7 @@ vaddr,name,unit
 00915c0c,_ZN4nYuv11EncodeParam3DTIE,
 00916130,_ZN15MtCollisionUtil6MtList3DTIE,
 00916178,DAT_00916178,
+009161e8,_ZN17MtGeomLineSegment3DTIE,
 00916230,_ZN21MtGeomLineSweptSphere3DTIE,
 00916254,_ZN9MtGeomRay3DTIE,
 00916278,_ZN10MtGeomRayY3DTIE,
