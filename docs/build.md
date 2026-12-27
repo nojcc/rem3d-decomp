@@ -101,8 +101,9 @@ must be the same: the same bytes and the same references. A function with severa
 `tools/progress.py` counts a function for the library that owns its address, and for its unit's library only where
 no range holds it.
 
-The README's badges read `progress/code.json` and `progress/functions.json`, which `python3 tools/badges.py` writes
-from the last build's report; `--check` tells whether the committed ones are current (no other check asks for that).
+The README's badges read `badges/code.json` and `badges/functions.json` on the project's GitHub Pages. On every push to
+`main`, `.github/workflows/pages.yml` writes them with `python3 tools/badges.py` from the function table and
+`config/us/matched.csv`, and publishes them.
 
 ## Checks
 
