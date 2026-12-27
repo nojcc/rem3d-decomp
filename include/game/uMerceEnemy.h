@@ -5,7 +5,11 @@
 
 namespace mercs {
 
-class Unk00583a80;
+// A part of an enemy whose class is unknown.
+class Unk005c6668 {
+  public:
+    void FUN_005c6668();
+};
 
 class uMerceEnemy : public uEnemyBase {
     MT_CLASS(uMerceEnemy)
@@ -53,6 +57,9 @@ class uMerceEnemy : public uEnemyBase {
     }
     void FUN_004f87e0(const MtVector3& pos, u32 arg);
     void FUN_004faac8();
+    void FUN_004f9de0();
+    void FUN_004f8160();
+    void FUN_004ed208(f32 value);
 
     char unk1110[0x14];
     f32 unk1124;
@@ -69,8 +76,9 @@ class uMerceEnemy : public uEnemyBase {
     f32 unk1248;
     char unk124C[0x14];
     MtVector3 unk1260;
-    char unk1270[0x114];
-    Unk00583a80* unk1384;
+    char unk1270[8];
+    Unk005c6668 unk1278;
+    char unk1279[0x10b];
 };
 
 } // namespace mercs

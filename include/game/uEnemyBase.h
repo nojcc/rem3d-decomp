@@ -9,6 +9,8 @@ namespace mercs {
 class uEnemyBase : public uCharaBase {
     MT_CLASS(uEnemyBase)
 
+    void FUN_004fb868(u32 request, const MtVector3& pos);
+
     char unkD38[0xc8];
     MtObject* mpTarget;
     char unkE04[0x84];

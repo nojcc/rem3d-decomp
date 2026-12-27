@@ -117,6 +117,8 @@ vaddr,name,unit
 00813854,_ZTVN5mercs10uCnsOffset5MyDTIE,
 00813868,_ZTVN5mercs10uCnsOffsetE,
 008138f0,DAT_008138f0,
+00814594,_ZN5mercs12DAT_00814594E,
+008145a8,_ZN5mercs12DAT_008145a8E,
 00814b2c,.constdata,src/game/rEnemyParam
 00814b7c,.constdata,src/game/rLodParam
 00814cac,.constdata,src/game/rItemParam
@@ -517,6 +519,7 @@ vaddr,name,unit
 0088761c,_ZTVN5mercs16uCnsGlobalOffsetE,
 008876a0,_ZTVN5mercs16uCnsWaistControl5MyDTIE,
 008876b4,_ZTVN5mercs16uCnsWaistControlE,
+00889a28,_ZTVN5mercs22cMerceChainSawStateDieE,
 00889a78,_ZTVN5mercs22cMerceChainSawStateDmgE,
 00889ac8,_ZTVN5mercs22cMerceChainSawStateRunE,
 0088a768,_ZTVN5mercs23cMerceChainSawStateTurnE,
@@ -524,6 +527,9 @@ vaddr,name,unit
 0088a808,_ZTVN5mercs23cMerceChainSawStateWalkE,
 0088b0b0,_ZTVN5mercs24cMerceChainSawStateGetUpE,
 0088b668,_ZTVN5mercs25cMerceChainSawStateAtkCutE,
+0088b6b8,_ZTVN5mercs25cMerceChainSawStateDieLieE,
+0088bf74,_ZTVN5mercs26cMerceChainSawStateDieBombE,
+0088d1fc,_ZTVN5mercs28cMerceChainSawStateDmgActBtnE,
 0088daf0,_ZTVN5mercs29cMerceChainSawStateAtkTurnCutE,
 0088db40,_ZTVN5mercs29cMerceChainSawStateDmgStaggerE,
 0088e180,_ZTVN5mercs30cMerceChainSawStateAtkCriticalE,
@@ -786,6 +792,10 @@ vaddr,name,unit
 008d9a20,_ZN5mercs30cMerceChainSawStateAtkCritical3DTIE,
 008d9a8c,_ZN5mercs22cMerceChainSawStateDmg3DTIE,
 008d9ab0,_ZN5mercs29cMerceChainSawStateDmgStagger3DTIE,
+008d9ad4,_ZN5mercs28cMerceChainSawStateDmgActBtn3DTIE,
+008d9af8,_ZN5mercs22cMerceChainSawStateDie3DTIE,
+008d9b1c,_ZN5mercs25cMerceChainSawStateDieLie3DTIE,
+008d9b40,_ZN5mercs26cMerceChainSawStateDieBomb3DTIE,
 008d9b64,_ZN5mercs24cMerceChainSawStateGetUp3DTIE,
 008db0a4,_ZN5mercs11rEnemyParam3DTIE,
 008db0c8,_ZN5mercs11rEnemyParam6cParam3DTIE,

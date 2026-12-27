@@ -12,11 +12,20 @@ class uMerceChainSaw : public uMerceEnemy {
     virtual u32 vf118();
     virtual u32 vf11C();
 
-    char unk1388[0xc];
+    f32 unk1384; // probably a time in seconds
+    s16 unk1388;
+    char unk138A;
+    u8 unk138B;
+    char unk138C[2];
+    u8 unk138E;
+    char unk138F[5];
     u8 unk1394; // Probably a flag of the attack being made
     char unk1395[3];
     f32 unk1398; // probably a time in seconds
-    char unk139C[0x14c];
+    char unk139C[0x14];
+    u8 unk13B0;
+    u8 unk13B1;
+    char unk13B2[0x136];
 };
 
 } // namespace mercs

@@ -7,6 +7,9 @@
 
 namespace mercs {
 
+extern u32 DAT_00814594[]; // IDs
+extern u32 DAT_008145a8;   // how many of them there are
+
 // What the states of the chainsaw Majini derive from.
 class cMerceChainSawState : public cMerceState {
     MT_CLASS(cMerceChainSawState)
@@ -245,6 +248,94 @@ class cMerceChainSawStateDmgStagger : public cMerceChainSawState {
     }
 
     f32 unk20;
+};
+
+class cMerceChainSawStateDie : public cMerceChainSawState {
+    MT_CLASS(cMerceChainSawStateDie)
+
+    cMerceChainSawStateDie() : cMerceChainSawState(11) {
+    }
+    virtual ~cMerceChainSawStateDie();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf1C() {
+    }
+    virtual void vf20() {
+    }
+    virtual void vf24() {
+    }
+    virtual void vf28() {
+    }
+    virtual void vf2C(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara) {
+    }
+
+    f32 unk20; // probably the time left
+};
+
+class cMerceChainSawStateDieLie : public cMerceChainSawState {
+    MT_CLASS(cMerceChainSawStateDieLie)
+
+    cMerceChainSawStateDieLie() : cMerceChainSawState(9) {
+    }
+    virtual ~cMerceChainSawStateDieLie();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf1C() {
+    }
+    virtual void vf20() {
+    }
+    virtual void vf24() {
+    }
+    virtual void vf28() {
+    }
+    virtual void vf2C(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara) {
+        chara->unkD00->FUN_005ed954(true);
+    }
+
+    f32 unk20; // probably the time left
+};
+
+class cMerceChainSawStateDieBomb : public cMerceChainSawState {
+    MT_CLASS(cMerceChainSawStateDieBomb)
+
+    cMerceChainSawStateDieBomb() : cMerceChainSawState(9) {
+    }
+    virtual ~cMerceChainSawStateDieBomb();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf1C() {
+    }
+    virtual void vf20() {
+    }
+    virtual void vf24() {
+    }
+    virtual void vf28() {
+    }
+    virtual void vf2C(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara) {
+    }
+
+    f32 unk20; // probably the time left
+};
+
+class cMerceChainSawStateDmgActBtn : public cMerceChainSawState {
+    MT_CLASS(cMerceChainSawStateDmgActBtn)
+
+    cMerceChainSawStateDmgActBtn() : cMerceChainSawState(9) {
+    }
+    virtual ~cMerceChainSawStateDmgActBtn();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf1C() {
+    }
+    virtual void vf20() {
+    }
+    virtual void vf24() {
+    }
+    virtual void vf28() {
+    }
+    virtual void vf2C(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara) {
+        static_cast<uMerceEnemy*>(chara)->FUN_004faac8();
+    }
 };
 
 } // namespace mercs

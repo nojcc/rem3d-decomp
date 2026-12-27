@@ -1,8 +1,11 @@
 #include "game/cMerceChainSawState.h"
 #include "engine/sMain.h"
+#include "engine/Unk008be7f0.h"
 #include "game/uMerceChainSaw.h"
 
 namespace mercs {
+
+f32 FUN_004e61c0(f32 angle); // probably brings an angle into one turn
 
 MtObject* cMerceChainSawState::MyDTI::newInstance() const {
     return 0;
@@ -17,6 +20,10 @@ MT_NEW_INSTANCE(cMerceChainSawStateAtkTurnCut)
 MT_NEW_INSTANCE(cMerceChainSawStateAtkCritical)
 MT_NEW_INSTANCE(cMerceChainSawStateDmg)
 MT_NEW_INSTANCE(cMerceChainSawStateDmgStagger)
+MT_NEW_INSTANCE(cMerceChainSawStateDmgActBtn)
+MT_NEW_INSTANCE(cMerceChainSawStateDieBomb)
+MT_NEW_INSTANCE(cMerceChainSawStateDieLie)
+MT_NEW_INSTANCE(cMerceChainSawStateDie)
 
 cMerceChainSawStateWait::~cMerceChainSawStateWait() {
 }
@@ -40,7 +47,8 @@ static inline u16 getDmgMotion(u32 state) {
 
 // Frames of the game's time in seconds. The name is ours.
 static inline f32 toSeconds(f32 frames) {
-    return frames * (1.0f / sMain::getInstance()->mFps);
+    f32 second = 1.0f / sMain::getInstance()->mFps;
+    return frames * second;
 }
 
 #ifdef NON_MATCHING
@@ -363,6 +371,212 @@ void cMerceChainSawStateDmgStagger::vf2C(uCharaBase* chara) {
     }
 }
 #endif
+
+cMerceChainSawStateDie::~cMerceChainSawStateDie() {
+}
+
+void cMerceChainSawStateDie::vf18(uCharaBase* chara, u32 arg, const void* param) {
+    cMerceState::vf18(chara, arg, param);
+    uMerceChainSaw* enemy = static_cast<uMerceChainSaw*>(chara);
+    enemy->FUN_004f7e14(0, 111, 30.0f, 0.0f, 1.0f, 0);
+    if (!enemy->unkCF4->unk58) {
+        enemy->unkCF4->FUN_005e9270(0.0f, true);
+    }
+    if (!enemy->unkCFC->unk18) {
+        enemy->unkCFC->FUN_005ed954(true);
+    }
+    if (!enemy->unkD00->unk18) {
+        enemy->unkD00->FUN_005ed954(true);
+    }
+    enemy->unk1194 |= 0x800000;
+    enemy->unkD1C->FUN_005ac85c(40, enemy->mPos);
+    enemy->unk13B0 = 0;
+    unk20 = 3.0f;
+}
+
+#ifdef NON_MATCHING
+// Registers are saved and allocated differently, and a few loads are ordered differently.
+void cMerceChainSawStateDie::vf2C(uCharaBase* chara) {
+    uMerceChainSaw* enemy = static_cast<uMerceChainSaw*>(chara);
+    switch (FUN_006ffb90()) {
+        case 0: {
+            const MtVector3& pos = enemy->mPos;
+            uModel::Motion& motion = enemy->mMotion[0];
+            u32 flags = motion.FUN_00643aac(0, motion.mPrevFrame, motion.mFrame) & ~motion.mPrevSequence[0];
+            if (flags & 0x20000000) {
+                enemy->FUN_004fb868(0x4008, pos);
+            }
+            if (flags & 0x40000000) {
+                enemy->FUN_004fb868(0x4008, pos);
+            }
+            if (motion.mState & 4) {
+                FUN_0050c860(1);
+                enemy->FUN_004fb868(0x1007, pos);
+                enemy->unkD18->FUN_005c4e58(8, -1, 0);
+                enemy->unkD1C->FUN_005ac85c(44, pos);
+                enemy->FUN_004f9de0();
+                enemy->unk1278.FUN_005c6668();
+                enemy->unk13B0 = 0;
+                enemy->unkD00->FUN_005ed954(false);
+            }
+            break;
+        }
+        case 1:
+            FUN_0050c860(2);
+            break;
+        case 2:
+            enemy->unkCFC->FUN_005ed954(false);
+            enemy->unkCF4->FUN_005e9270(0.0f, false);
+            enemy->unk04_10 &= ~2;
+            if (enemy->unk13B1) {
+                enemy->unk13B1 = 0;
+                enemy->FUN_004f8160();
+            }
+            unk20 = 3.0f;
+            FUN_0050c860(3);
+            break;
+        case 3: {
+            f32 time = toSeconds(enemy->mDeltaTime);
+            unk20 -= time;
+            if (unk20 <= 0.0f) {
+                enemy->vf3C();
+            }
+            break;
+        }
+    }
+}
+#endif
+
+cMerceChainSawStateDieLie::~cMerceChainSawStateDieLie() {
+}
+
+void cMerceChainSawStateDieLie::vf18(uCharaBase* chara, u32 arg, const void* param) {
+    cMerceState::vf18(chara, arg, param);
+    uMerceChainSaw* enemy = static_cast<uMerceChainSaw*>(chara);
+    enemy->FUN_004f7e14(0, 110, 30.0f, 0.0f, 1.0f, 0);
+    enemy->unk138B = 1;
+    enemy->FUN_004ed208(enemy->unk1388);
+    enemy->unk138E = 0;
+    for (u32 i = 0; i < DAT_008145a8; i++) {
+        Unk005ed758* part = enemy->unkD00->FUN_005ed758(DAT_00814594[i]);
+        if (part) {
+            part->unkEA = 0;
+            part->unkE9 = 0;
+        }
+    }
+    unk20 = 0.0f;
+}
+
+void cMerceChainSawStateDieLie::vf2C(uCharaBase* chara) {
+    uMerceEnemy* enemy = static_cast<uMerceEnemy*>(chara);
+    enemy->unkD00->FUN_005ed954(false);
+    switch (FUN_006ffb90()) {
+        case 0:
+            if (enemy->mMotion[0].mState & 4) {
+                FUN_0050c860(1);
+                unk20 = static_cast<uMerceChainSaw*>(enemy)->unk1384;
+                enemy->FUN_004f7dd8(0, 115, 10.0f, 0.0f, 1.0f, 0);
+                MtVector3 angle = enemy->getAngle();
+                angle.y = FUN_004e61c0(angle.y + 3.1415927f);
+                enemy->FUN_00639878(angle);
+            }
+            break;
+        case 1: {
+            f32 time = toSeconds(enemy->mDeltaTime);
+            unk20 -= time;
+            if (unk20 <= 0.0f) {
+                unk20 = 0.0f;
+                enemy->unk1150 = 1;
+            }
+            break;
+        }
+    }
+}
+
+cMerceChainSawStateDieBomb::~cMerceChainSawStateDieBomb() {
+}
+
+#ifdef NON_MATCHING
+// Only the order of some moves and the registers that hold 0 differ; the original also reads
+// unk13B1 through an offset from the enemy.
+void cMerceChainSawStateDieBomb::vf18(uCharaBase* chara, u32 arg, const void* param) {
+    cMerceState::vf18(chara, arg, param);
+    uMerceChainSaw* enemy = static_cast<uMerceChainSaw*>(chara);
+    const MtVector3& pos = enemy->mPos;
+    enemy->mMotion[0].mSpeed = 0.0f;
+    enemy->FUN_004fb868(0x1007, pos);
+    enemy->unkD18->FUN_005c4e58(8, -1, 0);
+    enemy->unkD1C->FUN_005ac85c(44, pos);
+    enemy->FUN_004f9de0();
+    enemy->unk1278.FUN_005c6668();
+    enemy->unk13B0 = 0;
+    unk20 = 3.0f;
+    enemy->unk04_10 &= ~2;
+    enemy->unkCF4->FUN_005e9270(0.0f, false);
+    enemy->unkD00->FUN_005ed954(false);
+    if (enemy->unk13B1) {
+        enemy->unk13B1 = 0;
+        enemy->FUN_004f8160();
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+// Only the registers of this and the character, and the order of the loads of the times, differ.
+void cMerceChainSawStateDieBomb::vf2C(uCharaBase* chara) {
+    uMerceEnemy* enemy = static_cast<uMerceEnemy*>(chara);
+    switch (FUN_006ffb90()) {
+        case 0: {
+            f32 time = toSeconds(enemy->mDeltaTime);
+            unk20 -= time;
+            if (unk20 <= 0.0f) {
+                FUN_0050c860(1);
+            }
+            break;
+        }
+        case 1:
+            enemy->vf3C();
+            break;
+    }
+}
+#endif
+
+cMerceChainSawStateDmgActBtn::~cMerceChainSawStateDmgActBtn() {
+}
+
+#ifdef NON_MATCHING
+// Only the order of the instructions that set up the call of vf64 differs.
+void cMerceChainSawStateDmgActBtn::vf18(uCharaBase* chara, u32 arg, const void* param) {
+    cMerceState::vf18(chara, arg, param);
+    uMerceChainSaw* enemy = static_cast<uMerceChainSaw*>(chara);
+    const DmgParam* entry = static_cast<const DmgParam*>(param);
+    enemy->vf64(112, 4, 10.0f, 0.0f, 1.0f);
+    enemy->unk1194 |= 0x2001;
+    uCharaBase* other = enemy->FUN_004f9f58();
+    if (other) {
+        MtVector3 angle = other->getAngle();
+        angle.y += 3.1415927f;
+        enemy->FUN_00639878(angle);
+    }
+    if (entry->unk04) {
+        enemy->unk1154 = (enemy->unk1154 & ~2) | 4;
+    } else {
+        enemy->unk1154 = (enemy->unk1154 & ~4) | 2;
+    }
+    if ((DAT_008be7f0->FUN_005e2e24() == 0 && (enemy->unk1154 & 4)) ||
+        (DAT_008be7f0->FUN_005e2e24() == 1 && (enemy->unk1154 & 2))) {
+        enemy->FUN_004fbee4(enemy->vf118(), 0);
+    }
+    enemy->unk1150 = 0;
+}
+#endif
+
+void cMerceChainSawStateDmgActBtn::vf2C(uCharaBase* chara) {
+    uMerceEnemy* enemy = static_cast<uMerceEnemy*>(chara);
+    if (enemy->mMotion[0].mState & 4) {
+        enemy->unk1150 = 1;
+    }
+}
 
 #ifdef NON_MATCHING
 // Only the registers of the enemy and its unkE88 are swapped.

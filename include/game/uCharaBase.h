@@ -6,6 +6,40 @@
 
 namespace mercs {
 
+// Objects a character points at whose classes are unknown.
+class Unk005e9270 {
+  public:
+    void FUN_005e9270(f32 value, bool flag);
+
+    char unk00[0x58];
+    u8 unk58;
+};
+
+struct Unk005ed758 {
+    char unk00[0xe9];
+    u8 unkE9;
+    u8 unkEA;
+};
+
+class Unk005ed954 {
+  public:
+    void FUN_005ed954(bool on);
+    Unk005ed758* FUN_005ed758(u32 id);
+
+    char unk00[0x18];
+    u8 unk18;
+};
+
+class Unk005c4e58 {
+  public:
+    void FUN_005c4e58(u32 arg1, s32 arg2, u32 arg3);
+};
+
+class Unk005ac85c {
+  public:
+    void FUN_005ac85c(u32 request, const MtVector3& pos);
+};
+
 // The base of the characters.
 class uCharaBase : public uGameModel {
     MT_CLASS(uCharaBase)
@@ -50,7 +84,14 @@ class uCharaBase : public uGameModel {
     f32 mMaxVitality;
     char unkCD0[0x20];
     cCharaStateManager* mStateManager;
-    char unkCF4[0x44];
+    Unk005e9270* unkCF4;
+    u32 unkCF8;
+    Unk005ed954* unkCFC;
+    Unk005ed954* unkD00;
+    char unkD04[0x14];
+    Unk005c4e58* unkD18;
+    Unk005ac85c* unkD1C;
+    char unkD20[0x18];
 };
 
 // Probably the angles the unit is turned by.

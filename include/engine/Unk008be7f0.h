@@ -35,6 +35,7 @@ class Unk008be7f0 {
     };
 
     Unk7A00* FUN_0071d9a0() const;
+    u32 FUN_005e2e24(); // probably which of two sides or modes is in force
 
     bool hasId() const {
         Unk7A00* info = FUN_0071d9a0();

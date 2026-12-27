@@ -1,12 +1,12 @@
 #include "game/cMercePunisherStateAtkHangTate.h"
-#include "game/uMerceEnemy.h"
+#include "game/uMercePunisher.h"
 
 namespace mercs {
 
 #ifdef NON_MATCHING
 // The original keeps the zero in r6 and arg in r7; this code has them the other way round.
 void cMercePunisherStateAtkHangTate::vf18(uCharaBase* chara, u32 arg, const void* param) {
-    uMerceEnemy* enemy = static_cast<uMerceEnemy*>(chara);
+    uMercePunisher* enemy = static_cast<uMercePunisher*>(chara);
     Unk00583a80* drawer = enemy->unk1384;
     unk28 = 0;
     unk29 = 0;
