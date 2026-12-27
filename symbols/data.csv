@@ -141,6 +141,7 @@ vaddr,name,unit
 0083b4dc,.constdata,src/engine/sLtPrimitive
 0083bb4c,.constdata,src/engine/sLtRender
 0083c1b8,.constdata,src/engine/sMain
+0083c274,.constdata,src/engine/sMouse
 0083c354,.constdata,src/engine/sPad
 0083c5b4,.constdata,src/engine/sScene
 0083c844,.constdata,src/engine/sUnit
@@ -299,6 +300,7 @@ vaddr,name,unit
 0085e158,_ZTV5sUnit,
 0085e328,_ZTV6rCnsIK,
 0085e3c0,_ZTV6rModel,
+0085e510,_ZTV6sMouse,
 0085e570,_ZTV6sScene,
 0085e6b8,_ZTV6uCoord,
 0085e7e0,_ZTV6uMovie,
@@ -663,6 +665,7 @@ vaddr,name,unit
 008be7e0,DAT_008be7e0,
 008be7e4,_ZN5sMain13mBuildVersionE,
 008be7e8,_ZN5sMain10mpInstanceE,
+008be7ec,_ZN6sMouse10mpInstanceE,
 008be7f0,DAT_008be7f0,
 008be824,_ZN6sScene10mpInstanceE,
 008be82c,_ZN5sUnit10mpInstanceE,
@@ -849,6 +852,7 @@ vaddr,name,unit
 0090fd00,_ZN8sLtSound14CategoryFilter3DTIE,
 0090fd24,_ZN8sLtSound6Reverb3DTIE,
 0090fd48,_ZN5sMain3DTIE,
+0090fd6c,_ZN6sMouse3DTIE,
 0090fdd8,_ZN4sPad3DTIE,
 0090fdfc,_ZN4sPad3Pad3DTIE,
 0090fe8c,_ZN9sResource10RemoteInfo3DTIE,

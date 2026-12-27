@@ -1548,6 +1548,11 @@ address,name,unit
 006151c4,_ZN6rCnsIKD0Ev,src/engine/rCnsIK
 00618d60,_ZN6rModel5MyDTID1Ev,src/engine/rModel
 0061902c,_ZN6rModelD0Ev,src/engine/rModel
+0061c25c,_ZN6sMouse4vf10EP14MtPropertyList,src/engine/sMouse
+0061c698,_ZN6sMouse5MyDTID1Ev,src/engine/sMouse
+0061c69c,_ZN6sMouse11Unk0061c69cC1Ev,src/engine/sMouse
+0061c6a0,_ZN6sMouseC1Ev,src/engine/sMouse
+0061c720,_ZN6sMouseD0Ev,src/engine/sMouse
 0061f1d8,_ZN6sScene4vf10EP14MtPropertyList,src/engine/sScene
 0062114c,_ZN6sScene4vf2CEv,src/engine/sScene
 00621234,_ZN6sScene5MyDTID1Ev,src/engine/sScene
@@ -2595,6 +2600,8 @@ address,name,unit
 007192dc,_ZNK6rModel5MyDTI11newInstanceEv,src/engine/rModel
 007193b8,_ZNK6rModel6getDTIEv,src/engine/rModel
 007193c4,_ZNK6rModel6getExtEv,src/engine/rModel
+00719644,_ZNK6sMouse5MyDTI11newInstanceEv,src/engine/sMouse
+007196f0,_ZNK6sMouse6getDTIEv,src/engine/sMouse
 007197b4,_ZNK6sScene5MyDTI11newInstanceEv,src/engine/sScene
 00719800,_ZNK6sScene6getDTIEv,src/engine/sScene
 0071985c,_ZNK6uCnsIK12FUN_0071985cEv,src/engine/uCnsIK
