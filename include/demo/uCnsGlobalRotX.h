@@ -1,0 +1,32 @@
+#ifndef DEMO_U_CNS_GLOBAL_ROT_X_H
+#define DEMO_U_CNS_GLOBAL_ROT_X_H
+
+#include "engine/uConstraint.h"
+
+namespace app {
+
+class uCnsGlobalRotX : public uConstraint {
+    MT_CLASS(uCnsGlobalRotX)
+
+    uCnsGlobalRotX() {
+        mRotateX = 0.0f;
+        mJointNo = 0;
+    }
+    virtual void vf10(MtPropertyList* list);
+    virtual void vf18();
+    virtual void vf20();
+    virtual void vf3C();
+    virtual void vf54(uModel::Joint* joint, uModel* model); // not written yet
+    virtual void vf58();
+    virtual void vf5C();
+    virtual cResource* vf64() {
+        return 0;
+    } // removed from the vtable in the image
+
+    f32 mRotateX;
+    u32 mJointNo;
+};
+
+} // namespace app
+
+#endif

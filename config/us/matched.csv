@@ -168,7 +168,9 @@ address,name,unit
 001d4bb4,_ZN11uConstraint12FUN_001d4bb4Ev,src/engine/uConstraint
 001d4c44,_ZN11uConstraint4vf4CEj,src/engine/uConstraint
 001d5b84,_ZN11uConstraint4vf48Ev,src/engine/uConstraint
+001d5b8c,_ZN3app14uCnsGlobalRotX4vf3CEv,src/demo/uCnsGlobalRotX
 001d5b90,_ZN11uConstraint4vf3CEv,src/engine/uConstraint
+001d5bc4,_ZN3app14uCnsGlobalRotX4vf20Ev,src/demo/uCnsGlobalRotX
 001d5bc8,_ZN11uConstraint4vf20Ev,src/engine/uConstraint
 001d5c78,_ZN11uConstraint5MyDTID1Ev,src/engine/uConstraint
 001d5c80,_ZN11uConstraint4vf18Ev,src/engine/uConstraint
@@ -570,6 +572,12 @@ address,name,unit
 003f0450,_ZN3app12cSwitchPartsD1Ev,src/demo/cSwitchParts
 003f04c8,_ZN3app12rSwitchParts4vf10EP14MtPropertyList,src/demo/rSwitchParts
 003f0b90,_ZN3app12rSwitchPartsD0Ev,src/demo/rSwitchParts
+003f27c4,_ZN3app14uCnsGlobalRotX4vf10EP14MtPropertyList,src/demo/uCnsGlobalRotX
+003f2914,_ZN3app14uCnsGlobalRotX5MyDTID1Ev,src/demo/uCnsGlobalRotX
+003f2918,_ZN3app14uCnsGlobalRotX4vf18Ev,src/demo/uCnsGlobalRotX
+003f2d4c,_ZN3app14uCnsGlobalRotX4vf5CEv,src/demo/uCnsGlobalRotX
+003f2d50,_ZN3app14uCnsGlobalRotX4vf58Ev,src/demo/uCnsGlobalRotX
+003f2dcc,_ZN3app14uCnsGlobalRotXD0Ev,src/demo/uCnsGlobalRotX
 003f3a68,_ZN3app15cCharaStateBase5MyDTID1Ev,src/demo/cCharaStateBase
 004012f4,_ZN3app12cSwitchParamD0Ev,src/demo/rSwitchParts
 00426784,_ZN3app11ClosedState4vf18EPNS_10uCharaBaseEjPKv,src/demo/ClosedState
@@ -938,6 +946,15 @@ address,name,unit
 00502298,_ZN5mercs12cSwitchPartsD1Ev,src/game/cSwitchParts
 00502310,_ZN5mercs12rSwitchParts4vf10EP14MtPropertyList,src/game/rSwitchParts
 005029d8,_ZN5mercs12rSwitchPartsD0Ev,src/game/rSwitchParts
+00507244,_ZN5mercs14uCnsGlobalRotX4vf10EP14MtPropertyList,src/game/uCnsGlobalRotX
+00507394,_ZN5mercs14uCnsGlobalRotX4vf3CEv,src/game/uCnsGlobalRotX
+00507398,_ZN5mercs14uCnsGlobalRotX4vf20Ev,src/game/uCnsGlobalRotX
+0050739c,_ZN5mercs14uCnsGlobalRotX5MyDTID1Ev,src/game/uCnsGlobalRotX
+005073a0,_ZN5mercs14uCnsGlobalRotX4vf18Ev,src/game/uCnsGlobalRotX
+005077d4,_ZN5mercs14uCnsGlobalRotX4vf5CEv,src/game/uCnsGlobalRotX
+005077d8,_ZN5mercs14uCnsGlobalRotX4vf58Ev,src/game/uCnsGlobalRotX
+00507804,_ZN5mercs14uCnsGlobalRotXD0Ev,src/game/uCnsGlobalRotX
+0050783c,_ZN5mercs14uCnsGlobalRotXD1Ev,src/game/uCnsGlobalRotX
 0050c924,_ZN5mercs15cCharaStateBase5MyDTID1Ev,src/game/cCharaStateBase
 00510aec,_ZN5mercs16uCnsGlobalOffset4vf10EP14MtPropertyList,src/game/uCnsGlobalOffset
 00510c38,_ZN5mercs16uCnsGlobalOffset4vf3CEv,src/game/uCnsGlobalOffset
@@ -1829,6 +1846,8 @@ address,name,unit
 006e42e8,_ZNK3app12cSwitchParts6getDTIEv,src/demo/cSwitchParts
 006e43e0,_ZNK3app12rSwitchParts6getDTIEv,src/demo/rSwitchParts
 006e43ec,_ZNK3app12rSwitchParts6getExtEv,src/demo/rSwitchParts
+006e4ec4,_ZNK3app14uCnsGlobalRotX5MyDTI11newInstanceEv,src/demo/uCnsGlobalRotX
+006e4f44,_ZNK3app14uCnsGlobalRotX6getDTIEv,src/demo/uCnsGlobalRotX
 006e6130,_ZNK3app20cZombieBaseStateTest5MyDTI11newInstanceEv,src/demo/cZombieBaseStateTest
 006e6b24,_ZNK3app25cZombieBaseStateDeadHeadB5MyDTI11newInstanceEv,src/demo/cZombieBaseStateDead
 006e822c,_ZNK3app12cSwitchParam6getDTIEv,src/demo/rSwitchParts
@@ -1992,6 +2011,8 @@ address,name,unit
 006fdae8,_ZNK5mercs12rSwitchParts12FUN_006fdae8Ej,src/game/rSwitchParts
 006fdbd4,_ZNK5mercs12rSwitchParts6getDTIEv,src/game/rSwitchParts
 006fdbe0,_ZNK5mercs12rSwitchParts6getExtEv,src/game/rSwitchParts
+006ff23c,_ZNK5mercs14uCnsGlobalRotX5MyDTI11newInstanceEv,src/game/uCnsGlobalRotX
+006ff2bc,_ZNK5mercs14uCnsGlobalRotX6getDTIEv,src/game/uCnsGlobalRotX
 007003bc,_ZNK5mercs16uCnsGlobalOffset5MyDTI11newInstanceEv,src/game/uCnsGlobalOffset
 00700458,_ZNK5mercs16uCnsGlobalOffset6getDTIEv,src/game/uCnsGlobalOffset
 0070a524,_ZNK5mercs12cSwitchParam6getDTIEv,src/game/rSwitchParts
@@ -2376,6 +2397,8 @@ address,name,unit
 0075faac,__sti___17_uCameraManage_cpp,src/game/uCameraManage
 0075fb90,__sti___17_uCameraManage_cpp,src/demo/uCameraManage
 00763cd4,__sti___18_cPrimTexHandle_cpp,src/engine/cPrimTexHandle
+007656b8,__sti___18_uCnsGlobalRotX_cpp,src/game/uCnsGlobalRotX
+0076572c,__sti___18_uCnsGlobalRotX_cpp,src/demo/uCnsGlobalRotX
 00767798,__sti___19_cCharaStateBase_cpp,src/game/cCharaStateBase
 00767834,__sti___19_cCharaStateBase_cpp,src/demo/cCharaStateBase
 007679c4,__sti___19_cEventCollision_cpp,src/game/cEventCollision
