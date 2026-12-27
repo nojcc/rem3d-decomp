@@ -87,7 +87,7 @@ address,name,unit
 001c6d48,_ZN11MtNetObject4vf10EP14MtPropertyList,src/engine/MtNetObject
 001c74e4,_ZN11MtNetObjectD0Ev,src/engine/MtNetObject
 001c7524,_ZN11MtNetObjectD1Ev,src/engine/MtNetObject
-001c8c24,_ZN11cAIQuadTreeD0Ev,src/engine/cAIQuadTree
+001c8c24,_ZN11cAIQuadTreeD0Ev,src/engine/cAIPacket
 001ca690,_ZN11cRemoteCall3DtiD1Ev,src/engine/cRemoteCall
 001ca8a0,_ZN11cRemoteCallC1Ev,src/engine/cRemoteCall
 001cdca4,_ZN11rCameraList3DtiD1Ev,src/engine/rCameraList

@@ -1,6 +1,7 @@
 #include "engine/cAIPacket.h"
 #include "engine/cAIAStar.h"
 #include "engine/cAIGraph.h"
+#include "engine/cAIQuadTree.h"
 
 // cAIGraph's own factory is left out: with this name for the factory's class it does not fit the link order.
 MT_NEW_INSTANCE(cAIAStar)
@@ -8,6 +9,13 @@ MT_NEW_INSTANCE(cAIGraph::Node)
 MT_NEW_INSTANCE(cAIGraph::Area)
 MT_NEW_INSTANCE(cAIPacketList)
 MT_NEW_INSTANCE(cAIPacketQueue)
+
+cAIQuadTree::~cAIQuadTree() {
+    if (unk80) {
+        DTI.getAllocator()->free(unk80);
+        unk80 = 0;
+    }
+}
 
 cAIPacket::~cAIPacket() {
 }
