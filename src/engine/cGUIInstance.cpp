@@ -1,7 +1,27 @@
 #include "engine/cGUIInstAnimation.h"
 #include "engine/cGUIInstNull.h"
+#include "engine/cGUIInstRoot.h"
 #include "engine/MtPropertyList.h"
 #include "engine/Unk0046b3d0.h"
+
+// The original pushes lr alone: it knows the stack needs of cGUIInstance's constructor, which is not written yet.
+#ifdef NON_MATCHING
+cGUIInstRoot::cGUIInstRoot() {
+    mFlag |= 8;
+}
+#endif
+
+void cGUIInstRoot::vf38(const MtMatrix& matrix, const s32* rect) {
+    if (mFlag & FLAG_DIRTY) {
+        mMatrix = matrix;
+    }
+}
+
+void cGUIInstRoot::vf28(f32 delta) {
+}
+
+void cGUIInstRoot::vf30(Unk0046b3d0* context) {
+}
 
 // The name is ours: the scale a member takes, at least FLT_EPSILON while flag 20 is set.
 static inline f32 limitScale(f32 scale, u32 limited) {

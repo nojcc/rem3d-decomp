@@ -165,6 +165,10 @@ vaddr,name,mangled
 001ee18c,cGUIInstNull::cGUIInstNull,_ZN12cGUIInstNullC1Ev
 001ee260,cGUIInstNull::~cGUIInstNull,_ZN12cGUIInstNullD0Ev
 001ee2bc,cGUIInstRoot::vf38,_ZN12cGUIInstRoot4vf38ERK8MtMatrixPKi
+001ee884,cGUIInstRoot::vf30,_ZN12cGUIInstRoot4vf30EP11Unk0046b3d0
+001ee888,cGUIInstRoot::vf28,_ZN12cGUIInstRoot4vf28Ef
+001ee890,cGUIInstRoot::cGUIInstRoot,_ZN12cGUIInstRootC1Ev
+001ee8b4,cGUIInstRoot::~cGUIInstRoot,_ZN12cGUIInstRootD0Ev
 001effc8,cGUIInstance::cGUIInstance,_ZN12cGUIInstanceC1Ev
 001f0158,cGUIVarFloat::vf10,_ZN12cGUIVarFloat4vf10EP14MtPropertyList
 001f0320,cGUIVarFloat::FUN_001f0320,_ZN12cGUIVarFloat12FUN_001f0320Ef
@@ -1318,6 +1322,8 @@ vaddr,name,mangled
 006bfb34,cGUIInstNull::FUN_006bfb34,_ZNK12cGUIInstNull12FUN_006bfb34Ev
 006bfb3c,cGUIInstNull::FUN_006bfb3c,_ZNK12cGUIInstNull12FUN_006bfb3cEv
 006bfb44,cGUIInstNull::FUN_006bfb44,_ZNK12cGUIInstNull12FUN_006bfb44Ev
+006bfb4c,cGUIInstRoot::Dti::newInstance,_ZNK12cGUIInstRoot3Dti11newInstanceEv
+006bfba0,cGUIInstRoot::getDTI,_ZNK12cGUIInstRoot6getDTIEv
 006c0638,cGUIVarFloat::FUN_006c0638,_ZNK12cGUIVarFloat12FUN_006c0638Ev
 006c0640,cGUIVarFloat::Dti::newInstance,_ZNK12cGUIVarFloat3Dti11newInstanceEv
 006c06a8,cGUIVarFloat::getDTI,_ZNK12cGUIVarFloat6getDTIEv

@@ -121,7 +121,10 @@ address,name,unit
 001ee10c,_ZN12cGUIInstNull12FUN_001ee10cEf,src/engine/cGUIInstance
 001ee14c,_ZN12cGUIInstNull12FUN_001ee14cEf,src/engine/cGUIInstance
 001ee260,_ZN12cGUIInstNullD0Ev,src/engine/cGUIInstance
-001ee2bc,_ZN12cGUIInstRoot4vf38ERK8MtMatrixPKi,src/engine/cGUIInstRoot
+001ee2bc,_ZN12cGUIInstRoot4vf38ERK8MtMatrixPKi,src/engine/cGUIInstance
+001ee884,_ZN12cGUIInstRoot4vf30EP11Unk0046b3d0,src/engine/cGUIInstance
+001ee888,_ZN12cGUIInstRoot4vf28Ef,src/engine/cGUIInstance
+001ee8b4,_ZN12cGUIInstRootD0Ev,src/engine/cGUIInstance
 001f0158,_ZN12cGUIVarFloat4vf10EP14MtPropertyList,src/engine/cGUIVariable
 001f0320,_ZN12cGUIVarFloat12FUN_001f0320Ef,src/engine/cGUIVariable
 001f033c,_ZN12cGUIVarFloat12FUN_001f033cEf,src/engine/cGUIVariable
@@ -1143,6 +1146,7 @@ address,name,unit
 006bfb34,_ZNK12cGUIInstNull12FUN_006bfb34Ev,src/engine/cGUIInstance
 006bfb3c,_ZNK12cGUIInstNull12FUN_006bfb3cEv,src/engine/cGUIInstance
 006bfb44,_ZNK12cGUIInstNull12FUN_006bfb44Ev,src/engine/cGUIInstance
+006bfba0,_ZNK12cGUIInstRoot6getDTIEv,src/engine/cGUIInstance
 006c0638,_ZNK12cGUIVarFloat12FUN_006c0638Ev,src/engine/cGUIVariable
 006c0640,_ZNK12cGUIVarFloat3Dti11newInstanceEv,src/engine/cGUIVariable
 006c06a8,_ZNK12cGUIVarFloat6getDTIEv,src/engine/cGUIVariable
