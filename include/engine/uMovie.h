@@ -1,8 +1,11 @@
 #ifndef ENGINE_U_MOVIE_H
 #define ENGINE_U_MOVIE_H
 
+#include "engine/MtFile.h"
 #include "engine/MtStream.h"
+#include "engine/Unk00267658.h"
 #include "engine/Unk0068d00c.h"
+#include "engine/Unk0089b074.h"
 #include "engine/cUnit.h"
 #include "sdk/svc.h"
 
@@ -12,6 +15,8 @@ class Unk0091bd2c {
   public:
     static void FUN_003a502c(u32 thread);
 };
+
+extern MtAllocator* DAT_008be728;
 
 // Probably the player's thread or one of its queues: built in place at 4 of the player and ended with it.
 class Unk00611944 {
@@ -49,13 +54,83 @@ struct InvalidatedId {
 class uMovie : public cUnit {
     MT_CLASS(uMovie)
 
+    // The allocator of the player's arrays and threads: another one if it is set. Its name is ours.
+    static MtAllocator* getMovieAllocator() {
+        MtAllocator* allocator = DAT_008be728;
+        if (!allocator) {
+            allocator = DTI.getAllocator();
+        }
+        return allocator;
+    }
+
     class Player : public MtObject {
         MT_CLASS(Player)
 
+        // A file read ahead of its use, into a ring, by a thread.
         class AsyncReader : public MtStream {
             MT_CLASS(AsyncReader)
 
-            char unk04[0x30];
+            // The reader's thread.
+            class ReaderThread : public Unk0089b074 {
+              public:
+                ReaderThread(AsyncReader* reader); // not written
+                static void* operator new(size_t size) throw() {
+                    return getMovieAllocator()->memAlloc(size, 32);
+                }
+                static void operator delete(void* p) {
+                    getMovieAllocator()->memFree(p);
+                }
+                virtual void vf1C(void* arg);
+            };
+
+            AsyncReader(); // not written
+            virtual ~AsyncReader();
+            virtual bool vf18();
+            virtual bool vf1C();
+            virtual void vf2C();
+            virtual u32 vf28();
+            virtual u32 vf34(void* dst, u32 size);
+            virtual u32 vf48();
+            virtual u32 vf4C(s32 offset, u32 origin);
+            virtual void vf50(); // removed from the vtable
+            // Starts reading a file through a ring of at most that size, and unless told not to waits until it is full.
+            virtual void vf54(MtFile* file, u32 size, bool noWait);
+
+            u32 FUN_006460d8();          // fills the ring from the file
+            void FUN_0064627c(u32 size); // waits until that much is in the ring
+            void FUN_0064682c();         // waits for the thread to rest
+
+            // The names of these three are ours; they have no address.
+            bool isFull() {
+                if (mpFile->vf38() == unk10) {
+                    return false;
+                }
+                return unk10 - unk20 < unk14;
+            }
+            u32 clamp(u32 size) {
+                return unk10 < size ? unk10 : size;
+            }
+            bool isBuffered(u32 size) {
+                if (!mpFile) {
+                    return false;
+                }
+                size = clamp(size);
+                mLock.FUN_0080a9f0();
+                bool buffered = unk20 >= size || mpFile->vf38() == unk18;
+                mLock.FUN_0080aa64();
+                return buffered;
+            }
+
+            MtFile* mpFile; // the names of this and of the three below are ours
+            ReaderThread* mpThread;
+            u8* mpBuffer;
+            u32 unk10; // the ring's size
+            u32 unk14; // the most the thread reads at once
+            u32 unk18; // the position in the file
+            u32 unk1C; // where in the ring the next byte to hand out is
+            u32 unk20; // the number of bytes in the ring
+            u32 unk24; // with 1 the thread rests once the ring is full
+            Unk00267658 mLock;
         };
 
         class Decoder : public MtObject {

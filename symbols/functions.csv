@@ -2146,6 +2146,22 @@ vaddr,name,mangled
 00645fa4,uMovie::vf3C,_ZN6uMovie4vf3CEv
 00645fe0,uMovie::MyDTI::~MyDTI,_ZN6uMovie5MyDTID1Ev
 00645fe4,uMovie::vf18,_ZN6uMovie4vf18Ev
+00645fe8,uMovie::Player::AsyncReader::vf18,_ZN6uMovie6Player11AsyncReader4vf18Ev
+00646004,uMovie::Player::AsyncReader::vf1C,_ZN6uMovie6Player11AsyncReader4vf1CEv
+00646020,uMovie::Player::AsyncReader::vf28,_ZN6uMovie6Player11AsyncReader4vf28Ev
+006460d8,uMovie::Player::AsyncReader::FUN_006460d8,_ZN6uMovie6Player11AsyncReader12FUN_006460d8Ev
+0064627c,uMovie::Player::AsyncReader::FUN_0064627c,_ZN6uMovie6Player11AsyncReader12FUN_0064627cEj
+0064634c,uMovie::Player::AsyncReader::vf54,_ZN6uMovie6Player11AsyncReader4vf54EP6MtFilejb
+006464c4,uMovie::Player::AsyncReader::vf34,_ZN6uMovie6Player11AsyncReader4vf34EPvj
+006466c4,uMovie::Player::AsyncReader::vf4C,_ZN6uMovie6Player11AsyncReader4vf4CEij
+00646790,uMovie::Player::AsyncReader::vf2C,_ZN6uMovie6Player11AsyncReader4vf2CEv
+0064682c,uMovie::Player::AsyncReader::FUN_0064682c,_ZN6uMovie6Player11AsyncReader12FUN_0064682cEv
+006468a8,uMovie::Player::AsyncReader::vf48,_ZN6uMovie6Player11AsyncReader4vf48Ev
+006468c4,uMovie::Player::AsyncReader::~AsyncReader,_ZN6uMovie6Player11AsyncReaderD0Ev
+00646990,Unk0089b074::vf1C,_ZN11Unk0089b0744vf1CEPv
+00646994,Unk0089b074::vf18,_ZN11Unk0089b0744vf18Ev
+00646a28,Unk0089b074::Unk0089b074,_ZN11Unk0089b074C2EPvjjPKc
+00646a98,Unk0089b074::~Unk0089b074,_ZN11Unk0089b074D0Ev
 00646afc,uMovie::Player::vf10,_ZN6uMovie6Player4vf10EP14MtPropertyList
 00647ec8,uMovie::Player::MyDTI::~MyDTI,_ZN6uMovie6Player5MyDTID1Ev
 00647ecc,uMovie::Player::FUN_00647ecc,_ZN6uMovie6Player12FUN_00647eccEv
@@ -2299,6 +2315,7 @@ vaddr,name,mangled
 0066dd6c,Unk0066de50::FUN_0066dd6c,_ZN11Unk0066de5012FUN_0066dd6cEv
 0066de50,Unk0066de50::Unk0066de50,_ZN11Unk0066de50C1Ev
 0066e958,MtString::FUN_0066e958,_ZN8MtString12FUN_0066e958EPKc
+0066ed48,MtThread::~MtThread,_ZN8MtThreadD1Ev
 0066ee38,Unk0066ee18::~Unk0066ee18,_ZN11Unk0066ee18D1Ev
 0066ef98,cAIAStar::vf18,_ZN8cAIAStar4vf18EP11Unk00273e18
 0066f278,cAIAStar::vf10,_ZN8cAIAStar4vf10EP14MtPropertyList
@@ -3599,6 +3616,7 @@ vaddr,name,mangled
 00804508,FUN_00804508,_Z12FUN_00804508Pi
 00804858,MtAllocator::vf1C,_ZN11MtAllocator4vf1CEPKctjt
 008048e0,MtDTI::getAllocator,_ZNK5MtDTI12getAllocatorEv
+00806958,MtThread::FUN_00806958,_ZN8MtThread12FUN_00806958Ev
 0080723c,FUN_0080723c,_Z12FUN_0080723cPj6Handle
 00807268,__2snprintf,__2snprintf
 008073fc,strcpy,strcpy
@@ -3606,6 +3624,7 @@ vaddr,name,mangled
 00807544,__aeabi_memclr4,__aeabi_memclr4
 00807628,strcmp,strcmp
 00807d98,MtAllocator::vf18,_ZN11MtAllocator4vf18EPKctjt
+008083fc,Unk008083fc::FUN_008083fc,_ZN11Unk008083fc12FUN_008083fcEv
 008085f4,FUN_008085f4,_Z12FUN_008085f4x
 008088d8,FUN_008088d8,_Z12FUN_008088d8i
 008097b4,__aeabi_vec_ctor_nocookie_nodtor,__aeabi_vec_ctor_nocookie_nodtor
@@ -3614,6 +3633,8 @@ vaddr,name,mangled
 0080a9f0,Unk00267658::FUN_0080a9f0,_ZN11Unk0026765812FUN_0080a9f0Ev
 0080aa64,Unk00267658::FUN_0080aa64,_ZN11Unk0026765812FUN_0080aa64Ev
 0080c8d0,MtAllocator::FUN_0080c8d0,_ZN11MtAllocator12FUN_0080c8d0Ev
+0080c914,MtThread::FUN_0080c914,_ZN8MtThread12FUN_0080c914Ev
+0080c9b4,MtThread::FUN_0080c9b4,_ZN8MtThread12FUN_0080c9b4Ev
 0080cd2c,FUN_0080cd2c,_Z12FUN_0080cd2cjPiii
 0080d058,__aeabi_memcpy,
 0080dac4,__cxa_guard_acquire,__cxa_guard_acquire

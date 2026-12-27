@@ -1730,6 +1730,14 @@ address,name,unit
 00645fa4,_ZN6uMovie4vf3CEv,src/engine/uMovie
 00645fe0,_ZN6uMovie5MyDTID1Ev,src/engine/uMovie
 00645fe4,_ZN6uMovie4vf18Ev,src/engine/uMovie
+00645fe8,_ZN6uMovie6Player11AsyncReader4vf18Ev,src/engine/uMovie
+00646004,_ZN6uMovie6Player11AsyncReader4vf1CEv,src/engine/uMovie
+00646020,_ZN6uMovie6Player11AsyncReader4vf28Ev,src/engine/uMovie
+0064627c,_ZN6uMovie6Player11AsyncReader12FUN_0064627cEj,src/engine/uMovie
+006466c4,_ZN6uMovie6Player11AsyncReader4vf4CEij,src/engine/uMovie
+00646790,_ZN6uMovie6Player11AsyncReader4vf2CEv,src/engine/uMovie
+006468a8,_ZN6uMovie6Player11AsyncReader4vf48Ev,src/engine/uMovie
+006468c4,_ZN6uMovie6Player11AsyncReaderD0Ev,src/engine/uMovie
 00646afc,_ZN6uMovie6Player4vf10EP14MtPropertyList,src/engine/uMovie
 00647ec8,_ZN6uMovie6Player5MyDTID1Ev,src/engine/uMovie
 00648194,_ZN6uMovie4vf20Ev,src/engine/uMovie
