@@ -1,0 +1,66 @@
+# Building
+
+`python3 compile.py` compiles `src/`, puts each function at its original address, takes every other byte from your
+`orig/us/code.bin` and checks that the result is the original executable. `--objects` only compiles and checks names
+and sizes, without the game; `--clean` removes `build/us`; `--no-check` leaves a mismatching image to look at.
+
+## What you need
+
+- Docker. Without `wibo` on your `PATH`, the scripts run themselves in the `rem3d-build` image (`docker/`).
+- `orig/us/code.bin` (see the README).
+- The compiler, in `tools_cache/armcc/<version>/<build>/` with its `bin/armcc.exe` and `include/`. It is not part of
+  this repository. `config/us/libraries.json` pins the hash of each executable.
+
+## Configuration
+
+| File | Contents |
+| --- | --- |
+| `config/versions.json` | the executable's segments, size and hashes |
+| `config/us/libraries.json` | the source folder of each library, its compiler and flags |
+| `config/us/functions.csv` | every function: `address,size,code,thumb,kind` |
+| `symbols/functions.csv` | `vaddr,name,mangled` |
+| `symbols/data.csv` | `vaddr,name,unit`; `unit` (a source path without suffix) limits a row to one file |
+| `config/us/matched.csv` | the matched functions, so that none is lost |
+
+To use another compiler or other flags, edit `default` in `libraries.json`, or give one library its own
+`compiler` or `flags`.
+
+## Names
+
+A function goes to the address of its name: its symbol (the mangled name for C++) in `symbols/functions.csv`, or
+`FUN_<address>`, also as a C++ function or member. Data is found the same way, with `DAT_<address>` and
+`symbols/data.csv`. A file's `.data`, `.bss` or `.constdata` section is placed where its named objects say, and they
+must agree; a section without named objects can be named by its section name with a unit. Every reference from
+placed code or data must end at a named address, so a wrong call or a wrong global changes bytes and fails.
+
+A file's static constructor (`__sti___...`) needs a name too; its entry in the constructor table is found in your
+`code.bin`.
+
+Code under `#ifdef NON_MATCHING` is compiled with its file but never placed or counted.
+
+## Linker
+
+GNU ld links the objects. Two things the original linker did are applied afterwards (`tools/armlink.py`):
+
+- a branch to the next instruction is a no-op;
+- a `bl` to a function of one instruction and `bx lr` is that instruction, and a `bl` to a function that is only
+  `bx lr` is `mov r0, r0`.
+
+A compiled function without an address is left out if it is unused: an inline copy, a destructor whose other
+variant is placed, or a one-instruction function that only placed `bl`s call.
+
+One copy of each COMDAT group is kept, the first in path order.
+
+## Checks
+
+```bash
+python3 tools/check.py                # formatting, lint, duplicate declarations, game data, tests, build
+python3 tools/check.py --fix          # apply the formatters first
+python3 tools/progress.py             # matched code bytes
+python3 tools/checks/matched_kept.py --write   # after matching new functions
+python3 tools/words_off.py build/us/obj/src/....o <symbol>   # how far a function is from the original
+```
+
+The build passes only if each placed function has the original's size and bytes, each piece of data its bytes, and
+the whole image the hash in `config/versions.json`. The tests build a made-up program as their "original", so they
+need the compiler but nothing from the game.

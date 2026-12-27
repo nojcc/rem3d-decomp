@@ -19,6 +19,11 @@ python3 tools/extract_code.py "<your dump>.3ds"
 This checks the dump and writes `code.bin` and `exheader.bin` to `orig/us/`, which git ignores. An encrypted,
 damaged or unknown dump is rejected and nothing is written.
 
+## Building
+
+With Docker, the extracted code and the compiler in `tools_cache/`, `python3 compile.py` rebuilds the executable
+from the sources and your `code.bin` and checks that it matches. See [docs/build.md](docs/build.md).
+
 ## Legal
 
 This project is not affiliated with or endorsed by Capcom or Nintendo.
