@@ -853,6 +853,33 @@ void cGUIInstAnimVariable::vf20() {
     FUN_00268fe4(-1.0f, false);
 }
 
+#ifdef NON_MATCHING
+// Close: the original keeps each read of the value in a branch of its own, where here they are predicated, and it
+// holds the frame and the zero in each other's registers.
+void cGUIInstAnimVariable::vf28(f32 delta) {
+    cGUIObject* object = mpObject;
+    if (object && mpVariable) {
+        f32 frame = 0.0f;
+        bool isInt = mpVariable->getDTI()->isKindOf(cGUIVarInt::DTI);
+        if (isInt) {
+            frame = static_cast<f32>(static_cast<cGUIVarInt*>(mpVariable)->mValue);
+        } else {
+            bool isFloat = mpVariable->getDTI()->isKindOf(cGUIVarFloat::DTI);
+            if (isFloat) {
+                frame = static_cast<cGUIVarFloat*>(mpVariable)->mValue;
+            }
+        }
+        if (frame < 0.0f) {
+            frame = 0.0f;
+        }
+        if (mFrame != frame) {
+            FUN_00268fe4(frame, false);
+            object->FUN_0013062c(0.0f);
+        }
+    }
+}
+#endif
+
 bool cGUIInstAnimVariable::FUN_006cb3cc() const {
     return true;
 }
