@@ -12,7 +12,8 @@ python3 tools/gen_functions.py --check   # exit 1 if it differs (77 without orig
 Only the generator writes the table. It reads `code.bin` and `config/versions.json` with the standard
 library alone and takes under a minute. Corrections it cannot work out go in
 `config/us/function_overrides.csv` (`address,action,reason`; the action is `func`, `data`, `pad` or
-`merge`), never into the table. There are two, both `merge` in library code where the `nop` was not a tail call.
+`merge`), never into the table. There are three, all in library code: two
+`merge` where the `nop` was not a tail call, and one `func` that splits two of zlib's functions.
 
 ## Method
 
