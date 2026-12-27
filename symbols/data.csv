@@ -95,6 +95,7 @@ vaddr,name,unit
 0083fa38,.constdata,src/engine/cGUIFontFilter
 0083fc50,.constdata,src/engine/cWind
 0083ffe0,.constdata,src/engine/nDrawResource
+00840040,DAT_00840040,
 00840058,DAT_00840058,
 00841768,.constdata,src/engine/uFog
 00841aa0,configuration_table,src/zlib/1.2.1/deflate
@@ -331,8 +332,14 @@ vaddr,name,unit
 00899278,_ZTVN5mercs16rCollisionAdjust13CollisionList3DtiE,
 0089928c,_ZTVN5mercs16rCollisionAdjust13CollisionListE,
 008992ac,_ZTVN5mercs16rCollisionAdjust3DtiE,
+00899e3c,_ZTVN5nDraw16DepthStencilView3DtiE,
+00899e50,_ZTVN5nDraw16DepthStencilViewE,
+0089a020,_ZTVN5nDraw16RenderTargetView3DtiE,
+0089a034,_ZTVN5nDraw16RenderTargetViewE,
 0089a0bc,_ZTVN5nDraw6Buffer3DtiE,
 0089a0d0,_ZTVN5nDraw6BufferE,
+0089a0f8,_ZTVN5nDraw7Texture3DtiE,
+0089a10c,_ZTVN5nDraw7TextureE,
 0089a1a0,_ZTVN5nDraw8Resource3DtiE,
 0089a1b4,_ZTVN5nDraw8ResourceE,
 0089a1d4,_ZTVN5nDraw9DMABuffer3DtiE,
@@ -379,6 +386,7 @@ vaddr,name,unit
 008b6494,DAT_008b6494,
 008b6568,DAT_008b6568,
 008be710,DAT_008be710,
+008be748,_ZN11Unk008be74810mpInstanceE,
 008be760,DAT_008be760,
 008be7a0,DAT_008be7a0,
 008be7a8,DAT_008be7a8,
@@ -392,6 +400,7 @@ vaddr,name,unit
 008be82c,_ZN5sUnit10mpInstanceE,
 008be830,_ZN5sUnit9mLineNameE,
 008be930,_ZN5sUnit10mGroupNameE,
+008bfd08,DAT_008bfd08,
 008bfd2c,DAT_008bfd2c,
 008bfe40,DAT_008bfe40,
 008bfee0,_ZN10sVibration10mpInstanceE,
@@ -542,6 +551,9 @@ vaddr,name,unit
 00917098,_ZN5cWind3DTIE,
 009171a4,_ZN10nCollision16cScrCommonFilter3DTIE,
 009173bc,_ZN5nDraw8Resource3DTIE,
+00917428,_ZN5nDraw16RenderTargetView3DTIE,
+0091744c,_ZN5nDraw16DepthStencilView3DTIE,
+00917470,_ZN5nDraw7Texture3DTIE,
 00917cb4,_ZN16rAIWayPointGraph4Link3DTIE,
 00918350,_ZN10sVibration3DTIE,
 009184b8,_ZN12uGrassEffect3DTIE,
