@@ -7,6 +7,8 @@ vaddr,name,unit
 007352d0,__sti___9_sUnit_cpp,src/engine/sUnit
 007385c8,__sti___10_uCoord_cpp,src/engine/uCoord
 0073b15c,__sti___11_cSystem_cpp,src/engine/cSystem
+0073b9bc,__sti___11_sRecord_cpp,src/game/sRecord
+0073bb78,__sti___11_sRecord_cpp,src/demo/sRecord
 00740174,__sti___12_sLtSound_cpp,src/engine/sLtSound
 00741594,__sti___13_cResource_cpp,src/engine/cResource
 00742cd8,__sti___13_uLtFilter_cpp,src/engine/uLtFilter
@@ -237,9 +239,14 @@ vaddr,name,unit
 00876c80,_ZTVN3app10cKillCount6cDeath3DtiE,
 00876c94,_ZTVN3app10cKillCount6cDeathE,
 00876cbc,_ZTVN3app10cKillCountE,
+00876cdc,_ZTVN3app11cGameRecord3DtiE,
 00876cf0,_ZTVN3app11cGameRecordE,
+00876d18,_ZTVN3app11cUserRecord3DtiE,
 00876d2c,_ZTVN3app11cUserRecordE,
+00876d54,_ZTVN3app12cStageRecord3DtiE,
 00876d68,_ZTVN3app12cStageRecordE,
+00876d90,_ZTVN3app7sRecord3DtiE,
+00876da4,_ZTVN3app7sRecordE,
 00876ea4,_ZTVN3app15cUnitVisibility3DtiE,
 00876eb8,_ZTVN3app15cUnitVisibilityE,
 00876edc,_ZTVN3app16cPlaneVisibility3DtiE,
@@ -251,6 +258,7 @@ vaddr,name,unit
 0087766c,_ZTVN3app16cSessionListener3DtiE,
 00877680,_ZTVN3app16cSessionListenerE,
 008777a0,_ZTV11MtSingletonIN3app11sGameConfigELj1EE,
+00877a10,_ZTV11MtSingletonIN3app7sRecordELj1EE,
 00877bb4,_ZTV15cScopedResourceIN3app12rSwitchPartsEE,
 00878008,_ZTVN3app15cEventCollision3DtiE,
 0087801c,_ZTVN3app15cEventCollisionE,
@@ -320,9 +328,14 @@ vaddr,name,unit
 008976c8,_ZTVN5mercs10cKillCount6cDeath3DtiE,
 008976dc,_ZTVN5mercs10cKillCount6cDeathE,
 00897704,_ZTVN5mercs10cKillCountE,
+00897724,_ZTVN5mercs11cGameRecord3DtiE,
 00897738,_ZTVN5mercs11cGameRecordE,
+00897760,_ZTVN5mercs11cUserRecord3DtiE,
 00897774,_ZTVN5mercs11cUserRecordE,
+0089779c,_ZTVN5mercs12cStageRecord3DtiE,
 008977b0,_ZTVN5mercs12cStageRecordE,
+008977d8,_ZTVN5mercs7sRecord3DtiE,
+008977ec,_ZTVN5mercs7sRecordE,
 008978ec,_ZTVN5mercs15cUnitVisibility3DtiE,
 00897900,_ZTVN5mercs15cUnitVisibilityE,
 00897924,_ZTVN5mercs16cPlaneVisibility3DtiE,
@@ -334,6 +347,7 @@ vaddr,name,unit
 008986b4,_ZTVN5mercs16cSessionListener3DtiE,
 008986c8,_ZTVN5mercs16cSessionListenerE,
 00898818,_ZTV11MtSingletonIN5mercs11sGameConfigELj1EE,
+00898b18,_ZTV11MtSingletonIN5mercs7sRecordELj1EE,
 00898cec,_ZTV15cScopedResourceIN5mercs12rSwitchPartsEE,
 00899140,_ZTVN5mercs15cEventCollision3DtiE,
 00899154,_ZTVN5mercs15cEventCollisionE,
@@ -428,6 +442,8 @@ vaddr,name,unit
 008d5684,_ZN11MtSingletonIN3app11sGameConfigELj1EE10sInstancesE,
 008d56d0,_ZGVN11MtSingletonIN3app7sPlayerELj1EE10sInstancesE,
 008d56d4,_ZN11MtSingletonIN3app7sPlayerELj1EE10sInstancesE,
+008d56e8,_ZGVN11MtSingletonIN3app7sRecordELj1EE10sInstancesE,
+008d56ec,_ZN11MtSingletonIN3app7sRecordELj1EE10sInstancesE,
 008d582c,_ZGVN11MtSingletonIN5mercs12sAchievementELj1EE10sInstancesE,
 008d5830,_ZN11MtSingletonIN5mercs12sAchievementELj1EE10sInstancesE,
 008d5834,_ZGVN11MtSingletonIN5mercs11sGameConfigELj1EE10sInstancesE,
@@ -435,6 +451,8 @@ vaddr,name,unit
 008d5894,_ZGVN11MtSingletonIN5mercs7sPlayerELj1EE10sInstancesE,
 008d5898,_ZN11MtSingletonIN5mercs7sPlayerELj1EE10sInstancesE,
 008d58a8,_ZN5mercs11Unk005ab96010mpInstanceE,
+008d58b4,_ZGVN11MtSingletonIN5mercs7sRecordELj1EE10sInstancesE,
+008d58b8,_ZN11MtSingletonIN5mercs7sRecordELj1EE10sInstancesE,
 008d58d8,_ZN5mercs11Unk008d58d810mpInstanceE,
 008d5948,_ZN5mercs11Unk008d594810mpInstanceE,
 008d5da0,_ZN5mercs11uActionIcon10cIconParam3DTIE,
@@ -490,6 +508,7 @@ vaddr,name,unit
 008e0d60,_ZN5mercs12cStageRecord3DTIE,
 008e0d84,_ZN5mercs11cGameRecord3DTIE,
 008e0da8,_ZN5mercs11cUserRecord3DTIE,
+008e0dcc,_ZN5mercs7sRecord3DTIE,
 008e0e80,_ZN5mercs15cUnitVisibility3DTIE,
 008e0ea4,_ZN5mercs16cPlaneVisibility3DTIE,
 008e0ec8,_ZN5mercs17rScrollVisibility3DTIE,
@@ -602,6 +621,7 @@ vaddr,name,unit
 0091f89c,_ZN3app12cStageRecord3DTIE,
 0091f8c0,_ZN3app11cGameRecord3DTIE,
 0091f8e4,_ZN3app11cUserRecord3DTIE,
+0091f908,_ZN3app7sRecord3DTIE,
 00923500,_ZN12cPrimTagList3DTIE,
 0092356c,_ZN5nDraw6Buffer3DTIE,
 00923590,_ZN5nDraw9DMABuffer3DTIE,

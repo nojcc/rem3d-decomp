@@ -1,8 +1,8 @@
 #ifndef GAME_C_USER_RECORD_H
 #define GAME_C_USER_RECORD_H
 
-#include "game/cGameRecord.h"
 #include "game/cStageRecord.h"
+#include "game/cGameRecord.h"
 #include "engine/MtObject.h"
 
 namespace mercs {

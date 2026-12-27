@@ -383,6 +383,10 @@ address,name,unit
 00448024,_ZN3app11cGameRecordD0Ev,src/demo/sRecord
 00448198,_ZN3app11cUserRecord3DtiD1Ev,src/demo/sRecord
 0044829c,_ZN3app12cStageRecord3DtiD1Ev,src/demo/sRecord
+00448424,_ZN3app7sRecord4vf1CEv,src/demo/sRecord
+00448428,_ZN3app7sRecord3DtiD1Ev,src/demo/sRecord
+0044842c,_ZN3app7sRecord4vf18Ev,src/demo/sRecord
+00448434,_ZN3app7sRecordC1Ev,src/demo/sRecord
 00448a34,_ZN3app15cUnitVisibility12FUN_00448a34Ejb,src/demo/rScrollVisibility
 00448ab8,_ZN3app15cUnitVisibility4vf10EP14MtPropertyList,src/demo/rScrollVisibility
 00448f24,_ZN3app15cUnitVisibility3DtiD1Ev,src/demo/rScrollVisibility
@@ -703,6 +707,10 @@ address,name,unit
 005c9700,_ZN5mercs11cGameRecordD0Ev,src/game/sRecord
 005c9874,_ZN5mercs11cUserRecord3DtiD1Ev,src/game/sRecord
 005c9978,_ZN5mercs12cStageRecord3DtiD1Ev,src/game/sRecord
+005c9b00,_ZN5mercs7sRecord4vf1CEv,src/game/sRecord
+005c9b04,_ZN5mercs7sRecord3DtiD1Ev,src/game/sRecord
+005c9b08,_ZN5mercs7sRecord4vf18Ev,src/game/sRecord
+005c9b10,_ZN5mercs7sRecordC1Ev,src/game/sRecord
 005ca110,_ZN5mercs15cUnitVisibility12FUN_005ca110Ejb,src/game/rScrollVisibility
 005ca194,_ZN5mercs15cUnitVisibility4vf10EP14MtPropertyList,src/game/rScrollVisibility
 005ca600,_ZN5mercs15cUnitVisibility3DtiD1Ev,src/game/rScrollVisibility
@@ -1165,6 +1173,7 @@ address,name,unit
 006ed1d0,_ZNK3app11cGameRecord6getDTIEv,src/demo/sRecord
 006ed1dc,_ZNK3app11cUserRecord3Dti11newInstanceEv,src/demo/sRecord
 006ed250,_ZNK3app12cStageRecord3Dti11newInstanceEv,src/demo/sRecord
+006ed2a8,_ZNK3app7sRecord3Dti11newInstanceEv,src/demo/sRecord
 006ed4e4,_ZNK3app15cUnitVisibility12FUN_006ed4e4Ev,src/demo/rScrollVisibility
 006ed4f4,_ZNK3app15cUnitVisibility12FUN_006ed4f4Ev,src/demo/rScrollVisibility
 006ed504,_ZNK3app15cUnitVisibility12FUN_006ed504Ev,src/demo/rScrollVisibility
@@ -1318,6 +1327,7 @@ address,name,unit
 0071305c,_ZNK5mercs11cGameRecord6getDTIEv,src/game/sRecord
 00713068,_ZNK5mercs11cUserRecord3Dti11newInstanceEv,src/game/sRecord
 007130dc,_ZNK5mercs12cStageRecord3Dti11newInstanceEv,src/game/sRecord
+00713134,_ZNK5mercs7sRecord3Dti11newInstanceEv,src/game/sRecord
 00713370,_ZNK5mercs15cUnitVisibility12FUN_00713370Ev,src/game/rScrollVisibility
 00713380,_ZNK5mercs15cUnitVisibility12FUN_00713380Ev,src/game/rScrollVisibility
 00713390,_ZNK5mercs15cUnitVisibility12FUN_00713390Ev,src/game/rScrollVisibility
@@ -1474,6 +1484,8 @@ address,name,unit
 007385c8,__sti___10_uCoord_cpp,src/engine/uCoord
 00738b74,__sti___8_uFog_cpp,src/engine/uFog
 0073b15c,__sti___11_cSystem_cpp,src/engine/cSystem
+0073b9bc,__sti___11_sRecord_cpp,src/game/sRecord
+0073bb78,__sti___11_sRecord_cpp,src/demo/sRecord
 0073e30c,__sti___12_MtObject_cpp,src/engine/MtObject
 00740174,__sti___12_sLtSound_cpp,src/engine/sLtSound
 00742cd8,__sti___13_uLtFilter_cpp,src/engine/uLtFilter

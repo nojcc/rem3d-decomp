@@ -457,6 +457,11 @@ vaddr,name,mangled
 0044819c,app::cUserRecord::~cUserRecord,_ZN3app11cUserRecordD0Ev
 0044829c,app::cStageRecord::Dti::~Dti,_ZN3app12cStageRecord3DtiD1Ev
 004482a0,app::cStageRecord::~cStageRecord,_ZN3app12cStageRecordD0Ev
+00448424,app::sRecord::vf1C,_ZN3app7sRecord4vf1CEv
+00448428,app::sRecord::Dti::~Dti,_ZN3app7sRecord3DtiD1Ev
+0044842c,app::sRecord::vf18,_ZN3app7sRecord4vf18Ev
+00448434,app::sRecord::sRecord,_ZN3app7sRecordC1Ev
+004484a4,app::sRecord::~sRecord,_ZN3app7sRecordD0Ev
 00448ab8,app::cUnitVisibility::vf10,_ZN3app15cUnitVisibility4vf10EP14MtPropertyList
 00448f24,app::cUnitVisibility::Dti::~Dti,_ZN3app15cUnitVisibility3DtiD1Ev
 00448f28,app::cUnitVisibility::vf18,_ZN3app15cUnitVisibility4vf18Ev
@@ -802,6 +807,11 @@ vaddr,name,mangled
 005c9878,mercs::cUserRecord::~cUserRecord,_ZN5mercs11cUserRecordD0Ev
 005c9978,mercs::cStageRecord::Dti::~Dti,_ZN5mercs12cStageRecord3DtiD1Ev
 005c997c,mercs::cStageRecord::~cStageRecord,_ZN5mercs12cStageRecordD0Ev
+005c9b00,mercs::sRecord::vf1C,_ZN5mercs7sRecord4vf1CEv
+005c9b04,mercs::sRecord::Dti::~Dti,_ZN5mercs7sRecord3DtiD1Ev
+005c9b08,mercs::sRecord::vf18,_ZN5mercs7sRecord4vf18Ev
+005c9b10,mercs::sRecord::sRecord,_ZN5mercs7sRecordC1Ev
+005c9b80,mercs::sRecord::~sRecord,_ZN5mercs7sRecordD0Ev
 005ca194,mercs::cUnitVisibility::vf10,_ZN5mercs15cUnitVisibility4vf10EP14MtPropertyList
 005ca600,mercs::cUnitVisibility::Dti::~Dti,_ZN5mercs15cUnitVisibility3DtiD1Ev
 005ca604,mercs::cUnitVisibility::vf18,_ZN5mercs15cUnitVisibility4vf18Ev
@@ -1325,6 +1335,8 @@ vaddr,name,mangled
 006ed244,app::cUserRecord::getDTI,_ZNK3app11cUserRecord6getDTIEv
 006ed250,app::cStageRecord::Dti::newInstance,_ZNK3app12cStageRecord3Dti11newInstanceEv
 006ed29c,app::cStageRecord::getDTI,_ZNK3app12cStageRecord6getDTIEv
+006ed2a8,app::sRecord::Dti::newInstance,_ZNK3app7sRecord3Dti11newInstanceEv
+006ed348,app::sRecord::getDTI,_ZNK3app7sRecord6getDTIEv
 006ed564,app::cUnitVisibility::Dti::newInstance,_ZNK3app15cUnitVisibility3Dti11newInstanceEv
 006ed5e4,app::cUnitVisibility::getDTI,_ZNK3app15cUnitVisibility6getDTIEv
 006ed658,app::cPlaneVisibility::Dti::newInstance,_ZNK3app16cPlaneVisibility3Dti11newInstanceEv
@@ -1464,6 +1476,8 @@ vaddr,name,mangled
 007130d0,mercs::cUserRecord::getDTI,_ZNK5mercs11cUserRecord6getDTIEv
 007130dc,mercs::cStageRecord::Dti::newInstance,_ZNK5mercs12cStageRecord3Dti11newInstanceEv
 00713128,mercs::cStageRecord::getDTI,_ZNK5mercs12cStageRecord6getDTIEv
+00713134,mercs::sRecord::Dti::newInstance,_ZNK5mercs7sRecord3Dti11newInstanceEv
+007131d4,mercs::sRecord::getDTI,_ZNK5mercs7sRecord6getDTIEv
 007133f0,mercs::cUnitVisibility::Dti::newInstance,_ZNK5mercs15cUnitVisibility3Dti11newInstanceEv
 00713470,mercs::cUnitVisibility::getDTI,_ZNK5mercs15cUnitVisibility6getDTIEv
 007134e4,mercs::cPlaneVisibility::Dti::newInstance,_ZNK5mercs16cPlaneVisibility3Dti11newInstanceEv

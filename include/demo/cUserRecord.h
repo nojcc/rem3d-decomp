@@ -1,8 +1,8 @@
 #ifndef DEMO_C_USER_RECORD_H
 #define DEMO_C_USER_RECORD_H
 
-#include "demo/cGameRecord.h"
 #include "demo/cStageRecord.h"
+#include "demo/cGameRecord.h"
 #include "engine/MtObject.h"
 
 namespace app {

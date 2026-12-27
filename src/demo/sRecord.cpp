@@ -1,9 +1,12 @@
-#include "demo/cGameRecord.h"
-#include "demo/cStageRecord.h"
-#include "demo/cUserRecord.h"
+#include "demo/sRecord.h"
 #include "engine/MtPropertyList.h"
 
 namespace app {
+
+cStageRecord::Dti cStageRecord::DTI("cStageRecord", dtiOf<MtObject>(), sizeof(cStageRecord), 0, 0, 0, 2);
+cGameRecord::Dti cGameRecord::DTI("cGameRecord", dtiOf<MtObject>(), sizeof(cGameRecord), 0, 0, 0, 2);
+cUserRecord::Dti cUserRecord::DTI("cUserRecord", dtiOf<MtObject>(), sizeof(cUserRecord), 0, 0, 0, 2);
+sRecord::Dti sRecord::DTI("sRecord", dtiOf<cSystem>(), sizeof(sRecord), 0, 0, 0, 2);
 
 MT_NEW_INSTANCE(cGameRecord)
 
@@ -32,5 +35,25 @@ void cUserRecord::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mGameRecord", mGameRecord));
 }
 #endif
+
+MT_NEW_INSTANCE(sRecord)
+
+sRecord::sRecord() {
+}
+
+// The original's constant table starts with a zero word that nothing reads.
+#ifdef NON_MATCHING
+void sRecord::vf10(MtPropertyList* list) {
+    list->FUN_002234b8(MtProperty(this, "mStageRecord", mStageRecord));
+    list->FUN_002234b8(MtProperty(this, "mUserRecord", mUserRecord));
+}
+#endif
+
+void sRecord::vf18() {
+    mStageRecord.vf1C();
+}
+
+void sRecord::vf1C() {
+}
 
 } // namespace app
