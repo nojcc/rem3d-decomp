@@ -73,6 +73,37 @@ bool cAIFSM::Core::FUN_00612778(cAIFSMCluster* cluster) {
 }
 #endif
 
+void cAIFSM::Core::FUN_00612840(rAIFSM* resource) {
+    if (mpResource) {
+        mpResource->FUN_00697960();
+        mpResource = 0;
+    }
+    if (resource) {
+        resource->FUN_00697924();
+    }
+    mpResource = resource;
+    if (mpResource) {
+        u32 num = mpResource->FUN_00614100();
+        if (unk10 != num) {
+            if (mpClusterInfo) {
+                delete[] mpClusterInfo;
+            }
+            unk10 = 0;
+            mpClusterInfo = 0;
+            mpClusterInfo = new ClusterInfo[num];
+            if (mpClusterInfo) {
+                unk10 = num;
+                unk18 = 0;
+            }
+        }
+        unk18 = 0;
+        unk24.FUN_00255b50(mpResource->mpConditionTree);
+    }
+    if (unk20) {
+        unk24.FUN_00257d34(unk20->unk04);
+    }
+}
+
 // 00613228. The original calls the node's getter of a process, FUN_0012ec5c; here it is inlined.
 #ifdef NON_MATCHING
 void cAIFSM::Core::FUN_00613228(u32 status) {

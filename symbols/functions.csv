@@ -712,6 +712,8 @@ vaddr,name,mangled
 00255964,MtBlockAllocator::memAlloc,_ZN16MtBlockAllocator8memAllocEjj
 002559d8,MtBlockAllocator::memAlloc,_ZN16MtBlockAllocator8memAllocEjjj
 002559e4,MtBlockAllocator::~MtBlockAllocator,_ZN16MtBlockAllocatorD0Ev
+00255b50,cAIConditionTree::FUN_00255b50,_ZN16cAIConditionTree12FUN_00255b50EP9cResource
+00257d34,cAIConditionTree::FUN_00257d34,_ZN16cAIConditionTree12FUN_00257d34EP8MtObject
 0025800c,cAIConditionTree::cAIConditionTree,_ZN16cAIConditionTreeC1Ev
 002581e0,cAIConditionTree::~cAIConditionTree,_ZN16cAIConditionTreeD1Ev
 0025e010,cParticleManager::MyDTI::~MyDTI,_ZN16cParticleManager5MyDTID1Ev
@@ -1977,6 +1979,7 @@ vaddr,name,mangled
 0061241c,cAIFSM::FUN_0061241c,_ZN6cAIFSM12FUN_0061241cEj
 00612420,cAIFSM::FUN_00612420,_ZN6cAIFSM12FUN_00612420Ej
 00612454,cAIFSM::vf10,_ZN6cAIFSM4vf10EP14MtPropertyList
+00612708,cAIFSM::Core::ClusterInfo::ClusterInfo,_ZN6cAIFSM4Core11ClusterInfoC1Ev
 0061274c,cAIFSM::Core::ClusterInfo::~ClusterInfo,_ZN6cAIFSM4Core11ClusterInfoD0Ev
 00612778,cAIFSM::Core::FUN_00612778,_ZN6cAIFSM4Core12FUN_00612778EP13cAIFSMCluster
 00612840,cAIFSM::Core::FUN_00612840,_ZN6cAIFSM4Core12FUN_00612840EP6rAIFSM
@@ -2361,6 +2364,7 @@ vaddr,name,mangled
 00696568,cAIObject::vf10,_ZN9cAIObject4vf10EP14MtPropertyList
 00696570,cAIObject::cAIObject,_ZN9cAIObjectC2Ev
 00696580,cAIObject::~cAIObject,_ZN9cAIObjectD0Ev
+006965a8,cAIFSM::Core::ClusterInfo::~ClusterInfo,_ZN6cAIFSM4Core11ClusterInfoD1Ev
 006965ac,cAIObject::~cAIObject,_ZN9cAIObjectD2Ev
 006965b0,cAIPacket::vf10,_ZN9cAIPacket4vf10EP14MtPropertyList
 006966fc,cAIPacket::~cAIPacket,_ZN9cAIPacketD0Ev

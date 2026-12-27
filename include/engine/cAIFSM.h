@@ -19,6 +19,9 @@ class cAIFSM : public cAIObject {
             ClusterInfo() : unk04(0), unk08(0), unk0C(0), unk10(false), unk11(false), unk14(0), unk18(-1.0f), unk1C(0) {
             }
 
+            static void* operator new[](size_t size) throw() {
+                return DTI.getAllocator()->memAlloc(size, 16, DTI.mID);
+            }
             static void operator delete[](void* p) {
                 DTI.getAllocator()->memFree(p);
             }
@@ -45,7 +48,7 @@ class cAIFSM : public cAIObject {
         void FUN_00612b98(); // not written
         // Enters a cluster and the clusters under its initial node.
         bool FUN_00612778(cAIFSMCluster* cluster);
-        void FUN_00612840(rAIFSM* resource); // not written
+        void FUN_00612840(rAIFSM* resource); // changes the machine
         u32 FUN_00613220();
         void FUN_00613228(u32 status);
 

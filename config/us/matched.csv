@@ -1620,7 +1620,9 @@ address,name,unit
 0061241c,_ZN6cAIFSM12FUN_0061241cEj,src/engine/cAIFSM
 00612420,_ZN6cAIFSM12FUN_00612420Ej,src/engine/cAIFSM
 00612454,_ZN6cAIFSM4vf10EP14MtPropertyList,src/engine/cAIFSM
+00612708,_ZN6cAIFSM4Core11ClusterInfoC1Ev,src/engine/cAIFSM
 0061274c,_ZN6cAIFSM4Core11ClusterInfoD0Ev,src/engine/cAIFSM
+00612840,_ZN6cAIFSM4Core12FUN_00612840EP6rAIFSM,src/engine/cAIFSM
 00612968,_ZN6cAIFSM4Core4vf10EP14MtPropertyList,src/engine/cAIFSM
 0061321c,_ZN6cAIFSM4Core5MyDTID1Ev,src/engine/cAIFSM
 00613220,_ZN6cAIFSM4Core12FUN_00613220Ev,src/engine/cAIFSM
@@ -1915,6 +1917,7 @@ address,name,unit
 00696554,_ZN9MtVector3C1Ev,src/engine/nZone
 00696570,_ZN9cAIObjectC1Ev,src/engine/cAIObject
 00696580,_ZN9cAIObjectD0Ev,src/engine/cAIObject
+006965a8,_ZN6cAIFSM4Core11ClusterInfoD1Ev,src/engine/cAIFSM
 006965ac,_ZN9cAIObjectD1Ev,src/engine/cAIObject
 006965b0,_ZN9cAIPacket4vf10EP14MtPropertyList,src/engine/cAIPacket
 006966fc,_ZN9cAIPacketD0Ev,src/engine/cAIPacket
