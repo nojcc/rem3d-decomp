@@ -118,6 +118,7 @@ vaddr,name,unit
 008575b8,unk_z_errmsg,
 0085877c,_ZTV10cGUIObject,
 008587c8,_ZTV10cGUIVarInt,
+00858aa8,_ZTV10sVibration,
 00859050,_ZTV11MtNetObject,
 008592c4,_ZTV11cRemoteCall,
 0085939c,_ZTV11rCameraList,
@@ -152,6 +153,10 @@ vaddr,name,unit
 0085fb5c,_ZTVN10nCollision16cScrCommonFilterE,
 00860018,_ZTVN10rGrassWind3DtiE,
 0086002c,_ZTVN10rGrassWind9cParamSet3DtiE,
+00860840,_ZTVN10sVibration11VibrateSlotE,
+00860850,_ZTVN10sVibration12PadVibrationE,
+00860860,_ZTVN10sVibration15CameraVibrationE,
+00860870,_ZTVN10sVibration3DtiE,
 00860af0,_ZTVN11cRemoteCall3DtiE,
 00860d38,_ZTVN11uConstraint5Unk30E,
 0086106c,_ZTVN12uGrassEffect3DtiE,
@@ -335,6 +340,7 @@ vaddr,name,unit
 008be7f0,DAT_008be7f0,
 008bfd2c,DAT_008bfd2c,
 008bfe40,DAT_008bfe40,
+008bfee0,_ZN10sVibration10mpInstanceE,
 008cc148,.data,src/demo/uCameraManage
 008cc190,.data,src/demo/cNeckControl
 008cc248,.data,src/demo/cEventCollision
@@ -460,6 +466,7 @@ vaddr,name,unit
 00917098,_ZN5cWind3DTIE,
 009171a4,_ZN10nCollision16cScrCommonFilter3DTIE,
 00917cb4,_ZN16rAIWayPointGraph4Link3DTIE,
+00918350,_ZN10sVibration3DTIE,
 009184b8,_ZN12uGrassEffect3DTIE,
 00918524,_ZN19uGrassWindDirection3DTIE,
 009185b4,_ZN7uFilter3DTIE,
