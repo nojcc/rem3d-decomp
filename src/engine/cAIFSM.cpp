@@ -199,6 +199,18 @@ void cAIFSM::Core::FUN_00612b98() {
 }
 #endif
 
+cAIFSM::Core::~Core() {
+    if (mpClusterInfo) {
+        delete[] mpClusterInfo;
+    }
+    unk10 = 0;
+    mpClusterInfo = 0;
+    if (mpResource) {
+        mpResource->FUN_00697960();
+        mpResource = 0;
+    }
+}
+
 void cAIFSM::Core::FUN_00612840(rAIFSM* resource) {
     if (mpResource) {
         mpResource->FUN_00697960();

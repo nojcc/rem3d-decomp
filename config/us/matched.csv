@@ -1626,6 +1626,8 @@ address,name,unit
 00612968,_ZN6cAIFSM4Core4vf10EP14MtPropertyList,src/engine/cAIFSM
 0061321c,_ZN6cAIFSM4Core5MyDTID1Ev,src/engine/cAIFSM
 00613220,_ZN6cAIFSM4Core12FUN_00613220Ev,src/engine/cAIFSM
+006132c4,_ZN6cAIFSM4CoreD0Ev,src/engine/cAIFSM
+0061335c,_ZN6cAIFSM4CoreD1Ev,src/engine/cAIFSM
 006133e0,_ZN6cAIFSM4vf20Ev,src/engine/cAIFSM
 0061344c,_ZN6cAIFSM5MyDTID1Ev,src/engine/cAIFSM
 00613450,_ZN6cAIFSM12FUN_00613450Ej,src/engine/cAIFSM
@@ -2733,6 +2735,7 @@ address,name,unit
 00718dc0,_ZNK6cAIFSM4Core11ClusterInfo5MyDTI11newInstanceEv,src/engine/cAIFSM
 00718e34,_ZNK6cAIFSM4Core11ClusterInfo6getDTIEv,src/engine/cAIFSM
 00718e40,_ZNK6cAIFSM4Core5MyDTI11newInstanceEv,src/engine/cAIFSM
+00718ef8,_ZNK6cAIFSM4Core6getDTIEv,src/engine/cAIFSM
 00718f04,_ZNK6cAIFSM5MyDTI11newInstanceEv,src/engine/cAIFSM
 00718f44,_ZNK6cAIFSM6getDTIEv,src/engine/cAIFSM
 00718fc0,_ZNK6rAIFSM5MyDTI11newInstanceEv,src/engine/rAIFSM

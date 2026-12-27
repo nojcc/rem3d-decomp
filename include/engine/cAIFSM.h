@@ -38,7 +38,7 @@ class cAIFSM : public cAIObject {
 
         // Which member the parameter sets is a guess: every core's factory and array leave it at 0.
         Core(cAIFSM* owner = 0);
-        virtual ~Core(); // not written
+        virtual ~Core();
         virtual void vf10(MtPropertyList* list);
 
         static void operator delete[](void* p) {
