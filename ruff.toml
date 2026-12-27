@@ -1,0 +1,8 @@
+# Python lint and format settings. tools/check.py runs both.
+line-length = 120
+target-version = "py39"
+
+[lint]
+# pycodestyle, pyflakes, import order, bugbear. The formatter wraps code; long strings may run over.
+select = ["E", "W", "F", "I", "B"]
+ignore = ["B905", "E501"]
