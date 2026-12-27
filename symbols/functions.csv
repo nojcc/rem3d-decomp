@@ -256,6 +256,7 @@ vaddr,name,mangled
 00201a68,MtNetUniqueId::MtNetUniqueId,_ZN13MtNetUniqueIdC1Ev
 00201ad4,MtNetUniqueId::~MtNetUniqueId,_ZN13MtNetUniqueIdD1Ev
 00201b38,MtPerformance::~MtPerformance,_ZN13MtPerformanceD0Ev
+00201f24,cAIPacketList::~cAIPacketList,_ZN13cAIPacketListD0Ev
 00208aac,cParticleNode::Dti::~Dti,_ZN13cParticleNode3DtiD1Ev
 00208ff8,cParticleNode::cParticleNode,_ZN13cParticleNodeC1Ej
 0020cedc,uCnsTinyChain::cChainNode::FUN_0020cedc,_ZN13uCnsTinyChain10cChainNode12FUN_0020cedcEv
@@ -1471,6 +1472,8 @@ vaddr,name,mangled
 006c0734,cPrimTagList::getDTI,_ZNK12cPrimTagList6getDTIEv
 006c0e14,uCuboidLight::Dti::newInstance,_ZNK12uCuboidLight3Dti11newInstanceEv
 006c1850,MtPerformance::getDTI,_ZNK13MtPerformance6getDTIEv
+006c18c4,cAIPacketList::Dti::newInstance,_ZNK13cAIPacketList3Dti11newInstanceEv
+006c1914,cAIPacketList::getDTI,_ZNK13cAIPacketList6getDTIEv
 006c20a4,cParticleNode::Dti::newInstance,_ZNK13cParticleNode3Dti11newInstanceEv
 006c2974,uMotionCamera::Dti::newInstance,_ZNK13uMotionCamera3Dti11newInstanceEv
 006c29b4,uMotionCamera::getDTI,_ZNK13uMotionCamera6getDTIEv

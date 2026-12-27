@@ -18,5 +18,18 @@ class cAIPacket : public cAIObject {
     MtString mName;
     MtProperty mParam; // the value; the name is ours
 };
+// A list of at most 32 packets.
+class cAIPacketList : public cAIObject {
+    MT_CLASS(cAIPacketList)
+
+    virtual ~cAIPacketList();
+    virtual void vf10(MtPropertyList* list);
+
+    cAIPacketList() : mNumberOfPacket(0) {
+    }
+
+    u32 mNumberOfPacket;
+    MtObject* mpList[32]; // each a cAIPacket
+};
 
 #endif

@@ -192,6 +192,7 @@ address,name,unit
 001fa2a4,_ZN12uOrthoCamera3DtiD1Ev,src/engine/uOrthoCamera
 001fa2a8,_ZN12uOrthoCameraD0Ev,src/engine/uOrthoCamera
 00201b38,_ZN13MtPerformanceD0Ev,src/engine/sMain
+00201f24,_ZN13cAIPacketListD0Ev,src/engine/cAIPacket
 00208aac,_ZN13cParticleNode3DtiD1Ev,src/engine/cParticleNode
 0020cedc,_ZN13uCnsTinyChain10cChainNode12FUN_0020cedcEv,src/engine/uCnsTinyChain
 00218350,_ZN13uMotionCamera12FUN_00218350Ev,src/engine/uMotionCamera
@@ -1257,6 +1258,8 @@ address,name,unit
 006c0734,_ZNK12cPrimTagList6getDTIEv,src/engine/cPrimTagList
 006c0e14,_ZNK12uCuboidLight3Dti11newInstanceEv,src/engine/uLight
 006c1850,_ZNK13MtPerformance6getDTIEv,src/engine/sMain
+006c18c4,_ZNK13cAIPacketList3Dti11newInstanceEv,src/engine/cAIPacket
+006c1914,_ZNK13cAIPacketList6getDTIEv,src/engine/cAIPacket
 006c20a4,_ZNK13cParticleNode3Dti11newInstanceEv,src/engine/cParticleManager
 006c2974,_ZNK13uMotionCamera3Dti11newInstanceEv,src/engine/uMotionCamera
 006c29b4,_ZNK13uMotionCamera6getDTIEv,src/engine/uMotionCamera

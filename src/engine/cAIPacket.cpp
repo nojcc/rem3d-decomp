@@ -1,5 +1,7 @@
 #include "engine/cAIPacket.h"
 
+MT_NEW_INSTANCE(cAIPacketList)
+
 cAIPacket::~cAIPacket() {
 }
 
@@ -12,5 +14,15 @@ void cAIPacket::vf10(MtPropertyList* list) {
     list->FUN_002234b8(mParam);
     list->FUN_002234b8(MtProperty(this, "mpNextPacket", &mpNextPacket, MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "mpPrevPacket", &mpPrevPacket, MtProperty::ATTR_GROUP));
+}
+#endif
+
+cAIPacketList::~cAIPacketList() {
+}
+
+#ifdef NON_MATCHING
+void cAIPacketList::vf10(MtPropertyList* list) {
+    list->FUN_002234b8(MtProperty(this, "mNumberOfPacket", &mNumberOfPacket));
+    list->FUN_002234b8(MtProperty(this, "mpList", mpList, MtProperty::ATTR_ARRAY, 32));
 }
 #endif
