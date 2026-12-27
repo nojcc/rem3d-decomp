@@ -73,6 +73,9 @@ class sUnit : public cSystem {
     virtual void vf38(u8 line);        // probably moves the units of a line
     virtual void vf3C(u8 line);        // the same, with a second pass over them
     virtual void vf40(u8 line);        // like vf3C, with no last pass
+    // Slots the vtable has; nothing is known of these functions.
+    virtual void vf44();
+    virtual void vf48();
 
     static u32 getMoveLineNum() { // the name is ours
         return mpInstance->mMoveLineNum;

@@ -22,6 +22,10 @@ class ShapeInfoBase : public MtObject {
     virtual void vf30();                           // removed from every vtable in the image
     virtual MtVector3 vf34() const;                // the center
     virtual void vf38(const MtVector3& pos);       // moves the center
+    // Slots the vtable has; nothing is known of these functions.
+    virtual void vf3C();
+    virtual void vf40();
+    virtual void vf44();
 
     // Sets the decay, kept from 0.1 to 1.
     void FUN_006044d8(f32 decay);

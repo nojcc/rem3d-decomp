@@ -41,6 +41,8 @@ class rSkillParam : public cResource {
     virtual void vf38() {
     }
     virtual void vf3C(); // frees the entries
+    // A slot the vtable has; nothing is known of the function.
+    virtual void vf40();
 
     // The entry at no, or 0.
     SkillParam* FUN_005a93b4(u32 no);

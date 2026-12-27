@@ -25,6 +25,9 @@ class MtFileStream : public MtStream {
     virtual u32 vf40(const void* src, u32 size);
     virtual u32 vf48();
     virtual u32 vf4C(s32 offset, u32 origin);
+    // Slots the vtable has; nothing is known of these functions.
+    virtual void vf50();
+    virtual void vf54();
 
     MtFile* mpFile;
 };

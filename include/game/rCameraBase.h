@@ -18,6 +18,8 @@ class rCameraBase : public cResource {
         virtual ~cInterp();
         virtual void vf10(MtPropertyList* list);
         virtual bool vf18(Unk001de250& reader); // loads the members
+        // A slot the vtable has; nothing is known of the function.
+        virtual void vf1C();
 
         f32 mLagInterpGamma;
         f32 mLagMainGamma;

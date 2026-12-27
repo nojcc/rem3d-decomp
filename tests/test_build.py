@@ -296,6 +296,22 @@ def test_vtable_slots(game, compile_module):
 
 
 @needs_compiler
+def test_vtable_length(game, compile_module):
+    """A declared virtual function that overrides nothing adds a slot, which the original's table does not have."""
+    data = bytearray(game.original)
+    table = DATA["_ZTV4Base"]
+    following = table + 8 + 3 * 4  # the next table's two zero words; code or data holds its first slot's address
+    for slot, name in enumerate(("_ZN4BaseD1Ev", "_ZN4BaseD0Ev", "_ZN4Base3getEv")):
+        struct.pack_into("<I", data, table - 0x100000 + 8 + 4 * slot, game.functions[name])
+    struct.pack_into("<I", data, 0x106800 - 0x100000, following + 8)
+    game.set_original(bytes(data))
+    game.run(compile_module)
+    game.edit("include/types.h", "    virtual int get();\n", "    virtual int get();\n    virtual void extra();\n")
+    with pytest.raises(BuildError, match="_ZTV4Base has 4 slots; the original has 3"):
+        game.run(compile_module)
+
+
+@needs_compiler
 def test_string_table(game, compile_module):
     table = 'extern const char* const gNames[2] = { "one name", "another name" };\n'
     game.edit("src/game/second.cpp", "int again() {", table + "int again() {")

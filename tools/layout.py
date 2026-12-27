@@ -12,6 +12,7 @@ import elsewhere
 from armlink import R_ARM_CALL, R_ARM_PC24, leaf_instruction
 from elf import SHN_UNDEF, STT_FUNC, Elf
 from project import BuildError, owner
+from vtables import Vtables, check_length, own_functions
 
 from symbols import scopes
 
@@ -299,6 +300,7 @@ class Layout:
                 self.definitions.setdefault(symbol, obj.sections[index])
         self.assignments = {}  # undefined name -> address
         self.string_references = []  # (section, offset, the string with its terminator)
+        self.vtables_checked = self.vtables_unchecked = 0
         self._resolve()
         self._check_copies()
         self._choose_units()
@@ -390,11 +392,16 @@ class Layout:
                 )
 
     def _check_vtables(self, original):
-        """Each slot of a vtable that names a function with an address holds that address, or zero in the original."""
+        """Each vtable that can be found in the original has as many slots there as here, and each slot that names a
+        function with an address holds that address, or zero."""
+        rows = [a for (_, name), a in self.names.unit_data.items() if name.startswith("_ZTV")]
+        rows += [a for name, a in self.names.data.items() if name.startswith("_ZTV")]
+        vtables = Vtables(original, self.project.base, self.project.segments, rows)
         for section in self.sections:
-            if not section.name.startswith(VTABLE) or section.address is None:
+            if not section.name.startswith(VTABLE):
                 continue
             obj = section.obj
+            slots, plain = {}, True  # offset in the section -> (name, address or None)
             for offset, typ, k in obj.relocations.get(section.index, []):
                 if typ == R_ARM_NONE:
                     continue
@@ -403,14 +410,32 @@ class Layout:
                 address = target.address if target is not None else None
                 if address is None:
                     address = self.names.lookup(y["name"], obj.unit.name)
+                slots[offset] = y["name"], address
+            # A table with a part for another base has a word there that is no function: its length is not compared.
+            data = obj.elf.data(section.index)
+            for offset in range(0, section.size, 4):
+                plain = plain and (offset in slots or not any(data[offset : offset + 4]))
+            start = section.address
+            if start is None:
+                own = own_functions(section.label)
+                found = {(o - 8) // 4: a for o, (name, a) in slots.items() if name in own and a is not None}
+                start = vtables.find(found) if found else None
+            count = vtables.slot_count(start) if start is not None else None
+            if count is None or not plain:
+                self.vtables_unchecked += 1
+            else:
+                self.vtables_checked += 1
+                check_length(obj.unit.name, section.label, section.size // 4 - 2, count)
+            if start is None:
+                continue
+            for offset, (name, address) in slots.items():
                 if address is None:
                     continue
-                at = section.address - self.project.base + offset
-                (slot,) = struct.unpack_from("<I", original, at)
+                (slot,) = struct.unpack_from("<I", original, start - self.project.base + offset)
                 if slot and slot & ~1 != address:
                     raise BuildError(
                         "%s: %s +0x%x is %s (%08x); the original has %08x"
-                        % (obj.unit.name, section.label, offset, y["name"], address, slot)
+                        % (obj.unit.name, section.label, offset, name, address, slot)
                     )
 
     def _check_unused(self):

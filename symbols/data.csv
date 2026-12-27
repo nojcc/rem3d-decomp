@@ -345,6 +345,7 @@ vaddr,name,unit
 0089c3ec,_ZTVN8sLtSound3DtiE,
 0089c420,_ZTVN8sLtSound6Reverb3DtiE,
 0089c434,_ZTVN8sLtSound6ReverbE,
+0089c474,_ZTV11Unk00692c00,
 0089c590,_ZTVN9cResource3DtiE,
 008a4bd2,DAT_008a4bd2,
 008ab6d0,DAT_008ab6d0,

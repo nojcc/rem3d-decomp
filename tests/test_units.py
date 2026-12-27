@@ -11,6 +11,7 @@ import matched_kept
 import pytest
 import registrations
 import symbol_tables
+import vtables
 import words_off
 from project import BuildError
 
@@ -55,6 +56,34 @@ def test_names(tmp_path):
         assert names.lookup(mangled) == 0x123456
     assert names.lookup("_ZN12FUN_00123456C1Ev") is None  # a class's name is not the function's
     assert symbols.alias("_ZN3FooD0Ev") is None
+
+
+def test_vtables():
+    segments = {".text": (0x1000, 0x2000), ".rodata": (0x2000, 0x3000), ".data": (0x3000, 0x3100)}
+    image = bytearray(0x2100)
+
+    def put(address, *values):
+        struct.pack_into("<%dI" % len(values), image, address - 0x1000, *values)
+
+    put(0x2000, 0, 0, 0x1100, 0x1104, 0)  # three slots, the last removed
+    put(0x2014, 0, 0, 0x1200, 0)  # two slots, then a word that is no function
+    put(0x2024, 0x12345678)
+    put(0x2028, 0, 0, 0x1300)  # one slot, then nothing is known
+    put(0x2040, 0, 0, 0, 0)  # zeros that something points at are no table
+    put(0x300C, 0x2048)
+    put(0x3000, 0x2008, 0x201C, 0x2030)  # their addresses, as constructors load them
+    found = vtables.Vtables(bytes(image), 0x1000, segments)
+    assert found.starts == {0x2000, 0x2014, 0x2028, 0x2040}
+    assert found.slot_count(0x2000) == 3
+    assert found.slot_count(0x2014) is None  # the zero before the other word could be either's
+    assert found.slot_count(0x2028) is None
+    assert found.find({0: 0x1100}) == 0x2000 and found.find({1: 0x1104, 2: 0x1108}) == 0x2000
+    assert found.find({0: 0x1100, 1: 0x1200}) is None
+    # a table that has a row of its own is another class's, though it may hold the functions looked for
+    assert vtables.Vtables(bytes(image), 0x1000, segments, [0x2000]).find({0: 0x1100}) is None
+    put(0x2020, 0x1204)
+    assert vtables.Vtables(bytes(image), 0x1000, segments).slot_count(0x2014) == 2
+    assert vtables.own_functions("_ZTVN5mercs4cFooE") >= {"_ZN5mercs4cFooD1Ev", "_ZNK5mercs4cFoo6getDTIEv"}
 
 
 def test_names_of_generated_helpers(tmp_path):
