@@ -7,6 +7,9 @@ address,name,unit
 001385f4,_ZN10nCollision16cScrCommonFilter3DtiD1Ev,src/engine/cScrCommonFilter
 001385f8,_ZN10nCollision16cScrCommonFilterC1Ev,src/engine/cScrCommonFilter
 00138620,_ZN10nCollision16cScrCommonFilterD0Ev,src/engine/cScrCommonFilter
+001c6d48,_ZN11MtNetObject4vf10EP14MtPropertyList,src/engine/MtNetObject
+001c74e4,_ZN11MtNetObjectD0Ev,src/engine/MtNetObject
+001c7524,_ZN11MtNetObjectD1Ev,src/engine/MtNetObject
 001ca8a0,_ZN11cRemoteCallC1Ev,src/engine/cRemoteCall
 001ed274,_ZN12cGUIInstNull11setDrawPassEj,src/engine/cGUIInstNull
 001ed28c,_ZN12cGUIInstNull12FUN_001ed28cERK9MtVector4,src/engine/cGUIInstNull
@@ -486,6 +489,8 @@ address,name,unit
 006b6994,_ZNK10nCollision16cScrCommonFilter3Dti11newInstanceEv,src/engine/cScrCommonFilter
 006b69f0,_ZNK10nCollision16cScrCommonFilter6getDTIEv,src/engine/cScrCommonFilter
 006b7848,_ZNK10rGrassWind9cParamSet3Dti11newInstanceEv,src/engine/rGrassWind
+006bd390,_ZNK11MtNetObject6getDTIEv,src/engine/MtNetObject
+006bd39c,_ZN11MtNetObject4vf18Ev,src/engine/MtNetObject
 006bfa28,_ZNK12cGUIInstNull11getDrawPassEv,src/engine/cGUIInstNull
 006bfa34,_ZNK12cGUIInstNull12getAlignmentEv,src/engine/cGUIInstNull
 006bfa44,_ZNK12cGUIInstNull12FUN_006bfa44Ev,src/engine/cGUIInstNull

@@ -34,6 +34,7 @@ vaddr,name,unit
 0083cf74,.constdata,src/engine/uColorCorrectFilter
 0083e214,.constdata,src/engine/uModel
 0083e3d4,.constdata,src/engine/uModelMotion
+0083f714,.constdata,src/engine/MtNetObject
 0083fc50,.constdata,src/engine/cWind
 00841aa0,configuration_table,src/zlib/1.2.1/deflate
 00849848,.constdata,src/demo/rAttackParam
@@ -59,6 +60,7 @@ vaddr,name,unit
 00857380,unk__length_code,
 0085756c,extra_blbits,src/zlib/1.2.3/trees
 008575b8,unk_z_errmsg,
+00859050,_ZTV11MtNetObject,
 008592c4,_ZTV11cRemoteCall,
 008596ec,_ZTV11uConstraint,
 00859ef0,_ZTV12cGUIInstNull,
@@ -222,6 +224,7 @@ vaddr,name,unit
 0091094c,_ZN12uOrthoCamera3DTIE,
 009154b8,_ZN3app8rArrange11ArrangeList3DTIE,
 00916130,_ZN15MtCollisionUtil6MtList3DTIE,
+00916584,_ZN11MtNetObject3DTIE,
 009165a8,_ZN20MtPerformanceCounter3DTIE,
 009165cc,_ZN13MtPerformance3DTIE,
 00916fc0,_ZN13cParticleNode3DTIE,

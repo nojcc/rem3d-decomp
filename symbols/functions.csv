@@ -21,6 +21,14 @@ vaddr,name,mangled
 0014bdf4,rGrassWind::cParamSet::cParamSet,_ZN10rGrassWind9cParamSetC1Ej
 00189d38,uGrassWindDirection::Unk7F8::Unk7F8,_ZN19uGrassWindDirection6Unk7F8C1Ev
 00189f88,uGrassWind::uGrassWind,_ZN10uGrassWindC1Ejfff
+001c6cb8,MtNetObject::vf20,_ZN11MtNetObject4vf20Ev
+001c6d48,MtNetObject::vf10,_ZN11MtNetObject4vf10EP14MtPropertyList
+001c7180,MtNetObject::FUN_001c7180,_ZN11MtNetObject12FUN_001c7180Ev
+001c7284,MtNetObject::vf1C,_ZN11MtNetObject4vf1CEPNS_5FatalE
+001c7320,MtNetObject::vf24,_ZN11MtNetObject4vf24EPKNS_5FatalE
+001c73d4,MtNetObject::vf28,_ZN11MtNetObject4vf28Eiii
+001c74e4,MtNetObject::~MtNetObject,_ZN11MtNetObjectD0Ev
+001c7524,MtNetObject::~MtNetObject,_ZN11MtNetObjectD1Ev
 001ca8a0,cRemoteCall::cRemoteCall,_ZN11cRemoteCallC1Ev
 001ed274,cGUIInstNull::setDrawPass,_ZN12cGUIInstNull11setDrawPassEj
 001ed28c,cGUIInstNull::FUN_001ed28c,_ZN12cGUIInstNull12FUN_001ed28cERK9MtVector4
@@ -471,6 +479,8 @@ vaddr,name,mangled
 006b6994,nCollision::cScrCommonFilter::Dti::newInstance,_ZNK10nCollision16cScrCommonFilter3Dti11newInstanceEv
 006b69f0,nCollision::cScrCommonFilter::getDTI,_ZNK10nCollision16cScrCommonFilter6getDTIEv
 006b7848,rGrassWind::cParamSet::Dti::newInstance,_ZNK10rGrassWind9cParamSet3Dti11newInstanceEv
+006bd390,MtNetObject::getDTI,_ZNK11MtNetObject6getDTIEv
+006bd39c,MtNetObject::vf18,_ZN11MtNetObject4vf18Ev
 006bfa28,cGUIInstNull::getDrawPass,_ZNK12cGUIInstNull11getDrawPassEv
 006bfa34,cGUIInstNull::getAlignment,_ZNK12cGUIInstNull12getAlignmentEv
 006bfa44,cGUIInstNull::FUN_006bfa44,_ZNK12cGUIInstNull12FUN_006bfa44Ev
@@ -725,6 +735,7 @@ vaddr,name,mangled
 00809db8,__aeabi_memclr,
 0080a9f0,Unk00267658::FUN_0080a9f0,_ZN11Unk0026765812FUN_0080a9f0Ev
 0080aa64,Unk00267658::FUN_0080aa64,_ZN11Unk0026765812FUN_0080aa64Ev
+0080cd2c,FUN_0080cd2c,_Z12FUN_0080cd2cjPiii
 0080d058,__aeabi_memcpy,
 0080dc80,__aeabi_uldivmod,__aeabi_uldivmod
 008be800,sPad::mpInstance,_ZN4sPad10mpInstanceE
