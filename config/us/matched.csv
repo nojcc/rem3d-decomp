@@ -322,6 +322,11 @@ address,name,unit
 00271e10,_ZN18MtVirtualAllocator5allocEjjj,src/engine/MtAllocator
 00271e1c,_ZN18MtVirtualAllocatorD0Ev,src/engine/MtAllocator
 0029262c,_ZN18cParticleGenerator12FUN_0029262cEPNS_11Unk0029262cEPKNS_11Unk0028b260E,src/engine/cParticleGenerator
+002ed660,_ZN18cPrimBufferManager4vf10EP14MtPropertyList,src/engine/cPrimBufferManager
+002ed664,_ZN18cPrimBufferManager3DtiD1Ev,src/engine/cPrimBufferManager
+002ed668,_ZN18cPrimBufferManagerC1Ejj,src/engine/cPrimBufferManager
+002ed6ac,_ZN18cPrimBufferManagerD0Ev,src/engine/cPrimBufferManager
+002ed6d4,_ZN18cPrimBufferManagernwEjj,src/engine/cPrimBufferManager
 002f3a88,_ZN19cGUIInstAnimControl4vf48EPKv,src/engine/cGUIInstance
 002f3a98,_ZN19cGUIInstAnimControl4vf4CEP12cGUIInstance,src/engine/cGUIInstance
 002f3aac,_ZN19cGUIInstAnimControl12FUN_00269060Ev,src/engine/cGUIInstance
@@ -1395,6 +1400,8 @@ address,name,unit
 006cb4c4,_ZNK17cGUIInstAnimation6getDTIEv,src/engine/cGUIInstance
 006cd290,_ZNK18MtDefaultAllocator6getDTIEv,src/engine/MtAllocator
 006cda70,_ZNK18MtVirtualAllocator6getDTIEv,src/engine/MtAllocator
+006ce1e8,_ZNK18cPrimBufferManager3Dti11newInstanceEv,src/engine/cPrimBufferManager
+006ce228,_ZNK18cPrimBufferManager6getDTIEv,src/engine/cPrimBufferManager
 006ceaa4,_ZNK19cGUIInstAnimControl12FUN_006cb3ccEv,src/engine/cGUIInstance
 006ceab4,_ZNK19cGUIInstAnimControl3Dti11newInstanceEv,src/engine/cGUIInstance
 006ceb5c,_ZNK19cGUIInstAnimControl6getDTIEv,src/engine/cGUIInstance
@@ -1867,6 +1874,7 @@ address,name,unit
 00779ac4,__sti___20_rCollisionAdjust_cpp,src/demo/rCollisionAdjust
 0077e998,__sti___22_cCameraControlInfo_cpp,src/game/cCameraControlInfo
 0077ea10,__sti___22_cCameraControlInfo_cpp,src/demo/cCameraControlInfo
+007805b8,__sti___22_cPrimBufferManager_cpp,src/engine/cPrimBufferManager
 00785680,__sti___23_uColorCorrectFilter_cpp,src/engine/uColorCorrectFilter
 00790880,_tr_align,src/zlib/1.2.1/trees
 00790b60,_tr_flush_block,src/zlib/1.2.1/trees

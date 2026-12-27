@@ -54,6 +54,7 @@ vaddr,name,unit
 00779ac4,__sti___20_rCollisionAdjust_cpp,src/demo/rCollisionAdjust
 0077e998,__sti___22_cCameraControlInfo_cpp,src/game/cCameraControlInfo
 0077ea10,__sti___22_cCameraControlInfo_cpp,src/demo/cCameraControlInfo
+007805b8,__sti___22_cPrimBufferManager_cpp,src/engine/cPrimBufferManager
 00785680,__sti___23_uColorCorrectFilter_cpp,src/engine/uColorCorrectFilter
 00791680,build_tree,src/zlib/1.2.1/trees
 00791e04,build_tree,src/zlib/1.2.3/trees
@@ -181,6 +182,7 @@ vaddr,name,unit
 0085c65c,_ZTV17cGUIInstAnimation,
 0085c8dc,_ZTV18MtDefaultAllocator,
 0085ca00,_ZTV18MtVirtualAllocator,
+0085cbf4,_ZTV18cPrimBufferManager,
 0085ce38,_ZTV19cGUIInstAnimControl,
 0085cfe0,_ZTV19uGrassWindDirection,
 0085d154,_ZTV20MtPerformanceCounter,
@@ -238,6 +240,7 @@ vaddr,name,unit
 00862568,_ZTVN16rAIWayPointGraph4LinkE,
 00862880,_ZTVN18MtDefaultAllocator3DtiE,
 008628bc,_ZTVN18MtVirtualAllocator3DtiE,
+008629a4,_ZTVN18cPrimBufferManager3DtiE,
 00862b78,_ZTVN19uColorCorrectFilter3DtiE,
 00862b8c,_ZTVN19uColorCorrectFilter9Corrector3DtiE,
 00862ba0,_ZTVN19uColorCorrectFilter9CorrectorE,
@@ -681,6 +684,7 @@ vaddr,name,unit
 00916f0c,_ZN26cGUIFontFilterTextureBlend3DTIE,
 00916f9c,_ZN16cParticleManager3DTIE,
 00916fc0,_ZN13cParticleNode3DTIE,
+00917008,_ZN18cPrimBufferManager3DTIE,
 0091702c,_ZN8cPrimObj3DTIE,
 00917050,_ZN15cPrimTagManager3DTIE,
 00917098,_ZN5cWind3DTIE,
