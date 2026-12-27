@@ -21,7 +21,10 @@ class cGUIFontFilter : public MtObject {
     };
     struct DrawInfo {
         const FontData* mpFont;
-        char unk04[0x14];
+        char unk04[8];
+        f32 mTop; // of the line being drawn, probably
+        f32 mHeight;
+        char unk14[4];
         f32 mSize; // the size the letters are drawn at, or 0 for the font's own
     };
     struct Vertex {
@@ -43,9 +46,9 @@ class cGUIFontFilter : public MtObject {
 
     virtual void vf18(MtPropertyList* list) { // adds the filter's properties
     }
-    virtual void vf1C() {
+    virtual void vf1C(Context& context, const DrawInfo& info) {
     }
-    virtual void vf20() {
+    virtual void vf20(Context& context) {
     }
     virtual void vf24(const Context& context, const DrawInfo& info, const Vertex& letter) { // draws under a letter
     }
@@ -57,6 +60,72 @@ class cGUIFontFilter : public MtObject {
 
     char unk04[8];
 };
+
+// The parts of a texture and of its handle that drawing reads. The names are ours.
+struct TextureHandle {
+    u32 unk00;
+    u32 mUsed; // probably the last frame that drew with it
+};
+struct FontFilterTexture {
+    char unk00[0xcc];
+    TextureHandle* mpHandle;
+    f32 unkD0; // probably the two sizes of a texel
+    f32 unkD4;
+};
+extern u32 DAT_008bfd2c; // probably the number of the frame
+
+// As much of the engine's draw buffer as the filters use; the names are ours.
+struct ShaderInfo {
+    char unk00[0x14];
+    u32 mConstantNum; // the low half is the number of words of the constants, probably
+};
+struct ShaderState {
+    char unk00[0x508];
+    const ShaderInfo* mpInfo;
+};
+
+struct cGUIFontFilter::DrawBuffer {
+    char unk00[8];
+    const ShaderState* mpShader;
+    char unk0C[8];
+    u8* mpTop; // of the memory the frame's constants come from
+    u8* mpEnd;
+    char unk1C[0x30];
+    u32 mFlag;
+    char unk50[0x150];
+    u32 mDirty;
+    char unk1A4[0x58c];
+    f32* mpConstants;
+    char unk734[0xd4];
+    TextureHandle* mpTexture;
+
+    void setTexture(TextureHandle* texture) {
+        if (mpTexture != texture) {
+            if (texture) {
+                texture->mUsed = DAT_008bfd2c + 1;
+            }
+            mpTexture = texture;
+            mDirty |= 1;
+        }
+    }
+    // Memory for the constants of the shader that is set.
+    f32* allocConstants();
+};
+
+// Probably makes room in the buffer.
+void FUN_0048993c(cGUIFontFilter::DrawBuffer* buffer);
+
+inline f32* cGUIFontFilter::DrawBuffer::allocConstants() {
+    u32 size = ((mpShader->mpInfo->mConstantNum & 0xffff) * 4 + 15) & ~15;
+    if (mpTop + size > mpEnd) {
+        FUN_0048993c(this);
+    }
+    u8* top = mpTop;
+    mpConstants = reinterpret_cast<f32*>(top);
+    mpTop = top + size;
+    mDirty |= 1;
+    return reinterpret_cast<f32*>(top);
+}
 
 // An entry of a table of drawing states, indexed by two settings of the context. The names are ours.
 struct FontFilterState {
@@ -122,8 +191,8 @@ class cGUIFontFilterGradationOverlay : public cGUIFontFilter {
     virtual void vf10(MtPropertyList* list);
     virtual void vf18(MtPropertyList* list);
     virtual void vf24(const Context& context, const DrawInfo& info, const Vertex& letter);
-    virtual void vf1C();
-    virtual void vf20();
+    virtual void vf1C(Context& context, const DrawInfo& info); // sets the gradation over a line
+    virtual void vf20(Context& context);                       // sets the state and the texture
     virtual void vf28(Context& context);
     virtual bool vf2C() const;
 
@@ -147,8 +216,8 @@ class cGUIFontFilterTextureBlend : public cGUIFontFilter {
     virtual void vf10(MtPropertyList* list);
     virtual void vf18(MtPropertyList* list);
     virtual void vf24(const Context& context, const DrawInfo& info, const Vertex& letter);
-    virtual void vf1C();
-    virtual void vf20();
+    virtual void vf1C(Context& context, const DrawInfo& info);
+    virtual void vf20(Context& context); // sets the state and the texture
     virtual void vf28(Context& context);
     virtual bool vf2C() const;
 

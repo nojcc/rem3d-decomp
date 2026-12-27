@@ -297,6 +297,7 @@ vaddr,name,unit
 008be7d0,_ZN14sLtGpuParticle10mpInstanceE,
 008be7e4,_ZN5sMain13mBuildVersionE,
 008be7e8,_ZN5sMain10mpInstanceE,
+008bfd2c,DAT_008bfd2c,
 008bfe40,DAT_008bfe40,
 008cc190,.data,src/demo/cNeckControl
 008cc248,.data,src/demo/cEventCollision

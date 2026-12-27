@@ -227,3 +227,91 @@ void cGUIFontFilterTextureBlend::vf28(Context& context) {
 MT_NEW_INSTANCE(cGUIFontFilterGradationOverlay)
 
 MT_NEW_INSTANCE(cGUIFontFilterTextureBlend)
+
+// The names of the two below are ours.
+static inline void flush(cGUIFontFilter::Context& context) {
+    if (context.unk08_20 == 1) {
+        context.unk08_20 = 0;
+        FUN_0048fdf4(context.mpBuffer);
+    }
+}
+
+static inline void copy4(f32* dst, const f32* src) {
+    dst[0] = src[0];
+    dst[1] = src[1];
+    dst[2] = src[2];
+    dst[3] = src[3];
+}
+
+// The two state functions load the context's fields in another order.
+#ifdef NON_MATCHING
+void cGUIFontFilterGradationOverlay::vf20(Context& context) {
+    if (mTexture.mp) {
+        DrawBuffer* buffer = context.mpBuffer;
+        u32 state = (context.unk08_0 ? 2 : 0) + context.unk0C_0;
+        FUN_0048df98(buffer, 0xd73762ab, DAT_008bfe40[state].unk08[0]);
+        buffer->setTexture(reinterpret_cast<const FontFilterTexture*>(mTexture.mp)->mpHandle);
+    }
+}
+
+void cGUIFontFilterTextureBlend::vf20(Context& context) {
+    if (mTexture.mp) {
+        DrawBuffer* buffer = context.mpBuffer;
+        u32 state = (context.unk08_0 ? 2 : 0) + context.unk0C_0;
+        FUN_0048df98(buffer, 0xd73762ab, DAT_008bfe40[state].unk08[0]);
+        const FontFilterTexture* texture = reinterpret_cast<const FontFilterTexture*>(mTexture.mp);
+        buffer->setTexture(texture->mpHandle);
+        buffer->mFlag |= 2;
+        f32* constants = buffer->allocConstants();
+        if (constants) {
+            f32 values[4] = { 1.0f, 1.0f, 0.0f, 0.0f };
+            values[2] = reinterpret_cast<const FontFilterTexture*>(mTexture.mp)->unkD0;
+            f32 height = reinterpret_cast<const FontFilterTexture*>(mTexture.mp)->unkD4;
+            values[3] = context.unk0C_0 ? -height : height;
+            copy4(constants, values);
+            buffer->mFlag &= ~2;
+        }
+    }
+}
+#endif
+
+// The original copies the constants two at a time in a loop, where this copies them all at once.
+#ifdef NON_MATCHING
+void cGUIFontFilterGradationOverlay::vf1C(Context& context, const DrawInfo& info) {
+    if (mTexture.mp && info.mHeight != 0.0f) {
+        DrawBuffer* buffer = context.mpBuffer;
+        flush(context);
+        buffer->mFlag |= 2;
+        f32* constants = buffer->allocConstants();
+        if (constants) {
+            f32 values[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
+            f32 bottom = info.mTop + info.mHeight;
+            values[2] = context.unk0C_0 ? -bottom : bottom;
+            f32 sign = context.unk0C_0 ? -1.0f : 1.0f;
+            values[3] = sign / info.mHeight;
+            copy4(constants, values);
+            buffer->mFlag &= ~2;
+        }
+    }
+}
+
+void cGUIFontFilterTextureBlend::vf1C(Context& context, const DrawInfo& info) {
+    if (mTexture.mp && mType == 0) {
+        DrawBuffer* buffer = context.mpBuffer;
+        flush(context);
+        buffer->mFlag |= 2;
+        f32* constants = buffer->allocConstants();
+        if (constants) {
+            f32 values[4] = { 2.0f, 2.0f, 0.0f, 0.0f };
+            values[2] = reinterpret_cast<const FontFilterTexture*>(mTexture.mp)->unkD0;
+            f32 height = reinterpret_cast<const FontFilterTexture*>(mTexture.mp)->unkD4;
+            values[3] = context.unk0C_0 ? -height : height;
+            copy4(constants, values);
+            values[0] = 0.0f;
+            values[1] = context.unk0C_0 ? -info.mTop : info.mTop;
+            copy4(constants + 4, values);
+            buffer->mFlag &= ~2;
+        }
+    }
+}
+#endif
