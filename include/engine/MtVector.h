@@ -105,6 +105,7 @@ struct MtVector4 {
 };
 
 extern const MtVector3 DAT_008edab0; // zero
+extern const MtVector3 DAT_008edaf0; // Probably the up axis
 extern const MtVector3 DAT_008edb00;
 
 #endif
