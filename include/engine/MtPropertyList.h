@@ -34,6 +34,10 @@ class MtProperty {
         : mName(name), mType(TYPE_ARRAY), mAttr(attr), mpOwner(owner), mpData(data), mCount(0), mSet(0), mSetCount(0),
           mIndex(0), mpNext(0), mpPrev(0) {
     }
+    MtProperty(const char* name, void* data, MtObject* owner, u16 attr = 0)
+        : mName(name), mType(TYPE_CLASS_PTR), mAttr(attr), mpOwner(owner), mpData(data), mCount(0), mSet(0),
+          mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
+    }
     MtProperty(const char* name, bool* data, MtObject* owner, u16 attr = 0)
         : mName(name), mType(TYPE_BOOL), mAttr(attr), mpOwner(owner), mpData(data), mCount(0), mSet(0), mSetCount(0),
           mIndex(0), mpNext(0), mpPrev(0) {

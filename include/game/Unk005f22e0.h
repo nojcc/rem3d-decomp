@@ -1,0 +1,29 @@
+#ifndef GAME_UNK_005F22E0_H
+#define GAME_UNK_005F22E0_H
+
+#include "types.h"
+
+namespace mercs {
+
+// Probably a timer.
+class Unk005f22e0 {
+  public:
+    Unk005f22e0();
+    virtual ~Unk005f22e0();
+
+    f32 unk04;
+    f32 unk08;
+    u32 unk0C;
+};
+
+class Unk005e535c : public Unk005f22e0 {
+  public:
+    Unk005e535c();
+
+    u32 unk10;
+    u32 unk14;
+};
+
+} // namespace mercs
+
+#endif

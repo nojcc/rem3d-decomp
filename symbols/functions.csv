@@ -1,5 +1,6 @@
 vaddr,name,mangled
 00102110,__aeabi_memset,__aeabi_memset
+0010245c,__aeabi_vec_dtor_cookie,__aeabi_vec_dtor_cookie
 0012dd2c,MtProperty::MtProperty,_ZN10MtPropertyC1EP8MtObjectPKcNS_4TypeEt
 0012dea4,MtProperty::MtProperty,_ZN10MtPropertyC1EP8MtObjectPKcPftj
 0012f75c,cGUIObject::setVisible,_ZN10cGUIObject10setVisibleEb
@@ -20,10 +21,18 @@ vaddr,name,mangled
 003e57cc,app::rEnemyParam::cParam::vf10,_ZN3app11rEnemyParam6cParam4vf10EP14MtPropertyList
 003e6198,app::rEnemyParam::cParam::Dti::~Dti,_ZN3app11rEnemyParam6cParam3DtiD1Ev
 003e619c,app::rEnemyParam::cParam::~cParam,_ZN3app11rEnemyParam6cParamD0Ev
+003ee090,app::cNeckControl::NeckControlInfo::Dti::~Dti,_ZN3app12cNeckControl15NeckControlInfo3DtiD1Ev
+003ee094,app::cNeckControl::NeckControlInfo::NeckControlInfo,_ZN3app12cNeckControl15NeckControlInfoC1Ebjfffff
+003ee0e8,app::cNeckControl::NeckControlInfo::~NeckControlInfo,_ZN3app12cNeckControl15NeckControlInfoD1Ev
+003ef1ac,app::cNeckControl::Dti::~Dti,_ZN3app12cNeckControl3DtiD1Ev
+003efa30,app::cNeckControl::cNeckControl,_ZN3app12cNeckControlC1Ev
+003efb98,app::cNeckControl::~cNeckControl,_ZN3app12cNeckControlD0Ev
+003efc08,app::cNeckControl::~cNeckControl,_ZN3app12cNeckControlD1Ev
 003f3a98,app::cZombieBaseStateBase::cZombieBaseStateBase,_ZN3app20cZombieBaseStateBaseC1Ehj
 004362d8,app::cCameraBase::cCameraBase,_ZN3app11cCameraBaseC1Ev
 0044df38,app::cArrangeInfoMajini::cArrangeInfoMajini,_ZN3app18cArrangeInfoMajiniC1Ev
 0044e658,app::rArrange::ArrangeList::ArrangeList,_ZN3app8rArrange11ArrangeListC1Ev
+00455380,app::Unk00455380::Unk00455380,_ZN3app11Unk00455380C1Ev
 0045db28,app::rEventCollision::CollisionList::vf10,_ZN3app15rEventCollision13CollisionList4vf10EP14MtPropertyList
 0045e1dc,app::rEventCollision::CollisionList::Dti::~Dti,_ZN3app15rEventCollision13CollisionList3DtiD1Ev
 0045e210,app::rEventCollision::CollisionList::CollisionList,_ZN3app15rEventCollision13CollisionListC1Ev
@@ -34,6 +43,8 @@ vaddr,name,mangled
 0045f3c8,app::rCollisionAdjust::CollisionList::CollisionList,_ZN3app16rCollisionAdjust13CollisionListC1Ev
 0045f4bc,app::rCollisionAdjust::CollisionList::~CollisionList,_ZN3app16rCollisionAdjust13CollisionListD0Ev
 0045f4e4,app::rCollisionAdjust::vf10,_ZN3app16rCollisionAdjust4vf10EP14MtPropertyList
+004662dc,app::Unk004662dc::Unk004662dc,_ZN3app11Unk004662dcC1Ev
+00466304,app::Unk004662dc::~Unk004662dc,_ZN3app11Unk004662dcD1Ev
 00478e34,MtDTI::MtDTI,_ZN5MtDTIC1EPKcPKS_jjjjj
 00478f64,MtDTI::MtDTI,_ZN5MtDTIC1ERKS_
 00492a1c,cUnit::vf30,_ZN5cUnit4vf30Ev
@@ -83,8 +94,16 @@ vaddr,name,mangled
 004f4620,mercs::rEnemyParam::cParam::vf10,_ZN5mercs11rEnemyParam6cParam4vf10EP14MtPropertyList
 004f4fec,mercs::rEnemyParam::cParam::Dti::~Dti,_ZN5mercs11rEnemyParam6cParam3DtiD1Ev
 004f4ff0,mercs::rEnemyParam::cParam::~cParam,_ZN5mercs11rEnemyParam6cParamD0Ev
+00500eb0,mercs::cNeckControl::NeckControlInfo::Dti::~Dti,_ZN5mercs12cNeckControl15NeckControlInfo3DtiD1Ev
+00500eb4,mercs::cNeckControl::NeckControlInfo::NeckControlInfo,_ZN5mercs12cNeckControl15NeckControlInfoC1Ebjfffff
+00500f08,mercs::cNeckControl::NeckControlInfo::~NeckControlInfo,_ZN5mercs12cNeckControl15NeckControlInfoD1Ev
+00500f24,mercs::cNeckControl::Dti::~Dti,_ZN5mercs12cNeckControl3DtiD1Ev
+005017a8,mercs::cNeckControl::cNeckControl,_ZN5mercs12cNeckControlC1Ev
+00501910,mercs::cNeckControl::~cNeckControl,_ZN5mercs12cNeckControlD0Ev
+00501980,mercs::cNeckControl::~cNeckControl,_ZN5mercs12cNeckControlD1Ev
 0050c954,mercs::cMajiniStateBase::cMajiniStateBase,_ZN5mercs16cMajiniStateBaseC1Ehj
 0054d580,mercs::cMerceBuiKichwaStateAtkCatch::~cMerceBuiKichwaStateAtkCatch,_ZN5mercs28cMerceBuiKichwaStateAtkCatchD0Ev
+005e535c,mercs::Unk005e535c::Unk005e535c,_ZN5mercs11Unk005e535cC1Ev
 005edac8,mercs::rEventCollision::CollisionList::vf10,_ZN5mercs15rEventCollision13CollisionList4vf10EP14MtPropertyList
 005ee17c,mercs::rEventCollision::CollisionList::Dti::~Dti,_ZN5mercs15rEventCollision13CollisionList3DtiD1Ev
 005ee1b0,mercs::rEventCollision::CollisionList::CollisionList,_ZN5mercs15rEventCollision13CollisionListC1Ev
@@ -95,6 +114,8 @@ vaddr,name,mangled
 005ef368,mercs::rCollisionAdjust::CollisionList::CollisionList,_ZN5mercs16rCollisionAdjust13CollisionListC1Ev
 005ef45c,mercs::rCollisionAdjust::CollisionList::~CollisionList,_ZN5mercs16rCollisionAdjust13CollisionListD0Ev
 005ef484,mercs::rCollisionAdjust::vf10,_ZN5mercs16rCollisionAdjust4vf10EP14MtPropertyList
+005f22e0,mercs::Unk005f22e0::Unk005f22e0,_ZN5mercs11Unk005f22e0C1Ev
+005f2308,mercs::Unk005f22e0::~Unk005f22e0,_ZN5mercs11Unk005f22e0D1Ev
 00618d60,rModel::Dti::~Dti,_ZN6rModel3DtiD1Ev
 0061902c,rModel::~rModel,_ZN6rModelD0Ev
 0066db9c,MtObject::vf10,_ZN8MtObject4vf10EP14MtPropertyList
@@ -118,6 +139,9 @@ vaddr,name,mangled
 006d3670,cAICopiableParameter::Dti::newInstance,_ZNK20cAICopiableParameter3Dti11newInstanceEv
 006e3bb0,app::rEnemyParam::cParam::Dti::newInstance,_ZNK3app11rEnemyParam6cParam3Dti11newInstanceEv
 006e3c04,app::rEnemyParam::cParam::getDTI,_ZNK3app11rEnemyParam6cParam6getDTIEv
+006e41bc,app::cNeckControl::NeckControlInfo::Dti::newInstance,_ZNK3app12cNeckControl15NeckControlInfo3Dti11newInstanceEv
+006e4208,app::cNeckControl::Dti::newInstance,_ZNK3app12cNeckControl3Dti11newInstanceEv
+006e4248,app::cNeckControl::getDTI,_ZNK3app12cNeckControl6getDTIEv
 006e6130,app::cZombieBaseStateTest::Dti::newInstance,_ZNK3app20cZombieBaseStateTest3Dti11newInstanceEv
 006e6b24,app::cZombieBaseStateDeadHeadB::Dti::newInstance,_ZNK3app25cZombieBaseStateDeadHeadB3Dti11newInstanceEv
 006ec570,app::cScopeCamera::Dti::newInstance,_ZNK3app12cScopeCamera3Dti11newInstanceEv
@@ -158,6 +182,9 @@ vaddr,name,mangled
 006f12f8,cWind::getDTI,_ZNK5cWind6getDTIEv
 006fd3c8,mercs::rEnemyParam::cParam::Dti::newInstance,_ZNK5mercs11rEnemyParam6cParam3Dti11newInstanceEv
 006fd41c,mercs::rEnemyParam::cParam::getDTI,_ZNK5mercs11rEnemyParam6cParam6getDTIEv
+006fd9b0,mercs::cNeckControl::NeckControlInfo::Dti::newInstance,_ZNK5mercs12cNeckControl15NeckControlInfo3Dti11newInstanceEv
+006fd9fc,mercs::cNeckControl::Dti::newInstance,_ZNK5mercs12cNeckControl3Dti11newInstanceEv
+006fda3c,mercs::cNeckControl::getDTI,_ZNK5mercs12cNeckControl6getDTIEv
 0070a604,mercs::uCnsRotate::Dti::newInstance,_ZNK5mercs10uCnsRotate3Dti11newInstanceEv
 0070fdbc,mercs::cMajiniStateWindowClimbOver2F::Dti::newInstance,_ZNK5mercs29cMajiniStateWindowClimbOver2F3Dti11newInstanceEv
 007140a8,mercs::rStartPosition::Dti::newInstance,_ZNK5mercs14rStartPosition3Dti11newInstanceEv
@@ -171,6 +198,7 @@ vaddr,name,mangled
 0071b954,MtObject::vf0C,_ZNK8MtObject4vf0CEv
 0071b95c,MtObject::Dti::newInstance,_ZNK8MtObject3Dti11newInstanceEv
 0071b994,MtObject::getDTI,_ZNK8MtObject6getDTIEv
+0072224c,operator delete[],_ZdaPv
 00724be4,__aeabi_atexit,
 00737d48,__sti___10_rModel_cpp,__sti___10_rModel_cpp
 0073e30c,__sti___12_MtObject_cpp,__sti___12_MtObject_cpp
