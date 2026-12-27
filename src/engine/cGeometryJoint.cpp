@@ -507,6 +507,106 @@ void cCollisionNode::vf5C() {
     mGeometryArray.deleteAll();
 }
 
+static inline f32 lesser(f32 a, f32 b) {
+    if (b > a) {
+        return a;
+    }
+    return b;
+}
+
+static inline f32 greater(f32 a, f32 b) {
+    if (b < a) {
+        return a;
+    }
+    return b;
+}
+
+// Makes box hold nothing.
+static inline void resetBox(MtAABB& box) {
+    box.min = DAT_008edb20;
+    box.max = DAT_008edb10;
+}
+
+// Grows box to take in other.
+static inline void addBox(MtAABB& box, const MtAABB& other) {
+    box.min = MtVector3(lesser(box.min.x, other.min.x), lesser(box.min.y, other.min.y), lesser(box.min.z, other.min.z));
+    box.max =
+        MtVector3(greater(box.max.x, other.max.x), greater(box.max.y, other.max.y), greater(box.max.z, other.max.z));
+}
+
+// The boxes are grown with other registers.
+#ifdef NON_MATCHING
+void cCollisionNode::vf20() {
+    if (vf30()) {
+        u32 num = mGeometryArray.mLength;
+        resetBox(mBoundingAABB);
+        for (u32 i = 0; i < num; i++) {
+            cGeometry* geometry = static_cast<cGeometry*>(mGeometryArray.mpArray[i]);
+            if (geometry) {
+                geometry->vf20();
+                addBox(mBoundingAABB, geometry->mGeometryAABB);
+            }
+        }
+    }
+}
+
+void cCollisionNode::FUN_00131a28() {
+    u32 num = mGeometryArray.mLength;
+    resetBox(mBoundingAABB);
+    for (u32 i = 0; i < num; i++) {
+        cGeometry* geometry = static_cast<cGeometry*>(mGeometryArray.mpArray[i]);
+        if (geometry) {
+            geometry->vf38();
+            addBox(mBoundingAABB, geometry->mGeometryAABB);
+        }
+    }
+}
+#endif
+
+// The test of the parent unit's state and the two pointers is compiled with branches, not conditional code.
+#ifdef NON_MATCHING
+void cGeometryJointGroup::vf20() {
+    if (unk64 && unk64->getBeFlag() != 2 && unk64->getBeFlag() != 1) {
+        FUN_00139878(0);
+    }
+    if (unk64 && mpMotionSequenceSupport) {
+        vf34(static_cast<Unk0013b3ac*>(mpMotionSequenceSupport)->FUN_0013b3ac());
+    }
+    cCollisionNode::vf20();
+}
+#endif
+
+static inline bool isGeometryJointGroup(const MtObject* object) {
+    return object->getDTI()->isKindOf(cGeometryJointGroup::DTI);
+}
+
+void cGeometryJointGroup::vf70(const cGeometryJointGroup* source, bool copyShapes, bool copyFree, bool copyFreeObject) {
+    bool other = !isGeometryJointGroup(source);
+    if (other) {
+        return;
+    }
+    cCollisionNode::vf38(source, true, false);
+    unk64 = source->unk64;
+    if (copyShapes) {
+        u32 num = mGeometryArray.mLength;
+        for (u32 i = 0; i < num; i++) {
+            cGeometryJoint* from =
+                static_cast<cGeometryJoint*>(const_cast<cGeometryJointGroup*>(source)->FUN_00131a04(i));
+            cGeometryJoint* to = static_cast<cGeometryJoint*>(FUN_00131a04(i));
+            if (from) {
+                if (!to) {
+                    to = static_cast<cGeometryJoint*>(mpEditDTI->newInstance());
+                }
+                to->vf44(from, copyFree, copyFreeObject);
+            }
+        }
+    }
+    FUN_00139a34(source->mUniqueIDNum);
+    for (u32 i = 0; i < mUniqueIDNum; i++) {
+        setUniqueID(source->mUniqueIDNum <= i ? 0xffffffff : source->mpUniqueID[i], i);
+    }
+}
+
 cGeometryJointGroup::cGeometryJointGroup(const MtDTI* geometryDTI) : cCollisionNode(geometryDTI) {
     mpFreeObject = 0;
     unk64 = 0;
@@ -547,19 +647,18 @@ u32 cGeometryJointGroup::FUN_00139a2c() {
     return mUniqueIDNum;
 }
 
-// The original keeps the old array in a register across the allocator's lookup.
-#ifdef NON_MATCHING
 void cGeometryJointGroup::FUN_00139a34(u32 number) {
     if (mUniqueIDNum != number) {
-        if (mpUniqueID) {
-            cObjectBase::DTI.getAllocator()->memFree(mpUniqueID);
+        u32* old = mpUniqueID;
+        if (old) {
+            cObjectBase::DTI.getAllocator()->memFree(old);
             mpUniqueID = 0;
         }
-        mpUniqueID = static_cast<u32*>(cObjectBase::DTI.getAllocator()->memAlloc(number * 4, 16));
+        u32 size = number * sizeof(u32);
+        mpUniqueID = static_cast<u32*>(cObjectBase::DTI.getAllocator()->memAlloc(size, 16));
         mUniqueIDNum = number;
     }
 }
-#endif
 
 cCollisionNodeGroup::~cCollisionNodeGroup() {
     mGroupNodeArray.release();

@@ -2,6 +2,7 @@
 #define ENGINE_C_COLLISION_NODE_H
 
 #include "engine/MtArray.h"
+#include "engine/cUnit.h"
 #include "engine/cGeometryJoint.h"
 
 // The array a node holds, named after its destructor: an MtArray with two members more.
@@ -15,6 +16,12 @@ class Unk00241360 : public MtArray {
     bool unk18;
 };
 
+// What a joint group's "mpMotionSequenceSupport" answers to; the class is not declared yet.
+class Unk0013b3ac : public MtObject {
+  public:
+    bool FUN_0013b3ac(); // Probably whether the group is to be active
+};
+
 namespace nCollision {
 
 // An array of shapes of one class, with the box around them.
@@ -26,7 +33,7 @@ class cCollisionNode : public cObjectBase {
     virtual ~cCollisionNode();
     virtual void vf20();
     virtual void vf10(MtPropertyList* list);
-    virtual void vf38();
+    virtual void vf38(const cCollisionNode* source, bool unk1, bool unk2); // Probably copies source
     virtual void vf3C() {
     }
     virtual void vf40() {
@@ -53,6 +60,7 @@ class cCollisionNode : public cObjectBase {
     }
 
     cGeometry* FUN_00131a04(u32 index);
+    void FUN_00131a28();                 // sets the box from the shapes' boxes
     const char* FUN_006b6464() const;    // "EditDTI"
     void FUN_00131404(const char* name); // sets "EditDTI"
 
@@ -73,16 +81,18 @@ class cGeometryJointGroup : public cCollisionNode {
     virtual void vf10(MtPropertyList* list);
     virtual bool vf30() const;
     virtual void vf34(bool active);
-    virtual void vf70();
+    // Copies source, the joints' "Free" values and objects only if asked for.
+    virtual void vf70(const cGeometryJointGroup* source, bool copyShapes, bool copyFree, bool copyFreeObject);
 
     u32 getUniqueID(u32 index);
     void setUniqueID(u32 id, u32 index);
     u32 FUN_00139a2c();            // the number of IDs
     void FUN_00139a34(u32 number); // sets it
+    void FUN_00139878(u32 unk);    // Probably sets "mpParentUnit"
 
     cGeometryJoint::Free mFree;
     MtObject* mpFreeObject;
-    MtObject* unk64;
+    cUnit* unk64;
     u32 mID;
     u32 mUniqueIDNum;
     u32* mpUniqueID;
