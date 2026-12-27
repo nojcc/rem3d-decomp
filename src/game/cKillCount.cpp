@@ -19,6 +19,11 @@ inline void countUp(cKillCount::cCount* count, u32 no) {
     sAchievement::getInstance()->FUN_004975e0(no);
 }
 
+cKillCount::~cKillCount() {
+    mDeath.deleteAll();
+    mKill.deleteAll();
+}
+
 void cKillCount::FUN_005c8b14(const MtDTI& dead, const MtDTI& killer) {
     for (u32 i = 0; i < mDeath.mLength; i++) {
         cDeath* count = static_cast<cDeath*>(mDeath.mpArray[i]);

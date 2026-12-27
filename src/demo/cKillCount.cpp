@@ -8,9 +8,18 @@ cKillCount::cCount::Dti cKillCount::cCount::DTI("cKillCount::cCount", dtiOf<MtOb
 cKillCount::cDeath::Dti cKillCount::cDeath::DTI("cKillCount::cDeath", dtiOf<cCount>(), sizeof(cDeath), 0, 0, 0, 2);
 cKillCount::cKill::Dti cKillCount::cKill::DTI("cKillCount::cKill", dtiOf<cCount>(), sizeof(cKill), 0, 0, 0, 2);
 
+MT_NEW_INSTANCE(cKillCount)
 MT_NEW_INSTANCE(cKillCount::cKill)
 MT_NEW_INSTANCE(cKillCount::cCount)
 MT_NEW_INSTANCE(cKillCount::cDeath)
+
+cKillCount::cKillCount() : mDeath(false), mKill(false) {
+}
+
+cKillCount::~cKillCount() {
+    mDeath.deleteAll();
+    mKill.deleteAll();
+}
 
 void cKillCount::FUN_0044777c(const MtDTI& dead, const MtDTI& killer) {
     for (u32 i = 0; i < mDeath.mLength; i++) {

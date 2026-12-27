@@ -51,6 +51,7 @@ class cKillCount : public MtObject {
         virtual void vf10(MtPropertyList* list);
     };
 
+    cKillCount();
     virtual ~cKillCount();
     virtual void vf10(MtPropertyList* list);
 

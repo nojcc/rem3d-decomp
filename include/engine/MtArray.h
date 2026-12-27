@@ -13,6 +13,9 @@ class MtArray : public MtObject {
         mpArray = 0;
         mAutoDelete = true;
     }
+    explicit MtArray(bool autoDelete) : mLength(0), unk08(0), mAutoDelete(autoDelete) {
+        mpArray = 0;
+    }
     virtual ~MtArray() {
         if (mAutoDelete) {
             deleteAll();
