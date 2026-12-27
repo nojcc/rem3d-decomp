@@ -1,6 +1,8 @@
 #include "engine/cUnit.h"
 #include "engine/MtPropertyList.h"
 
+cUnit::Dti cUnit::DTI("cUnit", dtiOf<MtObject>(), sizeof(cUnit), 0, 1, 0, 0);
+
 cUnit::cUnit() {
     mBeFlag = 1;
     mMoveLine = 0x7f;

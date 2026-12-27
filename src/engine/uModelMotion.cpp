@@ -1,5 +1,7 @@
 #include "engine/uModel.h"
 
+uModel::Motion::Dti uModel::Motion::DTI("uModel::Motion", dtiOf<MtObject>(), sizeof(uModel::Motion));
+
 // In a file of its own: in uModel.cpp these constants would sit close enough to uModel::Joint::vf10's to be read
 // through the same pointer, and the original's are read through another.
 void uModel::Motion::vf10(MtPropertyList* list) {

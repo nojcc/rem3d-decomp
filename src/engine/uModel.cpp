@@ -129,9 +129,6 @@ u32 uModel::Motion::FUN_00643aac(u32 no, s32 from, s32 to) {
 }
 #endif
 
-void uModel::Motion::FUN_00644300() {
-}
-
 void uModel::Motion::FUN_00644304(f32 frame) {
     mPrevFrame = frame;
     mFrame = frame;

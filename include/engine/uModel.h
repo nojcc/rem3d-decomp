@@ -45,7 +45,6 @@ class uModel : public uBaseModel {
         bool FUN_00719ea0() const;    // bit 2 of mState
         // The values of sequence no that are set in the frames after from and up to to.
         u32 FUN_00643aac(u32 no, s32 from, s32 to);
-        void FUN_00644300(); // empty
 
         u16 mMotionNo;
         u16 mState;

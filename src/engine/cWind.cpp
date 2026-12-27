@@ -2,6 +2,8 @@
 
 MT_NEW_INSTANCE(cWind)
 
+cWind::Dti cWind::DTI("cWind", dtiOf<MtObject>(), sizeof(cWind));
+
 cWind::~cWind() {
 }
 
