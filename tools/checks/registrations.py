@@ -9,6 +9,9 @@ declaration or takes its size. The sizes are the compiler's; the registrations a
 A class whose code shows another C++ base than the registered parent is listed in OTHER_BASES, and must derive from
 exactly the base listed there. An entry that no longer applies is an error.
 
+MtSingleton<T> is a layer the registrations do not mention: a class T that derives from MtSingleton<T> counts as
+deriving from MtSingleton's own base. Deriving from the MtSingleton of another class is an error.
+
 Exit codes: 0 pass, 1 a class is wrong.
 """
 
@@ -32,10 +35,13 @@ NAMES = {0: "the engine", 1: "the game", 2: "the demo"}
 # The classes whose C++ base is not the registered parent: full C++ name -> (the base, why).
 OTHER_BASES = {}
 
-# A class's head, before its brace: the name and the first base.
+# The template between a system with one instance and its registered parent.
+SINGLETON = "MtSingleton"
+
+# A class's head, before its brace: the name, the first base and that base's first template argument.
 HEAD = re.compile(
     r"\b(?:class|struct|union)\s+(?:__attribute__\s*\(\([^{}]*?\)\)\s*)?([A-Za-z_]\w*)\s*"
-    r"(?::(?!:)\s*(?:(?:public|protected|private|virtual)\s+)*([\w:]+)[^;{()]*)?$"
+    r"(?::(?!:)\s*(?:(?:public|protected|private|virtual)\s+)*([\w:]+)(?:\s*<\s*([\w:]+))?[^;{()]*)?$"
 )
 NAMESPACE = duplicate_types.NAMESPACE
 MARK = re.compile(r"\bMT_CLASS\s*\(\s*(\w+)\s*\)|\bstatic\s+Dti\s+DTI\s*;")
@@ -64,8 +70,8 @@ def declarations(paths, root):
                     stack.append({"kind": "namespace", "name": space.group(1)})
                 elif cls and not re.search(r"\benum\s+(?:class|struct)\b", head):
                     scope = [s["name"] for s in stack if s["kind"] != "block"]
-                    entry = {"kind": "class", "name": cls.group(1), "base": cls.group(2), "registered": False,
-                             "scope": scope, "place": "%s:%d" % (path, line(text, m))}  # fmt: skip
+                    entry = {"kind": "class", "name": cls.group(1), "base": cls.group(2), "argument": cls.group(3),
+                             "registered": False, "scope": scope, "place": "%s:%d" % (path, line(text, m))}  # fmt: skip
                     stack.append(entry)
                     marked.append(entry)
                 else:
@@ -134,6 +140,13 @@ def problems(decls, registry, sizes, other_bases):
         full = full_name(d)
         key = identity(full)
         where = "%s: %s" % (d["place"], full)
+        base = base_of(d, known)
+        if base == SINGLETON and SINGLETON in known:
+            argument = d["argument"]
+            if argument is None or not ("::" + full).endswith("::" + argument):
+                out.append("%s derives from %s<%s>, not from its own" % (where, SINGLETON, argument))
+            base = base_of(known[SINGLETON], known)
+        base = identity(base) if base else None
         if not d["registered"]:
             if key in registry:
                 out.append("%s is registered, and declared without MT_CLASS" % where)
@@ -145,8 +158,6 @@ def problems(decls, registry, sizes, other_bases):
             else:
                 out.append("%s has no registration" % where)
             continue
-        base = base_of(d, known)
-        base = identity(base) if base else None
         rows = registry[key]
         if sizes[full] not in {size for size, _ in rows}:
             out.append("%s has size 0x%x; registered 0x%x" % (where, sizes[full], rows[0][0]))

@@ -178,6 +178,24 @@ def test_registration_other_base(tmp_path):
     assert found(DECLARED, cGone="cRoot") == ["OTHER_BASES: cGone is not declared"]
 
 
+SINGLETON = "template <class T, unsigned N = 1> class MtSingleton : public cRoot {};\n"
+
+
+def test_registration_singleton_layer(tmp_path):
+    own = SINGLETON + DECLARED.replace("class cTool : public cRoot {", "class cTool : public MtSingleton<cTool> {")
+    assert registration_problems(tmp_path, own) == []
+    moved = own.replace("class MtSingleton : public cRoot", "class MtSingleton : public cOuter")
+    found = registration_problems(tmp_path, moved)
+    assert len(found) == 1 and "derives from cOuter of the engine; registered cRoot of the engine" in found[0]
+
+
+@pytest.mark.parametrize("head", ["public MtSingleton<cOuter>", "public MtSingleton<app::cTool>"])
+def test_registration_singleton_of_another_class(tmp_path, head):
+    other = SINGLETON + DECLARED.replace("class cTool : public cRoot {", "class cTool : %s {" % head)
+    found = registration_problems(tmp_path, other)
+    assert len(found) == 1 and "mercs::cTool derives from MtSingleton<" in found[0] and "not from its own" in found[0]
+
+
 def test_duplicate_types_leaves_out_third_party(tmp_path):
     subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
     for rel in ("src/game/a.h", "src/zlib/1.2.1/zlib.h", "src/zlib/1.2.3/zlib.h"):
