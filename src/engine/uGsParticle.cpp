@@ -365,10 +365,8 @@ INSTANTIATE_NODE(1)
 INSTANTIATE_NODE(2)
 INSTANTIATE_NODE(3)
 
-// 001d80e4. Differs in two events that pass a number, the third preset and the first type, where the compiler picks
-// other registers; the preset's code is two instructions longer for it. The braces are needed: the original builds
-// the properties inside them in another place on the stack than those outside.
-#ifdef NON_MATCHING
+// The braces are needed: the original builds the properties inside them in another place on the stack than those
+// outside.
 void uGsParticle::vf10(MtPropertyList* list) {
     cUnit::vf10(list);
     list->FUN_002234b8(MtProperty(this, "mDrawPass", &mDrawPass));
@@ -529,4 +527,3 @@ void uGsParticle::vf10(MtPropertyList* list) {
     }
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }
-#endif
