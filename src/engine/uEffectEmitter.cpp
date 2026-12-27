@@ -83,15 +83,16 @@ void uEffectEmitter::setEffectMoveLine(u32 line) {
 }
 
 #ifdef NON_MATCHING
-// Not matching: the game calls FUN_002383b4, which the compiler here puts inline while nothing else calls it.
+// Not matching: the game calls FUN_002383b4, which the compiler here puts inline while nothing else calls it. With a
+// second caller, as vf20 is, this form is exact.
 void uEffectEmitter::setEffectList(rEffectList* list) {
     if (mpEffectList != list) {
         FUN_002383b4();
     }
     releaseEffectList();
     mpEffectList = list;
-    if (list) {
-        list->FUN_00697924();
+    if (mpEffectList) {
+        mpEffectList->FUN_00697924();
     }
 }
 #endif
