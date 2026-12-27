@@ -3,12 +3,82 @@
 
 #include "engine/MtObject.h"
 
+// The base of the objects that are updated and drawn every frame.
 class cUnit : public MtObject {
     MT_CLASS(cUnit)
 
     cUnit();
+    virtual ~cUnit() {
+    }
+    virtual bool vf0C() const {
+        return mBeFlag == 2 || mBeFlag == 1;
+    }
+    virtual void vf10(MtPropertyList* list);
+    virtual void vf18() {
+    }
+    virtual u32 vf1C() const {
+        return 0;
+    }
+    virtual void vf20() {
+    }
+    virtual void vf24() {
+    }
+    virtual void vf28() {
+    }
+    virtual void vf2C() {
+    }
+    virtual u32 vf30() {
+        return 0;
+    }
+    virtual const char* getName();
+    virtual void vf38() {
+    } // removed from every vtable in the image
+    virtual void vf3C(); // probably ends the unit
 
-    char unk04[0x2c];
+    bool isMove() const {
+        return mBeFlag == 2 && (unk04_10 & 1);
+    }
+    void setMove(bool move);
+    bool FUN_00493298() { // reads Draw and Trans
+        return (unk04_10 & 2) != 0;
+    }
+    void setDraw(bool draw);
+    bool isFix() const {
+        return (unk04_10 & 8) != 0;
+    }
+    void setFix(bool fix);
+    u32 getDrawMode() const {
+        return mDrawMode;
+    }
+    void setDrawMode(u32 mode);
+    u32 getDrawView() const {
+        return mDrawView;
+    }
+    void setDrawView(u32 view);
+    void setName(const char* name) {
+    }
+    u32 getMoveLine() const {
+        return mMoveLine;
+    }
+    void setMoveLine(u32 line);
+    u32 getBeFlag() const {
+        return mBeFlag;
+    }
+    void setBeFlag(u32 flag);
+    u32 FUN_006f105c(u32 no) const; // one of mUnitGroup
+
+    u32 mBeFlag : 3; // 1 and 2 are alive, 2 also moves
+    u32 mMoveLine : 7;
+    u32 unk04_10 : 6; // bit 0: Move, bit 1: Draw, bit 3: Fix
+    u32 mDrawView : 10;
+    u32 unk04_26 : 6;
+    u32 mDrawMode;
+    u32 unk0C;
+    u32 unk10;
+    f32 mDeltaTime;
+    u32 mUnitGroup[4];
+    u32 mRno;
+    u32 mUnitParam;
 };
 
 #endif

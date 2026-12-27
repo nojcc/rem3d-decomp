@@ -18,6 +18,10 @@ Use a real name only where the executable shows it: class registrations, propert
 
 Type names the executable does not hold (`MtVector3`, `MtAABB`, `Dti`, `mpInstance`) are ours.
 
+An accessor may be named after its property (`get`, `set` or `is` and the property's name, without a leading `m`) only
+when it is the function registered for that property and its mangled name fits the link order between its neighbours.
+Otherwise it stays `FUN_<address>`.
+
 ## Where things go
 
 `config/us/libraries.json` gives each library its folder and address ranges; a function's address decides its library

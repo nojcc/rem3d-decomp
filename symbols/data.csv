@@ -23,6 +23,7 @@ vaddr,name,unit
 00813694,_ZTVN5mercs10uCnsRotateE,
 00815c9c,.constdata,src/game/rEventCollision
 00815de4,.constdata,src/game/rCollisionAdjust
+008396d8,.constdata,src/engine/cUnit
 00841aa0,configuration_table,src/zlib/1.2.1/deflate
 0084a258,.constdata,src/demo/rEventCollision
 0084a3a0,.constdata,src/demo/rCollisionAdjust
@@ -44,6 +45,7 @@ vaddr,name,unit
 0085cfe0,_ZTV19uGrassWindDirection,
 0085d1b8,_ZTV20cAICopiableParameter,
 0085df18,_ZTV5MtDTI,
+0085dfd8,_ZTV5cUnit,
 0085e3c0,_ZTV6rModel,
 0085e870,_ZTV7MtArray,
 0085edbc,_ZTV8MtObject,
@@ -85,6 +87,7 @@ vaddr,name,unit
 0090e420,_ZN20cAICopiableParameter3DTIE,
 0090e834,_ZN11cRemoteCall3DTIE,
 0090e87c,_ZN9cResource3DTIE,
+0090e8e8,_ZN5cUnit3DTIE,
 0090f548,_ZN6rModel3DTIE,
 0090fd00,_ZN8sLtSound14CategoryFilter3DTIE,
 00910084,_ZN7uCamera3DTIE,

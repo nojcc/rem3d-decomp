@@ -13,10 +13,14 @@ class MtProperty {
         TYPE_U32 = 0x06,
         TYPE_S32 = 0x0a,
         TYPE_F32 = 0x0c,
-        TYPE_VECTOR3 = 0x14
+        TYPE_STRING = 0x0e,
+        TYPE_VECTOR3 = 0x14,
+        TYPE_GROUP = 0x19,    // opens a group of properties; a guess
+        TYPE_GROUP_END = 0x1f // a guess
     };
     enum Attr {
         ATTR_READ_ONLY = 0x01, // a guess
+        ATTR_GROUP = 0x02,     // on the entries that open and close a group; a guess
         ATTR_ARRAY = 0x20,     // a guess
         ATTR_ACCESSOR = 0x80   // a guess
     };
@@ -26,8 +30,9 @@ class MtProperty {
         : mName(name), mType(TYPE_BOOL), mAttr(attr), mpOwner(owner), mpData(data), mCount(0), mSet(0), mSetCount(0),
           mIndex(0), mpNext(0), mpPrev(0) {
     }
-    MtProperty(const char* name, u32* data, MtObject* owner, u16 attr = 0)
-        : mName(name), mType(TYPE_U32), mAttr(attr), mpOwner(owner), mpData(data), mCount(0), mSet(0), mSetCount(0),
+    // count: the length of an array, else 0.
+    MtProperty(const char* name, u32* data, MtObject* owner, u16 attr = 0, u32 count = 0)
+        : mName(name), mType(TYPE_U32), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0), mSetCount(0),
           mIndex(0), mpNext(0), mpPrev(0) {
     }
     MtProperty(const char* name, s32* data, MtObject* owner, u16 attr = 0)
@@ -41,6 +46,11 @@ class MtProperty {
     MtProperty(const char* name, MtVector3* data, MtObject* owner, u16 attr = 0)
         : mName(name), mType(TYPE_VECTOR3), mAttr(attr), mpOwner(owner), mpData(data), mCount(0), mSet(0), mSetCount(0),
           mIndex(0), mpNext(0), mpPrev(0) {
+    }
+    // The start or end of a group.
+    MtProperty(const char* name, Type type, MtObject* owner, u16 attr)
+        : mName(name), mType(type), mAttr(attr), mpOwner(owner), mpData(0), mSet(0), mSetCount(0), mIndex(0), mpNext(0),
+          mpPrev(0) {
     }
     // A value behind a getter and a setter.
     template <class Get, class Set>
