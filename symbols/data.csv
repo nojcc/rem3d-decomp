@@ -92,6 +92,7 @@ vaddr,name,unit
 0085e3c0,_ZTV6rModel,
 0085e870,_ZTV7MtArray,
 0085e8ec,_ZTV7cSystem,
+0085eae4,_ZTV7uCamera,
 0085edbc,_ZTV8MtObject,
 0085f334,_ZTV9cAIObject,
 0085f374,_ZTV9cGUIObj2D,

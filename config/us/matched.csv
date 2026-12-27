@@ -562,6 +562,8 @@ address,name,unit
 00644428,_ZN6uModel6MotionD0Ev,src/engine/uModel
 00644474,_ZN6uModel6MotionD1Ev,src/engine/uModel
 0064dab0,_ZN7MtArray12FUN_0064dab0Ei,src/engine/MtArray
+006616e8,_ZN7uCamera3DtiD1Ev,src/engine/uCamera
+006616ec,_ZN7uCameraC1Ev,src/engine/uCamera
 0066c6dc,_ZN3app11cCameraBase4vf4CEP8MtMatrix,src/demo/cCameraBase
 0066c6f8,_ZN8MtMatrix12FUN_0066c6f8ERK9MtVector3S2_S2_,src/engine/MtMatrix
 0066d114,_ZN8MtMatrix12FUN_0066d114Effff,src/engine/MtMatrix
@@ -900,6 +902,7 @@ address,name,unit
 00719eb0,_ZNK6uModel6Motion12FUN_00719eb0Ev,src/engine/uModelMotion
 00719eb8,_ZNK6uModel6Motion3Dti11newInstanceEv,src/engine/uModel
 00719ef8,_ZNK6uModel6Motion6getDTIEv,src/engine/uModel
+0071aaf0,_ZNK7uCamera3Dti11newInstanceEv,src/engine/uCamera
 0071b954,_ZNK8MtObject4vf0CEv,src/engine/MtObject
 0071b95c,_ZNK8MtObject3Dti11newInstanceEv,src/engine/MtObject
 0071b994,_ZNK8MtObject6getDTIEv,src/engine/MtObject

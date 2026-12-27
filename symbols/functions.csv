@@ -568,6 +568,8 @@ vaddr,name,mangled
 00644310,uModel::Motion::Motion,_ZN6uModel6MotionC1Ev
 00644428,uModel::Motion::~Motion,_ZN6uModel6MotionD0Ev
 00644474,uModel::Motion::~Motion,_ZN6uModel6MotionD1Ev
+006616e8,uCamera::Dti::~Dti,_ZN7uCamera3DtiD1Ev
+006616ec,uCamera::uCamera,_ZN7uCameraC1Ev
 00668650,uFilter::vf10,_ZN7uFilter4vf10EP14MtPropertyList
 0066c6dc,app::cCameraBase::vf4C,_ZN3app11cCameraBase4vf4CEP8MtMatrix
 0066db9c,MtObject::vf10,_ZN8MtObject4vf10EP14MtPropertyList
@@ -873,6 +875,7 @@ vaddr,name,mangled
 00719eb0,uModel::Motion::FUN_00719eb0,_ZNK6uModel6Motion12FUN_00719eb0Ev
 00719eb8,uModel::Motion::Dti::newInstance,_ZNK6uModel6Motion3Dti11newInstanceEv
 00719ef8,uModel::Motion::getDTI,_ZNK6uModel6Motion6getDTIEv
+0071aaf0,uCamera::Dti::newInstance,_ZNK7uCamera3Dti11newInstanceEv
 0071b398,MtColorF::FUN_0071b398,_ZNK8MtColorF12FUN_0071b398Ev
 0071b954,MtObject::vf0C,_ZNK8MtObject4vf0CEv
 0071b95c,MtObject::Dti::newInstance,_ZNK8MtObject3Dti11newInstanceEv
