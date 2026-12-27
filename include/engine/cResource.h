@@ -15,7 +15,7 @@ class cResource : public MtObject {
     virtual void vf18();
     virtual const char* getExt() const; // the file's extension
     virtual void vf20();
-    virtual void vf24();
+    virtual bool vf24(); // probably fills it with default contents
     virtual void vf28();
     virtual bool vf2C(MtStream& stream); // probably loads the file
 
