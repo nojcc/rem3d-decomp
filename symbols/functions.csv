@@ -1995,6 +1995,13 @@ vaddr,name,mangled
 006a16b4,sLtRender::setYFlip,_ZN9sLtRender8setYFlipEb
 006a1830,sLtRender::FUN_006a1830,_ZN9sLtRender12FUN_006a1830Eb
 006a26c8,Unk008be7dc::FUN_006a26c8,_ZN11Unk008be7dc12FUN_006a26c8Ej
+006a2940,sResource::RemoteInfo::getFolderName,_ZN9sResource10RemoteInfo13getFolderNameEv
+006a2948,sResource::RemoteInfo::setFolderName,_ZN9sResource10RemoteInfo13setFolderNameEPKc
+006a2980,sResource::RemoteInfo::vf10,_ZN9sResource10RemoteInfo4vf10EP14MtPropertyList
+006a2ad4,sResource::RemoteInfo::MyDTI::~MyDTI,_ZN9sResource10RemoteInfo5MyDTID1Ev
+006a2ad8,sResource::RemoteInfo::getPCName,_ZN9sResource10RemoteInfo9getPCNameEv
+006a2ae0,sResource::RemoteInfo::setPCName,_ZN9sResource10RemoteInfo9setPCNameEPKc
+006a2b18,sResource::RemoteInfo::~RemoteInfo,_ZN9sResource10RemoteInfoD0Ev
 006ab0b0,uColorFog::setDensity,_ZN9uColorFog10setDensityEf
 006ab0c0,uColorFog::vf10,_ZN9uColorFog4vf10EP14MtPropertyList
 006ab4a4,uColorFog::FUN_006ab4a4,_ZN9uColorFog12FUN_006ab4a4ERK14MtHermiteCurve
@@ -2815,6 +2822,8 @@ vaddr,name,mangled
 00720008,sLtRender::MyDTI::newInstance,_ZNK9sLtRender5MyDTI11newInstanceEv
 007200dc,sLtRender::FUN_007200dc,_ZNK9sLtRender12FUN_007200dcEv
 007200ec,sLtRender::FUN_007200ec,_ZNK9sLtRender12FUN_007200ecEv
+0072024c,sResource::RemoteInfo::MyDTI::newInstance,_ZNK9sResource10RemoteInfo5MyDTI11newInstanceEv
+007202a8,sResource::RemoteInfo::getDTI,_ZNK9sResource10RemoteInfo6getDTIEv
 007206f0,uColorFog::getDensity,_ZNK9uColorFog10getDensityEv
 007206f8,uColorFog::FUN_007206f8,_ZNK9uColorFog12FUN_007206f8Ev
 00720728,uColorFog::getDistanceType,_ZNK9uColorFog15getDistanceTypeEv
