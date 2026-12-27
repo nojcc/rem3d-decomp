@@ -9,6 +9,8 @@ class cPrimObj : public MtObject {
 
     virtual ~cPrimObj() {
     }
+    virtual void vf10(MtPropertyList* list) {
+    }
 };
 
 #endif

@@ -11,6 +11,7 @@ vaddr,name,unit
 0073b15c,__sti___11_cSystem_cpp,src/engine/cSystem
 0073b9bc,__sti___11_sRecord_cpp,src/game/sRecord
 0073bb78,__sti___11_sRecord_cpp,src/demo/sRecord
+0073ea40,__sti___12_cPrimObj_cpp,src/engine/cPrimObj
 00740174,__sti___12_sLtSound_cpp,src/engine/sLtSound
 00741594,__sti___13_cResource_cpp,src/engine/cResource
 00742cd8,__sti___13_uLtFilter_cpp,src/engine/uLtFilter
@@ -200,6 +201,7 @@ vaddr,name,unit
 0085edbc,_ZTV8MtObject,
 0085ee6c,_ZTV8cAIAStar,
 0085eeb0,_ZTV8cAIGraph,
+0085eed4,_ZTV8cPrimObj,
 0085f334,_ZTV9cAIObject,
 0085f354,_ZTV9cAIPacket,
 0085f374,_ZTV9cGUIObj2D,
@@ -441,6 +443,7 @@ vaddr,name,unit
 0089b400,_ZTV11Unk0066fd64,
 0089b448,_ZTVN8cAIGraph4AreaE,
 0089b47c,_ZTVN8cAIGraph4NodeE,
+0089b4b0,_ZTVN8cPrimObj3DtiE,
 0089b954,_ZTVN8nNetwork15SessionListener3DtiE,
 0089badc,_ZTVN8nNetwork6Member3DtiE,
 0089baf0,_ZTVN8nNetwork6MemberE,
@@ -671,6 +674,7 @@ vaddr,name,unit
 00916f0c,_ZN26cGUIFontFilterTextureBlend3DTIE,
 00916f9c,_ZN16cParticleManager3DTIE,
 00916fc0,_ZN13cParticleNode3DTIE,
+0091702c,_ZN8cPrimObj3DTIE,
 00917098,_ZN5cWind3DTIE,
 009171a4,_ZN10nCollision16cScrCommonFilter3DTIE,
 009173bc,_ZN5nDraw8Resource3DTIE,

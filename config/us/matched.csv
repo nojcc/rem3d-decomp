@@ -1142,6 +1142,9 @@ address,name,unit
 00671074,_ZN8cAIGraph4NodeD1Ev,src/engine/cAIPacket
 00671310,_ZN8cAIGraphD0Ev,src/engine/cAIPacket
 0067133c,_ZN8cAIGraphD1Ev,src/engine/cAIPacket
+00671628,_ZN8cPrimObj4vf10EP14MtPropertyList,src/engine/cPrimObj
+0067162c,_ZN8cPrimObj3DtiD1Ev,src/engine/cPrimObj
+00671630,_ZN8cPrimObjD0Ev,src/engine/cPrimObj
 00676ea0,_ZN8nNetwork15SessionListener4vf4CEv,src/engine/SessionListener
 00676ea4,_ZN8nNetwork15SessionListener4vf48Ev,src/engine/SessionListener
 00676ea8,_ZN8nNetwork15SessionListener4vf28Ejj,src/engine/SessionListener
@@ -1745,6 +1748,8 @@ address,name,unit
 0071bca0,_ZNK8cAIGraph4Node3Dti11newInstanceEv,src/engine/cAIPacket
 0071bd00,_ZNK8cAIGraph4Node6getDTIEv,src/engine/cAIPacket
 0071bd8c,_ZNK8cAIGraph6getDTIEv,src/engine/cAIPacket
+0071be34,_ZNK8cPrimObj3Dti11newInstanceEv,src/engine/cPrimObj
+0071be74,_ZNK8cPrimObj6getDTIEv,src/engine/cPrimObj
 0071c670,_ZNK8nNetwork15SessionListener3Dti11newInstanceEv,src/engine/SessionListener
 0071c678,_ZNK8nNetwork15SessionListener6getDTIEv,src/engine/SessionListener
 0071ca30,_ZNK8nNetwork6Member11isTerminateEv,src/engine/Member
@@ -1801,6 +1806,7 @@ address,name,unit
 0073b9bc,__sti___11_sRecord_cpp,src/game/sRecord
 0073bb78,__sti___11_sRecord_cpp,src/demo/sRecord
 0073e30c,__sti___12_MtObject_cpp,src/engine/MtObject
+0073ea40,__sti___12_cPrimObj_cpp,src/engine/cPrimObj
 00740174,__sti___12_sLtSound_cpp,src/engine/sLtSound
 00742cd8,__sti___13_uLtFilter_cpp,src/engine/uLtFilter
 00746f74,__sti___14_cKillCount_cpp,src/game/cKillCount
