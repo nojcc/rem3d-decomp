@@ -26,6 +26,7 @@ class MtProperty {
         TYPE_F32 = 0x0c,
         TYPE_STRING = 0x0e,
         TYPE_COLOR = 0x0f,
+        TYPE_MATRIX = 0x13,
         TYPE_VECTOR3 = 0x14,
         TYPE_VECTOR4 = 0x15,
         TYPE_QUATERNION = 0x16,
@@ -126,6 +127,9 @@ class MtProperty {
         : mName(name), mType(type), mAttr(attr | ATTR_GROUP), mpOwner(owner), mpData(0), mSet(0), mSetCount(0),
           mIndex(0), mpNext(0), mpPrev(0) {
     }
+    // A resource of the named class behind a getter and a setter. Not inline.
+    MtProperty(MtObject* owner, const char* name, const char* typeName, Func get, Func set, u16 attr = 0,
+               Func getCount = 0, Func setCount = 0);
     // A resource of the named class. Not inline.
     MtProperty(MtObject* owner, const char* name, const char* typeName, void* data, u16 attr, u32 count);
     // A value behind a getter alone.

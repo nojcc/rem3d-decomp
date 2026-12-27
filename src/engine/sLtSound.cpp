@@ -3,6 +3,85 @@
 sLtSound::CategoryFilter::~CategoryFilter() {
 }
 
+#ifdef NON_MATCHING
+void sLtSound::CategoryFilter::vf10(MtPropertyList* list) {
+    list->FUN_002234b8(MtProperty(this, "mEnable", &mEnable));
+    list->FUN_002234b8(MtProperty(this, "mType", &mType));
+    list->FUN_002234b8(MtProperty(this, "mFreq", &mFreq));
+    list->FUN_002234b8(MtProperty(this, "mGain", &mGain));
+    list->FUN_002234b8(MtProperty(this, "mQ", &mQ));
+}
+
+void sLtSound::vf10(MtPropertyList* list) {
+    list->FUN_002234b8(MtProperty(this, "Listener0", MtProperty::TYPE_PAGE_BEGIN));
+    list->FUN_002234b8(MtProperty(this, "ListeningMatrix[0]", MtProperty::TYPE_MATRIX, &sLtSound::FUN_0068a610,
+                                  &sLtSound::FUN_006894b4));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END));
+    list->FUN_002234b8(MtProperty(this, "Listener1", MtProperty::TYPE_PAGE_BEGIN));
+    list->FUN_002234b8(MtProperty(this, "ListeningMatrix[1]", MtProperty::TYPE_MATRIX, &sLtSound::FUN_0068a620,
+                                  &sLtSound::FUN_0068a6f4));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END));
+    list->FUN_002234b8(MtProperty(this, "Listener2", MtProperty::TYPE_PAGE_BEGIN));
+    list->FUN_002234b8(MtProperty(this, "ListeningMatrix[2]", MtProperty::TYPE_MATRIX, &sLtSound::FUN_0068a630,
+                                  &sLtSound::FUN_0068a6fc));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END));
+    list->FUN_002234b8(MtProperty(this, "Listener3", MtProperty::TYPE_PAGE_BEGIN));
+    list->FUN_002234b8(MtProperty(this, "ListeningMatrix[3]", MtProperty::TYPE_MATRIX, &sLtSound::FUN_0068a640,
+                                  &sLtSound::FUN_0068a704));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END));
+    list->FUN_002234b8(MtProperty(this, "Volume", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(
+        MtProperty(this, "TotalMasterVol", MtProperty::TYPE_F32, &sLtSound::FUN_0068ccec, &sLtSound::FUN_0068cdf4));
+    list->FUN_002234b8(
+        MtProperty(this, "SeMasterVol", MtProperty::TYPE_F32, &sLtSound::FUN_0068c6f4, &sLtSound::FUN_0068c748));
+    list->FUN_002234b8(
+        MtProperty(this, "BgmMasterVol", MtProperty::TYPE_F32, &sLtSound::FUN_0068c7c8, &sLtSound::FUN_0068ca90));
+    list->FUN_002234b8(
+        MtProperty(this, "EnvMasterVol", MtProperty::TYPE_F32, &sLtSound::FUN_0068c818, &sLtSound::FUN_0068cb50));
+    list->FUN_002234b8(
+        MtProperty(this, "VoiceMasterVol", MtProperty::TYPE_F32, &sLtSound::FUN_0068cd30, &sLtSound::FUN_0068ce74));
+    list->FUN_002234b8(
+        MtProperty(this, "SystemMasterVol", MtProperty::TYPE_F32, &sLtSound::FUN_0068cef4, &sLtSound::FUN_0068cf8c));
+    list->FUN_002234b8(
+        MtProperty(this, "EventMasterVol", MtProperty::TYPE_F32, &sLtSound::FUN_0068cca8, &sLtSound::FUN_0068cd74));
+    list->FUN_002234b8(
+        MtProperty(this, "CorrectVolume", MtProperty::TYPE_BOOL, &sLtSound::FUN_00687de4, &sLtSound::FUN_0068803c));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+    list->FUN_002234b8(MtProperty(this, "mpCurveSet", "resource",
+                                  reinterpret_cast<MtProperty::Func>(&sLtSound::FUN_0071d5fc),
+                                  reinterpret_cast<MtProperty::Func>(&sLtSound::FUN_00688108)));
+    list->FUN_002234b8(MtProperty(this, "mpDirectionalSet", "resource",
+                                  reinterpret_cast<MtProperty::Func>(&sLtSound::FUN_0071d71c),
+                                  reinterpret_cast<MtProperty::Func>(&sLtSound::FUN_0068c664)));
+    list->FUN_002234b8(MtProperty(this, "Reverb", "resource",
+                                  reinterpret_cast<MtProperty::Func>(&sLtSound::FUN_006891f0),
+                                  reinterpret_cast<MtProperty::Func>(&sLtSound::FUN_0068923c)));
+    list->FUN_002234b8(MtProperty(this, "CategoryFilter", "resource",
+                                  reinterpret_cast<MtProperty::Func>(&sLtSound::FUN_0068c80c),
+                                  reinterpret_cast<MtProperty::Func>(&sLtSound::FUN_0068cb10)));
+    list->FUN_002234b8(MtProperty(this, "Request", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(
+        MtProperty(this, "SeRequestKill", MtProperty::TYPE_BOOL, &sLtSound::FUN_00687df0, &sLtSound::FUN_006880a4));
+    list->FUN_002234b8(
+        MtProperty(this, "StreamRequestKill", MtProperty::TYPE_BOOL, &sLtSound::FUN_0068bc00, &sLtSound::FUN_0068bc90));
+    list->FUN_002234b8(
+        MtProperty(this, "SE All Stop", reinterpret_cast<MtProperty::Func>(&sLtSound::FUN_00691ac8), 0x0a));
+    list->FUN_002234b8(
+        MtProperty(this, "Stream All Stop", reinterpret_cast<MtProperty::Func>(&sLtSound::FUN_0068651c), 0x0a));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+    list->FUN_002234b8(MtProperty(this, "Mute Dry/Wet", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(
+        MtProperty(this, "Dry", MtProperty::TYPE_BOOL, &sLtSound::FUN_00683544, &sLtSound::FUN_00683554));
+    list->FUN_002234b8(
+        MtProperty(this, "Wet", MtProperty::TYPE_BOOL, &sLtSound::FUN_0068354c, &sLtSound::FUN_0068364c));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+    list->FUN_002234b8(MtProperty(this, "Flanging", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(
+        MtProperty(this, "FlangingTimer", MtProperty::TYPE_U32, &sLtSound::FUN_0071d5f0, &sLtSound::FUN_00688048));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+}
+#endif
+
 MT_NEW_INSTANCE(sLtSound::Reverb)
 
 void sLtSound::Reverb::setDensity(f32 density) {

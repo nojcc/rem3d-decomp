@@ -2,6 +2,7 @@
 #define ENGINE_S_LT_SOUND_H
 
 #include "engine/cSystem.h"
+#include "engine/MtMatrix.h"
 #include "engine/MtPropertyList.h"
 #include "engine/Unk006911c4.h"
 
@@ -14,8 +15,13 @@ class sLtSound : public cSystem {
         MT_CLASS(CategoryFilter)
 
         virtual ~CategoryFilter();
+        virtual void vf10(MtPropertyList* list);
 
-        char unk04[0x14];
+        bool mEnable;
+        u32 mType;
+        u32 mFreq;
+        f32 mGain;
+        f32 mQ;
     };
 
     class Reverb : public MtObject {
@@ -70,6 +76,54 @@ class sLtSound : public cSystem {
         Unk006911c4 mEffect;
         s32 mAuxBus;
     };
+
+    virtual void vf10(MtPropertyList* list);
+
+    // The property functions.
+    MtMatrix FUN_0068a610() const;
+    void FUN_006894b4(const MtMatrix& value);
+    MtMatrix FUN_0068a620() const;
+    void FUN_0068a6f4(const MtMatrix& value);
+    MtMatrix FUN_0068a630() const;
+    void FUN_0068a6fc(const MtMatrix& value);
+    MtMatrix FUN_0068a640() const;
+    void FUN_0068a704(const MtMatrix& value);
+    f32 FUN_0068ccec() const;
+    void FUN_0068cdf4(f32 value);
+    f32 FUN_0068c6f4() const;
+    void FUN_0068c748(f32 value);
+    f32 FUN_0068c7c8() const;
+    void FUN_0068ca90(f32 value);
+    f32 FUN_0068c818() const;
+    void FUN_0068cb50(f32 value);
+    f32 FUN_0068cd30() const;
+    void FUN_0068ce74(f32 value);
+    f32 FUN_0068cef4() const;
+    void FUN_0068cf8c(f32 value);
+    f32 FUN_0068cca8() const;
+    void FUN_0068cd74(f32 value);
+    bool FUN_00687de4() const;
+    void FUN_0068803c(bool value);
+    MtObject* FUN_0071d5fc() const;
+    void FUN_00688108(MtObject* value);
+    MtObject* FUN_0071d71c() const;
+    void FUN_0068c664(MtObject* value);
+    MtObject* FUN_006891f0() const;
+    void FUN_0068923c(MtObject* value);
+    MtObject* FUN_0068c80c() const;
+    void FUN_0068cb10(MtObject* value);
+    bool FUN_00687df0() const;
+    void FUN_006880a4(bool value);
+    bool FUN_0068bc00() const;
+    void FUN_0068bc90(bool value);
+    void FUN_00691ac8();
+    void FUN_0068651c();
+    bool FUN_00683544() const;
+    void FUN_00683554(bool value);
+    bool FUN_0068354c() const;
+    void FUN_0068364c(bool value);
+    u32 FUN_0071d5f0() const;
+    void FUN_00688048(u32 value);
 
     void FUN_0068f400(u32 no, bool enable);
 
