@@ -6,6 +6,10 @@
 #include "engine/cSystem.h"
 #include "engine/cUnit.h"
 
+namespace nDraw {
+class Texture;
+}
+
 // What the searches of the scene are given; its class is unknown. Probably the state of a view being drawn.
 // The names are ours.
 struct Unk00620178 {
@@ -99,6 +103,9 @@ class sScene : public cSystem {
     void* FUN_006210b0(Unk00620178* view, bool second);
     static int FUN_00621404(const void* a, const void* b);
     static u32 FUN_0062143c(cUnit* unit); // the key by which the units are sorted
+    void FUN_0061f974();                  // probably loads the textures the scene draws with
+    nDraw::Texture* FUN_0061dc44(u32 size, u32 arg1);
+    nDraw::Texture* FUN_0061ce78(u32 size, u32 arg1);
 
     Node* mpNode; // probably the tree of the entities
     u32 mKdEntityPt;
@@ -116,11 +123,12 @@ class sScene : public cSystem {
     u32 unkA4;
     u32 mLightSearchAvg;
     u32 unkAC;
-    MtVector3 unkB0[6];
+    MtAABB unkB0; // Probably the boxes of the three trees
+    MtAABB unkD0;
+    MtAABB unkF0;
     u32 mTextureDetail;
     u32 mTextureMipLimit;
-    void* unk118;
-    void* unk11C;
+    void* unk118[2];
     void* unk120[1];
     u32 unk124[0x80];
     s32 mDebugView;
@@ -128,11 +136,11 @@ class sScene : public cSystem {
     u32 unk528;
     u32 unk52C;
     u32 unk530;
-    void* unk534[10];
+    nDraw::Texture* unk534[10];
     void* unk55C;
     void* unk560;
     void* unk564;
-    void* unk568[4];
+    nDraw::Texture* unk568[4];
     MtVector4 mTestParam;
     MtVector3 mTestPosition;
     MtVector3 mTestDirection;

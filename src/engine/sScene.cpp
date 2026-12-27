@@ -1,3 +1,6 @@
+#include "engine/MtPropertyList.h"
+#include "engine/Unk008be7a0.h"
+#include "engine/Unk008be7dc.h"
 #include "engine/cResource.h"
 #include "engine/nDrawTexture.h"
 #include "engine/sScene.h"
@@ -11,7 +14,66 @@
 #include <stdlib.h>
 #include <string.h>
 
+extern const MtVector4 DAT_008eda00;
+extern const MtVector4 DAT_008eda10;
+// The choices of the texture detail and of the number of the mip levels a texture may lose.
+const Unk008be7a0Item sDetailItems[] = { { "HIGHEST", 0 }, { "HIGH", 1 },   { "MEDIUM", 2 },
+                                         { "LOW", 3 },     { "LOWEST", 4 }, { 0, 0 } };
+const Unk008be7a0Item sMipLimitItems[] = { { "1", 0 },  { "2", 1 },  { "4", 2 },   { "8", 3 },   { "16", 4 },
+                                           { "32", 5 }, { "64", 6 }, { "128", 7 }, { "256", 8 }, { 0, 0 } };
+
 MT_NEW_INSTANCE_ARGS(sScene, (0x800, 0x800))
+
+#ifdef NON_MATCHING
+// 69 of 229 words differ: the null functions of the two calls at the end are copied with other instructions, the
+// object they are called on is read later, and everything after that moves.
+sScene::sScene(u32 unitNum, u32 entityNum) {
+    mpInstance = this;
+    mKdEntityPt = 0;
+    mUnitNum = 0;
+    mUnitMax = unitNum;
+    mKdEntityMax = entityNum;
+    mShowLightTree = false;
+    mShowShadowTree = false;
+    mShowWindTree = false;
+    memset(mRange, 0, sizeof(mRange));
+    mpUnit = static_cast<cUnit**>(DTI.getAllocator()->alloc(unitNum * sizeof(cUnit*), 16));
+    mpNode = static_cast<Node*>(DTI.getAllocator()->alloc(entityNum * sizeof(Node), 16));
+    memset(mUseBit, 0, sizeof(mUseBit));
+    mDebugView = -1;
+    unk528 = 0;
+    unk52C = 0;
+    unk530 = 0;
+    mTestParam = DAT_008eda00;
+    mTestType = 0.0f;
+    mTestColor = DAT_008eda10;
+    mTestPosition = DAT_008edab0;
+    mTestDirection = DAT_008edaf0;
+    mpTestTexture = 0;
+    mTestFlag1 = false;
+    mTestFlag2 = false;
+    mTestFlag3 = false;
+    mTestFlag4 = false;
+    unk5C0 = 0;
+    unk5C4 = 0;
+    unk5C8 = 1;
+    unk5D4 = false;
+    unk5D0 = 0;
+    mTextureMipLimit = 1;
+    mTextureDetail = 0;
+    for (u32 i = 0; i < 1; i++) {
+        unk120[i] = DTI.getAllocator()->alloc(0x30000, 16);
+    }
+    unk564 = 0;
+    memset(unk118, 0, sizeof(unk118));
+    FUN_0061f974();
+    memset(unk568, 0, sizeof(unk568));
+    unk568[0] = FUN_0061dc44(2, DAT_008be7dc->unk74);
+    unk568[3] = FUN_0061ce78(3, DAT_008be7dc->unk74);
+    DAT_008be7a0->FUN_00470b34(2, MtProperty(this, "TextureDetail", &mTextureDetail), sDetailItems, 0, 0, 1);
+    DAT_008be7a0->FUN_00470b34(2, MtProperty(this, "TextureMipLimite", &mTextureMipLimit), sMipLimitItems, 0, 0, 1);
+}
+#endif
 
 sScene::~sScene() {
     vf18();
@@ -24,23 +86,23 @@ sScene::~sScene() {
         static_cast<cResource*>(unk564)->FUN_00697960();
         unk564 = 0;
     }
-    if (unk118) {
-        Unk008be748::getInstance()->FUN_005f8a54(0, 1, unk118);
-        unk118 = 0;
+    if (unk118[0]) {
+        Unk008be748::getInstance()->FUN_005f8a54(0, 1, unk118[0]);
+        unk118[0] = 0;
     }
-    if (unk11C) {
-        Unk008be748::getInstance()->FUN_005f8a54(1, 1, unk11C);
-        unk11C = 0;
+    if (unk118[1]) {
+        Unk008be748::getInstance()->FUN_005f8a54(1, 1, unk118[1]);
+        unk118[1] = 0;
     }
     for (u32 i = 0; i < 4; i++) {
         if (unk568[i]) {
-            static_cast<nDraw::Texture*>(unk568[i])->FUN_006024dc();
+            unk568[i]->FUN_006024dc();
             unk568[i] = 0;
         }
     }
     for (u32 i = 0; i < 10; i++) {
         if (unk534[i]) {
-            static_cast<nDraw::Texture*>(unk534[i])->FUN_006024dc();
+            unk534[i]->FUN_006024dc();
             unk534[i] = 0;
         }
     }
@@ -110,6 +172,35 @@ void* sScene::FUN_006210b0(Unk00620178* view, bool second) {
     return 0;
 }
 #endif
+
+void sScene::vf10(MtPropertyList* list) {
+    cSystem::vf10(list);
+    list->FUN_002234b8(MtProperty(this, "Objects", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "mShowLightTree", &mShowLightTree));
+    list->FUN_002234b8(MtProperty(this, "mShowShadowTree", &mShowShadowTree));
+    list->FUN_002234b8(MtProperty(this, "mShowWindTree", &mShowWindTree));
+    list->FUN_002234b8(MtProperty(this, "mUnitNum", &mUnitNum, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(
+        MtProperty(this, "mUnitPoolPt", &mUnitPoolPt, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(
+        MtProperty(this, "mKdEntityPt", &mKdEntityPt, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(
+        MtProperty(this, "mLightSearchNum", &mLightSearchNum, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(
+        MtProperty(this, "mLightSearchAvg", &mLightSearchAvg, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "Test", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "mDebugView", &mDebugView));
+    list->FUN_002234b8(MtProperty(this, "mTestParam", &mTestParam));
+    list->FUN_002234b8(MtProperty(this, "mTestPosition", &mTestPosition));
+    list->FUN_002234b8(MtProperty(this, "mTestDirection", &mTestDirection));
+    list->FUN_002234b8(MtProperty(this, "mTestColor", &mTestColor));
+    list->FUN_002234b8(MtProperty(this, "mTestType", &mTestType));
+    list->FUN_002234b8(MtProperty(this, "mTestFlag1", &mTestFlag1));
+    list->FUN_002234b8(MtProperty(this, "mTestFlag2", &mTestFlag2));
+    list->FUN_002234b8(MtProperty(this, "mTestFlag3", &mTestFlag3));
+    list->FUN_002234b8(MtProperty(this, "mTestFlag4", &mTestFlag4));
+    list->FUN_002234b8(MtProperty(this, "mpTestTexture", "resource", &mpTestTexture, 0, 0));
+}
 
 void sScene::vf2C() {
     if (unk528) {

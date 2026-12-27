@@ -1100,6 +1100,7 @@ address,name,unit
 0060b078,_ZN5sUnitD1Ev,src/engine/sUnit
 00618d60,_ZN6rModel3DtiD1Ev,src/engine/rModel
 0061902c,_ZN6rModelD0Ev,src/engine/rModel
+0061f1d8,_ZN6sScene4vf10EP14MtPropertyList,src/engine/sScene
 0062114c,_ZN6sScene4vf2CEv,src/engine/sScene
 00621234,_ZN6sScene3DtiD1Ev,src/engine/sScene
 006212b4,_ZN6sScene4vf18Ev,src/engine/sScene

@@ -147,6 +147,10 @@ class MtProperty {
         : mName(name), mType(TYPE_VECTOR3), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
           mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
     }
+    MtProperty(MtObject* owner, const char* name, MtVector4* data, u16 attr = 0, u32 count = 0)
+        : mName(name), mType(TYPE_VECTOR4), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
+          mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
+    }
     MtProperty(MtObject* owner, const char* name, MtQuaternion* data, u16 attr = 0, u32 count = 0)
         : mName(name), mType(TYPE_QUATERNION), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
           mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
