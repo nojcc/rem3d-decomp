@@ -226,9 +226,6 @@ void cGUIInstNull::setColorControl(u32 control) {
 void cGUIInstNull::vf28(f32 delta) {
 }
 
-void cGUIInstNull::FUN_001ee014() {
-}
-
 u32 cGUIInstNull::getColorControl() const {
     return mColorControl;
 }

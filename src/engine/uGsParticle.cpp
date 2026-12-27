@@ -147,9 +147,6 @@ void uGsParticle::vf20() {
     unk30->vf28(sMain::getInstance()->mDeltaTime);
 }
 
-void uGsParticle::FUN_001d9f80() {
-}
-
 void uGsParticle::setPRNG(const MtVector3& prng) {
     unk30->setPrng(prng.x, prng.y, prng.z);
 }

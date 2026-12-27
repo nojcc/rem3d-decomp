@@ -28,7 +28,6 @@ class cGUIObj2D : public cGUIObject {
     void setControlPoint(u32 point);
     u32 getControlPoint() const;
 
-    void FUN_0069730c(); // empty
     // The edges of a rectangle of the size around the control point: left, top, right, bottom.
     void FUN_0071f5c0(f32* edges, const f32* size) const;
     // Its four corners in the space the matrix leads to.

@@ -84,7 +84,6 @@ class cGUIObject : public MtObject {
     void FUN_0012fdf4(u32 num);               // allocates the tracks
     void FUN_0012fe74(bool force, f32 frame); // moves to a frame
     void FUN_001302f4();                      // sorts the children
-    void FUN_001303d4();                      // empty
     void FUN_001303dc(void* context);         // draws
     void FUN_001305f0();                      // vf1C on this object and its descendants
     void FUN_0013062c(f32 delta);             // vf20 likewise

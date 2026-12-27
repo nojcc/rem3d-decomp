@@ -332,9 +332,6 @@ void cGUIObject::FUN_001302f4() {
 }
 #endif
 
-void cGUIObject::FUN_001303d4() {
-}
-
 void cGUIObject::vf2C(void* context) {
 }
 

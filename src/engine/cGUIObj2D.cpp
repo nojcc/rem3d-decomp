@@ -85,9 +85,6 @@ void cGUIObj2D::setControlPoint(u32 point) {
     }
 }
 
-void cGUIObj2D::FUN_0069730c() {
-}
-
 // The original saves lr alone, which it would do only with cGUIObject's constructor in the same file, and yet
 // calls that constructor.
 #ifdef NON_MATCHING

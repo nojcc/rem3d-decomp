@@ -35,7 +35,6 @@ class uGsParticle : public cUnit {
     void FUN_001d9e3c(bool depthWrite);
     void FUN_001d9e54(bool pointSampling);
     void FUN_001d9e6c(cResource* procTex);
-    void FUN_001d9f80();
     void setPRNG(const MtVector3& prng);
     void setScale(const MtVector3& scale);
 

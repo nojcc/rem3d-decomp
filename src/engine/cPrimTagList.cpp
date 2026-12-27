@@ -32,9 +32,6 @@ cPrimTagList::Result cPrimTagList::FUN_001f0480() {
     return RESULT_FULL;
 }
 
-void cPrimTagList::FUN_001f04c8() {
-}
-
 #ifdef NON_MATCHING
 // 001f04cc. Differs in register allocation and in the order of the last instructions.
 cPrimTagList::Result cPrimTagList::FUN_001f04cc(const Tag* tags) {

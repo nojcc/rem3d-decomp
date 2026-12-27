@@ -49,7 +49,6 @@ class cGUIInstNull : public cGUIInstance {
     void setRotationY(f32 degrees);
     void setRotationZ(f32 degrees);
     void FUN_001ed338(Unk0046b3d0* context); // probably applies the draw state
-    void FUN_001ee014();                     // empty
 
     u32 mDrawPass : 4;
     u32 mDepthState : 4;

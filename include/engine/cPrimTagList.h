@@ -71,9 +71,8 @@ class cPrimTagList : public cPrimObj {
     }
     virtual void vf10(MtPropertyList* list);
 
-    Result FUN_001f0438(); // back to the last saved position
-    Result FUN_001f0480(); // saves the position
-    void FUN_001f04c8();
+    Result FUN_001f0438();                // back to the last saved position
+    Result FUN_001f0480();                // saves the position
     Result FUN_001f04cc(const Tag* tags); // adds one tag
     void FUN_001f05a0();                  // empties the list
 
