@@ -851,6 +851,8 @@ vaddr,name,mangled
 005efcb4,mercs::rCollisionAdjust::Dti::~Dti,_ZN5mercs16rCollisionAdjust3DtiD1Ev
 005f22e0,mercs::Unk005f22e0::Unk005f22e0,_ZN5mercs11Unk005f22e0C1Ev
 005f2308,mercs::Unk005f22e0::~Unk005f22e0,_ZN5mercs11Unk005f22e0D1Ev
+00600a2c,nDraw::Texture::Texture,_ZN5nDraw7TextureC1EjjjjjjjjjPKv
+00600f1c,nDraw::Texture::operator new,_ZN5nDraw7TexturenwEjj
 006026d8,nPrim::PrimVertex::vf10,_ZN5nPrim10PrimVertex4vf10EP14MtPropertyList
 00602a80,nPrim::PrimVertex::Dti::~Dti,_ZN5nPrim10PrimVertex3DtiD1Ev
 00602a84,nPrim::PrimVertex::~PrimVertex,_ZN5nPrim10PrimVertexD0Ev
@@ -1500,6 +1502,7 @@ vaddr,name,mangled
 0072223c,__aeabi_vec_delete,__aeabi_vec_delete
 0072224c,operator delete[],_ZdaPv
 00722300,operator new[],_Znaj
+00722c94,__hardfp_expf,__hardfp_expf
 00722ecc,fmodf,__hardfp_fmodf
 007232a8,__hardfp_log10f,__hardfp_log10f
 00724118,__hardfp_powf,__hardfp_powf

@@ -372,6 +372,7 @@ vaddr,name,unit
 008be710,DAT_008be710,
 008be760,DAT_008be760,
 008be7a0,DAT_008be7a0,
+008be7a8,DAT_008be7a8,
 008be7d0,_ZN14sLtGpuParticle10mpInstanceE,
 008be7e0,DAT_008be7e0,
 008be7e4,_ZN5sMain13mBuildVersionE,

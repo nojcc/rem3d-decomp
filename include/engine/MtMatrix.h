@@ -20,6 +20,10 @@ struct __attribute__((aligned(8))) MtMatrix {
         return *this;
     }
 
+    bool operator!=(const MtMatrix& m) const {
+        return v[0] != m.v[0] || v[1] != m.v[1] || v[2] != m.v[2] || v[3] != m.v[3];
+    }
+
     // The identity, through a reference; the name is ours.
     static const MtMatrix& identity();
 
