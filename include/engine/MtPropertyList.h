@@ -271,6 +271,9 @@ class MtPropertyList : public MtObject {
 
     MtProperty* FUN_00222d9c();                       // takes a property from the pool
     MtProperty* FUN_006c34a8(const char* name) const; // finds one by name
+    // Puts a copy of prop before the entry given, and takes an entry out.
+    void FUN_00223160(const MtProperty& prop, MtProperty* before);
+    void FUN_002232e4(MtProperty* prop);
     // Adds a copy of prop at the end of the list: mpElement is the newest entry, mpPrev leads to older ones and
     // mpNext back to newer ones.
     void FUN_002234b8(const MtProperty& prop) {
