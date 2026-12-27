@@ -78,6 +78,7 @@ vaddr,name,unit
 00816090,.constdata,src/game/rEffectParamList
 00817474,.constdata,src/game/rStartPosition
 008177e0,.constdata,src/game/rScrollVisibility
+008386e8,.constdata,src/engine/uMovie
 0083955c,.constdata,src/engine/cGUIVariable
 008396d8,.constdata,src/engine/cUnit
 0083997c,DAT_0083997c,
@@ -147,6 +148,7 @@ vaddr,name,unit
 0085e020,_ZTV5cWind,
 0085e0c0,_ZTV5sMain,
 0085e3c0,_ZTV6rModel,
+0085e7e0,_ZTV6uMovie,
 0085e870,_ZTV7MtArray,
 0085e8ec,_ZTV7cSystem,
 0085eae4,_ZTV7uCamera,
@@ -330,6 +332,8 @@ vaddr,name,unit
 0089af54,_ZTVN6uModel5JointE,
 0089af88,_ZTVN6uModel6Motion3DtiE,
 0089af9c,_ZTVN6uModel6MotionE,
+0089b10c,_ZTVN6uMovie6Player7DecoderE,
+0089b12c,_ZTVN6uMovie6PlayerE,
 0089b19c,_ZTVN7cSystem3DtiE,
 0089b354,_ZTVN7uFilter3DtiE,
 0089b390,_ZTVN8MtObject3DtiE,
@@ -355,6 +359,7 @@ vaddr,name,unit
 008be760,DAT_008be760,
 008be7a0,DAT_008be7a0,
 008be7d0,_ZN14sLtGpuParticle10mpInstanceE,
+008be7e0,DAT_008be7e0,
 008be7e4,_ZN5sMain13mBuildVersionE,
 008be7e8,_ZN5sMain10mpInstanceE,
 008be7f0,DAT_008be7f0,
@@ -440,6 +445,9 @@ vaddr,name,unit
 008f1b94,_ZN8MtObject3DTIE,
 0090dcc8,_ZN12MtFileStream3DTIE,
 0090dd34,_ZN14MtMemoryStream3DTIE,
+0090de14,_ZN6uMovie3DTIE,
+0090de38,_ZN6uMovie6Player3DTIE,
+0090de80,_ZN6uMovie6Player7Decoder3DTIE,
 0090e0c0,_ZN9cAIObject3DTIE,
 0090e420,_ZN20cAICopiableParameter3DTIE,
 0090e468,_ZN5cArea3DTIE,
