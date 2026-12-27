@@ -12,6 +12,8 @@ class uCamera : public cUnit {
     }
     virtual void vf10(MtPropertyList* list);
     virtual void vf20();
+    virtual void vf40(); // uMotionCamera overrides these two
+    virtual void vf44();
 
     // These getters have no address in the executable; their names are ours.
     f32 getFarPlane() const {

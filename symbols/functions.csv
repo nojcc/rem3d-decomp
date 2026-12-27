@@ -125,6 +125,14 @@ vaddr,name,mangled
 00201b38,MtPerformance::~MtPerformance,_ZN13MtPerformanceD0Ev
 00208ff8,cParticleNode::cParticleNode,_ZN13cParticleNodeC1Ej
 0020cedc,uCnsTinyChain::cChainNode::FUN_0020cedc,_ZNK13uCnsTinyChain10cChainNode12FUN_0020cedcEv
+002183a0,uMotionCamera::FUN_002183a0,_ZN13uMotionCamera12FUN_002183a0Ev
+002183a8,uMotionCamera::FUN_002183a8,_ZN13uMotionCamera12FUN_002183a8EP11rCameraList
+002183e4,uMotionCamera::vf10,_ZN13uMotionCamera4vf10EP14MtPropertyList
+002192d4,uMotionCamera::vf28,_ZN13uMotionCamera4vf28Ev
+002192d8,uMotionCamera::Dti::~Dti,_ZN13uMotionCamera3DtiD1Ev
+002192dc,uMotionCamera::uMotionCamera,_ZN13uMotionCameraC1Ev
+002193b8,uMotionCamera::~uMotionCamera,_ZN13uMotionCameraD0Ev
+00219410,uMotionCamera::~uMotionCamera,_ZN13uMotionCameraD1Ev
 0022296c,MtMemoryStream::vf18,_ZN14MtMemoryStream4vf18Ev
 00222998,MtMemoryStream::vf1C,_ZN14MtMemoryStream4vf1CEv
 002229b4,MtMemoryStream::vf28,_ZN14MtMemoryStream4vf28Ev
@@ -568,6 +576,7 @@ vaddr,name,mangled
 00644310,uModel::Motion::Motion,_ZN6uModel6MotionC1Ev
 00644428,uModel::Motion::~Motion,_ZN6uModel6MotionD0Ev
 00644474,uModel::Motion::~Motion,_ZN6uModel6MotionD1Ev
+0065fd78,uCamera::vf10,_ZN7uCamera4vf10EP14MtPropertyList
 006616e8,uCamera::Dti::~Dti,_ZN7uCamera3DtiD1Ev
 006616ec,uCamera::uCamera,_ZN7uCameraC1Ev
 00668650,uFilter::vf10,_ZN7uFilter4vf10EP14MtPropertyList
@@ -689,6 +698,8 @@ vaddr,name,mangled
 006c0e14,uCuboidLight::Dti::newInstance,_ZNK12uCuboidLight3Dti11newInstanceEv
 006c1850,MtPerformance::getDTI,_ZNK13MtPerformance6getDTIEv
 006c20a4,cParticleNode::Dti::newInstance,_ZNK13cParticleNode3Dti11newInstanceEv
+006c2974,uMotionCamera::Dti::newInstance,_ZNK13uMotionCamera3Dti11newInstanceEv
+006c29b4,uMotionCamera::getDTI,_ZNK13uMotionCamera6getDTIEv
 006c3440,MtMemoryStream::getDTI,_ZNK14MtMemoryStream6getDTIEv
 006c3768,cGUIFontFilter::vf2C,_ZNK14cGUIFontFilter4vf2CEv
 006c3770,cGUIFontFilter::Dti::newInstance,_ZNK14cGUIFontFilter3Dti11newInstanceEv

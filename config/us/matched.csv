@@ -98,6 +98,14 @@ address,name,unit
 001fa2a8,_ZN12uOrthoCameraD0Ev,src/engine/uOrthoCamera
 00201b38,_ZN13MtPerformanceD0Ev,src/engine/sMain
 0020cedc,_ZNK13uCnsTinyChain10cChainNode12FUN_0020cedcEv,src/engine/uCnsTinyChain
+002183a0,_ZN13uMotionCamera12FUN_002183a0Ev,src/engine/uMotionCamera
+002183a8,_ZN13uMotionCamera12FUN_002183a8EP11rCameraList,src/engine/uMotionCamera
+002183e4,_ZN13uMotionCamera4vf10EP14MtPropertyList,src/engine/uMotionCamera
+002192d4,_ZN13uMotionCamera4vf28Ev,src/engine/uMotionCamera
+002192d8,_ZN13uMotionCamera3DtiD1Ev,src/engine/uMotionCamera
+002192dc,_ZN13uMotionCameraC1Ev,src/engine/uMotionCamera
+002193b8,_ZN13uMotionCameraD0Ev,src/engine/uMotionCamera
+00219410,_ZN13uMotionCameraD1Ev,src/engine/uMotionCamera
 0022296c,_ZN14MtMemoryStream4vf18Ev,src/engine/MtMemoryStream
 00222998,_ZN14MtMemoryStream4vf1CEv,src/engine/MtMemoryStream
 002229b4,_ZN14MtMemoryStream4vf28Ev,src/engine/MtMemoryStream
@@ -679,6 +687,8 @@ address,name,unit
 006c0e14,_ZNK12uCuboidLight3Dti11newInstanceEv,src/engine/uLight
 006c1850,_ZNK13MtPerformance6getDTIEv,src/engine/sMain
 006c20a4,_ZNK13cParticleNode3Dti11newInstanceEv,src/engine/cParticleManager
+006c2974,_ZNK13uMotionCamera3Dti11newInstanceEv,src/engine/uMotionCamera
+006c29b4,_ZNK13uMotionCamera6getDTIEv,src/engine/uMotionCamera
 006c3440,_ZNK14MtMemoryStream6getDTIEv,src/engine/MtMemoryStream
 006c3768,_ZNK14cGUIFontFilter4vf2CEv,src/engine/cGUIFontFilter
 006c3770,_ZNK14cGUIFontFilter3Dti11newInstanceEv,src/engine/cGUIFontFilter

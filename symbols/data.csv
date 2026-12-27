@@ -38,6 +38,7 @@ vaddr,name,unit
 0083d9e4,.constdata,src/engine/uGsParticle
 0083e214,.constdata,src/engine/uModel
 0083e3d4,.constdata,src/engine/uModelMotion
+0083e4a4,.constdata,src/engine/uMotionCamera
 0083ef84,.constdata,src/engine/nHIDCameraParam
 0083f714,.constdata,src/engine/MtNetObject
 0083fa38,.constdata,src/engine/cGUIFontFilter
@@ -78,6 +79,7 @@ vaddr,name,unit
 0085a074,_ZTV12cGUIVarFloat,
 0085a0a0,_ZTV12cPrimTagList,
 0085a6a8,_ZTV13MtPerformance,
+0085acdc,_ZTV13uMotionCamera,
 0085b090,_ZTV14MtMemoryStream,
 0085cfe0,_ZTV19uGrassWindDirection,
 0085d154,_ZTV20MtPerformanceCounter,
@@ -259,6 +261,7 @@ vaddr,name,unit
 00910570,_ZN12uCuboidLight3DTIE,
 00910850,_ZN6uModel5Joint3DTIE,
 009108bc,_ZN6uModel6Motion3DTIE,
+00910904,_ZN13uMotionCamera3DTIE,
 0091094c,_ZN12uOrthoCamera3DTIE,
 009154b8,_ZN3app8rArrange11ArrangeList3DTIE,
 00915b58,_ZN4nHID11CameraParam3DTIE,
