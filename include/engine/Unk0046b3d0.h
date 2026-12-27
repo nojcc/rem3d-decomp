@@ -24,6 +24,8 @@ extern const u32 DAT_008bfddc[][5];
 // Probably what a GUI instance draws with. Only what is used is declared.
 class Unk0046b3d0 {
   public:
+    void FUN_0046aac0();
+    void FUN_0046acc4();
     void FUN_0046b3d0();
     void FUN_0046b5e8(const MtVector4& scale, const MtVector4& color);
 

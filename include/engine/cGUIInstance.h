@@ -63,8 +63,8 @@ class cGUIInstance : public MtObject {
     s32 unk54;
     u32 mFlag;
     u32 mPriority;
-    u16 unk60;
-    u16 unk62;
+    u32 unk60 : 16;
+    u32 unk62 : 16;
     u32 unk64;
     cGUIInstance* mpChild;
     cGUIInstance* mpNext;

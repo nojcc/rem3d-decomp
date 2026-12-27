@@ -1,3 +1,4 @@
+#include "engine/cGUIInstAnimation.h"
 #include "engine/cGUIInstNull.h"
 #include "engine/MtPropertyList.h"
 #include "engine/Unk0046b3d0.h"
@@ -340,4 +341,188 @@ f32 cGUIInstNull::FUN_006bfb3c() const {
 
 f32 cGUIInstNull::FUN_006bfb44() const {
     return mScale.z;
+}
+
+static inline bool isMatrixChanged(const cGUIObject* object) {
+    return (object->mFlag & cGUIObject::FLAG_MATRIX_CHANGED) != 0;
+}
+
+MT_NEW_INSTANCE(cGUIInstAnimation)
+
+cGUIInstAnimation::~cGUIInstAnimation() {
+    if (mpObject) {
+        delete mpObject;
+        mpObject = 0;
+    }
+    if (mpObjectList) {
+        cGUIInstance::operator delete(mpObjectList);
+        mpObjectList = 0;
+    }
+}
+
+void cGUIInstAnimation::vf38(const MtMatrix& matrix, const s32* rect) {
+    cGUIInstNull::vf38(matrix, rect);
+    if (mpObject) {
+        if (isDirty() || isMatrixChanged(mpObject)) {
+            mpObject->mFlag &= ~cGUIObject::FLAG_MATRIX_CHANGED;
+            if (mFlag & FLAG_20) {
+                switch (mBillboard) {
+                    case 0:
+                        mpObject->FUN_0012f968(mMatrix, isDirty());
+                        break;
+                    case 1:
+                    case 2:
+                        mpObject->FUN_0012f968(MtMatrix::identity(), isDirty());
+                        break;
+                }
+            } else {
+                mpObject->FUN_0012f968(mMatrix, isDirty());
+            }
+        }
+    }
+}
+
+void cGUIInstAnimation::FUN_00268770(f32 frame, bool force) {
+    cGUIObject* object = mpObject;
+    if (object) {
+        mFrame = frame;
+        FUN_00268f80(object, force, frame);
+        mpObject->FUN_0013062c(0.0f);
+        mFlag |= 2;
+    }
+}
+
+void cGUIInstAnimation::FUN_002687fc(u32 mask) {
+    mMask = mask;
+}
+
+void cGUIInstAnimation::FUN_00268814(u32 billboard) {
+    if (mBillboard != billboard) {
+        mBillboard = billboard;
+        mFlag |= FLAG_DIRTY;
+    }
+}
+
+void cGUIInstAnimation::FUN_00268848(s32 id) {
+    if (mResourceId != id) {
+        mResourceId = id;
+        s32 animation = mAnimationId;
+        FUN_00268b80(-1);
+        FUN_00268b80(animation);
+    }
+}
+
+cGUIObject* cGUIInstAnimation::FUN_00268f64(u32 id) {
+    return mpObject ? mpObject->vf18(id) : 0;
+}
+
+void cGUIInstAnimation::FUN_00268f80(cGUIObject* object, bool force, f32 frame) {
+    object->FUN_0012fe74(force, frame);
+    if (!(object->mFlag & cGUIObject::FLAG_400000)) {
+        for (cGUIObject* child = object->mpChild; child; child = child->mpNext) {
+            FUN_00268f80(child, force, frame);
+        }
+    }
+}
+
+void cGUIInstAnimation::FUN_00268fe4(f32 frame, bool force) {
+    cGUIObject* object = mpObject;
+    if (object && mFrame != frame) {
+        mFrame = frame;
+        FUN_00268f80(object, force, frame);
+    }
+}
+
+void cGUIInstAnimation::FUN_00269060() {
+    FUN_00268fe4(0.0f, false);
+}
+
+void cGUIInstAnimation::vf20() {
+    mFlag |= FLAG_DIRTY;
+    if (mpParent) {
+        mpParent->mFlag |= 0x20000;
+    }
+    cGUIObject::Unk60* entry = reinterpret_cast<cGUIObject::Unk60*>(unk64);
+    {
+        MtPropertyList list;
+        vf10(&list);
+        for (u32 i = 0; i < unk62; i++, entry++) {
+            entry->FUN_004697f8(&list);
+        }
+    }
+    mFrame = -1.0f;
+    mStopFrame = -1.0f;
+    if (mpObject) {
+        mpObject->FUN_001305f0();
+    }
+}
+
+void cGUIInstAnimation::vf28(f32 delta) {
+    if (mpObject && (mpObject->mFlag & cGUIObject::FLAG_ANIMATION)) {
+        f32 step = mSpeed * delta;
+        mFrame = mFrame > 0.0f ? mFrame : 0.0f;
+        if (mFrame < 65535.0f) {
+            mFrame += step;
+        }
+        f32 stop = mStopFrame;
+        if (stop > 0.0f && mFrame >= stop) {
+            cGUIObject* object = mpObject;
+            FUN_00268f80(object, false, stop);
+            mpObject->FUN_0013062c(0.0f);
+            mFlag &= ~2;
+            mStopFrame = -1.0f;
+        } else {
+            mpObject->FUN_0013062c(step);
+        }
+    }
+}
+
+void cGUIInstAnimation::vf34(Unk0046b3d0* context) {
+    switch (mMask) {
+        case 1:
+        case 2:
+            context->FUN_0046aac0();
+            return;
+    }
+    cGUIInstNull::vf34(context);
+}
+
+void cGUIInstAnimation::vf2C(Unk0046b3d0* context) {
+    switch (mMask) {
+        case 1:
+        case 2:
+            context->FUN_0046acc4();
+            return;
+    }
+    cGUIInstNull::vf2C(context);
+}
+
+u32 cGUIInstAnimation::FUN_006cb38c() const {
+    return mMask;
+}
+
+u32 cGUIInstAnimation::FUN_006cb398() const {
+    return mBillboard;
+}
+
+u32 cGUIInstAnimation::FUN_006cb3a8() const {
+    return mpObject ? mpObject->mFrameNum : 0;
+}
+
+s32 cGUIInstAnimation::FUN_006cb3bc() const {
+    return mResourceId;
+}
+
+s32 cGUIInstAnimation::FUN_006cb3c4() const {
+    return mAnimationId;
+}
+
+bool cGUIInstAnimation::FUN_006cb3cc() const {
+    if (mpObject) {
+        if (mStopFrame > 0.0f) {
+            return !(mFrame < mStopFrame);
+        }
+        return !(mpObject->mFrameNum > mFrame);
+    }
+    return true;
 }
