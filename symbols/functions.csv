@@ -83,6 +83,7 @@ vaddr,name,mangled
 00131384,nCollision::cObjectBase::vf10,_ZN10nCollision11cObjectBase4vf10EP14MtPropertyList
 00131404,nCollision::cCollisionNode::FUN_00131404,_ZN10nCollision14cCollisionNode12FUN_00131404EPKc
 00131408,nCollision::cObjectBase::MyDTI::~MyDTI,_ZN10nCollision11cObjectBase5MyDTID1Ev
+00131418,rGeometry2::cGeometryArray::vf34,_ZN10rGeometry214cGeometryArray4vf34Eb
 00131484,nCollision::cObjectBase::vf34,_ZN10nCollision11cObjectBase4vf34Eb
 0013148c,nCollision::cObjectBase::~cObjectBase,_ZN10nCollision11cObjectBaseD0Ev
 00131534,nCollision::cCollisionNode::vf44,_ZN10nCollision14cCollisionNode4vf44EP10MtGeometryb
@@ -164,6 +165,7 @@ vaddr,name,mangled
 0013e958,rCnsMatrix::vf2C,_ZN10rCnsMatrix4vf2CER8MtStream
 0013e9c0,rCnsMatrix::MyDTI::~MyDTI,_ZN10rCnsMatrix5MyDTID1Ev
 0013e9c4,rCnsMatrix::~rCnsMatrix,_ZN10rCnsMatrixD0Ev
+00144ed4,rGeometry2::cGeometryArray::FUN_00144ed4,_ZN10rGeometry214cGeometryArray12FUN_00144ed4EP8MtObject
 00145020,rGeometry2::cGeometryArray::vf2C,_ZN10rGeometry214cGeometryArray4vf2CEPK8MtObject
 00145070,rGeometry2::cGeometryArray::vf20,_ZN10rGeometry214cGeometryArray4vf20Ev
 00145170,rGeometry2::cGeometryArray::MyDTI::~MyDTI,_ZN10rGeometry214cGeometryArray5MyDTID1Ev
@@ -3869,6 +3871,8 @@ vaddr,name,mangled
 006b63fc,rGeometry2::cGeometryArray::vf30,_ZNK10rGeometry214cGeometryArray4vf30Ev
 006b6400,nCollision::cObjectBase::vf30,_ZNK10nCollision11cObjectBase4vf30Ev
 006b6464,nCollision::cCollisionNode::FUN_006b6464,_ZNK10nCollision14cCollisionNode12FUN_006b6464Ev
+006b648c,nCollision::cCollisionNode::FUN_006b648c,_ZNK10nCollision14cCollisionNode12FUN_006b648cEv
+006b6494,nCollision::cCollisionNode::FUN_006b6494,_ZNK10nCollision14cCollisionNode12FUN_006b6494Ej
 006b64b8,nCollision::cCollisionNode::MyDTI::newInstance,_ZNK10nCollision14cCollisionNode5MyDTI11newInstanceEv
 006b6500,nCollision::cCollisionNode::getDTI,_ZNK10nCollision14cCollisionNode6getDTIEv
 006b650c,nCollision::cGeometryJoint::getAttachMode,_ZNK10nCollision14cGeometryJoint13getAttachModeEv

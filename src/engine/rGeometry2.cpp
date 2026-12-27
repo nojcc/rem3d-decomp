@@ -55,11 +55,9 @@ void rGeometry2::cGeometryArray::vf2C(const MtObject* source) {
     vf38(static_cast<const nCollision::cCollisionNode*>(source), false, true);
 }
 
-// The original branches around the loop, where this is predicated.
-#ifdef NON_MATCHING
 void rGeometry2::cGeometryArray::vf34(bool active) {
     if (!vf30() && active) {
-        u32 num = mGeometryArray.mLength;
+        u32 num = FUN_006b648c();
         for (u32 i = 0; i < num; i++) {
             cGeometry* geometry = static_cast<cGeometry*>(FUN_00131a04(i));
             if (geometry) {
@@ -69,13 +67,10 @@ void rGeometry2::cGeometryArray::vf34(bool active) {
     }
     nCollision::cCollisionNode::vf34(active);
 }
-#endif
 
-// The original loads the count to another register first.
-#ifdef NON_MATCHING
 void rGeometry2::cGeometryArray::FUN_00144ed4(MtObject* model) {
     unk54 = model;
-    u32 num = mGeometryArray.mLength;
+    u32 num = FUN_006b648c();
     for (u32 i = 0; i < num; i++) {
         cGeometry* geometry = static_cast<cGeometry*>(FUN_00131a04(i));
         if (geometry) {
@@ -83,7 +78,6 @@ void rGeometry2::cGeometryArray::FUN_00144ed4(MtObject* model) {
         }
     }
 }
-#endif
 
 rGeometry2::cGeometryArray::~cGeometryArray() {
     if (mpAddonObject) {

@@ -61,9 +61,12 @@ class cCollisionNode : public cObjectBase {
     }
 
     cGeometry* FUN_00131a04(u32 index);
-    void FUN_00131a28();                 // sets the box from the shapes' boxes
-    const char* FUN_006b6464() const;    // "EditDTI"
-    void FUN_00131404(const char* name); // sets "EditDTI"
+    void FUN_00131a28();              // sets the box from the shapes' boxes
+    const char* FUN_006b6464() const; // "EditDTI"
+    // The number of shapes. The original's linker replaced the calls of it with its one load.
+    u32 FUN_006b648c() const;
+    const cGeometry* FUN_006b6494(u32 index) const; // the shape at index, else null
+    void FUN_00131404(const char* name);            // sets "EditDTI"
 
     const MtDTI* mpEditDTI;
     Unk00241360 mGeometryArray;

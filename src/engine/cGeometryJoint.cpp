@@ -527,6 +527,22 @@ const char* cCollisionNode::FUN_006b6464() const {
     return mpEditDTI ? mpEditDTI->mName : "NoRegist";
 }
 
+u32 cCollisionNode::FUN_006b648c() const {
+    return mGeometryArray.mLength;
+}
+
+const cGeometry* cCollisionNode::FUN_006b6494(u32 index) const {
+    u32 num = mGeometryArray.mLength;
+    if (index >= num) {
+        return 0;
+    }
+    MtObject* object = mGeometryArray.mpArray[index];
+    if (!object) {
+        return 0;
+    }
+    return static_cast<const cGeometry*>(object);
+}
+
 cGeometry* cCollisionNode::FUN_00131a04(u32 index) {
     u32 num = mGeometryArray.mLength;
     if (index >= num) {
