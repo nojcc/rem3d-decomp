@@ -28,11 +28,85 @@
     ]
   },
   "libraries": {
-    "game": { "dir": "src/game" },
-    "engine": { "dir": "src/engine" },
-    "sdk": { "dir": "src/sdk" },
-    "nex": { "dir": "src/nex" },
-    "mobiclip": { "dir": "src/mobiclip" },
-    "runtime": { "dir": "src/runtime" }
+    "game": {
+      "dir": "src/game",
+      "ranges": [
+        ["0x494578", "0x5f2320"],
+        ["0x6f1304", "0x715de8"],
+        ["0x7f5480", "0x7fa050"],
+        ["0x7fd200", "0x7fd7a8"]
+      ]
+    },
+    "demo": {
+      "dir": "src/demo",
+      "ranges": [
+        ["0x3b710c", "0x46631c"],
+        ["0x6daf08", "0x6ef610"],
+        ["0x7d5fe8", "0x7d9c58"],
+        ["0x7fcd84", "0x7fd200"]
+      ]
+    },
+    "engine": {
+      "dir": "src/engine",
+      "ranges": [
+        ["0x123dd0", "0x3200ac"],
+        ["0x3b6138", "0x3b710c"],
+        ["0x46631c", "0x494578"],
+        ["0x5f2320", "0x6d5bfc"],
+        ["0x6dade4", "0x6daf08"],
+        ["0x6ef610", "0x6f1304"],
+        ["0x715de8", "0x720b1c"],
+        ["0x7aed50", "0x7d0574"]
+      ]
+    },
+    "sdk": {
+      "dir": "src/sdk",
+      "ranges": [
+        ["0x320124", "0x329ff8"],
+        ["0x3a1a20", "0x3b6138"],
+        ["0x6d5bfc", "0x6d5f50"],
+        ["0x6dac0c", "0x6dade4"],
+        ["0x7d0574", "0x7d0a78"]
+      ]
+    },
+    "nex": {
+      "dir": "src/nex",
+      "ranges": [
+        ["0x329ff8", "0x3a1a20"],
+        ["0x6d5f50", "0x6dabc4"],
+        ["0x7d0a78", "0x7d4730"],
+        ["0x7dbe40", "0x7ea1d8"]
+      ]
+    },
+    "mobiclip": {
+      "dir": "src/mobiclip",
+      "ranges": [
+        ["0x103ef0", "0x123dd0"],
+        ["0x3200ac", "0x320124"],
+        ["0x7a13e8", "0x7a259c"]
+      ]
+    },
+    "zlib": {
+      "dir": "src/zlib",
+      "ranges": [
+        ["0x790880", "0x79120c"],
+        ["0x7912e4", "0x79427c"],
+        ["0x794700", "0x796790"],
+        ["0x796bc8", "0x797250"],
+        ["0x79727c", "0x797290"],
+        ["0x79efe4", "0x7a0694"],
+        ["0x7a07d8", "0x7a12a8"],
+        ["0x7a5468", "0x7aad2c"],
+        ["0x7adcf0", "0x7adf48"]
+      ]
+    },
+    "runtime": {
+      "dir": "src/runtime",
+      "ranges": [
+        ["0x100000", "0x10004c"],
+        ["0x100590", "0x103ef0"],
+        ["0x810188", "0x8101c8"]
+      ]
+    }
   }
 }
