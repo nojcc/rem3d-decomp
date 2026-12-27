@@ -1,4 +1,4 @@
-#include "game/uCnsRotate.h"
+#include "game/uCnsWaistControl.h"
 
 namespace mercs {
 

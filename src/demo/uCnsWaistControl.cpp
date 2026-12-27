@@ -1,4 +1,4 @@
-#include "demo/uCnsRotate.h"
+#include "demo/uCnsWaistControl.h"
 
 namespace app {
 

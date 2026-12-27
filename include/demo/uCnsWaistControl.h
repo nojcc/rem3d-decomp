@@ -1,5 +1,5 @@
-#ifndef DEMO_U_CNS_ROTATE_H
-#define DEMO_U_CNS_ROTATE_H
+#ifndef DEMO_U_CNS_WAIST_CONTROL_H
+#define DEMO_U_CNS_WAIST_CONTROL_H
 
 #include "engine/uConstraint.h"
 
