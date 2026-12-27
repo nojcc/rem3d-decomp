@@ -169,6 +169,7 @@ vaddr,name,unit
 00840084,DAT_00840084,
 008401c8,.constdata,src/engine/nDrawTexture
 00840268,DAT_00840268,
+00840918,.constdata,src/engine/rAIPathBase
 00840b10,.constdata,src/engine/rCnsIK
 00840bb0,.constdata,src/engine/rCnsMatrix
 00841054,.constdata,src/engine/sVibration
@@ -330,6 +331,8 @@ vaddr,name,unit
 00860a8c,_ZTVN11cBlendState5MyDTIE,
 00860adc,_ZTVN11cPrimBuffer5MyDTIE,
 00860af0,_ZTVN11cRemoteCall5MyDTIE,
+00860b4c,_ZTVN11rAIPathBase13HierarchyArea5MyDTIE,
+00860b60,_ZTVN11rAIPathBase13HierarchyAreaE,
 00860b94,_ZTVN11rAIWayPoint4Link5MyDTIE,
 00860ba8,_ZTVN11rAIWayPoint4LinkE,
 00860bc8,_ZTVN11rAIWayPoint4Node5MyDTIE,
@@ -925,6 +928,7 @@ vaddr,name,unit
 0091744c,_ZN5nDraw16DepthStencilView3DTIE,
 00917470,_ZN5nDraw7Texture3DTIE,
 00917548,DAT_00917548,
+00917c24,_ZN11rAIPathBase13HierarchyArea3DTIE,
 00917cb4,_ZN16rAIWayPointGraph4Link3DTIE,
 00917cfc,_ZN6rCnsIK3DTIE,
 00917d20,_ZN6rCnsIK9JointInfo3DTIE,
