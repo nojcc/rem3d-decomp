@@ -10,7 +10,9 @@ import struct
 
 from armlink import R_ARM_CALL, R_ARM_PC24, leaf_instruction
 from elf import SHN_UNDEF, STT_FUNC, Elf
-from project import BuildError
+from project import BuildError, owner
+
+from symbols import scopes
 
 SHF_WRITE, SHF_ALLOC, SHF_EXECINSTR = 1, 2, 4
 SHT_NOBITS, SHT_GROUP = 8, 17
@@ -45,6 +47,7 @@ class Section:
         self.kind = kind
         self.address = None
         self.label = "%s(%s)" % (obj.unit.name, self.name)
+        self.unit = obj.unit  # the unit the function is counted in, where there are several copies
         self.context = False
         self.leaf = None  # the instruction of a one-instruction function
         # String literals that data points at: the linker merges them with the program's others, one at a time.
@@ -149,7 +152,7 @@ def place_code(section, names, functions, original, base):
     symbols.sort(key=lambda y: -y["size"])  # a D2 or C2 alias has no size
     name, thumb = symbols[0]["name"], bool(symbols[0]["value"] & 1)
     section.label = name
-    section.context = is_context(section)
+    section.context = all(map(is_context, [section, *section.copies]))
     if not section.context and not thumb and not obj.relocations.get(section.index):
         section.leaf = leaf_instruction(obj.elf.data(section.index))
     addresses = {a for a in (names.lookup(y["name"], obj.unit.name) for y in symbols) if a is not None}
@@ -266,6 +269,7 @@ class Layout:
         self.string_references = []  # (section, offset, the string with its terminator)
         self._resolve()
         self._check_copies()
+        self._choose_units()
         if original is not None:
             self._check_vtables(original)
         self._check_unused()
@@ -370,6 +374,18 @@ class Layout:
                         "%s differs between %s and %s" % (section.label, section.obj.unit.name, copy.obj.unit.name)
                     )
 
+    def _choose_units(self):
+        """Count a function that several units have a copy of in one of them: one of the library that owns its
+        address; then the one named after its class; then the one config/us/matched.csv has; then the first."""
+        listed = self.project.matched_units()
+        for section in self.sections:
+            if section.kind != "code" or not section.copies or section.address is None:
+                continue
+            library = owner(self.project.config["libraries"], section.address)
+            preference = _preference(library, scopes(section.label), listed.get(section.address))
+            # min() takes the first of equals, and the copies are in path order.
+            section.unit = min([section, *section.copies], key=preference).obj.unit
+
     def target(self, obj, symbol):
         """The section a symbol of obj stands for, or None if no object defines it."""
         if symbol["shndx"] in obj.sections:
@@ -390,6 +406,22 @@ class Layout:
             for a, b in zip(group, group[1:]):
                 if a.address + a.size > b.address:
                     raise BuildError("%s (%08x) overlaps %s (%08x)" % (a.label, a.address, b.label, b.address))
+
+
+def _preference(library, classes, listed):
+    """The order of the copies of a function that names classes (outermost first) and lies in library's ranges."""
+    names = classes[::-1]  # innermost first
+
+    def key(copy):
+        stem = copy.obj.unit.name.rsplit("/", 1)[-1]
+        return (
+            is_context(copy),
+            copy.obj.unit.library != library,
+            names.index(stem) if stem in names else len(names),
+            copy.obj.unit.name != listed,
+        )
+
+    return key
 
 
 def _contents(section):

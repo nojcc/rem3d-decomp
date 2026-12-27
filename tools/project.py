@@ -54,6 +54,14 @@ class Project:
             )
         return data
 
+    def matched_units(self):
+        """address -> unit of each function that config/us/matched.csv lists."""
+        path = self.root / "config" / VERSION / "matched.csv"
+        if not path.exists():
+            return {}
+        with open(path) as f:
+            return {int(r["address"], 16): r["unit"] for r in csv.DictReader(f)}
+
     def functions(self):
         """address -> {size, code, thumb} for every function of the table (its data rows are left out)."""
         if not self.table_path.exists():

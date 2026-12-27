@@ -198,6 +198,21 @@ def test_progress_counts_bytes():
     assert progress.summarize(report, functions, libraries)[2] == [("game", 8, None, 1), ("sdk", 100, 100, 1)]
 
 
+@pytest.mark.parametrize(
+    "symbol, names",
+    [
+        ("_ZN8MtObject4vf0CEv", ["MtObject"]),
+        ("_ZN9MtVector3C1Ev", ["MtVector3"]),
+        ("_ZNK8MtObject3Dti11newInstanceEv", ["MtObject", "Dti"]),
+        ("_ZN7MtArrayIiE3addEv", ["MtArray"]),
+        ("_Z6calleri", []),
+        ("memcpy", []),
+    ],
+)
+def test_scopes(symbol, names):
+    assert symbols.scopes(symbol) == names
+
+
 def test_symbol_tables(tmp_path):
     (tmp_path / "symbols").mkdir()
     table = tmp_path / "symbols" / "functions.csv"

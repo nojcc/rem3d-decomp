@@ -398,6 +398,38 @@ def copies(game, compile_module):
 
 
 @needs_compiler
+def test_copy_of_the_owner(copies):
+    copies.keep("engine/zzz", "game/bbb")
+    assert copies.unit() == "game/bbb"  # the game's address, though the engine's copy is first
+    copies.owner("engine")
+    assert copies.unit() == "engine/zzz"
+
+
+@needs_compiler
+def test_copy_stays(copies):
+    matched = ["--root", str(copies.game.root), "--write"]
+    copies.keep("game/bbb")
+    assert copies.unit() == "game/bbb"
+    assert matched_kept.main(matched) == 0
+    copies.keep("game/aaa", "game/bbb")
+    assert copies.unit() == "game/bbb"  # as listed
+    (copies.game.root / "config" / "us" / "matched.csv").unlink()
+    assert copies.unit() == "game/aaa"  # the first
+    assert matched_kept.main(matched) == 0
+    copies.keep("game/aaa", "game/bbb", "game/Widget")
+    assert copies.unit() == "game/Widget"  # named after the class
+
+
+@needs_compiler
+def test_copy_in_context(copies):
+    """The linked copy is the first, even if only NON_MATCHING code uses it there."""
+    start = "int aaa("
+    copies.sources["game/aaa"] = copies.sources["game/aaa"].replace(start, "#ifdef NON_MATCHING\n" + start) + "#endif\n"
+    copies.keep("game/aaa", "game/bbb")
+    assert copies.unit() == "game/bbb"
+
+
+@needs_compiler
 def test_copies_differ(copies):
     copies.sources["game/bbb"] = "#define ODD\n" + copies.sources["game/bbb"]
     copies.keep("game/aaa", "game/bbb")

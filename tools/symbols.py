@@ -36,6 +36,20 @@ def innermost(sym):
     return name
 
 
+def scopes(sym):
+    """The classes and namespaces that a C++ member symbol names, outermost first; [] for anything else. A
+    template's name is the last one read."""
+    m = re.match(r"_ZN[KVL]*", sym)
+    if not m:
+        return []
+    i, names = m.end(), []
+    while digits := re.compile(r"\d+").match(sym, i):
+        i = digits.end() + int(digits.group())
+        names.append(sym[digits.end() : i])
+    # Before E the last name is the function or variable itself; before a constructor or template it is not.
+    return names[:-1] if sym[i : i + 1] == "E" else names
+
+
 def alias(sym):
     """The other name of a constructor or destructor symbol (C1 and C2, D1 and D2), or None."""
     m = re.match(r"^(_ZN.*\d.*)([CD][12])(E.*)$", sym)

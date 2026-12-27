@@ -60,7 +60,12 @@ variant is placed, or a one-instruction function that only placed `bl`s call. A 
 functions that the original linker removed; its `unused` list in `libraries.json` names them.
 
 Of the copies of a COMDAT group (an inline function, say) one is linked, the first in path order, and every other
-must be the same: the same bytes and the same references.
+must be the same: the same bytes and the same references. A function with several copies is counted in one unit:
+
+1. one of the library whose ranges hold its address,
+2. then the one named after its class (`MtObject` for `MtObject::vf0C`),
+3. then the one that `config/us/matched.csv` already has, so that a new file does not take it over,
+4. then the first in path order.
 
 `tools/progress.py` counts a function for the library that owns its address, and for its unit's library only where
 no range holds it.

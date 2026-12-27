@@ -35,8 +35,8 @@ def report(layout):
             "name": s.label,
             "size": s.size,
             "code": layout.functions[s.address]["code"],
-            "unit": s.obj.unit.name,
-            "library": s.obj.unit.library,
+            "unit": s.unit.name,
+            "library": s.unit.library,
         }
         for s in layout.placed_functions()
     ]
