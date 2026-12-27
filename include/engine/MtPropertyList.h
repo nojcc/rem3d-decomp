@@ -10,6 +10,7 @@
 #include "engine/MtObject.h"
 #include "engine/MtQuaternion.h"
 #include "engine/MtRect.h"
+#include "engine/MtSphere.h"
 #include "engine/MtString.h"
 #include "engine/MtVector.h"
 
@@ -51,6 +52,7 @@ class MtProperty {
         TYPE_FLOAT2 = 0x22,
         TYPE_FLOAT3 = 0x23,
         TYPE_EASE_CURVE = 0x28,
+        TYPE_SPHERE = 0x2d,
         TYPE_AABB = 0x2f,
         TYPE_OBB = 0x30,
         TYPE_RANGEF = 0x37,
@@ -193,6 +195,10 @@ class MtProperty {
     MtProperty(MtObject* owner, const char* name, MtOBB* data, u16 attr = 0, u32 count = 0)
         : mName(name), mType(TYPE_OBB), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0), mSetCount(0),
           mIndex(0), mpNext(0), mpPrev(0) {
+    }
+    MtProperty(MtObject* owner, const char* name, MtSphere* data, u16 attr = 0, u32 count = 0)
+        : mName(name), mType(TYPE_SPHERE), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
+          mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
     }
     // The start or end of a group.
     MtProperty(MtObject* owner, const char* name, Type type, u16 attr = 0)

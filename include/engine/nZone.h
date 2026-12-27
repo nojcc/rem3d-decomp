@@ -3,6 +3,7 @@
 
 #include "engine/MtOBB.h"
 #include "engine/MtObject.h"
+#include "engine/MtSphere.h"
 #include "engine/MtVector.h"
 
 namespace nZone {
@@ -124,6 +125,22 @@ class ShapeInfoOBB : public ShapeInfoBase {
     f32 mDecayY; // mDecay is the one along x when the extended decay is on
     f32 mDecayZ;
     bool mIsEnableExtendedDecay;
+};
+
+// A sphere.
+class ShapeInfoSphere : public ShapeInfoBase {
+    MT_CLASS(ShapeInfoSphere)
+
+    ShapeInfoSphere();
+    virtual ~ShapeInfoSphere();
+    virtual void vf10(MtPropertyList* list);
+    virtual bool vf18(const ShapeInfoBase& other);
+    virtual u32 vf20() const;
+    virtual bool vf24(const MtVector3& pos) const;
+    virtual MtVector3 vf34() const;
+    virtual void vf38(const MtVector3& pos);
+
+    MtSphere mSphere;
 };
 
 } // namespace nZone

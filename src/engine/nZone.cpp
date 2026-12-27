@@ -48,7 +48,7 @@ ShapeInfoBase::ShapeInfoBase() : mDecay(1.0f) {
 MT_NEW_INSTANCE(ShapeInfoArea)
 
 #ifdef NON_MATCHING
-// Short of the game's: the constants of the matrix are copied through other registers.
+// Not matching: the constants of the matrix are copied through other registers.
 // The point moved by the matrix, divided by its fourth value. The name is ours.
 inline MtVector3 transformCoord(const MtVector3& p, const MtMatrix& m) {
     f32 w = (m.v[3].w + m.v[0].w * p.x) + (m.v[1].w * p.y + m.v[2].w * p.z);
@@ -160,7 +160,7 @@ bool ShapeInfoAABB::vf18(const ShapeInfoBase& other) {
 }
 
 #ifdef NON_MATCHING
-// Short of the game's: the game keeps the addresses of the two sides' values apart in each branch. The first
+// Not matching: the game keeps the addresses of the two sides' values apart in each branch. The first
 // function falls through into the second, so it is here with it.
 void ShapeInfoAABB::FUN_00603cec(const MtVector3& pos) {
     FUN_00603cf4(pos, MIN_X | MIN_Y | MIN_Z);
@@ -216,7 +216,7 @@ u32 ShapeInfoAABB::vf20() const {
 }
 
 #ifdef NON_MATCHING
-// Short of the game's: the game's code for "outside" lies between the first test and the rest.
+// Not matching: the game's code for "outside" lies between the first test and the rest.
 bool ShapeInfoAABB::vf24(const MtVector3& pos) const {
     if (pos.x < mAABB.min.x || pos.z < mAABB.min.z) {
         return false;
@@ -264,7 +264,7 @@ MtVector3 ShapeInfoAABB::FUN_0071717c() const {
 }
 
 #ifdef NON_MATCHING
-// Short of the game's: some cases of the second function use other registers. The first function falls through
+// Not matching: some cases of the second function use other registers. The first function falls through
 // into the second, so it is here with it.
 MtVector3 ShapeInfoAABB::FUN_007172a8() const {
     return FUN_007172b0(MIN_X | MIN_Y | MIN_Z);
@@ -387,7 +387,7 @@ bool ShapeInfoOBB::vf18(const ShapeInfoBase& other) {
 }
 
 #ifdef NON_MATCHING
-// Short of the game's: two sums take each other's registers.
+// Not matching: two sums take each other's registers.
 void ShapeInfoOBB::setHeight(f32 height) {
     if (height >= 0.0f) {
         MtVector3 move = mOBB.getRow(1);
@@ -402,7 +402,7 @@ void ShapeInfoOBB::setHeight(f32 height) {
 #endif
 
 #ifdef NON_MATCHING
-// Short of the game's: the matrices and the box are copied through other registers.
+// Not matching: the matrices and the box are copied through other registers.
 ShapeInfoOBB::ShapeInfoOBB() : mDecayY(1.0f), mDecayZ(1.0f), mIsEnableExtendedDecay(false) {
     MtMatrix coord;
     coord.v[0] = MtVector4(1.0f, 0.0f, 0.0f, 0.0f);
@@ -432,13 +432,47 @@ f32 ShapeInfoOBB::getHeight() const {
     return mOBB.extent.y * 2.0f;
 }
 
+ShapeInfoSphere::ShapeInfoSphere() {
+    mSphere.set(MtVector3(0.0f, 50.0f, 0.0f), 50.0f);
+}
+
+MT_NEW_INSTANCE(ShapeInfoSphere)
+
+void ShapeInfoSphere::vf38(const MtVector3& pos) {
+    mSphere.pos.x = pos.x;
+    mSphere.pos.y = pos.y;
+    mSphere.pos.z = pos.z;
+}
+
+bool ShapeInfoSphere::vf18(const ShapeInfoBase& other) {
+    const ShapeInfoSphere& sphere = static_cast<const ShapeInfoSphere&>(other);
+    mDecay = sphere.mDecay;
+    mSphere = sphere.mSphere;
+    return true;
+}
+
+ShapeInfoSphere::~ShapeInfoSphere() {
+}
+
+u32 ShapeInfoSphere::vf20() const {
+    return 4;
+}
+
+bool ShapeInfoSphere::vf24(const MtVector3& pos) const {
+    return MtSphere::FUN_001c5360(mSphere, pos);
+}
+
+MtVector3 ShapeInfoSphere::vf34() const {
+    return mSphere.getPos();
+}
+
 #ifdef NON_MATCHING
-// Short of the game's: the constructor inlined here takes other registers for the constants.
+// Not matching: the constructor inlined here takes other registers for the constants.
 MT_NEW_INSTANCE(ShapeInfoAABB)
 #endif
 
 #ifdef NON_MATCHING
-// Short of the game's: the tables of constants do not have the same layout.
+// Not matching: the tables of constants do not have the same layout.
 void ShapeInfoBase::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "Common", MtProperty::TYPE_GROUP, 4));
     list->FUN_002234b8(
@@ -504,6 +538,13 @@ void ShapeInfoOBB::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP));
     list->FUN_002234b8(MtProperty(this, "mOBB", &mOBB, 2));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+}
+
+void ShapeInfoSphere::vf10(MtPropertyList* list) {
+    ShapeInfoBase::vf10(list);
+    list->FUN_002234b8(MtProperty(this, "Shape", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "mSphere", &mSphere));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }
 #endif
