@@ -14,6 +14,13 @@ class uCameraManage : public uCamera {
 
     // Sets or clears a bit of mFlag.
     void FUN_0043de28(u32 no, bool on);
+    // These two have no address: the names are ours.
+    bool isFlag(u32 no) const {
+        return (mFlag[no >> 5] & (1 << (no & 31))) != 0;
+    }
+    void setFlag(u32 no, bool on) {
+        FUN_0043de28(no, on);
+    }
     // The camera at an index of mCamera, or null.
     cCameraBase* FUN_0043e174(u32 no);
 
