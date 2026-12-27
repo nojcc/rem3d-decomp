@@ -2,6 +2,7 @@
 #include "engine/MtPropertyList.h"
 #include "engine/nDrawTexture.h"
 #ifdef NON_MATCHING
+#include "engine/Unk008be7a8.h"
 #include "engine/uCamera.h"
 
 #include <math.h>
@@ -104,14 +105,6 @@ void uColorFog::setColor(const MtVector3& color) {
 // colour's clamps and stores; in cases 2 to 6, in registers and in the order of some products, and cases 2 and 3
 // of the original keep the clamped value in a register of its own; and in case 4, whose subtraction and
 // multiplication the original does not fuse.
-
-// sCamera, of which only the first view's camera is used.
-struct Unk008be7a8 {
-    u8 unk00[0x2c];
-    uCamera* mpCamera;
-};
-
-extern Unk008be7a8* DAT_008be7a8;
 
 namespace {
 

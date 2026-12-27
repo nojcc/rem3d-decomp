@@ -24,7 +24,7 @@ class uMerceEnemy : public uEnemyBase {
     virtual void vfD0();
     virtual void vfD4();
     virtual void vfD8();
-    virtual void vfDC();
+    virtual void vfDC(u32 arg, u32 arg2);
     virtual void vfE0();
     virtual void vfE4() {
     } // removed from every vtable in the image
@@ -105,7 +105,8 @@ class uMerceEnemy : public uEnemyBase {
     f32 unk1248;
     char unk124C[0x14];
     MtVector3 unk1260;
-    char unk1270[8];
+    char unk1270[4];
+    u32 unk1274;
     Unk005c6668 unk1278;
     char unk1279[0x10b];
     // The members end here, at 0x1384: the first member of a derived class fills the padding up to sizeof.

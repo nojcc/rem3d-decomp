@@ -16,6 +16,9 @@ class Unk005f22e0 {
     f32 unk04;
     f32 unk08;
     u32 unk0C;
+
+    void FUN_005f22a8(bool arg, f32 time); // probably starts it
+    bool FUN_00715d6c() const;             // probably whether it has run out
 };
 
 class Unk005e535c : public Unk005f22e0 {

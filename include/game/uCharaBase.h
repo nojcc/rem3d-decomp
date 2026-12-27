@@ -85,13 +85,21 @@ struct UnkCF8 {
     void setUnk04(bool value);
     void setUnk71(bool value);
     void setUnk130(bool value);
+    void putUnk70(bool value) { // the name is ours
+        unk70 = value;
+    }
+    void putUnk71(bool value) { // the name is ours
+        unk71 = value;
+    }
 };
 
 struct UnkD14 {
     char unk00[4];
-    bool unk04;
+    u8 unk04;
     char unk05[0xb];
     bool unk10;
+
+    void FUN_004ebc30();
 
     void setUnk04(bool value) { // the name is ours
         unk04 = value;
@@ -149,7 +157,8 @@ class uCharaBase : public uGameModel {
 
     char unkC9C[0x14];
     u32 unkCB0; // probably flags
-    char unkCB4[0xc];
+    char unkCB4[8];
+    u32 unkCBC;
     u8 unkCC0;
     u8 mArmor;
     char unkCC2[2];

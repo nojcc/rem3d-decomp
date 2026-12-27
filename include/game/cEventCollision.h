@@ -24,14 +24,16 @@ class cEventCollision : public MtObject {
     // Slots the vtable has; nothing is known of these functions.
     virtual void vf18();
 
-    void FUN_005eb6b0();                    // probably gives mpResource its parent
-    void FUN_005eb6c4(s32 no, bool active); // sets one of mActive
-    void FUN_005eb6e4();                    // clears the hit results
-    void FUN_005eb710(s32 num);             // the setter of both arrays' lengths
-    void FUN_005eb87c(bool value, s32 no);  // the setter of "HitResult"
-    u32 FUN_00715770() const;               // the number of collisions
-    bool FUN_00715780(s32 no) const;        // "CollisionActive"
-    bool FUN_007157e4(s32 no) const;        // "HitResult"
+    void FUN_005eb6b0();                       // probably gives mpResource its parent
+    void FUN_005eb6c4(s32 no, bool active);    // sets one of mActive
+    void FUN_005eb6e4();                       // clears the hit results
+    void FUN_005eb710(s32 num);                // the setter of both arrays' lengths
+    bool FUN_005eb714(s32 no);                 // probably whether anything was hit
+    MtObject* FUN_005e9fa8(s32 no, s32 index); // probably the index'th thing hit
+    void FUN_005eb87c(bool value, s32 no);     // the setter of "HitResult"
+    u32 FUN_00715770() const;                  // the number of collisions
+    bool FUN_00715780(s32 no) const;           // "CollisionActive"
+    bool FUN_007157e4(s32 no) const;           // "HitResult"
 
     MtObject* unk04; // probably the parent
     rEventCollision* mpResource;
