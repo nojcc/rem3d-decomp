@@ -17,6 +17,7 @@ vaddr,name,mangled
 0012dfc4,MtProperty::MtProperty,_ZN10MtPropertyC1EP8MtObjectPKcPjtj
 0012e144,MtProperty::MtProperty,_ZN10MtPropertyC1EP8MtObjectPKcS3_MS0_KFP9cResourcevEMS0_FvS5_EtMS0_FvvESB_
 0012e20c,MtProperty::MtProperty,_ZN10MtPropertyC1EP8MtObjectPKcS3_Pvtj
+0012e340,MtTriangle::MtTriangle,_ZN10MtTriangleC1Ev
 0012f6d0,cGUIObject::vf30,_ZN10cGUIObject4vf30ERK8MtMatrix
 0012f75c,cGUIObject::setVisible,_ZN10cGUIObject10setVisibleEb
 0012f918,cGUIObject::setFixFrame,_ZN10cGUIObject11setFixFrameEb
@@ -141,6 +142,7 @@ vaddr,name,mangled
 0018d258,MtAllocator::~MtAllocator,_ZN11MtAllocatorD0Ev
 0018d29c,MtAllocator::~MtAllocator,_ZN11MtAllocatorD1Ev
 001bddc0,MtCylinder::FUN_001bddc0,_ZN10MtCylinder12FUN_001bddc0ERKS_RK9MtVector3
+001bfdc0,MtTriangle::FUN_001bfdc0,_ZN10MtTriangle12FUN_001bfdc0ERKS_RK9MtVector3fb
 001c0c08,MtLineSegment::FUN_001c0c08,_ZN13MtLineSegment12FUN_001c0c08ERKS_RK9MtVector3
 001c32c4,nZone::ShapeInfoOBB::vf24,_ZNK5nZone12ShapeInfoOBB4vf24ERK9MtVector3
 001c32cc,MtOBB::FUN_001c32cc,_ZN5MtOBB12FUN_001c32ccERKS_RK9MtVector3
@@ -1612,6 +1614,13 @@ vaddr,name,mangled
 00604aa0,nZone::ShapeInfoLine::MyDTI::~MyDTI,_ZN5nZone13ShapeInfoLine5MyDTID1Ev
 00604aa4,nZone::ShapeInfoLine::ShapeInfoLine,_ZN5nZone13ShapeInfoLineC1Ev
 00604b08,nZone::ShapeInfoLine::~ShapeInfoLine,_ZN5nZone13ShapeInfoLineD0Ev
+00605204,nZone::ShapeInfoPanel::vf38,_ZN5nZone14ShapeInfoPanel4vf38ERK9MtVector3
+00605374,nZone::ShapeInfoPanel::FUN_00605374,_ZN5nZone14ShapeInfoPanel12FUN_00605374Ev
+006053d8,nZone::ShapeInfoPanel::vf10,_ZN5nZone14ShapeInfoPanel4vf10EP14MtPropertyList
+006054fc,nZone::ShapeInfoPanel::vf18,_ZN5nZone14ShapeInfoPanel4vf18ERKNS_13ShapeInfoBaseE
+0060558c,nZone::ShapeInfoPanel::MyDTI::~MyDTI,_ZN5nZone14ShapeInfoPanel5MyDTID1Ev
+00605590,nZone::ShapeInfoPanel::ShapeInfoPanel,_ZN5nZone14ShapeInfoPanelC1Ev
+00605638,nZone::ShapeInfoPanel::~ShapeInfoPanel,_ZN5nZone14ShapeInfoPanelD0Ev
 00605698,nZone::ShapeInfoPoint::vf38,_ZN5nZone14ShapeInfoPoint4vf38ERK9MtVector3
 006056c4,nZone::ShapeInfoPoint::vf10,_ZN5nZone14ShapeInfoPoint4vf10EP14MtPropertyList
 0060576c,nZone::ShapeInfoPoint::vf18,_ZN5nZone14ShapeInfoPoint4vf18ERKNS_13ShapeInfoBaseE
@@ -2715,6 +2724,11 @@ vaddr,name,mangled
 0071797c,nZone::ShapeInfoLine::MyDTI::newInstance,_ZNK5nZone13ShapeInfoLine5MyDTI11newInstanceEv
 00717a14,nZone::ShapeInfoLine::vf24,_ZNK5nZone13ShapeInfoLine4vf24ERK9MtVector3
 00717a1c,nZone::ShapeInfoLine::getDTI,_ZNK5nZone13ShapeInfoLine6getDTIEv
+00717b0c,nZone::ShapeInfoPanel::vf34,_ZNK5nZone14ShapeInfoPanel4vf34Ev
+00717b64,nZone::ShapeInfoPanel::vf20,_ZNK5nZone14ShapeInfoPanel4vf20Ev
+00717b6c,nZone::ShapeInfoPanel::MyDTI::newInstance,_ZNK5nZone14ShapeInfoPanel5MyDTI11newInstanceEv
+00717bac,nZone::ShapeInfoPanel::vf24,_ZNK5nZone14ShapeInfoPanel4vf24ERK9MtVector3
+00717cdc,nZone::ShapeInfoPanel::getDTI,_ZNK5nZone14ShapeInfoPanel6getDTIEv
 00717ce8,nZone::ShapeInfoPoint::vf34,_ZNK5nZone14ShapeInfoPoint4vf34Ev
 00717d10,nZone::ShapeInfoPoint::vf20,_ZNK5nZone14ShapeInfoPoint4vf20Ev
 00717d18,nZone::ShapeInfoPoint::MyDTI::newInstance,_ZNK5nZone14ShapeInfoPoint5MyDTI11newInstanceEv

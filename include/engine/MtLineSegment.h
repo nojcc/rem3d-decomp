@@ -10,7 +10,7 @@ struct MtLineSegment {
     }
     MtLineSegment(const MtVector3& a, const MtVector3& b) : p0(a), p1(b) {
     }
-    // Whether the position is on the segment.
+    // Probably whether the position is on the segment.
     static bool FUN_001c0c08(const MtLineSegment& segment, const MtVector3& pos);
 };
 

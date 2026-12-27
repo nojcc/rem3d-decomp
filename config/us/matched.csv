@@ -3,6 +3,7 @@ address,name,unit
 00123e30,<Func1>,src/demo/cFlowStateManager
 0012669c,_ZN10MtGeomAABB4vf30ERK10MtGeometry,src/engine/MtGeomAABB
 00126ad4,_ZN10MtGeomLine4vf30ERK10MtGeometry,src/engine/MtGeomLine
+0012e340,_ZN10MtTriangleC1Ev,src/engine/nZone
 0012f6d0,_ZN10cGUIObject4vf30ERK8MtMatrix,src/engine/cGUIObject
 0012f75c,_ZN10cGUIObject10setVisibleEb,src/engine/cGUIObject
 0012f918,_ZN10cGUIObject11setFixFrameEb,src/engine/cGUIObject
@@ -1326,6 +1327,11 @@ address,name,unit
 00604a48,_ZN5nZone13ShapeInfoLine4vf18ERKNS_13ShapeInfoBaseE,src/engine/nZone
 00604aa4,_ZN5nZone13ShapeInfoLineC1Ev,src/engine/nZone
 00604b08,_ZN5nZone13ShapeInfoLineD0Ev,src/engine/nZone
+00605374,_ZN5nZone14ShapeInfoPanel12FUN_00605374Ev,src/engine/nZone
+006054fc,_ZN5nZone14ShapeInfoPanel4vf18ERKNS_13ShapeInfoBaseE,src/engine/nZone
+0060558c,_ZN5nZone14ShapeInfoPanel5MyDTID1Ev,src/engine/nZone
+00605590,_ZN5nZone14ShapeInfoPanelC1Ev,src/engine/nZone
+00605638,_ZN5nZone14ShapeInfoPanelD0Ev,src/engine/nZone
 00605698,_ZN5nZone14ShapeInfoPoint4vf38ERK9MtVector3,src/engine/nZone
 0060576c,_ZN5nZone14ShapeInfoPoint4vf18ERKNS_13ShapeInfoBaseE,src/engine/nZone
 006057a4,_ZN5nZone14ShapeInfoPoint5MyDTID1Ev,src/engine/nZone
@@ -2315,6 +2321,11 @@ address,name,unit
 00717974,_ZNK5nZone13ShapeInfoLine4vf20Ev,src/engine/nZone
 00717a14,_ZNK5nZone13ShapeInfoLine4vf24ERK9MtVector3,src/engine/nZone
 00717a1c,_ZNK5nZone13ShapeInfoLine6getDTIEv,src/engine/nZone
+00717b0c,_ZNK5nZone14ShapeInfoPanel4vf34Ev,src/engine/nZone
+00717b64,_ZNK5nZone14ShapeInfoPanel4vf20Ev,src/engine/nZone
+00717b6c,_ZNK5nZone14ShapeInfoPanel5MyDTI11newInstanceEv,src/engine/nZone
+00717bac,_ZNK5nZone14ShapeInfoPanel4vf24ERK9MtVector3,src/engine/nZone
+00717cdc,_ZNK5nZone14ShapeInfoPanel6getDTIEv,src/engine/nZone
 00717ce8,_ZNK5nZone14ShapeInfoPoint4vf34Ev,src/engine/nZone
 00717d10,_ZNK5nZone14ShapeInfoPoint4vf20Ev,src/engine/nZone
 00717d18,_ZNK5nZone14ShapeInfoPoint5MyDTI11newInstanceEv,src/engine/nZone

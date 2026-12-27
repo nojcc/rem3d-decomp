@@ -232,6 +232,25 @@ class ShapeInfoLine : public ShapeInfoBase {
     MtLineSegment mLineSegment;
 };
 
+// A flat four-cornered panel.
+class ShapeInfoPanel : public ShapeInfoBase {
+    MT_CLASS(ShapeInfoPanel)
+
+    ShapeInfoPanel();
+    virtual ~ShapeInfoPanel();
+    virtual void vf10(MtPropertyList* list);
+    virtual bool vf18(const ShapeInfoBase& other);
+    virtual u32 vf20() const;
+    virtual bool vf24(const MtVector3& pos) const;
+    virtual MtVector3 vf34() const;
+    virtual void vf38(const MtVector3& pos);
+
+    // Moves every corner to the next one's place.
+    void FUN_00605374();
+
+    MtVector3 mVertex[4];
+};
+
 } // namespace nZone
 
 #endif

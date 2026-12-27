@@ -16,7 +16,7 @@ struct MtCylinder {
         p1 = b;
         r = radius;
     }
-    // Whether the position is inside the cylinder.
+    // Probably whether the position is inside the cylinder.
     static bool FUN_001bddc0(const MtCylinder& cylinder, const MtVector3& pos);
 };
 

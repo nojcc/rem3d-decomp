@@ -17,7 +17,7 @@ struct MtSphere {
     MtVector3 getPos() const {
         return reinterpret_cast<const MtVector3&>(pos);
     }
-    // Whether the position is inside the sphere.
+    // Probably whether the position is inside the sphere.
     static bool FUN_001c5360(const MtSphere& sphere, const MtVector3& pos);
 };
 

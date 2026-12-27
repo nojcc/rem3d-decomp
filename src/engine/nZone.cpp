@@ -1,3 +1,4 @@
+#include "engine/MtTriangle.h"
 #include "engine/nZone.h"
 
 #include "engine/MtMatrix.h"
@@ -721,6 +722,72 @@ MtVector3 ShapeInfoLine::vf34() const {
     return blend(mLineSegment.p0, mLineSegment.p1, 0.5f);
 }
 
+ShapeInfoPanel::ShapeInfoPanel() {
+    mVertex[0] = MtVector3(50.0f, 0.0f, 50.0f);
+    mVertex[1] = MtVector3(50.0f, 0.0f, -50.0f);
+    mVertex[2] = MtVector3(-50.0f, 0.0f, -50.0f);
+    mVertex[3] = MtVector3(-50.0f, 0.0f, 50.0f);
+}
+
+MT_NEW_INSTANCE(ShapeInfoPanel)
+
+#ifdef NON_MATCHING
+// Not matching: as the area's.
+void ShapeInfoPanel::vf38(const MtVector3& pos) {
+    MtVector3 move = pos - vf34();
+    MtMatrix m;
+    m.v[0] = MtVector4(1.0f, 0.0f, 0.0f, 0.0f);
+    m.v[1] = MtVector4(0.0f, 1.0f, 0.0f, 0.0f);
+    m.v[2] = MtVector4(0.0f, 0.0f, 1.0f, 0.0f);
+    m.v[3] = MtVector4(move.x, move.y, move.z, 1.0f);
+    for (u32 i = 0; i < 4; ++i) {
+        mVertex[i] = transformCoord(mVertex[i], m);
+    }
+}
+#endif
+
+void ShapeInfoPanel::FUN_00605374() {
+    MtVector3 carried = mVertex[0];
+    for (u32 i = 0; i < 4; ++i) {
+        u32 next = (i + 1) & 3;
+        MtVector3 held = mVertex[next];
+        mVertex[next] = carried;
+        carried = held;
+    }
+}
+
+bool ShapeInfoPanel::vf18(const ShapeInfoBase& other) {
+    const ShapeInfoPanel& panel = static_cast<const ShapeInfoPanel&>(other);
+    mDecay = panel.mDecay;
+    for (u32 i = 0; i < 4; ++i) {
+        mVertex[i] = panel.mVertex[i];
+    }
+    return true;
+}
+
+ShapeInfoPanel::~ShapeInfoPanel() {
+}
+
+u32 ShapeInfoPanel::vf20() const {
+    return 9;
+}
+
+bool ShapeInfoPanel::vf24(const MtVector3& pos) const {
+    MtTriangle halves[2];
+    halves[0].p0 = mVertex[3];
+    halves[0].p1 = mVertex[0];
+    halves[0].p2 = mVertex[1];
+    halves[1].p0 = mVertex[2];
+    halves[1].p1 = mVertex[3];
+    halves[1].p2 = mVertex[1];
+    return MtTriangle::FUN_001bfdc0(halves[0], pos, 0.001f, true) ||
+           MtTriangle::FUN_001bfdc0(halves[1], pos, 0.001f, true);
+}
+
+MtVector3 ShapeInfoPanel::vf34() const {
+    return blend(mVertex[1], mVertex[3], 0.5f);
+}
+
 #ifdef NON_MATCHING
 // Not matching: the tables of constants do not have the same layout.
 void ShapeInfoBase::vf10(MtPropertyList* list) {
@@ -845,6 +912,15 @@ void ShapeInfoLine::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "Shape", MtProperty::TYPE_GROUP, 4));
     list->FUN_002234b8(MtProperty(this, "Position0", &mLineSegment.p0));
     list->FUN_002234b8(MtProperty(this, "Position1", &mLineSegment.p1));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+}
+
+// Not matching: also without the game's last property, which calls FUN_00605374 and whose constructor is not
+// declared.
+void ShapeInfoPanel::vf10(MtPropertyList* list) {
+    ShapeInfoBase::vf10(list);
+    list->FUN_002234b8(MtProperty(this, "Shape", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "mVertex", mVertex, 0x20, 4));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }
 #endif

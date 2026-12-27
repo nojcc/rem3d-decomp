@@ -23,7 +23,7 @@ struct MtOBB {
     MtVector3 getRow(u32 row) const {
         return reinterpret_cast<const MtVector3&>(coord.v[row]);
     }
-    // Whether the position is inside the box.
+    // Probably whether the position is inside the box.
     static bool FUN_001c32cc(const MtOBB& box, const MtVector3& pos);
 };
 

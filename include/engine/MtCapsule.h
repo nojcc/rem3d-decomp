@@ -16,7 +16,7 @@ struct MtCapsule {
         p1 = b;
         r = radius;
     }
-    // Whether the position is inside the capsule.
+    // Probably whether the position is inside the capsule.
     static bool FUN_001c62f4(const MtCapsule& capsule, const MtVector3& pos);
 };
 
