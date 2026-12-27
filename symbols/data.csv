@@ -62,6 +62,7 @@ vaddr,name,unit
 00857380,unk__length_code,
 0085756c,extra_blbits,src/zlib/1.2.3/trees
 008575b8,unk_z_errmsg,
+0085877c,_ZTV10cGUIObject,
 00859050,_ZTV11MtNetObject,
 008592c4,_ZTV11cRemoteCall,
 008596ec,_ZTV11uConstraint,
@@ -212,6 +213,7 @@ vaddr,name,unit
 0090e420,_ZN20cAICopiableParameter3DTIE,
 0090e4f8,_ZN12cGUIInstance3DTIE,
 0090e540,_ZN12cGUIInstNull3DTIE,
+0090e5f4,_ZN10cGUIObject3DTIE,
 0090e834,_ZN11cRemoteCall3DTIE,
 0090e87c,_ZN9cResource3DTIE,
 0090e8e8,_ZN5cUnit3DTIE,

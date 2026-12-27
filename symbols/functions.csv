@@ -11,7 +11,25 @@ vaddr,name,mangled
 0012dfc4,MtProperty::MtProperty,_ZN10MtPropertyC1EP8MtObjectPKcPjtj
 0012e144,MtProperty::MtProperty,_ZN10MtPropertyC1EP8MtObjectPKcS3_MS0_KFP9cResourcevEMS0_FvS5_EtMS0_FvvESB_
 0012e20c,MtProperty::MtProperty,_ZN10MtPropertyC1EP8MtObjectPKcS3_Pvtj
+0012f6d0,cGUIObject::vf30,_ZN10cGUIObject4vf30ERK8MtMatrix
 0012f75c,cGUIObject::setVisible,_ZN10cGUIObject10setVisibleEb
+0012f918,cGUIObject::setFixFrame,_ZN10cGUIObject11setFixFrameEb
+0012f930,cGUIObject::setPriority,_ZN10cGUIObject11setPriorityEj
+0012fa94,cGUIObject::vf40,_ZN10cGUIObject4vf40Ev
+0012fdf4,cGUIObject::FUN_0012fdf4,_ZN10cGUIObject12FUN_0012fdf4Ej
+0012fe24,cGUIObject::vf18,_ZN10cGUIObject4vf18Ej
+0012ffb4,cGUIObject::setLoopStartFrame,_ZN10cGUIObject17setLoopStartFrameEt
+0012ffbc,cGUIObject::vf28,_ZN10cGUIObject4vf28EPv
+001303d4,cGUIObject::FUN_001303d4,_ZN10cGUIObject12FUN_001303d4Ev
+001303d8,cGUIObject::vf2C,_ZN10cGUIObject4vf2CEPv
+001305f0,cGUIObject::FUN_001305f0,_ZN10cGUIObject12FUN_001305f0Ev
+00130730,cGUIObject::setLoop,_ZN10cGUIObject7setLoopEb
+00130748,cGUIObject::FUN_00130748,_ZN10cGUIObject12FUN_00130748EPS_
+0013075c,cGUIObject::vf38,_ZN10cGUIObject4vf38Ej
+00130788,cGUIObject::FUN_00130788,_ZN10cGUIObject12FUN_00130788EPS_
+00130798,cGUIObject::vf24,_ZN10cGUIObject4vf24EPv
+0013079c,cGUIObject::cGUIObject,_ZN10cGUIObjectC1Ev
+00130860,cGUIObject::~cGUIObject,_ZN10cGUIObjectD1Ev
 00138324,nCollision::cScrCommonFilter::FUN_00138324,_ZN10nCollision16cScrCommonFilter12FUN_00138324Ej
 0013833c,nCollision::cScrCommonFilter::vf10,_ZN10nCollision16cScrCommonFilter4vf10EP14MtPropertyList
 00138498,nCollision::cScrCommonFilter::FUN_00138498,_ZN10nCollision16cScrCommonFilter12FUN_00138498Ej
@@ -507,6 +525,14 @@ vaddr,name,mangled
 00697994,cResource::cResource,_ZN9cResourceC1Ev
 006979d8,cResource::~cResource,_ZN9cResourceD0Ev
 00697a00,cResource::~cResource,_ZN9cResourceD2Ev
+006b61f4,cGUIObject::isFixFrame,_ZNK10cGUIObject10isFixFrameEv
+006b6204,cGUIObject::getPriority,_ZNK10cGUIObject11getPriorityEv
+006b620c,cGUIObject::getLoopStartFrame,_ZNK10cGUIObject17getLoopStartFrameEv
+006b6218,cGUIObject::Dti::newInstance,_ZNK10cGUIObject3Dti11newInstanceEv
+006b6220,cGUIObject::getDTI,_ZNK10cGUIObject6getDTIEv
+006b622c,cGUIObject::isLoop,_ZNK10cGUIObject6isLoopEv
+006b623c,cGUIObject::vf34,_ZN10cGUIObject4vf34Eii
+006b6244,cGUIObject::isVisible,_ZNK10cGUIObject9isVisibleEv
 006b6984,nCollision::cScrCommonFilter::getScrGroup,_ZNK10nCollision16cScrCommonFilter11getScrGroupEv
 006b698c,nCollision::cScrCommonFilter::FUN_006b698c,_ZNK10nCollision16cScrCommonFilter12FUN_006b698cEv
 006b6994,nCollision::cScrCommonFilter::Dti::newInstance,_ZNK10nCollision16cScrCommonFilter3Dti11newInstanceEv
@@ -742,6 +768,7 @@ vaddr,name,mangled
 0072223c,__aeabi_vec_delete,__aeabi_vec_delete
 0072224c,operator delete[],_ZdaPv
 00722300,operator new[],_Znaj
+00722ecc,fmodf,__hardfp_fmodf
 007232a8,__hardfp_log10f,__hardfp_log10f
 00724118,__hardfp_powf,__hardfp_powf
 00724a3c,__hardfp_tanf,__hardfp_tanf
