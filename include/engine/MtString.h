@@ -39,6 +39,11 @@ class MtString {
         return *this;
     }
 
+    // The characters, or an empty string.
+    const char* c_str() const {
+        return mpData ? mpData->mStr : "";
+    }
+
     Data* mpData;
 
   private:

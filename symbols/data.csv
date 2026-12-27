@@ -30,6 +30,7 @@ vaddr,name,unit
 00815c9c,.constdata,src/game/rEventCollision
 00815de4,.constdata,src/game/rCollisionAdjust
 00816090,.constdata,src/game/rEffectParamList
+008177e0,.constdata,src/game/rScrollVisibility
 0083955c,.constdata,src/engine/cGUIVariable
 008396d8,.constdata,src/engine/cUnit
 0083997c,DAT_0083997c,
@@ -60,6 +61,7 @@ vaddr,name,unit
 0084f168,.constdata,src/demo/rLodParam
 0084f1dc,.constdata,src/demo/rItemParam
 0084fc60,.constdata,src/demo/cKillCount
+0084fcb8,.constdata,src/demo/rScrollVisibility
 008523e4,.constdata,src/demo/cCameraControlInfo
 00853670,configuration_table,src/zlib/1.2.3/deflate
 00854a8c,crc_table,src/zlib/1.2.3/crc32
@@ -138,6 +140,10 @@ vaddr,name,unit
 00876c94,_ZTVN3app10cKillCount6cDeathE,
 00876ea4,_ZTVN3app15cUnitVisibility3DtiE,
 00876eb8,_ZTVN3app15cUnitVisibilityE,
+00876edc,_ZTVN3app16cPlaneVisibility3DtiE,
+00876ef0,_ZTVN3app16cPlaneVisibilityE,
+00876f14,_ZTVN3app17rScrollVisibility3DtiE,
+00876f28,_ZTVN3app17rScrollVisibilityE,
 0087801c,_ZTVN3app15cEventCollisionE,
 008780ac,_ZTVN3app15rEventCollision13CollisionList3DtiE,
 008780c0,_ZTVN3app15rEventCollision13CollisionListE,
@@ -176,6 +182,10 @@ vaddr,name,unit
 008976dc,_ZTVN5mercs10cKillCount6cDeathE,
 008978ec,_ZTVN5mercs15cUnitVisibility3DtiE,
 00897900,_ZTVN5mercs15cUnitVisibilityE,
+00897924,_ZTVN5mercs16cPlaneVisibility3DtiE,
+00897938,_ZTVN5mercs16cPlaneVisibilityE,
+0089795c,_ZTVN5mercs17rScrollVisibility3DtiE,
+00897970,_ZTVN5mercs17rScrollVisibilityE,
 00898010,_ZTVN5mercs14rStartPositionE,
 00899154,_ZTVN5mercs15cEventCollisionE,
 008991e4,_ZTVN5mercs15rEventCollision13CollisionList3DtiE,
@@ -236,6 +246,8 @@ vaddr,name,unit
 008e0d18,_ZN5mercs10cKillCount6cDeath3DTIE,
 008e0d3c,_ZN5mercs10cKillCount5cKill3DTIE,
 008e0e80,_ZN5mercs15cUnitVisibility3DTIE,
+008e0ea4,_ZN5mercs16cPlaneVisibility3DTIE,
+008e0ec8,_ZN5mercs17rScrollVisibility3DTIE,
 008e4cc4,_ZN7MtArray3DTIE,
 008e5990,DAT_008e5990,
 008edca0,DAT_008edca0,
@@ -315,6 +327,8 @@ vaddr,name,unit
 00928490,_ZN3app10cKillCount6cDeath3DTIE,
 009284b4,_ZN3app10cKillCount5cKill3DTIE,
 009284d8,_ZN3app15cUnitVisibility3DTIE,
+009284fc,_ZN3app16cPlaneVisibility3DTIE,
+00928520,_ZN3app17rScrollVisibility3DTIE,
 0092a5a0,_ZN3app14cFlowStateBase3DTIE,
 0092a630,_ZN3app11cCameraBase3DTIE,
 0092a654,_ZN3app18cCameraControlInfo3DTIE,

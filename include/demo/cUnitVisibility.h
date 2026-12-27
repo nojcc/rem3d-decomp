@@ -4,6 +4,8 @@
 #include "engine/MtBitArray.h"
 #include "engine/MtObject.h"
 #include "engine/MtString.h"
+#include "engine/Unk001de250.h"
+#include "engine/Unk005e4824.h"
 
 namespace app {
 
@@ -20,7 +22,21 @@ class cUnitVisibility : public MtObject {
     virtual void vf10(MtPropertyList* list);
     virtual void vf18(); // empties the name and clears the flags
 
-    // It has no address: the name is ours.
+    // Reads one entry of a file. These two have no address: the names are ours.
+    bool load(Unk001de250& in) {
+        vf18();
+        u32 magic = in.vf0C();
+        Unk005e4824 version(in.vf0C());
+        Unk005e4824 current(0, 2);
+        if (magic != 0x54494e55 /* "UNIT" */ || version != current) {
+            return false;
+        }
+        char name[0x100];
+        in.FUN_001dd668(name, sizeof(name));
+        mName = name;
+        mVisible.setWord(0, in.vf0C());
+        return true;
+    }
     bool isVisible(u32 i) const {
         return mVisible.test(i);
     }
