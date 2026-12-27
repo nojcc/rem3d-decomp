@@ -1100,6 +1100,12 @@ address,name,unit
 0060b078,_ZN5sUnitD1Ev,src/engine/sUnit
 00618d60,_ZN6rModel3DtiD1Ev,src/engine/rModel
 0061902c,_ZN6rModelD0Ev,src/engine/rModel
+0062114c,_ZN6sScene4vf2CEv,src/engine/sScene
+00621234,_ZN6sScene3DtiD1Ev,src/engine/sScene
+006212b4,_ZN6sScene4vf18Ev,src/engine/sScene
+00621404,_ZN6sScene12FUN_00621404EPKvS1_,src/engine/sScene
+00621938,_ZN6sSceneD0Ev,src/engine/sScene
+00621964,_ZN6sSceneD1Ev,src/engine/sScene
 00639868,_ZN6uCoord3DtiD1Ev,src/engine/uCoord
 00643338,_ZN6uModel5Joint4vf10EP14MtPropertyList,src/engine/uModel
 00643918,_ZN6uModel5Joint12FUN_00643918Ev,src/engine/uModel
@@ -1798,6 +1804,8 @@ address,name,unit
 007192dc,_ZNK6rModel3Dti11newInstanceEv,src/engine/rModel
 007193b8,_ZNK6rModel6getDTIEv,src/engine/rModel
 007193c4,_ZNK6rModel6getExtEv,src/engine/rModel
+007197b4,_ZNK6sScene3Dti11newInstanceEv,src/engine/sScene
+00719800,_ZNK6sScene6getDTIEv,src/engine/sScene
 00719ba0,_ZNK6uModel10Constraint3Dti11newInstanceEv,src/engine/uModel
 00719cac,_ZNK6uModel5Joint11getChildNumEv,src/engine/uModel
 00719d9c,_ZNK6uModel5Joint12FUN_00719d9cEv,src/engine/uModel

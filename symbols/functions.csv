@@ -1,4 +1,5 @@
 vaddr,name,mangled
+00101b18,qsort,qsort
 00102110,__aeabi_memset,__aeabi_memset
 0010245c,__aeabi_vec_dtor_cookie,__aeabi_vec_dtor_cookie
 0010246c,__aeabi_vec_dtor,__aeabi_vec_dtor
@@ -1183,6 +1184,7 @@ vaddr,name,mangled
 005f2234,mercs::Unk005f22e0::FUN_005f2234,_ZN5mercs11Unk005f22e012FUN_005f2234Ev
 005f22e0,mercs::Unk005f22e0::Unk005f22e0,_ZN5mercs11Unk005f22e0C1Ev
 005f2308,mercs::Unk005f22e0::~Unk005f22e0,_ZN5mercs11Unk005f22e0D1Ev
+005f8a54,Unk008be748::FUN_005f8a54,_ZN11Unk008be74812FUN_005f8a54EjjPv
 005fc0a4,nDraw::DepthStencilView::Dti::~Dti,_ZN5nDraw16DepthStencilView3DtiD1Ev
 005fc0a8,nDraw::DepthStencilView::DepthStencilView,_ZN5nDraw16DepthStencilViewC1EPNS_7TextureEj
 005fc2c4,nDraw::DepthStencilView::~DepthStencilView,_ZN5nDraw16DepthStencilViewD0Ev
@@ -1316,6 +1318,15 @@ vaddr,name,mangled
 006119fc,Unk00611944::~Unk00611944,_ZN11Unk00611944D1Ev
 00618d60,rModel::Dti::~Dti,_ZN6rModel3DtiD1Ev
 0061902c,rModel::~rModel,_ZN6rModelD0Ev
+0062114c,sScene::vf2C,_ZN6sScene4vf2CEv
+00621234,sScene::Dti::~Dti,_ZN6sScene3DtiD1Ev
+006212b4,sScene::vf18,_ZN6sScene4vf18Ev
+006212e4,sScene::vf30,_ZN6sScene4vf30Ev
+00621404,sScene::FUN_00621404,_ZN6sScene12FUN_00621404EPKvS1_
+0062143c,sScene::FUN_0062143c,_ZN6sScene12FUN_0062143cEP5cUnit
+0062158c,sScene::sScene,_ZN6sSceneC1Ejj
+00621938,sScene::~sScene,_ZN6sSceneD0Ev
+00621964,sScene::~sScene,_ZN6sSceneD1Ev
 00638b00,uCoord::vf10,_ZN6uCoord4vf10EP14MtPropertyList
 00638ee0,uCoord::vf44,_ZN6uCoord4vf44Ev
 00639868,uCoord::Dti::~Dti,_ZN6uCoord3DtiD1Ev
@@ -2054,6 +2065,8 @@ vaddr,name,mangled
 007192dc,rModel::Dti::newInstance,_ZNK6rModel3Dti11newInstanceEv
 007193b8,rModel::getDTI,_ZNK6rModel6getDTIEv
 007193c4,rModel::getExt,_ZNK6rModel6getExtEv
+007197b4,sScene::Dti::newInstance,_ZNK6sScene3Dti11newInstanceEv
+00719800,sScene::getDTI,_ZNK6sScene6getDTIEv
 00719998,uCoord::vf4C,_ZNK6uCoord4vf4CEv
 00719ba0,uModel::Constraint::Dti::newInstance,_ZNK6uModel10Constraint3Dti11newInstanceEv
 00719cac,uModel::Joint::getChildNum,_ZNK6uModel5Joint11getChildNumEv

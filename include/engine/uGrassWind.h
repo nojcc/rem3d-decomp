@@ -7,7 +7,9 @@
 class uGrassEffect : public cUnit {
     MT_CLASS(uGrassEffect)
 
-    char unk30[0x79c];
+    u32 unk30_0 : 8;
+    u32 unk30_8 : 24;
+    char unk34[0x798];
 };
 
 class uGrassWind : public uGrassEffect {

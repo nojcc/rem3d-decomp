@@ -6,6 +6,7 @@
 #include "engine/MtMatrix.h"
 #include "engine/MtVector.h"
 #include "engine/cUnit.h"
+#include "engine/sScene.h"
 
 #include <string.h>
 
@@ -14,18 +15,6 @@ class uFog;
 namespace nDraw {
 class Texture;
 }
-
-// Probably the list of the fogs that exist.
-class Unk008be824 {
-  public:
-    static Unk008be824* mpInstance; // the only one; unlike most such pointers, not volatile
-    static Unk008be824* getInstance() {
-        return mpInstance;
-    }
-
-    void FUN_006212e8(uFog* fog); // probably adds
-    void FUN_0062133c(uFog* fog); // probably removes
-};
 
 // Probably the state of a draw context. Only what a fog sets is known.
 struct Unk006ab550 {
@@ -48,7 +37,7 @@ class uFog : public cUnit {
     MT_CLASS(uFog)
 
     uFog() {
-        Unk008be824::getInstance()->FUN_006212e8(this);
+        sScene::getInstance()->FUN_006212e8(this);
         mDrawMode = 1;
         unk30 = 1;
     }

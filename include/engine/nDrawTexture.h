@@ -18,6 +18,8 @@ class Unk008be748 {
     u8 unk00[0x20];
     u8 unk20;
     u8 unk21;
+
+    void FUN_005f8a54(u32 arg0, u32 arg1, void* buffer); // probably takes a buffer back
 };
 
 // Probably two functions of the graphics library that delete names.

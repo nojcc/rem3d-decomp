@@ -11,7 +11,7 @@ uFog::Dti uFog::DTI("uFog", dtiOf<cUnit>(), sizeof(uFog), 0, 1);
 uColorFog::Dti uColorFog::DTI("uColorFog", dtiOf<uFog>(), sizeof(uColorFog));
 
 uFog::~uFog() {
-    Unk008be824::getInstance()->FUN_0062133c(this);
+    sScene::getInstance()->FUN_0062133c(this);
 }
 
 MtObject* uFog::Dti::newInstance() const {
