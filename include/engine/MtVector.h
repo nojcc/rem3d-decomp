@@ -65,6 +65,12 @@ struct __attribute__((aligned(8))) MtVector3 {
     MtVector3 operator-(const MtVector3& v) const {
         return MtVector3(x - v.x, y - v.y, z - v.z);
     }
+    MtVector3 operator+(const MtVector3& v) const {
+        return MtVector3(x + v.x, y + v.y, z + v.z);
+    }
+    MtVector3 operator*(f32 s) const {
+        return MtVector3(x * s, y * s, z * s);
+    }
     MtVector3& operator*=(f32 s) {
         x *= s;
         y *= s;

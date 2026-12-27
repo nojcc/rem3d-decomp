@@ -44,6 +44,7 @@ class MtProperty {
         TYPE_GROUP_END = 0x1f,
         TYPE_CSTRING = 0x20,
         TYPE_EASE_CURVE = 0x28,
+        TYPE_AABB = 0x2f,
         TYPE_RANGEF = 0x37,
         TYPE_SEPARATOR = 0x46, // past the end of the table; a guess
         TYPE_RESOURCE = 0x80   // plus the kind of resource; a guess
@@ -150,6 +151,10 @@ class MtProperty {
     }
     MtProperty(MtObject* owner, const char* name, MtEaseCurve* data, u16 attr = 0, u32 count = 0)
         : mName(name), mType(TYPE_EASE_CURVE), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
+          mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
+    }
+    MtProperty(MtObject* owner, const char* name, MtAABB* data, u16 attr = 0, u32 count = 0)
+        : mName(name), mType(TYPE_AABB), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
           mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
     }
     // The start or end of a group.

@@ -1,0 +1,74 @@
+#ifndef ENGINE_N_ZONE_SHAPE_INFO_H
+#define ENGINE_N_ZONE_SHAPE_INFO_H
+
+#include "engine/MtObject.h"
+#include "engine/MtVector.h"
+
+namespace nZone {
+
+// Probably the base of the shapes of a zone.
+class ShapeInfoBase : public MtObject {
+    MT_CLASS(ShapeInfoBase)
+
+    ShapeInfoBase();
+    virtual ~ShapeInfoBase();
+    virtual void vf10(MtPropertyList* list);
+    virtual bool vf18(const ShapeInfoBase& other); // copies the shape
+    virtual void vf1C();                           // removed from every vtable in the image
+    virtual u32 vf20() const;                      // probably the kind of shape
+    virtual bool vf24(const MtVector3& pos) const; // whether the position is inside
+    virtual void vf28();                           // removed from every vtable in the image
+    virtual void vf2C();                           // removed from every vtable in the image
+    virtual void vf30();                           // removed from every vtable in the image
+    virtual MtVector3 vf34() const;                // the center
+    virtual void vf38(const MtVector3& pos);       // moves the center
+
+    // Sets the decay, kept from 0.1 to 1.
+    void FUN_006044d8(f32 decay);
+
+    f32 mDecay;
+};
+
+// An axis-aligned box. Its corners are the properties "v000" to "v111", whose digits say for z, y and x whether
+// the least or the greatest value is meant.
+class ShapeInfoAABB : public ShapeInfoBase {
+    MT_CLASS(ShapeInfoAABB)
+
+    // The bits of a corner: which value of each axis it takes.
+    enum Corner { MIN_X = 1, MAX_X = 2, MIN_Y = 4, MAX_Y = 8, MIN_Z = 16, MAX_Z = 32 };
+
+    ShapeInfoAABB();
+    virtual ~ShapeInfoAABB();
+    virtual void vf10(MtPropertyList* list);
+    virtual bool vf18(const ShapeInfoBase& other);
+    virtual u32 vf20() const;
+    virtual bool vf24(const MtVector3& pos) const;
+    virtual MtVector3 vf34() const;
+    virtual void vf38(const MtVector3& pos);
+
+    // The getters and setters of the corners, and what they call.
+    MtVector3 FUN_0071714c() const;
+    MtVector3 FUN_00717154() const;
+    MtVector3 FUN_0071715c() const;
+    MtVector3 FUN_00717164() const;
+    MtVector3 FUN_0071716c() const;
+    MtVector3 FUN_00717174() const;
+    MtVector3 FUN_0071717c() const;
+    MtVector3 FUN_007172a8() const;
+    MtVector3 FUN_007172b0(u32 corner) const;
+    void FUN_006036ec(const MtVector3& pos);
+    void FUN_006036f4(const MtVector3& pos);
+    void FUN_006036fc(const MtVector3& pos);
+    void FUN_00603704(const MtVector3& pos);
+    void FUN_0060370c(const MtVector3& pos);
+    void FUN_00603714(const MtVector3& pos);
+    void FUN_0060371c(const MtVector3& pos);
+    void FUN_00603cec(const MtVector3& pos);
+    void FUN_00603cf4(const MtVector3& pos, u32 corner);
+
+    MtAABB mAABB;
+};
+
+} // namespace nZone
+
+#endif

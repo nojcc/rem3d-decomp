@@ -2,3 +2,4 @@ address,action,reason
 001017e4,merge,"runtime: only running on past a call leads here, so the nop before may be a dropped call"
 008100f8,merge,"library: nothing else reads the flags of the compare before the nop, so it was a conditional branch"
 007931b0,func,"zlib: the crc32_big of one copy, reached from its crc32 by a conditional branch"
+00717188,merge,"nZone::ShapeInfoAABB factory: it loads its argument before the push, so the push does not start a function"
