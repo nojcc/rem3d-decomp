@@ -63,6 +63,8 @@ class cExample : public cParent {   // the parent its registration names
 - Add the symbols to `symbols/functions.csv`, the registration (`_ZN8cExample3DTIE`) to `symbols/data.csv`, and the
   vtable if a placed function stores it. A vtable with an address is checked slot by slot, so declare the virtual
   functions the class overrides.
+- The vtable, and with it the inline virtual functions, is compiled in the file that defines the first virtual
+  function declared that is not inline. Declare the destructor before the overrides.
 - A class with one instance read through a `volatile` pointer uses `MT_SINGLETON`.
 
 ## Commands

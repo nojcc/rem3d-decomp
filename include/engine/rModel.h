@@ -8,8 +8,6 @@
 class rModel : public cResource {
     MT_CLASS(rModel)
 
-    virtual void vf10(MtPropertyList* list);
-
     rModel() : unkFC(0.0f) {
         mAttr = 16;
         unk68 = 0;
@@ -37,6 +35,7 @@ class rModel : public cResource {
         unk20C = true;
     }
     virtual ~rModel();
+    virtual void vf10(MtPropertyList* list);
     virtual const char* getExt() const {
         return "mod";
     }

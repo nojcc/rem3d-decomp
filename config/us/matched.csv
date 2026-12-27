@@ -44,6 +44,8 @@ address,name,unit
 0070fdbc,_ZNK5mercs29cMajiniStateWindowClimbOver2F3Dti11newInstanceEv,src/game/cMajiniStateWindowClimbOver2F
 007140a8,_ZNK5mercs14rStartPosition3Dti11newInstanceEv,src/game/rStartPosition
 007192dc,_ZNK6rModel3Dti11newInstanceEv,src/engine/rModel
+007193b8,_ZNK6rModel6getDTIEv,src/engine/rModel
+007193c4,_ZNK6rModel6getExtEv,src/engine/rModel
 0071b954,_ZN8MtObject4vf0CEv,src/engine/MtObject
 0071b95c,_ZNK8MtObject3Dti11newInstanceEv,src/engine/MtObject
 0071b994,_ZNK8MtObject6getDTIEv,src/engine/MtObject
