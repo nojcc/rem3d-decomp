@@ -239,8 +239,7 @@ class MtProperty {
 class MtPropertyList : public MtObject {
     MT_CLASS(MtPropertyList)
 
-    MtPropertyList() : mpElement(0) {
-    }
+    MtPropertyList();
     virtual ~MtPropertyList();
 
     MtProperty* FUN_00222d9c(); // takes a property from the pool

@@ -201,6 +201,7 @@ vaddr,name,mangled
 00222bf0,MtMemoryStream::MtMemoryStream,_ZN14MtMemoryStreamC1EjjP11MtAllocator
 00222c4c,MtMemoryStream::~MtMemoryStream,_ZN14MtMemoryStreamD0Ev
 00222cb0,MtMemoryStream::~MtMemoryStream,_ZN14MtMemoryStreamD1Ev
+002233f0,MtPropertyList::MtPropertyList,_ZN14MtPropertyListC1Ev
 002234b8,MtPropertyList::FUN_002234b8,_ZN14MtPropertyList12FUN_002234b8ERK10MtProperty
 002261dc,cGUIFontFilter::vf1C,_ZN14cGUIFontFilter4vf1CERNS_7ContextERKNS_8DrawInfoE
 002261e4,cGUIFontFilter::vf28,_ZN14cGUIFontFilter4vf28ERNS_7ContextE
