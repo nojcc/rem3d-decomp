@@ -1,5 +1,10 @@
 address,name,unit
 0012f75c,_ZN10cGUIObject10setVisibleEb,src/engine/cGUIObject
+00138324,_ZN10nCollision16cScrCommonFilter12FUN_00138324Ej,src/engine/cScrCommonFilter
+00138498,_ZN10nCollision16cScrCommonFilter12FUN_00138498Ej,src/engine/cScrCommonFilter
+001385f4,_ZN10nCollision16cScrCommonFilter3DtiD1Ev,src/engine/cScrCommonFilter
+001385f8,_ZN10nCollision16cScrCommonFilterC1Ev,src/engine/cScrCommonFilter
+00138620,_ZN10nCollision16cScrCommonFilterD0Ev,src/engine/cScrCommonFilter
 001ca8a0,_ZN11cRemoteCallC1Ev,src/engine/cRemoteCall
 001fa2a8,_ZN12uOrthoCameraD0Ev,src/engine/uOrthoCamera
 0020cedc,_ZNK13uCnsTinyChain10cChainNode6getLenEv,src/engine/uCnsTinyChain
@@ -180,6 +185,8 @@ address,name,unit
 006965ac,_ZN9cAIObjectD1Ev,src/engine/cAIObject
 006979d8,_ZN9cResourceD0Ev,src/engine/cResource
 00697a00,_ZN9cResourceD1Ev,src/engine/cResource
+006b6994,_ZNK10nCollision16cScrCommonFilter3Dti11newInstanceEv,src/engine/cScrCommonFilter
+006b69f0,_ZNK10nCollision16cScrCommonFilter6getDTIEv,src/engine/cScrCommonFilter
 006b7848,_ZNK10rGrassWind9cParamSet3Dti11newInstanceEv,src/engine/rGrassWind
 006c0e14,_ZNK12uCuboidLight3Dti11newInstanceEv,src/engine/uLight
 006c20a4,_ZNK13cParticleNode3Dti11newInstanceEv,src/engine/cParticleManager

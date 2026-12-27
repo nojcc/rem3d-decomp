@@ -4,6 +4,13 @@ vaddr,name,mangled
 0012dd2c,MtProperty::MtProperty,_ZN10MtPropertyC1EP8MtObjectPKcNS_4TypeEt
 0012dea4,MtProperty::MtProperty,_ZN10MtPropertyC1EP8MtObjectPKcPftj
 0012f75c,cGUIObject::setVisible,_ZN10cGUIObject10setVisibleEb
+00138324,nCollision::cScrCommonFilter::FUN_00138324,_ZN10nCollision16cScrCommonFilter12FUN_00138324Ej
+0013833c,nCollision::cScrCommonFilter::vf10,_ZN10nCollision16cScrCommonFilter4vf10EP14MtPropertyList
+00138498,nCollision::cScrCommonFilter::FUN_00138498,_ZN10nCollision16cScrCommonFilter12FUN_00138498Ej
+001384d0,nCollision::cScrCommonFilter::FUN_001384d0,_ZN10nCollision16cScrCommonFilter12FUN_001384d0EP14MtPropertyListP8MtObjectPKcS6_S6_
+001385f4,nCollision::cScrCommonFilter::Dti::~Dti,_ZN10nCollision16cScrCommonFilter3DtiD1Ev
+001385f8,nCollision::cScrCommonFilter::cScrCommonFilter,_ZN10nCollision16cScrCommonFilterC1Ev
+00138620,nCollision::cScrCommonFilter::~cScrCommonFilter,_ZN10nCollision16cScrCommonFilterD0Ev
 0014bdf4,rGrassWind::cParamSet::cParamSet,_ZN10rGrassWind9cParamSetC1Ej
 00189d38,uGrassWindDirection::Unk7F8::Unk7F8,_ZN19uGrassWindDirection6Unk7F8C1Ev
 00189f88,uGrassWind::uGrassWind,_ZN10uGrassWindC1Ejfff
@@ -130,6 +137,10 @@ vaddr,name,mangled
 00697994,cResource::cResource,_ZN9cResourceC1Ev
 006979d8,cResource::~cResource,_ZN9cResourceD0Ev
 00697a00,cResource::~cResource,_ZN9cResourceD2Ev
+006b6984,nCollision::cScrCommonFilter::getScrGroup,_ZNK10nCollision16cScrCommonFilter11getScrGroupEv
+006b698c,nCollision::cScrCommonFilter::FUN_006b698c,_ZNK10nCollision16cScrCommonFilter12FUN_006b698cEv
+006b6994,nCollision::cScrCommonFilter::Dti::newInstance,_ZNK10nCollision16cScrCommonFilter3Dti11newInstanceEv
+006b69f0,nCollision::cScrCommonFilter::getDTI,_ZNK10nCollision16cScrCommonFilter6getDTIEv
 006b7848,rGrassWind::cParamSet::Dti::newInstance,_ZNK10rGrassWind9cParamSet3Dti11newInstanceEv
 006c0e14,uCuboidLight::Dti::newInstance,_ZNK12uCuboidLight3Dti11newInstanceEv
 006c20a4,cParticleNode::Dti::newInstance,_ZNK13cParticleNode3Dti11newInstanceEv

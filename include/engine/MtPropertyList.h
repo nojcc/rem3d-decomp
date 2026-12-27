@@ -13,6 +13,7 @@ class MtProperty {
         TYPE_ARRAY = 0x01,
         TYPE_CLASS_PTR = 0x02,
         TYPE_BOOL = 0x03,
+        TYPE_U8 = 0x04,
         TYPE_U32 = 0x06,
         TYPE_S32 = 0x0a,
         TYPE_F32 = 0x0c,
