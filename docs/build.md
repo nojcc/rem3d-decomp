@@ -115,6 +115,10 @@ python3 tools/checks/matched_kept.py --write   # after matching new functions
 python3 tools/words_off.py build/us/obj/src/....o <symbol>   # how far a function is from the original
 ```
 
+A row of `symbols/functions.csv` whose mangled name is wrong places nothing, so after the build the rows are compared
+with the objects (`tools/checks/symbol_names.py`): a row for a compiled function, or for a member of a compiled class,
+must give a name that some compiled file defines or refers to.
+
 The build passes only if each placed function has the original's size and bytes, each piece of data its bytes, and
 the whole image the hash in `config/versions.json`. The tests build a made-up program as their "original", so they
 need the compiler but nothing from the game.

@@ -107,10 +107,15 @@ def compile_cmd(args, *extra):
 
 
 def build(args):
-    """compile.py, then the matched list against the build and against the one committed at HEAD."""
+    """compile.py, then the table's names against the objects, and the matched list against the build and against the
+    one committed at HEAD."""
+    names = [sys.executable, "tools/checks/symbol_names.py"]
     if not have_game():
-        return "objects only (no orig/us/code.bin): " + run(*compile_cmd(args, "--objects"))
+        result = run(*compile_cmd(args, "--objects"))
+        run(*names)
+        return "objects only (no orig/us/code.bin): " + result
     result = run(*compile_cmd(args))
+    run(*names)
     kept = [sys.executable, "tools/checks/matched_kept.py"]
     head = subprocess.run(["git", "show", "HEAD:config/us/matched.csv"], cwd=ROOT, capture_output=True, text=True)
     if head.returncode == 0:

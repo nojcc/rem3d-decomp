@@ -12,6 +12,7 @@ import layout
 import matched_kept
 import pytest
 import registrations
+import symbol_names
 import symbol_tables
 import vtables
 import words_off
@@ -344,3 +345,33 @@ def test_copies_refer_to_one_object_by_its_name_or_its_section():
         assert by_section(offset)[1] == [(0, R_ARM_ABS32, (".bss", offset))]
         assert by_section(offset, address=0x1000)[1] == [(0, R_ARM_ABS32, ("address", 0x1000 + offset))]
     assert by_section(0, strings=True)[1] == [(0, R_ARM_ABS32, ("string", b"text\0"))]
+
+
+@pytest.mark.parametrize(
+    "symbol,name",
+    [
+        ("_ZN5mercs5cUnit7getNameEv", "mercs::cUnit::getName"),
+        ("_ZNK3app5cUnit3Dti11newInstanceEv", "app::cUnit::Dti::newInstance"),
+        ("_ZN5cUnitC1Ev", "cUnit::cUnit"),
+        ("_ZN5cUnitD0Ev", "cUnit::~cUnit"),
+        ("_Z12FUN_00100000v", "FUN_00100000"),
+        ("_ZN5cUnitaSERKS_", None),
+        ("memcpy", None),
+    ],
+)
+def test_qualified_names(symbol, name):
+    assert symbol_names.qualified(symbol) == name
+
+
+def test_symbol_names():
+    defined, referred = {"_ZN1a1C3setEf", "_ZN1a4freeEv"}, {"_ZN1a1C5otherEv"}
+    agreeing = [("1", "a::C::set", "_ZN1a1C3setEf"), ("2", "a::C::other", "_ZN1a1C5otherEv")]
+    elsewhere = [("3", "a::D::set", "_ZN1a1D3setEf"), ("4", "a::unwritten", "_ZN1a9unwrittenEv"), ("5", "a::C::x", "")]
+    assert symbol_names.problems(agreeing + elsewhere, defined, referred, {"a"}) == []
+    for row in (
+        ("6", "a::C::set", "_ZN1a1C3setEj"),  # another signature
+        ("7", "a::C::set", "_ZN2a1C3setEf"),  # a wrong length
+        ("8", "a::C::get", "_ZN1a1C3getEv"),  # no such member
+    ):
+        found = symbol_names.problems([row], defined, referred, {"a"})
+        assert len(found) == 1 and row[2] in found[0]

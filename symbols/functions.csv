@@ -1456,7 +1456,7 @@ vaddr,name,mangled
 0071f58c,cGUIObj2D::getRotationY,_ZNK9cGUIObj2D12getRotationYEv
 0071f5a0,cGUIObj2D::getRotationZ,_ZNK9cGUIObj2D12getRotationZEv
 0071f5b4,cGUIObj2D::getControlPoint,_ZNK9cGUIObj2D15getControlPointEv
-0071f5c0,cGUIObj2D::FUN_0071f5c0,_ZNK9cGUIObj2D12FUN_0071f5c0PfPKf
+0071f5c0,cGUIObj2D::FUN_0071f5c0,_ZNK9cGUIObj2D12FUN_0071f5c0EPfPKf
 0071f914,cGUIObj2D::Dti::newInstance,_ZNK9cGUIObj2D3Dti11newInstanceEv
 0071f91c,cGUIObj2D::getDTI,_ZNK9cGUIObj2D6getDTIEv
 0072223c,__aeabi_vec_delete,__aeabi_vec_delete
