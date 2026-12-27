@@ -41,6 +41,7 @@ vaddr,name,unit
 0075df18,__sti___17_cParticleNode_cpp,src/engine/cParticleNode
 0075faac,__sti___17_uCameraManage_cpp,src/game/uCameraManage
 0075fb90,__sti___17_uCameraManage_cpp,src/demo/uCameraManage
+00763cd4,__sti___18_cPrimTexHandle_cpp,src/engine/cPrimTexHandle
 00767798,__sti___19_cCharaStateBase_cpp,src/game/cCharaStateBase
 00767834,__sti___19_cCharaStateBase_cpp,src/demo/cCharaStateBase
 007679c4,__sti___19_cEventCollision_cpp,src/game/cEventCollision
@@ -174,6 +175,7 @@ vaddr,name,unit
 0085b0f0,_ZTV14MtPropertyList,
 0085b110,_ZTV14cAIPacketQueue,
 0085b160,_ZTV14cAITaskJobPrim,
+0085b2c4,_ZTV14cPrimTexHandle,
 0085b984,_ZTV15MtHeapAllocator,
 0085bab4,_ZTV15cGUIInstMessage,
 0085bc0c,_ZTV15cPrimTagManager,
@@ -231,6 +233,7 @@ vaddr,name,unit
 00861370,_ZTVN13uGUIScheduler3DtiE,
 00861384,_ZTVN13uGUISubtitles3DtiE,
 00861398,_ZTVN13uGUISubtitles9Subtitles3DtiE,
+00861558,_ZTVN14cPrimTexHandle3DtiE,
 00861c94,_ZTVN15MtCollisionUtil6MtListE,
 00861d50,_ZTVN15MtHeapAllocator3DtiE,
 00861d8c,_ZTVN15cGUIInstMessage3DtiE,
@@ -622,6 +625,7 @@ vaddr,name,unit
 0090e7a4,_ZN10cGUIVarInt3DTIE,
 0090e7c8,_ZN12cGUIVarFloat3DTIE,
 0090e7ec,_ZN11cPrimBuffer3DTIE,
+0090e810,_ZN14cPrimTexHandle3DTIE,
 0090e834,_ZN11cRemoteCall3DTIE,
 0090e87c,_ZN9cResource3DTIE,
 0090e8c4,_ZN7cSystem3DTIE,
