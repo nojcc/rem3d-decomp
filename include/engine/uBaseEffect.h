@@ -70,6 +70,7 @@ class uBaseEffect : public uCoord {
     void setDir(const MtVector3& dir);
     void setOfs(const MtVector3& ofs);
     void setTimer(u32 timer);
+    void FUN_001d3424(); // arguments not known; ends the effect
     bool FUN_001d3dbc(); // ends the effect the way mEndType says
     void setKillNo(u32 no);
 

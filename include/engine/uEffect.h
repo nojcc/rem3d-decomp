@@ -20,8 +20,9 @@ class uEffect : public uBaseEffect {
         virtual void vf1C(); // arguments not known
         virtual void vf20(); // arguments not known
         virtual void vf24(); // arguments not known
-        virtual void vf28(); // arguments not known
+        virtual void vf28();
         virtual void vf2C(u32 value);
+        virtual void vf30();
 
         u32 unk04;
         Unk1F0* mpNext;
@@ -33,7 +34,33 @@ class uEffect : public uBaseEffect {
     // One for each joint, probably. The name is ours.
     struct Unk1F4 {
         ~Unk1F4();
-        char unk00[0x130];
+
+        struct Unk104 {
+            u32 unk00;
+            u32 unk04;
+        };
+
+        void setUnkD0(const MtVector3& value) {
+            unkD0 = value;
+        }
+
+        char unk00[0xd0];
+        MtVector3 unkD0;
+        char unkE0[0x24];
+        Unk104* unk104;
+        u32 unk108;
+        u32 unk10C_0 : 1;
+        u32 unk10C_1 : 1;
+        u32 unk10C_2 : 2;
+        u32 unk10C_4 : 3;
+        u32 unk10C_7 : 25;
+        u32 unk110_0 : 4;
+        u32 unk110_4 : 3;
+        u32 unk110_7 : 1;
+        u32 unk110_8 : 8;
+        u32 unk110_16 : 16;
+        u32 unk114;
+        char unk118[0x18];
     };
 
     uEffect();
@@ -53,10 +80,10 @@ class uEffect : public uBaseEffect {
     virtual void vf78(); // probably starts it again
     virtual void vf68(); // probably lets the effect finish
     virtual uEffect* vf84();
-    virtual void vf88(); // arguments not known
+    virtual bool vf88(); // arguments not known
     virtual void vf8C(); // arguments not known
     virtual bool vf90();
-    virtual void vf94(); // arguments not known
+    virtual bool vf94(u32 no);
     virtual void vf98();
     virtual void vf9C();       // arguments not known
     virtual void vfA0();       // arguments not known
@@ -84,10 +111,12 @@ class uEffect : public uBaseEffect {
 
     // These two store what the effect is set up with and then call setEffectList.
     void FUN_006647c4(rEffectList* list, u32 group, u32 material);
-    void FUN_006647ec(rEffectList* list, u32 group, u32 material, cUnit* a, s32 b, f32 c);
+    void FUN_006647ec(rEffectList* list, u32 group, u32 material, uEffect* a, s32 b, f32 c);
     void FUN_0066418c(bool on, u32 no); // the setter of "Group"
     void FUN_00664ce8(bool on, u32 no); // the setter of "Material"
     void FUN_00665b04(bool mode);       // the setter of "ConstUpdateMode"
+    void FUN_00661d9c();                // reads the header of the effect list
+    void FUN_00665b1c();                // updates the mode bit of each joint
     void FUN_006641c8(bool value);      // arguments not known
     void setChainResetFlag(bool flag);
     void setChildLifeFrame(u32 frame);
@@ -140,7 +169,7 @@ class uEffect : public uBaseEffect {
     s32 unk1C4;
     u32 mGroupFlag;
     u32 mMaterialFlag;
-    cUnit* unk1D0;
+    uEffect* unk1D0;
     u32 unk1D4;
     u32 unk1D8 : 16;
     u32 mChildLoopFrame : 16;
@@ -158,7 +187,8 @@ class uEffect : public uBaseEffect {
     f32 unk1FC;
     f32 unk200;
     u32 unk204_0 : 4;
-    u32 unk204_4 : 28;
+    u32 unk204_4 : 12;
+    u32 unk204_16 : 16;
     s32 mDrawDepthBias;
     u16 unk20C;
     u16 unk20E;

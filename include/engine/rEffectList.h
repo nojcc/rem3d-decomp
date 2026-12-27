@@ -8,15 +8,41 @@ class rEffectList : public cResource {
     MT_CLASS(rEffectList)
 
     // The start of the file's data.
+    // One of the records at 0x6c; what it describes is not known.
+    struct Unk6C {
+        u32 unk00;
+        u32 unk04;
+        char unk08[0x30];
+    };
+
+    // The first words of the records that start the data.
+    struct Unk64 {
+        u32 unk00_0 : 8;
+        u32 unk00_8 : 24; // an offset into the data, or 0
+        char unk04[0xc];
+    };
+
+    struct Unk48 {
+        char unk00[0x48];
+        u32 unk48_0 : 8;
+        u32 unk48_8 : 4;
+        u32 unk48_12 : 4;
+        u32 unk48_16 : 16;
+    };
+
     struct Header {
         u32 unk00_0 : 1;
         u32 unk00_1 : 1;
-        u32 unk00_2 : 30;
+        u32 unk00_2 : 1;
+        u32 unk00_3 : 1;
+        u32 unk00_4 : 28;
         u32 mDrawView : 10;
         u32 unk04_10 : 6;
         u32 mBoundaryType : 4;
         u32 unk04_20 : 4;
         u32 unk04_24 : 8;
+        u32 unk08_0 : 16;
+        u32 unk08_16 : 16; // the offset of an Unk48 from the header, or 0
     };
 
     const Header* getHeader() const {
@@ -26,7 +52,11 @@ class rEffectList : public cResource {
 
     f32 mBaseFps; // probably
     u8* mpBuffer;
-    char unk68[0x24];
+    u32 unk68;
+    Unk6C* unk6C;
+    char unk70[0xc];
+    u32 unk7C;
+    char unk80[0xc];
     u32 mDataOffset;
 };
 

@@ -2,6 +2,7 @@
 
 #include "engine/rEffectList.h"
 #include "engine/sEffect.h"
+#include "engine/uModel.h"
 
 MtObject* uEffect::MyDTI::newInstance() const {
     return new uEffect;
@@ -44,7 +45,7 @@ uEffect::uEffect() {
     unk20E = 0;
 }
 
-uEffect::~uEffect() {
+void uEffect::vf8C() {
     if (unk1F0) {
         Unk1F0* p = unk1F0;
         do {
@@ -66,6 +67,10 @@ uEffect::~uEffect() {
     unk1C0 = 0;
     unk118_24 = 0;
     mKillNo = 0;
+}
+
+uEffect::~uEffect() {
+    vf8C();
 }
 
 uEffect* uEffect::vf84() {
@@ -139,7 +144,7 @@ void uEffect::FUN_006647c4(rEffectList* list, u32 group, u32 material) {
     setEffectList(list);
 }
 
-void uEffect::FUN_006647ec(rEffectList* list, u32 group, u32 material, cUnit* a, s32 b, f32 c) {
+void uEffect::FUN_006647ec(rEffectList* list, u32 group, u32 material, uEffect* a, s32 b, f32 c) {
     mGroupFlag = group;
     mMaterialFlag = material;
     unk1D0 = a;
@@ -400,4 +405,182 @@ u32 uEffect::vfC0() const {
 
 bool uEffect::vfCC() const {
     return false;
+}
+
+#ifdef NON_MATCHING
+// Not matching: the image calls FUN_00661d9c, which the compiler here inlines.
+void uEffect::setEffectList(rEffectList* list) {
+    vf8C();
+    mFlag &= ~0x4000;
+    uBaseEffect::setEffectList(list);
+    FUN_00661d9c();
+    if (!(mFlag & 4)) {
+        vf88();
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+// Not matching: the exclusion trait is loaded before the record of the list, in other registers (13 words).
+bool uEffect::vf94(u32 no) {
+    const rEffectList::Unk6C& record = mpEffectList->unk6C[no];
+    if ((sEffect::mpInstance->mExclusionTrait | mExclusionTrait) & record.unk04) {
+        return false;
+    }
+    u8* buffer = mpEffectList->mpBuffer;
+    const rEffectList::Unk64& entry = reinterpret_cast<const rEffectList::Unk64*>(buffer)[no];
+    const u32* flags = entry.unk00_8 ? reinterpret_cast<const u32*>(buffer + entry.unk00_8) : 0;
+    if (flags && (mGroupFlag & flags[0]) && (mMaterialFlag & flags[1])) {
+        return true;
+    }
+    return false;
+}
+#endif
+
+void uEffect::vf98() {
+    unk1F4->unkD0 = DAT_008edab0;
+    unk1F0->vf30();
+}
+
+void uEffect::vf9C() {
+    for (u32 i = 0; i < mJointNum; i++) {
+        unk1F4[i].setUnkD0(DAT_008edab0);
+    }
+    for (Unk1F0* p = unk1F0; p; p = p->mpNext) {
+        p->vf30();
+    }
+}
+
+#ifdef NON_MATCHING
+// Not matching: the image calls FUN_00661d9c, which the compiler here inlines.
+void uEffect::vf6C() {
+    for (u32 i = 0; i < mJointNum; i++) {
+        Unk1F4& joint = unk1F4[i];
+        joint.unk10C_0 = 1;
+        joint.unk110_0 = 0;
+        joint.unk114 = joint.unk110_16;
+    }
+    mJointMoveNum = mJointNum;
+    for (Unk1F0* p = unk1F0; p; p = p->mpNext) {
+        p->vf28();
+    }
+    mGeneratorMoveNum = mGeneratorNum;
+    FUN_00661d9c();
+    vf78();
+}
+#endif
+
+void uEffect::vf40(uCoord* parent, s32 no) {
+    vf50(parent);
+    mParentNo = no;
+}
+
+void uEffect::vf50(uCoord* parent) {
+    if (parent) {
+        mpParent = parent;
+        bool model = parent->getDTI()->isKindOf(uModel::DTI);
+        if (model) {
+            unk118_26 = 1;
+        } else {
+            unk118_26 = 0;
+        }
+    } else {
+        mpParent = 0;
+        unk118_26 = 0;
+    }
+    FUN_00665b1c();
+    unk118_25 = 0;
+}
+
+void uEffect::vf20() {
+    if (!unk118_24) {
+        if (!vf90()) {
+            FUN_001d3424();
+            return;
+        }
+        if (!mpEffectList) {
+            return;
+        }
+        if (!vf88()) {
+            FUN_001d3424();
+            return;
+        }
+    }
+    if (mKillNo) {
+        u32 no = mKillNo;
+        if (sEffect::mpInstance->mKillNoMin <= no && no <= sEffect::mpInstance->mKillNoMax) {
+            FUN_001d3424();
+        }
+    }
+}
+
+void uEffect::vf28() {
+    if (!unk118_24 && !vf90()) {
+        FUN_001d3424();
+        return;
+    }
+    if (mFlag & 0x80000) {
+        unk1D8 = 0;
+    } else if (unk1D0) {
+        if (unk1D0->getBeFlag() != 2 && unk1D0->getBeFlag() != 1) {
+            vf3C();
+        } else if (unk1D0->unk1D4 == unk1D4 && unk1D0->mGeneratorNum) {
+            unk1D0->unk1D8++;
+        } else {
+            vf3C();
+        }
+    }
+}
+
+void uEffect::FUN_00665b04(bool mode) {
+    if (mode) {
+        mFlag |= 0x40000;
+    } else {
+        mFlag &= ~0x40000;
+    }
+    FUN_00665b1c();
+}
+
+#ifdef NON_MATCHING
+// Not matching: the branch that sets the bit is laid out inside the loop and not after it (12 words).
+void uEffect::FUN_00665b1c() {
+    if (mJointNum) {
+        if (mFlag & 0x40000) {
+            for (u32 i = 0; i < mJointNum; i++) {
+                Unk1F4& joint = unk1F4[i];
+                joint.unk110_7 = 1;
+            }
+        } else {
+            for (u32 i = 0; i < mJointNum; i++) {
+                Unk1F4& joint = unk1F4[i];
+                if (!joint.unk10C_1 && !joint.unk10C_4 && (!(joint.unk104->unk04 & 8) || (!mpParent && !unk1D0))) {
+                    joint.unk110_7 = 0;
+                } else {
+                    joint.unk110_7 = 1;
+                }
+            }
+        }
+    }
+}
+#endif
+
+void uEffect::FUN_00661d9c() {
+    mFlag |= 0x8000;
+    unk204_0 = 0;
+    if (mpEffectList) {
+        const rEffectList::Header* header = mpEffectList->getHeader();
+        if (header) {
+            if (header->unk00_3) {
+                mFlag |= 0x4000;
+            }
+            const rEffectList::Unk48* data = header->unk08_16
+                                                 ? reinterpret_cast<const rEffectList::Unk48*>(
+                                                       reinterpret_cast<const u8*>(header) + header->unk08_16)
+                                                 : 0;
+            if (data && mpEffectList->unk7C) {
+                unk204_0 = data->unk48_8;
+                unk204_16 = data->unk48_16;
+            }
+        }
+    }
 }
