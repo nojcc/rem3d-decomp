@@ -134,6 +134,13 @@ vaddr,name,mangled
 001c8e5c,cAITreeBase::Node::~Node,_ZN11cAITreeBase4NodeD1Ev
 001c8f00,cBlendState::cBlendState,_ZN11cBlendStateC1Ev
 001c8f30,cBlendState::~cBlendState,_ZN11cBlendStateD0Ev
+001ca380,cPrimBuffer::FUN_001ca380,_ZN11cPrimBuffer12FUN_001ca380Ev
+001ca39c,cPrimBuffer::vf10,_ZN11cPrimBuffer4vf10EP14MtPropertyList
+001ca3a0,cPrimBuffer::FUN_001ca3a0,_ZN11cPrimBuffer12FUN_001ca3a0Ej
+001ca4f8,cPrimBuffer::Dti::~Dti,_ZN11cPrimBuffer3DtiD1Ev
+001ca4fc,cPrimBuffer::cPrimBuffer,_ZN11cPrimBufferC1Ev
+001ca524,cPrimBuffer::~cPrimBuffer,_ZN11cPrimBufferD0Ev
+001ca54c,cPrimBuffer::operator new,_ZN11cPrimBuffernwEjj
 001ca690,cRemoteCall::Dti::~Dti,_ZN11cRemoteCall3DtiD1Ev
 001ca8a0,cRemoteCall::cRemoteCall,_ZN11cRemoteCallC1Ev
 001cdca4,rCameraList::Dti::~Dti,_ZN11rCameraList3DtiD1Ev
@@ -1515,6 +1522,8 @@ vaddr,name,mangled
 006bd39c,MtNetObject::vf18,_ZNK11MtNetObject4vf18Ev
 006bd4b8,cAITreeBase::Node::Dti::newInstance,_ZNK11cAITreeBase4Node3Dti11newInstanceEv
 006bd5e0,cBlendState::getDTI,_ZNK11cBlendState6getDTIEv
+006bd8ac,cPrimBuffer::Dti::newInstance,_ZNK11cPrimBuffer3Dti11newInstanceEv
+006bd908,cPrimBuffer::getDTI,_ZNK11cPrimBuffer6getDTIEv
 006bdd30,rCameraList::Dti::newInstance,_ZNK11rCameraList3Dti11newInstanceEv
 006bdd88,rCameraList::getDTI,_ZNK11rCameraList6getDTIEv
 006bdd94,rCameraList::getExt,_ZNK11rCameraList6getExtEv

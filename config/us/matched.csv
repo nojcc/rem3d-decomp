@@ -89,6 +89,13 @@ address,name,unit
 001c7524,_ZN11MtNetObjectD1Ev,src/engine/MtNetObject
 001c8c24,_ZN11cAIQuadTreeD0Ev,src/engine/cAIPacket
 001c8f30,_ZN11cBlendStateD0Ev,src/engine/cBlendState
+001ca380,_ZN11cPrimBuffer12FUN_001ca380Ev,src/engine/cPrimBuffer
+001ca39c,_ZN11cPrimBuffer4vf10EP14MtPropertyList,src/engine/cPrimBuffer
+001ca3a0,_ZN11cPrimBuffer12FUN_001ca3a0Ej,src/engine/cPrimBuffer
+001ca4f8,_ZN11cPrimBuffer3DtiD1Ev,src/engine/cPrimBuffer
+001ca4fc,_ZN11cPrimBufferC1Ev,src/engine/cPrimBuffer
+001ca524,_ZN11cPrimBufferD0Ev,src/engine/cPrimBuffer
+001ca54c,_ZN11cPrimBuffernwEjj,src/engine/cPrimBuffer
 001ca690,_ZN11cRemoteCall3DtiD1Ev,src/engine/cRemoteCall
 001ca8a0,_ZN11cRemoteCallC1Ev,src/engine/cRemoteCall
 001cdca4,_ZN11rCameraList3DtiD1Ev,src/engine/rCameraList
@@ -1270,6 +1277,8 @@ address,name,unit
 006bd39c,_ZNK11MtNetObject4vf18Ev,src/engine/MtNetObject
 006bd4b8,_ZNK11cAITreeBase4Node3Dti11newInstanceEv,src/engine/cAIPacket
 006bd5e0,_ZNK11cBlendState6getDTIEv,src/engine/cBlendState
+006bd8ac,_ZNK11cPrimBuffer3Dti11newInstanceEv,src/engine/cPrimBuffer
+006bd908,_ZNK11cPrimBuffer6getDTIEv,src/engine/cPrimBuffer
 006bdd30,_ZNK11rCameraList3Dti11newInstanceEv,src/engine/rCameraList
 006bdd88,_ZNK11rCameraList6getDTIEv,src/engine/rCameraList
 006bdd94,_ZNK11rCameraList6getExtEv,src/engine/rCameraList
@@ -1825,6 +1834,7 @@ address,name,unit
 0074b6d8,__sti___15_cCameraBase_cpp,src/demo/cCameraBase
 0074b870,__sti___15_cFreeCamera_cpp,src/game/cFreeCamera
 0074b8e0,__sti___15_cFreeCamera_cpp,src/demo/cFreeCamera
+0074c2f0,__sti___15_cPrimBuffer_cpp,src/engine/cPrimBuffer
 0074c35c,__sti___15_cRemoteCall_cpp,src/engine/cRemoteCall
 0074c518,__sti___15_nDrawBuffer_cpp,src/engine/nDrawBuffer
 0074cf1c,__sti___15_rEnemyParam_cpp,src/game/rEnemyParam
