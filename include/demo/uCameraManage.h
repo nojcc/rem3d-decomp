@@ -12,6 +12,9 @@ class cCameraBase;
 class uCameraManage : public uCamera {
     MT_CLASS(uCameraManage)
 
+    virtual void vf20();
+    virtual void vf48();
+
     // Sets or clears a bit of mFlag.
     void FUN_0043de28(u32 no, bool on);
     // These two have no address: the names are ours.
@@ -32,7 +35,9 @@ class uCameraManage : public uCamera {
     s32 mCameraIdx;
     char unk130[4];
     MtArray mCamera;
-    char unk148[0x44];
+    char unk148[0xc];
+    s32 unk154;
+    char unk158[0x34];
     u32 mFlag[1];
     char unk190[0x30];
 };

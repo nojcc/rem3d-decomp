@@ -288,6 +288,7 @@ vaddr,name,mangled
 003efc08,app::cNeckControl::~cNeckControl,_ZN3app12cNeckControlD1Ev
 003f3a68,app::cCharaStateBase::Dti::~Dti,_ZN3app15cCharaStateBase3DtiD1Ev
 003f3a98,app::cZombieBaseStateBase::cZombieBaseStateBase,_ZN3app20cZombieBaseStateBaseC1Ehj
+00418ca0,app::Unk00418ca0::FUN_00418ca0,_ZN3app11Unk00418ca012FUN_00418ca0Ev
 0042a5a0,app::rLodParam::vf10,_ZN3app9rLodParam4vf10EP14MtPropertyList
 0042a810,app::rLodParam::cParam::vf10,_ZN3app9rLodParam6cParam4vf10EP14MtPropertyList
 0042aa90,app::rLodParam::cParam::~cParam,_ZN3app9rLodParam6cParamD0Ev
@@ -342,6 +343,9 @@ vaddr,name,mangled
 00438b78,app::rCameraBase::cInterp::Dti::~Dti,_ZN3app11rCameraBase7cInterp3DtiD1Ev
 00438b7c,app::rCameraBase::cInterp::cInterp,_ZN3app11rCameraBase7cInterpC2Ev
 00438be4,app::rCameraBase::cInterp::~cInterp,_ZN3app11rCameraBase7cInterpD0Ev
+0043d114,app::uCameraManage::vf48,_ZN3app13uCameraManage4vf48Ev
+0043d844,app::uCameraManage::vf20,_ZN3app13uCameraManage4vf20Ev
+0043d90c,app::uCameraManage::Dti::~Dti,_ZN3app13uCameraManage3DtiD1Ev
 004402dc,app::cCameraControlInfo::vf10,_ZN3app18cCameraControlInfo4vf10EP14MtPropertyList
 004405d8,app::cCameraControlInfo::Dti::~Dti,_ZN3app18cCameraControlInfo3DtiD1Ev
 004405dc,app::cCameraControlInfo::cCameraControlInfo,_ZN3app18cCameraControlInfoC1ERKS0_
@@ -545,6 +549,7 @@ vaddr,name,mangled
 0050c924,mercs::cCharaStateBase::Dti::~Dti,_ZN5mercs15cCharaStateBase3DtiD1Ev
 0050c954,mercs::cMajiniStateBase::cMajiniStateBase,_ZN5mercs16cMajiniStateBaseC1Ehj
 0054d580,mercs::cMerceBuiKichwaStateAtkCatch::~cMerceBuiKichwaStateAtkCatch,_ZN5mercs28cMerceBuiKichwaStateAtkCatchD0Ev
+005861c4,mercs::Unk005861c4::FUN_005861c4,_ZN5mercs11Unk005861c412FUN_005861c4Ev
 005a775c,mercs::rLodParam::vf10,_ZN5mercs9rLodParam4vf10EP14MtPropertyList
 005a79cc,mercs::rLodParam::cParam::vf10,_ZN5mercs9rLodParam6cParam4vf10EP14MtPropertyList
 005a7c4c,mercs::rLodParam::cParam::~cParam,_ZN5mercs9rLodParam6cParamD0Ev
@@ -600,6 +605,9 @@ vaddr,name,mangled
 005b9680,mercs::rCameraBase::cInterp::Dti::~Dti,_ZN5mercs11rCameraBase7cInterp3DtiD1Ev
 005b9684,mercs::rCameraBase::cInterp::cInterp,_ZN5mercs11rCameraBase7cInterpC2Ev
 005b96ec,mercs::rCameraBase::cInterp::~cInterp,_ZN5mercs11rCameraBase7cInterpD0Ev
+005bddc4,mercs::uCameraManage::vf48,_ZN5mercs13uCameraManage4vf48Ev
+005be3c0,mercs::uCameraManage::vf20,_ZN5mercs13uCameraManage4vf20Ev
+005be488,mercs::uCameraManage::Dti::~Dti,_ZN5mercs13uCameraManage3DtiD1Ev
 005c1298,mercs::cCameraControlInfo::vf10,_ZN5mercs18cCameraControlInfo4vf10EP14MtPropertyList
 005c1594,mercs::cCameraControlInfo::Dti::~Dti,_ZN5mercs18cCameraControlInfo3DtiD1Ev
 005c1598,mercs::cCameraControlInfo::cCameraControlInfo,_ZN5mercs18cCameraControlInfoC1ERKS0_
@@ -766,6 +774,7 @@ vaddr,name,mangled
 00644474,uModel::Motion::~Motion,_ZN6uModel6MotionD1Ev
 0064ef74,cSystem::Dti::~Dti,_ZN7cSystem3DtiD1Ev
 0065fd78,uCamera::vf10,_ZN7uCamera4vf10EP14MtPropertyList
+00660db0,uCamera::vf20,_ZN7uCamera4vf20Ev
 006616e8,uCamera::Dti::~Dti,_ZN7uCamera3DtiD1Ev
 006616ec,uCamera::uCamera,_ZN7uCameraC1Ev
 00668650,uFilter::vf10,_ZN7uFilter4vf10EP14MtPropertyList
@@ -1206,6 +1215,7 @@ vaddr,name,mangled
 00724118,__hardfp_powf,__hardfp_powf
 00724a3c,__hardfp_tanf,__hardfp_tanf
 00724be4,__aeabi_atexit,
+0072500c,__cxa_guard_release,__cxa_guard_release
 00725954,floorf,__hardfp_floorf
 00737d48,__sti___10_rModel_cpp,__sti___10_rModel_cpp
 0073e30c,__sti___12_MtObject_cpp,__sti___12_MtObject_cpp
@@ -1318,6 +1328,7 @@ vaddr,name,mangled
 0080aa64,Unk00267658::FUN_0080aa64,_ZN11Unk0026765812FUN_0080aa64Ev
 0080cd2c,FUN_0080cd2c,_Z12FUN_0080cd2cjPiii
 0080d058,__aeabi_memcpy,
+0080dac4,__cxa_guard_acquire,__cxa_guard_acquire
 0080dc80,__aeabi_uldivmod,__aeabi_uldivmod
 0080df7c,__aeabi_memcpy4,__aeabi_memcpy4
 008be800,sPad::mpInstance,_ZN4sPad10mpInstanceE

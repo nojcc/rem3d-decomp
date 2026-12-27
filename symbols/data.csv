@@ -25,6 +25,8 @@ vaddr,name,unit
 00759fd0,__sti___16_uModelMotion_cpp,src/engine/uModelMotion
 0075a040,__sti___16_uOrthoCamera_cpp,src/engine/uOrthoCamera
 0075df18,__sti___17_cParticleNode_cpp,src/engine/cParticleNode
+0075faac,__sti___17_uCameraManage_cpp,src/game/uCameraManage
+0075fb90,__sti___17_uCameraManage_cpp,src/demo/uCameraManage
 00767798,__sti___19_cCharaStateBase_cpp,src/game/cCharaStateBase
 00767834,__sti___19_cCharaStateBase_cpp,src/demo/cCharaStateBase
 007679c4,__sti___19_cEventCollision_cpp,src/game/cEventCollision
@@ -185,6 +187,7 @@ vaddr,name,unit
 008762d4,_ZTVN3app11cFreeCameraE,
 00876474,_ZTVN3app11rCameraBase7cInterpE,
 00876550,_ZTVN3app12cScopeCameraE,
+008766d0,_ZTVN3app13uCameraManage3DtiE,
 008767b0,_ZTVN3app18cCameraControlInfo3DtiE,
 008767c4,_ZTVN3app18cCameraControlInfoE,
 00876b44,_ZTVN3app16rEffectParamList11EffectParamE,
@@ -244,6 +247,7 @@ vaddr,name,unit
 00896c38,_ZTVN5mercs11cFreeCamera3DtiE,
 00896c4c,_ZTVN5mercs11cFreeCameraE,
 00896e58,_ZTVN5mercs11rCameraBase7cInterpE,
+008970b4,_ZTVN5mercs13uCameraManage3DtiE,
 008971f8,_ZTVN5mercs18cCameraControlInfo3DtiE,
 0089720c,_ZTVN5mercs18cCameraControlInfoE,
 0089758c,_ZTVN5mercs16rEffectParamList11EffectParamE,
@@ -293,6 +297,7 @@ vaddr,name,unit
 0089c590,_ZTVN9cResource3DtiE,
 008a4bd2,DAT_008a4bd2,
 008ab6d0,DAT_008ab6d0,
+008aba60,.data,src/game/uCameraManage
 008aba70,.data,src/game/cCharaStateBase
 008abad8,.data,src/game/cNeckControl
 008b5968,.data,src/game/cEventCollision
@@ -308,6 +313,7 @@ vaddr,name,unit
 008be7f0,DAT_008be7f0,
 008bfd2c,DAT_008bfd2c,
 008bfe40,DAT_008bfe40,
+008cc148,.data,src/demo/uCameraManage
 008cc190,.data,src/demo/cNeckControl
 008cc248,.data,src/demo/cEventCollision
 008cc250,.data,src/demo/rEventCollision
@@ -315,7 +321,11 @@ vaddr,name,unit
 008cdcf0,.data,src/demo/cCharaStateBase
 008d5150,DAT_008d5150,
 008d5594,static_l_desc,src/zlib/1.2.3/trees
+008d56d0,_ZGVN11MtSingletonIN3app7sPlayerELj1EE10sInstancesE,
+008d56d4,_ZN11MtSingletonIN3app7sPlayerELj1EE10sInstancesE,
 008d5838,_ZN5mercs11Unk008d583810mpInstanceE,
+008d5894,_ZGVN11MtSingletonIN5mercs7sPlayerELj1EE10sInstancesE,
+008d5898,_ZN11MtSingletonIN5mercs7sPlayerELj1EE10sInstancesE,
 008d58d8,_ZN5mercs11Unk008d58d810mpInstanceE,
 008d5da0,_ZN5mercs11uActionIcon10cIconParam3DTIE,
 008d62b0,_ZN5mercs15cFlowManageArea3DTIE,
@@ -331,6 +341,7 @@ vaddr,name,unit
 008d7324,_ZN5mercs10cPcsCamera15cPcsCameraParam3DTIE,
 008d736c,_ZN5mercs11rCameraBase7cInterp3DTIE,
 008d74b0,_ZN5mercs10rTPSCamera8cElement3DTIE,
+008d74d4,_ZN5mercs13uCameraManage3DTIE,
 008d75ac,_ZN5mercs15cCharaStateBase3DTIE,
 008d76a8,_ZN5mercs12cNeckControl3DTIE,
 008d76d0,_ZN5mercs12cNeckControl12DAT_008d76d0E,
@@ -424,6 +435,7 @@ vaddr,name,unit
 009185b4,_ZN7uFilter3DTIE,
 0091de3c,_ZN3app12rAttackParam3DTIE,
 0091de60,_ZN3app12rAttackParam11AttackParam3DTIE,
+0091de84,_ZN3app13uCameraManage3DTIE,
 0091dfa8,_ZN3app12cNeckControl3DTIE,
 0091dfd0,_ZN3app12cNeckControl12DAT_0091dfd0E,
 0091dfe0,_ZN3app12cNeckControl15NeckControlInfo3DTIE,
