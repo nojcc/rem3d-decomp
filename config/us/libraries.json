@@ -22,6 +22,7 @@
       "--apcs=//interwork",
       "--split_sections",
       "--signed_chars",
+      "--no_rtti_data",
       "-O3",
       "-Otime",
       "--fpmode=fast"

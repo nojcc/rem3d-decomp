@@ -136,9 +136,7 @@ class Game:
         for folder in ("config/us", "symbols", "src/game", "include", "orig/us"):
             (root / folder).mkdir(parents=True)
         (root / "tools_cache").symlink_to((ROOT / "tools_cache").resolve())
-        config = json.loads((ROOT / "config" / "us" / "libraries.json").read_text())
-        config["default"]["flags"].append("--no_rtti_data")  # no type information beside the vtable
-        (root / "config" / "us" / "libraries.json").write_text(json.dumps(config))
+        shutil.copy(ROOT / "config" / "us" / "libraries.json", root / "config" / "us")
         (root / "include" / "types.h").write_text(HEADER)
         (root / "src" / "game" / "first.cpp").write_text(FIRST)
         (root / "src" / "game" / "second.cpp").write_text(SECOND)
