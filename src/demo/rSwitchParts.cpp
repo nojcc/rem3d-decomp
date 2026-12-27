@@ -1,5 +1,6 @@
 #include "demo/rSwitchParts.h"
 #include "demo/cSwitchParam.h"
+#include "engine/MtNew.h"
 #include "engine/MtPropertyList.h"
 #include "engine/Unk001de250.h"
 #include <string.h>
@@ -97,7 +98,7 @@ bool rSwitchParts::vf2C(MtStream& stream) {
         cSwitchParam* param = new cSwitchParam;
         reader.FUN_001ddd30(param->mSet.mBits, sizeof(param->mSet.mBits));
         u32 length = reader.vf0C();
-        char* str = new char[length + 1];
+        char* str = new ((Unk00722300())) char[length + 1];
         reader.FUN_001dd668(str, length + 1);
         param->mSet.mName = str;
         if (strcmp("Default", param->mSet.mName.c_str()) == 0 || strcmp("Sequence", param->mSet.mName.c_str()) == 0) {

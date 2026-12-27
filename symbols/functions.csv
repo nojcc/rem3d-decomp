@@ -3239,7 +3239,7 @@ vaddr,name,mangled
 00720a40,uEffect2D::FUN_00720a40,_ZNK9uEffect2D12FUN_00720a40Ev
 0072223c,__aeabi_vec_delete,__aeabi_vec_delete
 0072224c,operator delete[],_ZdaPv
-00722300,operator new[],_Znaj
+00722300,operator new[],_Znaj11Unk00722300
 00722c94,__hardfp_expf,__hardfp_expf
 00722ecc,fmodf,__hardfp_fmodf
 007232a8,__hardfp_log10f,__hardfp_log10f

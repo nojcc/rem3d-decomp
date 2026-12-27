@@ -1,5 +1,7 @@
 #include "demo/rItemParam.h"
 
+#include "engine/MtNew.h"
+
 #include <string.h>
 
 namespace app {
@@ -46,7 +48,8 @@ void rItemParam::ItemParam::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "\x83t\x83\x89\x83O", &mFlag, MtProperty::ATTR_READ_ONLY));
 }
 
-rItemParam::ItemParam::ItemParam() : mId(0x80040101), mType(1), mValueNum(1), mpValue(new f32[mValueNum]) {
+rItemParam::ItemParam::ItemParam()
+    : mId(0x80040101), mType(1), mValueNum(1), mpValue(new((Unk00722300())) f32[mValueNum]) {
     for (u32 i = 0; i < mValueNum; i++) {
         mpValue[i] = 0.0f;
     }

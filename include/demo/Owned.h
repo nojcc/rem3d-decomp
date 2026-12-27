@@ -1,6 +1,7 @@
 #ifndef DEMO_OWNED_H
 #define DEMO_OWNED_H
 
+#include "engine/MtNew.h"
 #include "types.h"
 
 namespace app {
@@ -26,7 +27,7 @@ template <class T> class OwnedPtr {
     }
     // Returns null when out of memory, so that new[] constructs nothing then.
     static void* operator new[](size_t size) throw() {
-        return ::operator new[](size);
+        return ::operator new[](size, Unk00722300());
     }
 
   private:
