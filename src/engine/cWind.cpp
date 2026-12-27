@@ -210,8 +210,8 @@ void cWind::vf10(MtPropertyList* list) {
                                   &cWind::setDirPitchAmpValue));
     list->FUN_002234b8(MtProperty("mDirPitchAmpRate", MtProperty::TYPE_F32, this, &cWind::getDirPitchAmpRate,
                                   &cWind::setDirPitchAmpRate));
-    list->FUN_002234b8(
-        MtProperty("mDirPitchParam", MtProperty::TYPE_RANGE, this, &cWind::getDirPitchParam, &cWind::setDirPitchParam));
+    list->FUN_002234b8(MtProperty("mDirPitchParam", MtProperty::TYPE_RANGEF, this, &cWind::getDirPitchParam,
+                                  &cWind::setDirPitchParam));
     list->FUN_002234b8(MtProperty("", MtProperty::TYPE_GROUP_END, this));
     list->FUN_002234b8(MtProperty("WindDirYaw", MtProperty::TYPE_GROUP, this, 4));
     list->FUN_002234b8(
@@ -223,7 +223,7 @@ void cWind::vf10(MtPropertyList* list) {
     list->FUN_002234b8(
         MtProperty("mDirYawAmpRate", MtProperty::TYPE_F32, this, &cWind::getDirYawAmpRate, &cWind::setDirYawAmpRate));
     list->FUN_002234b8(
-        MtProperty("mDirYawParam", MtProperty::TYPE_RANGE, this, &cWind::getDirYawParam, &cWind::setDirYawParam));
+        MtProperty("mDirYawParam", MtProperty::TYPE_RANGEF, this, &cWind::getDirYawParam, &cWind::setDirYawParam));
     list->FUN_002234b8(MtProperty("", MtProperty::TYPE_GROUP_END, this));
     list->FUN_002234b8(MtProperty("WindSpeed", MtProperty::TYPE_GROUP, this, 4));
     list->FUN_002234b8(
@@ -235,6 +235,6 @@ void cWind::vf10(MtPropertyList* list) {
     list->FUN_002234b8(
         MtProperty("mSpeedAmpRate", MtProperty::TYPE_F32, this, &cWind::getSpeedAmpRate, &cWind::setSpeedAmpRate));
     list->FUN_002234b8(
-        MtProperty("mSpeedParam", MtProperty::TYPE_RANGE, this, &cWind::getSpeedParam, &cWind::setSpeedParam));
+        MtProperty("mSpeedParam", MtProperty::TYPE_RANGEF, this, &cWind::getSpeedParam, &cWind::setSpeedParam));
     list->FUN_002234b8(MtProperty("", MtProperty::TYPE_GROUP_END, this));
 }

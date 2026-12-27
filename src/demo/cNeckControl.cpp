@@ -60,7 +60,7 @@ void cNeckControl::vf10(MtPropertyList* list) {
     // Active
     list->FUN_002234b8(MtProperty("\x83\x41\x83N\x83\x65\x83\x42\x83u", &mActive, this));
     // Neck control bones
-    list->FUN_002234b8(MtProperty("\x8e\xf1\x90\xa7\x8c\xe4 \x83{\x81[\x83\x93", MtProperty::TYPE_CLASS_PTR, this,
+    list->FUN_002234b8(MtProperty("\x8e\xf1\x90\xa7\x8c\xe4 \x83{\x81[\x83\x93", MtProperty::TYPE_CLASS_REF, this,
                                   &cNeckControl::FUN_006e4254, &cNeckControl::FUN_003ef9b8, &cNeckControl::FUN_006e41b4,
                                   &cNeckControl::FUN_003ed31c));
     // Total turn angle, up

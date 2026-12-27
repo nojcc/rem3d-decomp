@@ -138,7 +138,7 @@ void rCollisionAdjust::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty("count", &count, this, MtProperty::ATTR_READ_ONLY));
     list->FUN_002234b8(MtProperty("Mode", MtProperty::TYPE_U32, this, &rCollisionAdjust::FUN_00715bf8,
                                   &rCollisionAdjust::FUN_005efd9c));
-    list->FUN_002234b8(MtProperty("CollisionData", MtProperty::TYPE_CLASS_PTR, this, &rCollisionAdjust::FUN_005ef664,
+    list->FUN_002234b8(MtProperty("CollisionData", MtProperty::TYPE_CLASS_REF, this, &rCollisionAdjust::FUN_005ef664,
                                   &rCollisionAdjust::FUN_005ef67c, &rCollisionAdjust::FUN_005ef6b0,
                                   &rCollisionAdjust::FUN_005ef6b8));
 }

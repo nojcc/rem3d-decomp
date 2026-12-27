@@ -11,9 +11,10 @@ class MtArray;
 // One property of an object: either a member at mpData, or functions that read and write the value.
 class MtProperty {
   public:
+    // Named after the table of type names at 0x8be5e8, which these numbers index.
     enum Type {
-        TYPE_ARRAY = 0x01,
-        TYPE_CLASS_PTR = 0x02,
+        TYPE_CLASS = 0x01,
+        TYPE_CLASS_REF = 0x02,
         TYPE_BOOL = 0x03,
         TYPE_U8 = 0x04,
         TYPE_U16 = 0x05,
@@ -25,13 +26,13 @@ class MtProperty {
         TYPE_VECTOR3 = 0x14,
         TYPE_VECTOR4 = 0x15,
         TYPE_QUATERNION = 0x16,
-        TYPE_BUTTON = 0x18, // runs a function; a guess
-        TYPE_GROUP = 0x19,  // opens a group of properties; a guess
+        TYPE_EVENT = 0x18,
+        TYPE_GROUP = 0x19,
         TYPE_PAGE_BEGIN = 0x1a,
         TYPE_PAGE_END = 0x1b,
-        TYPE_GROUP_END = 0x1f, // a guess
+        TYPE_GROUP_END = 0x1f,
         TYPE_EASE_CURVE = 0x28,
-        TYPE_RANGE = 0x37 // a guess
+        TYPE_RANGEF = 0x37
     };
     enum Attr {
         ATTR_READ_ONLY = 0x01, // a guess
@@ -42,11 +43,11 @@ class MtProperty {
     typedef void (MtObject::*Func)();
 
     MtProperty(const char* name, MtArray* data, MtObject* owner, u16 attr = 0)
-        : mName(name), mType(TYPE_ARRAY), mAttr(attr), mpOwner(owner), mpData(data), mCount(0), mSet(0), mSetCount(0),
+        : mName(name), mType(TYPE_CLASS), mAttr(attr), mpOwner(owner), mpData(data), mCount(0), mSet(0), mSetCount(0),
           mIndex(0), mpNext(0), mpPrev(0) {
     }
     MtProperty(const char* name, void* data, MtObject* owner, u16 attr = 0)
-        : mName(name), mType(TYPE_CLASS_PTR), mAttr(attr), mpOwner(owner), mpData(data), mCount(0), mSet(0),
+        : mName(name), mType(TYPE_CLASS_REF), mAttr(attr), mpOwner(owner), mpData(data), mCount(0), mSet(0),
           mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
     }
     MtProperty(const char* name, bool* data, MtObject* owner, u16 attr = 0)
@@ -78,9 +79,9 @@ class MtProperty {
         : mName(name), mType(TYPE_QUATERNION), mAttr(attr), mpOwner(owner), mpData(data), mCount(0), mSet(0),
           mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
     }
-    // A function with no value.
+    // An event: a function to call, with no value.
     MtProperty(const char* name, Func func, MtObject* owner, u16 attr)
-        : mName(name), mType(TYPE_BUTTON), mAttr(attr), mpOwner(owner), mGet(func), mCount(0), mSet(0), mSetCount(0),
+        : mName(name), mType(TYPE_EVENT), mAttr(attr), mpOwner(owner), mGet(func), mCount(0), mSet(0), mSetCount(0),
           mIndex(0), mpNext(0), mpPrev(0) {
     }
     MtProperty(const char* name, MtEaseCurve* data, MtObject* owner, u16 attr = 0)
