@@ -45,6 +45,7 @@ address,name,unit
 00181918,_ZN10sVibration12PadVibrationD1Ev,src/engine/sVibration
 0018191c,_ZN10sVibration12FUN_0018191cEv,src/engine/sVibration
 00181924,_ZN10sVibration12FUN_00181924EP9cResource,src/engine/sVibration
+00181960,_ZN10sVibration4vf10EP14MtPropertyList,src/engine/sVibration
 00182350,_ZN10sVibration15CameraVibrationD1Ev,src/engine/sVibration
 00182354,_ZN10sVibration12FUN_00182354Ejj,src/engine/sVibration
 00182854,_ZN10sVibration3DtiD1Ev,src/engine/sVibration

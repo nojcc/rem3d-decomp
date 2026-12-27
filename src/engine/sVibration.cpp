@@ -39,9 +39,8 @@ sVibration::~sVibration() {
     mpVibration.release();
 }
 
-// Two words short: the constant table holds the function that does not set a count twice, the original once.
-#ifdef NON_MATCHING
 void sVibration::vf10(MtPropertyList* list) {
+    cSystem::vf10(list);
     list->FUN_002234b8(MtProperty(this, "System Parameter", MtProperty::TYPE_GROUP, 4));
     list->FUN_002234b8(MtProperty(this, "mpVibration", "resource",
                                   reinterpret_cast<MtProperty::GetResource>(&sVibration::FUN_0018191c),
@@ -74,7 +73,6 @@ void sVibration::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "Finish", static_cast<MtProperty::Func>(&sVibration::FUN_00182970),
                                   MtProperty::ATTR_GROUP | MtProperty::ATTR_BUTTON));
 }
-#endif
 
 // The original keeps the loop over the one pad and lays out the cameras' loop differently.
 #ifdef NON_MATCHING
