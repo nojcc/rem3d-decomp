@@ -792,6 +792,9 @@ MtVector3 ShapeInfoPanel::vf34() const {
 
 MT_NEW_INSTANCE(ShapeInfoGlobal)
 
+ShapeInfoGlobal::ShapeInfoGlobal() {
+}
+
 ShapeInfoGlobal::~ShapeInfoGlobal() {
 }
 

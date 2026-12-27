@@ -1347,6 +1347,7 @@ address,name,unit
 006057a8,_ZN5nZone14ShapeInfoPointC1Ev,src/engine/nZone
 006057f0,_ZN5nZone14ShapeInfoPointD0Ev,src/engine/nZone
 00605818,_ZN5nZone14ShapeInfoPointnwEjj,src/engine/nZone
+00606098,_ZN5nZone15ShapeInfoGlobalC1Ev,src/engine/nZone
 006060b4,_ZN5nZone15ShapeInfoGlobalD0Ev,src/engine/nZone
 006060dc,_ZN5nZone15ShapeInfoGlobalnwEjj,src/engine/nZone
 00606114,_ZN5nZone15ShapeInfoSphere4vf38ERK9MtVector3,src/engine/nZone

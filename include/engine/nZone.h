@@ -255,6 +255,7 @@ class ShapeInfoPanel : public ShapeInfoBase {
 class ShapeInfoGlobal : public ShapeInfoBase {
     MT_CLASS(ShapeInfoGlobal)
 
+    ShapeInfoGlobal();
     virtual ~ShapeInfoGlobal();
     virtual u32 vf20() const;
     virtual bool vf24(const MtVector3& pos) const;

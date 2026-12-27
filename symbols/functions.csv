@@ -1638,6 +1638,7 @@ vaddr,name,mangled
 006057a8,nZone::ShapeInfoPoint::ShapeInfoPoint,_ZN5nZone14ShapeInfoPointC1Ev
 006057f0,nZone::ShapeInfoPoint::~ShapeInfoPoint,_ZN5nZone14ShapeInfoPointD0Ev
 00605818,nZone::ShapeInfoPoint::operator new,_ZN5nZone14ShapeInfoPointnwEjj
+00606098,nZone::ShapeInfoGlobal::ShapeInfoGlobal,_ZN5nZone15ShapeInfoGlobalC1Ev
 006060b4,nZone::ShapeInfoGlobal::~ShapeInfoGlobal,_ZN5nZone15ShapeInfoGlobalD0Ev
 006060dc,nZone::ShapeInfoGlobal::operator new,_ZN5nZone15ShapeInfoGlobalnwEjj
 00606114,nZone::ShapeInfoSphere::vf38,_ZN5nZone15ShapeInfoSphere4vf38ERK9MtVector3
