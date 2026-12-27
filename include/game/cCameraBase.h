@@ -48,7 +48,6 @@ class cCameraBase : public MtObject {
     }
     void FUN_005b5bc0(s32 cameraNo);
 
-    void FUN_005b5c4c();
     static rCameraBase* FUN_005b5bb8(); // null
     // Probably the up direction of a camera at from looking at to, rolled by angle, in radians.
     static bool FUN_005b5480(const MtVector3& from, const MtVector3& to, MtVector3& up, f32 angle);

@@ -6,6 +6,8 @@
 
 namespace app {
 
+cCameraBase::Dti cCameraBase::DTI("cCameraBase", dtiOf<MtObject>(), sizeof(cCameraBase), 0, 1, 0, 2);
+
 cCameraBase::cCameraBase() : unk48(0) {
 }
 
@@ -84,9 +86,6 @@ MtObject* cCameraBase::vf44() {
         }
     }
     return element;
-}
-
-void cCameraBase::FUN_00435994() {
 }
 
 void cCameraBase::vf28() {

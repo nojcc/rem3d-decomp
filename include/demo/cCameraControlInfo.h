@@ -16,7 +16,6 @@ class cCameraControlInfo : public MtObject {
                        s32 tpsReload, s32 fpsReload, f32 aimStart);
     virtual ~cCameraControlInfo();
     virtual void vf10(MtPropertyList* list);
-    void FUN_004405d8(); // empty
 
     s32 unk04;
     s32 unk08;

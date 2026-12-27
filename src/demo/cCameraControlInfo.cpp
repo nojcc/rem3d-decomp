@@ -39,9 +39,6 @@ void cCameraControlInfo::vf10(MtPropertyList* list) {
         MtProperty(this, "\x94\xad\x8e\xcb\x8c\xe3\x8d\x5c\x82\xa6\x8aJ\x8en\x83t\x83\x8c\x81[\x83\x80", &unk28));
 }
 
-void cCameraControlInfo::FUN_004405d8() {
-}
-
 cCameraControlInfo::cCameraControlInfo(const cCameraControlInfo& other)
     : unk04(other.unk04), unk08(other.unk08), unk0C(other.unk0C), unk10(other.unk10), unk14(other.unk14),
       unk18(other.unk18), unk1C(other.unk1C), unk20(other.unk20), unk24(other.unk24), unk28(other.unk28) {
@@ -58,6 +55,9 @@ cCameraControlInfo::cCameraControlInfo()
 }
 
 MT_NEW_INSTANCE(cCameraControlInfo)
+
+cCameraControlInfo::Dti cCameraControlInfo::DTI("cCameraControlInfo", dtiOf<MtObject>(), sizeof(cCameraControlInfo), 0,
+                                                0, 0, 2);
 
 cCameraControlInfo::~cCameraControlInfo() {
 }

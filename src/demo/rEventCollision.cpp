@@ -1,8 +1,15 @@
 #include "demo/rEventCollision.h"
+#include "nex/Unk0039b810.h"
 
 namespace app {
 
 MT_NEW_INSTANCE(rEventCollision::CollisionList)
+
+rEventCollision::Dti rEventCollision::DTI("rEventCollision", dtiOf<cResource>(), sizeof(rEventCollision), 0, 0, 0, 2);
+rEventCollision::CollisionList::Dti rEventCollision::CollisionList::DTI("rEventCollision::CollisionList",
+                                                                        dtiOf<MtObject>(),
+                                                                        sizeof(rEventCollision::CollisionList), 0, 0, 0,
+                                                                        2);
 
 rEventCollision::CollisionList::CollisionList() {
     mShape = 0;

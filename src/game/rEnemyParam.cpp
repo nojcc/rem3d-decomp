@@ -4,6 +4,10 @@ namespace mercs {
 
 MT_NEW_INSTANCE(rEnemyParam::cParam)
 
+rEnemyParam::Dti rEnemyParam::DTI("rEnemyParam", dtiOf<cResource>(), sizeof(rEnemyParam), 0, 0, 0, 1);
+rEnemyParam::cParam::Dti rEnemyParam::cParam::DTI("rEnemyParam::cParam", dtiOf<MtObject>(), sizeof(rEnemyParam::cParam),
+                                                  0, 0, 0, 1);
+
 void rEnemyParam::vf10(MtPropertyList* list) {
     cResource::vf10(list);
     list->FUN_002234b8(MtProperty(this, "magic", &magic, MtProperty::ATTR_READ_ONLY));

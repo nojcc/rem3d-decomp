@@ -6,6 +6,13 @@ namespace mercs {
 
 MT_NEW_INSTANCE(rCollisionAdjust::CollisionList)
 
+rCollisionAdjust::Dti rCollisionAdjust::DTI("rCollisionAdjust", dtiOf<cResource>(), sizeof(rCollisionAdjust), 0, 0, 0,
+                                            1);
+rCollisionAdjust::CollisionList::Dti rCollisionAdjust::CollisionList::DTI("rCollisionAdjust::CollisionList",
+                                                                          dtiOf<MtObject>(),
+                                                                          sizeof(rCollisionAdjust::CollisionList), 0, 0,
+                                                                          0, 1);
+
 rCollisionAdjust::CollisionList::CollisionList() {
     mShape = 0;
     mJointNo = -1;

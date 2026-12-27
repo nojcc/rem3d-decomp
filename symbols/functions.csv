@@ -267,6 +267,7 @@ vaddr,name,mangled
 003deeb8,app::rItemParam::ItemParam::ItemParam,_ZN3app10rItemParam9ItemParamC1Ev
 003def5c,app::rItemParam::ItemParam::~ItemParam,_ZN3app10rItemParam9ItemParamD0Ev
 003e5604,app::rEnemyParam::vf10,_ZN3app11rEnemyParam4vf10EP14MtPropertyList
+003e57c8,app::rEnemyParam::Dti::~Dti,_ZN3app11rEnemyParam3DtiD1Ev
 003e57cc,app::rEnemyParam::cParam::vf10,_ZN3app11rEnemyParam6cParam4vf10EP14MtPropertyList
 003e6198,app::rEnemyParam::cParam::Dti::~Dti,_ZN3app11rEnemyParam6cParam3DtiD1Ev
 003e619c,app::rEnemyParam::cParam::~cParam,_ZN3app11rEnemyParam6cParamD0Ev
@@ -277,6 +278,7 @@ vaddr,name,mangled
 003efa30,app::cNeckControl::cNeckControl,_ZN3app12cNeckControlC1Ev
 003efb98,app::cNeckControl::~cNeckControl,_ZN3app12cNeckControlD0Ev
 003efc08,app::cNeckControl::~cNeckControl,_ZN3app12cNeckControlD1Ev
+003f3a68,app::cCharaStateBase::Dti::~Dti,_ZN3app15cCharaStateBase3DtiD1Ev
 003f3a98,app::cZombieBaseStateBase::cZombieBaseStateBase,_ZN3app20cZombieBaseStateBaseC1Ehj
 0042a5a0,app::rLodParam::vf10,_ZN3app9rLodParam4vf10EP14MtPropertyList
 0042a810,app::rLodParam::cParam::vf10,_ZN3app9rLodParam6cParam4vf10EP14MtPropertyList
@@ -308,6 +310,7 @@ vaddr,name,mangled
 00435454,app::cCameraBase::vf10,_ZN3app11cCameraBase4vf10EP14MtPropertyList
 00435914,app::cCameraBase::vf44,_ZN3app11cCameraBase4vf44Ev
 0043598c,app::cCameraBase::vf2C,_ZN3app11cCameraBase4vf2CEf
+00435994,app::cCameraBase::Dti::~Dti,_ZN3app11cCameraBase3DtiD1Ev
 00435998,app::cCameraBase::vf18,_ZN3app11cCameraBase4vf18Ev
 0043599c,app::cCameraBase::vf1C,_ZN3app11cCameraBase4vf1CEv
 004359a0,app::cCameraBase::vf24,_ZN3app11cCameraBase4vf24Ev
@@ -321,6 +324,7 @@ vaddr,name,mangled
 00436330,app::cCameraBase::~cCameraBase,_ZN3app11cCameraBaseD1Ev
 00436624,app::cFreeCamera::vf10,_ZN3app11cFreeCamera4vf10EP14MtPropertyList
 00436774,app::cFreeCamera::vf38,_ZN3app11cFreeCamera4vf38Ev
+0043743c,app::cFreeCamera::Dti::~Dti,_ZN3app11cFreeCamera3DtiD1Ev
 00437440,app::cFreeCamera::vf18,_ZN3app11cFreeCamera4vf18Ev
 00437488,app::cFreeCamera::vf1C,_ZN3app11cFreeCamera4vf1CEv
 00437498,app::cFreeCamera::cFreeCamera,_ZN3app11cFreeCameraC1EPNS_13uCameraManageE
@@ -330,7 +334,7 @@ vaddr,name,mangled
 00438b7c,app::rCameraBase::cInterp::cInterp,_ZN3app11rCameraBase7cInterpC2Ev
 00438be4,app::rCameraBase::cInterp::~cInterp,_ZN3app11rCameraBase7cInterpD0Ev
 004402dc,app::cCameraControlInfo::vf10,_ZN3app18cCameraControlInfo4vf10EP14MtPropertyList
-004405d8,app::cCameraControlInfo::FUN_004405d8,_ZN3app18cCameraControlInfo12FUN_004405d8Ev
+004405d8,app::cCameraControlInfo::Dti::~Dti,_ZN3app18cCameraControlInfo3DtiD1Ev
 004405dc,app::cCameraControlInfo::cCameraControlInfo,_ZN3app18cCameraControlInfoC1ERKS0_
 0044063c,app::cCameraControlInfo::cCameraControlInfo,_ZN3app18cCameraControlInfoC1Eiiiiiiiiif
 00440688,app::cCameraControlInfo::cCameraControlInfo,_ZN3app18cCameraControlInfoC1Ev
@@ -398,11 +402,13 @@ vaddr,name,mangled
 0045e210,app::rEventCollision::CollisionList::CollisionList,_ZN3app15rEventCollision13CollisionListC1Ev
 0045e344,app::rEventCollision::CollisionList::~CollisionList,_ZN3app15rEventCollision13CollisionListD0Ev
 0045e36c,app::rEventCollision::vf10,_ZN3app15rEventCollision4vf10EP14MtPropertyList
+0045eac4,app::rEventCollision::Dti::~Dti,_ZN3app15rEventCollision3DtiD1Ev
 0045ed30,app::rCollisionAdjust::CollisionList::vf10,_ZN3app16rCollisionAdjust13CollisionList4vf10EP14MtPropertyList
 0045f38c,app::rCollisionAdjust::CollisionList::Dti::~Dti,_ZN3app16rCollisionAdjust13CollisionList3DtiD1Ev
 0045f3c8,app::rCollisionAdjust::CollisionList::CollisionList,_ZN3app16rCollisionAdjust13CollisionListC1Ev
 0045f4bc,app::rCollisionAdjust::CollisionList::~CollisionList,_ZN3app16rCollisionAdjust13CollisionListD0Ev
 0045f4e4,app::rCollisionAdjust::vf10,_ZN3app16rCollisionAdjust4vf10EP14MtPropertyList
+0045fd14,app::rCollisionAdjust::Dti::~Dti,_ZN3app16rCollisionAdjust3DtiD1Ev
 004662dc,app::Unk004662dc::Unk004662dc,_ZN3app11Unk004662dcC1Ev
 00466304,app::Unk004662dc::~Unk004662dc,_ZN3app11Unk004662dcD1Ev
 00469b00,cGUIObject::Unk64::FUN_00469b00,_ZN10cGUIObject5Unk6412FUN_00469b00Ebff
@@ -475,6 +481,7 @@ vaddr,name,mangled
 0049ac24,mercs::uActionIcon::cIconParam::cIconParam,_ZN5mercs11uActionIcon10cIconParamC1Ev
 0049ac98,mercs::uActionIcon::cIconParam::~cIconParam,_ZN5mercs11uActionIcon10cIconParamD0Ev
 004ba594,mercs::Unk004ba594::FUN_004ba594,_ZN5mercs11Unk004ba59412FUN_004ba594Ev
+004e3980,mercs::cFlowManageArea::Dti::~Dti,_ZN5mercs15cFlowManageArea3DtiD1Ev
 004e3a48,mercs::cFlowStateManager::FUN_004e3a48,_ZN5mercs17cFlowStateManager12FUN_004e3a48EPKPK5MtDTIj
 004e3bf0,mercs::cFlowStateManager::vf10,_ZN5mercs17cFlowStateManager4vf10EP14MtPropertyList
 004e4034,mercs::cFlowStateManager::FUN_004e4034,_ZNK5mercs17cFlowStateManager12FUN_004e4034Ev
@@ -499,6 +506,7 @@ vaddr,name,mangled
 004ec8d0,mercs::rItemParam::ItemParam::ItemParam,_ZN5mercs10rItemParam9ItemParamC1Ev
 004ec974,mercs::rItemParam::ItemParam::~ItemParam,_ZN5mercs10rItemParam9ItemParamD0Ev
 004f4458,mercs::rEnemyParam::vf10,_ZN5mercs11rEnemyParam4vf10EP14MtPropertyList
+004f461c,mercs::rEnemyParam::Dti::~Dti,_ZN5mercs11rEnemyParam3DtiD1Ev
 004f4620,mercs::rEnemyParam::cParam::vf10,_ZN5mercs11rEnemyParam6cParam4vf10EP14MtPropertyList
 004f4fec,mercs::rEnemyParam::cParam::Dti::~Dti,_ZN5mercs11rEnemyParam6cParam3DtiD1Ev
 004f4ff0,mercs::rEnemyParam::cParam::~cParam,_ZN5mercs11rEnemyParam6cParamD0Ev
@@ -509,6 +517,7 @@ vaddr,name,mangled
 005017a8,mercs::cNeckControl::cNeckControl,_ZN5mercs12cNeckControlC1Ev
 00501910,mercs::cNeckControl::~cNeckControl,_ZN5mercs12cNeckControlD0Ev
 00501980,mercs::cNeckControl::~cNeckControl,_ZN5mercs12cNeckControlD1Ev
+0050c924,mercs::cCharaStateBase::Dti::~Dti,_ZN5mercs15cCharaStateBase3DtiD1Ev
 0050c954,mercs::cMajiniStateBase::cMajiniStateBase,_ZN5mercs16cMajiniStateBaseC1Ehj
 0054d580,mercs::cMerceBuiKichwaStateAtkCatch::~cMerceBuiKichwaStateAtkCatch,_ZN5mercs28cMerceBuiKichwaStateAtkCatchD0Ev
 005a775c,mercs::rLodParam::vf10,_ZN5mercs9rLodParam4vf10EP14MtPropertyList
@@ -542,6 +551,7 @@ vaddr,name,mangled
 005b570c,mercs::cCameraBase::vf10,_ZN5mercs11cCameraBase4vf10EP14MtPropertyList
 005b5bcc,mercs::cCameraBase::vf44,_ZN5mercs11cCameraBase4vf44Ev
 005b5c44,mercs::cCameraBase::vf2C,_ZN5mercs11cCameraBase4vf2CEf
+005b5c4c,mercs::cCameraBase::Dti::~Dti,_ZN5mercs11cCameraBase3DtiD1Ev
 005b5c50,mercs::cCameraBase::vf18,_ZN5mercs11cCameraBase4vf18Ev
 005b5c54,mercs::cCameraBase::vf1C,_ZN5mercs11cCameraBase4vf1CEv
 005b5c58,mercs::cCameraBase::vf24,_ZN5mercs11cCameraBase4vf24Ev
@@ -555,6 +565,7 @@ vaddr,name,mangled
 005b65e8,mercs::cCameraBase::~cCameraBase,_ZN5mercs11cCameraBaseD1Ev
 005b68dc,mercs::cFreeCamera::vf10,_ZN5mercs11cFreeCamera4vf10EP14MtPropertyList
 005b6a2c,mercs::cFreeCamera::vf38,_ZN5mercs11cFreeCamera4vf38Ev
+005b76f4,mercs::cFreeCamera::Dti::~Dti,_ZN5mercs11cFreeCamera3DtiD1Ev
 005b76f8,mercs::cFreeCamera::vf18,_ZN5mercs11cFreeCamera4vf18Ev
 005b7740,mercs::cFreeCamera::vf1C,_ZN5mercs11cFreeCamera4vf1CEv
 005b7750,mercs::cFreeCamera::cFreeCamera,_ZN5mercs11cFreeCameraC1EPNS_13uCameraManageE
@@ -564,7 +575,7 @@ vaddr,name,mangled
 005b9684,mercs::rCameraBase::cInterp::cInterp,_ZN5mercs11rCameraBase7cInterpC2Ev
 005b96ec,mercs::rCameraBase::cInterp::~cInterp,_ZN5mercs11rCameraBase7cInterpD0Ev
 005c1298,mercs::cCameraControlInfo::vf10,_ZN5mercs18cCameraControlInfo4vf10EP14MtPropertyList
-005c1594,mercs::cCameraControlInfo::FUN_005c1594,_ZN5mercs18cCameraControlInfo12FUN_005c1594Ev
+005c1594,mercs::cCameraControlInfo::Dti::~Dti,_ZN5mercs18cCameraControlInfo3DtiD1Ev
 005c1598,mercs::cCameraControlInfo::cCameraControlInfo,_ZN5mercs18cCameraControlInfoC1ERKS0_
 005c15f8,mercs::cCameraControlInfo::cCameraControlInfo,_ZN5mercs18cCameraControlInfoC1Eiiiiiiiiif
 005c1644,mercs::cCameraControlInfo::cCameraControlInfo,_ZN5mercs18cCameraControlInfoC1Ev
@@ -627,11 +638,13 @@ vaddr,name,mangled
 005ee1b0,mercs::rEventCollision::CollisionList::CollisionList,_ZN5mercs15rEventCollision13CollisionListC1Ev
 005ee2e4,mercs::rEventCollision::CollisionList::~CollisionList,_ZN5mercs15rEventCollision13CollisionListD0Ev
 005ee30c,mercs::rEventCollision::vf10,_ZN5mercs15rEventCollision4vf10EP14MtPropertyList
+005eea64,mercs::rEventCollision::Dti::~Dti,_ZN5mercs15rEventCollision3DtiD1Ev
 005eecd0,mercs::rCollisionAdjust::CollisionList::vf10,_ZN5mercs16rCollisionAdjust13CollisionList4vf10EP14MtPropertyList
 005ef32c,mercs::rCollisionAdjust::CollisionList::Dti::~Dti,_ZN5mercs16rCollisionAdjust13CollisionList3DtiD1Ev
 005ef368,mercs::rCollisionAdjust::CollisionList::CollisionList,_ZN5mercs16rCollisionAdjust13CollisionListC1Ev
 005ef45c,mercs::rCollisionAdjust::CollisionList::~CollisionList,_ZN5mercs16rCollisionAdjust13CollisionListD0Ev
 005ef484,mercs::rCollisionAdjust::vf10,_ZN5mercs16rCollisionAdjust4vf10EP14MtPropertyList
+005efcb4,mercs::rCollisionAdjust::Dti::~Dti,_ZN5mercs16rCollisionAdjust3DtiD1Ev
 005f22e0,mercs::Unk005f22e0::Unk005f22e0,_ZN5mercs11Unk005f22e0C1Ev
 005f2308,mercs::Unk005f22e0::~Unk005f22e0,_ZN5mercs11Unk005f22e0D1Ev
 00603654,nZone::ShapeInfoAABB::vf38,_ZN5nZone13ShapeInfoAABB4vf38ERK9MtVector3

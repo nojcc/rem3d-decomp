@@ -220,6 +220,7 @@ address,name,unit
 003deeb8,_ZN3app10rItemParam9ItemParamC1Ev,src/demo/rItemParam
 003def5c,_ZN3app10rItemParam9ItemParamD0Ev,src/demo/rItemParam
 003e5604,_ZN3app11rEnemyParam4vf10EP14MtPropertyList,src/demo/rEnemyParam
+003e57c8,_ZN3app11rEnemyParam3DtiD1Ev,src/demo/rEnemyParam
 003e57cc,_ZN3app11rEnemyParam6cParam4vf10EP14MtPropertyList,src/demo/rEnemyParam
 003e6198,_ZN3app11rEnemyParam6cParam3DtiD1Ev,src/demo/rEnemyParam
 003e619c,_ZN3app11rEnemyParam6cParamD0Ev,src/demo/rEnemyParam
@@ -245,6 +246,7 @@ address,name,unit
 003efa30,_ZN3app12cNeckControlC1Ev,src/demo/cNeckControl
 003efb98,_ZN3app12cNeckControlD0Ev,src/demo/cNeckControl
 003efc08,_ZN3app12cNeckControlD1Ev,src/demo/cNeckControl
+003f3a68,_ZN3app15cCharaStateBase3DtiD1Ev,src/demo/cCharaStateBase
 0042a5a0,_ZN3app9rLodParam4vf10EP14MtPropertyList,src/demo/rLodParam
 0042a810,_ZN3app9rLodParam6cParam4vf10EP14MtPropertyList,src/demo/rLodParam
 0042aa90,_ZN3app9rLodParam6cParamD0Ev,src/demo/rLodParam
@@ -271,7 +273,7 @@ address,name,unit
 00435908,_ZN3app11cCameraBase12FUN_00435908Ei,src/demo/cCameraBase
 00435914,_ZN3app11cCameraBase4vf44Ev,src/demo/cCameraBase
 0043598c,_ZN3app11cCameraBase4vf2CEf,src/demo/cCameraBase
-00435994,_ZN3app11cCameraBase12FUN_00435994Ev,src/demo/cCameraBase
+00435994,_ZN3app11cCameraBase3DtiD1Ev,src/demo/cCameraBase
 00435998,_ZN3app11cCameraBase4vf18Ev,src/demo/cCameraBase
 0043599c,_ZN3app11cCameraBase4vf1CEv,src/demo/cCameraBase
 004359a0,_ZN3app11cCameraBase4vf24Ev,src/demo/cCameraBase
@@ -285,6 +287,7 @@ address,name,unit
 00436330,_ZN3app11cCameraBaseD2Ev,src/demo/cCameraBase
 00436624,_ZN3app11cFreeCamera4vf10EP14MtPropertyList,src/demo/cFreeCamera
 00436774,_ZN3app11cFreeCamera4vf38Ev,src/demo/cFreeCamera
+0043743c,_ZN3app11cFreeCamera3DtiD1Ev,src/demo/cFreeCamera
 00437440,_ZN3app11cFreeCamera4vf18Ev,src/demo/cFreeCamera
 00437488,_ZN3app11cFreeCamera4vf1CEv,src/demo/cFreeCamera
 00437498,_ZN3app11cFreeCameraC1EPNS_13uCameraManageE,src/demo/cFreeCamera
@@ -294,7 +297,7 @@ address,name,unit
 00438b7c,_ZN3app11rCameraBase7cInterpC1Ev,src/demo/rCameraBase
 00438be4,_ZN3app11rCameraBase7cInterpD0Ev,src/demo/rCameraBase
 004402dc,_ZN3app18cCameraControlInfo4vf10EP14MtPropertyList,src/demo/cCameraControlInfo
-004405d8,_ZN3app18cCameraControlInfo12FUN_004405d8Ev,src/demo/cCameraControlInfo
+004405d8,_ZN3app18cCameraControlInfo3DtiD1Ev,src/demo/cCameraControlInfo
 004405dc,_ZN3app18cCameraControlInfoC1ERKS0_,src/demo/cCameraControlInfo
 0044063c,_ZN3app18cCameraControlInfoC1Eiiiiiiiiif,src/demo/cCameraControlInfo
 00440688,_ZN3app18cCameraControlInfoC1Ev,src/demo/cCameraControlInfo
@@ -356,6 +359,7 @@ address,name,unit
 0045e210,_ZN3app15rEventCollision13CollisionListC1Ev,src/demo/rEventCollision
 0045e344,_ZN3app15rEventCollision13CollisionListD0Ev,src/demo/rEventCollision
 0045e36c,_ZN3app15rEventCollision4vf10EP14MtPropertyList,src/demo/rEventCollision
+0045eac4,_ZN3app15rEventCollision3DtiD1Ev,src/demo/rEventCollision
 0045ecf8,_ZN3app16rCollisionAdjust13CollisionList12FUN_0045ecf8Ei,src/demo/rCollisionAdjust
 0045ed00,_ZN3app16rCollisionAdjust13CollisionList12FUN_0045ed00Ef,src/demo/rCollisionAdjust
 0045ed08,_ZN3app16rCollisionAdjust13CollisionList12FUN_0045ed08Ef,src/demo/rCollisionAdjust
@@ -378,6 +382,7 @@ address,name,unit
 0045f3c8,_ZN3app16rCollisionAdjust13CollisionListC1Ev,src/demo/rCollisionAdjust
 0045f4bc,_ZN3app16rCollisionAdjust13CollisionListD0Ev,src/demo/rCollisionAdjust
 0045f4e4,_ZN3app16rCollisionAdjust4vf10EP14MtPropertyList,src/demo/rCollisionAdjust
+0045fd14,_ZN3app16rCollisionAdjust3DtiD1Ev,src/demo/rCollisionAdjust
 0046bf18,_ZN4nHID11CameraParamD0Ev,src/engine/nHIDCameraParam
 0046c7e4,_ZN4nHID17StereoCameraParam4vf10EP14MtPropertyList,src/engine/nHIDCameraParam
 0046ce04,_ZN4nHID17StereoCameraParam3DtiD1Ev,src/engine/nHIDCameraParam
@@ -440,6 +445,7 @@ address,name,unit
 0049ac24,_ZN5mercs11uActionIcon10cIconParamC1Ev,src/game/uActionIcon
 0049ac98,_ZN5mercs11uActionIcon10cIconParamD0Ev,src/game/uActionIcon
 004ba594,_ZN5mercs11Unk004ba59412FUN_004ba594Ev,src/game/Unk004ba594
+004e3980,_ZN5mercs15cFlowManageArea3DtiD1Ev,src/game/cFlowManageArea
 004e3a48,_ZN5mercs17cFlowStateManager12FUN_004e3a48EPKPK5MtDTIj,src/game/cFlowStateManager
 004e4034,_ZNK5mercs17cFlowStateManager12FUN_004e4034Ev,src/game/cFlowStateManager
 004e403c,_ZNK5mercs17cFlowStateManager12FUN_004e403cEj,src/game/cFlowStateManager
@@ -463,6 +469,7 @@ address,name,unit
 004ec8d0,_ZN5mercs10rItemParam9ItemParamC1Ev,src/game/rItemParam
 004ec974,_ZN5mercs10rItemParam9ItemParamD0Ev,src/game/rItemParam
 004f4458,_ZN5mercs11rEnemyParam4vf10EP14MtPropertyList,src/game/rEnemyParam
+004f461c,_ZN5mercs11rEnemyParam3DtiD1Ev,src/game/rEnemyParam
 004f4620,_ZN5mercs11rEnemyParam6cParam4vf10EP14MtPropertyList,src/game/rEnemyParam
 004f4fec,_ZN5mercs11rEnemyParam6cParam3DtiD1Ev,src/game/rEnemyParam
 004f4ff0,_ZN5mercs11rEnemyParam6cParamD0Ev,src/game/rEnemyParam
@@ -487,6 +494,7 @@ address,name,unit
 005017a8,_ZN5mercs12cNeckControlC1Ev,src/game/cNeckControl
 00501910,_ZN5mercs12cNeckControlD0Ev,src/game/cNeckControl
 00501980,_ZN5mercs12cNeckControlD1Ev,src/game/cNeckControl
+0050c924,_ZN5mercs15cCharaStateBase3DtiD1Ev,src/game/cCharaStateBase
 0054d580,_ZN5mercs28cMerceBuiKichwaStateAtkCatchD0Ev,src/game/cMerceBuiKichwaStateAtkCatch
 005a775c,_ZN5mercs9rLodParam4vf10EP14MtPropertyList,src/game/rLodParam
 005a79cc,_ZN5mercs9rLodParam6cParam4vf10EP14MtPropertyList,src/game/rLodParam
@@ -515,7 +523,7 @@ address,name,unit
 005b5bc0,_ZN5mercs11cCameraBase12FUN_005b5bc0Ei,src/game/cCameraBase
 005b5bcc,_ZN5mercs11cCameraBase4vf44Ev,src/game/cCameraBase
 005b5c44,_ZN5mercs11cCameraBase4vf2CEf,src/game/cCameraBase
-005b5c4c,_ZN5mercs11cCameraBase12FUN_005b5c4cEv,src/game/cCameraBase
+005b5c4c,_ZN5mercs11cCameraBase3DtiD1Ev,src/game/cCameraBase
 005b5c50,_ZN5mercs11cCameraBase4vf18Ev,src/game/cCameraBase
 005b5c54,_ZN5mercs11cCameraBase4vf1CEv,src/game/cCameraBase
 005b5c58,_ZN5mercs11cCameraBase4vf24Ev,src/game/cCameraBase
@@ -529,6 +537,7 @@ address,name,unit
 005b65e8,_ZN5mercs11cCameraBaseD2Ev,src/game/cCameraBase
 005b68dc,_ZN5mercs11cFreeCamera4vf10EP14MtPropertyList,src/game/cFreeCamera
 005b6a2c,_ZN5mercs11cFreeCamera4vf38Ev,src/game/cFreeCamera
+005b76f4,_ZN5mercs11cFreeCamera3DtiD1Ev,src/game/cFreeCamera
 005b76f8,_ZN5mercs11cFreeCamera4vf18Ev,src/game/cFreeCamera
 005b7740,_ZN5mercs11cFreeCamera4vf1CEv,src/game/cFreeCamera
 005b7750,_ZN5mercs11cFreeCameraC1EPNS_13uCameraManageE,src/game/cFreeCamera
@@ -538,7 +547,7 @@ address,name,unit
 005b9684,_ZN5mercs11rCameraBase7cInterpC1Ev,src/game/rCameraBase
 005b96ec,_ZN5mercs11rCameraBase7cInterpD0Ev,src/game/rCameraBase
 005c1298,_ZN5mercs18cCameraControlInfo4vf10EP14MtPropertyList,src/game/cCameraControlInfo
-005c1594,_ZN5mercs18cCameraControlInfo12FUN_005c1594Ev,src/game/cCameraControlInfo
+005c1594,_ZN5mercs18cCameraControlInfo3DtiD1Ev,src/game/cCameraControlInfo
 005c1598,_ZN5mercs18cCameraControlInfoC1ERKS0_,src/game/cCameraControlInfo
 005c15f8,_ZN5mercs18cCameraControlInfoC1Eiiiiiiiiif,src/game/cCameraControlInfo
 005c1644,_ZN5mercs18cCameraControlInfoC1Ev,src/game/cCameraControlInfo
@@ -597,6 +606,7 @@ address,name,unit
 005ee1b0,_ZN5mercs15rEventCollision13CollisionListC1Ev,src/game/rEventCollision
 005ee2e4,_ZN5mercs15rEventCollision13CollisionListD0Ev,src/game/rEventCollision
 005ee30c,_ZN5mercs15rEventCollision4vf10EP14MtPropertyList,src/game/rEventCollision
+005eea64,_ZN5mercs15rEventCollision3DtiD1Ev,src/game/rEventCollision
 005eec98,_ZN5mercs16rCollisionAdjust13CollisionList12FUN_005eec98Ei,src/game/rCollisionAdjust
 005eeca0,_ZN5mercs16rCollisionAdjust13CollisionList12FUN_005eeca0Ef,src/game/rCollisionAdjust
 005eeca8,_ZN5mercs16rCollisionAdjust13CollisionList12FUN_005eeca8Ef,src/game/rCollisionAdjust
@@ -619,6 +629,7 @@ address,name,unit
 005ef368,_ZN5mercs16rCollisionAdjust13CollisionListC1Ev,src/game/rCollisionAdjust
 005ef45c,_ZN5mercs16rCollisionAdjust13CollisionListD0Ev,src/game/rCollisionAdjust
 005ef484,_ZN5mercs16rCollisionAdjust4vf10EP14MtPropertyList,src/game/rCollisionAdjust
+005efcb4,_ZN5mercs16rCollisionAdjust3DtiD1Ev,src/game/rCollisionAdjust
 00603654,_ZN5nZone13ShapeInfoAABB4vf38ERK9MtVector3,src/engine/nZoneShapeInfo
 006036ec,_ZN5nZone13ShapeInfoAABB12FUN_006036ecERK9MtVector3,src/engine/nZoneShapeInfo
 006036f4,_ZN5nZone13ShapeInfoAABB12FUN_006036f4ERK9MtVector3,src/engine/nZoneShapeInfo
@@ -1088,14 +1099,31 @@ address,name,unit
 0073b15c,__sti___11_cSystem_cpp,src/engine/cSystem
 0073e30c,__sti___12_MtObject_cpp,src/engine/MtObject
 00748368,__sti___14_rGrassWind_cpp,src/engine/rGrassWind
+0074b66c,__sti___15_cCameraBase_cpp,src/game/cCameraBase
+0074b6d8,__sti___15_cCameraBase_cpp,src/demo/cCameraBase
+0074b870,__sti___15_cFreeCamera_cpp,src/game/cFreeCamera
+0074b8e0,__sti___15_cFreeCamera_cpp,src/demo/cFreeCamera
 0074c35c,__sti___15_cRemoteCall_cpp,src/engine/cRemoteCall
+0074cf1c,__sti___15_rEnemyParam_cpp,src/game/rEnemyParam
+0074cff0,__sti___15_rEnemyParam_cpp,src/demo/rEnemyParam
+00755458,__sti___16_cNeckControl_cpp,src/game/cNeckControl
+00755590,__sti___16_cNeckControl_cpp,src/demo/cNeckControl
 00759eac,__sti___16_uGrassEffect_cpp,src/engine/uGrassEffect
 00759fd0,__sti___16_uModelMotion_cpp,src/engine/uModelMotion
 0075a040,__sti___16_uOrthoCamera_cpp,src/engine/uOrthoCamera
 0075df18,__sti___17_cParticleNode_cpp,src/engine/cParticleNode
+00767798,__sti___19_cCharaStateBase_cpp,src/game/cCharaStateBase
+00767834,__sti___19_cCharaStateBase_cpp,src/demo/cCharaStateBase
 007679c4,__sti___19_cEventCollision_cpp,src/game/cEventCollision
 00767a64,__sti___19_cEventCollision_cpp,src/demo/cEventCollision
+00767f8c,__sti___19_cFlowManageArea_cpp,src/game/cFlowManageArea
+00769274,__sti___19_rEventCollision_cpp,src/game/rEventCollision
+00769384,__sti___19_rEventCollision_cpp,src/demo/rEventCollision
 00776418,__sti___20_cParticleManager_cpp,src/engine/cParticleManager
+007799dc,__sti___20_rCollisionAdjust_cpp,src/game/rCollisionAdjust
+00779ac4,__sti___20_rCollisionAdjust_cpp,src/demo/rCollisionAdjust
+0077e998,__sti___22_cCameraControlInfo_cpp,src/game/cCameraControlInfo
+0077ea10,__sti___22_cCameraControlInfo_cpp,src/demo/cCameraControlInfo
 00790880,_tr_align,src/zlib/1.2.1/trees
 00790b60,_tr_flush_block,src/zlib/1.2.1/trees
 0079120c,_tr_init,src/zlib/1.2.1/trees

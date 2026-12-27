@@ -15,6 +15,9 @@ void FUN_00466220();
 class cNeckControl : public MtObject {
     MT_CLASS(cNeckControl)
 
+    // Probably the place to look at when there is no target.
+    static const MtVector3 DAT_0091dfd0;
+
     // Probably the limits of one bone of the neck.
     class NeckControlInfo : public MtObject {
         MT_CLASS(NeckControlInfo)
@@ -182,8 +185,6 @@ class cNeckControl : public MtObject {
     MtVector3 mEyeFrom;
     MtVector3 mEyeTo;
 };
-
-extern const MtVector3 DAT_0091dfd0;
 
 } // namespace app
 
