@@ -1,18 +1,9 @@
 #ifndef ENGINE_N_DRAW_TEXTURE_H
 #define ENGINE_N_DRAW_TEXTURE_H
 
-#include "engine/MtObject.h"
+#include "engine/nDrawResource.h"
 
 namespace nDraw {
-
-// The bases of what is drawn with. Only what is used is declared.
-class Resource : public MtObject {
-    MT_CLASS(Resource)
-
-    void FUN_006024dc(); // probably releases
-
-    u8 unk04[0xc];
-};
 
 class Buffer : public Resource {
     MT_CLASS(Buffer)
@@ -20,6 +11,7 @@ class Buffer : public Resource {
     u8 unk10[0xc];
 };
 
+// Only what is used is declared.
 class Texture : public Buffer {
     MT_CLASS(Texture)
 

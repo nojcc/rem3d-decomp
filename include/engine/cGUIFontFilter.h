@@ -4,6 +4,7 @@
 #include "engine/MtColor.h"
 #include "engine/MtObject.h"
 #include "engine/ResourceHolder.h"
+#include "engine/nDrawResource.h"
 
 extern const f32 DAT_008e5990[];   // the sine of a full turn in 4096 steps
 extern const MtColor DAT_008b6494; // probably opaque black
@@ -72,7 +73,6 @@ struct FontFilterTexture {
     f32 unkD0; // probably the two sizes of a texel
     f32 unkD4;
 };
-extern u32 DAT_008bfd2c; // probably the number of the frame
 
 // As much of the engine's draw buffer as the filters use; the names are ours.
 struct ShaderInfo {

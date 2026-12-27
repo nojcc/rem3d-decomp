@@ -78,6 +78,7 @@ vaddr,name,unit
 00816090,.constdata,src/game/rEffectParamList
 00817474,.constdata,src/game/rStartPosition
 008177e0,.constdata,src/game/rScrollVisibility
+0081829c,DAT_0081829c,
 008386e8,.constdata,src/engine/uMovie
 0083955c,.constdata,src/engine/cGUIVariable
 008396d8,.constdata,src/engine/cUnit
@@ -93,6 +94,7 @@ vaddr,name,unit
 0083f714,.constdata,src/engine/MtNetObject
 0083fa38,.constdata,src/engine/cGUIFontFilter
 0083fc50,.constdata,src/engine/cWind
+0083ffe0,.constdata,src/engine/nDrawResource
 00840058,DAT_00840058,
 00841768,.constdata,src/engine/uFog
 00841aa0,configuration_table,src/zlib/1.2.1/deflate
@@ -328,6 +330,8 @@ vaddr,name,unit
 00899278,_ZTVN5mercs16rCollisionAdjust13CollisionList3DtiE,
 0089928c,_ZTVN5mercs16rCollisionAdjust13CollisionListE,
 008992ac,_ZTVN5mercs16rCollisionAdjust3DtiE,
+0089a1a0,_ZTVN5nDraw8Resource3DtiE,
+0089a1b4,_ZTVN5nDraw8ResourceE,
 0089a224,_ZTVN5nPrim10PrimVertexE,
 0089a2f0,_ZTVN5nZone13ShapeInfoAABBE,
 0089a3b8,_ZTVN5nZone13ShapeInfoBaseE,
@@ -374,6 +378,7 @@ vaddr,name,unit
 008be7a0,DAT_008be7a0,
 008be7a8,DAT_008be7a8,
 008be7d0,_ZN14sLtGpuParticle10mpInstanceE,
+008be7d8,_ZN11Unk008be7d810mpInstanceE,
 008be7e0,DAT_008be7e0,
 008be7e4,_ZN5sMain13mBuildVersionE,
 008be7e8,_ZN5sMain10mpInstanceE,
@@ -530,6 +535,7 @@ vaddr,name,unit
 00916fc0,_ZN13cParticleNode3DTIE,
 00917098,_ZN5cWind3DTIE,
 009171a4,_ZN10nCollision16cScrCommonFilter3DTIE,
+009173bc,_ZN5nDraw8Resource3DTIE,
 00917cb4,_ZN16rAIWayPointGraph4Link3DTIE,
 00918350,_ZN10sVibration3DTIE,
 009184b8,_ZN12uGrassEffect3DTIE,
