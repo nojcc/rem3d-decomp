@@ -1660,6 +1660,7 @@ vaddr,name,mangled
 00606d90,nZone::Grid::Grid,_ZN5nZone4GridC1Ev
 00606e18,nZone::Grid::~Grid,_ZN5nZone4GridD0Ev
 00606ebc,nZone::Grid::~Grid,_ZN5nZone4GridD1Ev
+00606f44,nZone::Grid::operator=,_ZN5nZone4GridaSERKS0_
 00607634,sArea::FUN_00607634,_ZN5sArea12FUN_00607634Ej
 00607638,sArea::FUN_00607638,_ZN5sArea12FUN_00607638EPK5MtDTI
 006076f4,sArea::FUN_006076f4,_ZN5sArea12FUN_006076f4EPK5MtDTI

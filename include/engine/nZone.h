@@ -285,6 +285,14 @@ class Grid : public MtObject {
         virtual ~Cell();
         virtual void vf10(MtPropertyList* list); // not written yet
 
+        // Copies the other cell's list. No address: the compiler puts it inline.
+        Cell& operator=(const Cell& other) {
+            setLayoutIDListNum(other.mLayoutIDNum);
+            for (u32 i = 0; i < mLayoutIDNum; ++i) {
+                mpLayoutIDList[i] = other.mpLayoutIDList[i];
+            }
+            return *this;
+        }
         // Frees the list. The name is ours.
         void clear() {
             if (mpLayoutIDList) {
@@ -305,6 +313,7 @@ class Grid : public MtObject {
 
     Grid();
     virtual ~Grid();
+    Grid& operator=(const Grid& other);
     virtual void vf10(MtPropertyList* list); // not written yet
 
     u32 getCellNum() const {

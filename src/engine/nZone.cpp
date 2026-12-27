@@ -854,6 +854,16 @@ Grid::~Grid() {
     }
 }
 
+Grid& Grid::operator=(const Grid& other) {
+    mMinGridPos = other.mMinGridPos;
+    mMaxGridPos = other.mMaxGridPos;
+    u32 num = getCellNum();
+    for (u32 i = 0; i < num; ++i) {
+        mCell[i] = other.mCell[i];
+    }
+    return *this;
+}
+
 // Not listed in the symbols yet.
 MT_NEW_INSTANCE(Grid)
 

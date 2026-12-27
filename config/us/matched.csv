@@ -1360,6 +1360,7 @@ address,name,unit
 00606d90,_ZN5nZone4GridC1Ev,src/engine/nZone
 00606e18,_ZN5nZone4GridD0Ev,src/engine/nZone
 00606ebc,_ZN5nZone4GridD1Ev,src/engine/nZone
+00606f44,_ZN5nZone4GridaSERKS0_,src/engine/nZone
 00607634,_ZN5sArea12FUN_00607634Ej,src/engine/sArea
 00607638,_ZN5sArea12FUN_00607638EPK5MtDTI,src/engine/sArea
 006076f4,_ZN5sArea12FUN_006076f4EPK5MtDTI,src/engine/sArea
