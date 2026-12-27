@@ -936,6 +936,7 @@ address,name,unit
 0064ef70,_ZN7cSystem4vf1CEv,src/engine/cSystem
 0064ef74,_ZN7cSystem3DtiD1Ev,src/engine/cSystem
 0064ef78,_ZN7cSystem4vf18Ev,src/engine/cSystem
+0064efec,_ZN7cSystemD0Ev,src/engine/cSystem
 0064f028,_ZN7cSystemdlEPv,src/engine/cSystem
 0064f050,_ZN7cSystemnwEjj,src/engine/cSystem
 006616e8,_ZN7uCamera3DtiD1Ev,src/engine/uCamera
@@ -1465,6 +1466,7 @@ address,name,unit
 0071a0c4,_ZNK6uMovie6Player7Decoder6getDTIEv,src/engine/uMovie
 0071a0d0,_ZNK6uMovie6getDTIEv,src/engine/uMovie
 0071a2c0,_ZNK7cSystem3Dti11newInstanceEv,src/engine/cSystem
+0071a2c8,_ZNK7cSystem6getDTIEv,src/engine/cSystem
 0071aaf0,_ZNK7uCamera3Dti11newInstanceEv,src/engine/uCamera
 0071b954,_ZNK8MtObject4vf0CEv,src/engine/MtObject
 0071b95c,_ZNK8MtObject3Dti11newInstanceEv,src/engine/MtObject
@@ -1668,3 +1670,4 @@ address,name,unit
 007fc120,_ZNK11uGsParticle12FUN_007fc0e4ILj1EEE7MtColorv,src/engine/uGsParticle
 007fc15c,_ZNK11uGsParticle12FUN_007fc0e4ILj2EEE7MtColorv,src/engine/uGsParticle
 007fc198,_ZNK11uGsParticle12FUN_007fc0e4ILj3EEE7MtColorv,src/engine/uGsParticle
+00804498,_ZN7cSystemD1Ev,src/engine/cSystem

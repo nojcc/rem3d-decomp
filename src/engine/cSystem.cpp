@@ -6,6 +6,15 @@ MtObject* cSystem::Dti::newInstance() const {
     return 0;
 }
 
+#ifdef NON_MATCHING
+// The original has the critical section's constructor in place.
+cSystem::cSystem() : unk10(0) {
+}
+#endif
+
+cSystem::~cSystem() {
+}
+
 void cSystem::vf10(MtPropertyList*) {
 }
 

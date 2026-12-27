@@ -33,6 +33,8 @@ class cSystem : public MtObject {
     virtual void vf10(MtPropertyList* list);
     virtual void vf18();
     virtual void vf1C();
+    virtual void vf20(); // arguments not known
+    virtual void vf24(); // arguments not known
 
     // Probably enter and leave the critical section, if this system or every system is shared between threads.
     void FUN_0064eee4();
