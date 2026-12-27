@@ -1,5 +1,6 @@
 vaddr,name,unit
 00100000,__dso_handle,
+007301a0,__sti___8_uGUI_cpp,src/engine/uGUI
 00733ef4,__sti___9_cArea_cpp,src/engine/cArea
 0073417c,__sti___9_cUnit_cpp,src/engine/cUnit
 007341ec,__sti___9_cWind_cpp,src/engine/cWind
@@ -214,6 +215,9 @@ vaddr,name,unit
 0086106c,_ZTVN12uGrassEffect3DtiE,
 00861094,_ZTVN12uOrthoCamera3DtiE,
 008611c8,_ZTVN13cParticleNode3DtiE,
+00861370,_ZTVN13uGUIScheduler3DtiE,
+00861384,_ZTVN13uGUISubtitles3DtiE,
+00861398,_ZTVN13uGUISubtitles9Subtitles3DtiE,
 00861c94,_ZTVN15MtCollisionUtil6MtListE,
 00861d50,_ZTVN15MtHeapAllocator3DtiE,
 00861ed0,_ZTVN16MtBlockAllocator3DtiE,
@@ -305,6 +309,7 @@ vaddr,name,unit
 00878f20,_ZTVN4sPad3Pad3DtiE,
 00878f34,_ZTVN4sPad3PadE,
 00878f68,_ZTVN4uFog3DtiE,
+00878f7c,_ZTVN4uGUI3DtiE,
 00879754,_ZTVN5cArea3DtiE,
 008797a0,_ZTVN5cUnit3DtiE,
 008797b4,_ZTVN5cWind3DtiE,
@@ -622,6 +627,10 @@ vaddr,name,unit
 00910234,_ZN19uColorCorrectFilter9Corrector3DTIE,
 00910258,_ZN11uConstraint3DTIE,
 009102a0,_ZN6uCoord3DTIE,
+00910354,_ZN4uGUI3DTIE,
+00910378,_ZN13uGUIScheduler3DTIE,
+0091039c,_ZN13uGUISubtitles3DTIE,
+009103c0,_ZN13uGUISubtitles9Subtitles3DTIE,
 0091042c,_ZN11uGsParticle3DTIE,
 00910570,_ZN12uCuboidLight3DTIE,
 00910850,_ZN6uModel5Joint3DTIE,

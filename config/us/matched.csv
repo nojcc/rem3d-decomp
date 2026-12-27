@@ -196,6 +196,9 @@ address,name,unit
 00201f24,_ZN13cAIPacketListD0Ev,src/engine/cAIPacket
 00208aac,_ZN13cParticleNode3DtiD1Ev,src/engine/cParticleNode
 0020cedc,_ZN13uCnsTinyChain10cChainNode12FUN_0020cedcEv,src/engine/uCnsTinyChain
+00216d60,_ZN13uGUIScheduler3DtiD1Ev,src/engine/uGUI
+002172f0,_ZN13uGUISubtitles3DtiD1Ev,src/engine/uGUI
+002175e4,_ZN13uGUISubtitles9Subtitles3DtiD1Ev,src/engine/uGUI
 00218350,_ZN13uMotionCamera12FUN_00218350Ev,src/engine/uMotionCamera
 002183a0,_ZN13uMotionCamera12FUN_002183a0Ev,src/engine/uMotionCamera
 002183a8,_ZN13uMotionCamera12FUN_002183a8EP11rCameraList,src/engine/uMotionCamera
@@ -578,6 +581,19 @@ address,name,unit
 004742c4,_ZN4uFog3DtiD1Ev,src/engine/uFog
 004742c8,_ZN4uFog4vf40EP11Unk006ab550,src/engine/uFog
 004742cc,_ZN4uFogD0Ev,src/engine/uFog
+004743bc,_ZN4uGUI12FUN_004743bcEj,src/engine/uGUI
+00474b68,_ZN4uGUI4vf7CEv,src/engine/uGUI
+00474bdc,_ZN4uGUI4vfA4Ev,src/engine/uGUI
+00474c04,_ZN4uGUI12FUN_00474c04Eb,src/engine/uGUI
+00475690,_ZN4uGUI12FUN_00475690Eb,src/engine/uGUI
+004756a8,_ZN4uGUI4vf6CEv,src/engine/uGUI
+00475874,_ZN4uGUI12FUN_00475874Eb,src/engine/uGUI
+0047588c,_ZN4uGUI4vf68Ev,src/engine/uGUI
+00475be4,_ZN4uGUI3DtiD1Ev,src/engine/uGUI
+00476204,_ZN4uGUI7getNameEv,src/engine/uGUI
+00476250,_ZN4uGUI4vf78EPv,src/engine/uGUI
+0047635c,_ZN4uGUI12FUN_0047635cEb,src/engine/uGUI
+004767b8,_ZN4uGUI4vf74Ej,src/engine/uGUI
 00478bfc,_Z12FUN_00478bfcPKcj,src/engine/MtDTI
 00478c4c,_Z12FUN_00478c4cj,src/engine/MtDTI
 00478ca4,_ZN5MtDTI12FUN_00478ca4Ev,src/engine/MtDTI
@@ -1441,6 +1457,7 @@ address,name,unit
 006f0898,_ZNK4sPad3Pad6getDTIEv,src/engine/sPad
 006f0900,_ZNK4uFog3Dti11newInstanceEv,src/engine/uFog
 006f0908,_ZNK4uFog6getDTIEv,src/engine/uFog
+006f0ac0,_ZNK4uGUI3Dti11newInstanceEv,src/engine/uGUI
 006f0e40,_ZNK5cArea3Dti11newInstanceEv,src/engine/cArea
 006f0e48,_ZNK5cArea6getDTIEv,src/engine/cArea
 006f1034,_ZNK5cUnit11getDrawModeEv,src/engine/cUnit
@@ -1709,6 +1726,7 @@ address,name,unit
 00720784,_ZNK9uColorFog6getEndEv,src/engine/uFog
 0072078c,_ZNK9uColorFog8getColorEv,src/engine/uFog
 007207b4,_ZNK9uColorFog8getStartEv,src/engine/uFog
+007301a0,__sti___8_uGUI_cpp,src/engine/uGUI
 00733ef4,__sti___9_cArea_cpp,src/engine/cArea
 0073417c,__sti___9_cUnit_cpp,src/engine/cUnit
 007341ec,__sti___9_cWind_cpp,src/engine/cWind
