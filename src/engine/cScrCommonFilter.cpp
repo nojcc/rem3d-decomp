@@ -13,6 +13,14 @@ cScrCommonFilter::cScrCommonFilter() : mScrType(-1) {
 cScrCommonFilter::~cScrCommonFilter() {
 }
 
+u32 cScrCommonFilter::getScrGroup() const {
+    return unk08;
+}
+
+u8 cScrCommonFilter::FUN_006b698c() const {
+    return unk0C;
+}
+
 void cScrCommonFilter::FUN_00138324(u32 index) {
     unk08 = index <= 32 ? 1 << index : 1;
     unk0C = index;

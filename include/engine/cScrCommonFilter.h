@@ -16,13 +16,9 @@ class cScrCommonFilter : public MtObject {
     // Adds the filter's members to another object's list, under the names given.
     void FUN_001384d0(MtPropertyList* list, MtObject* owner, const char* typeName, const char* groupName,
                       const char* indexName);
-    u32 getScrGroup() const {
-        return unk08;
-    }
+    u32 getScrGroup() const;
     void FUN_00138498(u32 group); // sets "ScrGroup"
-    u8 FUN_006b698c() const {
-        return unk0C;
-    }
+    u8 FUN_006b698c() const;      // "ScrGroup(Index)"
     void FUN_00138324(u32 index); // sets "ScrGroup(Index)"
 
     u32 mScrType;
