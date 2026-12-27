@@ -114,6 +114,7 @@ address,name,unit
 001fa2a8,_ZN12uOrthoCameraD0Ev,src/engine/uOrthoCamera
 00201b38,_ZN13MtPerformanceD0Ev,src/engine/sMain
 0020cedc,_ZNK13uCnsTinyChain10cChainNode12FUN_0020cedcEv,src/engine/uCnsTinyChain
+00218350,_ZN13uMotionCamera12FUN_00218350Ev,src/engine/uMotionCamera
 002183a0,_ZN13uMotionCamera12FUN_002183a0Ev,src/engine/uMotionCamera
 002183a8,_ZN13uMotionCamera12FUN_002183a8EP11rCameraList,src/engine/uMotionCamera
 002183e4,_ZN13uMotionCamera4vf10EP14MtPropertyList,src/engine/uMotionCamera

@@ -141,6 +141,7 @@ vaddr,name,mangled
 00201b38,MtPerformance::~MtPerformance,_ZN13MtPerformanceD0Ev
 00208ff8,cParticleNode::cParticleNode,_ZN13cParticleNodeC1Ej
 0020cedc,uCnsTinyChain::cChainNode::FUN_0020cedc,_ZNK13uCnsTinyChain10cChainNode12FUN_0020cedcEv
+00218350,uMotionCamera::FUN_00218350,_ZN13uMotionCamera12FUN_00218350Ev
 002183a0,uMotionCamera::FUN_002183a0,_ZN13uMotionCamera12FUN_002183a0Ev
 002183a8,uMotionCamera::FUN_002183a8,_ZN13uMotionCamera12FUN_002183a8EP11rCameraList
 002183e4,uMotionCamera::vf10,_ZN13uMotionCamera4vf10EP14MtPropertyList

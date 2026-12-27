@@ -18,6 +18,11 @@ class rCameraList : public cResource {
         Motion* mpMotion[1]; // mMotionNum of them
     };
 
+    // The motion of that number, or 0. The name is ours.
+    Motion* getMotion(u32 no) const {
+        return mpHeader ? (no < mpHeader->mMotionNum ? mpHeader->mpMotion[no] : 0) : 0;
+    }
+
     Header* mpHeader;
     char unk64[4];
 };

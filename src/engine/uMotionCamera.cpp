@@ -36,19 +36,16 @@ uMotionCamera::~uMotionCamera() {
     }
 }
 
-#ifdef NON_MATCHING
-// 00218350. The original reads mCut before the header and keeps the branches where ours are conditional instructions.
 f32 uMotionCamera::FUN_00218350() {
-    if (mpCameraList) {
-        rCameraList::Header* header = mpCameraList->mpHeader;
-        rCameraList::Motion* motion = header && header->mMotionNum > mCut ? header->mpMotion[mCut] : 0;
-        if (motion) {
-            return static_cast<f32>(motion->mFrameNum);
-        }
+    if (!mpCameraList) {
+        return 0.0f;
     }
-    return 0.0f;
+    rCameraList::Motion* motion = mpCameraList->getMotion(mCut);
+    if (!motion) {
+        return 0.0f;
+    }
+    return static_cast<f32>(motion->mFrameNum);
 }
-#endif
 
 void uMotionCamera::FUN_002183a8(rCameraList* list) {
     if (mpCameraList) {
