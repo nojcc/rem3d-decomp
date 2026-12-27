@@ -45,6 +45,7 @@ class cPcsCamera : public cCameraBase {
     virtual ~cPcsCamera();
     virtual void vf10(MtPropertyList* list);
 
+    bool unkA4;
     // The type is not known: it is registered as a class reference, and from its label it is probably an
     // rCameraBase::cInterp.
     MtObject* mpInterp;
