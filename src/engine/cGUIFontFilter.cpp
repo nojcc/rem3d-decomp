@@ -1,0 +1,199 @@
+#include "engine/cGUIFontFilter.h"
+
+#include "engine/MtPropertyList.h"
+
+MtObject* cGUIFontFilter::Dti::newInstance() const {
+    return 0;
+}
+
+void cGUIFontFilterShadow::setDistance(u32 distance) {
+    mDistance = distance;
+    updateOffset();
+}
+
+void cGUIFontFilterShadow::setRotation(u32 rotation) {
+    mRotation = rotation;
+    updateOffset();
+}
+
+void cGUIFontFilterShadow::vf10(MtPropertyList* list) {
+    vf18(list);
+}
+
+void cGUIFontFilterShadow::vf18(MtPropertyList* list) {
+    list->FUN_002234b8(MtProperty(this, "Distance", MtProperty::TYPE_U32, &cGUIFontFilterShadow::getDistance,
+                                  &cGUIFontFilterShadow::setDistance));
+    list->FUN_002234b8(MtProperty(this, "Rotation", MtProperty::TYPE_U32, &cGUIFontFilterShadow::getRotation,
+                                  &cGUIFontFilterShadow::setRotation));
+    list->FUN_002234b8(MtProperty(this, "Color", MtProperty::TYPE_COLOR, &cGUIFontFilterShadow::getColor,
+                                  &cGUIFontFilterShadow::setColor));
+}
+
+// The instructions that put the colour together are in another order.
+#ifdef NON_MATCHING
+void cGUIFontFilterShadow::vf24(const Context& context, const DrawInfo& info, const Vertex& letter) {
+    Vertex* vertex = static_cast<Vertex*>(FUN_0048fb9c(context.mpBuffer, 1, sizeof(Vertex)));
+    if (vertex) {
+        MtColor shadow = mColor;
+        MtColor color(shadow.c.r, shadow.c.g, shadow.c.b,
+                      static_cast<u16>(shadow.c.a * (letter.mColor[0] >> 24)) / 255);
+        *vertex = letter;
+        f32 scaleX = 1.0f;
+        f32 scaleY = 1.0f;
+        if (info.mSize > 0.0f) {
+            scaleX = info.mSize / info.mpFont->mSize;
+            scaleY = info.mSize / info.mpFont->mSize;
+        }
+        f32 x = mOffsetX * scaleX;
+        f32 y = mOffsetY * scaleY;
+        vertex->mPos[0] += x;
+        vertex->mPos[1] += y;
+        vertex->mPos[2] += x;
+        vertex->mPos[3] += y;
+        vertex->mColor[0] = vertex->mColor[1] = vertex->mColor[2] = vertex->mColor[3] = color.rgba;
+    }
+}
+#endif
+
+void cGUIFontFilterShadow::setColor(const MtColor& color) {
+    mColor = color;
+}
+
+void cGUIFontFilterBorder::setDistance(s32 distance) {
+    mDistance = distance;
+}
+
+void cGUIFontFilterBorder::vf10(MtPropertyList* list) {
+    vf18(list);
+}
+
+void cGUIFontFilterBorder::vf18(MtPropertyList* list) {
+    list->FUN_002234b8(
+        MtProperty(this, "Type", MtProperty::TYPE_U32, &cGUIFontFilterBorder::getType, &cGUIFontFilterBorder::setType));
+    list->FUN_002234b8(MtProperty(this, "Distance", MtProperty::TYPE_S32, &cGUIFontFilterBorder::getDistance,
+                                  &cGUIFontFilterBorder::setDistance));
+    list->FUN_002234b8(MtProperty(this, "Color", MtProperty::TYPE_COLOR, &cGUIFontFilterBorder::getColor,
+                                  &cGUIFontFilterBorder::setColor));
+}
+
+void cGUIFontFilterBorder::setType(u32 type) {
+    mType = type;
+}
+
+void cGUIFontFilterBorder::setColor(const MtColor& color) {
+    mColor = color;
+}
+
+void cGUIFontFilterShading::vf10(MtPropertyList* list) {
+    vf18(list);
+}
+
+void cGUIFontFilterShading::vf18(MtPropertyList* list) {
+    list->FUN_002234b8(MtProperty(this, "Color", MtProperty::TYPE_COLOR, &cGUIFontFilterShading::getColor,
+                                  &cGUIFontFilterShading::setColor));
+}
+
+void cGUIFontFilterShading::setColor(const MtColor& color) {
+    mColor = color;
+}
+
+void cGUIFontFilterGradationOverlay::vf10(MtPropertyList* list) {
+    vf18(list);
+}
+
+void cGUIFontFilterGradationOverlay::vf18(MtPropertyList* list) {
+    list->FUN_002234b8(
+        MtProperty(this, "Texture", "resource",
+                   reinterpret_cast<MtProperty::GetResource>(&cGUIFontFilterGradationOverlay::getTexture),
+                   static_cast<MtProperty::SetResource>(&cGUIFontFilterGradationOverlay::setTexture)));
+}
+
+void cGUIFontFilterTextureBlend::vf10(MtPropertyList* list) {
+    vf18(list);
+}
+
+void cGUIFontFilterTextureBlend::vf18(MtPropertyList* list) {
+    list->FUN_002234b8(MtProperty(this, "Type", MtProperty::TYPE_U32, &cGUIFontFilterTextureBlend::getType,
+                                  &cGUIFontFilterTextureBlend::setType));
+    list->FUN_002234b8(MtProperty(this, "Texture", "resource",
+                                  reinterpret_cast<MtProperty::GetResource>(&cGUIFontFilterTextureBlend::getTexture),
+                                  static_cast<MtProperty::SetResource>(&cGUIFontFilterTextureBlend::setTexture)));
+}
+
+// The original loads the old texture before it keeps the new one in a register.
+#ifdef NON_MATCHING
+void cGUIFontFilterGradationOverlay::setTexture(cResource* texture) {
+    if (mpTexture != texture) {
+        if (mpTexture) {
+            FUN_00697960(mpTexture);
+            mpTexture = 0;
+        }
+        mpTexture = texture;
+        if (texture) {
+            FUN_00697924(texture);
+        }
+    }
+}
+
+void cGUIFontFilterTextureBlend::setTexture(cResource* texture) {
+    if (mpTexture != texture) {
+        if (mpTexture) {
+            FUN_00697960(mpTexture);
+            mpTexture = 0;
+        }
+        mpTexture = texture;
+        if (texture) {
+            FUN_00697924(texture);
+        }
+    }
+}
+#endif
+
+void cGUIFontFilterTextureBlend::setType(u32 type) {
+    mType = type;
+}
+
+// The two offsets are zeroed through other registers.
+#ifdef NON_MATCHING
+MT_NEW_INSTANCE(cGUIFontFilterShadow)
+#endif
+
+u32 cGUIFontFilterShadow::getDistance() const {
+    return mDistance;
+}
+
+u32 cGUIFontFilterShadow::getRotation() const {
+    return mRotation;
+}
+
+MtColor cGUIFontFilterShadow::getColor() const {
+    return mColor;
+}
+
+s32 cGUIFontFilterBorder::getDistance() const {
+    return mDistance;
+}
+
+u32 cGUIFontFilterBorder::getType() const {
+    return mType;
+}
+
+MtColor cGUIFontFilterBorder::getColor() const {
+    return mColor;
+}
+
+MtColor cGUIFontFilterShading::getColor() const {
+    return mColor;
+}
+
+u32 cGUIFontFilterTextureBlend::getType() const {
+    return mType;
+}
+
+cResource* cGUIFontFilterGradationOverlay::getTexture() {
+    return mpTexture;
+}
+
+cResource* cGUIFontFilterTextureBlend::getTexture() {
+    return mpTexture;
+}

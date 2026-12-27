@@ -1,0 +1,159 @@
+#ifndef ENGINE_C_GUI_FONT_FILTER_H
+#define ENGINE_C_GUI_FONT_FILTER_H
+
+#include "engine/MtColor.h"
+#include "engine/MtObject.h"
+#include "engine/cResource.h"
+
+extern const f32 DAT_008e5990[];   // the sine of a full turn in 4096 steps
+extern const MtColor DAT_008b6494; // probably opaque black
+
+// An effect on the letters a GUI object draws.
+class cGUIFontFilter : public MtObject {
+    MT_CLASS(cGUIFontFilter)
+
+    // What a letter is drawn with; the names are ours.
+    struct FontData {
+        char unk00[0x78];
+        u32 unk78_0 : 8;
+        u32 mSize : 16; // probably the size of the font in pixels
+        u32 unk78_24 : 8;
+    };
+    struct DrawInfo {
+        const FontData* mpFont;
+        char unk04[0x14];
+        f32 mSize; // the size the letters are drawn at, or 0 for the font's own
+    };
+    struct Vertex {
+        f32 mPos[4];
+        u32 mColor[4];
+        u32 unk20[5];
+    };
+    struct DrawBuffer;
+    struct Context {
+        u32 unk00;
+        DrawBuffer* mpBuffer;
+    };
+
+    virtual void vf18(MtPropertyList* list) { // adds the filter's properties
+    }
+    virtual void vf1C() {
+    }
+    virtual void vf20() {
+    }
+    virtual void vf24(const Context& context, const DrawInfo& info, const Vertex& letter) { // draws under a letter
+    }
+    virtual void vf28() {
+    }
+    virtual bool vf2C() const {
+        return true;
+    }
+
+    char unk04[8];
+};
+
+// Probably the functions of the engine's buffers that gives memory for a number of items.
+void* FUN_0048fb9c(cGUIFontFilter::DrawBuffer* buffer, s32 num, u32 size);
+
+// The letter drawn around in one colour. Its draw function and factory are not written yet.
+class cGUIFontFilterBorder : public cGUIFontFilter {
+    MT_CLASS(cGUIFontFilterBorder)
+
+    virtual void vf10(MtPropertyList* list);
+    virtual void vf18(MtPropertyList* list);
+    virtual void vf24(const Context& context, const DrawInfo& info, const Vertex& letter);
+
+    u32 getType() const;
+    void setType(u32 type);
+    s32 getDistance() const;
+    void setDistance(s32 distance);
+    MtColor getColor() const;
+    void setColor(const MtColor& color);
+
+    u32 mType : 4;
+    s32 mDistance : 12;
+    u32 unk0C_16 : 16;
+    MtColor mColor;
+};
+
+// Its draw function is empty, so probably the colour is put on the letters elsewhere.
+class cGUIFontFilterShading : public cGUIFontFilter {
+    MT_CLASS(cGUIFontFilterShading)
+
+    virtual void vf10(MtPropertyList* list);
+    virtual void vf18(MtPropertyList* list);
+    virtual void vf24(const Context& context, const DrawInfo& info, const Vertex& letter);
+
+    MtColor getColor() const;
+    void setColor(const MtColor& color);
+
+    MtColor mColor;
+};
+
+// Its other functions are not written yet.
+class cGUIFontFilterGradationOverlay : public cGUIFontFilter {
+    MT_CLASS(cGUIFontFilterGradationOverlay)
+
+    virtual void vf10(MtPropertyList* list);
+    virtual void vf18(MtPropertyList* list);
+    virtual void vf24(const Context& context, const DrawInfo& info, const Vertex& letter);
+
+    cResource* getTexture(); // probably a texture, as the property is named; not const, by the link order
+    void setTexture(cResource* texture);
+
+    cResource* mpTexture;
+};
+
+// Its other functions are not written yet.
+class cGUIFontFilterTextureBlend : public cGUIFontFilter {
+    MT_CLASS(cGUIFontFilterTextureBlend)
+
+    virtual void vf10(MtPropertyList* list);
+    virtual void vf18(MtPropertyList* list);
+    virtual void vf24(const Context& context, const DrawInfo& info, const Vertex& letter);
+
+    u32 getType() const;
+    void setType(u32 type);
+    cResource* getTexture();
+    void setTexture(cResource* texture);
+
+    u32 mType : 4;
+    u32 unk0C_4 : 28;
+    cResource* mpTexture;
+};
+
+// The letter again, moved by a distance in a direction.
+class cGUIFontFilterShadow : public cGUIFontFilter {
+    MT_CLASS(cGUIFontFilterShadow)
+
+    cGUIFontFilterShadow() : mDistance(5), mRotation(45), mOffsetX(0.0f), mOffsetY(0.0f), mColor(DAT_008b6494) {
+    }
+    virtual void vf10(MtPropertyList* list);
+    virtual void vf18(MtPropertyList* list);
+    virtual void vf24(const Context& context, const DrawInfo& info, const Vertex& letter);
+
+    u32 getDistance() const;
+    void setDistance(u32 distance);
+    u32 getRotation() const;
+    void setRotation(u32 rotation); // in degrees
+    MtColor getColor() const;
+    void setColor(const MtColor& color);
+
+    // The names of the two below are ours. A step is one of 4096 in a full turn.
+    static f32 sine(f32 step) {
+        return DAT_008e5990[static_cast<s32>(step) & 0xfff];
+    }
+    void updateOffset() {
+        mOffsetX = DAT_008e5990[(static_cast<s32>(mRotation * (4096.0f / 360.0f)) + 1024) & 0xfff] * mDistance;
+        mOffsetY = sine(mRotation * (4096.0f / 360.0f)) * mDistance;
+    }
+
+    u32 mDistance : 12;
+    u32 mRotation : 10;
+    u32 unk0C_22 : 10;
+    f32 mOffsetX;
+    f32 mOffsetY;
+    MtColor mColor;
+};
+
+#endif

@@ -40,6 +40,7 @@ vaddr,name,unit
 0083e3d4,.constdata,src/engine/uModelMotion
 0083ef84,.constdata,src/engine/nHIDCameraParam
 0083f714,.constdata,src/engine/MtNetObject
+0083fa38,.constdata,src/engine/cGUIFontFilter
 0083fc50,.constdata,src/engine/cWind
 00841aa0,configuration_table,src/zlib/1.2.1/deflate
 00849848,.constdata,src/demo/rAttackParam
@@ -81,6 +82,7 @@ vaddr,name,unit
 0085cfe0,_ZTV19uGrassWindDirection,
 0085d154,_ZTV20MtPerformanceCounter,
 0085d1b8,_ZTV20cAICopiableParameter,
+0085d2f4,_ZTV20cGUIFontFilterShadow,
 0085df18,_ZTV5MtDTI,
 0085dfd8,_ZTV5cUnit,
 0085e020,_ZTV5cWind,
@@ -178,6 +180,7 @@ vaddr,name,unit
 0089c434,_ZTVN8sLtSound6ReverbE,
 008a4bd2,DAT_008a4bd2,
 008ab6d0,DAT_008ab6d0,
+008b6494,DAT_008b6494,
 008b6568,DAT_008b6568,
 008be710,DAT_008be710,
 008be760,DAT_008be760,
@@ -218,6 +221,7 @@ vaddr,name,unit
 008e0d3c,_ZN5mercs10cKillCount5cKill3DTIE,
 008e0e80,_ZN5mercs15cUnitVisibility3DTIE,
 008e4cc4,_ZN7MtArray3DTIE,
+008e5990,DAT_008e5990,
 008edca0,DAT_008edca0,
 008ee120,DAT_008ee120,
 008f1b94,_ZN8MtObject3DTIE,
@@ -254,6 +258,8 @@ vaddr,name,unit
 00916584,_ZN11MtNetObject3DTIE,
 009165a8,_ZN20MtPerformanceCounter3DTIE,
 009165cc,_ZN13MtPerformance3DTIE,
+00916e58,_ZN14cGUIFontFilter3DTIE,
+00916e7c,_ZN20cGUIFontFilterShadow3DTIE,
 00916fc0,_ZN13cParticleNode3DTIE,
 00917098,_ZN5cWind3DTIE,
 009171a4,_ZN10nCollision16cScrCommonFilter3DTIE,
