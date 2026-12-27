@@ -22,7 +22,7 @@ class uMerceChainSaw : public uMerceEnemy {
     char unk138F[5];
     u8 unk1394; // Probably a flag of the attack being made
     char unk1395[3];
-    f32 unk1398; // probably a time in seconds
+    UnkValue unk1398; // probably a time in seconds
     char unk139C[0xc];
     f32 unk13A8;
     char unk13AC[4];

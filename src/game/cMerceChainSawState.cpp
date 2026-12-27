@@ -54,28 +54,27 @@ static inline f32 toSeconds(f32 frames) {
     return frames * second;
 }
 
-#ifdef NON_MATCHING
-// The original reads unk110C as an integer and moves it through the stack before storing it.
 void cMerceChainSawStateWait::vf18(uCharaBase* chara, u32 arg, const void* param) {
     cMerceState::vf18(chara, arg, param);
     uMerceChainSaw* enemy = static_cast<uMerceChainSaw*>(chara);
     enemy->FUN_004f7dd8(0, enemy->mStateManager->unk3C != 0, 40.0f, 0.0f, 1.0f, 1);
-    if (enemy->unk1398 <= 0.0f) {
-        enemy->unk1398 = enemy->unk110C;
+    if (enemy->unk1398.f <= 0.0f) {
+        enemy->unk1398.f = enemy->getUnk110C().f;
     }
 }
 
+#ifdef NON_MATCHING
 // Only the order of the loads and the registers of the two times differ.
 void cMerceChainSawStateWait::vf2C(uCharaBase* chara) {
     cMerceState::vf2C(chara);
     uMerceChainSaw* enemy = static_cast<uMerceChainSaw*>(chara);
-    f32 time = enemy->unk1398;
+    f32 time = enemy->unk1398.f;
     time -= toSeconds(enemy->mDeltaTime);
     if (time <= 0.0f) {
         time = 0.0f;
         enemy->unk1150 = 1;
     }
-    enemy->unk1398 = time;
+    enemy->unk1398.f = time;
 }
 #endif
 
@@ -177,8 +176,6 @@ void cMerceChainSawStateRun::vf2C(uCharaBase* chara) {
 cMerceChainSawStateAtkCut::~cMerceChainSawStateAtkCut() {
 }
 
-#ifdef NON_MATCHING
-// The original reads unk110C as an integer and moves it through the stack before storing it.
 void cMerceChainSawStateAtkCut::vf18(uCharaBase* chara, u32 arg, const void* param) {
     cMerceState::vf18(chara, arg, param);
     uMerceChainSaw* enemy = static_cast<uMerceChainSaw*>(chara);
@@ -187,7 +184,7 @@ void cMerceChainSawStateAtkCut::vf18(uCharaBase* chara, u32 arg, const void* par
     enemy->unk1128 = pos;
     enemy->setUnk1124(entry->unk18);
     enemy->FUN_004f7dd8(0, 1, 30.0f, 0.0f, 1.0f, 1);
-    unk20 = enemy->unk110C;
+    unk20 = enemy->getUnk110C().f;
     enemy->unk1394 = entry->unk1D;
     if (entry->unk1D) {
         enemy->FUN_004fb548(3, 1);
@@ -196,6 +193,7 @@ void cMerceChainSawStateAtkCut::vf18(uCharaBase* chara, u32 arg, const void* par
     }
 }
 
+#ifdef NON_MATCHING
 // Only the two registers that hold 0.0f and 1.0f differ.
 void cMerceChainSawStateAtkCut::vf2C(uCharaBase* chara) {
     uMerceEnemy* enemy = static_cast<uMerceEnemy*>(chara);
@@ -222,14 +220,12 @@ void cMerceChainSawStateAtkCut::vf2C(uCharaBase* chara) {
 cMerceChainSawStateAtkTurnCut::~cMerceChainSawStateAtkTurnCut() {
 }
 
-#ifdef NON_MATCHING
-// The original reads unk110C as an integer and moves it through the stack before storing it.
 void cMerceChainSawStateAtkTurnCut::vf18(uCharaBase* chara, u32 arg, const void* param) {
     cMerceState::vf18(chara, arg, param);
     uMerceChainSaw* enemy = static_cast<uMerceChainSaw*>(chara);
     const Param* entry = static_cast<const Param*>(param);
     enemy->FUN_004f7dd8(0, 1, 30.0f, 0.0f, 1.0f, 1);
-    unk20 = enemy->unk110C;
+    unk20 = enemy->getUnk110C().f;
     enemy->unk1394 = entry->unk1D;
     if (entry->unk1D) {
         enemy->FUN_004fb548(3, 1);
@@ -238,6 +234,7 @@ void cMerceChainSawStateAtkTurnCut::vf18(uCharaBase* chara, u32 arg, const void*
     }
 }
 
+#ifdef NON_MATCHING
 // Only the two registers that hold 0.0f and 1.0f differ.
 void cMerceChainSawStateAtkTurnCut::vf2C(uCharaBase* chara) {
     uMerceEnemy* enemy = static_cast<uMerceEnemy*>(chara);
