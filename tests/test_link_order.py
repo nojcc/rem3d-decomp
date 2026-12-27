@@ -105,3 +105,17 @@ def test_generated_helpers():
     assert not link_order.problems(found)
     late = [(0x1000, "Foo::bar", "_ZN3Foo3barEv"), (0x1008, "Foo::<Func1>", "<Func1>@src/game/a")]
     assert link_order.problems(link_order.compared_rows(late, functions, LIBRARIES, bytes(0x2000), 0x1000))
+
+
+def test_static_initialisers():
+    """By the length of the file's name, as a number, and then by the name; the two programs' files are equals."""
+
+    def fits(*files):
+        rows = [(i, "__sti___%d_%s_cpp" % (len(f) + 4, f), "src/" + f) for i, f in enumerate(files)]
+        return not link_order.problems(link_order.initialiser_rows(rows))
+
+    assert fits("cArea", "cUnit", "uCoord", "uCoord", "uLtFilter", "cGameObjects")
+    assert not fits("uCoord", "cArea")
+    assert not fits("cResource", "uFilter", "cKillCount")
+    assert fits("cResource", "uLtFilter", "cKillCount")
+    assert link_order.initialiser_rows([(0, "gShared", "src/a")]) == []

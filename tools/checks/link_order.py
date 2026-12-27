@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""link_order.py: the names of symbols/functions.csv fit the order in which the linker put the functions.
+"""link_order.py: the names of symbols/functions.csv fit the order in which the linker put the functions, and those
+of the static initialisers in symbols/data.csv the order of theirs.
 
 armlink sorted its sections by name, in ASCII (docs/executable.md, "Link order"): "i.<symbol>" for a function and
 "t.<symbol>" for an instance of a template. So of two real names, the one at the lower address sorts first. This
@@ -21,6 +22,9 @@ reports names that cannot both be right. Every two names are compared, of any cl
 
 Constructors, destructors, inline copies that another file kept and the functions that "elsewhere" lists need no
 exception: their section has their own name, wherever it came from.
+
+The static initialisers, __sti___<n>_<file>_cpp, lie by n, the length of <file>_cpp, and then by the file's name, so
+each address limits the name of our file (docs/executable.md, "Link order"). Both programs' files are compared.
 
     python3 tools/checks/link_order.py
 
@@ -46,6 +50,8 @@ START = re.compile(r"_Z(N[rVK]*|L)?")
 PLACEHOLDER = re.compile(r"(FUN_[0-9a-fA-F]{8}|vf[0-9A-F]+)$")
 OUR_CLASS = re.compile(r"Unk[0-9a-fA-F]{2,}$")
 LENGTH = re.compile(r"\d+")
+
+INITIALISER = re.compile(r"__sti___(\d+)_(\w+)_cpp$")
 
 # section: the section's name, or for a placeholder its start (partial); unknown: (where, what) for each part from
 # which section is our own guess.
@@ -140,6 +146,16 @@ def compared_rows(rows, functions, libraries, original, base):
     return sorted(found)
 
 
+def initialiser_rows(rows):
+    """The Rows of the static initialisers among (address, name, unit), by address. Their section stands for the
+    order they have, which is by the number as a number."""
+    found = []
+    for address, name, unit in rows:
+        if match := INITIALISER.match(name):
+            found.append(Row(address, unit, "%03d_%s" % (int(match[1]), match[2]), ()))
+    return sorted(found)
+
+
 def problems(rows):
     """A line for each name that has to go, rows being by address: the one that disagrees with the most others
     first."""
@@ -180,12 +196,15 @@ def main(argv=None):
     with open(project.root / "symbols" / "functions.csv", newline="") as f:
         table = [(int(r["vaddr"], 16), r["name"], r["mangled"]) for r in csv.DictReader(f)]
     rows = compared_rows(table, functions, project.config["libraries"], original, project.base)
-    lines = problems(rows)
+    with open(project.root / "symbols" / "data.csv", newline="") as f:
+        data = [(int(r["vaddr"], 16), r["name"], r["unit"]) for r in csv.DictReader(f)]
+    initialisers = initialiser_rows(data)
+    lines = problems(rows) + problems(initialisers)
     if lines:
         print("\n".join(lines))
         print("link_order: %d name(s) do not fit the link order (docs/executable.md)" % len(lines))
         return 1
-    print("link_order: %d names fit the link order" % len(rows))
+    print("link_order: %d names and %d static initialisers fit the link order" % (len(rows), len(initialisers)))
     return 0
 
 

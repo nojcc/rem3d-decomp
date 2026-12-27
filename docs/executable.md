@@ -55,7 +55,8 @@ its neighbours). C names obey the same rule: zlib's public names appear in ASCII
 
 **Static initialisers** do not follow ASCII order of their section names. They are ordered by the length of the
 source file's stem as a number (3 up to 34), then by the stem. The reason is not known. The `.init_array` table
-(`0x8101C8`) keeps the order of the objects instead.
+(`0x8101C8`) keeps the order of the objects instead. `tools/checks/link_order.py` holds the
+names of the initialisers in `symbols/data.csv` to this order.
 
 ### What the order says about unknown names
 
