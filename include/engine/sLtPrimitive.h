@@ -60,8 +60,8 @@ class sLtPrimitive : public cSystem {
     virtual void vf50();
     virtual void vf54();
 
-    cPrim* FUN_001f7714(void* context, u32 type, u32 color);
-    cPrim* FUN_001f774c(void* context, u32 type, u32 color);
+    cPrim* FUN_001f7714(void* context, u32 type, const void* owner);
+    cPrim* FUN_001f774c(void* context, u32 type, const void* owner);
 
     u32 unk14; // probably the state: 0 made, 1 set up, 2 destroyed
     u32 unk18[3];

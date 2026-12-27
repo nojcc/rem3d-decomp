@@ -76,9 +76,9 @@ class cPrim : public cPrimObj {
     virtual ~cPrim();
     virtual void vf10(MtPropertyList* list);
 
-    void setState(const State& state, u32 color) {
+    void setState(const State& state, const void* owner) {
         unk5C = state.mValue;
-        unk60 = color >> 8;
+        unk60 = reinterpret_cast<u32>(owner) >> 8;
     }
 
     cPrimTagList::Result FUN_004922d4(); // probably: pop
@@ -95,7 +95,7 @@ class cPrim : public cPrimObj {
     u32 unk50;
     Pair unk54;
     u32 unk5C;
-    u32 unk60;
+    u32 unk60; // probably what the primitives are grouped by: their owner's address
     s32 unk64;
     u32 unk68;
     u32 unk6C;

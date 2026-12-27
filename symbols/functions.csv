@@ -282,8 +282,8 @@ vaddr,name,mangled
 001f678c,sLtPrimitive::Dti::~Dti,_ZN12sLtPrimitive3DtiD1Ev
 001f6790,sLtPrimitive::vf28,_ZN12sLtPrimitive4vf28Ev
 001f67d8,sLtPrimitive::vf40,_ZN12sLtPrimitive4vf40EPvPNS_8DrawListE
-001f7714,sLtPrimitive::FUN_001f7714,_ZN12sLtPrimitive12FUN_001f7714EPvjj
-001f774c,sLtPrimitive::FUN_001f774c,_ZN12sLtPrimitive12FUN_001f774cEPvjj
+001f7714,sLtPrimitive::FUN_001f7714,_ZN12sLtPrimitive12FUN_001f7714EPvjPKv
+001f774c,sLtPrimitive::FUN_001f774c,_ZN12sLtPrimitive12FUN_001f774cEPvjPKv
 001f7798,sLtPrimitive::vf34,_ZN12sLtPrimitive4vf34EPv
 001f7850,sLtPrimitive::sLtPrimitive,_ZN12sLtPrimitiveC1Ejjj
 001f7918,sLtPrimitive::~sLtPrimitive,_ZN12sLtPrimitiveD0Ev

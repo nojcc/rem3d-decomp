@@ -48,22 +48,22 @@ void sLtPrimitive::vf54() {
     mpPrim[0]->FUN_0049236c();
 }
 
-cPrim* sLtPrimitive::FUN_001f7714(void* context, u32 type, u32 color) {
+cPrim* sLtPrimitive::FUN_001f7714(void* context, u32 type, const void* owner) {
     cPrim* prim = mpPrim[0];
     prim->FUN_004923d4(context);
-    prim->setState(cPrim::State().type(type), color);
+    prim->setState(cPrim::State().type(type), owner);
     return prim;
 }
 
-cPrim* sLtPrimitive::FUN_001f774c(void* context, u32 type, u32 color) {
+cPrim* sLtPrimitive::FUN_001f774c(void* context, u32 type, const void* owner) {
     cPrim* prim = mpPrim[0];
     if (type == 2) {
         prim->FUN_004923d4(context);
-        prim->setState(cPrim::State().type(12), color);
+        prim->setState(cPrim::State().type(12), owner);
         return prim;
     }
     prim->FUN_004923d4(context);
-    prim->setState(cPrim::State().type(6), color);
+    prim->setState(cPrim::State().type(6), owner);
     return prim;
 }
 

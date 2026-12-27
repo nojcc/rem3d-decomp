@@ -211,8 +211,8 @@ address,name,unit
 001f6788,_ZN12sLtPrimitive4vf1CEv,src/engine/sLtPrimitive
 001f678c,_ZN12sLtPrimitive3DtiD1Ev,src/engine/sLtPrimitive
 001f6790,_ZN12sLtPrimitive4vf28Ev,src/engine/sLtPrimitive
-001f7714,_ZN12sLtPrimitive12FUN_001f7714EPvjj,src/engine/sLtPrimitive
-001f774c,_ZN12sLtPrimitive12FUN_001f774cEPvjj,src/engine/sLtPrimitive
+001f7714,_ZN12sLtPrimitive12FUN_001f7714EPvjPKv,src/engine/sLtPrimitive
+001f774c,_ZN12sLtPrimitive12FUN_001f774cEPvjPKv,src/engine/sLtPrimitive
 001f7798,_ZN12sLtPrimitive4vf34EPv,src/engine/sLtPrimitive
 001f7850,_ZN12sLtPrimitiveC1Ejjj,src/engine/sLtPrimitive
 001f7918,_ZN12sLtPrimitiveD0Ev,src/engine/sLtPrimitive
