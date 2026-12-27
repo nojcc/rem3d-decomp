@@ -9,8 +9,6 @@ class uPlayer;
 
 class StateBase : public cCharaStateBase {
     MT_CLASS(StateBase)
-
-    void FUN_003f39a4(u32 arg);
 };
 
 class ClosedState : public StateBase {

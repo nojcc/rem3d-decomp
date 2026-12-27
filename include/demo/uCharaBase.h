@@ -32,6 +32,8 @@ class uCharaBase : public uGameModel {
     virtual void vfB4();
     virtual void vfB8();
 
+    bool FUN_00415bb0();
+
     char unkC9C[0x58];
     Unk00459334* unkCF4;
     char unkCF8[8];
