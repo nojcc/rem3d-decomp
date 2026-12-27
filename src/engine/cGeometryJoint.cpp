@@ -458,20 +458,20 @@ static inline bool isCollisionNode(const MtObject* object) {
     return object->getDTI()->isKindOf(cCollisionNode::DTI);
 }
 
-// Takes the element at index out of array, deleting it if the array owns its elements.
-// The body of MtArray::FUN_0064dab0, which the image has inline here.
-static inline void removeAt(MtArray& array, s32 index) {
-    if (array.mAutoDelete && array.mpArray[index]) {
-        delete array.mpArray[index];
+// to, if there is one and from is of the class dti; else a new shape of that class.
+static inline cGeometry* matchShape(cGeometry* to, const cGeometry* from, const MtDTI* dti) {
+    if (to) {
+        bool other = !from->getDTI()->isKindOf(*dti);
+        if (other) {
+            if (to) {
+                delete to;
+            }
+            to = static_cast<cGeometry*>(dti->newInstance());
+        }
+    } else {
+        to = static_cast<cGeometry*>(dti->newInstance());
     }
-    for (u32 i = index + 1; static_cast<s32>(i) < static_cast<s32>(array.mLength); i++) {
-        array.mpArray[i - 1] = array.mpArray[i];
-    }
-    array.mLength--;
-}
-
-static inline bool isOfClass(const MtObject* object, const MtDTI& type) {
-    return object->getDTI()->isKindOf(type);
+    return to;
 }
 
 void cCollisionNode::vf38(const cCollisionNode* source, bool keepDTI, bool copyShapes) {
@@ -496,7 +496,7 @@ void cCollisionNode::vf38(const cCollisionNode* source, bool keepDTI, bool copyS
     } else {
         u32 extra = num - sourceNum;
         for (u32 i = 0; i < extra; i++) {
-            removeAt(mGeometryArray, mGeometryArray.mLength - 1);
+            mGeometryArray.erase(mGeometryArray.mLength - 1);
         }
     }
     if (copyShapes) {
@@ -504,12 +504,8 @@ void cCollisionNode::vf38(const cCollisionNode* source, bool keepDTI, bool copyS
             cGeometry* from = const_cast<cCollisionNode*>(source)->FUN_00131a04(i);
             cGeometry* to = FUN_00131a04(i);
             if (from) {
-                if (!to || !isOfClass(from, *mpEditDTI)) {
-                    if (to) {
-                        delete to;
-                    }
-                    to = static_cast<cGeometry*>(mpEditDTI->newInstance());
-                }
+                // A replacement is not stored back into the array: the image does not either.
+                to = matchShape(to, from, mpEditDTI);
                 to->vf2C(from);
             }
         }
