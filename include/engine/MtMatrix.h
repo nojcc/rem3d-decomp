@@ -31,6 +31,13 @@ struct __attribute__((aligned(8))) MtMatrix {
     void FUN_0066c6f8(const MtVector3& eye, const MtVector3& target, const MtVector3& up);
     // Makes this a perspective projection; fovy is in radians.
     void FUN_0066d114(f32 near, f32 far, f32 fovy, f32 aspect);
+    // The angles of its rotation; uCoord::getAngle picks one by its order, 0 to 5 in the order declared here.
+    MtVector3 FUN_0071b420() const;
+    MtVector3 FUN_0071b4fc() const;
+    MtVector3 FUN_0071b5dc() const;
+    MtVector3 FUN_0071b6bc() const;
+    MtVector3 FUN_0071b798() const;
+    MtVector3 FUN_0071b874() const;
 };
 
 extern const MtMatrix DAT_008edb80; // identity
