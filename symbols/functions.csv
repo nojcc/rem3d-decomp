@@ -2237,7 +2237,7 @@ vaddr,name,mangled
 005e4824,mercs::Unk005e4824::Unk005e4824,_ZN5mercs11Unk005e4824C1Ej
 005e4834,mercs::Unk005e4824::Unk005e4824,_ZN5mercs11Unk005e4824C1Ett
 005e535c,mercs::Unk005e535c::Unk005e535c,_ZN5mercs11Unk005e535cC1Ev
-005e9270,mercs::Unk005e9270::FUN_005e9270,_ZN5mercs11Unk005e927012FUN_005e9270Efb
+005e9270,mercs::Unk005e9270::FUN_005e9270,_ZN5mercs11Unk005e927012FUN_005e9270Ebf
 005eb230,mercs::cEventCollision::vf10,_ZN5mercs15cEventCollision4vf10EP14MtPropertyList
 005eb6b0,mercs::cEventCollision::FUN_005eb6b0,_ZN5mercs15cEventCollision12FUN_005eb6b0Ev
 005eb6c4,mercs::cEventCollision::FUN_005eb6c4,_ZN5mercs15cEventCollision12FUN_005eb6c4Eib

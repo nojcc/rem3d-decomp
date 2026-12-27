@@ -193,7 +193,7 @@ void cMerceChickenStateDie::vf18(uCharaBase* chara, u32 arg, const void* param) 
     chicken->FUN_004f7e14(0, 21, 4.0f, 0.0f, 1.0f, 0);
     chicken->unkD18->FUN_005c4e58(17, -1, 0);
     chicken->unk1194 |= 2;
-    chicken->unkCF4->FUN_005e9270(0.0f, false);
+    chicken->unkCF4->FUN_005e9270(false, 0.0f);
     chicken->unkCB0 |= 2;
     unk14 = 1.0f;
     unk18 = chicken->mScale;
@@ -245,7 +245,7 @@ void cMerceChickenStateDieAir::vf18(uCharaBase* chara, u32 arg, const void* para
     chicken->FUN_004f7e14(0, 23, 4.0f, 0.0f, 1.0f, 0);
     chicken->unkD18->FUN_005c4e58(17, -1, 0);
     chicken->unk1194 |= 2;
-    chicken->unkCF4->FUN_005e9270(0.0f, false);
+    chicken->unkCF4->FUN_005e9270(false, 0.0f);
     chicken->unkCB0 |= 2;
     unk14 = 1.0f;
     unk18 = chicken->mScale;

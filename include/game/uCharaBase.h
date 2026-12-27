@@ -31,7 +31,7 @@ struct UnkAngle {
 // Objects a character points at whose classes are unknown.
 class Unk005e9270 {
   public:
-    void FUN_005e9270(f32 value, bool flag);
+    void FUN_005e9270(bool flag, f32 value);
 
     char unk00[0x58];
     u8 unk58;
