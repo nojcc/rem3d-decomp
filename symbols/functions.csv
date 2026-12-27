@@ -138,6 +138,7 @@ vaddr,name,mangled
 001ca380,cPrimBuffer::FUN_001ca380,_ZN11cPrimBuffer12FUN_001ca380Ev
 001ca39c,cPrimBuffer::vf10,_ZN11cPrimBuffer4vf10EP14MtPropertyList
 001ca3a0,cPrimBuffer::FUN_001ca3a0,_ZN11cPrimBuffer12FUN_001ca3a0Ej
+001ca3ec,cPrimBuffer::FUN_001ca3ec,_ZN11cPrimBuffer12FUN_001ca3ecEj
 001ca4f8,cPrimBuffer::Dti::~Dti,_ZN11cPrimBuffer3DtiD1Ev
 001ca4fc,cPrimBuffer::cPrimBuffer,_ZN11cPrimBufferC1Ev
 001ca524,cPrimBuffer::~cPrimBuffer,_ZN11cPrimBufferD0Ev

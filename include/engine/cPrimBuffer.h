@@ -23,6 +23,7 @@ class cPrimBuffer : public cPrimObj {
     virtual void vf10(MtPropertyList* list);
 
     void FUN_001ca380();           // probably: reset
+    void FUN_001ca3ec(u32 num);    // probably: asks for num elements
     Result FUN_001ca3a0(u32 used); // probably: takes the elements last asked for
 
     u32 unk04;      // the elements asked for and not yet taken

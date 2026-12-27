@@ -12,6 +12,11 @@
 class sLtPrimitive : public cSystem {
     MT_CLASS(sLtPrimitive)
 
+    static sLtPrimitive* mpInstance; // the only one; not volatile
+    static sLtPrimitive* getInstance() {
+        return mpInstance;
+    }
+
     enum {
         PRIM_NUM = 1, // the name is ours
     };

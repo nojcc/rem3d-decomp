@@ -1,5 +1,7 @@
 #include "engine/cPrimBuffer.h"
 
+#include "engine/sLtPrimitive.h"
+
 cPrimBuffer::Dti cPrimBuffer::DTI("cPrimBuffer", dtiOf<cPrimObj>(), sizeof(cPrimBuffer));
 
 MT_NEW_INSTANCE(cPrimBuffer)
@@ -28,4 +30,13 @@ cPrimBuffer::Result cPrimBuffer::FUN_001ca3a0(u32 used) {
         return RESULT_OK;
     }
     return RESULT_NOT_STARTED;
+}
+
+void cPrimBuffer::FUN_001ca3ec(u32 num) {
+    unk0C = sLtPrimitive::getInstance()->mpBufferManager->take(num, &unk08, &unk14, &unk10);
+    if (unk0C == 0) {
+        unk08 = 0;
+        unk14 = 0;
+        unk10 = 0;
+    }
 }
