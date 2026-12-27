@@ -2,61 +2,83 @@
 #define ENGINE_U_CONSTRAINT_H
 
 #include "engine/cUnit.h"
+#include "engine/uModel.h"
 
 class cResource;
-class uModel;
 
+// Makes a joint follow something else. The constraints on one joint form a list, in the order of mPri.
 class uConstraint : public cUnit {
     MT_CLASS(uConstraint)
 
-    virtual bool vf0C() const;
-    virtual void vf10(MtPropertyList* list);
-    virtual void vf18();
-    virtual void vf20();
-    virtual void vf3C();
-    virtual void vf40();
-    virtual void vf44();
-    virtual u32 vf48();             // probably how many targets it has
-    virtual MtObject* vf4C(u32 no); // probably the joint of target no
-    virtual void vf50(u32 value);
-    virtual void vf54();
-    virtual void vf58();
-    virtual void vf5C();
-    virtual void vf60(cResource* res); // probably sets the constraint's resource
-    virtual cResource* vf64();
-    virtual uModel* vf68();           // probably the model the constraint acts on
-    virtual void vf6C(uModel* model); // probably sets the models of the targets
-    virtual void vf70();
-    virtual void vf74() {
-    } // removed from the vtable in the image
-    virtual void vf78() {
-    } // removed from the vtable in the image
+    // The list's head, as the joint sees it.
+    class cConstraint : public uModel::Constraint {
+        MT_CLASS(cConstraint)
 
-    class Unk30 : public MtObject {
-      public:
-        virtual ~Unk30() {
-        }
-        // Slots the vtable has; nothing is known of these functions.
-        virtual void vf18();
-        virtual void vf1C();
-        virtual void vf20();
-        virtual void vf24();
-        virtual void vf28();
-        virtual void vf2C();
+        virtual void vf10(MtPropertyList* list);
+        virtual void vf18(uModel::Joint* joint, uModel* model);
+        virtual u32 vf1C();
+        virtual uModel::Joint* vf20(u32 no);
+
+        uConstraint* mpParent;
     };
 
     uConstraint() {
         FUN_001d419c();
     }
-    void FUN_001d419c();
-    void FUN_001d4bb4();
-    // Probably attaches the constraint to joint no of model; false if the model has no such joint.
-    bool FUN_001d442c(uModel* model, u32 no);
+    virtual ~uConstraint() {
+    }
 
-    Unk30 unk30;
-    char unk34[0x1c];
-    u32 unk50; // vf50 stores it
-    char unk54[0x14];
+    virtual void vf10(MtPropertyList* list);
+    virtual void vf18();
+    virtual void vf20();
+    virtual void vf3C();
+    virtual void vf40() {
+    } // removed from the vtable in the image
+    virtual void vf44() {
+    } // removed from the vtable in the image
+    virtual u32 vf48();                  // probably how many targets it has
+    virtual uModel::Joint* vf4C(u32 no); // probably the joint of target no
+    virtual void vf50(u32 value);        // sets mPri
+    virtual void vf54(uModel::Joint* joint, uModel* model) = 0;
+    virtual void vf58();
+    virtual void vf5C();
+    virtual void vf60(cResource* res); // takes mPri and mID from a constraint resource
+    virtual cResource* vf64() = 0;
+    virtual uModel* vf68();           // the getter of the mpModel property
+    virtual void vf6C(uModel* model); // its setter
+    virtual void vf70(uModel* model);
+    virtual void vf74() {
+    } // removed from the vtable in the image
+    virtual void vf78() {
+    } // removed from the vtable in the image
+
+    u32 FUN_006bebac() const { // "Pri"
+        return mPri;
+    }
+    void FUN_001d419c();
+    // Takes the constraint off its joint; false if it was on none.
+    bool FUN_001d4bb4();
+    // Puts the constraint on the joint's list.
+    bool FUN_001d4498(uModel::Joint* joint);
+    // The same for joint no of model; false if the model has no such joint.
+    bool FUN_001d442c(uModel* model, u32 no);
+    void FUN_001d5c9c(f32 blend, f32 speed);
+    void FUN_001d5ce0(); // sorts the joint's list by mPri
+
+    cConstraint mConstraint;
+    uConstraint* mpPrevCns;
+    uConstraint* mpNextCns;
+    uModel::Joint* mpParentJnt;
+    f32 mBlendWeight; // moves towards mBlend
+    u32 mID;
+    s32 unk4C; // the place in the joint's list, -1 when on none
+    u32 mPri;
+    uModel* mpModel;
+    f32 mBlendSpeed;
+    f32 mBlend;
+    f32 unk60;  // probably the time step
+    bool unk64; // probably ignores unk60
+    bool mEnable;
 };
 
 #endif

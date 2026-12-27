@@ -23,7 +23,7 @@ class uCnsIK : public uConstraint {
             mpJointInfo = 0;
         }
         virtual void vf10(MtPropertyList* list);
-        virtual void vf54();
+        virtual void vf54(uModel::Joint* joint, uModel* model);
         virtual void vf58() {
         }
         virtual void vf5C() {
@@ -88,9 +88,9 @@ class uCnsIK : public uConstraint {
     virtual void vf2C(void* context);
     virtual const char* getName();
     virtual u32 vf48();
-    virtual MtObject* vf4C(u32 no);
+    virtual uModel::Joint* vf4C(u32 no);
     virtual void vf50(u32 value);
-    virtual void vf54();
+    virtual void vf54(uModel::Joint* joint, uModel* model);
     virtual void vf58();
     virtual void vf5C();
     virtual void vf60(cResource* res);

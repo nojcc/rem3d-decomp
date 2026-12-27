@@ -29,6 +29,10 @@ class uCnsRotate : public uCnsRotateBase {
     MT_CLASS(uCnsRotate)
 
     virtual ~uCnsRotate();
+    virtual void vf54(uModel::Joint* joint, uModel* model);
+    virtual cResource* vf64() {
+        return 0;
+    } // removed from the vtable in the image
 };
 
 } // namespace mercs

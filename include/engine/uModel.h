@@ -107,7 +107,7 @@ class uModel : public uBaseModel {
         }
         virtual void vf10(MtPropertyList* list);
 
-        void FUN_006432f4(Constraint* constraint); // sets mpConstraint
+        void FUN_006432f4(Constraint* constraint); // sets mpConstraint and tells the model
         Joint* FUN_00643918();                     // the joint numbered mParent
         void FUN_00643948(u32 parent);             // sets mParent
         void setSymmetry(u32 symmetry);
@@ -183,7 +183,8 @@ class uModel : public uBaseModel {
         return &mMotion[no];
     }
 
-    char unk238[0x25c - 0x238];
+    char unk238[0x258 - 0x238];
+    u32 unk258;    // how many joints there are
     Joint* unk25C; // the joints
     u8* unk260;    // the index in unk25C of each joint number, 255 for none
     char unk264[0x278 - 0x264];

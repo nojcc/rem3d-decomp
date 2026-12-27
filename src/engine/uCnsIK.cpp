@@ -175,7 +175,7 @@ void uCnsIK::vf50(u32 value) {
             break;
         }
         if (i >= 1) {
-            mJointInfo[i].mCnsJoint.vf50(unk50);
+            mJointInfo[i].mCnsJoint.vf50(mPri);
         }
     }
 }
