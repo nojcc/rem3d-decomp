@@ -20,6 +20,9 @@ struct __attribute__((aligned(8))) MtMatrix {
         return *this;
     }
 
+    // The identity, through a reference; the name is ours.
+    static const MtMatrix& identity();
+
     // Makes this the view matrix of a camera at eye looking at target.
     void FUN_0066c6f8(const MtVector3& eye, const MtVector3& target, const MtVector3& up);
     // Makes this a perspective projection; fovy is in radians.
@@ -27,5 +30,9 @@ struct __attribute__((aligned(8))) MtMatrix {
 };
 
 extern const MtMatrix DAT_008edb80; // identity
+
+inline const MtMatrix& MtMatrix::identity() {
+    return DAT_008edb80;
+}
 
 #endif

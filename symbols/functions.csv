@@ -566,6 +566,7 @@ vaddr,name,mangled
 0072224c,operator delete[],_ZdaPv
 007232a8,__hardfp_log10f,__hardfp_log10f
 00724118,__hardfp_powf,__hardfp_powf
+00724a3c,__hardfp_tanf,__hardfp_tanf
 00724be4,__aeabi_atexit,
 00737d48,__sti___10_rModel_cpp,__sti___10_rModel_cpp
 0073e30c,__sti___12_MtObject_cpp,__sti___12_MtObject_cpp
