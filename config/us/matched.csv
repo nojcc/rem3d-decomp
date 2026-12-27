@@ -1121,6 +1121,7 @@ address,name,unit
 00696570,_ZN9cAIObjectC1Ev,src/engine/cAIObject
 00696580,_ZN9cAIObjectD0Ev,src/engine/cAIObject
 006965ac,_ZN9cAIObjectD1Ev,src/engine/cAIObject
+006966fc,_ZN9cAIPacketD0Ev,src/engine/cAIPacket
 00696ca0,_ZN9cGUIObj2D12FUN_00696ca0Ef,src/engine/cGUIObj2D
 00696cd4,_ZN9cGUIObj2D12FUN_00696cd4Ef,src/engine/cGUIObj2D
 00696d08,_ZN9cGUIObj2D12FUN_00696d08Ef,src/engine/cGUIObj2D
@@ -1660,6 +1661,7 @@ address,name,unit
 0071d864,_ZNK8sLtSound6Reverb3Dti11newInstanceEv,src/engine/sLtSound
 0071d8d0,_ZNK8sLtSound6Reverb6getDTIEv,src/engine/sLtSound
 0071d8dc,_ZNK8sLtSound6Reverb8isEnableEv,src/engine/sLtSound
+0071f494,_ZNK9cAIPacket6getDTIEv,src/engine/cAIPacket
 0071f560,_ZNK9cGUIObj2D12FUN_0071f560Ev,src/engine/cGUIObj2D
 0071f568,_ZNK9cGUIObj2D12FUN_0071f568Ev,src/engine/cGUIObj2D
 0071f570,_ZNK9cGUIObj2D12FUN_0071f570Ev,src/engine/cGUIObj2D
