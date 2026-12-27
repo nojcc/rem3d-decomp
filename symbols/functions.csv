@@ -141,6 +141,7 @@ vaddr,name,mangled
 0018d258,MtAllocator::~MtAllocator,_ZN11MtAllocatorD0Ev
 0018d29c,MtAllocator::~MtAllocator,_ZN11MtAllocatorD1Ev
 001bddc0,MtCylinder::FUN_001bddc0,_ZN10MtCylinder12FUN_001bddc0ERKS_RK9MtVector3
+001c0c08,MtLineSegment::FUN_001c0c08,_ZN13MtLineSegment12FUN_001c0c08ERKS_RK9MtVector3
 001c32c4,nZone::ShapeInfoOBB::vf24,_ZNK5nZone12ShapeInfoOBB4vf24ERK9MtVector3
 001c32cc,MtOBB::FUN_001c32cc,_ZN5MtOBB12FUN_001c32ccERKS_RK9MtVector3
 001c5360,MtSphere::FUN_001c5360,_ZN8MtSphere12FUN_001c5360ERKS_RK9MtVector3
@@ -1605,6 +1606,12 @@ vaddr,name,mangled
 006047e8,nZone::ShapeInfoCone::setHeight,_ZN5nZone13ShapeInfoCone9setHeightEf
 00604804,nZone::ShapeInfoCone::ShapeInfoCone,_ZN5nZone13ShapeInfoConeC1Ev
 00604868,nZone::ShapeInfoCone::~ShapeInfoCone,_ZN5nZone13ShapeInfoConeD0Ev
+006048c8,nZone::ShapeInfoLine::vf38,_ZN5nZone13ShapeInfoLine4vf38ERK9MtVector3
+00604960,nZone::ShapeInfoLine::vf10,_ZN5nZone13ShapeInfoLine4vf10EP14MtPropertyList
+00604a48,nZone::ShapeInfoLine::vf18,_ZN5nZone13ShapeInfoLine4vf18ERKNS_13ShapeInfoBaseE
+00604aa0,nZone::ShapeInfoLine::MyDTI::~MyDTI,_ZN5nZone13ShapeInfoLine5MyDTID1Ev
+00604aa4,nZone::ShapeInfoLine::ShapeInfoLine,_ZN5nZone13ShapeInfoLineC1Ev
+00604b08,nZone::ShapeInfoLine::~ShapeInfoLine,_ZN5nZone13ShapeInfoLineD0Ev
 00605698,nZone::ShapeInfoPoint::vf38,_ZN5nZone14ShapeInfoPoint4vf38ERK9MtVector3
 006056c4,nZone::ShapeInfoPoint::vf10,_ZN5nZone14ShapeInfoPoint4vf10EP14MtPropertyList
 0060576c,nZone::ShapeInfoPoint::vf18,_ZN5nZone14ShapeInfoPoint4vf18ERKNS_13ShapeInfoBaseE
@@ -2703,6 +2710,11 @@ vaddr,name,mangled
 00717840,nZone::ShapeInfoCone::vf24,_ZNK5nZone13ShapeInfoCone4vf24ERK9MtVector3
 00717908,nZone::ShapeInfoCone::getDTI,_ZNK5nZone13ShapeInfoCone6getDTIEv
 00717914,nZone::ShapeInfoCone::getHeight,_ZNK5nZone13ShapeInfoCone9getHeightEv
+0071791c,nZone::ShapeInfoLine::vf34,_ZNK5nZone13ShapeInfoLine4vf34Ev
+00717974,nZone::ShapeInfoLine::vf20,_ZNK5nZone13ShapeInfoLine4vf20Ev
+0071797c,nZone::ShapeInfoLine::MyDTI::newInstance,_ZNK5nZone13ShapeInfoLine5MyDTI11newInstanceEv
+00717a14,nZone::ShapeInfoLine::vf24,_ZNK5nZone13ShapeInfoLine4vf24ERK9MtVector3
+00717a1c,nZone::ShapeInfoLine::getDTI,_ZNK5nZone13ShapeInfoLine6getDTIEv
 00717ce8,nZone::ShapeInfoPoint::vf34,_ZNK5nZone14ShapeInfoPoint4vf34Ev
 00717d10,nZone::ShapeInfoPoint::vf20,_ZNK5nZone14ShapeInfoPoint4vf20Ev
 00717d18,nZone::ShapeInfoPoint::MyDTI::newInstance,_ZNK5nZone14ShapeInfoPoint5MyDTI11newInstanceEv

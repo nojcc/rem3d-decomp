@@ -3,6 +3,7 @@
 
 #include "engine/MtCapsule.h"
 #include "engine/MtCylinder.h"
+#include "engine/MtLineSegment.h"
 #include "engine/MtOBB.h"
 #include "engine/MtObject.h"
 #include "engine/MtSphere.h"
@@ -213,6 +214,22 @@ class ShapeInfoPoint : public ShapeInfoBase {
     virtual void vf38(const MtVector3& pos);
 
     MtVector3 mPos;
+};
+
+// A line segment.
+class ShapeInfoLine : public ShapeInfoBase {
+    MT_CLASS(ShapeInfoLine)
+
+    ShapeInfoLine();
+    virtual ~ShapeInfoLine();
+    virtual void vf10(MtPropertyList* list);
+    virtual bool vf18(const ShapeInfoBase& other);
+    virtual u32 vf20() const;
+    virtual bool vf24(const MtVector3& pos) const;
+    virtual MtVector3 vf34() const;
+    virtual void vf38(const MtVector3& pos);
+
+    MtLineSegment mLineSegment;
 };
 
 } // namespace nZone

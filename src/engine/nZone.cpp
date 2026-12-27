@@ -665,6 +665,62 @@ MtVector3 ShapeInfoPoint::vf34() const {
     return mPos;
 }
 
+namespace {
+// Between a and b, t of the way. The name is ours.
+inline MtVector3 blend(const MtVector3& a, const MtVector3& b, f32 t) {
+    f32 s = 1.0f - t;
+    MtVector3 r;
+    r.x = a.x * s + b.x * t;
+    r.y = a.y * s + b.y * t;
+    r.z = a.z * s + b.z * t;
+    return r;
+}
+} // namespace
+
+ShapeInfoLine::ShapeInfoLine() {
+    mLineSegment.p0 = MtVector3(-50.0f, 0.0f, 0.0f);
+    mLineSegment.p1 = MtVector3(50.0f, 0.0f, 0.0f);
+}
+
+#ifdef NON_MATCHING
+// Not matching: two registers are taken the other way round.
+MT_NEW_INSTANCE(ShapeInfoLine)
+#endif
+
+void ShapeInfoLine::vf38(const MtVector3& pos) {
+    MtLineSegment& line = mLineSegment;
+    MtVector3 center = vf34();
+    f32 x = pos.x - center.x, y = pos.y - center.y, z = pos.z - center.z;
+    line.p0.x += x;
+    line.p0.y += y;
+    line.p0.z += z;
+    line.p1.x += x;
+    line.p1.y += y;
+    line.p1.z += z;
+}
+
+bool ShapeInfoLine::vf18(const ShapeInfoBase& other) {
+    const ShapeInfoLine& line = static_cast<const ShapeInfoLine&>(other);
+    mDecay = line.mDecay;
+    mLineSegment = line.mLineSegment;
+    return true;
+}
+
+ShapeInfoLine::~ShapeInfoLine() {
+}
+
+u32 ShapeInfoLine::vf20() const {
+    return 8;
+}
+
+bool ShapeInfoLine::vf24(const MtVector3& pos) const {
+    return MtLineSegment::FUN_001c0c08(mLineSegment, pos);
+}
+
+MtVector3 ShapeInfoLine::vf34() const {
+    return blend(mLineSegment.p0, mLineSegment.p1, 0.5f);
+}
+
 #ifdef NON_MATCHING
 // Not matching: the tables of constants do not have the same layout.
 void ShapeInfoBase::vf10(MtPropertyList* list) {
@@ -781,6 +837,14 @@ void ShapeInfoPoint::vf10(MtPropertyList* list) {
     ShapeInfoBase::vf10(list);
     list->FUN_002234b8(MtProperty(this, "Shape", MtProperty::TYPE_GROUP, 4));
     list->FUN_002234b8(MtProperty(this, "mPos", &mPos));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+}
+
+void ShapeInfoLine::vf10(MtPropertyList* list) {
+    ShapeInfoBase::vf10(list);
+    list->FUN_002234b8(MtProperty(this, "Shape", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Position0", &mLineSegment.p0));
+    list->FUN_002234b8(MtProperty(this, "Position1", &mLineSegment.p1));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }
 #endif
