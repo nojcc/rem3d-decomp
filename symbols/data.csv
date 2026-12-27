@@ -23,6 +23,7 @@ vaddr,name,unit
 0074716c,__sti___14_cKillCount_cpp,src/demo/cKillCount
 00747600,__sti___14_cSkillPack_cpp,src/game/cSkillPack
 00747f3c,__sti___14_rCnsMatrix_cpp,src/engine/rCnsMatrix
+007481c4,__sti___14_rGeometry2_cpp,src/engine/rGeometry2
 00748368,__sti___14_rGrassWind_cpp,src/engine/rGrassWind
 007498e0,__sti___14_uCnsMatrix_cpp,src/engine/uCnsMatrix
 0074a818,__sti___15_MtAllocator_cpp,src/engine/MtAllocator
@@ -399,7 +400,11 @@ vaddr,name,unit
 0085fe48,_ZTVN10nCollision9cGeometryE,
 0085fea8,_ZTVN10rAIFSMList4InfoE,
 0085fedc,_ZTVN10rCnsMatrix5MyDTIE,
+0085ff04,_ZTVN10rGeometry214cGeometryArray5MyDTIE,
+0085ff18,_ZTVN10rGeometry214cGeometryArrayE,
 0085ff90,_ZTVN10rGeometry25MyDTIE,
+0085ffa4,_ZTVN10rGeometry29cGeometry5MyDTIE,
+0085ffb8,_ZTVN10rGeometry29cGeometryE,
 00860018,_ZTVN10rGrassWind5MyDTIE,
 0086002c,_ZTVN10rGrassWind9cParamSet5MyDTIE,
 00860840,_ZTVN10sVibration11VibrateSlotE,
@@ -1457,6 +1462,8 @@ vaddr,name,unit
 00923644,_ZN11rAIWayPoint4Link3DTIE,
 00923668,_ZN11rAIWayPoint4Node3DTIE,
 009236b0,_ZN10rGeometry23DTIE,
+009236d4,_ZN10rGeometry29cGeometry3DTIE,
+009236f8,_ZN10rGeometry214cGeometryArray3DTIE,
 0092371c,_ZN10rGrassWind3DTIE,
 00923740,_ZN10rGrassWind9cParamSet3DTIE,
 00925848,_ZN3app11uActionIcon10cIconParam3DTIE,
