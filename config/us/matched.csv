@@ -1100,6 +1100,7 @@ address,name,unit
 00609724,_ZN5sMainD1Ev,src/engine/sMain
 006097d8,_ZN5sUnit4vf30Eh,src/engine/sUnit
 00609808,_ZN5sUnit12FUN_00609808EP5cUnitPKj,src/engine/sUnit
+006099d0,_ZN5sUnit4vf10EP14MtPropertyList,src/engine/sUnit
 00609a6c,_ZN5sUnit12FUN_00609a6cEP5cUnit,src/engine/sUnit
 00609f44,_ZN5sUnit4vf1CEv,src/engine/sUnit
 0060a030,_ZN5sUnit4vf40Eh,src/engine/sUnit
@@ -1123,6 +1124,7 @@ address,name,unit
 0060a9dc,_ZN5sUnit9UnitGroup3DtiD1Ev,src/engine/sUnit
 0060aa10,_ZN5sUnit9UnitGroupD0Ev,src/engine/sUnit
 0060ab00,_ZN5sUnit9UnitGroupD1Ev,src/engine/sUnit
+0060ac74,_ZN5sUnit4vf3CEh,src/engine/sUnit
 0060ae30,_ZN5sUnit4vf28Ev,src/engine/sUnit
 0060af84,_ZN5sUnitD0Ev,src/engine/sUnit
 0060b078,_ZN5sUnitD1Ev,src/engine/sUnit

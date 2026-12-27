@@ -22,8 +22,7 @@ void sUnit::MoveLine::FUN_0060a508(bool parallel) {
     mParallel = parallel;
 }
 
-// Not exact: one of its pointers to member functions is kept twice in the constant data, where the original has it
-// once.
+// Not exact: the compiler picks other registers, and reads two words with one instruction where the original has two.
 #ifdef NON_MATCHING
 void sUnit::MoveLine::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mName", &mName, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
@@ -143,13 +142,10 @@ void sUnit::FUN_00609808(cUnit* unit, const u32* group) {
     }
 }
 
-// Not exact: its constants lie after those of MoveLine's list, which is not exact itself.
-#ifdef NON_MATCHING
 void sUnit::vf10(MtPropertyList* list) {
     cSystem::vf10(list);
     list->FUN_002234b8(MtProperty(this, "mMoveLine", mMoveLine[0], MtProperty::ATTR_ARRAY, getMoveLineNum()));
 }
-#endif
 
 // Takes the first element equal to object out of array, deleting it if the array owns it. The name is ours.
 static inline void erase(MtArray& array, MtObject* object) {
@@ -263,7 +259,7 @@ void sUnit::FUN_0060a470() {
 }
 #endif
 
-// Not exact: some registers differ, and the constant pointer to a member function lies elsewhere.
+// Not exact: some registers differ.
 #ifdef NON_MATCHING
 void sUnit::vf38(u8 line) {
     sMain* main = sMain::mpInstance;
@@ -370,9 +366,6 @@ void sUnit::vf18() {
     }
 }
 
-// Not exact: only the constant pointer to a member function lies elsewhere, after one constant more than the
-// original has for MoveLine::vf10.
-#ifdef NON_MATCHING
 void sUnit::vf3C(u8 line) {
     if (isStop()) {
         return;
@@ -405,7 +398,6 @@ void sUnit::vf3C(u8 line) {
         }
     }
 }
-#endif
 
 void sUnit::vf28() {
     if (isStop()) {
