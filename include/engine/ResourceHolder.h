@@ -4,10 +4,9 @@
 #include "engine/cResource.h"
 
 // A pointer that owns a reference to a resource. The names of the struct and of its members are ours. It is not the
-// registered cScopedResource<cResource>, which has a vtable of its own.
+// registered cScopedResource<cResource>, which has a vtable of its own. It has no constructor: its owners clear it
+// in theirs.
 struct ResourceHolder {
-    ResourceHolder() : mp(0) {
-    }
     void set(cResource* res) {
         if (mp != res) {
             release();

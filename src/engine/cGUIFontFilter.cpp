@@ -223,3 +223,7 @@ void cGUIFontFilterTextureBlend::vf28(Context& context) {
     u32 state = context.unk0C_0 + (context.unk08_0 ? 2 : 0);
     FUN_0048df98(context.mpBuffer, 0xd73762ab, DAT_008bfe40[state].unk04);
 }
+
+MT_NEW_INSTANCE(cGUIFontFilterGradationOverlay)
+
+MT_NEW_INSTANCE(cGUIFontFilterTextureBlend)

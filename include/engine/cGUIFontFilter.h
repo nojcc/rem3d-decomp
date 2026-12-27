@@ -113,6 +113,9 @@ class cGUIFontFilterShading : public cGUIFontFilter {
 class cGUIFontFilterGradationOverlay : public cGUIFontFilter {
     MT_CLASS(cGUIFontFilterGradationOverlay)
 
+    cGUIFontFilterGradationOverlay() {
+        mTexture.mp = 0;
+    }
     virtual ~cGUIFontFilterGradationOverlay() {
         mTexture.release();
     }
@@ -134,6 +137,10 @@ class cGUIFontFilterGradationOverlay : public cGUIFontFilter {
 class cGUIFontFilterTextureBlend : public cGUIFontFilter {
     MT_CLASS(cGUIFontFilterTextureBlend)
 
+    cGUIFontFilterTextureBlend() {
+        mType = 1;
+        mTexture.mp = 0;
+    }
     virtual ~cGUIFontFilterTextureBlend() {
         mTexture.release();
     }
