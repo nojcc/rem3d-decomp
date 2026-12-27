@@ -1,0 +1,5 @@
+address,name,unit
+0012f75c,_ZN11Unk0012f75c12FUN_0012f75cEb,src/game/unsorted/accessors
+0020cedc,_ZNK11Unk0020cedc12FUN_0020cedcEv,src/game/unsorted/accessors
+0023f57c,_ZN11Unk0023f57c12FUN_0023f57cEPKc,src/game/unsorted/accessors
+006fadd4,_Z12FUN_006fadd4v,src/game/unsorted/accessors
