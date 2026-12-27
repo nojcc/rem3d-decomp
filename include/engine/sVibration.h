@@ -32,6 +32,12 @@ class sVibration : public cSystem {
                 mpVibration = 0;
             }
         }
+        bool isPad() const {
+            return (mFlag & 1) != 0;
+        }
+        bool isCamera() const {
+            return (mFlag & 2) != 0;
+        }
         bool isActive() const {
             return mFlag != 0;
         }
@@ -104,6 +110,26 @@ class sVibration : public cSystem {
         MtVector3 unk08;
         MtVector3 unk18;
     };
+
+    // Helpers with names of ours.
+    u32 countPads(u32 from) const {
+        u32 num = 0;
+        for (s32 i = from; i != 8; i++) {
+            if (mSlot[i].isPad()) {
+                num++;
+            }
+        }
+        return num;
+    }
+    u32 countCameras(u32 from) const {
+        u32 num = 0;
+        for (s32 i = from; i != 8; i++) {
+            if (mSlot[i].isCamera()) {
+                num++;
+            }
+        }
+        return num;
+    }
 
     sVibration();
     virtual ~sVibration();

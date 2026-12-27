@@ -845,7 +845,9 @@ address,name,unit
 006b7848,_ZNK10rGrassWind9cParamSet3Dti11newInstanceEv,src/engine/rGrassWind
 006bbde8,_ZNK10sVibration4vf2CEv,src/engine/sVibration
 006bbdf0,_ZNK10sVibration12FUN_006bbdf0Ej,src/engine/sVibration
+006bbdfc,_ZNK10sVibration12FUN_006bbdfcEv,src/engine/sVibration
 006bbe48,_ZNK10sVibration4vf30Ev,src/engine/sVibration
+006bbe50,_ZNK10sVibration12FUN_006bbe50Ev,src/engine/sVibration
 006bc610,_ZNK10sVibration3Dti11newInstanceEv,src/engine/sVibration
 006bc654,_ZNK10sVibration6getDTIEv,src/engine/sVibration
 006bc660,_ZNK10sVibration4vf34Ev,src/engine/sVibration

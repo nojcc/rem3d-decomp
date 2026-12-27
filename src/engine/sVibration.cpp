@@ -136,28 +136,13 @@ u32 sVibration::FUN_006bbdf0(u32 no) const {
     return mPadViewportNo[no];
 }
 
-// The original counts these without unrolling the loop.
-#ifdef NON_MATCHING
 u32 sVibration::FUN_006bbdfc() const {
-    u32 num = 0;
-    for (u32 i = 0; i < 8; i++) {
-        if (mSlot[i].mFlag & 1) {
-            num++;
-        }
-    }
-    return num;
+    return countPads(0);
 }
 
 u32 sVibration::FUN_006bbe50() const {
-    u32 num = 0;
-    for (u32 i = 0; i < 8; i++) {
-        if (mSlot[i].mFlag & 2) {
-            num++;
-        }
-    }
-    return num;
+    return countCameras(0);
 }
-#endif
 
 u32 sVibration::FUN_006bc674() const {
     return 1;
