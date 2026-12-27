@@ -17,6 +17,9 @@ cUnit::cUnit() {
     }
 }
 
+cUnit::~cUnit() {
+}
+
 MtObject* cUnit::Dti::newInstance() const {
     return 0;
 }

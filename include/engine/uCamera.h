@@ -7,7 +7,8 @@
 class uCamera : public cUnit {
     MT_CLASS(uCamera)
 
-    virtual ~uCamera();
+    virtual ~uCamera() {
+    }
 
     // These getters have no address in the executable; their names are ours.
     f32 getFarPlane() const {

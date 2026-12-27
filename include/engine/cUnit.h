@@ -8,8 +8,7 @@ class cUnit : public MtObject {
     MT_CLASS(cUnit)
 
     cUnit();
-    virtual ~cUnit() {
-    }
+    virtual ~cUnit();
     virtual bool vf0C() const {
         return mBeFlag == 2 || mBeFlag == 1;
     }
