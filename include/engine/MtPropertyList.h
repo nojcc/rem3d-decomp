@@ -66,7 +66,7 @@ class MtProperty {
     typedef void (MtObject::*SetResource)(cResource*);
 
     // Every constructor takes the object first. A member's constructor also takes the length of an array, else 0.
-    // Keep those of the members in the order of their types: their constants are laid out in it.
+    // Keep the order of those of the members: their constants are laid out in it, and the original's tables fix it.
     MtProperty(MtObject* owner, const char* name, MtObject& data, u16 attr = 0, u32 count = 0)
         : mName(name), mType(TYPE_CLASS), mAttr(attr), mpOwner(owner), mpData(&data), mCount(count), mSet(0),
           mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
@@ -157,10 +157,6 @@ class MtProperty {
         : mName(name), mType(TYPE_EVENT32), mAttr(ATTR_GROUP | ATTR_BUTTON), mpOwner(owner),
           mGet(reinterpret_cast<Func>(func)), mCount(value), mSet(0), mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
     }
-    MtProperty(MtObject* owner, const char* name, const char** data, u16 attr = 0, u32 count = 0)
-        : mName(name), mType(TYPE_CSTRING), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
-          mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
-    }
     MtProperty(MtObject* owner, const char* name, MtFloat3* data, u16 attr = 0, u32 count = 0)
         : mName(name), mType(TYPE_FLOAT3), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
           mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
@@ -177,6 +173,10 @@ class MtProperty {
     MtProperty(MtObject* owner, const char* name, Type type, u16 attr = 0)
         : mName(name), mType(type), mAttr(attr | ATTR_GROUP), mpOwner(owner), mpData(0), mSet(0), mSetCount(0),
           mIndex(0), mpNext(0), mpPrev(0) {
+    }
+    MtProperty(MtObject* owner, const char* name, const char** data, u16 attr = 0, u32 count = 0)
+        : mName(name), mType(TYPE_CSTRING), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
+          mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
     }
     // A resource of the named class behind a getter and a setter. Not inline.
     MtProperty(MtObject* owner, const char* name, const char* typeName, Func get, Func set, u16 attr = 0,

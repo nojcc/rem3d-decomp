@@ -90,6 +90,7 @@ vaddr,name,unit
 0084a3a0,.constdata,src/demo/rCollisionAdjust
 0084a5f0,.constdata,src/demo/rEffectParamList
 0084b324,.constdata,src/engine/cPrimTagList
+0084b390,.constdata,src/engine/Member
 0084ba0c,crc_table,src/zlib/1.2.1/crc32
 0084db08,extra_lbits,src/zlib/1.2.1/trees
 0084e100,_dist_code,
@@ -278,6 +279,8 @@ vaddr,name,unit
 0089b19c,_ZTVN7cSystem3DtiE,
 0089b354,_ZTVN7uFilter3DtiE,
 0089b390,_ZTVN8MtObject3DtiE,
+0089badc,_ZTVN8nNetwork6Member3DtiE,
+0089baf0,_ZTVN8nNetwork6MemberE,
 0089c398,_ZTVN8sLtSound14CategoryFilter3DtiE,
 0089c3ec,_ZTVN8sLtSound3DtiE,
 0089c420,_ZTVN8sLtSound6Reverb3DtiE,
@@ -425,6 +428,7 @@ vaddr,name,unit
 0091f008,_ZN3app16rCollisionAdjust13CollisionList3DTIE,
 0091f128,_ZN3app16rEffectParamList11EffectParam3DTIE,
 00923500,_ZN12cPrimTagList3DTIE,
+009235b4,_ZN8nNetwork6Member3DTIE,
 0092371c,_ZN10rGrassWind3DTIE,
 00923740,_ZN10rGrassWind9cParamSet3DTIE,
 00925848,_ZN3app11uActionIcon10cIconParam3DTIE,
