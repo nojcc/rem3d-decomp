@@ -803,6 +803,8 @@ vaddr,name,unit
 008d9b1c,_ZN5mercs25cMerceChainSawStateDieLie3DTIE,
 008d9b40,_ZN5mercs26cMerceChainSawStateDieBomb3DTIE,
 008d9b64,_ZN5mercs24cMerceChainSawStateGetUp3DTIE,
+008d9b88,_ZN5mercs12DAT_008d9b88E,
+008d9bac,_ZN5mercs12DAT_008d9bacE,
 008db0a4,_ZN5mercs11rEnemyParam3DTIE,
 008db0c8,_ZN5mercs11rEnemyParam6cParam3DTIE,
 008db0ec,_ZN5mercs9rLodParam3DTIE,

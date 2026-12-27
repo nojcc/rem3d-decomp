@@ -6,6 +6,17 @@
 
 namespace mercs {
 
+// The angles a unit is turned by; unlike MtVector3, probably copied as a block. The name is ours.
+struct UnkAngle {
+    f32 x, y, z;
+    u32 unk0C; // probably padding
+
+    UnkAngle() {
+    }
+    UnkAngle(const MtVector3& v) : x(v.x), y(v.y), z(v.z), unk0C(0) {
+    }
+};
+
 // Objects a character points at whose classes are unknown.
 class Unk005e9270 {
   public:
@@ -40,6 +51,14 @@ class Unk005ac85c {
     void FUN_005ac85c(u32 request, const MtVector3& pos);
 };
 
+// A part of a character whose class is unknown.
+struct UnkCF8 {
+    char unk00[4];
+    u8 unk04;
+    char unk05[0x12b];
+    u8 unk130;
+};
+
 // The base of the characters.
 class uCharaBase : public uGameModel {
     MT_CLASS(uCharaBase)
@@ -70,6 +89,12 @@ class uCharaBase : public uGameModel {
     void FUN_004faed8(f32 value, u32 arg);
     uCharaBase* FUN_004f9f58(); // probably the other character of a grapple
     void FUN_004fbee4(u32 arg1, u32 arg2);
+    bool FUN_0070dd3c() const; // probably whether it is of a certain class
+    void FUN_0058789c();
+    void turnAbout(UnkAngle angle) { // the name is ours
+        FUN_00639fe4(angle.y);
+    }
+    void FUN_004fb7c0(u32 arg);
 
     // Probably the ID in the registration of the object's class. The class is inferred from
     // the neighbours in the image, which are members of uCharaBase.
@@ -87,7 +112,7 @@ class uCharaBase : public uGameModel {
     char unkCD0[0x20];
     cCharaStateManager* mStateManager;
     Unk005e9270* unkCF4;
-    u32 unkCF8;
+    UnkCF8* unkCF8;
     Unk005ed954* unkCFC;
     Unk005ed954* unkD00;
     char unkD04[0x14];

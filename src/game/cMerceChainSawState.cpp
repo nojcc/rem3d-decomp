@@ -1,11 +1,18 @@
 #include "game/cMerceChainSawState.h"
 #include "engine/sMain.h"
 #include "engine/Unk008be7f0.h"
+#include "game/Unk004fca88.h"
+#include "game/sPlayer.h"
+#include "game/uCameraManage.h"
 #include "game/uMerceChainSaw.h"
 
 namespace mercs {
 
 f32 FUN_004e61c0(f32 angle); // probably brings an angle into one turn
+
+// The DTIs of the player's side of the two cutting attacks.
+extern const MtDTI DAT_008d9b88;
+extern const MtDTI DAT_008d9bac;
 
 MtObject* cMerceChainSawState::MyDTI::newInstance() const {
     return 0;
@@ -46,6 +53,11 @@ static inline u16 getDmgMotion(u32 state) {
             return 81;
     }
     return 81;
+}
+
+// The name is ours.
+static inline void setScale(uCoord* coord, MtVector3 scale) {
+    coord->mScale = scale;
 }
 
 // Frames of the game's time in seconds. The name is ours.
@@ -619,6 +631,79 @@ void cMerceChainSawStateAtkCutDown::vf30(uCharaBase* chara) {
 }
 #endif
 
+#ifdef NON_MATCHING
+// Seven or eight instructions short: the original keeps the address of mPos and stores the scale
+// to the stack before copying it. Some registers and the order of a few loads differ.
+void cMerceChainSawStateAtkCutDown::vf18(uCharaBase* chara, u32 arg, const void* param) {
+    cMerceState::vf18(chara, arg, param);
+    uMerceChainSaw* enemy = static_cast<uMerceChainSaw*>(chara);
+    uCharaBase* other = enemy->FUN_004f9f58();
+    if (other) {
+        u32 bank = !other->FUN_0070dd3c() ? 1 : 2;
+        other->FUN_0063ceb4(enemy->unkC44[bank], 14);
+        other->vf64(0xe02, 6, 0.0f, 0.0f, 1.0f);
+        other->FUN_0058789c();
+        UnkAngle angle = enemy->getAngle();
+        other->turnAbout(angle);
+        const MtVector3& pos = enemy->mPos;
+        other->mPos = pos;
+        enemy->unkCF8->unk04 = 0;
+        enemy->unkCF8->unk130 = 1;
+        enemy->unkCF4->FUN_005e9270(0.0f, false);
+        other->mStateManager->FUN_005175e0(&DAT_008d9bac, 0, 0);
+        setScale(enemy, MtVector3(1.0f, 1.0f, 1.0f));
+        enemy->unkD1C->FUN_005ac85c(0x12d, pos);
+        enemy->FUN_004f9c58();
+        enemy->FUN_004fb7c0(4);
+        enemy->unkCB0 |= 2;
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+// A few instructions short, and registers and the order of some moves differ.
+void cMerceChainSawStateAtkCutDown::vf2C(uCharaBase* chara) {
+    uMerceChainSaw* enemy = static_cast<uMerceChainSaw*>(chara);
+    enemy->unk1184 = 1;
+    uCharaBase* other = static_cast<uCharaBase*>(FUN_004fca88(enemy->mpTarget));
+    if (other) {
+        switch (FUN_006ffb90()) {
+            case 0:
+                if (other->mStateManager->FUN_00700f08() == DAT_008d9bac.mID) {
+                    FUN_0050c860(1);
+                    u32 bank = !other->FUN_0070dd3c() ? 1 : 2;
+                    other->FUN_0063ceb4(enemy->unkC44[bank], 14);
+                    other->vf64(0xe02, 6, 0.0f, 0.0f, 1.0f);
+                    other->FUN_0058789c();
+                }
+                break;
+            case 1: {
+                enemy->FUN_004f7e14(0, other->FUN_0070dd3c() ? 64 : 62, 30.0f, 0.0f, 1.0f, 0);
+                UnkAngle angle = enemy->getAngle();
+                other->turnAbout(angle);
+                other->mPos = enemy->mPos;
+                enemy->FUN_004fa7a0(0, other->FUN_0070dd3c() ? 3 : 1, 0);
+                if (enemy->unk1194 & 0x200000) {
+                    // the player's camera, by the method they share
+                    uCameraManage* camera = reinterpret_cast<Unk005861c4*>(other)->FUN_005861c4();
+                    if (++camera->unk190 >= 4) {
+                        camera->unk190 = 3;
+                    }
+                }
+                FUN_0050c860(2);
+            }
+            case 2:
+                if (enemy->mMotion[0].mState & 4) {
+                    enemy->unk1150 = 1;
+                    enemy->unkCF8->unk04 = 1;
+                    enemy->unkCF4->FUN_005e9270(0.0f, true);
+                }
+                break;
+        }
+    }
+}
+#endif
+
 cMerceChainSawStateAtkCutting::~cMerceChainSawStateAtkCutting() {
 }
 
@@ -630,6 +715,81 @@ void cMerceChainSawStateAtkCutting::vf30(uCharaBase* chara) {
     enemy->FUN_004f90e0();
     enemy->unkCB0 &= ~2;
     enemy->FUN_004f9e5c();
+}
+#endif
+
+#ifdef NON_MATCHING
+// Seven or eight instructions short: the original keeps the address of mPos and stores the scale
+// to the stack before copying it. Some registers and the order of a few loads differ.
+void cMerceChainSawStateAtkCutting::vf18(uCharaBase* chara, u32 arg, const void* param) {
+    cMerceState::vf18(chara, arg, param);
+    uMerceChainSaw* enemy = static_cast<uMerceChainSaw*>(chara);
+    uCharaBase* other = enemy->FUN_004f9f58();
+    if (other) {
+        u32 bank = !other->FUN_0070dd3c() ? 1 : 2;
+        other->FUN_0063ceb4(enemy->unkC44[bank], 14);
+        other->vf64(0xe01, 6, 0.0f, 0.0f, 0.0f);
+        other->FUN_0058789c();
+        UnkAngle angle = enemy->getAngle();
+        other->turnAbout(angle);
+        const MtVector3& pos = enemy->mPos;
+        other->mPos = pos;
+        enemy->unkCF8->unk04 = 0;
+        enemy->unkCF8->unk130 = 1;
+        enemy->unkCF4->FUN_005e9270(0.0f, false);
+        other->mStateManager->FUN_005175e0(&DAT_008d9b88, 0, 0);
+        setScale(enemy, MtVector3(1.0f, 1.0f, 1.0f));
+        enemy->unkD1C->FUN_005ac85c(0x12d, pos);
+        enemy->FUN_004f9c58();
+        enemy->FUN_004fb7c0(4);
+        enemy->unkCB0 |= 2;
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+// A few instructions short, and registers and the order of some moves differ.
+void cMerceChainSawStateAtkCutting::vf2C(uCharaBase* chara) {
+    uMerceChainSaw* enemy = static_cast<uMerceChainSaw*>(chara);
+    enemy->unk1184 = 1;
+    uCharaBase* other = static_cast<uCharaBase*>(FUN_004fca88(enemy->mpTarget));
+    if (other) {
+        u32 step = FUN_006ffb90();
+        const uModel::Motion& motion = enemy->mMotion[0];
+        switch (step) {
+            case 0:
+                if (other->mStateManager->FUN_00700f08() == DAT_008d9b88.mID) {
+                    FUN_0050c860(1);
+                    u32 bank = !other->FUN_0070dd3c() ? 1 : 2;
+                    other->FUN_0063ceb4(enemy->unkC44[bank], 14);
+                    other->vf64(0xe01, 6, 0.0f, 0.0f, 1.0f);
+                    other->FUN_0058789c();
+                }
+                break;
+            case 1: {
+                enemy->FUN_004f7e14(0, other->FUN_0070dd3c() ? 63 : 61, 30.0f, 0.0f, 1.0f, 0);
+                UnkAngle angle = enemy->getAngle();
+                other->turnAbout(angle);
+                other->mPos = enemy->mPos;
+                enemy->FUN_004fa7a0(0, other->FUN_0070dd3c() ? 2 : 0, 0);
+                FUN_0050c860(2);
+            }
+            case 2:
+                if (motion.mState & 4) {
+                    FUN_0050c860(3);
+                    enemy->FUN_004f7e14(0, other->FUN_0070dd3c() ? 64 : 62, 0.0f, 0.0f, 1.0f, 0);
+                    enemy->FUN_004fa7a0(0, other->FUN_0070dd3c() ? 3 : 1, 0);
+                }
+                break;
+            case 3:
+                if (enemy->mMotion[0].mState & 4) {
+                    enemy->unk1150 = 1;
+                    enemy->unkCF8->unk04 = 1;
+                    enemy->unkCF4->FUN_005e9270(0.0f, true);
+                }
+                break;
+        }
+    }
 }
 #endif
 

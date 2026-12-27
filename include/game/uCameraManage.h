@@ -39,7 +39,8 @@ class uCameraManage : public uCamera {
     s32 unk154;
     char unk158[0x34];
     u32 mFlag[1];
-    char unk190[0x30];
+    s32 unk190; // a count that stops at 3
+    char unk194[0x2c];
 };
 
 } // namespace mercs

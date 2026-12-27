@@ -59,6 +59,7 @@ class uMerceEnemy : public uEnemyBase {
     void FUN_004faac8();
     void FUN_004f90e0();
     void FUN_004f9e5c();
+    void FUN_004fa7a0(u32 arg1, u32 arg2, u32 arg3);
     void FUN_004f9de0();
     void FUN_004f8160();
     void FUN_004ed208(f32 value);
@@ -70,7 +71,9 @@ class uMerceEnemy : public uEnemyBase {
     u8 unk1150;
     char unk1151[3];
     u32 unk1154; // probably the kind of action
-    char unk1158[0x3c];
+    char unk1158[0x2c];
+    u8 unk1184;
+    char unk1185[0xf];
     u32 unk1194;
     u32 unk1198; // the value unk1194 had before
     char unk119C[0xa8];

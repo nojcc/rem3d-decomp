@@ -1419,13 +1419,16 @@ vaddr,name,mangled
 004f8160,mercs::uMerceEnemy::FUN_004f8160,_ZN5mercs11uMerceEnemy12FUN_004f8160Ev
 004f87e0,mercs::uMerceEnemy::FUN_004f87e0,_ZN5mercs11uMerceEnemy12FUN_004f87e0ERK9MtVector3j
 004f90e0,mercs::uMerceEnemy::FUN_004f90e0,_ZN5mercs11uMerceEnemy12FUN_004f90e0Ev
+004f9c58,mercs::uMerceEnemy::FUN_004f9c58,_ZN5mercs11uMerceEnemy12FUN_004f9c58Ev
 004f9de0,mercs::uMerceEnemy::FUN_004f9de0,_ZN5mercs11uMerceEnemy12FUN_004f9de0Ev
 004f9e5c,mercs::uMerceEnemy::FUN_004f9e5c,_ZN5mercs11uMerceEnemy12FUN_004f9e5cEv
 004f9f58,mercs::uCharaBase::FUN_004f9f58,_ZN5mercs10uCharaBase12FUN_004f9f58Ev
+004fa7a0,mercs::uMerceEnemy::FUN_004fa7a0,_ZN5mercs11uMerceEnemy12FUN_004fa7a0Ejjj
 004faac8,mercs::uMerceEnemy::FUN_004faac8,_ZN5mercs11uMerceEnemy12FUN_004faac8Ev
 004faed8,mercs::uCharaBase::FUN_004faed8,_ZN5mercs10uCharaBase12FUN_004faed8Efj
 004fafc8,mercs::uCharaBase::FUN_004fafc8,_ZN5mercs10uCharaBase12FUN_004fafc8ERK9MtVector3
 004fb548,mercs::uCharaBase::FUN_004fb548,_ZN5mercs10uCharaBase12FUN_004fb548Ejj
+004fb7c0,mercs::uCharaBase::FUN_004fb7c0,_ZN5mercs10uCharaBase12FUN_004fb7c0Ej
 004fb868,mercs::uEnemyBase::FUN_004fb868,_ZN5mercs10uEnemyBase12FUN_004fb868EjRK9MtVector3
 004fbee4,mercs::uCharaBase::FUN_004fbee4,_ZN5mercs10uCharaBase12FUN_004fbee4Ejj
 004fca88,mercs::FUN_004fca88,_ZN5mercs12FUN_004fca88EP8MtObject
@@ -1485,6 +1488,7 @@ vaddr,name,mangled
 00511a2c,mercs::uCnsWaistControl::uCnsWaistControl,_ZN5mercs16uCnsWaistControlC1Ev
 00511aac,mercs::uCnsWaistControl::~uCnsWaistControl,_ZN5mercs16uCnsWaistControlD0Ev
 00511ad8,mercs::uCnsWaistControl::~uCnsWaistControl,_ZN5mercs16uCnsWaistControlD1Ev
+005175e0,mercs::cCharaStateManager::FUN_005175e0,_ZN5mercs18cCharaStateManager12FUN_005175e0EPK5MtDTIjPKv
 005197b0,mercs::uMerceChickenThink::vf5C,_ZN5mercs18uMerceChickenThink4vf5CEv
 0051ce9c,mercs::cMerceChainSawState::FUN_0051ce9c,_ZN5mercs19cMerceChainSawState12FUN_0051ce9cEPNS_11uMerceEnemyE
 0051cf94,mercs::cMerceChainSawState::MyDTI::~MyDTI,_ZN5mercs19cMerceChainSawState5MyDTID1Ev
@@ -1679,6 +1683,7 @@ vaddr,name,mangled
 00567f64,mercs::EmotionProvokeState::vf30,_ZN5mercs19EmotionProvokeState4vf30EPNS_10uCharaBaseE
 00572fec,mercs::sPlayer::FUN_00572fec,_ZN5mercs7sPlayer12FUN_00572fecEP8MtObject
 005861c4,mercs::Unk005861c4::FUN_005861c4,_ZN5mercs11Unk005861c412FUN_005861c4Ev
+0058789c,mercs::uCharaBase::FUN_0058789c,_ZN5mercs10uCharaBase12FUN_0058789cEv
 00598b34,mercs::OpeningState::vf30,_ZN5mercs12OpeningState4vf30EPNS_10uCharaBaseE
 005a775c,mercs::rLodParam::vf10,_ZN5mercs9rLodParam4vf10EP14MtPropertyList
 005a79cc,mercs::rLodParam::cParam::vf10,_ZN5mercs9rLodParam6cParam4vf10EP14MtPropertyList
@@ -2287,6 +2292,7 @@ vaddr,name,mangled
 0063aff8,uModel::Constraint::vf1C,_ZN6uModel10Constraint4vf1CEv
 0063b004,uModel::FUN_0063b004,_ZN6uModel12FUN_0063b004Ev
 0063b2f8,uModel::vf68,_ZN6uModel4vf68Ev
+0063ceb4,uModel::FUN_0063ceb4,_ZN6uModel12FUN_0063ceb4EPvj
 0063cf84,uModel::vf50,_ZN6uModel4vf50EP6rModel
 0063d910,uModel::vf10,_ZN6uModel4vf10EP14MtPropertyList
 0063e2b4,uModel::vf58,_ZN6uModel4vf58Ev
@@ -3225,6 +3231,7 @@ vaddr,name,mangled
 0070046c,mercs::uCnsWaistControl::FUN_0070046c,_ZNK5mercs16uCnsWaistControl12FUN_0070046cEv
 00700474,mercs::uCnsWaistControl::MyDTI::newInstance,_ZNK5mercs16uCnsWaistControl5MyDTI11newInstanceEv
 00700524,mercs::uCnsWaistControl::getDTI,_ZNK5mercs16uCnsWaistControl6getDTIEv
+00700f08,mercs::cCharaStateManager::FUN_00700f08,_ZNK5mercs18cCharaStateManager12FUN_00700f08Ev
 007015ec,mercs::cMerceChainSawState::MyDTI::newInstance,_ZNK5mercs19cMerceChainSawState5MyDTI11newInstanceEv
 007024e0,mercs::cMerceChainSawStateDie::MyDTI::newInstance,_ZNK5mercs22cMerceChainSawStateDie5MyDTI11newInstanceEv
 00702544,mercs::cMerceChainSawStateDie::getDTI,_ZNK5mercs22cMerceChainSawStateDie6getDTIEv
@@ -3270,6 +3277,7 @@ vaddr,name,mangled
 0070a72c,mercs::uCnsRotateZ::MyDTI::newInstance,_ZNK5mercs11uCnsRotateZ5MyDTI11newInstanceEv
 0070a7c0,mercs::uCnsRotateBase::MyDTI::newInstance,_ZNK5mercs14uCnsRotateBase5MyDTI11newInstanceEv
 0070a7c8,mercs::uCnsBase::MyDTI::newInstance,_ZNK5mercs8uCnsBase5MyDTI11newInstanceEv
+0070dd3c,mercs::uCharaBase::FUN_0070dd3c,_ZNK5mercs10uCharaBase12FUN_0070dd3cEv
 0070fdbc,mercs::cMajiniStateWindowClimbOver2F::MyDTI::newInstance,_ZNK5mercs29cMajiniStateWindowClimbOver2F5MyDTI11newInstanceEv
 007109e0,mercs::rLodParam::cParam::MyDTI::newInstance,_ZNK5mercs9rLodParam6cParam5MyDTI11newInstanceEv
 00710a34,mercs::rLodParam::cParam::getDTI,_ZNK5mercs9rLodParam6cParam6getDTIEv

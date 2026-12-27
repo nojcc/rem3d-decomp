@@ -189,7 +189,11 @@ class uModel : public uBaseModel {
     u8* unk260;    // the index in unk25C of each joint number, 255 for none
     char unk264[0x278 - 0x264];
     Motion mMotion[8];
-    char unkBF8[0xc9c - 0xbf8]; // derived classes' members start at 0xc9c
+    char unkBF8[0xc44 - 0xbf8];
+    void* unkC44[3];            // probably the motion lists by bank
+    char unkC50[0xc9c - 0xc50]; // derived classes' members start at 0xc9c
+
+    void FUN_0063ceb4(void* list, u32 bank); // probably sets the motion list of a bank
 };
 
 #endif
