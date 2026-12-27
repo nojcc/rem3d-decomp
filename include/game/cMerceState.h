@@ -12,10 +12,10 @@ class cMerceState : public cCharaStateBase {
     }
     virtual ~cMerceState();
     virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
+    virtual void vf1C(uCharaBase* chara);
+    virtual void vf20(uCharaBase* chara);
+    virtual void vf24(uCharaBase* chara);
+    virtual void vf28(uCharaBase* chara);
     virtual void vf2C(uCharaBase* chara);
 };
 

@@ -46,13 +46,13 @@ class cMerceChainSawStateWait : public cMerceChainSawState {
     }
     virtual ~cMerceChainSawStateWait();
     virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
-    virtual void vf1C() {
+    virtual void vf1C(uCharaBase*) {
     }
-    virtual void vf20() {
+    virtual void vf20(uCharaBase*) {
     }
-    virtual void vf24() {
+    virtual void vf24(uCharaBase*) {
     }
-    virtual void vf28() {
+    virtual void vf28(uCharaBase*) {
     }
     virtual void vf2C(uCharaBase* chara);
     virtual void vf30(uCharaBase* chara) {
@@ -68,13 +68,13 @@ class cMerceChainSawStateWalk : public cMerceChainSawState {
     }
     virtual ~cMerceChainSawStateWalk();
     virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
-    virtual void vf1C() {
+    virtual void vf1C(uCharaBase*) {
     }
-    virtual void vf20() {
+    virtual void vf20(uCharaBase*) {
     }
-    virtual void vf24() {
+    virtual void vf24(uCharaBase*) {
     }
-    virtual void vf28() {
+    virtual void vf28(uCharaBase*) {
     }
     virtual void vf2C(uCharaBase* chara);
     virtual void vf30(uCharaBase* chara) {
@@ -88,13 +88,13 @@ class cMerceChainSawStateTurn : public cMerceChainSawState {
     }
     virtual ~cMerceChainSawStateTurn();
     virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
-    virtual void vf1C() {
+    virtual void vf1C(uCharaBase*) {
     }
-    virtual void vf20() {
+    virtual void vf20(uCharaBase*) {
     }
-    virtual void vf24() {
+    virtual void vf24(uCharaBase*) {
     }
-    virtual void vf28() {
+    virtual void vf28(uCharaBase*) {
     }
     virtual void vf2C(uCharaBase* chara);
     virtual void vf30(uCharaBase* chara) {
@@ -108,13 +108,13 @@ class cMerceChainSawStateGetUp : public cMerceChainSawState {
     }
     virtual ~cMerceChainSawStateGetUp();
     virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
-    virtual void vf1C() {
+    virtual void vf1C(uCharaBase*) {
     }
-    virtual void vf20() {
+    virtual void vf20(uCharaBase*) {
     }
-    virtual void vf24() {
+    virtual void vf24(uCharaBase*) {
     }
-    virtual void vf28() {
+    virtual void vf28(uCharaBase*) {
     }
     virtual void vf2C(uCharaBase* chara);
     virtual void vf30(uCharaBase* chara) {
@@ -128,13 +128,13 @@ class cMerceChainSawStateRun : public cMerceChainSawState {
     }
     virtual ~cMerceChainSawStateRun();
     virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
-    virtual void vf1C() {
+    virtual void vf1C(uCharaBase*) {
     }
-    virtual void vf20() {
+    virtual void vf20(uCharaBase*) {
     }
-    virtual void vf24() {
+    virtual void vf24(uCharaBase*) {
     }
-    virtual void vf28() {
+    virtual void vf28(uCharaBase*) {
     }
     virtual void vf2C(uCharaBase* chara);
     virtual void vf30(uCharaBase* chara) {
@@ -149,13 +149,13 @@ class cMerceChainSawStateAtkCut : public cMerceChainSawState {
     }
     virtual ~cMerceChainSawStateAtkCut();
     virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
-    virtual void vf1C() {
+    virtual void vf1C(uCharaBase*) {
     }
-    virtual void vf20() {
+    virtual void vf20(uCharaBase*) {
     }
-    virtual void vf24() {
+    virtual void vf24(uCharaBase*) {
     }
-    virtual void vf28() {
+    virtual void vf28(uCharaBase*) {
     }
     virtual void vf2C(uCharaBase* chara);
     virtual void vf30(uCharaBase* chara) {
@@ -172,13 +172,13 @@ class cMerceChainSawStateAtkTurnCut : public cMerceChainSawState {
     }
     virtual ~cMerceChainSawStateAtkTurnCut();
     virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
-    virtual void vf1C() {
+    virtual void vf1C(uCharaBase*) {
     }
-    virtual void vf20() {
+    virtual void vf20(uCharaBase*) {
     }
-    virtual void vf24() {
+    virtual void vf24(uCharaBase*) {
     }
-    virtual void vf28() {
+    virtual void vf28(uCharaBase*) {
     }
     virtual void vf2C(uCharaBase* chara);
     virtual void vf30(uCharaBase* chara) {
@@ -195,13 +195,13 @@ class cMerceChainSawStateAtkCritical : public cMerceChainSawState {
     }
     virtual ~cMerceChainSawStateAtkCritical();
     virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
-    virtual void vf1C() {
+    virtual void vf1C(uCharaBase*) {
     }
-    virtual void vf20() {
+    virtual void vf20(uCharaBase*) {
     }
-    virtual void vf24() {
+    virtual void vf24(uCharaBase*) {
     }
-    virtual void vf28() {
+    virtual void vf28(uCharaBase*) {
     }
     virtual void vf2C(uCharaBase* chara);
     virtual void vf30(uCharaBase* chara) {
@@ -216,13 +216,13 @@ class cMerceChainSawStateDmg : public cMerceChainSawState {
     }
     virtual ~cMerceChainSawStateDmg();
     virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
-    virtual void vf1C() {
+    virtual void vf1C(uCharaBase*) {
     }
-    virtual void vf20() {
+    virtual void vf20(uCharaBase*) {
     }
-    virtual void vf24() {
+    virtual void vf24(uCharaBase*) {
     }
-    virtual void vf28() {
+    virtual void vf28(uCharaBase*) {
     }
     virtual void vf2C(uCharaBase* chara);
     virtual void vf30(uCharaBase* chara) {
@@ -236,13 +236,13 @@ class cMerceChainSawStateDmgStagger : public cMerceChainSawState {
     }
     virtual ~cMerceChainSawStateDmgStagger();
     virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
-    virtual void vf1C() {
+    virtual void vf1C(uCharaBase*) {
     }
-    virtual void vf20() {
+    virtual void vf20(uCharaBase*) {
     }
-    virtual void vf24() {
+    virtual void vf24(uCharaBase*) {
     }
-    virtual void vf28() {
+    virtual void vf28(uCharaBase*) {
     }
     virtual void vf2C(uCharaBase* chara);
     virtual void vf30(uCharaBase* chara) {
@@ -259,13 +259,13 @@ class cMerceChainSawStateDie : public cMerceChainSawState {
     }
     virtual ~cMerceChainSawStateDie();
     virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
-    virtual void vf1C() {
+    virtual void vf1C(uCharaBase*) {
     }
-    virtual void vf20() {
+    virtual void vf20(uCharaBase*) {
     }
-    virtual void vf24() {
+    virtual void vf24(uCharaBase*) {
     }
-    virtual void vf28() {
+    virtual void vf28(uCharaBase*) {
     }
     virtual void vf2C(uCharaBase* chara);
     virtual void vf30(uCharaBase* chara) {
@@ -281,13 +281,13 @@ class cMerceChainSawStateDieLie : public cMerceChainSawState {
     }
     virtual ~cMerceChainSawStateDieLie();
     virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
-    virtual void vf1C() {
+    virtual void vf1C(uCharaBase*) {
     }
-    virtual void vf20() {
+    virtual void vf20(uCharaBase*) {
     }
-    virtual void vf24() {
+    virtual void vf24(uCharaBase*) {
     }
-    virtual void vf28() {
+    virtual void vf28(uCharaBase*) {
     }
     virtual void vf2C(uCharaBase* chara);
     virtual void vf30(uCharaBase* chara) {
@@ -304,13 +304,13 @@ class cMerceChainSawStateDieBomb : public cMerceChainSawState {
     }
     virtual ~cMerceChainSawStateDieBomb();
     virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
-    virtual void vf1C() {
+    virtual void vf1C(uCharaBase*) {
     }
-    virtual void vf20() {
+    virtual void vf20(uCharaBase*) {
     }
-    virtual void vf24() {
+    virtual void vf24(uCharaBase*) {
     }
-    virtual void vf28() {
+    virtual void vf28(uCharaBase*) {
     }
     virtual void vf2C(uCharaBase* chara);
     virtual void vf30(uCharaBase* chara) {
@@ -326,13 +326,13 @@ class cMerceChainSawStateDmgActBtn : public cMerceChainSawState {
     }
     virtual ~cMerceChainSawStateDmgActBtn();
     virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
-    virtual void vf1C() {
+    virtual void vf1C(uCharaBase*) {
     }
-    virtual void vf20() {
+    virtual void vf20(uCharaBase*) {
     }
-    virtual void vf24() {
+    virtual void vf24(uCharaBase*) {
     }
-    virtual void vf28() {
+    virtual void vf28(uCharaBase*) {
     }
     virtual void vf2C(uCharaBase* chara);
     virtual void vf30(uCharaBase* chara) {
@@ -347,13 +347,13 @@ class cMerceChainSawStateAtkRanbu : public cMerceChainSawState {
     }
     virtual ~cMerceChainSawStateAtkRanbu();
     virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
-    virtual void vf1C() {
+    virtual void vf1C(uCharaBase*) {
     }
-    virtual void vf20() {
+    virtual void vf20(uCharaBase*) {
     }
-    virtual void vf24() {
+    virtual void vf24(uCharaBase*) {
     }
-    virtual void vf28() {
+    virtual void vf28(uCharaBase*) {
     }
     virtual void vf2C(uCharaBase* chara);
     virtual void vf30(uCharaBase* chara) {
@@ -368,13 +368,13 @@ class cMerceChainSawStateAtkCutDown : public cMerceChainSawState {
     }
     virtual ~cMerceChainSawStateAtkCutDown();
     virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
-    virtual void vf1C() {
+    virtual void vf1C(uCharaBase*) {
     }
-    virtual void vf20() {
+    virtual void vf20(uCharaBase*) {
     }
-    virtual void vf24() {
+    virtual void vf24(uCharaBase*) {
     }
-    virtual void vf28() {
+    virtual void vf28(uCharaBase*) {
     }
     virtual void vf2C(uCharaBase* chara);
     virtual void vf30(uCharaBase* chara);
@@ -387,13 +387,13 @@ class cMerceChainSawStateAtkCutting : public cMerceChainSawState {
     }
     virtual ~cMerceChainSawStateAtkCutting();
     virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
-    virtual void vf1C() {
+    virtual void vf1C(uCharaBase*) {
     }
-    virtual void vf20() {
+    virtual void vf20(uCharaBase*) {
     }
-    virtual void vf24() {
+    virtual void vf24(uCharaBase*) {
     }
-    virtual void vf28() {
+    virtual void vf28(uCharaBase*) {
     }
     virtual void vf2C(uCharaBase* chara);
     virtual void vf30(uCharaBase* chara);
@@ -406,13 +406,13 @@ class cMerceChainSawStateJump : public cMerceChainSawState {
     }
     virtual ~cMerceChainSawStateJump();
     virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
-    virtual void vf1C() {
+    virtual void vf1C(uCharaBase*) {
     }
-    virtual void vf20() {
+    virtual void vf20(uCharaBase*) {
     }
-    virtual void vf24() {
+    virtual void vf24(uCharaBase*) {
     }
-    virtual void vf28() {
+    virtual void vf28(uCharaBase*) {
     }
     virtual void vf2C(uCharaBase* chara);
     virtual void vf30(uCharaBase* chara);
@@ -432,13 +432,13 @@ class cMerceChainSawStateSideJump : public cMerceChainSawState {
     }
     virtual ~cMerceChainSawStateSideJump();
     virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
-    virtual void vf1C() {
+    virtual void vf1C(uCharaBase*) {
     }
-    virtual void vf20() {
+    virtual void vf20(uCharaBase*) {
     }
-    virtual void vf24() {
+    virtual void vf24(uCharaBase*) {
     }
-    virtual void vf28() {
+    virtual void vf28(uCharaBase*) {
     }
     virtual void vf2C(uCharaBase* chara);
     virtual void vf30(uCharaBase* chara);
@@ -453,13 +453,13 @@ class cMerceChainSawStateJumpDown : public cMerceChainSawState {
     }
     virtual ~cMerceChainSawStateJumpDown();
     virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
-    virtual void vf1C() {
+    virtual void vf1C(uCharaBase*) {
     }
-    virtual void vf20() {
+    virtual void vf20(uCharaBase*) {
     }
-    virtual void vf24() {
+    virtual void vf24(uCharaBase*) {
     }
-    virtual void vf28() {
+    virtual void vf28(uCharaBase*) {
     }
     virtual void vf2C(uCharaBase* chara);
     virtual void vf30(uCharaBase* chara);
@@ -479,13 +479,13 @@ class cMerceChainSawStateOver1m : public cMerceChainSawState {
     }
     virtual ~cMerceChainSawStateOver1m();
     virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
-    virtual void vf1C() {
+    virtual void vf1C(uCharaBase*) {
     }
-    virtual void vf20() {
+    virtual void vf20(uCharaBase*) {
     }
-    virtual void vf24() {
+    virtual void vf24(uCharaBase*) {
     }
-    virtual void vf28() {
+    virtual void vf28(uCharaBase*) {
     }
     virtual void vf2C(uCharaBase* chara);
     virtual void vf30(uCharaBase* chara);
@@ -505,13 +505,13 @@ class cMerceChainSawStateOverFence : public cMerceChainSawState {
     }
     virtual ~cMerceChainSawStateOverFence();
     virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
-    virtual void vf1C() {
+    virtual void vf1C(uCharaBase*) {
     }
-    virtual void vf20() {
+    virtual void vf20(uCharaBase*) {
     }
-    virtual void vf24() {
+    virtual void vf24(uCharaBase*) {
     }
-    virtual void vf28() {
+    virtual void vf28(uCharaBase*) {
     }
     virtual void vf2C(uCharaBase* chara);
     virtual void vf30(uCharaBase* chara);

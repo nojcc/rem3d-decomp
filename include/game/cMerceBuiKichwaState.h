@@ -16,7 +16,7 @@ class cMerceBuiKichwaStateAtkCatch : public cMerceBuiKichwaState {
 
     virtual ~cMerceBuiKichwaStateAtkCatch();
     virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
-    virtual void vf28();
+    virtual void vf28(uCharaBase* chara);
 
     char unk20[8];
 };
