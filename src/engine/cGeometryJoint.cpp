@@ -7,8 +7,102 @@
 #include "engine/cGeometryJoint.h"
 
 #include "engine/MtPropertyList.h"
+#include "engine/cResource.h"
 
 #include <string.h>
+
+// The two results of the exact test and the loop over the properties compile in another layout.
+#ifdef NON_MATCHING
+MtObject* FUN_00130d9c(MtObject* source, MtObject* dest, u32 exact) {
+    if (!source || !dest) {
+        return 0;
+    }
+    if (source->getDTI()->mID != dest->getDTI()->mID) {
+        return 0;
+    }
+    bool copied = false;
+    bool isArray = exact ? source->getDTI()->mID == MtArray::DTI.mID : source->getDTI()->isKindOf(MtArray::DTI);
+    bool derived = source->getDTI()->mID != MtArray::DTI.mID;
+    if (isArray) {
+        MtArray* from = static_cast<MtArray*>(source);
+        MtArray* to = static_cast<MtArray*>(dest);
+        if (from->mAutoDelete) {
+            to->mAutoDelete = true;
+            u32 num = from->mLength;
+            for (u32 i = 0; i < num; i++) {
+                to->push(FUN_00138aac(from->mpArray[i], 0));
+            }
+            copied = true;
+        } else if (to != from) {
+            u32 num = from->mLength;
+            MtArray::DTI.getAllocator()->memFree(to->mpArray);
+            to->mpArray = static_cast<MtObject**>(MtArray::DTI.getAllocator()->memAlloc(num * sizeof(MtObject*), 16));
+            memcpy(to->mpArray, from->mpArray, num * sizeof(MtObject*));
+            to->mLength = num;
+            to->unk08 = num;
+            to->mAutoDelete = from->mAutoDelete;
+        }
+        if (!derived) {
+            return dest;
+        }
+    }
+    MtPropertyList list;
+    MtPropertyList sourceList;
+    dest->vf10(&list);
+    source->vf10(&sourceList);
+    MtProperty* property = list.FUN_006c353c();
+    MtProperty* sourceProperty = sourceList.FUN_006c353c();
+    for (; property && sourceProperty; property = property->mpNext, sourceProperty = sourceProperty->mpNext) {
+        if (property->mAttr & (MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP)) {
+            continue;
+        }
+        if (copied && static_cast<u8>(property->mType) == static_cast<u8>(sourceProperty->mType) &&
+            (!strcmp(property->mName, "mAutoDelete") || !strcmp(property->mName, "mpArray"))) {
+            continue;
+        }
+        u32 num = (sourceProperty->mAttr & MtProperty::ATTR_ARRAY) ? sourceProperty->FUN_006b3f4c() : 1;
+        for (u32 i = 0; i < num; i++) {
+            property->mIndex = i;
+            sourceProperty->mIndex = i;
+            bool copy = true;
+            switch (static_cast<u8>(property->mType)) {
+                case MtProperty::TYPE_CLASS: {
+                    MtObject* from = sourceProperty->FUN_006b3da4();
+                    MtObject* to = property->FUN_006b3da4();
+                    if (!to) {
+                        property->FUN_0012c5b4(FUN_00138aac(from, 0));
+                    } else {
+                        FUN_00130d9c(from, to, exact);
+                    }
+                    copy = false;
+                    break;
+                }
+                case MtProperty::TYPE_CLASS_REF:
+                    property->FUN_0012c5b4(sourceProperty->FUN_006b3da4());
+                    copy = false;
+                    break;
+                case MtProperty::TYPE_RESOURCE: {
+                    Unk0012c920* type = FUN_0012c920(static_cast<u8>(sourceProperty->mType));
+                    if (type && !strncmp(type->vf08(), "resource", 8)) {
+                        MtObject* resource = sourceProperty->FUN_006b3da4();
+                        // The image tests MtObject's own registration (0x8f1b94, from 0x131218), not the resource's,
+                        // so as written this is never true.
+                        if (resource && MtObject::DTI.isKindOf(cResource::DTI) == true) {
+                            property->FUN_0012c5b4(resource);
+                            copy = false;
+                        }
+                    }
+                    break;
+                }
+            }
+            if (copy) {
+                property->FUN_00127f44(*sourceProperty);
+            }
+        }
+    }
+    return dest;
+}
+#endif
 
 namespace nCollision {
 

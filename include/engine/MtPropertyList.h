@@ -316,6 +316,8 @@ class MtProperty {
 
     MtObject* FUN_006b3da4() const;              // Probably the value of an object
     void FUN_00127f44(const MtProperty& source); // Probably takes source's value
+    void FUN_0012c5b4(MtObject* value);          // Probably sets it
+    u32 FUN_006b3f4c() const;                    // Probably the length of an array
 
     const char* mName;
     u16 mType;
@@ -335,6 +337,15 @@ class MtProperty {
     MtProperty* mpNext;
     MtProperty* mpPrev;
 };
+
+// An entry of the table of the engine's types past the basic ones.
+class Unk0012c920 {
+  public:
+    virtual ~Unk0012c920();
+    virtual const char* vf08() const; // its name
+};
+// The entry for a property type of 0x80 or more, else null.
+Unk0012c920* FUN_0012c920(u32 type);
 
 // The properties a class declares.
 class MtPropertyList : public MtObject {

@@ -74,6 +74,9 @@ class cGeometryJoint : public cGeometry {
 } // namespace nCollision
 
 // A copy of source and of what its properties hold, else null.
-MtObject* FUN_00138aac(const MtObject* source, u32 unk);
+MtObject* FUN_00138aac(MtObject* source, u32 exact); // not written
+// Copies what source's properties hold to dest, an object of the same class, and returns dest, else null. exact:
+// takes for an array only an object whose class is MtArray itself.
+MtObject* FUN_00130d9c(MtObject* source, MtObject* dest, u32 exact);
 
 #endif

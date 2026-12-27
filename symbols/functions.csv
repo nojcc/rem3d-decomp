@@ -1,5 +1,6 @@
 vaddr,name,mangled
 00101b18,qsort,qsort
+00101e48,strncmp,strncmp
 00102110,__aeabi_memset,__aeabi_memset
 0010245c,__aeabi_vec_dtor_cookie,__aeabi_vec_dtor_cookie
 0010246c,__aeabi_vec_dtor,__aeabi_vec_dtor
@@ -17,6 +18,7 @@ vaddr,name,mangled
 00126dcc,MtGeomConvex::vf30,_ZN12MtGeomConvex4vf30ERK10MtGeometry
 00126dd4,MtGeomRay::vf2C,_ZN9MtGeomRay4vf2CERK10MtGeometryRK8MtMatrix
 00127f44,MtProperty::FUN_00127f44,_ZN10MtProperty12FUN_00127f44ERKS_
+0012c5b4,MtProperty::FUN_0012c5b4,_ZN10MtProperty12FUN_0012c5b4EP8MtObject
 0012dd2c,MtProperty::MtProperty,_ZN10MtPropertyC1EP8MtObjectPKcNS_4TypeEt
 0012de44,MtProperty::MtProperty,_ZN10MtPropertyC1EP8MtObjectPKcPbtj
 0012dea4,MtProperty::MtProperty,_ZN10MtPropertyC1EP8MtObjectPKcPftj
@@ -3806,6 +3808,7 @@ vaddr,name,mangled
 006b2120,MtGeomOBB::vfB8,_ZNK9MtGeomOBB4vfB8ERK8MtSphereRK9MtVector3S5_P8MtRayHitS7_
 006b2128,MtGeomOBB::vfBC,_ZNK9MtGeomOBB4vfBCERK9MtCapsuleRK9MtVector3S5_P8MtRayHitS7_
 006b3da4,MtProperty::FUN_006b3da4,_ZNK10MtProperty12FUN_006b3da4Ev
+006b3f4c,MtProperty::FUN_006b3f4c,_ZNK10MtProperty12FUN_006b3f4cEv
 006b5a14,MtGeomTriangle::vf24,_ZNK14MtGeomTriangle4vf24EP8MtSphere
 006b5a1c,MtTriangle::FUN_006b5a1c,_ZNK10MtTriangle12FUN_006b5a1cEP8MtSphere
 006b5d8c,cAIFSMData::FUN_006b5d8c,_ZNK10cAIFSMData12FUN_006b5d8cEv
