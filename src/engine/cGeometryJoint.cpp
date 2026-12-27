@@ -129,6 +129,20 @@ void cObjectBase::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "Active", &mbActive));
 }
 
+void cCollisionNode::vf10(MtPropertyList* list) {
+    cObjectBase::vf10(list);
+    list->FUN_002234b8(MtProperty(this, "EditDTI", MtProperty::TYPE_STRING, &cCollisionNode::FUN_006b6464,
+                                  &cCollisionNode::FUN_00131404, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "GeometryArrayGroup", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "GeometryArray", mGeometryArray));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+    list->FUN_002234b8(MtProperty(this, "BoundingAABBPage", MtProperty::TYPE_PAGE_BEGIN));
+    list->FUN_002234b8(MtProperty(this, "BoundingAABBGroup", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "BoundingAABB", &mBoundingAABB, 0x2000));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END));
+}
+
 void cCollisionNodeGroup::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mAreaAABB", &mAreaAABB));
     list->FUN_002234b8(MtProperty(this, "mGroupNodeArray", mGroupNodeArray));
@@ -641,6 +655,31 @@ void cGeometryJointGroup::vf20() {
         vf34(static_cast<Unk0013b3ac*>(mpMotionSequenceSupport)->FUN_0013b3ac());
     }
     cCollisionNode::vf20();
+}
+#endif
+
+// The constant table is laid out otherwise, and the compiler still inlines a constructor that the image calls.
+#ifdef NON_MATCHING
+void cGeometryJointGroup::vf10(MtPropertyList* list) {
+    list->FUN_002234b8(MtProperty(this, "mpMotionSequenceSupport", &mpMotionSequenceSupport, 4));
+    list->FUN_002234b8(MtProperty(this, "mpFreeObject", &mpFreeObject, 4));
+    list->FUN_002234b8(MtProperty(this, "DetailProperty", MtProperty::TYPE_PAGE_BEGIN));
+    list->FUN_002234b8(MtProperty(this, "ID ", &mID, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "FreeInfo", MtProperty::TYPE_PAGE_BEGIN, 4));
+    list->FUN_002234b8(MtProperty(this, "FreeFlag", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Free0", &mFree.mFree0));
+    list->FUN_002234b8(MtProperty(this, "Free1", &mFree.mFree1));
+    list->FUN_002234b8(MtProperty(this, "Free2", &mFree.mFree2));
+    list->FUN_002234b8(MtProperty(this, "Free3", &mFree.mFree3));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END));
+    list->FUN_002234b8(MtProperty(this, "UniqueIDTable", MtProperty::TYPE_PAGE_BEGIN));
+    list->FUN_002234b8(MtProperty(this, "UniqueID", MtProperty::TYPE_U32, &cGeometryJointGroup::getUniqueID,
+                                  &cGeometryJointGroup::setUniqueID, 0, &cGeometryJointGroup::FUN_00139a2c,
+                                  &cGeometryJointGroup::FUN_00139a34));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END));
+    cCollisionNode::vf10(list);
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END));
 }
 #endif
 
