@@ -112,6 +112,7 @@ vaddr,name,unit
 0083c844,.constdata,src/engine/sUnit
 0083c95c,.constdata,src/engine/uBaseModel
 0083cf74,.constdata,src/engine/uColorCorrectFilter
+0083d0d4,.constdata,src/engine/uCoord
 0083d660,.constdata,src/engine/uGUI
 0083d9e4,.constdata,src/engine/uGsParticle
 0083dfa4,.constdata,src/engine/uShadow
@@ -225,6 +226,7 @@ vaddr,name,unit
 0085e158,_ZTV5sUnit,
 0085e3c0,_ZTV6rModel,
 0085e570,_ZTV6sScene,
+0085e6b8,_ZTV6uCoord,
 0085e7e0,_ZTV6uMovie,
 0085e870,_ZTV7MtArray,
 0085e8ec,_ZTV7cSystem,
