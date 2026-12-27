@@ -92,6 +92,7 @@ vaddr,name,unit
 0083997c,DAT_0083997c,
 00839980,.constdata,src/engine/nPrimPrimVertex
 0083c1b8,.constdata,src/engine/sMain
+0083c95c,.constdata,src/engine/uBaseModel
 0083cf74,.constdata,src/engine/uColorCorrectFilter
 0083d9e4,.constdata,src/engine/uGsParticle
 0083e214,.constdata,src/engine/uModel

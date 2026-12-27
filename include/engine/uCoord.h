@@ -9,6 +9,7 @@
 class uCoord : public cUnit {
     MT_CLASS(uCoord)
 
+    virtual void vf10(MtPropertyList* list);
     virtual void vf40();
     virtual void vf44();
     virtual void vf48();
