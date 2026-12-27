@@ -10,6 +10,8 @@ MT_NEW_INSTANCE(RenderTargetView)
 MT_NEW_INSTANCE(DepthStencilView)
 MT_NEW_INSTANCE(Texture)
 
+MT_ALIGNED_NEW(Texture)
+
 RenderTargetView::~RenderTargetView() {
     Unk008be748::getInstance()->setUnk20(unk34);
     if (unk1C8 & 0x40) {
@@ -29,6 +31,13 @@ DepthStencilView::~DepthStencilView() {
     }
     FUN_00798a58(1, &unk14);
     unk14 = 0;
+}
+
+Texture::Texture(u32 width, u32 height, u32 arg2, u32 format, u32 arg4, u32 arg5, u32 arg6, u32 arg7, u32 arg8,
+                 const void* data)
+    : Buffer(arg4, arg6) {
+    FUN_005ff4ac(arg2 > 1 ? 4 : 1, width, 1, 1, height, arg2, format, arg5, 0, 0);
+    FUN_005ff674(arg7, arg8, data);
 }
 
 u32 Texture::getMSAAMode() {

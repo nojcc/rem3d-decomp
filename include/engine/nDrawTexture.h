@@ -122,7 +122,7 @@ class Texture : public Buffer {
 
     void FUN_005ff4ac(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, u32 arg6, u32 arg7, u32 arg8,
                       const void* data); // probably makes the image
-    void FUN_005ff674(u32 arg0, u32 arg1, u32 arg2);
+    void FUN_005ff674(u32 arg0, u32 arg1, const void* data);
 
     u32 unk1C0 : 16;
     u32 unk1C16 : 13;

@@ -762,6 +762,8 @@ address,name,unit
 005fdd14,_ZN5nDraw7Texture13setDecodeModeEj,src/engine/nDrawTexture
 005fdd34,_ZN5nDraw7Texture13setEncodeModeEj,src/engine/nDrawTexture
 005ff61c,_ZN5nDraw7Texture3DtiD1Ev,src/engine/nDrawTexture
+00600a2c,_ZN5nDraw7TextureC1EjjjjjjjjjPKv,src/engine/nDrawTexture
+00600f1c,_ZN5nDraw7TexturenwEjj,src/engine/nDrawTexture
 00602180,_ZN5nDraw8Resource4vf10EP14MtPropertyList,src/engine/nDrawResource
 006023e8,_ZN5nDraw8Resource3DtiD1Ev,src/engine/nDrawResource
 006023ec,_ZN5nDraw8Resource12FUN_006023ecEv,src/engine/nDrawResource
