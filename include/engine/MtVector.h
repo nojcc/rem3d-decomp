@@ -62,11 +62,17 @@ struct __attribute__((aligned(8))) MtVector3 {
         pad = 0.0f;
         return *this;
     }
+    MtVector3 operator-(const MtVector3& v) const {
+        return MtVector3(x - v.x, y - v.y, z - v.z);
+    }
     MtVector3& operator*=(f32 s) {
         x *= s;
         y *= s;
         z *= s;
         return *this;
+    }
+    f32 length() const {
+        return MtLength(x, y, z);
     }
     // The vector at length 1, or itself when it has none.
     MtVector3 getNormalized() const {
@@ -82,6 +88,23 @@ struct __attribute__((aligned(8))) MtVector3 {
         return x != v.x || y != v.y || z != v.z;
     }
 };
+
+// The names of these three are ours.
+inline f32 MtDot(const MtVector3& a, const MtVector3& b) {
+    return a.x * b.x + a.y * b.y + a.z * b.z;
+}
+inline MtVector3 MtCross(const MtVector3& a, const MtVector3& b) {
+    return MtVector3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
+}
+// The same vector as getNormalized(), but built from its parts; the two do not compile alike.
+inline MtVector3 MtNormalize(const MtVector3& v) {
+    f32 length = v.length();
+    if (length < FLT_EPSILON) {
+        return v;
+    }
+    f32 s = 1.0f / length;
+    return MtVector3(v.x * s, v.y * s, v.z * s);
+}
 
 // An axis-aligned box.
 struct MtAABB {
