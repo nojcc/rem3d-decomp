@@ -35,6 +35,26 @@ void cGUIObject::vf30(const MtMatrix& matrix) {
     mMatrix = matrix;
 }
 
+// Not placed: the constant table of the original is one with those of other files, so the offsets into it differ.
+#ifdef NON_MATCHING
+void cGUIObject::vf10(MtPropertyList* list) {
+    list->FUN_002234b8(MtProperty(this, "Object Property", MtProperty::TYPE_PAGE_BEGIN, 4));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "mId", &mId, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(
+        MtProperty(this, "Visible", MtProperty::TYPE_BOOL, &cGUIObject::isVisible, &cGUIObject::setVisible));
+    list->FUN_002234b8(
+        MtProperty(this, "Priority", MtProperty::TYPE_U32, &cGUIObject::getPriority, &cGUIObject::setPriority));
+    list->FUN_002234b8(MtProperty(this, "Loop", MtProperty::TYPE_BOOL, &cGUIObject::isLoop, &cGUIObject::setLoop));
+    list->FUN_002234b8(MtProperty(this, "LoopStartFrame", MtProperty::TYPE_U32, &cGUIObject::getLoopStartFrame,
+                                  &cGUIObject::setLoopStartFrame));
+    list->FUN_002234b8(
+        MtProperty(this, "FixFrame", MtProperty::TYPE_BOOL, &cGUIObject::isFixFrame, &cGUIObject::setFixFrame));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END));
+}
+#endif
+
 void cGUIObject::setVisible(bool visible) {
     if (visible) {
         mFlag |= FLAG_VISIBLE;
