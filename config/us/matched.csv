@@ -1072,6 +1072,8 @@ address,name,unit
 0066dc38,_ZN8MtObject3DtiD1Ev,src/engine/MtObject
 0066dc3c,_ZN8MtObjectD0Ev,src/engine/MtObject
 0066ee38,_ZN11Unk0066ee18D1Ev,src/engine/cAIPacket
+0066ef98,_ZN8cAIAStar4vf18EP11Unk00273e18,src/engine/cAIPacket
+0066fe68,_ZN8cAIAStarC1Ev,src/engine/cAIPacket
 0066ff3c,_ZN8cAIAStarD0Ev,src/engine/cAIPacket
 0067002c,_ZN8cAIAStarD1Ev,src/engine/cAIPacket
 00670d38,_ZN8cAIGraph4AreaD0Ev,src/engine/cAIPacket

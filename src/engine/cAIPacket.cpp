@@ -1,4 +1,5 @@
 #include "engine/cAIPacket.h"
+#include "engine/Unk00273e18.h"
 #include "engine/cAIAStar.h"
 #include "engine/cAIGraph.h"
 #include "engine/cAIQuadTree.h"
@@ -84,25 +85,27 @@ cAIGraph::~cAIGraph() {
     }
 }
 
-#ifdef NON_MATCHING
-// The instructions match, but the file's table of constants, which this reads, is not complete.
+// The file's table of constants starts with what these two read, so they come before its other users.
 cAIAStar::cAIAStar() {
     unk80 = 0;
     unk84 = 0;
     unk88.mpObject = 0;
-    unk88.mFunction = 0;
     unk94.mpObject = 0;
-    unk94.mFunction = 0;
     unkA0.mpObject = 0;
+    unkC0 = 0;
+    unk88.mFunction = 0;
+    unk94.mFunction = 0;
     unkA0.mFunction = 0;
     unkB8 = 0;
-    unkC0 = 0;
     mSecurityCost = 200.0f;
     unkE4 = 0;
     unkE8 = 0;
     unkEC = 0;
 }
-#endif
+
+void cAIAStar::vf18(Unk00273e18* list) {
+    list->FUN_00273e18(new (16) cAITaskJobPrim(this, static_cast<void (MtObject::*)()>(&cAIAStar::FUN_0066fe40)));
+}
 
 cAIAStar::~cAIAStar() {
     if (unk80) {

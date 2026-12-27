@@ -102,6 +102,7 @@ vaddr,name,unit
 0083e4a4,.constdata,src/engine/uMotionCamera
 0083ef84,.constdata,src/engine/nHIDCameraParam
 0083f714,.constdata,src/engine/MtNetObject
+0083f748,.constdata,src/engine/cAIPacket
 0083fa38,.constdata,src/engine/cGUIFontFilter
 0083fc50,.constdata,src/engine/cWind
 0083ffe0,.constdata,src/engine/nDrawResource
@@ -163,6 +164,7 @@ vaddr,name,unit
 0085b090,_ZTV14MtMemoryStream,
 0085b0f0,_ZTV14MtPropertyList,
 0085b110,_ZTV14cAIPacketQueue,
+0085b160,_ZTV14cAITaskJobPrim,
 0085b984,_ZTV15MtHeapAllocator,
 0085bc2c,_ZTV15rCnsJointOffset,
 0085bed0,_ZTV16MtBlockAllocator,

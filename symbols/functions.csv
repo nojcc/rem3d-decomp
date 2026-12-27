@@ -288,6 +288,7 @@ vaddr,name,mangled
 00223444,MtPropertyList::~MtPropertyList,_ZN14MtPropertyListD1Ev
 002234b8,MtPropertyList::FUN_002234b8,_ZN14MtPropertyList12FUN_002234b8ERK10MtProperty
 00223510,cAIPacketQueue::~cAIPacketQueue,_ZN14cAIPacketQueueD0Ev
+00225e54,cAITaskJobPrim::operator new,_ZN14cAITaskJobPrimnwEjj
 002261dc,cGUIFontFilter::vf1C,_ZN14cGUIFontFilter4vf1CERNS_7ContextERKNS_8DrawInfoE
 002261e4,cGUIFontFilter::vf28,_ZN14cGUIFontFilter4vf28ERNS_7ContextE
 002261e8,cGUIFontFilter::vf20,_ZN14cGUIFontFilter4vf20ERNS_7ContextE
@@ -350,6 +351,7 @@ vaddr,name,mangled
 00271b2c,MtVirtualAllocator::alloc,_ZN18MtVirtualAllocator5allocEjj
 00271e10,MtVirtualAllocator::alloc,_ZN18MtVirtualAllocator5allocEjjj
 00271e1c,MtVirtualAllocator::~MtVirtualAllocator,_ZN18MtVirtualAllocatorD0Ev
+00273e18,Unk00273e18::FUN_00273e18,_ZN11Unk00273e1812FUN_00273e18EP14cAITaskJobPrim
 0028b260,cParticleGenerator::FUN_0028b260,_ZN18cParticleGenerator12FUN_0028b260EPNS_11Unk0029262cEPKNS_11Unk0028b260Ej
 0029262c,cParticleGenerator::FUN_0029262c,_ZN18cParticleGenerator12FUN_0029262cEPNS_11Unk0029262cEPKNS_11Unk0028b260E
 002b4990,cParticleGenerator::FUN_002b4990,_ZN18cParticleGenerator12FUN_002b4990EPNS_11Unk0029262cEPKNS_11Unk0028b260Ej
@@ -1275,6 +1277,8 @@ vaddr,name,mangled
 0066dc3c,MtObject::~MtObject,_ZN8MtObjectD0Ev
 0066dc58,MtObject::operator delete[],_ZN8MtObjectdaEPv
 0066ee38,Unk0066ee18::~Unk0066ee18,_ZN11Unk0066ee18D1Ev
+0066ef98,cAIAStar::vf18,_ZN8cAIAStar4vf18EP11Unk00273e18
+0066fe40,cAIAStar::FUN_0066fe40,_ZN8cAIAStar12FUN_0066fe40Ev
 0066fe68,cAIAStar::cAIAStar,_ZN8cAIAStarC1Ev
 0066ff3c,cAIAStar::~cAIAStar,_ZN8cAIAStarD0Ev
 0067002c,cAIAStar::~cAIAStar,_ZN8cAIAStarD1Ev
