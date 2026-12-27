@@ -1,5 +1,6 @@
 #include "engine/cAIFSM.h"
 #include "engine/cAIFSMData.h"
+#include "engine/sMain.h"
 #include "engine/MtNew.h"
 #include "engine/MtPropertyList.h"
 
@@ -70,6 +71,131 @@ bool cAIFSM::Core::FUN_00612778(cAIFSMCluster* cluster) {
         }
     }
     return true;
+}
+#endif
+
+// 00612b98. Not matched: the original calls the three indexed getters that are defined in their classes, and ours
+// inlines them.
+#ifdef NON_MATCHING
+inline void cAIFSM::Core::run(ClusterInfo* info, cAIUserProcess* cAIFSMNodeProcess::* entry) {
+    unk1C = info;
+    cAIFSMNode* node = info->unk08;
+    for (u32 i = 0; i < node->mProcessNum; i++) {
+        info->unk1C = i;
+        cAIFSMNodeProcess* process = node->FUN_0012ec5c(i);
+        cAIUserProcess* function = process->*entry;
+        if (function) {
+            function->FUN_00225f40(unk20->unk04, process->mpParameter, this);
+        }
+    }
+}
+
+inline cAIFSMNode* cAIFSM::Core::follow(cAIFSMCluster* cluster, cAIFSMNode* node) {
+    if (cluster && node) {
+        for (u32 i = 0; i < node->mLinkNum; i++) {
+            cAIFSMLink* link = node->FUN_0012f39c(i);
+            if (link && link->mExistCondition && unk24.FUN_00257d70(link->mConditionId) && unk24.FUN_00255f74()) {
+                return cluster->FUN_00201b74(link->mDestinationNodeId);
+            }
+        }
+    }
+    return 0;
+}
+
+inline void cAIFSM::Core::findNext(ClusterInfo* info) {
+    cAIFSMNode* next = 0;
+    for (u32 i = 0; i < info->unk04->mNodeNum; i++) {
+        cAIFSMNode* node = info->unk04->FUN_00201dc4(i);
+        if (node && info->unk08 != node && node->unk34 && unk24.FUN_00257d70(node->mConditionTrainsitionFromAllId) &&
+            unk24.FUN_00255f74()) {
+            next = node;
+            break;
+        }
+    }
+    if (!next) {
+        next = follow(info->unk04, info->unk08);
+    }
+    if (!info->unk11) {
+        if (next) {
+            info->unk10 = true;
+            info->unk0C = next;
+        } else {
+            info->unk10 = false;
+        }
+    }
+    info->unk11 = false;
+}
+
+void cAIFSM::Core::FUN_00612b98() {
+    unk0D = false;
+    if (mStatus == 1) {
+        return;
+    }
+    if (unk0E == true) {
+        for (u32 i = 0; i < unk18; i++) {
+            run(&mpClusterInfo[i], &cAIFSMNodeProcess::unk24);
+        }
+        unk0E = false;
+    }
+    for (u32 i = 0; i < unk18; i++) {
+        bool again;
+        do {
+            ClusterInfo* info = &mpClusterInfo[i];
+            cAIFSMNode* node = info->unk08;
+            if (!node) {
+                break;
+            }
+            if (!(node->mSetting & 1) && !info->unk14) {
+                findNext(info);
+            }
+            s8 changed = info->unk10;
+            if (changed == 1 || unk0C == true) {
+                if (info->unk0C) {
+                    for (u32 j = i; j < unk18; j++) {
+                        run(&mpClusterInfo[j], &cAIFSMNodeProcess::unk18);
+                    }
+                    if (mpClusterInfo[i].unk08 != info->unk0C) {
+                        mpClusterInfo[i].unk08 = info->unk0C;
+                        mpClusterInfo[i].unk0C = 0;
+                        unk18 = i + 1;
+                        if (info->unk0C->mpSubCluster) {
+                            FUN_00612778(info->unk0C->mpSubCluster);
+                        }
+                    }
+                    info->unk0C = 0;
+                }
+                unk1C = info;
+                if (unk58) {
+                    (unk20->unk04->*unk58)();
+                }
+                run(info, &cAIFSMNodeProcess::unk10);
+                unk0D = true;
+                node = info->unk08;
+            }
+            info->unk10 = false;
+            run(info, &cAIFSMNodeProcess::unk14);
+            if ((node->mSetting & 1) && !info->unk14) {
+                findNext(info);
+            }
+            if (info->unk10 == true) {
+                changed = 1;
+            }
+            again = (node->mSetting & 2) != 0;
+            if ((node->mSetting & 4) && changed) {
+                again = true;
+            }
+        } while (again);
+        ClusterInfo* info = &mpClusterInfo[i];
+        if (info->unk14 && info->unk18 >= 0.0f) {
+            info->unk18 -= sMain::mpInstance->mDeltaTime;
+            if (info->unk18 <= 0.0f) {
+                unk20->mStatus &= ~1;
+                unk20->mStatus |= 2;
+                info->unk14 = 0;
+            }
+        }
+    }
+    unk0C = false;
 }
 #endif
 

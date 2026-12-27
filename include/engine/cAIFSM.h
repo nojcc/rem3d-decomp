@@ -28,11 +28,11 @@ class cAIFSM : public cAIObject {
 
             cAIFSMCluster* unk04;
             cAIFSMNode* unk08;
-            u32 unk0C;
+            cAIFSMNode* unk0C; // the node to move to
             bool unk10;
             bool unk11;
             u32 unk14;
-            f32 unk18;
+            f32 unk18; // counts down while unk14 is set
             u32 unk1C;
         };
 
@@ -45,7 +45,11 @@ class cAIFSM : public cAIObject {
             DTI.getAllocator()->memFree(p);
         }
 
-        void FUN_00612b98(); // not written
+        void FUN_00612b98(); // one step of the machine
+        // The names of these three are ours. They are inlined wherever they are used.
+        void run(ClusterInfo* info, cAIUserProcess* cAIFSMNodeProcess::* entry);
+        cAIFSMNode* follow(cAIFSMCluster* cluster, cAIFSMNode* node);
+        void findNext(ClusterInfo* info);
         // Enters a cluster and the clusters under its initial node.
         bool FUN_00612778(cAIFSMCluster* cluster);
         void FUN_00612840(rAIFSM* resource); // changes the machine
