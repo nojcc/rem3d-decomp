@@ -130,6 +130,7 @@ vaddr,name,unit
 0081829c,DAT_0081829c,
 008386e8,.constdata,src/engine/uMovie
 00838b28,.constdata,src/engine/cAIFSM
+00838d7c,.constdata,src/engine/cAIUserProcessContainer
 00838dbc,.constdata,src/engine/cArea
 00838e1c,.constdata,src/engine/cGUIInstMessage
 0083955c,.constdata,src/engine/cGUIVariable
@@ -268,6 +269,7 @@ vaddr,name,unit
 0085b0f0,_ZTV14MtPropertyList,
 0085b110,_ZTV14cAIPacketQueue,
 0085b160,_ZTV14cAITaskJobPrim,
+0085b180,_ZTV14cAIUserProcess,
 0085b2c4,_ZTV14cPrimTexHandle,
 0085b5e4,_ZTV14uEffectEmitter,
 0085b8fc,_ZTV14uUniformShadow,
@@ -289,7 +291,9 @@ vaddr,name,unit
 0085d32c,_ZTV20cGUIInstAnimVariable,
 0085d6ac,_ZTV21cPrimTexHandleManager,
 0085d808,_ZTV22cAIFSMProcessContainer,
+0085d828,_ZTV22cAIUserProcessCallback,
 0085d948,_ZTV23cAIUserProcessContainer,
+0085d968,_ZTV23cAIUserProcessReference,
 0085dac8,_ZTV26cGUIFontFilterTextureBlend,
 0085db90,_ZTV30cGUIFontFilterGradationOverlay,
 0085dd9c,_ZTV4sPad,
@@ -819,7 +823,10 @@ vaddr,name,unit
 0090e09c,_ZN22cAIFSMProcessContainer3DTIE,
 0090e0c0,_ZN9cAIObject3DTIE,
 0090e3b4,_ZN23cAIUserProcessContainer3DTIE,
+0090e3d8,_ZN14cAIUserProcess3DTIE,
+0090e3fc,_ZN22cAIUserProcessCallback3DTIE,
 0090e420,_ZN20cAICopiableParameter3DTIE,
+0090e444,_ZN23cAIUserProcessReference3DTIE,
 0090e468,_ZN5cArea3DTIE,
 0090e4b0,_ZN15cGUIInstMessage3DTIE,
 0090e4d4,_ZN12cGUIInstText3DTIE,

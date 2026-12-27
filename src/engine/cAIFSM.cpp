@@ -38,8 +38,8 @@ inline cAIFSM::Core::Core(cAIFSM* owner) {
 
 MT_NEW_INSTANCE(cAIFSM::Core)
 
-// 006132c4 and 0061335c, the destructors of Core, are not written: they match, but the destructor they pass for the
-// array of ClusterInfo is at cAIObject's D1, 006965a8, and no name of ClusterInfo's can lie there.
+// 006132c4 and 0061335c, the destructors of Core, are not written: they match, but the destructor the original passes
+// for the array of ClusterInfo is cAIObject's D1, 006965a8, where the compiler here passes one of ClusterInfo's own.
 
 void cAIFSM::Core::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mpResource", "resource", &mpResource, 0, 0));
