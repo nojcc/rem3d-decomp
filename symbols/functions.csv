@@ -143,6 +143,7 @@ vaddr,name,mangled
 001c32c4,nZone::ShapeInfoOBB::vf24,_ZNK5nZone12ShapeInfoOBB4vf24ERK9MtVector3
 001c32cc,MtOBB::FUN_001c32cc,_ZN5MtOBB12FUN_001c32ccERKS_RK9MtVector3
 001c5360,MtSphere::FUN_001c5360,_ZN8MtSphere12FUN_001c5360ERKS_RK9MtVector3
+001c62f4,MtCapsule::FUN_001c62f4,_ZN9MtCapsule12FUN_001c62f4ERKS_RK9MtVector3
 001c6c60,MtNetUniqueId::FUN_001c6c60,_ZN13MtNetUniqueId12FUN_001c6c60Ev
 001c6cb8,MtNetObject::vf20,_ZN11MtNetObject4vf20Ev
 001c6d48,MtNetObject::vf10,_ZN11MtNetObject4vf10EP14MtPropertyList
@@ -1602,6 +1603,12 @@ vaddr,name,mangled
 00606234,nZone::ShapeInfoSphere::MyDTI::~MyDTI,_ZN5nZone15ShapeInfoSphere5MyDTID1Ev
 00606238,nZone::ShapeInfoSphere::ShapeInfoSphere,_ZN5nZone15ShapeInfoSphereC1Ev
 0060627c,nZone::ShapeInfoSphere::~ShapeInfoSphere,_ZN5nZone15ShapeInfoSphereD0Ev
+006062dc,nZone::ShapeInfoCapsule::vf38,_ZN5nZone16ShapeInfoCapsule4vf38ERK9MtVector3
+0060636c,nZone::ShapeInfoCapsule::vf10,_ZN5nZone16ShapeInfoCapsule4vf10EP14MtPropertyList
+00606548,nZone::ShapeInfoCapsule::vf18,_ZN5nZone16ShapeInfoCapsule4vf18ERKNS_13ShapeInfoBaseE
+006065a4,nZone::ShapeInfoCapsule::MyDTI::~MyDTI,_ZN5nZone16ShapeInfoCapsule5MyDTID1Ev
+006065a8,nZone::ShapeInfoCapsule::ShapeInfoCapsule,_ZN5nZone16ShapeInfoCapsuleC1Ev
+00606620,nZone::ShapeInfoCapsule::~ShapeInfoCapsule,_ZN5nZone16ShapeInfoCapsuleD0Ev
 00607634,sArea::FUN_00607634,_ZN5sArea12FUN_00607634Ej
 00607638,sArea::FUN_00607638,_ZN5sArea12FUN_00607638EPK5MtDTI
 006076f4,sArea::FUN_006076f4,_ZN5sArea12FUN_006076f4EPK5MtDTI
@@ -2675,6 +2682,11 @@ vaddr,name,mangled
 00718028,nZone::ShapeInfoSphere::MyDTI::newInstance,_ZNK5nZone15ShapeInfoSphere5MyDTI11newInstanceEv
 007180a0,nZone::ShapeInfoSphere::vf24,_ZNK5nZone15ShapeInfoSphere4vf24ERK9MtVector3
 007180a8,nZone::ShapeInfoSphere::getDTI,_ZNK5nZone15ShapeInfoSphere6getDTIEv
+007180b4,nZone::ShapeInfoCapsule::vf34,_ZNK5nZone16ShapeInfoCapsule4vf34Ev
+00718114,nZone::ShapeInfoCapsule::vf20,_ZNK5nZone16ShapeInfoCapsule4vf20Ev
+0071811c,nZone::ShapeInfoCapsule::MyDTI::newInstance,_ZNK5nZone16ShapeInfoCapsule5MyDTI11newInstanceEv
+007181c8,nZone::ShapeInfoCapsule::vf24,_ZNK5nZone16ShapeInfoCapsule4vf24ERK9MtVector3
+007181d0,nZone::ShapeInfoCapsule::getDTI,_ZNK5nZone16ShapeInfoCapsule6getDTIEv
 00718554,sArea::getAreaNum,_ZNK5sArea10getAreaNumEv
 0071855c,sArea::MyDTI::newInstance,_ZNK5sArea5MyDTI11newInstanceEv
 00718634,sArea::getDTI,_ZNK5sArea6getDTIEv

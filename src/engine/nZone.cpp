@@ -466,6 +466,54 @@ MtVector3 ShapeInfoSphere::vf34() const {
     return mSphere.getPos();
 }
 
+namespace {
+// The point t of the way along d from a. The name is ours.
+inline MtVector3 addScaled(const MtVector3& a, const MtVector3& d, f32 t) {
+    f32 x = a.x + d.x * t;
+    f32 y = a.y + d.y * t;
+    f32 z = a.z + d.z * t;
+    return MtVector3(x, y, z);
+}
+} // namespace
+
+ShapeInfoCapsule::ShapeInfoCapsule() {
+    mCapsule.set(MtVector3(-50.0f, 50.0f, 0.0f), MtVector3(50.0f, 50.0f, 0.0f), 50.0f);
+}
+
+#ifdef NON_MATCHING
+// Not matching: the allocation and the construction take each other's registers.
+MT_NEW_INSTANCE(ShapeInfoCapsule)
+
+// Not matching: the game calls vf34, which the compiler here puts inline.
+void ShapeInfoCapsule::vf38(const MtVector3& pos) {
+    MtVector3 move = pos - vf34();
+    mCapsule.p0 += move;
+    mCapsule.p1 += move;
+}
+#endif
+
+bool ShapeInfoCapsule::vf18(const ShapeInfoBase& other) {
+    const ShapeInfoCapsule& capsule = static_cast<const ShapeInfoCapsule&>(other);
+    mDecay = capsule.mDecay;
+    mCapsule = capsule.mCapsule;
+    return true;
+}
+
+ShapeInfoCapsule::~ShapeInfoCapsule() {
+}
+
+u32 ShapeInfoCapsule::vf20() const {
+    return 5;
+}
+
+bool ShapeInfoCapsule::vf24(const MtVector3& pos) const {
+    return MtCapsule::FUN_001c62f4(mCapsule, pos);
+}
+
+MtVector3 ShapeInfoCapsule::vf34() const {
+    return addScaled(mCapsule.p0, mCapsule.p1 - mCapsule.p0, 0.5f);
+}
+
 #ifdef NON_MATCHING
 // Not matching: the constructor inlined here takes other registers for the constants.
 MT_NEW_INSTANCE(ShapeInfoAABB)
@@ -545,6 +593,18 @@ void ShapeInfoSphere::vf10(MtPropertyList* list) {
     ShapeInfoBase::vf10(list);
     list->FUN_002234b8(MtProperty(this, "Shape", MtProperty::TYPE_GROUP, 4));
     list->FUN_002234b8(MtProperty(this, "mSphere", &mSphere));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+}
+
+void ShapeInfoCapsule::vf10(MtPropertyList* list) {
+    ShapeInfoBase::vf10(list);
+    list->FUN_002234b8(MtProperty(this, "Shape", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Position0", &mCapsule.p0, 2));
+    list->FUN_002234b8(MtProperty(this, "Position1", &mCapsule.p1, 2));
+    list->FUN_002234b8(MtProperty(this, "Radius", &mCapsule.r, 2));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "mCapsule", &mCapsule));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }
 #endif
