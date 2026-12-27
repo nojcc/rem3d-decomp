@@ -3,10 +3,10 @@
 
 namespace app {
 
-cKillCount::Dti cKillCount::DTI("cKillCount", dtiOf<MtObject>(), sizeof(cKillCount), 0, 0, 0, 2);
-cKillCount::cCount::Dti cKillCount::cCount::DTI("cKillCount::cCount", dtiOf<MtObject>(), sizeof(cCount), 0, 0, 0, 2);
-cKillCount::cDeath::Dti cKillCount::cDeath::DTI("cKillCount::cDeath", dtiOf<cCount>(), sizeof(cDeath), 0, 0, 0, 2);
-cKillCount::cKill::Dti cKillCount::cKill::DTI("cKillCount::cKill", dtiOf<cCount>(), sizeof(cKill), 0, 0, 0, 2);
+cKillCount::MyDTI cKillCount::DTI("cKillCount", dtiOf<MtObject>(), sizeof(cKillCount), 0, 0, 0, 2);
+cKillCount::cCount::MyDTI cKillCount::cCount::DTI("cKillCount::cCount", dtiOf<MtObject>(), sizeof(cCount), 0, 0, 0, 2);
+cKillCount::cDeath::MyDTI cKillCount::cDeath::DTI("cKillCount::cDeath", dtiOf<cCount>(), sizeof(cDeath), 0, 0, 0, 2);
+cKillCount::cKill::MyDTI cKillCount::cKill::DTI("cKillCount::cKill", dtiOf<cCount>(), sizeof(cKill), 0, 0, 0, 2);
 
 MT_NEW_INSTANCE(cKillCount)
 MT_NEW_INSTANCE(cKillCount::cKill)

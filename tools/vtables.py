@@ -15,7 +15,7 @@ import struct
 from project import BuildError
 
 # The nested class that registers a class with MtDTI, and MtDTI's constructor.
-REGISTRATION = "Dti"
+REGISTRATION = "MyDTI"
 CONSTRUCTOR = "_ZN5MtDTIC1EPKcPKS_jjjjj"
 _MEMBER = "%d%s" % (len(REGISTRATION), REGISTRATION)
 DESTRUCTOR_SUFFIX = _MEMBER + "D1Ev"

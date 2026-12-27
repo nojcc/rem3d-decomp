@@ -20,7 +20,9 @@ Use a real name only where the executable shows it: class registrations, propert
 | virtual function known only by its slot | `vf1C`, its offset in the vtable |
 | guessed purpose | a comment that says it is a guess |
 
-Type names the executable does not hold (`MtVector3`, `MtAABB`, `Dti`, `mpInstance`) are ours.
+Type names the executable does not hold (`MtVector3`, `MtAABB`, `MyDTI`, `mpInstance`) are ours. The link order gives
+the class nested in each registered class a name of five letters that sorts after `Joint` and before `cKill`;
+`MyDTI` is our choice within that.
 
 An accessor may be named after its property (`get`, `set` or `is` and the property's name, without a leading `m`) only
 when it is the function registered for that property and its mangled name fits the link order between its neighbours.

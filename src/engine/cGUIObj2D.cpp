@@ -92,7 +92,7 @@ cGUIObj2D::cGUIObj2D() : mPos(0.0f, 0.0f, 0.0f, 1.0f), mRotation(0.0f, 0.0f, 0.0
 }
 #endif
 
-MtObject* cGUIObj2D::Dti::newInstance() const {
+MtObject* cGUIObj2D::MyDTI::newInstance() const {
     return 0;
 }
 

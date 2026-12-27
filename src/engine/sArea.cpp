@@ -6,8 +6,8 @@
 MT_NEW_INSTANCE(sArea::AreaInfo)
 MT_NEW_INSTANCE(sArea)
 
-sArea::AreaInfo::Dti sArea::AreaInfo::DTI("sArea::AreaInfo", dtiOf<MtObject>(), sizeof(sArea::AreaInfo));
-sArea::Dti sArea::DTI("sArea", dtiOf<cSystem>(), sizeof(sArea));
+sArea::AreaInfo::MyDTI sArea::AreaInfo::DTI("sArea::AreaInfo", dtiOf<MtObject>(), sizeof(sArea::AreaInfo));
+sArea::MyDTI sArea::DTI("sArea", dtiOf<cSystem>(), sizeof(sArea));
 
 void sArea::FUN_00607634(u32) {
 }

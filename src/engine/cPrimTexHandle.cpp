@@ -1,6 +1,6 @@
 #include "engine/cPrimTexHandle.h"
 
-cPrimTexHandle::Dti cPrimTexHandle::DTI("cPrimTexHandle", dtiOf<cPrimObj>(), sizeof(cPrimTexHandle));
+cPrimTexHandle::MyDTI cPrimTexHandle::DTI("cPrimTexHandle", dtiOf<cPrimObj>(), sizeof(cPrimTexHandle));
 
 MT_NEW_INSTANCE(cPrimTexHandle)
 

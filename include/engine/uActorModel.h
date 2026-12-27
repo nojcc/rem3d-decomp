@@ -21,7 +21,7 @@ class uActorModel : public uModel {
         virtual void vf18(uModel::Joint* joint, uModel* model);
 
         // The accessors of the property mJntNo. Their names are not known: the getter is not const, and both
-        // sort before the Dti destructor that follows them in the image.
+        // sort before the MyDTI destructor that follows them in the image.
         u32 FUN_001d0508() {
             return mJntNo;
         }

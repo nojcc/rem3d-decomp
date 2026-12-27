@@ -4,9 +4,9 @@ namespace mercs {
 
 MT_NEW_INSTANCE(rEnemyParam::cParam)
 
-rEnemyParam::Dti rEnemyParam::DTI("rEnemyParam", dtiOf<cResource>(), sizeof(rEnemyParam), 0, 0, 0, 1);
-rEnemyParam::cParam::Dti rEnemyParam::cParam::DTI("rEnemyParam::cParam", dtiOf<MtObject>(), sizeof(rEnemyParam::cParam),
-                                                  0, 0, 0, 1);
+rEnemyParam::MyDTI rEnemyParam::DTI("rEnemyParam", dtiOf<cResource>(), sizeof(rEnemyParam), 0, 0, 0, 1);
+rEnemyParam::cParam::MyDTI rEnemyParam::cParam::DTI("rEnemyParam::cParam", dtiOf<MtObject>(),
+                                                    sizeof(rEnemyParam::cParam), 0, 0, 0, 1);
 
 void rEnemyParam::vf10(MtPropertyList* list) {
     cResource::vf10(list);

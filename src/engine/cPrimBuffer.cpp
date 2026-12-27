@@ -2,7 +2,7 @@
 
 #include "engine/sLtPrimitive.h"
 
-cPrimBuffer::Dti cPrimBuffer::DTI("cPrimBuffer", dtiOf<cPrimObj>(), sizeof(cPrimBuffer));
+cPrimBuffer::MyDTI cPrimBuffer::DTI("cPrimBuffer", dtiOf<cPrimObj>(), sizeof(cPrimBuffer));
 
 MT_NEW_INSTANCE(cPrimBuffer)
 MT_ALIGNED_NEW(cPrimBuffer)

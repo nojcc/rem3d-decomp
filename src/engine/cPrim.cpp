@@ -1,6 +1,6 @@
 #include "engine/cPrim.h"
 
-cPrim::Dti cPrim::DTI("cPrim", dtiOf<cPrimObj>(), sizeof(cPrim));
+cPrim::MyDTI cPrim::DTI("cPrim", dtiOf<cPrimObj>(), sizeof(cPrim));
 
 MT_NEW_INSTANCE(cPrim)
 MT_ALIGNED_NEW(cPrim)

@@ -1,7 +1,7 @@
 #include "engine/MtPropertyList.h"
 #include "engine/uCamera.h"
 
-MtObject* uCamera::Dti::newInstance() const {
+MtObject* uCamera::MyDTI::newInstance() const {
     return 0;
 }
 

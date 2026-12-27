@@ -3,6 +3,6 @@
 
 namespace mercs {
 
-cCharaStateBase::Dti cCharaStateBase::DTI("cCharaStateBase", dtiOf<MtObject>(), sizeof(cCharaStateBase), 0, 1, 0, 1);
+cCharaStateBase::MyDTI cCharaStateBase::DTI("cCharaStateBase", dtiOf<MtObject>(), sizeof(cCharaStateBase), 0, 1, 0, 1);
 
 } // namespace mercs

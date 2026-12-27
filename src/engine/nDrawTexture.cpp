@@ -10,9 +10,9 @@ template <class T> inline T Max(T a, T b) {
 
 namespace nDraw {
 
-RenderTargetView::Dti RenderTargetView::DTI("nDraw::RenderTargetView", dtiOf<Resource>(), sizeof(RenderTargetView));
-DepthStencilView::Dti DepthStencilView::DTI("nDraw::DepthStencilView", dtiOf<Resource>(), sizeof(DepthStencilView));
-Texture::Dti Texture::DTI("nDraw::Texture", dtiOf<Buffer>(), sizeof(Texture));
+RenderTargetView::MyDTI RenderTargetView::DTI("nDraw::RenderTargetView", dtiOf<Resource>(), sizeof(RenderTargetView));
+DepthStencilView::MyDTI DepthStencilView::DTI("nDraw::DepthStencilView", dtiOf<Resource>(), sizeof(DepthStencilView));
+Texture::MyDTI Texture::DTI("nDraw::Texture", dtiOf<Buffer>(), sizeof(Texture));
 
 MT_NEW_INSTANCE(RenderTargetView)
 MT_NEW_INSTANCE(DepthStencilView)

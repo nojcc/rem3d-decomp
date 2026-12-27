@@ -2,7 +2,7 @@
 
 #include "engine/MtPropertyList.h"
 
-MtObject* cGUIFontFilter::Dti::newInstance() const {
+MtObject* cGUIFontFilter::MyDTI::newInstance() const {
     return 0;
 }
 

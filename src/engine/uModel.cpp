@@ -164,7 +164,7 @@ uModel::Motion::~Motion() {
     DTI.getAllocator()->memFree(unk128);
 }
 
-MtObject* uModel::Constraint::Dti::newInstance() const {
+MtObject* uModel::Constraint::MyDTI::newInstance() const {
     return 0;
 }
 

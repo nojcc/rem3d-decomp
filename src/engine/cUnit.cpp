@@ -1,7 +1,7 @@
 #include "engine/cUnit.h"
 #include "engine/MtPropertyList.h"
 
-cUnit::Dti cUnit::DTI("cUnit", dtiOf<MtObject>(), sizeof(cUnit), 0, 1, 0, 0);
+cUnit::MyDTI cUnit::DTI("cUnit", dtiOf<MtObject>(), sizeof(cUnit), 0, 1, 0, 0);
 
 cUnit::cUnit() {
     mBeFlag = 1;
@@ -22,7 +22,7 @@ cUnit::cUnit() {
 cUnit::~cUnit() {
 }
 
-MtObject* cUnit::Dti::newInstance() const {
+MtObject* cUnit::MyDTI::newInstance() const {
     return 0;
 }
 

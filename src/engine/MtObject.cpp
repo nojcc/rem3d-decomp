@@ -1,8 +1,8 @@
 #include "engine/MtObject.h"
 
-MtObject::Dti MtObject::DTI("MtObject", 0, sizeof(MtObject), 0, 1);
+MtObject::MyDTI MtObject::DTI("MtObject", 0, sizeof(MtObject), 0, 1);
 
-MtObject* MtObject::Dti::newInstance() const {
+MtObject* MtObject::MyDTI::newInstance() const {
     return new MtObject;
 }
 

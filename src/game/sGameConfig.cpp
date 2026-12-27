@@ -2,9 +2,9 @@
 
 namespace mercs {
 
-sGameConfig::cControl::Dti sGameConfig::cControl::DTI("sGameConfig::cControl", dtiOf<MtObject>(), sizeof(cControl), 0,
-                                                      0, 0, 1);
-sGameConfig::Dti sGameConfig::DTI("sGameConfig", dtiOf<cSystem>(), sizeof(sGameConfig), 0, 0, 0, 1);
+sGameConfig::cControl::MyDTI sGameConfig::cControl::DTI("sGameConfig::cControl", dtiOf<MtObject>(), sizeof(cControl), 0,
+                                                        0, 0, 1);
+sGameConfig::MyDTI sGameConfig::DTI("sGameConfig", dtiOf<cSystem>(), sizeof(sGameConfig), 0, 0, 0, 1);
 
 sGameConfig::cControl::cControl() : unk08(1) {
 }

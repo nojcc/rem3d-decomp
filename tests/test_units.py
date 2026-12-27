@@ -153,7 +153,7 @@ namespace mercs {
 class cTool : public cRoot { MT_CLASS(cTool) };
 }
 namespace app {
-class __attribute__((aligned(8))) cTool : public cRoot { static Dti DTI; };
+class __attribute__((aligned(8))) cTool : public cRoot { static MyDTI DTI; };
 }
 struct Helper { int x; };
 """
@@ -320,7 +320,7 @@ def test_progress_counts_bytes():
     [
         ("_ZN8MtObject4vf0CEv", ["MtObject"]),
         ("_ZN9MtVector3C1Ev", ["MtVector3"]),
-        ("_ZNK8MtObject3Dti11newInstanceEv", ["MtObject", "Dti"]),
+        ("_ZNK8MtObject5MyDTI11newInstanceEv", ["MtObject", "MyDTI"]),
         ("_ZN7MtArrayIiE3addEv", ["MtArray"]),
         ("_Z6calleri", []),
         ("memcpy", []),
@@ -388,7 +388,7 @@ def test_copies_refer_to_one_object_by_its_name_or_its_section():
     "symbol,name",
     [
         ("_ZN5mercs5cUnit7getNameEv", "mercs::cUnit::getName"),
-        ("_ZNK3app5cUnit3Dti11newInstanceEv", "app::cUnit::Dti::newInstance"),
+        ("_ZNK3app5cUnit5MyDTI11newInstanceEv", "app::cUnit::MyDTI::newInstance"),
         ("_ZN5cUnitC1Ev", "cUnit::cUnit"),
         ("_ZN5cUnitD0Ev", "cUnit::~cUnit"),
         ("_Z12FUN_00100000v", "FUN_00100000"),

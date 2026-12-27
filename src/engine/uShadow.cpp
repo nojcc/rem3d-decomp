@@ -61,7 +61,7 @@ inline void uShadow::updateRasterizerState() {
     mpRasterizerState = new (16) nDraw::RasterizerState(desc);
 }
 
-MtObject* uShadow::Dti::newInstance() const {
+MtObject* uShadow::MyDTI::newInstance() const {
     return 0;
 }
 

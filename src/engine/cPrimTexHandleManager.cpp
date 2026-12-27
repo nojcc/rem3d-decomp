@@ -2,8 +2,8 @@
 
 #include "engine/MtPropertyList.h"
 
-cPrimTexHandleManager::Dti cPrimTexHandleManager::DTI("cPrimTexHandleManager", dtiOf<cPrimObj>(),
-                                                      sizeof(cPrimTexHandleManager));
+cPrimTexHandleManager::MyDTI cPrimTexHandleManager::DTI("cPrimTexHandleManager", dtiOf<cPrimObj>(),
+                                                        sizeof(cPrimTexHandleManager));
 
 MT_NEW_INSTANCE(cPrimTexHandleManager)
 MT_ALIGNED_NEW(cPrimTexHandleManager)

@@ -40,7 +40,7 @@ static inline f32 smaller(f32 a, f32 b) {
     return a < b ? a : b;
 }
 
-MtObject* cGUIInstance::Dti::newInstance() const {
+MtObject* cGUIInstance::MyDTI::newInstance() const {
     return 0;
 }
 

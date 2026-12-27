@@ -5,9 +5,9 @@
 
 namespace nDraw {
 
-Resource::Dti Resource::DTI("nDraw::Resource", dtiOf<MtObject>(), sizeof(Resource), 0, 1);
+Resource::MyDTI Resource::DTI("nDraw::Resource", dtiOf<MtObject>(), sizeof(Resource), 0, 1);
 
-MtObject* Resource::Dti::newInstance() const {
+MtObject* Resource::MyDTI::newInstance() const {
     return 0;
 }
 

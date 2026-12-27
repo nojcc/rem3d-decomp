@@ -2,7 +2,7 @@
 
 #include "engine/cPrim.h"
 
-cPrimTagManager::Dti cPrimTagManager::DTI("cPrimTagManager", dtiOf<cPrimObj>(), sizeof(cPrimTagManager));
+cPrimTagManager::MyDTI cPrimTagManager::DTI("cPrimTagManager", dtiOf<cPrimObj>(), sizeof(cPrimTagManager));
 
 MT_NEW_INSTANCE(cPrimTagManager)
 MT_ALIGNED_NEW(cPrimTagManager)

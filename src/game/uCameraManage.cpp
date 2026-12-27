@@ -4,7 +4,7 @@
 
 namespace mercs {
 
-uCameraManage::Dti uCameraManage::DTI("uCameraManage", dtiOf<uCamera>(), sizeof(uCameraManage), 0, 0, 0, 1);
+uCameraManage::MyDTI uCameraManage::DTI("uCameraManage", dtiOf<uCamera>(), sizeof(uCameraManage), 0, 0, 0, 1);
 
 // Updates this camera and, first, the other players' cameras that are not being moved.
 void uCameraManage::vf20() {

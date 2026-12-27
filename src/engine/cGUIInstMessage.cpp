@@ -2,10 +2,10 @@
 #include "engine/cGUIInstText.h"
 #include "engine/Unk0046b3d0.h"
 
-cGUIInstMessage::Dti cGUIInstMessage::DTI("cGUIInstMessage", dtiOf<cGUIInstNull>(), sizeof(cGUIInstMessage));
-cGUIInstText::Dti cGUIInstText::DTI("cGUIInstText", dtiOf<cGUIInstMessage>(), sizeof(cGUIInstText));
+cGUIInstMessage::MyDTI cGUIInstMessage::DTI("cGUIInstMessage", dtiOf<cGUIInstNull>(), sizeof(cGUIInstMessage));
+cGUIInstText::MyDTI cGUIInstText::DTI("cGUIInstText", dtiOf<cGUIInstMessage>(), sizeof(cGUIInstText));
 
-MtObject* cGUIInstMessage::Dti::newInstance() const {
+MtObject* cGUIInstMessage::MyDTI::newInstance() const {
     return new cGUIInstMessage;
 }
 
@@ -354,7 +354,7 @@ u32 cGUIInstMessage::FUN_006c7f28() const {
     return mLayout;
 }
 
-MtObject* cGUIInstText::Dti::newInstance() const {
+MtObject* cGUIInstText::MyDTI::newInstance() const {
     return new cGUIInstText;
 }
 

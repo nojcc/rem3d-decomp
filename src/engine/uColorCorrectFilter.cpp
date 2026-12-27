@@ -3,10 +3,11 @@
 
 MT_NEW_INSTANCE(uColorCorrectFilter::Corrector)
 
-uColorCorrectFilter::Corrector::Dti uColorCorrectFilter::Corrector::DTI("uColorCorrectFilter::Corrector",
-                                                                        dtiOf<MtObject>(),
-                                                                        sizeof(uColorCorrectFilter::Corrector));
-uColorCorrectFilter::Dti uColorCorrectFilter::DTI("uColorCorrectFilter", dtiOf<uFilter>(), sizeof(uColorCorrectFilter));
+uColorCorrectFilter::Corrector::MyDTI uColorCorrectFilter::Corrector::DTI("uColorCorrectFilter::Corrector",
+                                                                          dtiOf<MtObject>(),
+                                                                          sizeof(uColorCorrectFilter::Corrector));
+uColorCorrectFilter::MyDTI uColorCorrectFilter::DTI("uColorCorrectFilter", dtiOf<uFilter>(),
+                                                    sizeof(uColorCorrectFilter));
 
 MtVector3 uColorCorrectFilter::Corrector::getFactor2() {
     return mFactor2;

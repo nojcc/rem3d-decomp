@@ -1,8 +1,8 @@
 #include "engine/cSystem.h"
 
-cSystem::Dti cSystem::DTI("cSystem", dtiOf<MtObject>(), sizeof(cSystem), 0, 1, 0, 0);
+cSystem::MyDTI cSystem::DTI("cSystem", dtiOf<MtObject>(), sizeof(cSystem), 0, 1, 0, 0);
 
-MtObject* cSystem::Dti::newInstance() const {
+MtObject* cSystem::MyDTI::newInstance() const {
     return 0;
 }
 

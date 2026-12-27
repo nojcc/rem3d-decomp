@@ -2,9 +2,9 @@
 
 #include "engine/rMontage.h"
 
-uActorModel::Constraint::Dti uActorModel::Constraint::DTI("uActorModel::Constraint", dtiOf<MtObject>(),
-                                                          sizeof(uActorModel::Constraint));
-uActorModel::Dti uActorModel::DTI("uActorModel", dtiOf<uModel>(), sizeof(uActorModel));
+uActorModel::Constraint::MyDTI uActorModel::Constraint::DTI("uActorModel::Constraint", dtiOf<MtObject>(),
+                                                            sizeof(uActorModel::Constraint));
+uActorModel::MyDTI uActorModel::DTI("uActorModel", dtiOf<uModel>(), sizeof(uActorModel));
 
 MT_NEW_INSTANCE(uActorModel::Constraint)
 

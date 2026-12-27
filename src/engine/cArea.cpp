@@ -2,12 +2,12 @@
 #include "engine/MtPropertyList.h"
 #include "engine/Unk008edcc0.h"
 
-cArea::Dti cArea::DTI("cArea", dtiOf<MtObject>(), sizeof(cArea), 0, 1, 0, 0);
+cArea::MyDTI cArea::DTI("cArea", dtiOf<MtObject>(), sizeof(cArea), 0, 1, 0, 0);
 
 // Some files keep this pointer and never read it.
 static Unk008edcc0* const spAllocator = Unk008edcc0::getInstance();
 
-MtObject* cArea::Dti::newInstance() const {
+MtObject* cArea::MyDTI::newInstance() const {
     return 0;
 }
 

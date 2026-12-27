@@ -29,15 +29,15 @@ class MtObject {
     // This object if its class is type or derives from it, else null.
     MtObject* FUN_0066dba0(const MtDTI& type);
 
-    class Dti : public MtDTI {
+    class MyDTI : public MtDTI {
       public:
-        Dti(const char* name, const MtDTI* parent, u32 size, u32 id = 0, u32 attr = 0, u32 allocator = 0,
-            u32 program = 0)
+        MyDTI(const char* name, const MtDTI* parent, u32 size, u32 id = 0, u32 attr = 0, u32 allocator = 0,
+              u32 program = 0)
             : MtDTI(name, parent, size, id, attr, allocator, program) {
         }
         virtual MtObject* newInstance() const;
     };
-    static Dti DTI;
+    static MyDTI DTI;
 };
 
 #include "engine/MtAllocator.h"

@@ -27,7 +27,7 @@ cGUIObject::~cGUIObject() {
     }
 }
 
-MtObject* cGUIObject::Dti::newInstance() const {
+MtObject* cGUIObject::MyDTI::newInstance() const {
     return 0;
 }
 

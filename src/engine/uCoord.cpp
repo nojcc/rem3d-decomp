@@ -1,9 +1,9 @@
 #include "engine/uCoord.h"
 #include "engine/MtPropertyList.h"
 
-uCoord::Dti uCoord::DTI("uCoord", dtiOf<cUnit>(), sizeof(uCoord), 0, 1, 0, 0);
+uCoord::MyDTI uCoord::DTI("uCoord", dtiOf<cUnit>(), sizeof(uCoord), 0, 1, 0, 0);
 
-MtObject* uCoord::Dti::newInstance() const {
+MtObject* uCoord::MyDTI::newInstance() const {
     return 0;
 }
 

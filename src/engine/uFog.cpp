@@ -7,14 +7,14 @@
 #include <math.h>
 #endif
 
-uFog::Dti uFog::DTI("uFog", dtiOf<cUnit>(), sizeof(uFog), 0, 1);
-uColorFog::Dti uColorFog::DTI("uColorFog", dtiOf<uFog>(), sizeof(uColorFog));
+uFog::MyDTI uFog::DTI("uFog", dtiOf<cUnit>(), sizeof(uFog), 0, 1);
+uColorFog::MyDTI uColorFog::DTI("uColorFog", dtiOf<uFog>(), sizeof(uColorFog));
 
 uFog::~uFog() {
     sScene::getInstance()->FUN_0062133c(this);
 }
 
-MtObject* uFog::Dti::newInstance() const {
+MtObject* uFog::MyDTI::newInstance() const {
     return 0;
 }
 

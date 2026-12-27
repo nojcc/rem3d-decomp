@@ -84,10 +84,10 @@ void sLtSound::vf10(MtPropertyList* list) {
 
 MT_NEW_INSTANCE(sLtSound::Reverb)
 
-sLtSound::CategoryFilter::Dti sLtSound::CategoryFilter::DTI("sLtSound::CategoryFilter", dtiOf<MtObject>(),
-                                                            sizeof(sLtSound::CategoryFilter));
-sLtSound::Dti sLtSound::DTI("sLtSound", dtiOf<cSystem>(), sizeof(sLtSound));
-sLtSound::Reverb::Dti sLtSound::Reverb::DTI("sLtSound::Reverb", dtiOf<MtObject>(), sizeof(sLtSound::Reverb));
+sLtSound::CategoryFilter::MyDTI sLtSound::CategoryFilter::DTI("sLtSound::CategoryFilter", dtiOf<MtObject>(),
+                                                              sizeof(sLtSound::CategoryFilter));
+sLtSound::MyDTI sLtSound::DTI("sLtSound", dtiOf<cSystem>(), sizeof(sLtSound));
+sLtSound::Reverb::MyDTI sLtSound::Reverb::DTI("sLtSound::Reverb", dtiOf<MtObject>(), sizeof(sLtSound::Reverb));
 
 void sLtSound::Reverb::setDensity(f32 density) {
     if (mParam.mDensity != density) {

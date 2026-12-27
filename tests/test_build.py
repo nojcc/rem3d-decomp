@@ -775,10 +775,10 @@ def test_registration_tables():
 @pytest.mark.parametrize(
     "names, message",
     [
-        ({0x10: ["_ZN4Base3DtiD1Ev"], 0x20: ["_ZNK4Base3Dti11newInstanceEv"]}, None),
+        ({0x10: ["_ZN4Base5MyDTID1Ev"], 0x20: ["_ZNK4Base5MyDTI11newInstanceEv"]}, None),
         ({0x10: ["_ZN4Base12FUN_00000010Ev"]}, "it is the destructor"),
-        ({0x30: ["_ZN4Base3DtiD1Ev"]}, "not the first slot"),
-        ({0x10: ["_ZN5Other3DtiD1Ev"], 0x20: ["_ZNK4Base3Dti11newInstanceEv"]}, "is in the vtable of"),
+        ({0x30: ["_ZN4Base5MyDTID1Ev"]}, "not the first slot"),
+        ({0x10: ["_ZN5Other5MyDTID1Ev"], 0x20: ["_ZNK4Base5MyDTI11newInstanceEv"]}, "is in the vtable of"),
     ],
     ids=["right", "misnamed", "elsewhere", "other-class"],
 )

@@ -3,10 +3,10 @@
 
 namespace mercs {
 
-cStageRecord::Dti cStageRecord::DTI("cStageRecord", dtiOf<MtObject>(), sizeof(cStageRecord), 0, 0, 0, 1);
-cGameRecord::Dti cGameRecord::DTI("cGameRecord", dtiOf<MtObject>(), sizeof(cGameRecord), 0, 0, 0, 1);
-cUserRecord::Dti cUserRecord::DTI("cUserRecord", dtiOf<MtObject>(), sizeof(cUserRecord), 0, 0, 0, 1);
-sRecord::Dti sRecord::DTI("sRecord", dtiOf<cSystem>(), sizeof(sRecord), 0, 0, 0, 1);
+cStageRecord::MyDTI cStageRecord::DTI("cStageRecord", dtiOf<MtObject>(), sizeof(cStageRecord), 0, 0, 0, 1);
+cGameRecord::MyDTI cGameRecord::DTI("cGameRecord", dtiOf<MtObject>(), sizeof(cGameRecord), 0, 0, 0, 1);
+cUserRecord::MyDTI cUserRecord::DTI("cUserRecord", dtiOf<MtObject>(), sizeof(cUserRecord), 0, 0, 0, 1);
+sRecord::MyDTI sRecord::DTI("sRecord", dtiOf<cSystem>(), sizeof(sRecord), 0, 0, 0, 1);
 
 MT_NEW_INSTANCE(cGameRecord)
 

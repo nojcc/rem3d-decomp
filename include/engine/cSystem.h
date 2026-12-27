@@ -10,15 +10,15 @@ extern s8 DAT_008be744; // probably set when every system is shared between thre
 // call it.
 class cSystem : public MtObject {
   public:
-    class Dti : public MtDTI {
+    class MyDTI : public MtDTI {
       public:
-        Dti(const char* name, const MtDTI* parent, u32 size, u32 id = 0, u32 attr = 0, u32 allocator = 0,
-            u32 program = 0)
+        MyDTI(const char* name, const MtDTI* parent, u32 size, u32 id = 0, u32 attr = 0, u32 allocator = 0,
+              u32 program = 0)
             : MtDTI(name, parent, size, id, attr, allocator, program) {
         }
         virtual MtObject* newInstance() const;
     };
-    static Dti DTI;
+    static MyDTI DTI;
     virtual const MtDTI* getDTI() const {
         return &DTI;
     }

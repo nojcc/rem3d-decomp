@@ -8,7 +8,7 @@
 
 MT_NEW_INSTANCE(uEffect2D)
 
-uEffect2D::Dti uEffect2D::DTI("uEffect2D", dtiOf<uCoord>(), sizeof(uEffect2D), 0, 0, 0, 0);
+uEffect2D::MyDTI uEffect2D::DTI("uEffect2D", dtiOf<uCoord>(), sizeof(uEffect2D), 0, 0, 0, 0);
 
 #ifdef NON_MATCHING
 // 30 of 76 words differ: the same stores, with constants and pooled words loaded in another order.

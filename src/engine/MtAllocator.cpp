@@ -7,13 +7,15 @@
 #include <stdlib.h>
 #include <string.h>
 
-MtAllocator::Dti MtAllocator::DTI("MtAllocator", dtiOf<MtObject>(), sizeof(MtAllocator), 0, 1);
-MtDefaultAllocator::Dti MtDefaultAllocator::DTI("MtDefaultAllocator", dtiOf<MtAllocator>(), sizeof(MtDefaultAllocator));
-MtHeapAllocator::Dti MtHeapAllocator::DTI("MtHeapAllocator", dtiOf<MtAllocator>(), sizeof(MtHeapAllocator));
-MtBlockAllocator::Dti MtBlockAllocator::DTI("MtBlockAllocator", dtiOf<MtAllocator>(), sizeof(MtBlockAllocator));
-MtVirtualAllocator::Dti MtVirtualAllocator::DTI("MtVirtualAllocator", dtiOf<MtAllocator>(), sizeof(MtVirtualAllocator));
+MtAllocator::MyDTI MtAllocator::DTI("MtAllocator", dtiOf<MtObject>(), sizeof(MtAllocator), 0, 1);
+MtDefaultAllocator::MyDTI MtDefaultAllocator::DTI("MtDefaultAllocator", dtiOf<MtAllocator>(),
+                                                  sizeof(MtDefaultAllocator));
+MtHeapAllocator::MyDTI MtHeapAllocator::DTI("MtHeapAllocator", dtiOf<MtAllocator>(), sizeof(MtHeapAllocator));
+MtBlockAllocator::MyDTI MtBlockAllocator::DTI("MtBlockAllocator", dtiOf<MtAllocator>(), sizeof(MtBlockAllocator));
+MtVirtualAllocator::MyDTI MtVirtualAllocator::DTI("MtVirtualAllocator", dtiOf<MtAllocator>(),
+                                                  sizeof(MtVirtualAllocator));
 
-MtObject* MtAllocator::Dti::newInstance() const {
+MtObject* MtAllocator::MyDTI::newInstance() const {
     return 0;
 }
 

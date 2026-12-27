@@ -2,7 +2,7 @@
 
 namespace nNetwork {
 
-MtObject* SessionListener::Dti::newInstance() const {
+MtObject* SessionListener::MyDTI::newInstance() const {
     return 0;
 }
 

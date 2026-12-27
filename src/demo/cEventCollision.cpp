@@ -5,7 +5,7 @@ namespace app {
 
 MT_NEW_INSTANCE(cEventCollision)
 
-cEventCollision::Dti cEventCollision::DTI("cEventCollision", dtiOf<MtObject>(), sizeof(cEventCollision), 0, 0, 0, 2);
+cEventCollision::MyDTI cEventCollision::DTI("cEventCollision", dtiOf<MtObject>(), sizeof(cEventCollision), 0, 0, 0, 2);
 
 // Not exact: the original's constant table has four zero bytes before the accessors, and the arguments of "HitResult"
 // are loaded in pairs, which makes it two words shorter.

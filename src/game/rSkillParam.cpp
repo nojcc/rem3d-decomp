@@ -18,10 +18,10 @@ template <class T> inline T* cast(MtObject* object) {
     return 0;
 }
 
-cSkillEffect::Dti cSkillEffect::DTI("cSkillEffect", dtiOf<MtObject>(), sizeof(cSkillEffect), 0, 0, 0, 1);
-rSkillParam::Dti rSkillParam::DTI("rSkillParam", dtiOf<cResource>(), sizeof(rSkillParam), 0, 0, 0, 1);
-rSkillParam::SkillParam::Dti rSkillParam::SkillParam::DTI("rSkillParam::SkillParam", dtiOf<MtObject>(),
-                                                          sizeof(rSkillParam::SkillParam), 0, 0, 0, 1);
+cSkillEffect::MyDTI cSkillEffect::DTI("cSkillEffect", dtiOf<MtObject>(), sizeof(cSkillEffect), 0, 0, 0, 1);
+rSkillParam::MyDTI rSkillParam::DTI("rSkillParam", dtiOf<cResource>(), sizeof(rSkillParam), 0, 0, 0, 1);
+rSkillParam::SkillParam::MyDTI rSkillParam::SkillParam::DTI("rSkillParam::SkillParam", dtiOf<MtObject>(),
+                                                            sizeof(rSkillParam::SkillParam), 0, 0, 0, 1);
 
 MT_NEW_INSTANCE(cSkillEffect)
 MT_NEW_INSTANCE(rSkillParam)

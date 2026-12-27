@@ -56,8 +56,8 @@ cCameraControlInfo::cCameraControlInfo()
 
 MT_NEW_INSTANCE(cCameraControlInfo)
 
-cCameraControlInfo::Dti cCameraControlInfo::DTI("cCameraControlInfo", dtiOf<MtObject>(), sizeof(cCameraControlInfo), 0,
-                                                0, 0, 2);
+cCameraControlInfo::MyDTI cCameraControlInfo::DTI("cCameraControlInfo", dtiOf<MtObject>(), sizeof(cCameraControlInfo),
+                                                  0, 0, 0, 2);
 
 cCameraControlInfo::~cCameraControlInfo() {
 }

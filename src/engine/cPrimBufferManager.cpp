@@ -1,6 +1,6 @@
 #include "engine/cPrimBufferManager.h"
 
-cPrimBufferManager::Dti cPrimBufferManager::DTI("cPrimBufferManager", dtiOf<cPrimObj>(), sizeof(cPrimBufferManager));
+cPrimBufferManager::MyDTI cPrimBufferManager::DTI("cPrimBufferManager", dtiOf<cPrimObj>(), sizeof(cPrimBufferManager));
 
 MT_NEW_INSTANCE(cPrimBufferManager)
 MT_ALIGNED_NEW(cPrimBufferManager)

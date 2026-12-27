@@ -3,10 +3,10 @@
 
 namespace app {
 
-cStageRecord::Dti cStageRecord::DTI("cStageRecord", dtiOf<MtObject>(), sizeof(cStageRecord), 0, 0, 0, 2);
-cGameRecord::Dti cGameRecord::DTI("cGameRecord", dtiOf<MtObject>(), sizeof(cGameRecord), 0, 0, 0, 2);
-cUserRecord::Dti cUserRecord::DTI("cUserRecord", dtiOf<MtObject>(), sizeof(cUserRecord), 0, 0, 0, 2);
-sRecord::Dti sRecord::DTI("sRecord", dtiOf<cSystem>(), sizeof(sRecord), 0, 0, 0, 2);
+cStageRecord::MyDTI cStageRecord::DTI("cStageRecord", dtiOf<MtObject>(), sizeof(cStageRecord), 0, 0, 0, 2);
+cGameRecord::MyDTI cGameRecord::DTI("cGameRecord", dtiOf<MtObject>(), sizeof(cGameRecord), 0, 0, 0, 2);
+cUserRecord::MyDTI cUserRecord::DTI("cUserRecord", dtiOf<MtObject>(), sizeof(cUserRecord), 0, 0, 0, 2);
+sRecord::MyDTI sRecord::DTI("sRecord", dtiOf<cSystem>(), sizeof(sRecord), 0, 0, 0, 2);
 
 MT_NEW_INSTANCE(cGameRecord)
 

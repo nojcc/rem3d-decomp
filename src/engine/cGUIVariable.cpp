@@ -73,7 +73,7 @@ MT_NEW_INSTANCE(cGUIVarInt)
 
 MT_NEW_INSTANCE(cGUIVarFloat)
 
-MtObject* cGUIVariable::Dti::newInstance() const {
+MtObject* cGUIVariable::MyDTI::newInstance() const {
     return 0;
 }
 

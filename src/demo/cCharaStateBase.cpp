@@ -3,6 +3,6 @@
 
 namespace app {
 
-cCharaStateBase::Dti cCharaStateBase::DTI("cCharaStateBase", dtiOf<MtObject>(), sizeof(cCharaStateBase), 0, 1, 0, 2);
+cCharaStateBase::MyDTI cCharaStateBase::DTI("cCharaStateBase", dtiOf<MtObject>(), sizeof(cCharaStateBase), 0, 1, 0, 2);
 
 } // namespace app

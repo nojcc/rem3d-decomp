@@ -7,11 +7,11 @@
 // Probably what turns the layout over for a screen that is drawn the other way up.
 extern const MtMatrix DAT_00917548;
 
-uGUI::Dti uGUI::DTI("uGUI", dtiOf<uCoord>(), sizeof(uGUI), 0, 0, 0, 0);
-uGUIScheduler::Dti uGUIScheduler::DTI("uGUIScheduler", dtiOf<uGUI>(), sizeof(uGUIScheduler), 0, 0, 0, 0);
-uGUISubtitles::Subtitles::Dti uGUISubtitles::Subtitles::DTI("uGUISubtitles::Subtitles", dtiOf<MtObject>(),
-                                                            sizeof(uGUISubtitles::Subtitles), 0, 0, 0, 0);
-uGUISubtitles::Dti uGUISubtitles::DTI("uGUISubtitles", dtiOf<uGUI>(), sizeof(uGUISubtitles), 0, 0, 0, 0);
+uGUI::MyDTI uGUI::DTI("uGUI", dtiOf<uCoord>(), sizeof(uGUI), 0, 0, 0, 0);
+uGUIScheduler::MyDTI uGUIScheduler::DTI("uGUIScheduler", dtiOf<uGUI>(), sizeof(uGUIScheduler), 0, 0, 0, 0);
+uGUISubtitles::Subtitles::MyDTI uGUISubtitles::Subtitles::DTI("uGUISubtitles::Subtitles", dtiOf<MtObject>(),
+                                                              sizeof(uGUISubtitles::Subtitles), 0, 0, 0, 0);
+uGUISubtitles::MyDTI uGUISubtitles::DTI("uGUISubtitles", dtiOf<uGUI>(), sizeof(uGUISubtitles), 0, 0, 0, 0);
 
 MT_NEW_INSTANCE(uGUI)
 MT_NEW_INSTANCE(uGUIScheduler)

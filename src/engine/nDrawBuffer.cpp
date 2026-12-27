@@ -3,8 +3,8 @@
 
 namespace nDraw {
 
-Buffer::Dti Buffer::DTI("nDraw::Buffer", dtiOf<Resource>(), sizeof(Buffer));
-DMABuffer::Dti DMABuffer::DTI("nDraw::DMABuffer", dtiOf<Buffer>(), sizeof(DMABuffer));
+Buffer::MyDTI Buffer::DTI("nDraw::Buffer", dtiOf<Resource>(), sizeof(Buffer));
+DMABuffer::MyDTI DMABuffer::DTI("nDraw::DMABuffer", dtiOf<Buffer>(), sizeof(DMABuffer));
 
 MT_NEW_INSTANCE(Buffer)
 MT_NEW_INSTANCE(DMABuffer)

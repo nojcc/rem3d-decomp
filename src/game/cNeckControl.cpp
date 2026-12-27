@@ -8,11 +8,11 @@ static const f32 RAD_TO_DEG = 180.0f / 3.14159265f;
 MT_NEW_INSTANCE(cNeckControl::NeckControlInfo)
 MT_NEW_INSTANCE(cNeckControl)
 
-cNeckControl::Dti cNeckControl::DTI("cNeckControl", dtiOf<MtObject>(), sizeof(cNeckControl), 0, 0, 0, 1);
-cNeckControl::NeckControlInfo::Dti cNeckControl::NeckControlInfo::DTI("cNeckControl::NeckControlInfo",
-                                                                      dtiOf<MtObject>(),
-                                                                      sizeof(cNeckControl::NeckControlInfo), 0, 0, 0,
-                                                                      1);
+cNeckControl::MyDTI cNeckControl::DTI("cNeckControl", dtiOf<MtObject>(), sizeof(cNeckControl), 0, 0, 0, 1);
+cNeckControl::NeckControlInfo::MyDTI cNeckControl::NeckControlInfo::DTI("cNeckControl::NeckControlInfo",
+                                                                        dtiOf<MtObject>(),
+                                                                        sizeof(cNeckControl::NeckControlInfo), 0, 0, 0,
+                                                                        1);
 
 const MtVector3 cNeckControl::DAT_008d76d0(10000.0f, 10000.0f, 10000.0f);
 

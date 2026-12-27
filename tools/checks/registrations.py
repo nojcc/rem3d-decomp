@@ -54,7 +54,7 @@ HEAD = re.compile(
 )
 TEMPLATE = re.compile(r"\btemplate\s*<")
 NAMESPACE = duplicate_types.NAMESPACE
-MARK = re.compile(r"\bMT_CLASS\s*\(\s*(\w+)\s*\)|\bstatic\s+Dti\s+DTI\s*;")
+MARK = re.compile(r"\bMT_CLASS\s*\(\s*(\w+)\s*\)|\bstatic\s+MyDTI\s+DTI\s*;")
 
 
 def declarations(paths, root):

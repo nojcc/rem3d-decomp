@@ -7,7 +7,7 @@ namespace app {
 
 MT_NEW_INSTANCE(cFreeCamera)
 
-cFreeCamera::Dti cFreeCamera::DTI("cFreeCamera", dtiOf<cCameraBase>(), sizeof(cFreeCamera), 0, 0, 0, 2);
+cFreeCamera::MyDTI cFreeCamera::DTI("cFreeCamera", dtiOf<cCameraBase>(), sizeof(cFreeCamera), 0, 0, 0, 2);
 
 cFreeCamera::cFreeCamera(uCameraManage* manage)
     : cCameraBase(5, manage), mCtrlSpeed(400.0f, 100.0f, 400.0f), mRotateSpeed(400.0f, 400.0f, 0.0f) {

@@ -6,7 +6,7 @@
 
 namespace mercs {
 
-cCameraBase::Dti cCameraBase::DTI("cCameraBase", dtiOf<MtObject>(), sizeof(cCameraBase), 0, 1, 0, 1);
+cCameraBase::MyDTI cCameraBase::DTI("cCameraBase", dtiOf<MtObject>(), sizeof(cCameraBase), 0, 1, 0, 1);
 
 cCameraBase::cCameraBase() : unk48(0) {
 }
@@ -20,7 +20,7 @@ cCameraBase::cCameraBase(s32 cameraID, uCameraManage* manage)
 cCameraBase::~cCameraBase() {
 }
 
-MtObject* cCameraBase::Dti::newInstance() const {
+MtObject* cCameraBase::MyDTI::newInstance() const {
     return 0;
 }
 

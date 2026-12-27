@@ -10,7 +10,7 @@ namespace mercs {
 
 MT_NEW_INSTANCE(cSkillPack)
 
-cSkillPack::Dti cSkillPack::DTI("cSkillPack", dtiOf<MtObject>(), sizeof(cSkillPack), 0, 0, 0, 1);
+cSkillPack::MyDTI cSkillPack::DTI("cSkillPack", dtiOf<MtObject>(), sizeof(cSkillPack), 0, 0, 0, 1);
 
 cSkillPack::cSkillPack() {
     FUN_005a8bb0();

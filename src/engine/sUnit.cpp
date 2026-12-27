@@ -3,9 +3,9 @@
 #include "engine/MtPropertyList.h"
 #include "engine/sMain.h"
 
-sUnit::UnitGroup::Dti sUnit::UnitGroup::DTI("sUnit::UnitGroup", dtiOf<MtObject>(), sizeof(UnitGroup));
-sUnit::MoveLine::Dti sUnit::MoveLine::DTI("sUnit::MoveLine", dtiOf<MtObject>(), sizeof(MoveLine));
-sUnit::Dti sUnit::DTI("sUnit", dtiOf<cSystem>(), sizeof(sUnit));
+sUnit::UnitGroup::MyDTI sUnit::UnitGroup::DTI("sUnit::UnitGroup", dtiOf<MtObject>(), sizeof(UnitGroup));
+sUnit::MoveLine::MyDTI sUnit::MoveLine::DTI("sUnit::MoveLine", dtiOf<MtObject>(), sizeof(MoveLine));
+sUnit::MyDTI sUnit::DTI("sUnit", dtiOf<cSystem>(), sizeof(sUnit));
 
 // Not exact: the original's factory has the constructor inlined, which is not exact itself.
 #ifdef NON_MATCHING
