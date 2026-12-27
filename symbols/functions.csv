@@ -798,6 +798,7 @@ vaddr,name,mangled
 00329b1c,Unk00329b1c::Unk00329b1c,_ZN11Unk00329b1cC1EP11Unk00915148
 0039b810,nn::nex::Unk0039b810::Unk0039b810,_ZN2nn3nex11Unk0039b810C1Eiiiiii
 003a502c,Unk0091bd2c::FUN_003a502c,_ZN11Unk0091bd2c12FUN_003a502cEj
+003ada8c,Unk003ada8c::FUN_003ada8c,_ZN11Unk003ada8c12FUN_003ada8cEss
 003b6138,cGUIFontFilterGradationOverlay::vf1C,_ZN30cGUIFontFilterGradationOverlay4vf1CERN14cGUIFontFilter7ContextERKNS0_8DrawInfoE
 003b6280,cGUIFontFilterGradationOverlay::getTexture,_ZN30cGUIFontFilterGradationOverlay10getTextureEv
 003b6288,cGUIFontFilterGradationOverlay::setTexture,_ZN30cGUIFontFilterGradationOverlay10setTextureEP9cResource
@@ -1122,6 +1123,13 @@ vaddr,name,mangled
 0046df88,nPad::AccReader::FUN_0046df88,_ZN4nPad9AccReader12FUN_0046df88Ev
 0046e264,nPad::AccReader::AccReader,_ZN4nPad9AccReaderC1Ev
 0046e334,nPad::AccReader::operator new,_ZN4nPad9AccReadernwEjj
+0046ec4c,nYuv::YuvBuffer::vf10,_ZN4nYuv9YuvBuffer4vf10EP14MtPropertyList
+0046eed4,nYuv::YuvBuffer::MyDTI::~MyDTI,_ZN4nYuv9YuvBuffer5MyDTID1Ev
+0046eed8,nYuv::YuvBuffer::FUN_0046eed8,_ZN4nYuv9YuvBuffer12FUN_0046eed8Ev
+0046ef38,nYuv::YuvBuffer::FUN_0046ef38,_ZN4nYuv9YuvBuffer12FUN_0046ef38Ejjj
+0046f014,nYuv::YuvBuffer::YuvBuffer,_ZN4nYuv9YuvBufferC1Ev
+0046f050,nYuv::YuvBuffer::~YuvBuffer,_ZN4nYuv9YuvBufferD0Ev
+0046f0d4,nYuv::YuvBuffer::~YuvBuffer,_ZN4nYuv9YuvBufferD1Ev
 00470ae8,Unk008be7a0::FUN_00470ae8,
 00470b34,Unk008be7a0::FUN_00470b34,_ZN11Unk008be7a012FUN_00470b34EjRK10MtPropertyPK15Unk008be7a0ItemM8MtObjectFvvES8_j
 004717f8,Unk008be7b8::FUN_004717f8,_ZN11Unk008be7b812FUN_004717f8EPP12cGUITextNode
@@ -2766,6 +2774,8 @@ vaddr,name,mangled
 006eff68,nHID::CameraParam::getDTI,_ZNK4nHID11CameraParam6getDTIEv
 006effe8,nHID::StereoCameraParam::MyDTI::newInstance,_ZNK4nHID17StereoCameraParam5MyDTI11newInstanceEv
 006f0070,nHID::StereoCameraParam::getDTI,_ZNK4nHID17StereoCameraParam6getDTIEv
+006f02a8,nYuv::YuvBuffer::MyDTI::newInstance,_ZNK4nYuv9YuvBuffer5MyDTI11newInstanceEv
+006f0318,nYuv::YuvBuffer::getDTI,_ZNK4nYuv9YuvBuffer6getDTIEv
 006f0334,Unk006f0334::FUN_006f0334,_ZN11Unk006f033412FUN_006f0334Ej
 006f0788,sPad::FUN_006f0788,_ZNK4sPad12FUN_006f0788Ev
 006f0798,sPad::Pad::FUN_006f0798,_ZNK4sPad3Pad12FUN_006f0798Ev

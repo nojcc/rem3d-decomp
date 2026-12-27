@@ -894,6 +894,11 @@ address,name,unit
 0046c7e4,_ZN4nHID17StereoCameraParam4vf10EP14MtPropertyList,src/engine/nHIDCameraParam
 0046ce04,_ZN4nHID17StereoCameraParam5MyDTID1Ev,src/engine/nHIDCameraParam
 0046ce08,_ZN4nHID17StereoCameraParamD0Ev,src/engine/nHIDCameraParam
+0046eed4,_ZN4nYuv9YuvBuffer5MyDTID1Ev,src/engine/nYuv
+0046eed8,_ZN4nYuv9YuvBuffer12FUN_0046eed8Ev,src/engine/nYuv
+0046f014,_ZN4nYuv9YuvBufferC1Ev,src/engine/nYuv
+0046f050,_ZN4nYuv9YuvBufferD0Ev,src/engine/nYuv
+0046f0d4,_ZN4nYuv9YuvBufferD1Ev,src/engine/nYuv
 00472890,_ZN4sPad12FUN_00472890Eb,src/engine/sPad
 004728fc,_ZN4sPad12FUN_004728fcEb,src/engine/sPad
 0047296c,_ZN4sPad4vf10EP14MtPropertyList,src/engine/sPad
@@ -2284,6 +2289,8 @@ address,name,unit
 006eff68,_ZNK4nHID11CameraParam6getDTIEv,src/engine/nHIDCameraParam
 006effe8,_ZNK4nHID17StereoCameraParam5MyDTI11newInstanceEv,src/engine/nHIDCameraParam
 006f0070,_ZNK4nHID17StereoCameraParam6getDTIEv,src/engine/nHIDCameraParam
+006f02a8,_ZNK4nYuv9YuvBuffer5MyDTI11newInstanceEv,src/engine/nYuv
+006f0318,_ZNK4nYuv9YuvBuffer6getDTIEv,src/engine/nYuv
 006f0788,_ZNK4sPad12FUN_006f0788Ev,src/engine/sPad
 006f0798,_ZNK4sPad3Pad12FUN_006f0798Ev,src/engine/sPad
 006f07ac,_ZNK4sPad3Pad12FUN_006f07acEv,src/engine/sPad
