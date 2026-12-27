@@ -349,6 +349,8 @@ vaddr,name,mangled
 003f39a4,app::StateBase::FUN_003f39a4,_ZN3app9StateBase12FUN_003f39a4Ej
 003f3a68,app::cCharaStateBase::Dti::~Dti,_ZN3app15cCharaStateBase3DtiD1Ev
 003f3a98,app::cZombieBaseStateBase::cZombieBaseStateBase,_ZN3app20cZombieBaseStateBaseC1Ehj
+004012f0,app::cSwitchParam::Dti::~Dti,_ZN3app12cSwitchParam3DtiD1Ev
+004012f4,app::cSwitchParam::~cSwitchParam,_ZN3app12cSwitchParamD0Ev
 00418ca0,app::Unk00418ca0::FUN_00418ca0,_ZN3app11Unk00418ca012FUN_00418ca0Ev
 00426784,app::ClosedState::vf18,_ZN3app11ClosedState4vf18EPNS_10uCharaBaseEjPKv
 00429a68,app::uPlayer::FUN_00429a68,_ZN3app7uPlayer12FUN_00429a68Ev
@@ -665,6 +667,8 @@ vaddr,name,mangled
 00536388,mercs::cMerceGarradorStateRun::vf2C,_ZN5mercs22cMerceGarradorStateRun4vf2CEPNS_10uCharaBaseE
 005410bc,mercs::cMerceGatlinggunStateTurn::vf18,_ZN5mercs25cMerceGatlinggunStateTurn4vf18EPNS_10uCharaBaseEjPKv
 0054d580,mercs::cMerceBuiKichwaStateAtkCatch::~cMerceBuiKichwaStateAtkCatch,_ZN5mercs28cMerceBuiKichwaStateAtkCatchD0Ev
+0055b54c,mercs::cSwitchParam::Dti::~Dti,_ZN5mercs12cSwitchParam3DtiD1Ev
+0055b550,mercs::cSwitchParam::~cSwitchParam,_ZN5mercs12cSwitchParamD0Ev
 005659d0,mercs::EmotionStateBase::vf30,_ZN5mercs16EmotionStateBase4vf30EPNS_10uCharaBaseE
 00567f64,mercs::EmotionProvokeState::vf30,_ZN5mercs19EmotionProvokeState4vf30EPNS_10uCharaBaseE
 00572fec,mercs::sPlayer::FUN_00572fec,_ZN5mercs7sPlayer12FUN_00572fecEP8MtObject
@@ -1257,6 +1261,7 @@ vaddr,name,mangled
 006e43ec,app::rSwitchParts::getExt,_ZNK3app12rSwitchParts6getExtEv
 006e6130,app::cZombieBaseStateTest::Dti::newInstance,_ZNK3app20cZombieBaseStateTest3Dti11newInstanceEv
 006e6b24,app::cZombieBaseStateDeadHeadB::Dti::newInstance,_ZNK3app25cZombieBaseStateDeadHeadB3Dti11newInstanceEv
+006e822c,app::cSwitchParam::getDTI,_ZNK3app12cSwitchParam6getDTIEv
 006e8420,app::uCnsRotate::Dti::newInstance,_ZNK3app10uCnsRotate3Dti11newInstanceEv
 006eb2fc,app::rLodParam::cParam::Dti::newInstance,_ZNK3app9rLodParam6cParam3Dti11newInstanceEv
 006eb350,app::rLodParam::cParam::getDTI,_ZNK3app9rLodParam6cParam6getDTIEv
@@ -1383,6 +1388,7 @@ vaddr,name,mangled
 006fdbe0,mercs::rSwitchParts::getExt,_ZNK5mercs12rSwitchParts6getExtEv
 00707650,mercs::Unk00707650Vector::FUN_00707650,_ZNK5mercs17Unk00707650Vector12FUN_00707650Ev
 00707778,mercs::Unk00707650::FUN_00707778,_ZNK5mercs11Unk0070765012FUN_00707778Ev
+0070a524,mercs::cSwitchParam::getDTI,_ZNK5mercs12cSwitchParam6getDTIEv
 0070a604,mercs::uCnsRotate::Dti::newInstance,_ZNK5mercs10uCnsRotate3Dti11newInstanceEv
 0070fdbc,mercs::cMajiniStateWindowClimbOver2F::Dti::newInstance,_ZNK5mercs29cMajiniStateWindowClimbOver2F3Dti11newInstanceEv
 007109e0,mercs::rLodParam::cParam::Dti::newInstance,_ZNK5mercs9rLodParam6cParam3Dti11newInstanceEv

@@ -19,13 +19,13 @@ class rSwitchParts : public cResource {
     virtual const char* getExt() const {
         return "swp";
     }
-    virtual bool vf2C(MtStream& stream); // not written
+    virtual bool vf2C(MtStream& stream); // loads the sets
     virtual void vf30();
     virtual void vf34();
     virtual void vf38();
     virtual void vf3C(); // empties the list
 
-    void FUN_003f0590(); // not written: empties the list and adds the two sets every file has
+    void FUN_003f0590(); // empties the list and adds the two sets every file has
 
     MtArray mSetList; // of cSwitchParam
     char unk74[4];

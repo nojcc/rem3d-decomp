@@ -69,6 +69,7 @@ vaddr,name,unit
 00812a70,.constdata,src/game/rAttackParam
 00812ba8,.constdata,src/game/cCameraControlInfo
 00812c3c,.constdata,src/game/cFreeCamera
+008134d4,_ZTVN5mercs12cSwitchParamE,
 00813694,_ZTVN5mercs10uCnsRotateE,
 00814b2c,.constdata,src/game/rEnemyParam
 00814b7c,.constdata,src/game/rLodParam
@@ -100,6 +101,7 @@ vaddr,name,unit
 00841768,.constdata,src/engine/uFog
 00841aa0,configuration_table,src/zlib/1.2.1/deflate
 00849848,.constdata,src/demo/rAttackParam
+00849d30,_ZTVN3app12cSwitchParamE,
 00849d50,.constdata,src/demo/rEnemyParam
 0084a258,.constdata,src/demo/rEventCollision
 0084a3a0,.constdata,src/demo/rCollisionAdjust
@@ -451,6 +453,7 @@ vaddr,name,unit
 008d76e0,_ZN5mercs12cNeckControl15NeckControlInfo3DTIE,
 008d77dc,_ZN5mercs12cSwitchParts3DTIE,
 008d7800,_ZN5mercs12rSwitchParts3DTIE,
+008d7824,_ZN5mercs12cSwitchParam3DTIE,
 008d78d8,_ZN5mercs10uCnsRotate3DTIE,
 008d9468,_ZN5mercs20cMerceBuiKichwaState3DTIE,
 008d95ac,_ZN5mercs28cMerceBuiKichwaStateAtkCatch3DTIE,
@@ -573,6 +576,7 @@ vaddr,name,unit
 0091dfe0,_ZN3app12cNeckControl15NeckControlInfo3DTIE,
 0091e028,_ZN3app12cSwitchParts3DTIE,
 0091e04c,_ZN3app12rSwitchParts3DTIE,
+0091e070,_ZN3app12cSwitchParam3DTIE,
 0091e094,_ZN3app11rEnemyParam3DTIE,
 0091e0b8,_ZN3app11rEnemyParam6cParam3DTIE,
 0091e16c,_ZN3app20cZombieBaseStateTest3DTIE,

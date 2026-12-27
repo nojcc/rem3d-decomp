@@ -1,5 +1,8 @@
 #include "demo/rSwitchParts.h"
+#include "demo/cSwitchParam.h"
 #include "engine/MtPropertyList.h"
+#include "engine/Unk001de250.h"
+#include <string.h>
 
 namespace app {
 
@@ -21,6 +24,89 @@ void rSwitchParts::vf10(MtPropertyList* list) {
 void rSwitchParts::vf3C() {
     cResource::vf18();
     mSetList.deleteAll();
+}
+#endif
+
+cSwitchParam::~cSwitchParam() {
+}
+
+#ifdef NON_MATCHING
+// The compiler inlines the reset function, which the original calls, so the factory and the two functions that add
+// sets differ; their string assignments also differ, as the original checks the source for null. vf10 calls the
+// property list's constructor in the original, and its constant table there starts with a zero word that nothing reads.
+MT_NEW_INSTANCE(cSwitchParam)
+
+void cSwitchParam::Set::FUN_003f04cc() {
+    for (u32 i = 0; i < 4; i++) {
+        mBits[i] = 0;
+    }
+    mName = "";
+}
+
+void cSwitchParam::vf10(MtPropertyList* list) {
+    list->FUN_002234b8(MtProperty(this, "mName", &mSet.mName, 1));
+    list->FUN_002234b8(MtProperty(this, "param", MtProperty::TYPE_GROUP, 2));
+    list->FUN_002234b8(MtProperty(this, "mParts", mSet.mBits, 0x20, 4));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 2));
+    if (mpTarget) {
+        MtPropertyList properties;
+        mpTarget->mpObject->vf10(&properties);
+        MtProperty* prop = properties.FUN_006c34a8("Parts");
+        if (prop) {
+            list->FUN_002234b8(MtProperty(this, "Parts", MtProperty::TYPE_GROUP, 6));
+            for (prop = prop->mpNext; prop; prop = prop->mpNext) {
+                prop->mAttr |= 2;
+                list->FUN_002234b8(*prop);
+                if (strcmp(prop->mName, "PartsDisp") == 0) {
+                    break;
+                }
+            }
+            list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 2));
+        }
+    }
+}
+
+void rSwitchParts::FUN_003f0590() {
+    struct DefaultSet {
+        const char* mName;
+        u32 mBits;
+    };
+
+    mSetList.deleteAll();
+    const DefaultSet sets[2] = { { "Default", 0xffffffff }, { "Sequence", 0 } };
+    for (u32 i = 0; i < 2; i++) {
+        cSwitchParam* param = new cSwitchParam;
+        for (u32 j = 0; j < 4; j++) {
+            param->mSet.mBits[j] = sets[i].mBits;
+        }
+        param->mSet.mName = sets[i].mName;
+        mSetList.push(param);
+    }
+}
+
+bool rSwitchParts::vf2C(MtStream& stream) {
+    vf3C();
+    Unk001de250 reader(&stream, 0x1000);
+    u32 magic = reader.vf0C();
+    u32 version = reader.vf0C();
+    if (magic != 0x707773 || version != 0x100) {
+        return false;
+    }
+    u32 num = reader.vf0C();
+    for (u32 i = 0; i < num; i++) {
+        cSwitchParam* param = new cSwitchParam;
+        reader.FUN_001ddd30(param->mSet.mBits, sizeof(param->mSet.mBits));
+        u32 length = reader.vf0C();
+        char* str = new char[length + 1];
+        reader.FUN_001dd668(str, length + 1);
+        param->mSet.mName = str;
+        if (strcmp("Default", param->mSet.mName.c_str()) == 0 || strcmp("Sequence", param->mSet.mName.c_str()) == 0) {
+            param->unk1C = true;
+        }
+        mSetList.push(param);
+        delete[] str;
+    }
+    return true;
 }
 #endif
 
