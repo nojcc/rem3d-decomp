@@ -410,6 +410,10 @@ vaddr,name,mangled
 0044df38,app::cArrangeInfoMajini::cArrangeInfoMajini,_ZN3app18cArrangeInfoMajiniC1Ev
 0044e658,app::rArrange::ArrangeList::ArrangeList,_ZN3app8rArrange11ArrangeListC1Ev
 00452184,app::FUN_00452184,_ZN3app12FUN_00452184Eh
+004521a4,app::rStartPosition::vf10,_ZN3app14rStartPosition4vf10EP14MtPropertyList
+00452584,app::rStartPosition::PointData::vf10,_ZN3app14rStartPosition9PointData4vf10EP14MtPropertyList
+00452840,app::rStartPosition::PointData::Dti::~Dti,_ZN3app14rStartPosition9PointData3DtiD1Ev
+00452844,app::rStartPosition::PointData::~PointData,_ZN3app14rStartPosition9PointDataD0Ev
 00453c38,app::cSessionListener::vf18,_ZN3app16cSessionListener4vf18Ev
 00453c50,app::cSessionListener::vf4C,_ZN3app16cSessionListener4vf4CEv
 00453c54,app::cSessionListener::vf48,_ZN3app16cSessionListener4vf48Ev
@@ -677,6 +681,10 @@ vaddr,name,mangled
 005cb1c4,mercs::rScrollVisibility::~rScrollVisibility,_ZN5mercs17rScrollVisibilityD0Ev
 005cb1f0,mercs::rScrollVisibility::~rScrollVisibility,_ZN5mercs17rScrollVisibilityD1Ev
 005d9b60,mercs::FUN_005d9b60,_ZN5mercs12FUN_005d9b60Eh
+005d9cfc,mercs::rStartPosition::vf10,_ZN5mercs14rStartPosition4vf10EP14MtPropertyList
+005da0dc,mercs::rStartPosition::PointData::vf10,_ZN5mercs14rStartPosition9PointData4vf10EP14MtPropertyList
+005da398,mercs::rStartPosition::PointData::Dti::~Dti,_ZN5mercs14rStartPosition9PointData3DtiD1Ev
+005da39c,mercs::rStartPosition::PointData::~PointData,_ZN5mercs14rStartPosition9PointDataD0Ev
 005e0604,mercs::Unk008d58d8::FUN_005e0604,_ZN5mercs11Unk008d58d812FUN_005e0604Ev
 005e07e0,mercs::Unk008d58d8::FUN_005e07e0,_ZN5mercs11Unk008d58d812FUN_005e07e0Ev
 005e07f0,mercs::Unk008d58d8::FUN_005e07f0,_ZN5mercs11Unk008d58d812FUN_005e07f0Ev
@@ -1038,6 +1046,8 @@ vaddr,name,mangled
 006ed750,app::rScrollVisibility::getExt,_ZNK3app17rScrollVisibility6getExtEv
 006edb9c,app::cArrangeInfoMajini::Dti::newInstance,_ZNK3app18cArrangeInfoMajini3Dti11newInstanceEv
 006edbe8,app::rArrange::ArrangeList::Dti::newInstance,_ZNK3app8rArrange11ArrangeList3Dti11newInstanceEv
+006ee10c,app::rStartPosition::PointData::Dti::newInstance,_ZNK3app14rStartPosition9PointData3Dti11newInstanceEv
+006ee1c0,app::rStartPosition::PointData::getDTI,_ZNK3app14rStartPosition9PointData6getDTIEv
 006ee2c8,app::cSessionListener::Dti::newInstance,_ZNK3app16cSessionListener3Dti11newInstanceEv
 006ee308,app::cSessionListener::getDTI,_ZNK3app16cSessionListener6getDTIEv
 006ee360,app::Unk004547f0::operator!=,_ZNK3app11Unk004547f0neERKS0_
@@ -1142,6 +1152,8 @@ vaddr,name,mangled
 007135d0,mercs::rScrollVisibility::getDTI,_ZNK5mercs17rScrollVisibility6getDTIEv
 007135dc,mercs::rScrollVisibility::getExt,_ZNK5mercs17rScrollVisibility6getExtEv
 007140a8,mercs::rStartPosition::Dti::newInstance,_ZNK5mercs14rStartPosition3Dti11newInstanceEv
+00714134,mercs::rStartPosition::PointData::Dti::newInstance,_ZNK5mercs14rStartPosition9PointData3Dti11newInstanceEv
+007141e8,mercs::rStartPosition::PointData::getDTI,_ZNK5mercs14rStartPosition9PointData6getDTIEv
 00714f90,mercs::cSessionListener::Dti::newInstance,_ZNK5mercs16cSessionListener3Dti11newInstanceEv
 00714fd0,mercs::cSessionListener::getDTI,_ZNK5mercs16cSessionListener6getDTIEv
 00715028,mercs::Unk005e4824::operator!=,_ZNK5mercs11Unk005e4824neERKS0_
