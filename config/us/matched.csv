@@ -909,6 +909,7 @@ address,name,unit
 0064b1e8,_ZN6uMovieD0Ev,src/engine/uMovie
 0064dab0,_ZN7MtArray12FUN_0064dab0Ei,src/engine/MtArray
 0064ef74,_ZN7cSystem3DtiD1Ev,src/engine/cSystem
+0064f028,_ZN7cSystemdlEPv,src/engine/cSystem
 006616e8,_ZN7uCamera3DtiD1Ev,src/engine/uCamera
 006616ec,_ZN7uCameraC1Ev,src/engine/uCamera
 00668ba0,_ZN7uFilter3DtiD1Ev,src/engine/uLtFilter

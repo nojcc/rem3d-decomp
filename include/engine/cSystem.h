@@ -3,8 +3,27 @@
 
 #include "engine/MtObject.h"
 
+// What MT_CLASS declares, written out: operator delete is not inline here. The systems that declare none of their own
+// call it.
 class cSystem : public MtObject {
-    MT_CLASS(cSystem)
+  public:
+    class Dti : public MtDTI {
+      public:
+        Dti(const char* name, const MtDTI* parent, u32 size, u32 id = 0, u32 attr = 0, u32 allocator = 0,
+            u32 program = 0)
+            : MtDTI(name, parent, size, id, attr, allocator, program) {
+        }
+        virtual MtObject* newInstance() const;
+    };
+    static Dti DTI;
+    virtual const MtDTI* getDTI() const {
+        return &DTI;
+    }
+    static void* operator new(size_t size) throw() {
+        return DTI.getAllocator()->alloc(size, 16, DTI.mID);
+    }
+    static void operator delete(void* p);
+    static void* operator new(size_t size, u32 align) throw();
 
     cSystem();
     virtual ~cSystem();
