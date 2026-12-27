@@ -1,14 +1,13 @@
 #ifndef GAME_C_NECK_CONTROL_H
 #define GAME_C_NECK_CONTROL_H
 
+#include "game/UnkCallback.h"
 #include "engine/MtPropertyList.h"
 #include "game/Unk005f22e0.h"
 
 class uModel;
 
 namespace mercs {
-
-void FUN_005f2150();
 
 // The member names that are words are our translations of the property labels. The names of the nested helper types
 // and of the inline helpers are ours too.

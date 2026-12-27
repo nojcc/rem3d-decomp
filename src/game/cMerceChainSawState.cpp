@@ -27,6 +27,11 @@ MT_NEW_INSTANCE(cMerceChainSawStateAtkTurnCut)
 MT_NEW_INSTANCE(cMerceChainSawStateAtkCritical)
 MT_NEW_INSTANCE(cMerceChainSawStateDmg)
 MT_NEW_INSTANCE(cMerceChainSawStateDmgStagger)
+MT_NEW_INSTANCE(cMerceChainSawStateJump)
+MT_NEW_INSTANCE(cMerceChainSawStateSideJump)
+MT_NEW_INSTANCE(cMerceChainSawStateJumpDown)
+MT_NEW_INSTANCE(cMerceChainSawStateOver1m)
+MT_NEW_INSTANCE(cMerceChainSawStateOverFence)
 MT_NEW_INSTANCE(cMerceChainSawStateAtkCutting)
 MT_NEW_INSTANCE(cMerceChainSawStateAtkCutDown)
 MT_NEW_INSTANCE(cMerceChainSawStateAtkRanbu)
@@ -58,6 +63,14 @@ static inline u16 getDmgMotion(u32 state) {
 // The name is ours.
 static inline void setScale(uCoord* coord, MtVector3 scale) {
     coord->mScale = scale;
+}
+
+// The name is ours.
+static inline void setEach(MtVector3& v, f32 value) {
+    v.x = value;
+    v.y = value;
+    v.z = value;
+    v.pad = 0.0f;
 }
 
 // Frames of the game's time in seconds. The name is ours.
@@ -647,8 +660,8 @@ void cMerceChainSawStateAtkCutDown::vf18(uCharaBase* chara, u32 arg, const void*
         other->turnAbout(angle);
         const MtVector3& pos = enemy->mPos;
         other->mPos = pos;
-        enemy->unkCF8->unk04 = 0;
-        enemy->unkCF8->unk130 = 1;
+        enemy->unkCF8->unk04 = false;
+        enemy->unkCF8->unk130 = true;
         enemy->unkCF4->FUN_005e9270(0.0f, false);
         other->mStateManager->FUN_005175e0(&DAT_008d9bac, 0, 0);
         setScale(enemy, MtVector3(1.0f, 1.0f, 1.0f));
@@ -695,7 +708,7 @@ void cMerceChainSawStateAtkCutDown::vf2C(uCharaBase* chara) {
             case 2:
                 if (enemy->mMotion[0].mState & 4) {
                     enemy->unk1150 = 1;
-                    enemy->unkCF8->unk04 = 1;
+                    enemy->unkCF8->unk04 = true;
                     enemy->unkCF4->FUN_005e9270(0.0f, true);
                 }
                 break;
@@ -734,8 +747,8 @@ void cMerceChainSawStateAtkCutting::vf18(uCharaBase* chara, u32 arg, const void*
         other->turnAbout(angle);
         const MtVector3& pos = enemy->mPos;
         other->mPos = pos;
-        enemy->unkCF8->unk04 = 0;
-        enemy->unkCF8->unk130 = 1;
+        enemy->unkCF8->unk04 = false;
+        enemy->unkCF8->unk130 = true;
         enemy->unkCF4->FUN_005e9270(0.0f, false);
         other->mStateManager->FUN_005175e0(&DAT_008d9b88, 0, 0);
         setScale(enemy, MtVector3(1.0f, 1.0f, 1.0f));
@@ -784,7 +797,7 @@ void cMerceChainSawStateAtkCutting::vf2C(uCharaBase* chara) {
             case 3:
                 if (enemy->mMotion[0].mState & 4) {
                     enemy->unk1150 = 1;
-                    enemy->unkCF8->unk04 = 1;
+                    enemy->unkCF8->unk04 = true;
                     enemy->unkCF4->FUN_005e9270(0.0f, true);
                 }
                 break;
@@ -792,6 +805,153 @@ void cMerceChainSawStateAtkCutting::vf2C(uCharaBase* chara) {
     }
 }
 #endif
+
+cMerceChainSawStateJump::~cMerceChainSawStateJump() {
+}
+
+#ifdef NON_MATCHING
+// Only the registers of the values stored and the order of two loads differ.
+void cMerceChainSawStateJump::vf30(uCharaBase* chara) {
+    chara->unkCF4->FUN_005e9270(0.0f, true);
+    chara->unkCF8->unk04 = true;
+    chara->unkCF8->unk70 = true;
+    chara->unkD14->unk04 = true;
+    if (chara->FUN_006fc83c() == 0x80030270) {
+        chara->unkC10 = DAT_008edac0;
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+// Only the registers and the order of the moves around the flags differ.
+void cMerceChainSawStateJump::vf18(uCharaBase* chara, u32 arg, const void* param) {
+    cMerceState::vf18(chara, arg, param);
+    uMerceEnemy* enemy = static_cast<uMerceEnemy*>(chara);
+    const Param* entry = static_cast<const Param*>(param);
+    MtVector3 pos = entry->unk08;
+    enemy->unk1128 = pos;
+    enemy->setUnk1124(entry->unk18);
+    enemy->FUN_004f7e14(0, 11, 30.0f, 0.0f, 1.0f, 0);
+    enemy->mMotion[0].mAttr |= 0x1009;
+    enemy->unkCF8->unk04 = false;
+    enemy->unkCF8->unk70 = false;
+    enemy->unkCF8->unk130 = true;
+    unk64 = enemy->mPos.y;
+    enemy->unkD14->reset();
+    if (enemy->FUN_006fc83c() == 0x80030270) {
+        setEach(enemy->unkC10, 0.8307693f);
+    }
+}
+#endif
+
+cMerceChainSawStateSideJump::~cMerceChainSawStateSideJump() {
+}
+
+#ifdef NON_MATCHING
+// Only the registers of the values stored and the order of two loads differ.
+void cMerceChainSawStateSideJump::vf30(uCharaBase* chara) {
+    chara->unkCF4->FUN_005e9270(0.0f, true);
+    chara->unkCF8->unk04 = true;
+    chara->unkCF8->unk70 = true;
+    chara->unkD14->unk04 = true;
+}
+#endif
+
+#ifdef NON_MATCHING
+// Only the registers and the order of the moves around the flags differ.
+void cMerceChainSawStateSideJump::vf18(uCharaBase* chara, u32 arg, const void* param) {
+    cMerceState::vf18(chara, arg, param);
+    uMerceEnemy* enemy = static_cast<uMerceEnemy*>(chara);
+    const Param* entry = static_cast<const Param*>(param);
+    MtVector3 pos = entry->unk08;
+    enemy->unk1128 = pos;
+    enemy->setUnk1124(entry->unk18);
+    enemy->FUN_004f7e14(0, 10, 10.0f, 0.0f, 1.0f, 0);
+    enemy->mMotion[0].mAttr |= 0x1009;
+    unk20 = enemy->mPos.y;
+    enemy->unkD14->reset();
+}
+#endif
+
+cMerceChainSawStateJumpDown::~cMerceChainSawStateJumpDown() {
+}
+
+#ifdef NON_MATCHING
+// Only the registers of the values stored and the order of two loads differ.
+void cMerceChainSawStateJumpDown::vf30(uCharaBase* chara) {
+    chara->unkCF4->FUN_005e9270(0.0f, true);
+    chara->unkCF8->unk04 = true;
+    chara->unkCF8->unk70 = true;
+    chara->unkD14->unk04 = true;
+}
+#endif
+
+#ifdef NON_MATCHING
+// Only the registers and the order of the moves around the flags differ.
+void cMerceChainSawStateJumpDown::vf18(uCharaBase* chara, u32 arg, const void* param) {
+    cMerceState::vf18(chara, arg, param);
+    uMerceEnemy* enemy = static_cast<uMerceEnemy*>(chara);
+    const Param* entry = static_cast<const Param*>(param);
+    MtVector3 pos = entry->unk08;
+    enemy->unk1128 = pos;
+    enemy->setUnk1124(entry->unk18);
+    enemy->FUN_004f7e14(0, 11, 30.0f, 0.0f, 1.0f, 0);
+    enemy->mMotion[0].mAttr |= 0x1009;
+    enemy->unkCF8->unk44 = 0x3fffffe7;
+    enemy->unkD14->reset();
+}
+#endif
+
+cMerceChainSawStateOver1m::~cMerceChainSawStateOver1m() {
+}
+
+void cMerceChainSawStateOver1m::vf30(uCharaBase* chara) {
+    chara->unkD14->setUnk04(true);
+    chara->unkC10 = DAT_008edac0;
+}
+
+#ifdef NON_MATCHING
+// Only the registers and the order of the moves around the flags differ.
+void cMerceChainSawStateOver1m::vf18(uCharaBase* chara, u32 arg, const void* param) {
+    cMerceState::vf18(chara, arg, param);
+    uMerceEnemy* enemy = static_cast<uMerceEnemy*>(chara);
+    const Param* entry = static_cast<const Param*>(param);
+    MtVector3 pos = entry->unk08;
+    enemy->unk1128 = pos;
+    enemy->setUnk1124(entry->unk18);
+    enemy->FUN_004f7e14(0, 11, 30.0f, 0.0f, 1.0f, 0);
+    enemy->mMotion[0].mAttr |= 0x1009;
+    enemy->unkD14->reset();
+    f32 scale = 0.9259259f;
+    if (enemy->FUN_006fc83c() == 0x80030270) {
+        scale = 0.7692308f;
+    }
+    setEach(enemy->unkC10, scale);
+}
+#endif
+
+cMerceChainSawStateOverFence::~cMerceChainSawStateOverFence() {
+}
+
+#ifdef NON_MATCHING
+// The original loads the value again for each store; here one register holds it across the call.
+void cMerceChainSawStateOverFence::vf30(uCharaBase* chara) {
+    chara->unkCF8->unk04 = true;
+    chara->unkCF4->FUN_005e9270(0.0f, true);
+    chara->unkD14->unk04 = true;
+}
+#endif
+
+void cMerceChainSawStateOverFence::vf18(uCharaBase* chara, u32 arg, const void* param) {
+    cMerceState::vf18(chara, arg, param);
+    uMerceEnemy* enemy = static_cast<uMerceEnemy*>(chara);
+    const Param* entry = static_cast<const Param*>(param);
+    MtVector3 pos = entry->unk08;
+    enemy->unk1128 = pos;
+    enemy->setUnk1124(entry->unk18);
+    enemy->FUN_004f7e14(0, 11, 30.0f, 0.0f, 1.0f, 0);
+    enemy->unkD14->reset();
+}
 
 #ifdef NON_MATCHING
 // Only the registers of the enemy and its unkE88 are swapped.

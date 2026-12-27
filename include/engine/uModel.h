@@ -189,7 +189,9 @@ class uModel : public uBaseModel {
     u8* unk260;    // the index in unk25C of each joint number, 255 for none
     char unk264[0x278 - 0x264];
     Motion mMotion[8];
-    char unkBF8[0xc44 - 0xbf8];
+    char unkBF8[0xc10 - 0xbf8];
+    MtVector3 unkC10; // probably the scale of the movement
+    char unkC20[0xc44 - 0xc20];
     void* unkC44[3];            // probably the motion lists by bank
     char unkC50[0xc9c - 0xc50]; // derived classes' members start at 0xc9c
 

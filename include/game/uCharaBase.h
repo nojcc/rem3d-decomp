@@ -54,9 +54,28 @@ class Unk005ac85c {
 // A part of a character whose class is unknown.
 struct UnkCF8 {
     char unk00[4];
-    u8 unk04;
-    char unk05[0x12b];
-    u8 unk130;
+    bool unk04;
+    char unk05[0x3f];
+    u32 unk44;
+    char unk48[0x28];
+    bool unk70;
+    char unk71[0xbf];
+    bool unk130;
+};
+
+struct UnkD14 {
+    char unk00[4];
+    bool unk04;
+    char unk05[0xb];
+    bool unk10;
+
+    void setUnk04(bool value) { // the name is ours
+        unk04 = value;
+    }
+    void reset() { // the name is ours
+        unk04 = false;
+        unk10 = false;
+    }
 };
 
 // The base of the characters.
@@ -115,7 +134,8 @@ class uCharaBase : public uGameModel {
     UnkCF8* unkCF8;
     Unk005ed954* unkCFC;
     Unk005ed954* unkD00;
-    char unkD04[0x14];
+    char unkD04[0x10];
+    UnkD14* unkD14;
     Unk005c4e58* unkD18;
     Unk005ac85c* unkD1C;
     char unkD20[0x18];
