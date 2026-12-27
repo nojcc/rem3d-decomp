@@ -17,6 +17,8 @@ class MtProperty {
         TYPE_U8 = 0x04,
         TYPE_U16 = 0x05,
         TYPE_U32 = 0x06,
+        TYPE_S8 = 0x08,
+        TYPE_S16 = 0x09,
         TYPE_U64 = 0x07,
         TYPE_S32 = 0x0a,
         TYPE_S64 = 0x0b,
@@ -71,6 +73,14 @@ class MtProperty {
     }
     MtProperty(MtObject* owner, const char* name, u64* data, u16 attr = 0, u32 count = 0)
         : mName(name), mType(TYPE_U64), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0), mSetCount(0),
+          mIndex(0), mpNext(0), mpPrev(0) {
+    }
+    MtProperty(MtObject* owner, const char* name, s8* data, u16 attr = 0, u32 count = 0)
+        : mName(name), mType(TYPE_S8), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0), mSetCount(0),
+          mIndex(0), mpNext(0), mpPrev(0) {
+    }
+    MtProperty(MtObject* owner, const char* name, s16* data, u16 attr = 0, u32 count = 0)
+        : mName(name), mType(TYPE_S16), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0), mSetCount(0),
           mIndex(0), mpNext(0), mpPrev(0) {
     }
     MtProperty(MtObject* owner, const char* name, s32* data, u16 attr = 0, u32 count = 0)

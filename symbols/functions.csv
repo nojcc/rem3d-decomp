@@ -153,6 +153,16 @@ vaddr,name,mangled
 0046b3d0,Unk0046b3d0::FUN_0046b3d0,_ZN11Unk0046b3d012FUN_0046b3d0Ev
 0046b5e8,Unk0046b3d0::FUN_0046b5e8,_ZN11Unk0046b3d012FUN_0046b5e8ERK9MtVector4S2_
 00470ae8,Unk008be7a0::FUN_00470ae8,
+00472ebc,sPad::Pad::FUN_00472ebc,_ZN4sPad3Pad12FUN_00472ebcEt
+00473938,sPad::Pad::FUN_00473938,_ZN4sPad3Pad12FUN_00473938Et
+00473960,sPad::Pad::FUN_00473960,_ZN4sPad3Pad12FUN_00473960Eb
+00473990,sPad::Pad::FUN_00473990,_ZN4sPad3Pad12FUN_00473990Es
+004739a8,sPad::Pad::FUN_004739a8,_ZN4sPad3Pad12FUN_004739a8Es
+004739c0,sPad::Pad::FUN_004739c0,_ZN4sPad3Pad12FUN_004739c0Et
+004739d8,sPad::Pad::Dti::~Dti,_ZN4sPad3Pad3DtiD1Ev
+004739f8,sPad::Pad::Pad,_ZN4sPad3PadC1Ev
+00473a8c,sPad::Pad::~Pad,_ZN4sPad3PadD0Ev
+00473aec,sPad::Pad::~Pad,_ZN4sPad3PadD1Ev
 00478ca4,MtDTI::FUN_00478ca4,
 00478e34,MtDTI::MtDTI,_ZN5MtDTIC1EPKcPKS_jjjjj
 00478f64,MtDTI::MtDTI,_ZN5MtDTIC1ERKS_
@@ -415,6 +425,13 @@ vaddr,name,mangled
 006eec7c,app::rEventCollision::CollisionList::getDTI,_ZNK3app15rEventCollision13CollisionList6getDTIEv
 006eedd0,app::rCollisionAdjust::CollisionList::Dti::newInstance,_ZNK3app16rCollisionAdjust13CollisionList3Dti11newInstanceEv
 006eee10,app::rCollisionAdjust::CollisionList::getDTI,_ZNK3app16rCollisionAdjust13CollisionList6getDTIEv
+006f0798,sPad::Pad::FUN_006f0798,_ZNK4sPad3Pad12FUN_006f0798Ev
+006f07ac,sPad::Pad::FUN_006f07ac,_ZNK4sPad3Pad12FUN_006f07acEv
+006f07b4,sPad::Pad::FUN_006f07b4,_ZNK4sPad3Pad12FUN_006f07b4Ev
+006f07c0,sPad::Pad::FUN_006f07c0,_ZNK4sPad3Pad12FUN_006f07c0Ev
+006f07cc,sPad::Pad::FUN_006f07cc,_ZNK4sPad3Pad12FUN_006f07ccEv
+006f07d8,sPad::Pad::Dti::newInstance,_ZNK4sPad3Pad3Dti11newInstanceEv
+006f0898,sPad::Pad::getDTI,_ZNK4sPad3Pad6getDTIEv
 006f1034,cUnit::getDrawMode,_ZNK5cUnit11getDrawModeEv
 006f103c,cUnit::getDrawView,_ZNK5cUnit11getDrawViewEv
 006f104c,cUnit::getMoveLine,_ZNK5cUnit11getMoveLineEv
@@ -567,3 +584,4 @@ vaddr,name,mangled
 0080aa64,Unk00267658::FUN_0080aa64,_ZN11Unk0026765812FUN_0080aa64Ev
 0080d058,__aeabi_memcpy,
 0080dc80,__aeabi_uldivmod,__aeabi_uldivmod
+008be800,sPad::mpInstance,_ZN4sPad10mpInstanceE
