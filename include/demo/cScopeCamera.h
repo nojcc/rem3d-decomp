@@ -1,23 +1,15 @@
 #ifndef DEMO_C_SCOPE_CAMERA_H
 #define DEMO_C_SCOPE_CAMERA_H
 
-#include "engine/MtObject.h"
-#include "engine/MtVector.h"
+#include "demo/cCameraBase.h"
 
 namespace app {
-
-class cCameraBase : public MtObject {
-    MT_CLASS(cCameraBase)
-
-    cCameraBase();
-
-    char unk04[0xa4];
-};
 
 class cScopeCamera : public cCameraBase {
     MT_CLASS(cScopeCamera)
 
     virtual ~cScopeCamera();
+    virtual rCameraBase* vf38();
 
     char unkA8[0x10];
     MtVector3 unkB8;

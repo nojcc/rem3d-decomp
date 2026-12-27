@@ -38,6 +38,7 @@ vaddr,name,unit
 0084e300,_length_code,
 0084e4ec,extra_blbits,src/zlib/1.2.1/trees
 0084e538,z_errmsg,
+0084eec0,.constdata,src/demo/cFreeCamera
 00853670,configuration_table,src/zlib/1.2.3/deflate
 00854a8c,crc_table,src/zlib/1.2.3/crc32
 00856b88,extra_lbits,src/zlib/1.2.3/trees
@@ -70,6 +71,8 @@ vaddr,name,unit
 0086d5a8,_ZTVN3app12cNeckControlE,
 0087015c,_ZTVN3app20cZombieBaseStateTestE,
 00870c18,_ZTVN3app25cZombieBaseStateDeadHeadBE,
+008761f4,_ZTVN3app11cCameraBaseE,
+008762d4,_ZTVN3app11cFreeCameraE,
 00876550,_ZTVN3app12cScopeCameraE,
 008780ac,_ZTVN3app15rEventCollision13CollisionList3DtiE,
 008780c0,_ZTVN3app15rEventCollision13CollisionListE,
@@ -143,4 +146,6 @@ vaddr,name,unit
 00923740,_ZN10rGrassWind9cParamSet3DTIE,
 00925848,_ZN3app11uActionIcon10cIconParam3DTIE,
 0092663c,_ZN3app18cArrangeInfoMajini3DTIE,
+0092675c,_ZN3app11cFreeCamera3DTIE,
 009268c0,_ZN3app12cScopeCamera3DTIE,
+0092a630,_ZN3app11cCameraBase3DTIE,

@@ -1,0 +1,38 @@
+#include "demo/cFreeCamera.h"
+
+#include "engine/MtPropertyList.h"
+#include "demo/uCameraManage.h"
+
+namespace app {
+
+MT_NEW_INSTANCE(cFreeCamera)
+
+cFreeCamera::cFreeCamera(uCameraManage* manage)
+    : cCameraBase(5, manage), mCtrlSpeed(400.0f, 100.0f, 400.0f), mRotateSpeed(400.0f, 400.0f, 0.0f) {
+}
+
+cFreeCamera::~cFreeCamera() {
+}
+
+void cFreeCamera::vf10(MtPropertyList* list) {
+    cCameraBase::vf10(list);
+    list->FUN_002234b8(MtProperty("mCtrlSpeed", &mCtrlSpeed, this));
+    list->FUN_002234b8(MtProperty("mRotateSpeed", &mRotateSpeed, this));
+}
+
+void cFreeCamera::vf18() {
+    unk48->FUN_0043de28(0, false);
+    unk48->FUN_0043de28(1, false);
+    unk48->FUN_0043de28(12, true);
+    mFov = 45.0f;
+}
+
+void cFreeCamera::vf1C() {
+    unk48->FUN_0043de28(12, true);
+}
+
+rCameraBase* cFreeCamera::vf38() {
+    return FUN_00435900();
+}
+
+} // namespace app
