@@ -14,6 +14,10 @@ class sMain : public cSystem {
     MT_CLASS(sMain)
     MT_SINGLETON(sMain)
 
+    f32 getFps() const { // the name is ours
+        return mFps;
+    }
+
     static const char* mBuildVersion;
 
     // Counts the frames of each second. The name is after its offset, and the names in it are ours.

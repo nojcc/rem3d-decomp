@@ -108,6 +108,19 @@ class uGUI : public uCoord {
         return 0;
     }
 
+    // Sets or clears a bit of mFlag. The name is ours.
+    void setFlag(u32 flag, bool on) {
+        if (on) {
+            mFlag |= flag;
+        } else {
+            mFlag &= ~flag;
+        }
+    }
+    // The frames a second the layout was made for. The name is ours.
+    f32 getFrameRate() const {
+        return unk11C;
+    }
+
     // The accessors of the properties.
     void FUN_004743bc(u32 priority);    // Priority
     void FUN_00474c04(bool dualScreen); // DualScreen

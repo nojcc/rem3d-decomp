@@ -37,6 +37,10 @@ class cUnit : public MtObject {
     } // removed from every vtable in the image
     virtual void vf3C(); // probably ends the unit
 
+    // How many frames the last step of time was; the accessors' names are ours.
+    f32 getDeltaTime() const {
+        return mDeltaTime;
+    }
     bool isMove() const {
         return mBeFlag == 2 && (unk04_10 & 1);
     }

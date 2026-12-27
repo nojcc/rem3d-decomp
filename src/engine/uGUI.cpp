@@ -41,7 +41,7 @@ void uGUI::vf90(cGUIInstance* instance) {
     for (cGUIInstance* child = instance->mpChild; child; child = child->mpNext) {
         vf90(child);
     }
-    mFlag |= 0x1000;
+    setFlag(0x1000, true);
 }
 
 bool uGUI::vf88(Unk006f0994* step) {
@@ -50,11 +50,7 @@ bool uGUI::vf88(Unk006f0994* step) {
 }
 
 void uGUI::FUN_00474c04(bool dualScreen) {
-    if (dualScreen) {
-        mFlag |= 0x10000;
-    } else {
-        mFlag &= ~0x10000;
-    }
+    setFlag(0x10000, dualScreen);
 }
 
 void uGUI::vf10(MtPropertyList* list) {
@@ -95,8 +91,6 @@ bool uGUI::vfA0(const Unk00474320* entry) {
     return false;
 }
 
-// NON_MATCHING: the original sets bit 0x100 of the flags before it clears bit 0x200.
-#ifdef NON_MATCHING
 void uGUI::vf80(Unk006f0994* step, bool tell) {
     if (tell) {
         vf7C(step, vf84());
@@ -105,12 +99,11 @@ void uGUI::vf80(Unk006f0994* step, bool tell) {
         return;
     }
     unk130 = step;
-    mFlag |= 0x100;
+    setFlag(0x100, true);
     unk128 = 0.0f;
     unk12C = 0.0f;
-    mFlag &= ~0x200;
+    setFlag(0x200, false);
 }
-#endif
 
 bool uGUI::vf94(Unk006f0994* step) {
     Unk00474320* entry = &unk114[reinterpret_cast<u32>(step->unkC)];
@@ -125,7 +118,7 @@ bool uGUI::vf94(Unk006f0994* step) {
             object->FUN_00469b00(true, step->unk0, -1.0f);
         }
         vf9C(entry, true);
-        mFlag |= 0x200;
+        setFlag(0x200, true);
     } else {
         vf9C(entry, false);
     }
@@ -148,35 +141,22 @@ bool uGUI::vfAC(Unk006f0994* step) {
 }
 
 void uGUI::FUN_00475690(bool on) {
-    if (on) {
-        mFlag |= 0x4;
-    } else {
-        mFlag &= ~0x4;
-    }
+    setFlag(0x4, on);
 }
 
 void uGUI::vf68() {
 }
 
 void uGUI::FUN_00475874(bool on) {
-    if (on) {
-        mFlag |= 0x8;
-    } else {
-        mFlag &= ~0x8;
-    }
+    setFlag(0x8, on);
 }
 
 void uGUI::vf6C() {
 }
 
-// NON_MATCHING: the original multiplies into the other register.
-#ifdef NON_MATCHING
 void uGUI::vf20() {
-    f32 frames = mDeltaTime;
-    frames *= unk11C;
-    FUN_0047591c(frames / sMain::mpInstance->mFps);
+    FUN_0047591c(getDeltaTime() * getFrameRate() / sMain::mpInstance->getFps());
 }
-#endif
 
 void uGUISubtitles::vf70() {
     unk858[0] = '\0';
@@ -222,11 +202,7 @@ void uGUI::vf70() {
 }
 
 void uGUI::FUN_0047635c(bool wait) {
-    if (wait) {
-        mFlag |= 0x2;
-    } else {
-        mFlag &= ~0x2;
-    }
+    setFlag(0x2, wait);
 }
 
 const char* uGUI::getName() {
@@ -250,11 +226,11 @@ void uGUI::vf18() {
 void uGUI::vf28() {
 }
 
-// NON_MATCHING: the original keeps the two stores of the flags apart when play is false.
+// NON_MATCHING: the original holds the zero and the start step in other registers (7 words).
 #ifdef NON_MATCHING
 void uGUI::vf64(bool play) {
     if (unkF4 == 0) {
-        mFlag &= ~0x1;
+        setFlag(0x1, false);
         return;
     }
     if (play) {
@@ -269,10 +245,10 @@ void uGUI::vf64(bool play) {
                 }
             }
         }
-        mFlag |= 0x1;
+        setFlag(0x1, true);
     } else {
-        mFlag &= ~0x1;
-        mFlag &= ~0x1000;
+        setFlag(0x1, false);
+        setFlag(0x1000, false);
     }
 }
 #endif
@@ -310,9 +286,9 @@ void uGUIScheduler::FUN_00216d64(u32 id) {
     if (mFlag & 0x1) {
         Unk006f0994* step = findStep(id);
         if (step) {
-            mFlag &= ~0x2;
+            setFlag(0x2, false);
             vf80(step, true);
-            mFlag |= 0x2;
+            setFlag(0x2, true);
         }
     }
 }
