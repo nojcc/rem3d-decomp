@@ -1,6 +1,7 @@
 #ifndef ENGINE_R_CAMERA_LIST_H
 #define ENGINE_R_CAMERA_LIST_H
 
+#include "engine/MtStream.h"
 #include "engine/cResource.h"
 
 // The camera motions of a file.
@@ -11,12 +12,25 @@ class rCameraList : public cResource {
     struct Motion {
         char unk00[0x10];
         u32 mFrameNum; // Probably
+        char unk14[8];
+        u8* mpData[4]; // offsets from the header in the file
     };
     struct Header {
-        char unk00[6];
+        u32 mMagic; // "LCM"
+        u16 mVersion;
         u16 mMotionNum;
         Motion* mpMotion[1]; // mMotionNum of them
     };
+
+    rCameraList() {
+        mAttr = 0x12;
+        mpHeader = 0;
+    }
+    virtual ~rCameraList();
+    virtual const char* getExt() const {
+        return "lcm";
+    }
+    virtual bool vf2C(MtStream& stream);
 
     // The motion of that number, or 0. The name is ours.
     Motion* getMotion(u32 no) const {

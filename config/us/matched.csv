@@ -37,6 +37,8 @@ address,name,unit
 001c74e4,_ZN11MtNetObjectD0Ev,src/engine/MtNetObject
 001c7524,_ZN11MtNetObjectD1Ev,src/engine/MtNetObject
 001ca8a0,_ZN11cRemoteCallC1Ev,src/engine/cRemoteCall
+001cdca4,_ZN11rCameraList3DtiD1Ev,src/engine/rCameraList
+001cdca8,_ZN11rCameraListD0Ev,src/engine/rCameraList
 001d7f40,_ZN11uGsParticle12FUN_001d7f40Eb,src/engine/uGsParticle
 001d7f5c,_ZN11uGsParticle10setTextureEP9cResource,src/engine/uGsParticle
 001d7f9c,_ZN11uGsParticle12FUN_001d7f9cEb,src/engine/uGsParticle
@@ -669,6 +671,9 @@ address,name,unit
 006b7848,_ZNK10rGrassWind9cParamSet3Dti11newInstanceEv,src/engine/rGrassWind
 006bd390,_ZNK11MtNetObject6getDTIEv,src/engine/MtNetObject
 006bd39c,_ZN11MtNetObject4vf18Ev,src/engine/MtNetObject
+006bdd30,_ZNK11rCameraList3Dti11newInstanceEv,src/engine/rCameraList
+006bdd88,_ZNK11rCameraList6getDTIEv,src/engine/rCameraList
+006bdd94,_ZNK11rCameraList6getExtEv,src/engine/rCameraList
 006becb4,_ZNK11uGsParticle10getTextureEv,src/engine/uGsParticle
 006becbc,_ZNK11uGsParticle11getPositionEv,src/engine/uGsParticle
 006bece8,_ZNK11uGsParticle11getRotationEv,src/engine/uGsParticle

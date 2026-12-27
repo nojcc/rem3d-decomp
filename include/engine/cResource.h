@@ -3,6 +3,8 @@
 
 #include "engine/MtObject.h"
 
+class MtStream;
+
 // The base of everything loaded from a file.
 class cResource : public MtObject {
     MT_CLASS(cResource)
@@ -15,7 +17,7 @@ class cResource : public MtObject {
     virtual void vf20();
     virtual void vf24();
     virtual void vf28();
-    virtual void vf2C();
+    virtual bool vf2C(MtStream& stream); // probably loads the file
 
     char mPath[0x40];
     s32 mRefCount;
