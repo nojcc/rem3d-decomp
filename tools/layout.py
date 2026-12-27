@@ -402,9 +402,10 @@ class Layout:
     def _check_vtables(self, original):
         """Each vtable that can be found in the original has as many slots there as here, and each slot that names a
         function with an address holds that address, or zero."""
-        rows = [a for (_, name), a in self.names.unit_data.items() if name.startswith("_ZTV")]
-        rows += [a for name, a in self.names.data.items() if name.startswith("_ZTV")]
-        vtables = Vtables(original, self.project.base, self.project.segments, rows)
+        rows = [(name, a) for (_, name), a in self.names.unit_data.items()] + list(self.names.data.items())
+        tables = [a for name, a in rows if name.startswith("_ZTV")]
+        others = [a for name, a in rows if not name.startswith("_ZTV")]
+        vtables = Vtables(original, self.project.base, self.project.segments, tables, others)
         for section in self.sections:
             if not section.name.startswith(VTABLE):
                 continue

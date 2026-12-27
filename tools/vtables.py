@@ -2,7 +2,8 @@
 
 A vtable is two zero words (the offset to the top and the type information, which the game was built without) and
 then its slots, each a function or zero where the linker removed the function. The vtables lie together, one after
-the other. So a table ends where the next one starts, or at a word that is neither a function nor zero.
+the other. So a table ends where the next one starts, where symbols/data.csv names other data, or at a word that is
+neither a function nor zero.
 
 A next table is known by its two zero words and by code or data holding its first slot's address. Zeros alone can
 look like that too, so it counts only if a function is just before it or among its first four slots. Else, and where
@@ -22,8 +23,8 @@ FACTORY_SUFFIX = _MEMBER + "11newInstanceEv"
 
 
 class Vtables:
-    def __init__(self, original, base, segments, known=()):
-        """known: the addresses of vtables that symbols/data.csv names."""
+    def __init__(self, original, base, segments, known=(), others=()):
+        """known: the addresses of vtables that symbols/data.csv names; others: those of the other data it names."""
         self.original, self.base = original, base
         self.text = segments[".text"]
         lo, self.end = segments[".rodata"]
@@ -31,7 +32,7 @@ class Vtables:
         for first, last in (segments[".text"], segments[".data"]):
             chunk = original[first - base : last - base]
             referenced.update(v for (v,) in struct.iter_unpack("<I", chunk[: len(chunk) & ~3]))
-        self.known = frozenset(known)
+        self.known, self.others = frozenset(known), frozenset(others)
         self.starts = set(known)
         for v in referenced:
             if lo + 8 <= v < self.end and not v & 3 and not self.word(v - 8) and not self.word(v - 4):
@@ -52,6 +53,8 @@ class Vtables:
             if value and not self.is_function(value):
                 break
             address += 4
+            if address in self.others:
+                break
         else:
             after = any(self.is_function(self.word(address + 8 + 4 * k)) for k in range(4))
             if address < self.end and (after or self.is_function(self.word(address - 4))):

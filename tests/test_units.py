@@ -87,6 +87,9 @@ def test_vtables():
     assert vtables.Vtables(bytes(image), 0x1000, segments, [0x2000]).find({0: 0x1100}) is None
     put(0x2020, 0x1204)
     assert vtables.Vtables(bytes(image), 0x1000, segments).slot_count(0x2014) == 2
+    # other data that has a row ends the table before it, but zeros before that row could be either's
+    assert vtables.Vtables(bytes(image), 0x1000, segments, others=[0x2010]).slot_count(0x2000) == 2
+    assert vtables.Vtables(bytes(image), 0x1000, segments, others=[0x204C]).slot_count(0x2040) is None
     assert vtables.own_functions("_ZTVN5mercs4cFooE") >= {"_ZN5mercs4cFooD1Ev", "_ZNK5mercs4cFoo6getDTIEv"}
 
 
