@@ -29,9 +29,19 @@ class cAITreeBase : public cAITask {
         }
     }
 
-    u32 unk50;
+    cAITreeBase() {
+        unk50 = 0;
+        unk58 = 0;
+        unk51 = 0;
+        mpNodes = 0;
+        unk5C = 1;
+    }
+
+    u8 unk50;
+    u8 unk51;
     Node* mpNodes;
-    char unk58[8];
+    u32 unk58;
+    u8 unk5C;
 };
 
 class cAIQuadTree : public cAITreeBase {

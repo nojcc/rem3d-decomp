@@ -1842,6 +1842,7 @@ vaddr,name,mangled
 006bd390,MtNetObject::getDTI,_ZNK11MtNetObject6getDTIEv
 006bd39c,MtNetObject::vf18,_ZNK11MtNetObject4vf18Ev
 006bd4b8,cAITreeBase::Node::MyDTI::newInstance,_ZNK11cAITreeBase4Node5MyDTI11newInstanceEv
+006bd514,cAITreeBase::MyDTI::newInstance,_ZNK11cAITreeBase5MyDTI11newInstanceEv
 006bd5e0,cBlendState::getDTI,_ZNK11cBlendState6getDTIEv
 006bd8ac,cPrimBuffer::MyDTI::newInstance,_ZNK11cPrimBuffer5MyDTI11newInstanceEv
 006bd908,cPrimBuffer::getDTI,_ZNK11cPrimBuffer6getDTIEv
@@ -2426,6 +2427,7 @@ vaddr,name,mangled
 0071bc94,cAIGraph::Area::getDTI,_ZNK8cAIGraph4Area6getDTIEv
 0071bca0,cAIGraph::Node::MyDTI::newInstance,_ZNK8cAIGraph4Node5MyDTI11newInstanceEv
 0071bd00,cAIGraph::Node::getDTI,_ZNK8cAIGraph4Node6getDTIEv
+0071bd0c,cAIGraph::MyDTI::newInstance,_ZNK8cAIGraph5MyDTI11newInstanceEv
 0071bd8c,cAIGraph::getDTI,_ZNK8cAIGraph6getDTIEv
 0071be34,cPrimObj::MyDTI::newInstance,_ZNK8cPrimObj5MyDTI11newInstanceEv
 0071be74,cPrimObj::getDTI,_ZNK8cPrimObj6getDTIEv

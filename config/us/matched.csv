@@ -1533,6 +1533,7 @@ address,name,unit
 006bd390,_ZNK11MtNetObject6getDTIEv,src/engine/MtNetObject
 006bd39c,_ZNK11MtNetObject4vf18Ev,src/engine/MtNetObject
 006bd4b8,_ZNK11cAITreeBase4Node5MyDTI11newInstanceEv,src/engine/cAIPacket
+006bd514,_ZNK11cAITreeBase5MyDTI11newInstanceEv,src/engine/cAIPacket
 006bd5e0,_ZNK11cBlendState6getDTIEv,src/engine/cBlendState
 006bd8ac,_ZNK11cPrimBuffer5MyDTI11newInstanceEv,src/engine/cPrimBuffer
 006bd908,_ZNK11cPrimBuffer6getDTIEv,src/engine/cPrimBuffer
@@ -2109,6 +2110,7 @@ address,name,unit
 0071bc94,_ZNK8cAIGraph4Area6getDTIEv,src/engine/cAIPacket
 0071bca0,_ZNK8cAIGraph4Node5MyDTI11newInstanceEv,src/engine/cAIPacket
 0071bd00,_ZNK8cAIGraph4Node6getDTIEv,src/engine/cAIPacket
+0071bd0c,_ZNK8cAIGraph5MyDTI11newInstanceEv,src/engine/cAIPacket
 0071bd8c,_ZNK8cAIGraph6getDTIEv,src/engine/cAIPacket
 0071be34,_ZNK8cPrimObj5MyDTI11newInstanceEv,src/engine/cPrimObj
 0071be74,_ZNK8cPrimObj6getDTIEv,src/engine/cPrimObj

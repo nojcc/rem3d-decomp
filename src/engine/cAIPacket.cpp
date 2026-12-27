@@ -4,13 +4,14 @@
 #include "engine/cAIGraph.h"
 #include "engine/cAIQuadTree.h"
 
-// cAIGraph's own factory is left out: with this name for the factory's class it does not fit the link order.
+MT_NEW_INSTANCE(cAIGraph)
 MT_NEW_INSTANCE(cAIAStar)
 // cAIPacket's factory has no row: it does not match yet, having two registers exchanged. It is compiled all the
 // same, because the file's table of constants, which the property lists read, has entries from it.
 MT_NEW_INSTANCE(cAIPacket)
 MT_NEW_INSTANCE(cAIGraph::Node)
 MT_NEW_INSTANCE(cAIGraph::Area)
+MT_NEW_INSTANCE(cAITreeBase)
 MT_NEW_INSTANCE(cAITreeBase::Node)
 MT_NEW_INSTANCE(cAIPacketList)
 MT_NEW_INSTANCE(cAIPacketQueue)
