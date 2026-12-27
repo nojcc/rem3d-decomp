@@ -1,0 +1,420 @@
+#include "engine/uBaseEffect.h"
+
+#include "engine/rEffectList.h"
+#include "engine/sEffect.h"
+#include "engine/sMain.h"
+
+extern const u32 DAT_008b6588[]; // random numbers, probably
+
+MtObject* uBaseEffect::MyDTI::newInstance() const {
+    return 0;
+}
+
+void uBaseEffect::setEndType(u32 type) {
+    mEndType = type;
+}
+
+void uBaseEffect::setAxisType(u32 type) {
+    mAxisType = type;
+    if (mAxisType != 6) {
+        setDir(mDir);
+    }
+}
+
+void uBaseEffect::FUN_001d13c8(u32 value) {
+}
+
+u32 uBaseEffect::FUN_001d13cc(u32 flags, u32* no) {
+    u32 result = flags;
+    if (flags & 0x800) {
+        if (DAT_008b6588[++*no & 0xfff] & 1) {
+            result |= 0x200;
+        }
+    }
+    if (result & 0x400) {
+        if (DAT_008b6588[++*no & 0xfff] & 1) {
+            result |= 0x100;
+        }
+    }
+    return result;
+}
+
+void uBaseEffect::setEventMode(bool mode) {
+    if (mode) {
+        mFlag |= 8;
+    } else {
+        mFlag &= ~8;
+    }
+}
+
+void uBaseEffect::setLoopFrame(u32 frame) {
+    if (frame - 1 < 600) {
+        mLoopFrame = frame;
+    }
+}
+
+void uBaseEffect::setNoFogMode(bool mode) {
+    if (mode) {
+        mFlag |= 0x200;
+    } else {
+        mFlag &= ~0x200;
+    }
+}
+
+void uBaseEffect::setSleepMode(bool mode) {
+    if (mode) {
+        mFlag |= 2;
+    } else {
+        mFlag &= ~2;
+    }
+}
+
+bool uBaseEffect::vf80() {
+    return true;
+}
+
+void uBaseEffect::vf74() {
+}
+
+rEffectList* uBaseEffect::getEffectList() {
+    return mpEffectList;
+}
+
+// The name is ours; the functions below have it inline.
+inline void uBaseEffect::releaseEffectList() {
+    if (mpEffectList) {
+        mpEffectList->FUN_00697960();
+        mpEffectList = 0;
+    }
+}
+
+#ifdef NON_MATCHING
+// Not matching: the image has a nop before the call that adds the reference, and takes the list's data from r0
+// after it (38 words).
+void uBaseEffect::setEffectList(rEffectList* list) {
+    releaseEffectList();
+    mpEffectList = list;
+    unk118_27 = 0;
+    if (list) {
+        const rEffectList::Header* header = list->getHeader();
+        if (header) {
+            if (header->unk00_0) {
+                mDrawView = header->mDrawView;
+            }
+            if (header->unk00_1) {
+                setBoundaryType(header->mBoundaryType);
+            }
+            if (header->unk04_20) {
+                unk118_27 = 1;
+            }
+        }
+        list->FUN_00697924();
+        mBaseFps = mpEffectList->mBaseFps;
+        mDrawMode = 0;
+    } else {
+        mFlag |= 0x4000000;
+        mBaseFps = sMain::mpInstance->mFps;
+    }
+}
+#endif
+
+void uBaseEffect::setRestartFlag(bool flag) {
+    if (flag) {
+        mFlag |= 0x10;
+    } else {
+        mFlag &= ~0x10;
+    }
+}
+
+void uBaseEffect::setBoundaryType(u32 type) {
+    mBoundaryType = type;
+}
+
+void uBaseEffect::setCullingGroup(u32 group) {
+    mCullingGroup = group;
+}
+
+void uBaseEffect::vf50(uCoord* parent) {
+    mpParent = parent;
+    unk118_25 = 0;
+}
+
+void uBaseEffect::setFilterVolume(u32 volume) {
+    mFilterVolume = volume;
+}
+
+void uBaseEffect::setRelationType(u32 type) {
+    mRelationType = type;
+}
+
+void uBaseEffect::setTransparency(f32 transparency) {
+    mTransparency.fill(transparency);
+}
+
+void uBaseEffect::setDeltaTimeCoef(f32 coef) {
+    mDeltaTimeCoef = coef;
+}
+
+void uBaseEffect::setSchedulerMode(bool mode) {
+    if (mode) {
+        mFlag |= 4;
+    } else {
+        mFlag &= ~4;
+    }
+}
+
+void uBaseEffect::setVBInvalidMode(bool mode) {
+    if (mode) {
+        mFlag |= 0x100;
+    } else {
+        mFlag &= ~0x100;
+    }
+}
+
+void uBaseEffect::setExclusionTrait(u32 trait) {
+    mExclusionTrait = trait;
+}
+
+#ifdef NON_MATCHING
+// Not matching: the compiler here keeps the word and the limit in each other's registers (10 words).
+void uBaseEffect::setParticleVolume(u32 volume) {
+    if (volume == 3) {
+        mParticleVolume = 3;
+    } else {
+        u32 max = sEffect::mpInstance->mEffectVolume;
+        if (max < volume) {
+            volume = max;
+        }
+        mParticleVolume = volume;
+    }
+}
+#endif
+
+void uBaseEffect::setLifeFrameVolume(u32 volume) {
+    mLifeFrameVolume = volume;
+}
+
+void uBaseEffect::setTextureOmitMode(bool mode) {
+    if (mode) {
+        mFlag |= 0x80;
+    } else {
+        mFlag &= ~0x80;
+    }
+}
+
+void uBaseEffect::setTimerControlMode(bool mode) {
+    if (mode) {
+        mFlag |= 0x40;
+    } else {
+        mFlag &= ~0x40;
+    }
+}
+
+void uBaseEffect::vf7C() {
+    f32 time = mDeltaTime;
+    f32 rate = mBaseFps / sEffect::mpInstance->FUN_0065f954();
+    mDeltaTimeRate = time * rate;
+    mDeltaTimeRate *= mDeltaTimeCoef;
+}
+
+void uBaseEffect::setOfs(const MtVector3& ofs) {
+    mOfs = ofs;
+}
+
+void uBaseEffect::vf70() {
+    releaseEffectList();
+    mTimer = 0;
+    unk110_0 = 0;
+    unk118_25 = 0;
+    unk118_27 = 0;
+}
+
+const char* uBaseEffect::getName() {
+    if (mpEffectList) {
+        const char* path = mpEffectList->mPath;
+        u32 i, start;
+        for (start = i = 0; path[i]; i++) {
+            if (path[i] == '\\') {
+                start = i + 1;
+            }
+        }
+        return path + start;
+    }
+    return cUnit::getName();
+}
+
+void uBaseEffect::vf78() {
+    mFlag = (mFlag & ~0x1f000032) | 1;
+    mTimeInterpolationRate = 1.0f;
+    unk108 = 0x100;
+    mTimer = 0;
+    unk110_0 = 0;
+    unk118_25 = 0;
+}
+
+bool uBaseEffect::FUN_001d3dbc() {
+    switch (mEndType) {
+        case 0:
+            vf68();
+            break;
+        case 1:
+            return true;
+        case 2:
+            vf74();
+            break;
+    }
+    return false;
+}
+
+void uBaseEffect::vf68() {
+}
+
+void uBaseEffect::setTimer(u32 timer) {
+    if (mFlag & 0x40) {
+        mTimer = timer;
+    }
+}
+
+void uBaseEffect::setKillNo(u32 no) {
+    mKillNo = no;
+}
+
+void uBaseEffect::vf40(uCoord* parent, s32 no) {
+    vf50(parent);
+    mParentNo = no;
+}
+
+#ifdef NON_MATCHING
+// Not matching: the compiler here makes the zero and the copies of 1.0 in another order.
+uBaseEffect::uBaseEffect() {
+    mDrawMode = 0;
+    mpEffectList = 0;
+    mFlag = 1;
+    mBaseFps = sMain::mpInstance->mFps;
+    mTimeInterpolationRate = mDeltaTimeCoef = mDeltaTimeRate = 1.0f;
+    unk108 = 0x100;
+    mTimer = 0;
+    unk110_0 = 0;
+    mLoopFrame = 1;
+    mExclusionTrait = 0;
+    mKillNo = 0;
+    mAxisType = 6;
+    mRelationType = 0;
+    mEndType = 0;
+    mCullingGroup = 8;
+    unk118_24 = 0;
+    unk118_25 = 0;
+    setParticleVolume(2);
+    mBoundaryType = 0;
+    unk118_26 = 0;
+    unk118_27 = 0;
+    mFilterVolume = 2;
+    mLifeFrameVolume = 2;
+    unk118_28 = 4;
+    unk11C = 0;
+    unkB0 = unk120 = MtMatrix::identity();
+    mOfs = DAT_008edab0;
+    mDir = DAT_008edab0;
+    setTransparency(1.0f);
+}
+#endif
+
+uBaseEffect::~uBaseEffect() {
+    releaseEffectList();
+}
+
+bool uBaseEffect::getSleepMode() const {
+    return (mFlag & 2) != 0;
+}
+
+bool uBaseEffect::getRestartFlag() const {
+    return (mFlag & 0x10) != 0;
+}
+
+u32 uBaseEffect::getEndType() const {
+    return mEndType;
+}
+
+u32 uBaseEffect::getAxisType() const {
+    return mAxisType;
+}
+
+bool uBaseEffect::getEventMode() const {
+    return (mFlag & 8) != 0;
+}
+
+u32 uBaseEffect::getLoopFrame() const {
+    return mLoopFrame;
+}
+
+bool uBaseEffect::getNoFogMode() const {
+    return (mFlag & 0x200) != 0;
+}
+
+u32 uBaseEffect::getBoundaryType() const {
+    return mBoundaryType;
+}
+
+u32 uBaseEffect::getCullingGroup() const {
+    return mCullingGroup;
+}
+
+u32 uBaseEffect::getFilterVolume() const {
+    return mFilterVolume;
+}
+
+u32 uBaseEffect::getRelationType() const {
+    return mRelationType;
+}
+
+f32 uBaseEffect::getTransparency() const {
+    return mTransparency.unk00[0];
+}
+
+f32 uBaseEffect::getDeltaTimeCoef() const {
+    return mDeltaTimeCoef;
+}
+
+bool uBaseEffect::getSchedulerMode() const {
+    return (mFlag & 4) != 0;
+}
+
+bool uBaseEffect::getVBInvalidMode() const {
+    return (mFlag & 0x100) != 0;
+}
+
+u32 uBaseEffect::getExclusionTrait() const {
+    return mExclusionTrait;
+}
+
+u32 uBaseEffect::getParticleVolume() const {
+    return mParticleVolume;
+}
+
+u32 uBaseEffect::getLifeFrameVolume() const {
+    return mLifeFrameVolume;
+}
+
+bool uBaseEffect::getTextureOmitMode() const {
+    return (mFlag & 0x80) != 0;
+}
+
+bool uBaseEffect::getTimerControlMode() const {
+    return (mFlag & 0x40) != 0;
+}
+
+MtVector3 uBaseEffect::getDir() const {
+    return mDir;
+}
+
+MtVector3 uBaseEffect::getOfs() const {
+    return mOfs;
+}
+
+u32 uBaseEffect::getTimer() const {
+    return mTimer;
+}
+
+u32 uBaseEffect::getKillNo() const {
+    return mKillNo;
+}

@@ -237,6 +237,7 @@ vaddr,name,unit
 0085939c,_ZTV11rCameraList,
 008593e4,_ZTV11rConstraint,
 008595e8,_ZTV11uActorModel,
+00859660,_ZTV11uBaseEffect,
 008596ec,_ZTV11uConstraint,
 00859810,_ZTV11uGsParticle,
 008598f8,_ZTV11uSpotShadow,
@@ -631,6 +632,7 @@ vaddr,name,unit
 008b6490,DAT_008b6490,
 008b6494,DAT_008b6494,
 008b6568,DAT_008b6568,
+008b6588,DAT_008b6588,
 008be710,DAT_008be710,
 008be72c,.data,src/engine/cArea
 008be744,DAT_008be744,
@@ -838,6 +840,7 @@ vaddr,name,unit
 0090ff1c,_ZN5sUnit3DTIE,
 0090ff40,_ZN5sUnit8MoveLine3DTIE,
 0090ff64,_ZN5sUnit9UnitGroup3DTIE,
+0090fff4,_ZN11uBaseEffect3DTIE,
 00910018,_ZN10uBaseModel3DTIE,
 00910084,_ZN7uCamera3DTIE,
 009100f0,_ZN6uCnsIK3DTIE,
