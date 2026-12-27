@@ -24,8 +24,8 @@ class cUnit : public MtObject {
     }
     virtual void vf28() {
     }
-    virtual void vf2C() {
-    }
+    virtual void vf2C(void* context) {
+    } // probably draws; the context's class is unknown
     virtual u32 vf30() {
         return 0;
     }

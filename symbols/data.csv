@@ -30,8 +30,10 @@ vaddr,name,unit
 00815de4,.constdata,src/game/rCollisionAdjust
 00816090,.constdata,src/game/rEffectParamList
 008396d8,.constdata,src/engine/cUnit
+0083997c,DAT_0083997c,
 0083c1b8,.constdata,src/engine/sMain
 0083cf74,.constdata,src/engine/uColorCorrectFilter
+0083d9e4,.constdata,src/engine/uGsParticle
 0083e214,.constdata,src/engine/uModel
 0083e3d4,.constdata,src/engine/uModelMotion
 0083f714,.constdata,src/engine/MtNetObject
@@ -63,6 +65,7 @@ vaddr,name,unit
 00859050,_ZTV11MtNetObject,
 008592c4,_ZTV11cRemoteCall,
 008596ec,_ZTV11uConstraint,
+00859810,_ZTV11uGsParticle,
 00859ef0,_ZTV12cGUIInstNull,
 0085a01c,_ZTV12cGUIInstance,
 0085a0a0,_ZTV12cPrimTagList,
@@ -165,7 +168,9 @@ vaddr,name,unit
 008ab6d0,DAT_008ab6d0,
 008b6568,DAT_008b6568,
 008be710,DAT_008be710,
+008be760,DAT_008be760,
 008be7a0,DAT_008be7a0,
+008be7d0,_ZN14sLtGpuParticle10mpInstanceE,
 008be7e4,_ZN5sMain13mBuildVersionE,
 008be7e8,_ZN5sMain10mpInstanceE,
 008cd648,static_l_desc,src/zlib/1.2.1/trees
@@ -218,6 +223,7 @@ vaddr,name,unit
 00910084,_ZN7uCamera3DTIE,
 00910234,_ZN19uColorCorrectFilter9Corrector3DTIE,
 00910258,_ZN11uConstraint3DTIE,
+0091042c,_ZN11uGsParticle3DTIE,
 00910570,_ZN12uCuboidLight3DTIE,
 00910850,_ZN6uModel5Joint3DTIE,
 009108bc,_ZN6uModel6Motion3DTIE,

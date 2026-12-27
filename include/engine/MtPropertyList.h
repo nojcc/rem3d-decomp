@@ -7,6 +7,8 @@
 #include "engine/MtString.h"
 #include "engine/MtVector.h"
 
+class cResource;
+
 // One property of an object: either a member at mpData, or functions that read and write the value.
 class MtProperty {
   public:
@@ -34,18 +36,25 @@ class MtProperty {
         TYPE_GROUP = 0x19,
         TYPE_PAGE_BEGIN = 0x1a,
         TYPE_PAGE_END = 0x1b,
+        TYPE_EVENT32 = 0x1c, // an event that passes a number
         TYPE_GROUP_END = 0x1f,
         TYPE_CSTRING = 0x20,
         TYPE_EASE_CURVE = 0x28,
-        TYPE_RANGEF = 0x37
+        TYPE_RANGEF = 0x37,
+        TYPE_SEPARATOR = 0x46, // past the end of the table; a guess
+        TYPE_RESOURCE = 0x80   // plus the kind of resource; a guess
     };
     enum Attr {
         ATTR_READ_ONLY = 0x01, // a guess
         ATTR_GROUP = 0x02,     // on the entries that open and close a group, and some members; a guess
+        ATTR_BUTTON = 0x08,    // a guess
         ATTR_ARRAY = 0x20,     // a guess
         ATTR_ACCESSOR = 0x80   // a guess
     };
     typedef void (MtObject::*Func)();
+    typedef void (MtObject::*Event32)(u32);
+    typedef cResource* (MtObject::*GetResource)() const;
+    typedef void (MtObject::*SetResource)(cResource*);
 
     // Every constructor takes the object first. A member's constructor also takes the length of an array, else 0.
     // Keep those of the members in the order of their types: their constants are laid out in it.
@@ -114,6 +123,11 @@ class MtProperty {
         : mName(name), mType(TYPE_EVENT), mAttr(attr), mpOwner(owner), mGet(func), mCount(0), mSet(0), mSetCount(0),
           mIndex(0), mpNext(0), mpPrev(0) {
     }
+    // An event that passes value to func.
+    MtProperty(MtObject* owner, const char* name, Event32 func, u32 value)
+        : mName(name), mType(TYPE_EVENT32), mAttr(ATTR_GROUP | ATTR_BUTTON), mpOwner(owner),
+          mGet(reinterpret_cast<Func>(func)), mCount(value), mSet(0), mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
+    }
     MtProperty(MtObject* owner, const char* name, const char** data, u16 attr = 0, u32 count = 0)
         : mName(name), mType(TYPE_CSTRING), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
           mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
@@ -132,6 +146,9 @@ class MtProperty {
                Func getCount = 0, Func setCount = 0);
     // A resource of the named class. Not inline.
     MtProperty(MtObject* owner, const char* name, const char* typeName, void* data, u16 attr, u32 count);
+    // A resource of the named class behind accessors. Not inline.
+    MtProperty(MtObject* owner, const char* name, const char* typeName, GetResource get, SetResource set, u16 attr = 0,
+               Func getCount = 0, Func setCount = 0);
     // A value behind a getter alone.
     template <class R, class C>
     MtProperty(MtObject* owner, const char* name, Type type, R (C::*get)() const, u16 attr = 0, Func set = 0,
@@ -142,6 +159,12 @@ class MtProperty {
     // A value behind a getter and a setter.
     template <class Get, class C, class V>
     MtProperty(MtObject* owner, const char* name, Type type, Get get, void (C::*set)(V), u16 attr = 0,
+               Func getCount = 0, Func setCount = 0)
+        : mName(name), mType(type), mAttr(attr | ATTR_ACCESSOR), mpOwner(owner), mGet(reinterpret_cast<Func>(get)),
+          mGetCount(getCount), mSet(reinterpret_cast<Func>(set)), mSetCount(setCount), mIndex(0), mpNext(0), mpPrev(0) {
+    }
+    template <class Get, class C, class V>
+    MtProperty(MtObject* owner, const char* name, Type type, Get get, void (C::*set)(V) const, u16 attr = 0,
                Func getCount = 0, Func setCount = 0)
         : mName(name), mType(type), mAttr(attr | ATTR_ACCESSOR), mpOwner(owner), mGet(reinterpret_cast<Func>(get)),
           mGetCount(getCount), mSet(reinterpret_cast<Func>(set)), mSetCount(setCount), mIndex(0), mpNext(0), mpPrev(0) {

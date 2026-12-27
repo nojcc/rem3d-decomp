@@ -30,4 +30,7 @@ class cResource : public MtObject {
 // Probably releases a loaded resource.
 void FUN_00697960(cResource* res);
 
+// Probably adds a reference to a loaded resource.
+void FUN_00697924(cResource* res);
+
 #endif
