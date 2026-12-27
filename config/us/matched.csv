@@ -207,6 +207,7 @@ address,name,unit
 003b8bac,_ZN3app11sGameConfigD0Ev,src/demo/sGameConfig
 003baa98,_ZN3app11uActionIcon10cIconParamC1Ev,src/demo/uActionIcon
 003bab0c,_ZN3app11uActionIcon10cIconParamD0Ev,src/demo/uActionIcon
+003cd634,_ZN3app17cArrangeListParam12cArrangeListD0Ev,src/demo/cArrangeListParam
 003d7ed4,_ZN3app17cFlowStateManager12FUN_003d7ed4EPKPK5MtDTIj,src/demo/cFlowStateManager
 003d84c0,_ZNK3app17cFlowStateManager12FUN_003d84c0Ev,src/demo/cFlowStateManager
 003d84c8,_ZNK3app17cFlowStateManager12FUN_003d84c8Ej,src/demo/cFlowStateManager
@@ -482,6 +483,7 @@ address,name,unit
 00498ab8,_ZN5mercs11sGameConfigD0Ev,src/game/sGameConfig
 0049ac24,_ZN5mercs11uActionIcon10cIconParamC1Ev,src/game/uActionIcon
 0049ac98,_ZN5mercs11uActionIcon10cIconParamD0Ev,src/game/uActionIcon
+004ab1a8,_ZN5mercs17cArrangeListParam12cArrangeListD0Ev,src/game/cArrangeListParam
 004ba594,_ZN5mercs11Unk004ba59412FUN_004ba594Ev,src/game/Unk004ba594
 004e3980,_ZN5mercs15cFlowManageArea3DtiD1Ev,src/game/cFlowManageArea
 004e3a48,_ZN5mercs17cFlowStateManager12FUN_004e3a48EPKPK5MtDTIj,src/game/cFlowStateManager
@@ -918,6 +920,7 @@ address,name,unit
 006dbb10,_ZNK3app11sGameConfig6getDTIEv,src/demo/sGameConfig
 006dbb68,_ZNK3app11sGameConfig8cControl6getDTIEv,src/demo/sGameConfig
 006dbe64,_ZNK3app11uActionIcon10cIconParam6getDTIEv,src/demo/uActionIcon
+006dec88,_ZNK3app17cArrangeListParam12cArrangeList6getDTIEv,src/demo/cArrangeListParam
 006e0cf4,_ZNK3app17cFlowStateManager3Dti11newInstanceEv,src/demo/cFlowStateManager
 006e0d70,_ZNK3app17cFlowStateManager6getDTIEv,src/demo/cFlowStateManager
 006e2fd8,_ZNK3app10rItemParam9ItemParam6getDTIEv,src/demo/rItemParam
@@ -1045,6 +1048,7 @@ address,name,unit
 006f1fd8,_ZNK5mercs11sGameConfig6getDTIEv,src/game/sGameConfig
 006f2030,_ZNK5mercs11sGameConfig8cControl6getDTIEv,src/game/sGameConfig
 006f232c,_ZNK5mercs11uActionIcon10cIconParam6getDTIEv,src/game/uActionIcon
+006f4f7c,_ZNK5mercs17cArrangeListParam12cArrangeList6getDTIEv,src/game/cArrangeListParam
 006fac98,_ZNK5mercs17cFlowStateManager3Dti11newInstanceEv,src/game/cFlowStateManager
 006fad14,_ZNK5mercs17cFlowStateManager6getDTIEv,src/game/cFlowStateManager
 006fadd4,_ZN5mercs5aS00012FUN_006fadd4Ev,src/game/aS000
