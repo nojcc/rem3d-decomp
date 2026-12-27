@@ -12,6 +12,11 @@ class cAIPacket : public cAIObject {
     virtual void vf10(MtPropertyList* list);
 
     cAIPacket();
+    // Takes the packet out of its chain. The name is ours.
+    void unlink() {
+        mpNextPacket = 0;
+        mpPrevPacket = 0;
+    }
 
     MtObject* mpNextPacket; // a cAIPacket
     MtObject* mpPrevPacket;
@@ -30,6 +35,19 @@ class cAIPacketList : public cAIObject {
 
     u32 mNumberOfPacket;
     MtObject* mpList[32]; // each a cAIPacket
+};
+// A chain of packets, linked through the packets themselves.
+class cAIPacketQueue : public cAIObject {
+    MT_CLASS(cAIPacketQueue)
+
+    virtual ~cAIPacketQueue();
+
+    cAIPacketQueue() : unk4(0), unk8(0), unkC(false) {
+    }
+
+    cAIPacket* unk4; // the first packet
+    cAIPacket* unk8; // probably the last
+    bool unkC;       // the queue deletes its packets
 };
 
 #endif

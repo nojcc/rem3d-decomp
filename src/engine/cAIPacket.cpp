@@ -1,6 +1,7 @@
 #include "engine/cAIPacket.h"
 
 MT_NEW_INSTANCE(cAIPacketList)
+MT_NEW_INSTANCE(cAIPacketQueue)
 
 cAIPacket::~cAIPacket() {
 }
@@ -26,3 +27,18 @@ void cAIPacketList::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mpList", mpList, MtProperty::ATTR_ARRAY, 32));
 }
 #endif
+
+cAIPacketQueue::~cAIPacketQueue() {
+    cAIPacket* next = unk4;
+    while (next) {
+        cAIPacket* packet = next;
+        next = static_cast<cAIPacket*>(packet->mpNextPacket);
+        if (unkC) {
+            delete packet;
+        } else {
+            packet->unlink();
+        }
+    }
+    unk4 = 0;
+    unk8 = 0;
+}

@@ -220,6 +220,7 @@ address,name,unit
 00222cb0,_ZN14MtMemoryStreamD1Ev,src/engine/MtMemoryStream
 002233f0,_ZN14MtPropertyListC1Ev,src/engine/MtPropertyList
 002234b8,_ZN14MtPropertyList12FUN_002234b8ERK10MtProperty,src/engine/uColorCorrectFilter
+00223510,_ZN14cAIPacketQueueD0Ev,src/engine/cAIPacket
 002261dc,_ZN14cGUIFontFilter4vf1CERNS_7ContextERKNS_8DrawInfoE,src/engine/cGUIFontFilter
 002261e4,_ZN14cGUIFontFilter4vf28ERNS_7ContextE,src/engine/cGUIFontFilter
 002261e8,_ZN14cGUIFontFilter4vf20ERNS_7ContextE,src/engine/cGUIFontFilter
@@ -1264,6 +1265,8 @@ address,name,unit
 006c2974,_ZNK13uMotionCamera3Dti11newInstanceEv,src/engine/uMotionCamera
 006c29b4,_ZNK13uMotionCamera6getDTIEv,src/engine/uMotionCamera
 006c3440,_ZNK14MtMemoryStream6getDTIEv,src/engine/MtMemoryStream
+006c3568,_ZNK14cAIPacketQueue3Dti11newInstanceEv,src/engine/cAIPacket
+006c35c0,_ZNK14cAIPacketQueue6getDTIEv,src/engine/cAIPacket
 006c3768,_ZNK14cGUIFontFilter4vf2CEv,src/engine/cGUIFontFilter
 006c3770,_ZNK14cGUIFontFilter3Dti11newInstanceEv,src/engine/cGUIFontFilter
 006c6a74,_ZNK15MtCollisionUtil6MtList3Dti11newInstanceEv,src/engine/MtCollisionUtil

@@ -287,6 +287,7 @@ vaddr,name,mangled
 002233f0,MtPropertyList::MtPropertyList,_ZN14MtPropertyListC1Ev
 00223444,MtPropertyList::~MtPropertyList,_ZN14MtPropertyListD1Ev
 002234b8,MtPropertyList::FUN_002234b8,_ZN14MtPropertyList12FUN_002234b8ERK10MtProperty
+00223510,cAIPacketQueue::~cAIPacketQueue,_ZN14cAIPacketQueueD0Ev
 002261dc,cGUIFontFilter::vf1C,_ZN14cGUIFontFilter4vf1CERNS_7ContextERKNS_8DrawInfoE
 002261e4,cGUIFontFilter::vf28,_ZN14cGUIFontFilter4vf28ERNS_7ContextE
 002261e8,cGUIFontFilter::vf20,_ZN14cGUIFontFilter4vf20ERNS_7ContextE
@@ -1478,6 +1479,8 @@ vaddr,name,mangled
 006c2974,uMotionCamera::Dti::newInstance,_ZNK13uMotionCamera3Dti11newInstanceEv
 006c29b4,uMotionCamera::getDTI,_ZNK13uMotionCamera6getDTIEv
 006c3440,MtMemoryStream::getDTI,_ZNK14MtMemoryStream6getDTIEv
+006c3568,cAIPacketQueue::Dti::newInstance,_ZNK14cAIPacketQueue3Dti11newInstanceEv
+006c35c0,cAIPacketQueue::getDTI,_ZNK14cAIPacketQueue6getDTIEv
 006c3768,cGUIFontFilter::vf2C,_ZNK14cGUIFontFilter4vf2CEv
 006c3770,cGUIFontFilter::Dti::newInstance,_ZNK14cGUIFontFilter3Dti11newInstanceEv
 006c6a74,MtCollisionUtil::MtList::Dti::newInstance,_ZNK15MtCollisionUtil6MtList3Dti11newInstanceEv
