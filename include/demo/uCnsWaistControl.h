@@ -35,6 +35,8 @@ class uCnsWaistControl : public uConstraint {
     virtual void vf54(uModel::Joint* joint, uModel* model);
     virtual void vf58();
     virtual void vf5C();
+    virtual void vf60(cResource* res) {
+    } // removed from the vtable in the image
     virtual cResource* vf64();
     virtual void vf6C(uModel* model);
 
