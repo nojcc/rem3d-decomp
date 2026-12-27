@@ -34,17 +34,24 @@ class MtHeapAllocator : public MtAllocator {
         char unk00[0x1c];
         u32 mCalledNo;
     };
-    // What precedes a block. The sizes are in units of 16 bytes and in bytes.
+    // What precedes a block: the blocks next to it, the free blocks next to it in the list of them and its sizes, in
+    // units of 16 bytes and, for what was not asked for, in bytes. The names are ours.
     struct Block {
+        Block* mpPrev;
+        Block* mpNext;
+        Block* mpPrevFree;
+        Block* mpNextFree;
         u32 mUnits;
-        u32 unk4;
-        u32 unk8 : 16;
+        u32 mFreeUnits; // behind the block
+        u32 mOffset : 16;
         u32 mSlack : 16;
-        u32 unkC;
+        u32 unk1C;
     };
 
     Area* mpArea;
-    char unk50[0x240];
+    // The free blocks, in one chain: the list of the sizes from 2 to the power of i units on starts behind entry i and
+    // ends at entry i + 1.
+    Block mFreeList[18];
     u32 mRealSize;
     u32 mBreakNo;
 };

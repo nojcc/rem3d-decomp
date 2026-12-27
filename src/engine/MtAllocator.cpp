@@ -141,6 +141,115 @@ u32 MtDefaultAllocator::vf30(void* p) {
     return p ? static_cast<u32*>(p)[-1] : 0;
 }
 
+// Which list of free blocks holds those of this size. The names of these helpers are ours.
+static inline u32 listIndex(u32 units) {
+    u32 index = 16;
+    if (units < 0x10000) {
+        union {
+            f32 value;
+            u32 bits;
+        } size;
+        size.value = static_cast<f32>(units);
+        index = (size.bits >> 23) - 127;
+    }
+    return index;
+}
+
+// Puts a block into the list of its free size, which is in the order of the addresses from the fifth list on.
+static inline void insertFree(MtHeapAllocator::Block* lists, MtHeapAllocator::Block* block) {
+    u32 index = listIndex(block->mFreeUnits);
+    MtHeapAllocator::Block* head = &lists[index];
+    MtHeapAllocator::Block* at = &lists[index + 1];
+    if (index > 4) {
+        for (MtHeapAllocator::Block* n = at->mpPrevFree; n != head && block <= n; n = n->mpPrevFree) {
+            at = n;
+        }
+    }
+    block->mpNextFree = at;
+    block->mpPrevFree = at->mpPrevFree;
+    at->mpPrevFree->mpNextFree = block;
+    at->mpPrevFree = block;
+}
+
+#ifdef NON_MATCHING
+// The original keeps two additions of constants apart that are joined here (the size asked for, and the number of the
+// list), computes both list numbers in one stack slot and rounds the block's address with other registers.
+void* MtHeapAllocator::alloc(u32 size, u32 align) {
+    FUN_0018d13c();
+    u32 units = (align + sizeof(Block) + size + 15) >> 4;
+    Block* prevFree = &mFreeList[listIndex(units)];
+    for (Block* block = prevFree->mpNextFree; block; prevFree = block, block = block->mpNextFree) {
+        if (block->mFreeUnits >= units) {
+            u32 offset = block->mOffset;
+            u8* end = reinterpret_cast<u8*>(block) + (block->mUnits << 4);
+            u32 data = (reinterpret_cast<u32>(end - offset) + align - 1 + sizeof(Block)) & (0 - align);
+            Block* fresh = reinterpret_cast<Block*>(data) - 1;
+            offset += reinterpret_cast<u8*>(fresh) - end;
+            Block* next = block->mpNext;
+            fresh->mpNext = next;
+            if (next) {
+                next->mpPrev = fresh;
+            }
+            fresh->mpPrev = block;
+            fresh->mUnits = units;
+            fresh->mOffset = offset;
+            fresh->mFreeUnits = block->mFreeUnits - units;
+            fresh->mSlack = (units << 4) - size;
+            block->mpNext = fresh;
+            block->mFreeUnits = 0;
+            block->mpPrevFree = 0;
+            prevFree->mpNextFree = block->mpNextFree;
+            block->mpNextFree->mpPrevFree = prevFree;
+            if (!fresh->mFreeUnits) {
+                fresh->mpPrevFree = 0;
+            } else {
+                insertFree(mFreeList, fresh);
+            }
+            mUsedSize += units << 4;
+            void* p = fresh + 1;
+            FUN_0018d1dc();
+            if (mAttr & 0x80) {
+                memset(p, 0, size);
+            }
+            return p;
+        }
+    }
+    FUN_0018d1dc();
+    return 0;
+}
+
+// The original calls the last function and returns, at both ends; here the calls are tail calls.
+void MtHeapAllocator::free(void* p) {
+    if (!p) {
+        return;
+    }
+    FUN_0018d13c();
+    Block* block = static_cast<Block*>(p) - 1;
+    Block* prev = block->mpPrev;
+    mUsedSize -= block->mUnits << 4;
+    if (prev) {
+        prev->mFreeUnits += block->mUnits + block->mFreeUnits;
+        block->mpPrev = 0;
+        if (block->mpNext) {
+            prev->mpNext = block->mpNext;
+            block->mpNext->mpPrev = prev;
+        } else {
+            prev->mpNext = 0;
+        }
+        if (block->mpPrevFree) {
+            block->mpPrevFree->mpNextFree = block->mpNextFree;
+            block->mpNextFree->mpPrevFree = block->mpPrevFree;
+        }
+        if (prev->mpPrevFree) {
+            prev->mpPrevFree->mpNextFree = prev->mpNextFree;
+            prev->mpNextFree->mpPrevFree = prev->mpPrevFree;
+        }
+        insertFree(mFreeList, prev);
+    }
+    FUN_0018d1dc();
+}
+#endif
+
 void* MtHeapAllocator::alloc(u32 size, u32 align, u32) {
     return alloc(size, align);
 }
