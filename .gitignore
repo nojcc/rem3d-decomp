@@ -1,10 +1,29 @@
-*.3ds
-*.cci
-*.cia
-*.cxi
-*.app
-code.bin
+# Your own copy of the game and everything extracted from it.
+orig/
 exefs/
 romfs/
+*.3ds
+*.cci
+*.cxi
+*.cfa
+*.cia
+*.app
+*.7z
+*.zip
+*.rar
+*.bin
+*.code
+*.cro
+*.crr
+*.crs
+*.arc
+
+# Build output and downloaded tools.
 build/
+tools_cache/
+*.o
+*.elf
+
+__pycache__/
+*.pyc
 .DS_Store
