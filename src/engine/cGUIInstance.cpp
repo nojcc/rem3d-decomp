@@ -8,7 +8,7 @@
 #include "engine/Unk006f0944.h"
 #include "engine/Unk0046b3d0.h"
 
-// The original pushes lr alone: it knows the stack needs of cGUIInstance's constructor, which is not written yet.
+// The original pushes lr alone: it knows the stack needs of cGUIInstance's constructor, which does not match yet.
 #ifdef NON_MATCHING
 cGUIInstRoot::cGUIInstRoot() {
     mFlag |= 8;
@@ -39,6 +39,272 @@ static inline f32 limitScale(f32 scale, u32 limited) {
 static inline f32 smaller(f32 a, f32 b) {
     return a < b ? a : b;
 }
+
+MtObject* cGUIInstance::Dti::newInstance() const {
+    return 0;
+}
+
+// Close: the original holds the identity matrix in r2 and its destination in r1; here they are the other way round.
+#ifdef NON_MATCHING
+cGUIInstance::cGUIInstance()
+    : unk48(0), unk4C(0), mId(-1), unk54(-1), mFlag(0x30003), mPriority(0), unk60(15), unk62(0), unk64(0), mpChild(0),
+      mpNext(0), mpParent(0) {
+    mMatrix = MtMatrix::identity();
+    mFlag |= 0x100;
+}
+#endif
+
+void cGUIInstance::vf18() {
+}
+
+void cGUIInstance::vf1C(MtPropertyList* list) {
+}
+
+void cGUIInstance::vf2C(Unk0046b3d0* context) {
+}
+
+void cGUIInstance::vf34(Unk0046b3d0* context) {
+}
+
+void cGUIInstance::vf48(const void* data) {
+}
+
+void cGUIInstance::vf4C(cGUIInstance* other) {
+}
+
+void* cGUIInstance::vf40(u32 size) {
+    return DTI.getAllocator()->alloc(size, 16);
+}
+
+void cGUIInstance::vf44(void* p) {
+    operator delete(p);
+}
+
+void cGUIInstance::vf20() {
+    mFlag |= FLAG_DIRTY;
+    if (mpParent) {
+        mpParent->mFlag |= 0x20000;
+    }
+    cGUIObject::Unk60* entry = reinterpret_cast<cGUIObject::Unk60*>(unk64);
+    MtPropertyList list;
+    vf10(&list);
+    for (u32 i = 0; i < unk62; i++, entry++) {
+        entry->FUN_004697f8(&list);
+    }
+}
+
+bool cGUIInstance::FUN_006c062c() const {
+    return mFlag & 1;
+}
+
+void cGUIInstance::FUN_001ef210(bool value) {
+    if (value) {
+        mFlag |= 1;
+    } else {
+        mFlag &= ~1;
+    }
+}
+
+bool cGUIInstance::FUN_006c0604() const {
+    return (mFlag & 2) != 0;
+}
+
+void cGUIInstance::FUN_001eff4c(bool value) {
+    if (value) {
+        mFlag |= 2;
+    } else {
+        mFlag &= ~2;
+    }
+}
+
+bool cGUIInstance::FUN_006bfc68() const {
+    return (mFlag & 4) != 0;
+}
+
+void cGUIInstance::FUN_001ef9a4(bool value) {
+    if (value) {
+        mFlag |= 4;
+    } else {
+        mFlag &= ~4;
+    }
+}
+
+// The image has no copy of these two; the walks clear the bits through calls like the other setters. Names are ours.
+inline void cGUIInstance::setVisited(bool value) {
+    if (value) {
+        mFlag |= 0x80000;
+    } else {
+        mFlag &= ~0x80000;
+    }
+}
+
+inline void cGUIInstance::setDirty(bool value) {
+    if (value) {
+        mFlag |= FLAG_DIRTY;
+    } else {
+        mFlag &= ~FLAG_DIRTY;
+    }
+}
+
+bool cGUIInstance::FUN_006c061c() const {
+    return (mFlag & 8) != 0;
+}
+
+bool cGUIInstance::FUN_006bfc58() const {
+    return (mFlag & 0x100) != 0;
+}
+
+void cGUIInstance::FUN_001ef48c(bool value) {
+    if (value) {
+        mFlag |= 0x100;
+    } else {
+        mFlag &= ~0x100;
+    }
+}
+
+bool cGUIInstance::FUN_006bfc48() const {
+    return (mFlag & 0x200) != 0;
+}
+
+void cGUIInstance::FUN_001ef474(bool value) {
+    if (value) {
+        mFlag |= 0x200;
+    } else {
+        mFlag &= ~0x200;
+    }
+}
+
+u32 cGUIInstance::FUN_006bfc40() const {
+    return mPriority;
+}
+
+void cGUIInstance::FUN_001ef40c(u32 value) {
+    if (mPriority != value) {
+        mPriority = value < 0xffff ? value : 0xffff;
+        if (mpParent) {
+            mpParent->mFlag |= 0x20000;
+        }
+    }
+}
+
+void cGUIInstance::FUN_001ef444() {
+    for (cGUIInstance* child = mpChild; child; child = child->mpNext) {
+        child->mpParent = this;
+        child->FUN_001ef444();
+    }
+}
+
+cGUIInstance* cGUIInstance::FUN_001ef9bc(u32 id) {
+    if (mId == id) {
+        return this;
+    }
+    for (cGUIInstance* child = mpChild; child; child = child->mpNext) {
+        cGUIInstance* found = child->FUN_001ef9bc(id);
+        if (found) {
+            return found;
+        }
+    }
+    return 0;
+}
+
+void cGUIInstance::FUN_001eff64(cGUIInstance* child) {
+    if (child) {
+        child->mpParent = this;
+    }
+    if (!mpChild) {
+        mpChild = child;
+        return;
+    }
+    cGUIInstance* last = mpChild;
+    while (cGUIInstance* next = last->mpNext) {
+        last = next;
+    }
+    last->mpNext = child;
+}
+
+// Close: the original tests bit 19 with a shift before it reads the child, and here it is a plain test. The same
+// difference is in the walk after this one.
+#ifdef NON_MATCHING
+void cGUIInstance::FUN_001efe7c(f32 delta) {
+    cGUIInstance* instance = this;
+    bool done = false; // whether its children have had their turn
+    do {
+        if (!done) {
+            if (instance->FUN_006c061c() && instance->FUN_006c0604()) {
+                instance->vf28(delta);
+                instance->setVisited(true);
+            }
+            if (instance->isVisited() && instance->mpChild) {
+                instance = instance->mpChild;
+                continue;
+            }
+        }
+        if (instance->mpNext) {
+            done = false;
+            instance->setVisited(false);
+            instance = instance->mpNext;
+        } else {
+            instance->setVisited(false);
+            instance = instance->mpParent;
+            if (!instance) {
+                break;
+            }
+            done = true;
+        }
+    } while (instance != this);
+    setVisited(false);
+}
+#endif
+
+// The original calls vf38 in two places.
+#ifdef NON_MATCHING
+void cGUIInstance::FUN_001ef4a4(const MtMatrix& matrix, const s32* rect) {
+    cGUIInstance* instance = this;
+    cGUIInstance* parent = mpParent;
+    bool done = false;
+    do {
+        if (!done) {
+            if (parent && (parent->mFlag & FLAG_DIRTY)) {
+                instance->setDirty(true);
+            }
+            if (instance->mFlag & 8) {
+                if (parent) {
+                    instance->vf38(parent->mMatrix, rect);
+                } else {
+                    instance->vf38(matrix, rect);
+                }
+                instance->setVisited(true);
+            }
+            if (instance->isVisited() && instance->mpChild) {
+                parent = instance;
+                instance = instance->mpChild;
+                continue;
+            }
+        }
+        if (instance->mpNext) {
+            done = false;
+            if (instance->isVisited()) {
+                instance->setDirty(false);
+                instance->setVisited(false);
+            }
+            instance = instance->mpNext;
+        } else {
+            if (instance->isVisited()) {
+                instance->setDirty(false);
+                instance->setVisited(false);
+            }
+            instance = instance->mpParent;
+            if (!instance) {
+                break;
+            }
+            parent = instance->mpParent;
+            done = true;
+        }
+    } while (instance != this);
+    setVisited(false);
+    setDirty(false);
+}
+#endif
 
 // Not placed: the constants of both property lists are part of one table with those of functions not written yet.
 // cGUIInstance's words differ only in four offsets into it.

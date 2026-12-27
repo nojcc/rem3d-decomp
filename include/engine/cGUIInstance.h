@@ -22,7 +22,7 @@ class cGUIInstance : public MtObject {
     }
     virtual void vf10(MtPropertyList* list);
     virtual void vf18();
-    virtual void vf1C();
+    virtual void vf1C(MtPropertyList* list); // probably declares the events
     virtual void vf20();
     virtual void vf24() {
     } // removed from every vtable in the image
@@ -32,8 +32,8 @@ class cGUIInstance : public MtObject {
     virtual void vf34(Unk0046b3d0* context);
     virtual void vf38(const MtMatrix& matrix, const s32* rect) = 0;
     virtual void vf3C();
-    virtual void vf40();
-    virtual void vf44();
+    virtual void* vf40(u32 size);           // allocates
+    virtual void vf44(void* p);             // frees
     virtual void vf48(const void* data);    // probably reads what a layout holds for it
     virtual void vf4C(cGUIInstance* other); // probably gives that to a copy
 
@@ -50,6 +50,20 @@ class cGUIInstance : public MtObject {
     void FUN_001ef9a4(bool value);
     u32 FUN_006bfc40() const;
     void FUN_001ef40c(u32 value);
+
+    bool FUN_006c061c() const;                                  // mFlag's bit 3
+    void FUN_001ef444();                                        // sets the parents of all descendants
+    cGUIInstance* FUN_001ef9bc(u32 id);                         // this instance or a descendant with the id
+    void FUN_001eff64(cGUIInstance* child);                     // adds a child
+    void FUN_001ef4a4(const MtMatrix& matrix, const s32* rect); // vf38 on this and its descendants
+    void FUN_001efe7c(f32 delta);                               // vf28 likewise
+
+    // A helper; the name is ours. Bit 19 is set while a walk over the tree is inside this instance.
+    bool isVisited() const {
+        return (mFlag & 0x80000) != 0;
+    }
+    void setVisited(bool value);
+    void setDirty(bool value);
 
     enum {
         FLAG_DIRTY = 0x10000, // probably: the matrix has to be made again
