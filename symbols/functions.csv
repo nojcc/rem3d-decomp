@@ -79,6 +79,8 @@ vaddr,name,mangled
 001c73d4,MtNetObject::vf28,_ZN11MtNetObject4vf28Eiii
 001c74e4,MtNetObject::~MtNetObject,_ZN11MtNetObjectD0Ev
 001c7524,MtNetObject::~MtNetObject,_ZN11MtNetObjectD1Ev
+001c8c24,cAIQuadTree::~cAIQuadTree,_ZN11cAIQuadTreeD0Ev
+001c8e5c,cAITreeBase::Node::~Node,_ZN11cAITreeBase4NodeD1Ev
 001ca690,cRemoteCall::Dti::~Dti,_ZN11cRemoteCall3DtiD1Ev
 001ca8a0,cRemoteCall::cRemoteCall,_ZN11cRemoteCallC1Ev
 001cdca4,rCameraList::Dti::~Dti,_ZN11rCameraList3DtiD1Ev
@@ -926,6 +928,7 @@ vaddr,name,mangled
 0064b064,uMovie::FUN_0064b064,_ZN6uMovie12FUN_0064b064Ej
 0064b19c,uMovie::uMovie,_ZN6uMovieC1Ev
 0064b1e8,uMovie::~uMovie,_ZN6uMovieD0Ev
+0064edc4,cAITask::~cAITask,_ZN7cAITaskD2Ev
 0064eee0,cSystem::vf10,_ZN7cSystem4vf10EP14MtPropertyList
 0064eee4,cSystem::FUN_0064eee4,_ZN7cSystem12FUN_0064eee4Ev
 0064ef74,cSystem::Dti::~Dti,_ZN7cSystem3DtiD1Ev
