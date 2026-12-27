@@ -8,6 +8,7 @@
 namespace mercs {
 
 extern const f32 DAT_008ac6f0;
+extern const f32 DAT_00814930[]; // probably how long it waits, by some level
 
 // What the states of Popokarimu derive from.
 class cMercePopokarimuState : public cMerceState {
@@ -24,6 +25,8 @@ class cMercePopokarimuState : public cMerceState {
     cMercePopokarimuState(u8 unk0C) : cMerceState(unk0C), unk0D(false) {
     }
     virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    // Probably picks the point it looks at and returns it.
+    MtVector3 FUN_0052e694(uMercePopokarimu* enemy);
 
     bool unk0D; // probably whether unk10 is looked at
     MtVector3 unk10;

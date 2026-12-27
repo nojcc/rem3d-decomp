@@ -1,6 +1,7 @@
 #include "game/cMerceChainSawState.h"
 #include "engine/Unk008be7f0.h"
 #include "game/FrameTime.h"
+#include "game/getPosition.h"
 #include "game/Unk004fca88.h"
 #include "game/sPlayer.h"
 #include "game/uCameraManage.h"
@@ -41,11 +42,6 @@ MT_NEW_INSTANCE(cMerceChainSawStateDieLie)
 MT_NEW_INSTANCE(cMerceChainSawStateDie)
 
 cMerceChainSawStateWait::~cMerceChainSawStateWait() {
-}
-
-// Where the last row of its matrix puts a unit. The name is ours.
-static inline MtVector3 getPosition(const uCoord* coord) {
-    return MtVector3(coord->unkB0.v[3].x, coord->unkB0.v[3].y, coord->unkB0.v[3].z);
 }
 
 // The motion of a damage state. The name is ours.
