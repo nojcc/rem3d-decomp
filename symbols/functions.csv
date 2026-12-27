@@ -1650,7 +1650,10 @@ vaddr,name,mangled
 006ae49c,uEffect2D::FUN_006ae49c,_ZN9uEffect2D12FUN_006ae49cEj
 006ae4a4,uEffect2D::FUN_006ae4a4,_ZN9uEffect2D12FUN_006ae4a4Ej
 006ae4c0,uEffect2D::vf48,_ZN9uEffect2D4vf48Ev
+006ae6a8,uEffect2D::FUN_006ae6a8,_ZN9uEffect2D12FUN_006ae6a8EjPK11Unk006ae6a8
 006ae744,uEffect2D::FUN_006ae744,_ZN9uEffect2D12FUN_006ae744Ebj
+006ae768,uEffect2D::FUN_006ae768,_ZN9uEffect2D12FUN_006ae768Ej
+006ae7a0,uEffect2D::FUN_006ae7a0,_ZN9uEffect2D12FUN_006ae7a0Ej
 006ae7d4,uEffect2D::FUN_006ae7d4,_ZN9uEffect2D12FUN_006ae7d4Eb
 006ae7ec,uEffect2D::vf70,_ZN9uEffect2D4vf70Ev
 006ae7f0,uEffect2D::vf74,_ZN9uEffect2D4vf74Ev

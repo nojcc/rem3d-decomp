@@ -9,6 +9,25 @@
 
 // Probably what the sizes of one kind of particle's vertices are picked from.
 
+// The parameters of a particle that FUN_006ae6a8 reads; which field depends on the particle's type.
+struct Unk006ae6a8 {
+    struct Info {
+        u32 kind : 4;
+        u32 unk4 : 4;
+        u32 num : 8;
+        u32 unk16 : 16;
+    };
+
+    char unk00[0x50];
+    Info unk50;
+    char unk54[0xc4];
+    u32 unk118;
+    char unk11C[0x54];
+    Info unk170;
+};
+
+// Probably three more of the sizes of a particle's vertex data.
+
 // A unit that plays a flat effect. The members' names are the engine's where it declares them as properties.
 class uEffect2D : public uCoord {
     MT_CLASS(uEffect2D)
@@ -88,6 +107,9 @@ class uEffect2D : public uCoord {
     void FUN_006aed18();
     void FUN_006aeb0c();
     void FUN_006ac844();
+    static u32 FUN_006ae6a8(u32 type, const Unk006ae6a8* param);
+    static u32 FUN_006ae768(u32 type);
+    static u32 FUN_006ae7a0(u32 type);
     static u32 FUN_006ae374(u32 type);
     u32 FUN_00720a40() const;
     void FUN_006af11c(u32 no);

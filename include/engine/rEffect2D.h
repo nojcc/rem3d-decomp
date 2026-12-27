@@ -12,8 +12,8 @@ class rEffect2D : public cResource {
         u32 flags; // bit 17: the draw view is set from it
         u32 drawPriority;
         u32 unk08[5];
-        u32 unk1C : 16;
-        u32 drawView : 16;
+        u16 unk1C;
+        u16 drawView;
     };
 
     f32 mBaseFps; // the name is after the unit's property

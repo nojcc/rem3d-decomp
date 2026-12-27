@@ -66,7 +66,8 @@ void uEffect2D::FUN_006abf50(u32 value) {
 }
 
 #ifdef NON_MATCHING
-// 16 of 57 words differ: the draw view is masked with a pooled constant and the branches shift.
+// 10 of 57 words differ: the draw view is read as a halfword where the original shifts a word, and the
+// new resource is tested before it is moved into place for the call.
 void uEffect2D::FUN_006abf54(rEffect2D* effect) {
     vf6C();
     unk138_28 = false;
@@ -286,6 +287,70 @@ u32 uEffect2D::FUN_006ae374(u32 type) {
     return 0;
 }
 
+u32 uEffect2D::FUN_006ae6a8(u32 type, const Unk006ae6a8* param) {
+    u32 size = 0;
+    if (param) {
+        u32 kind;
+        u32 num = 0;
+        switch (type) {
+            case 1:
+            case 2:
+                num = param->unk170.num;
+                kind = param->unk170.kind;
+                break;
+            case 3:
+                num = param->unk50.num;
+                kind = param->unk50.kind;
+                break;
+            case 4:
+                if (param->unk118) {
+                    size = 32;
+                }
+                return size;
+        }
+        if (num) {
+            switch (kind) {
+                case 1:
+                    size = (num * 16 + 47) & ~15;
+                    break;
+                case 2:
+                    size = (num * 16 + 31) & ~15;
+                    break;
+                default:
+                    size = (num * 24 + 15) & ~15;
+                    break;
+            }
+        }
+    }
+    return size;
+}
+
+u32 uEffect2D::FUN_006ae768(u32 type) {
+    switch (type) {
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+            return 16;
+    }
+    return 0;
+}
+
+u32 uEffect2D::FUN_006ae7a0(u32 type) {
+    switch (type) {
+        case 0:
+            return 16;
+        case 1:
+        case 2:
+            return 64;
+        case 3:
+            return 16;
+    }
+    return 0;
+}
+
 void uEffect2D::vf50(uCoord* parent) {
     if (parent) {
         mpParent = parent;
@@ -392,8 +457,6 @@ bool uEffect2D::FUN_007209d4() const {
     return (mFlags & FLAG_TIMER_CONTROL) != 0;
 }
 
-#ifdef NON_MATCHING
-// 12 of 70 words differ: the number to kill is not loaded in the same way.
 void uEffect2D::vf20() {
     if (!unk138_28) {
         if (mpParent && !mpParent->cUnit::vf0C()) {
@@ -406,15 +469,14 @@ void uEffect2D::vf20() {
             return;
         }
     }
-    u32 no = mKillNo;
-    if (no) {
+    if (mKillNo) {
+        u32 no = mKillNo;
         sEffect* effect = sEffect::getInstance();
         if (effect->mKillNoMin <= no && no <= effect->mKillNoMax) {
             end();
         }
     }
 }
-#endif
 
 void uEffect2D::FUN_006aeb0c() {
     vf6C();
