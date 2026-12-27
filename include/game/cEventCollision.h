@@ -24,6 +24,9 @@ class cEventCollision : public MtObject {
     // Slots the vtable has; nothing is known of these functions.
     virtual void vf18();
 
+    void putActive(bool value) { // the name is ours
+        mIsActive = value;
+    }
     void FUN_005eb6b0();                       // probably gives mpResource its parent
     void FUN_005eb6c4(s32 no, bool active);    // sets one of mActive
     void FUN_005eb6e4();                       // clears the hit results

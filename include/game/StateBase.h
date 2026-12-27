@@ -14,7 +14,7 @@ class StateBase : public cCharaStateBase {
     StateBase() : cCharaStateBase(0, 0) {
     }
 
-    Unk0070d894* FUN_005a5bf4();
+    static Unk0070d894* FUN_005a5bf4();
     static void FUN_005a6980(uPlayer* player, bool on);
     static void FUN_005a69d8(uPlayer* player);
     static void FUN_005a6fcc(uPlayer* player, bool on);

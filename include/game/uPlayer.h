@@ -17,6 +17,7 @@ class cEventCollision;
 class Unk0070d894 {
   public:
     bool FUN_0070d894(u32 no) const;
+    bool FUN_0070d968() const;
 };
 
 // What the player points at to play a sound or an effect; its class is unknown.

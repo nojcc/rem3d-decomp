@@ -45,6 +45,7 @@ vaddr,name,unit
 00751b54,__sti___16_PlayerStates_cpp,src/game/PlayerStates
 00755458,__sti___16_cNeckControl_cpp,src/game/cNeckControl
 00755590,__sti___16_cNeckControl_cpp,src/demo/cNeckControl
+00757348,__sti___16_cPulleyState_cpp,src/game/cPulleyState
 00758480,__sti___16_rAttackParam_cpp,src/game/rAttackParam
 00758560,__sti___16_rAttackParam_cpp,src/demo/rAttackParam
 00759eac,__sti___16_uGrassEffect_cpp,src/engine/uGrassEffect
@@ -612,6 +613,14 @@ vaddr,name,unit
 0089453c,_ZTVN5mercs9DownStateE,
 00894578,_ZTVN5mercs9FallState5MyDTIE,
 0089458c,_ZTVN5mercs9FallStateE,
+008945c8,_ZTVN5mercs16PlayerPulleyMove5MyDTIE,
+008945dc,_ZTVN5mercs16PlayerPulleyMoveE,
+00894618,_ZTVN5mercs19PulleyMove_NetParam5MyDTIE,
+0089462c,_ZTVN5mercs19PulleyMove_NetParamE,
+00894728,_ZTVN5mercs9MoveState5MyDTIE,
+0089473c,_ZTVN5mercs9MoveStateE,
+00894778,_ZTVN5mercs9WaitState5MyDTIE,
+0089478c,_ZTVN5mercs9WaitStateE,
 00894a0c,_ZTVN5mercs29cMajiniStateWindowClimbOver2FE,
 00895658,_ZTVN5mercs9rLodParam6cParamE,
 008956c0,_ZTVN5mercs9uCnsScale5MyDTIE,
@@ -775,6 +784,7 @@ vaddr,name,unit
 008ac6cc,DAT_008ac6cc,
 008ac874,DAT_008ac874,
 008b4018,.data,src/game/PlayerStates
+008b4598,.data,src/game/cPulleyState
 008b4780,_ZN5mercs12DAT_008b4780E,
 008b5968,.data,src/game/cEventCollision
 008b5970,.data,src/game/rEventCollision
@@ -960,6 +970,10 @@ vaddr,name,unit
 008dc844,_ZN5mercs23cMajiniStateLadderClimb3DTIE,
 008dc868,_ZN5mercs23cMajiniStateLadderStand3DTIE,
 008dc88c,_ZN5mercs19LadderMove_NetParam3DTIE,
+008dcaf8,_ZN5mercs9WaitState3DTIE,
+008dcb1c,_ZN5mercs9MoveState3DTIE,
+008dcb40,_ZN5mercs16PlayerPulleyMove3DTIE,
+008dcb64,_ZN5mercs19PulleyMove_NetParam3DTIE,
 008dcca8,_ZN5mercs29cMajiniStateWindowClimbOver2F3DTIE,
 008dd958,_ZN5mercs14EventStateBase3DTIE,
 008ddfdc,_ZN5mercs15cEventCollision3DTIE,

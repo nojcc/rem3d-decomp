@@ -85,6 +85,9 @@ struct UnkCF8 {
     void setUnk04(bool value);
     void setUnk71(bool value);
     void setUnk130(bool value);
+    void putUnk130(bool value) { // the name is ours
+        unk130 = value;
+    }
     void putUnk70(bool value) { // the name is ours
         unk70 = value;
     }

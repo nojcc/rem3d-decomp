@@ -1,0 +1,145 @@
+#include "game/cPulleyState.h"
+#include "engine/Unk008be7f0.h"
+#include "game/cCharaStateManager.h"
+#include "game/cEventCollision.h"
+#include "game/uPlayer.h"
+#include "nex/Unk0039b810.h"
+
+namespace mercs {
+
+WaitState::MyDTI WaitState::DTI("WaitState", dtiOf<StateBase>(), sizeof(WaitState), 0, 0, 0, 1);
+MoveState::MyDTI MoveState::DTI("MoveState", dtiOf<StateBase>(), sizeof(MoveState), 0, 0, 0, 1);
+PulleyMove_NetParam::MyDTI PulleyMove_NetParam::DTI("PulleyMove_NetParam", dtiOf<OM_NetParam>(),
+                                                    sizeof(PulleyMove_NetParam), 0, 0, 0, 1);
+PlayerPulleyMove::MyDTI PlayerPulleyMove::DTI("PlayerPulleyMove", dtiOf<EventStateBase>(), sizeof(PlayerPulleyMove), 0,
+                                              0, 0, 1);
+
+MT_NEW_INSTANCE(WaitState)
+MT_NEW_INSTANCE(MoveState)
+MT_NEW_INSTANCE(PulleyMove_NetParam)
+MT_NEW_INSTANCE(PlayerPulleyMove)
+
+WaitState::~WaitState() {
+}
+
+void WaitState::vf18(uCharaBase* chara, u32 arg, const void* param) {
+    uPlayer* player = static_cast<uPlayer*>(chara);
+    player->unkD68->putActive(true);
+    FUN_005a69d8(player);
+    player->vf64(0, 0, 10.0f, 0.0f, 1.0f);
+    UnkD14* d14 = player->unkD14;
+    d14->unk04 = 2;
+    d14->FUN_004ebc30();
+    d14->unk10 = false;
+}
+
+void WaitState::vf24(uCharaBase* chara) {
+    uPlayer* player = static_cast<uPlayer*>(chara);
+    if (player->unkD70 == 2) {
+        if (FUN_005a5bf4()->FUN_0070d968()) {
+            u32 no = DAT_008be7f0->FUN_005e2e24();
+            PulleyMove_NetParam param(no);
+            player->mStateManager->FUN_00518514(1, 0, &param);
+        } else {
+            player->unkD6C->FUN_0049bebc();
+            player->mStateManager->FUN_00518514(0, 0, 0);
+        }
+    }
+}
+
+void WaitState::vf28(uCharaBase* chara) {
+}
+
+void WaitState::vf2C(uCharaBase* chara) {
+    uPlayer* player = static_cast<uPlayer*>(chara);
+    if (player->unkD68->FUN_005eb714(-1) && FUN_005a5bf4()->FUN_0070d894(0)) {
+        FUN_005a6fcc(player, true);
+    } else {
+        FUN_005a6fcc(player, false);
+    }
+}
+
+void WaitState::vf30(uCharaBase* chara) {
+    uPlayer* player = static_cast<uPlayer*>(chara);
+    player->unkD68->putActive(false);
+    if (player->unkD70 != 2) {
+        FUN_005a69d8(player);
+    }
+}
+
+MoveState::~MoveState() {
+}
+
+void MoveState::vf24(uCharaBase* chara) {
+    if (FUN_006ffb90() == 2) {
+        FUN_0050c948(1);
+    }
+}
+
+void MoveState::vf28(uCharaBase* chara) {
+    if (FUN_006ffbbc() == 1) {
+        chara->mStateManager->FUN_00518514(0, 0, 0);
+    }
+}
+
+void MoveState::vf30(uCharaBase* chara) {
+    uPlayer* player = static_cast<uPlayer*>(chara);
+    if (player->unkD70 == 2) {
+        player->unkD6C->FUN_0049bebc();
+    }
+}
+
+PulleyMove_NetParam::~PulleyMove_NetParam() {
+}
+
+PlayerPulleyMove::~PlayerPulleyMove() {
+}
+
+#ifdef NON_MATCHING
+// The mode is set one instruction later.
+void PlayerPulleyMove::vf18(uCharaBase* chara, u32 arg, const void* param) {
+    EventStateBase::vf18(chara, arg, param);
+    uPlayer* player = static_cast<uPlayer*>(chara);
+    player->unkCF8->setUnk04(false);
+    player->unkCF4->FUN_005e9270(false, 0.0f);
+    player->vf64(0xe00, 4, 10.0f, 1.0f, 1.0f);
+    player->unkCFC->FUN_005ed954(true);
+    player->FUN_00588f94(11);
+    player->unkDDC->FUN_004fed24(0);
+    FUN_0050c860(0);
+}
+#endif
+
+void PlayerPulleyMove::vf28(uCharaBase* chara) {
+    switch (FUN_006ffb90()) {
+        case 0:
+            if (chara->getMotion(0)->getPrevFrame() > 140.0f) {
+                chara->unkCF8->setUnk04(true);
+                chara->unkCF8->putUnk130(true);
+                FUN_0050c860(1);
+            }
+            break;
+        case 1:
+            if (chara->getMotion(0)->FUN_00719ea0()) {
+                FUN_0050c860(2);
+            }
+            break;
+        case 2:
+            FUN_0050c860(0);
+            FUN_0050c880();
+            break;
+    }
+    EventStateBase::vf28(chara);
+}
+
+void PlayerPulleyMove::vf30(uCharaBase* chara) {
+    EventStateBase::vf30(chara);
+    chara->unkCF4->FUN_005e9270(true, 0.0f);
+    if (!chara->unkCF8->unk04) {
+        chara->unkCF8->putUnk130(true);
+    }
+    chara->unkCFC->FUN_005ed954(false);
+    static_cast<uPlayer*>(chara)->unkDDC->FUN_004fed24(1);
+}
+
+} // namespace mercs
