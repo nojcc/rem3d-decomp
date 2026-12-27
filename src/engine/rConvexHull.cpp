@@ -1,6 +1,9 @@
 #include "engine/rConvexHull.h"
-#include "engine/Unk001de250.h"
 #include "engine/MtPropertyList.h"
+#include "engine/Unk001de250.h"
+#include "engine/cGeomConvexHull.h"
+
+#include <math.h>
 
 MT_NEW_INSTANCE(rConvexHull)
 
@@ -85,3 +88,98 @@ void rConvexHull::vf3C() {
     mSphere.pos.z = DAT_008edab0.z;
     mSphere.r = 0.0f;
 }
+
+// The name is ours.
+static inline void set(MtFloat3& out, const MtVector3& v) {
+    out.x = v.x;
+    out.y = v.y;
+    out.z = v.z;
+}
+
+cResource* cGeomConvexHull::getResource() {
+    return mpResource;
+}
+
+void cGeomConvexHull::setResource(cResource* res) {
+    if (mpResource) {
+        mpResource->FUN_00697960();
+        mpResource = 0;
+    }
+    mpResource = static_cast<rConvexHull*>(res);
+    if (mpResource) {
+        mpResource->FUN_00697924();
+    }
+}
+
+MtMatrix cGeomConvexHull::getTransform() {
+    return mTransform;
+}
+
+void cGeomConvexHull::vf10(MtPropertyList* list) {
+    list->FUN_002234b8(MtProperty(this, "Resource", "resource",
+                                  reinterpret_cast<MtProperty::GetResource>(&cGeomConvexHull::getResource),
+                                  static_cast<MtProperty::SetResource>(&cGeomConvexHull::setResource), 0x10));
+    list->FUN_002234b8(MtProperty(this, "Transform", MtProperty::TYPE_MATRIX, &cGeomConvexHull::getTransform,
+                                  &cGeomConvexHull::setTransform));
+}
+
+void cGeomConvexHull::vf30(const MtGeometry& other) {
+    const cGeomConvexHull& hull = static_cast<const cGeomConvexHull&>(other);
+    mTransform = hull.mTransform;
+    unk60 = hull.unk60;
+}
+
+// Differs from the original in how the product is scheduled: there all sixteen sums are built in registers first.
+#ifdef NON_MATCHING
+// A row of a matrix taken through another one. The name is ours.
+static inline MtVector4 rowTimes(const MtVector4& a, const MtMatrix& b) {
+    return MtVector4(a.x * b.v[0].x + a.y * b.v[1].x + a.z * b.v[2].x + a.w * b.v[3].x,
+                     a.x * b.v[0].y + a.y * b.v[1].y + a.z * b.v[2].y + a.w * b.v[3].y,
+                     a.x * b.v[0].z + a.y * b.v[1].z + a.z * b.v[2].z + a.w * b.v[3].z,
+                     a.x * b.v[0].w + a.y * b.v[1].w + a.z * b.v[2].w + a.w * b.v[3].w);
+}
+
+void cGeomConvexHull::vf2C(const MtGeometry& other, const MtMatrix& matrix) {
+    const MtMatrix& a = static_cast<const cGeomConvexHull&>(other).mTransform;
+    MtMatrix placed;
+    for (u32 i = 0; i < 4; i++) {
+        placed.v[i] = rowTimes(a.v[i], matrix);
+    }
+    setTransform(placed);
+}
+#endif
+
+cGeomConvexHull::cGeomConvexHull() : MtGeomConvex(0) {
+    mType = 10;
+    unk10 = DAT_008edab0;
+    mpResource = 0;
+    mTransform = MtMatrix::identity();
+    unk60 = MtMatrix::identity();
+}
+
+cGeomConvexHull::~cGeomConvexHull() {
+    if (mpResource) {
+        mpResource->FUN_00697960();
+        mpResource = 0;
+    }
+}
+
+// The resource's sphere, moved and transformed. Differs from the original in the registers: there every element of the
+// matrix is loaded once, ours loads some again.
+#ifdef NON_MATCHING
+void cGeomConvexHull::vf24(MtSphere* sphere) const {
+    *sphere = mpResource->mSphere;
+    sphere->pos.x += unk10.x;
+    sphere->pos.y += unk10.y;
+    sphere->pos.z += unk10.z;
+    const MtMatrix& m = mTransform;
+    f32 a = lengthSq(m.v[0]), b = lengthSq(m.v[1]), c = lengthSq(m.v[2]);
+    f32 scale = sqrtf(a > b ? maxOf(a, c) : maxOf(b, c));
+    MtSphere moved;
+    set(moved.pos, transform(m, MtVector3(sphere->pos.x, sphere->pos.y, sphere->pos.z)));
+    moved.r = sphere->r * scale;
+    *sphere = moved;
+}
+#endif
+
+MT_NEW_INSTANCE(cGeomConvexHull)

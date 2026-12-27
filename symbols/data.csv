@@ -195,6 +195,7 @@ vaddr,name,unit
 00840918,.constdata,src/engine/rAIPathBase
 00840b10,.constdata,src/engine/rCnsIK
 00840bb0,.constdata,src/engine/rCnsMatrix
+00840c44,.constdata,src/engine/rConvexHull
 00840dfc,.constdata,src/engine/rNavigationMesh
 00841054,.constdata,src/engine/sVibration
 00841768,.constdata,src/engine/uFog
@@ -310,6 +311,7 @@ vaddr,name,unit
 0085b8fc,_ZTV14uUniformShadow,
 0085b984,_ZTV15MtHeapAllocator,
 0085bab4,_ZTV15cGUIInstMessage,
+0085bb24,_ZTV15cGeomConvexHull,
 0085bc0c,_ZTV15cPrimTagManager,
 0085bc2c,_ZTV15rCnsJointOffset,
 0085bda0,_ZTV15uCnsJointOffset,
@@ -1233,6 +1235,7 @@ vaddr,name,unit
 00917d20,_ZN6rCnsIK9JointInfo3DTIE,
 00917d44,_ZN15rCnsJointOffset3DTIE,
 00917d68,_ZN10rCnsMatrix3DTIE,
+00917df8,_ZN15cGeomConvexHull3DTIE,
 00917e1c,_ZN11rConvexHull3DTIE,
 00917f84,_ZN15rNavigationMesh8nodeData3DTIE,
 00918350,_ZN10sVibration3DTIE,
