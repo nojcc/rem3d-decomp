@@ -20,6 +20,7 @@ vaddr,name,unit
 007aa12c,scan_tree,src/zlib/1.2.3/trees
 007aa244,send_tree,src/zlib/1.2.1/trees
 007aa7b8,send_tree,src/zlib/1.2.3/trees
+00812a70,.constdata,src/game/rAttackParam
 00812ba8,.constdata,src/game/cCameraControlInfo
 00812c3c,.constdata,src/game/cFreeCamera
 00813694,_ZTVN5mercs10uCnsRotateE,
@@ -33,6 +34,7 @@ vaddr,name,unit
 0083e3d4,.constdata,src/engine/uModelMotion
 0083fc50,.constdata,src/engine/cWind
 00841aa0,configuration_table,src/zlib/1.2.1/deflate
+00849848,.constdata,src/demo/rAttackParam
 00849d50,.constdata,src/demo/rEnemyParam
 0084a258,.constdata,src/demo/rEventCollision
 0084a3a0,.constdata,src/demo/rCollisionAdjust
@@ -85,6 +87,8 @@ vaddr,name,unit
 0086d5a8,_ZTVN3app12cNeckControlE,
 0087015c,_ZTVN3app20cZombieBaseStateTestE,
 00870c18,_ZTVN3app25cZombieBaseStateDeadHeadBE,
+00875d58,_ZTVN3app12rAttackParam11AttackParam3DtiE,
+00875d6c,_ZTVN3app12rAttackParam11AttackParamE,
 008761f4,_ZTVN3app11cCameraBaseE,
 008762d4,_ZTVN3app11cFreeCameraE,
 00876550,_ZTVN3app12cScopeCameraE,
@@ -112,6 +116,8 @@ vaddr,name,unit
 00882e68,_ZTVN5mercs12cNeckControl3DtiE,
 00882e7c,_ZTVN5mercs12cNeckControlE,
 00894a0c,_ZTVN5mercs29cMajiniStateWindowClimbOver2FE,
+008966d0,_ZTVN5mercs12rAttackParam11AttackParam3DtiE,
+008966e4,_ZTVN5mercs12rAttackParam11AttackParamE,
 00896b6c,_ZTVN5mercs11cCameraBaseE,
 00896c4c,_ZTVN5mercs11cFreeCameraE,
 0089720c,_ZTVN5mercs18cCameraControlInfoE,
@@ -145,6 +151,7 @@ vaddr,name,unit
 008d5594,static_l_desc,src/zlib/1.2.3/trees
 008d5838,_ZN5mercs11Unk008d583810mpInstanceE,
 008d5da0,_ZN5mercs11uActionIcon10cIconParam3DTIE,
+008d70a0,_ZN5mercs12rAttackParam11AttackParam3DTIE,
 008d710c,_ZN5mercs11cCameraBase3DTIE,
 008d7130,_ZN5mercs18cCameraControlInfo3DTIE,
 008d71e4,_ZN5mercs11cFreeCamera3DTIE,
@@ -196,6 +203,7 @@ vaddr,name,unit
 009171a4,_ZN10nCollision16cScrCommonFilter3DTIE,
 00917cb4,_ZN16rAIWayPointGraph4Link3DTIE,
 00918524,_ZN19uGrassWindDirection3DTIE,
+0091de60,_ZN3app12rAttackParam11AttackParam3DTIE,
 0091dfa8,_ZN3app12cNeckControl3DTIE,
 0091dfd0,_ZN3app12DAT_0091dfd0E,
 0091dfe0,_ZN3app12cNeckControl15NeckControlInfo3DTIE,
