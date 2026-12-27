@@ -172,6 +172,7 @@ vaddr,name,unit
 00840918,.constdata,src/engine/rAIPathBase
 00840b10,.constdata,src/engine/rCnsIK
 00840bb0,.constdata,src/engine/rCnsMatrix
+00840dfc,.constdata,src/engine/rNavigationMesh
 00841054,.constdata,src/engine/sVibration
 00841768,.constdata,src/engine/uFog
 00841aa0,configuration_table,src/zlib/1.2.1/deflate
@@ -359,6 +360,8 @@ vaddr,name,unit
 00861d50,_ZTVN15MtHeapAllocator5MyDTIE,
 00861d8c,_ZTVN15cGUIInstMessage5MyDTIE,
 00861db4,_ZTVN15cPrimTagManager5MyDTIE,
+00861e18,_ZTVN15rNavigationMesh8nodeData5MyDTIE,
+00861e2c,_ZTVN15rNavigationMesh8nodeDataE,
 00861e94,_ZTVN15uCnsJointOffset5MyDTIE,
 00861ed0,_ZTVN16MtBlockAllocator5MyDTIE,
 00862190,_ZTVN16cParticleManager5MyDTIE,
@@ -934,6 +937,7 @@ vaddr,name,unit
 00917d20,_ZN6rCnsIK9JointInfo3DTIE,
 00917d44,_ZN15rCnsJointOffset3DTIE,
 00917d68,_ZN10rCnsMatrix3DTIE,
+00917f84,_ZN15rNavigationMesh8nodeData3DTIE,
 00918350,_ZN10sVibration3DTIE,
 00918428,_ZN9uEffect2D3DTIE,
 0091844c,_ZN14uEffectEmitter3DTIE,
