@@ -200,6 +200,7 @@ vaddr,name,unit
 008be7d0,_ZN14sLtGpuParticle10mpInstanceE,
 008be7e4,_ZN5sMain13mBuildVersionE,
 008be7e8,_ZN5sMain10mpInstanceE,
+008bfe40,DAT_008bfe40,
 008cd648,static_l_desc,src/zlib/1.2.1/trees
 008d5150,DAT_008d5150,
 008d5594,static_l_desc,src/zlib/1.2.3/trees

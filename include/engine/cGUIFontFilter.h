@@ -33,6 +33,12 @@ class cGUIFontFilter : public MtObject {
     struct Context {
         u32 unk00;
         DrawBuffer* mpBuffer;
+        u32 unk08_0 : 8;
+        u32 unk08_8 : 12;
+        u32 unk08_20 : 4;
+        u32 unk08_24 : 8;
+        u32 unk0C_0 : 1;
+        u32 unk0C_1 : 31;
     };
 
     virtual void vf18(MtPropertyList* list) { // adds the filter's properties
@@ -43,7 +49,7 @@ class cGUIFontFilter : public MtObject {
     }
     virtual void vf24(const Context& context, const DrawInfo& info, const Vertex& letter) { // draws under a letter
     }
-    virtual void vf28() {
+    virtual void vf28(Context& context) {
     }
     virtual bool vf2C() const {
         return true;
@@ -51,6 +57,19 @@ class cGUIFontFilter : public MtObject {
 
     char unk04[8];
 };
+
+// An entry of a table of drawing states, indexed by two settings of the context. The names are ours.
+struct FontFilterState {
+    u32 unk00;
+    u32 unk04;
+    u32 unk08[3];
+};
+extern const FontFilterState DAT_008bfe40[];
+
+// Probably two more functions of the engine's buffers: one finishes what is pending, one sets a state by the hash of
+// its name.
+void FUN_0048fdf4(cGUIFontFilter::DrawBuffer* buffer);
+void FUN_0048df98(cGUIFontFilter::DrawBuffer* buffer, u32 hash, u32 value);
 
 // Probably the functions of the engine's buffers that gives memory for a number of items.
 void* FUN_0048fb9c(cGUIFontFilter::DrawBuffer* buffer, s32 num, u32 size);
@@ -102,7 +121,7 @@ class cGUIFontFilterGradationOverlay : public cGUIFontFilter {
     virtual void vf24(const Context& context, const DrawInfo& info, const Vertex& letter);
     virtual void vf1C();
     virtual void vf20();
-    virtual void vf28();
+    virtual void vf28(Context& context);
     virtual bool vf2C() const;
 
     cResource* getTexture(); // probably a texture, as the property is named; not const, by the link order
@@ -123,7 +142,7 @@ class cGUIFontFilterTextureBlend : public cGUIFontFilter {
     virtual void vf24(const Context& context, const DrawInfo& info, const Vertex& letter);
     virtual void vf1C();
     virtual void vf20();
-    virtual void vf28();
+    virtual void vf28(Context& context);
     virtual bool vf2C() const;
 
     u32 getType() const;

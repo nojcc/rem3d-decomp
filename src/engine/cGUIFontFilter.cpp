@@ -205,3 +205,21 @@ bool cGUIFontFilterTextureBlend::vf2C() const {
 
 void cGUIFontFilterShading::vf24(const Context& context, const DrawInfo& info, const Vertex& letter) {
 }
+
+void cGUIFontFilterGradationOverlay::vf28(Context& context) {
+    if (context.unk08_20 == 1) {
+        context.unk08_20 = 0;
+        FUN_0048fdf4(context.mpBuffer);
+    }
+    u32 state = context.unk0C_0 + (context.unk08_0 ? 2 : 0);
+    FUN_0048df98(context.mpBuffer, 0xd73762ab, DAT_008bfe40[state].unk04);
+}
+
+void cGUIFontFilterTextureBlend::vf28(Context& context) {
+    if (context.unk08_20 == 1) {
+        context.unk08_20 = 0;
+        FUN_0048fdf4(context.mpBuffer);
+    }
+    u32 state = context.unk0C_0 + (context.unk08_0 ? 2 : 0);
+    FUN_0048df98(context.mpBuffer, 0xd73762ab, DAT_008bfe40[state].unk04);
+}
