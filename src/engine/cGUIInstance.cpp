@@ -1,7 +1,9 @@
+#include "engine/cGUIInstAnimControl.h"
 #include "engine/cGUIInstAnimVariable.h"
 #include "engine/cGUIInstAnimation.h"
 #include "engine/cGUIInstNull.h"
 #include "engine/cGUIInstRoot.h"
+#include "engine/cGUIVariable.h"
 #include "engine/MtPropertyList.h"
 #include "engine/Unk006f0944.h"
 #include "engine/Unk0046b3d0.h"
@@ -551,7 +553,7 @@ bool cGUIInstAnimation::FUN_006cb3cc() const {
 
 MT_NEW_INSTANCE(cGUIInstAnimVariable)
 
-// The original calls the constructor of the entries with a type, which is inlined here.
+// The words differ only in offsets into the table of member pointers that the file's property lists share.
 #ifdef NON_MATCHING
 void cGUIInstAnimVariable::vf10(MtPropertyList* list) {
     cGUIInstAnimation::vf10(list);
@@ -599,4 +601,80 @@ void cGUIInstAnimVariable::vf58(u32 id) {
 
 u32 cGUIInstAnimVariable::FUN_006d3afc() const {
     return mVariableId;
+}
+
+MT_NEW_INSTANCE(cGUIInstAnimControl)
+
+void cGUIInstAnimControl::vf10(MtPropertyList* list) {
+    cGUIInstAnimVariable::vf10(list);
+}
+
+void cGUIInstAnimControl::vf48(const void* data) {
+    const u32* words = static_cast<const u32*>(data);
+    mSequenceCount = *words++;
+    mpSequences = reinterpret_cast<Sequence*>(const_cast<u32*>(words));
+}
+
+void cGUIInstAnimControl::vf4C(cGUIInstance* other) {
+    cGUIInstAnimControl* control = static_cast<cGUIInstAnimControl*>(other);
+    control->mSequenceCount = mSequenceCount;
+    control->mpSequences = mpSequences;
+}
+
+void cGUIInstAnimControl::FUN_00269060() {
+    vf5C();
+}
+
+// The original calls cGUIInstAnimVariable::vf20, which is inlined here.
+#ifdef NON_MATCHING
+void cGUIInstAnimControl::vf20() {
+    cGUIInstAnimVariable::vf20();
+    mValue = -1;
+}
+#endif
+
+// Close: the original tests the number again before the search's loop. It also calls cGUIInstAnimation::vf28,
+// which is inlined here.
+#ifdef NON_MATCHING
+void cGUIInstAnimControl::vf28(f32 delta) {
+    if (!mpVariable) {
+        return;
+    }
+    s32 value = static_cast<cGUIVarInt*>(mpVariable)->mValue;
+    if (mValue != value) {
+        mValue = value;
+        mpCurrent = findSequence(value);
+        if (!mpCurrent) {
+            return;
+        }
+        FUN_00268770(mpCurrent->mStartFrame, false);
+    }
+    if (mpCurrent) {
+        f32 step = mSpeed * delta;
+        f32 frame = mFrame + step;
+        if (frame <= mpCurrent->mEndFrame) {
+            // The step already has the speed in it, and vf28 applies the speed again: so does the original.
+            cGUIInstAnimation::vf28(step);
+        } else if (mpCurrent->mFlag & 1) {
+            FUN_00268770(frame + mpCurrent->mStartFrame - mpCurrent->mEndFrame, false);
+        } else {
+            FUN_00268770(mpCurrent->mEndFrame, false);
+            mpCurrent = 0;
+        }
+    }
+}
+
+void cGUIInstAnimControl::vf5C() {
+    if (!mpCurrent) {
+        mpCurrent = findSequence(mValue);
+        if (!mpCurrent) {
+            return;
+        }
+    }
+    FUN_00268770(mpCurrent->mStartFrame, false);
+}
+#endif
+
+bool cGUIInstAnimControl::FUN_006cb3cc() const {
+    return !mpCurrent;
 }

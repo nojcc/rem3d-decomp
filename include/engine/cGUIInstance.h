@@ -34,8 +34,8 @@ class cGUIInstance : public MtObject {
     virtual void vf3C();
     virtual void vf40();
     virtual void vf44();
-    virtual void vf48();
-    virtual void vf4C();
+    virtual void vf48(const void* data);    // probably reads what a layout holds for it
+    virtual void vf4C(cGUIInstance* other); // probably gives that to a copy
 
     // Behind the properties Visible, DrawUpper, DrawLower, Play, Mouse Reaction and Priority, in that order.
     bool FUN_006c062c() const;
