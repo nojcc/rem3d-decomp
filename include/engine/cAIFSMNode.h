@@ -27,7 +27,7 @@ class cAIFSMNode : public cAIResource {
     }
     virtual ~cAIFSMNode();
     virtual void vf10(MtPropertyList* list);
-    virtual void vf18(); // not written; probably finds the functions of the processes
+    virtual void vf18(); // finds the functions of the processes, here and in the clusters below
     virtual void vf1C(); // removed from the original's table; its signature is unknown
 
     void FUN_0012f0e0(); // deletes the links

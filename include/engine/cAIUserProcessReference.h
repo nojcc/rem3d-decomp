@@ -4,6 +4,8 @@
 #include "engine/MtString.h"
 #include "engine/cAIObject.h"
 
+class cAIUserProcessContainer;
+
 class cAIUserProcessReference : public cAIObject {
     MT_CLASS(cAIUserProcessReference)
 
@@ -11,7 +13,7 @@ class cAIUserProcessReference : public cAIObject {
     }
     virtual void vf10(MtPropertyList* list);
 
-    void FUN_0031a670(); // not written
+    cAIUserProcessContainer* FUN_0031a670(); // not written; probably finds the container of the two names
 
     MtString mContainerName;
     MtString mCategoryName;

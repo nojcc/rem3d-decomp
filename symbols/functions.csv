@@ -38,6 +38,7 @@ vaddr,name,mangled
 0012ebdc,cAIFSMLink::~cAIFSMLink,_ZN10cAIFSMLinkD0Ev
 0012ed18,cAIFSMNode::vf10,_ZN10cAIFSMNode4vf10EP14MtPropertyList
 0012f1e8,cAIFSMNode::MyDTI::~MyDTI,_ZN10cAIFSMNode5MyDTID1Ev
+0012f1ec,cAIFSMNode::vf18,_ZN10cAIFSMNode4vf18Ev
 0012f3d0,cAIFSMNode::~cAIFSMNode,_ZN10cAIFSMNodeD0Ev
 0012f6d0,cGUIObject::vf30,_ZN10cGUIObject4vf30ERK8MtMatrix
 0012f75c,cGUIObject::setVisible,_ZN10cGUIObject10setVisibleEb
@@ -834,6 +835,7 @@ vaddr,name,mangled
 0031a160,cAIUserProcessContainer::FUN_0031a160,_ZN23cAIUserProcessContainer12FUN_0031a160Ej
 0031a188,cAIUserProcessContainer::FUN_0031a188,_ZN23cAIUserProcessContainer12FUN_0031a188EP8MtObjectj
 0031a18c,cAIUserProcessContainer::FUN_0031a18c,_ZN23cAIUserProcessContainer12FUN_0031a18cEv
+0031a1b0,cAIUserProcessContainer::FUN_0031a1b0,_ZN23cAIUserProcessContainer12FUN_0031a1b0EPKc
 0031a20c,cAIUserProcessContainer::FUN_0031a20c,_ZN23cAIUserProcessContainer12FUN_0031a20cEj
 0031a210,cAIUserProcessContainer::vf10,_ZN23cAIUserProcessContainer4vf10EP14MtPropertyList
 0031a370,cAIUserProcessContainer::FUN_0031a370,_ZN23cAIUserProcessContainer12FUN_0031a370Ev
@@ -841,6 +843,7 @@ vaddr,name,mangled
 0031a44c,cAIUserProcessContainer::cAIUserProcessContainer,_ZN23cAIUserProcessContainerC2EPKc
 0031a4e8,cAIUserProcessContainer::~cAIUserProcessContainer,_ZN23cAIUserProcessContainerD0Ev
 0031a58c,cAIUserProcessReference::vf10,_ZN23cAIUserProcessReference4vf10EP14MtPropertyList
+0031a670,cAIUserProcessReference::FUN_0031a670,_ZN23cAIUserProcessReference12FUN_0031a670Ev
 0031a730,cAIUserProcessReference::MyDTI::~MyDTI,_ZN23cAIUserProcessReference5MyDTID1Ev
 0031f004,cGUIFontFilterTextureBlend::vf1C,_ZN26cGUIFontFilterTextureBlend4vf1CERN14cGUIFontFilter7ContextERKNS0_8DrawInfoE
 0031f174,cGUIFontFilterTextureBlend::getTexture,_ZN26cGUIFontFilterTextureBlend10getTextureEv
@@ -1171,6 +1174,7 @@ vaddr,name,mangled
 00461768,app::Unk008be7b0::FUN_00461768,_ZN3app11Unk008be7b012FUN_00461768EPNS_7uPlayerEj
 004662dc,app::Unk004662dc::Unk004662dc,_ZN3app11Unk004662dcC1Ev
 00466304,app::Unk004662dc::~Unk004662dc,_ZN3app11Unk004662dcD1Ev
+00466ad0,nAI::EnumProp::FUN_00466ad0,_ZN3nAI8EnumProp12FUN_00466ad0Ev
 00469b00,cGUIObject::Unk64::FUN_00469b00,_ZN10cGUIObject5Unk6412FUN_00469b00Ebff
 0046aac0,Unk0046b3d0::FUN_0046aac0,_ZN11Unk0046b3d012FUN_0046aac0Ev
 0046acc4,Unk0046b3d0::FUN_0046acc4,_ZN11Unk0046b3d012FUN_0046acc4Ev
@@ -2477,6 +2481,7 @@ vaddr,name,mangled
 006af128,uEffect2D::uEffect2D,_ZN9uEffect2DC1Ev
 006af258,uEffect2D::~uEffect2D,_ZN9uEffect2DD0Ev
 006af284,uEffect2D::~uEffect2D,_ZN9uEffect2DD1Ev
+006b3da4,MtProperty::FUN_006b3da4,_ZNK10MtProperty12FUN_006b3da4Ev
 006b5d8c,cAIFSMData::FUN_006b5d8c,_ZNK10cAIFSMData12FUN_006b5d8cEv
 006b5d94,cAIFSMData::Core::FUN_006b5d94,_ZNK10cAIFSMData4Core12FUN_006b5d94Ej
 006b5db0,cAIFSMData::Core::FUN_006b5db0,_ZNK10cAIFSMData4Core12FUN_006b5db0Ev
@@ -2698,6 +2703,7 @@ vaddr,name,mangled
 006c29b4,uMotionCamera::getDTI,_ZNK13uMotionCamera6getDTIEv
 006c3440,MtMemoryStream::getDTI,_ZNK14MtMemoryStream6getDTIEv
 006c34a8,MtPropertyList::FUN_006c34a8,_ZNK14MtPropertyList12FUN_006c34a8EPKc
+006c353c,MtPropertyList::FUN_006c353c,_ZNK14MtPropertyList12FUN_006c353cEv
 006c3568,cAIPacketQueue::MyDTI::newInstance,_ZNK14cAIPacketQueue5MyDTI11newInstanceEv
 006c35c0,cAIPacketQueue::getDTI,_ZNK14cAIPacketQueue6getDTIEv
 006c36fc,cAIUserProcess::MyDTI::newInstance,_ZNK14cAIUserProcess5MyDTI11newInstanceEv

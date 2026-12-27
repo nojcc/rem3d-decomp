@@ -2,6 +2,8 @@
 #include "engine/rAIFSM.h"
 #include "engine/MtNew.h"
 #include "engine/MtPropertyList.h"
+#include "engine/cAIUserProcessContainer.h"
+#include "engine/nAIEnumProp.h"
 #include "engine/rAIFSMList.h"
 
 // One table of constants holds the pointers of all these classes, so they are one file.
@@ -96,6 +98,41 @@ void cAIFSMNode::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mSetting", &mSetting));
     list->FUN_002234b8(MtProperty(this, "mUserAttribute", &mUserAttribute));
     list->FUN_002234b8(MtProperty(this, "mConditionTrainsitionFromAllId", &mConditionTrainsitionFromAllId));
+}
+#endif
+
+// 0012f1ec. One instruction short: the original sets up the argument for the value before it tests the property's
+// type, and has a no-operation where ours moves it.
+#ifdef NON_MATCHING
+void cAIFSMNode::vf18() {
+    for (u32 i = 0; i < mProcessNum; i++) {
+        cAIFSMNodeProcess* process = mpProcessList[i];
+        cAIUserProcessContainer* container = process->FUN_0031a670();
+        if (container) {
+            process->unk10 = container->FUN_0031a1b0("update");
+            process->unk14 = container->FUN_0031a1b0("state");
+            process->unk18 = container->FUN_0031a1b0("exit");
+            process->unk1C = container->FUN_0031a1b0("statuschange");
+            process->unk20 = container->FUN_0031a1b0("export");
+            process->unk24 = container->FUN_0031a1b0("import");
+        }
+        if (process->mpParameter) {
+            MtPropertyList list;
+            process->mpParameter->vf10(&list);
+            for (MtProperty* prop = list.FUN_006c353c(); prop; prop = prop->mpNext) {
+                u32 type = prop->mType & 0xff;
+                if (type == MtProperty::TYPE_CLASS || type == MtProperty::TYPE_CLASS_REF) {
+                    MtObject* value = prop->FUN_006b3da4();
+                    if (value && value->getDTI()->mID == nAI::EnumProp::DTI.mID) {
+                        static_cast<nAI::EnumProp*>(value)->FUN_00466ad0();
+                    }
+                }
+            }
+        }
+    }
+    if (mpSubCluster) {
+        mpSubCluster->vf18();
+    }
 }
 #endif
 
