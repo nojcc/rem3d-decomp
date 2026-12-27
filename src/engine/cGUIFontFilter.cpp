@@ -120,34 +120,13 @@ void cGUIFontFilterTextureBlend::vf18(MtPropertyList* list) {
                                   static_cast<MtProperty::SetResource>(&cGUIFontFilterTextureBlend::setTexture)));
 }
 
-// The original loads the old texture before it keeps the new one in a register.
-#ifdef NON_MATCHING
 void cGUIFontFilterGradationOverlay::setTexture(cResource* texture) {
-    if (mpTexture != texture) {
-        if (mpTexture) {
-            FUN_00697960(mpTexture);
-            mpTexture = 0;
-        }
-        mpTexture = texture;
-        if (texture) {
-            FUN_00697924(texture);
-        }
-    }
+    mTexture.set(texture);
 }
 
 void cGUIFontFilterTextureBlend::setTexture(cResource* texture) {
-    if (mpTexture != texture) {
-        if (mpTexture) {
-            FUN_00697960(mpTexture);
-            mpTexture = 0;
-        }
-        mpTexture = texture;
-        if (texture) {
-            FUN_00697924(texture);
-        }
-    }
+    mTexture.set(texture);
 }
-#endif
 
 void cGUIFontFilterTextureBlend::setType(u32 type) {
     mType = type;
@@ -191,9 +170,9 @@ u32 cGUIFontFilterTextureBlend::getType() const {
 }
 
 cResource* cGUIFontFilterGradationOverlay::getTexture() {
-    return mpTexture;
+    return mTexture.mp;
 }
 
 cResource* cGUIFontFilterTextureBlend::getTexture() {
-    return mpTexture;
+    return mTexture.mp;
 }

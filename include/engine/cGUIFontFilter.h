@@ -3,7 +3,7 @@
 
 #include "engine/MtColor.h"
 #include "engine/MtObject.h"
-#include "engine/cResource.h"
+#include "engine/ResourceHolder.h"
 
 extern const f32 DAT_008e5990[];   // the sine of a full turn in 4096 steps
 extern const MtColor DAT_008b6494; // probably opaque black
@@ -94,23 +94,37 @@ class cGUIFontFilterShading : public cGUIFontFilter {
 class cGUIFontFilterGradationOverlay : public cGUIFontFilter {
     MT_CLASS(cGUIFontFilterGradationOverlay)
 
+    virtual ~cGUIFontFilterGradationOverlay() {
+        mTexture.release();
+    }
     virtual void vf10(MtPropertyList* list);
     virtual void vf18(MtPropertyList* list);
     virtual void vf24(const Context& context, const DrawInfo& info, const Vertex& letter);
+    virtual void vf1C();
+    virtual void vf20();
+    virtual void vf28();
+    virtual bool vf2C() const;
 
     cResource* getTexture(); // probably a texture, as the property is named; not const, by the link order
     void setTexture(cResource* texture);
 
-    cResource* mpTexture;
+    ResourceHolder mTexture;
 };
 
 // Its other functions are not written yet.
 class cGUIFontFilterTextureBlend : public cGUIFontFilter {
     MT_CLASS(cGUIFontFilterTextureBlend)
 
+    virtual ~cGUIFontFilterTextureBlend() {
+        mTexture.release();
+    }
     virtual void vf10(MtPropertyList* list);
     virtual void vf18(MtPropertyList* list);
     virtual void vf24(const Context& context, const DrawInfo& info, const Vertex& letter);
+    virtual void vf1C();
+    virtual void vf20();
+    virtual void vf28();
+    virtual bool vf2C() const;
 
     u32 getType() const;
     void setType(u32 type);
@@ -119,7 +133,7 @@ class cGUIFontFilterTextureBlend : public cGUIFontFilter {
 
     u32 mType : 4;
     u32 unk0C_4 : 28;
-    cResource* mpTexture;
+    ResourceHolder mTexture;
 };
 
 // The letter again, moved by a distance in a direction.
