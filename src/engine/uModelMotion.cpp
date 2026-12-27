@@ -7,7 +7,7 @@ void uModel::Motion::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mMotionNo", MtProperty::TYPE_U32, &Motion::getMotionNo, &Motion::setMotionNo));
     list->FUN_002234b8(MtProperty(this, "mMotionNoHex", MtProperty::TYPE_U32, &Motion::getMotionNo,
                                   &Motion::setMotionNo, MtProperty::ATTR_GROUP));
-    list->FUN_002234b8(MtProperty(this, "mFrame", MtProperty::TYPE_F32, &Motion::getFrame, &Motion::setFrame));
+    list->FUN_002234b8(MtProperty(this, "mFrame", MtProperty::TYPE_F32, &Motion::FUN_00719eb0, &Motion::FUN_00644304));
     list->FUN_002234b8(MtProperty(this, "mFrameMax", &mFrameMax, MtProperty::ATTR_READ_ONLY));
     list->FUN_002234b8(MtProperty(this, "mSpeed", &mSpeed));
     list->FUN_002234b8(MtProperty(this, "mBlend", &mBlend));

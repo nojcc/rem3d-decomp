@@ -38,11 +38,11 @@ class uModel : public uBaseModel {
             return mMotionNo;
         }
         void setMotionNo(u32 no);
-        f32 getFrame() const {
+        f32 FUN_00719eb0() const { // getter of the property mFrame
             return mFrame;
         }
-        void setFrame(f32 frame);
-        bool FUN_00719ea0() const; // bit 2 of mState
+        void FUN_00644304(f32 frame); // setter of the property mFrame
+        bool FUN_00719ea0() const;    // bit 2 of mState
         // The values of sequence no that are set in the frames after from and up to to.
         u32 FUN_00643aac(u32 no, s32 from, s32 to);
         void FUN_00644300(); // empty
