@@ -867,6 +867,19 @@ Grid& Grid::operator=(const Grid& other) {
 // Not listed in the symbols yet.
 MT_NEW_INSTANCE(Grid)
 
+MT_ALIGNED_NEW(ShapeInfoBase)
+MT_ALIGNED_NEW(ShapeInfoAABB)
+MT_ALIGNED_NEW(ShapeInfoArea)
+MT_ALIGNED_NEW(ShapeInfoOBB)
+MT_ALIGNED_NEW(ShapeInfoSphere)
+MT_ALIGNED_NEW(ShapeInfoCapsule)
+MT_ALIGNED_NEW(ShapeInfoCylinder)
+MT_ALIGNED_NEW(ShapeInfoCone)
+MT_ALIGNED_NEW(ShapeInfoPoint)
+MT_ALIGNED_NEW(ShapeInfoLine)
+MT_ALIGNED_NEW(ShapeInfoPanel)
+MT_ALIGNED_NEW(ShapeInfoGlobal)
+
 #ifdef NON_MATCHING
 // Not matching: the tables of constants do not have the same layout.
 void ShapeInfoBase::vf10(MtPropertyList* list) {
