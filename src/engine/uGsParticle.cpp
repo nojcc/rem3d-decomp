@@ -412,13 +412,14 @@ void uGsParticle::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
     list->FUN_002234b8(MtProperty(this, "Preset", MtProperty::TYPE_GROUP));
     {
-        list->FUN_002234b8(MtProperty(this, "Basic", static_cast<MtProperty::Event32>(&uGsParticle::FUN_00234884), 0));
         list->FUN_002234b8(
-            MtProperty(this, "Falling flocon", static_cast<MtProperty::Event32>(&uGsParticle::FUN_00234884), 1));
+            MtProperty(this, "Basic", static_cast<MtProperty::Event32>(&uGsParticle::FUN_00234884), 0, 0));
         list->FUN_002234b8(
-            MtProperty(this, "Explosion-1", static_cast<MtProperty::Event32>(&uGsParticle::FUN_00234884), 2));
+            MtProperty(this, "Falling flocon", static_cast<MtProperty::Event32>(&uGsParticle::FUN_00234884), 0, 1));
         list->FUN_002234b8(
-            MtProperty(this, "Explosion-2", static_cast<MtProperty::Event32>(&uGsParticle::FUN_00234884), 3));
+            MtProperty(this, "Explosion-1", static_cast<MtProperty::Event32>(&uGsParticle::FUN_00234884), 0, 2));
+        list->FUN_002234b8(
+            MtProperty(this, "Explosion-2", static_cast<MtProperty::Event32>(&uGsParticle::FUN_00234884), 0, 3));
     }
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
     list->FUN_002234b8(MtProperty(this, "Particle", MtProperty::TYPE_GROUP, 4));
@@ -521,8 +522,10 @@ void uGsParticle::vf10(MtPropertyList* list) {
             MtProperty(this, "PRNG", MtProperty::TYPE_VECTOR3, &uGsParticle::getPRNG, &uGsParticle::setPRNG));
         list->FUN_002234b8(
             MtProperty(this, "Seed", MtProperty::TYPE_F32, &uGsParticle::getSeed, &uGsParticle::setSeed));
-        list->FUN_002234b8(MtProperty(this, "Type-1", static_cast<MtProperty::Event32>(&uGsParticle::FUN_001d7fb8), 0));
-        list->FUN_002234b8(MtProperty(this, "Type-2", static_cast<MtProperty::Event32>(&uGsParticle::FUN_001d7fb8), 1));
+        list->FUN_002234b8(
+            MtProperty(this, "Type-1", static_cast<MtProperty::Event32>(&uGsParticle::FUN_001d7fb8), 0, 0));
+        list->FUN_002234b8(
+            MtProperty(this, "Type-2", static_cast<MtProperty::Event32>(&uGsParticle::FUN_001d7fb8), 0, 1));
     }
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }

@@ -167,8 +167,8 @@ class MtProperty {
           mIndex(0), mpNext(0), mpPrev(0) {
     }
     // An event that passes value to func.
-    MtProperty(MtObject* owner, const char* name, Event32 func, u32 value)
-        : mName(name), mType(TYPE_EVENT32), mAttr(ATTR_GROUP | ATTR_BUTTON), mpOwner(owner),
+    MtProperty(MtObject* owner, const char* name, Event32 func, u16 attr, u32 value)
+        : mName(name), mType(TYPE_EVENT32), mAttr(attr | ATTR_GROUP | ATTR_BUTTON), mpOwner(owner),
           mGet(reinterpret_cast<Func>(func)), mCount(value), mSet(0), mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
     }
     MtProperty(MtObject* owner, const char* name, MtFloat3* data, u16 attr = 0, u32 count = 0)
@@ -200,15 +200,14 @@ class MtProperty {
     // A resource of the named class behind accessors. Not inline.
     MtProperty(MtObject* owner, const char* name, const char* typeName, GetResource get, SetResource set, u16 attr = 0,
                Func getCount = 0, Func setCount = 0);
-    // A value behind a getter alone.
+    // A value behind a getter alone. With attributes, a call names the missing setter so they are not taken for one.
     template <class R, class C>
     MtProperty(MtObject* owner, const char* name, Type type, R (C::*get)() const, u16 attr = 0, Func set = 0,
                Func getCount = 0, Func setCount = 0)
         : mName(name), mType(type), mAttr(attr | ATTR_ACCESSOR), mpOwner(owner), mGet(reinterpret_cast<Func>(get)),
           mGetCount(getCount), mSet(set), mSetCount(setCount), mIndex(0), mpNext(0), mpPrev(0) {
     }
-    // A value behind a getter, with a function in place of a setter. set is a plain template argument, as in the
-    // arrays' constructor: the image's read-only properties share that constructor's constant.
+    // A value behind a getter, with its attributes written before the function in place of a setter.
     template <class R, class C, class Set>
     MtProperty(MtObject* owner, const char* name, Type type, R (C::*get)() const, u16 attr, Set set, Func getCount = 0,
                Func setCount = 0)
@@ -216,15 +215,9 @@ class MtProperty {
           mGetCount(getCount), mSet(reinterpret_cast<Func>(set)), mSetCount(setCount), mIndex(0), mpNext(0), mpPrev(0) {
     }
     // A value behind a getter and a setter.
-    template <class Get, class C, class V>
-    MtProperty(MtObject* owner, const char* name, Type type, Get get, void (C::*set)(V), u16 attr = 0,
-               Func getCount = 0, Func setCount = 0)
-        : mName(name), mType(type), mAttr(attr | ATTR_ACCESSOR), mpOwner(owner), mGet(reinterpret_cast<Func>(get)),
-          mGetCount(getCount), mSet(reinterpret_cast<Func>(set)), mSetCount(setCount), mIndex(0), mpNext(0), mpPrev(0) {
-    }
-    template <class Get, class C, class V>
-    MtProperty(MtObject* owner, const char* name, Type type, Get get, void (C::*set)(V) const, u16 attr = 0,
-               Func getCount = 0, Func setCount = 0)
+    template <class Get, class Set>
+    MtProperty(MtObject* owner, const char* name, Type type, Get get, Set set, u16 attr = 0, Func getCount = 0,
+               Func setCount = 0)
         : mName(name), mType(type), mAttr(attr | ATTR_ACCESSOR), mpOwner(owner), mGet(reinterpret_cast<Func>(get)),
           mGetCount(getCount), mSet(reinterpret_cast<Func>(set)), mSetCount(setCount), mIndex(0), mpNext(0), mpPrev(0) {
     }

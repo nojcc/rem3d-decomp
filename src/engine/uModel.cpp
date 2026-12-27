@@ -22,7 +22,7 @@ void uModel::Joint::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mNo", MtProperty::TYPE_U32, &Joint::getNo, &Joint::setNo,
                                   MtProperty::ATTR_GROUP | MtProperty::ATTR_READ_ONLY));
     list->FUN_002234b8(MtProperty(this, "mChildNum", MtProperty::TYPE_U32, &Joint::getChildNum,
-                                  MtProperty::ATTR_GROUP | MtProperty::ATTR_READ_ONLY));
+                                  MtProperty::ATTR_GROUP | MtProperty::ATTR_READ_ONLY, MtProperty::Func()));
     list->FUN_002234b8(MtProperty(this, "mLength", &mLength, MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "mOffset", &mOffset, MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "Constraint", MtProperty::TYPE_GROUP, 4));

@@ -118,8 +118,8 @@ void uBaseModel::vf10(MtPropertyList* list) {
                                   reinterpret_cast<MtProperty::GetResource>(&uBaseModel::FUN_006bc81c),
                                   reinterpret_cast<MtProperty::SetResource>(&uBaseModel::vf50)));
     list->FUN_002234b8(MtProperty(this, "Parts", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP));
-    list->FUN_002234b8(MtProperty(this, "AllOn", static_cast<MtProperty::Event32>(&uBaseModel::FUN_00184104), 1));
-    list->FUN_002234b8(MtProperty(this, "AllOff", static_cast<MtProperty::Event32>(&uBaseModel::FUN_00184104), 0));
+    list->FUN_002234b8(MtProperty(this, "AllOn", static_cast<MtProperty::Event32>(&uBaseModel::FUN_00184104), 0, 1));
+    list->FUN_002234b8(MtProperty(this, "AllOff", static_cast<MtProperty::Event32>(&uBaseModel::FUN_00184104), 0, 0));
     list->FUN_002234b8(MtProperty(this, "PartsDisp", MtProperty::TYPE_BOOL, &uBaseModel::FUN_006bc768,
                                   &uBaseModel::FUN_00183024, 0, &uBaseModel::FUN_00182e44, &uBaseModel::FUN_00182ecc));
     list->FUN_002234b8(MtProperty(this, "Lighting", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | 4));
