@@ -2,6 +2,7 @@
 #define GAME_C_FLOW_STATE_MANAGER_H
 
 #include "engine/MtNew.h"
+#include "game/Owned.h"
 #include "game/cFlowStateBase.h"
 
 // The registrations of the states a manager starts with.
@@ -9,85 +10,32 @@ extern const MtDTI* DAT_008ab6d0[];
 
 namespace mercs {
 
-// The member names that are words are the property labels. The names of the nested types and of their functions are
+// The member names that are words are the property labels. The names of the nested type and of its functions are
 // ours.
 class cFlowStateManager : public MtObject {
     MT_CLASS(cFlowStateManager)
 
-    // Owns one state. Where its constructor lies, no name nested here could be, so it has a placeholder.
-    class Unk00123e24 {
-      public:
-        Unk00123e24();
-        ~Unk00123e24() {
-            delete mp;
-        }
-        void reset(cFlowStateBase* state) {
-            cFlowStateBase* old = mp;
-            mp = state;
-            delete old;
-        }
+    typedef OwnedPtr<cFlowStateBase> State;
 
-        static void* operator new[](size_t size) throw() {
-            return ::operator new[](size);
-        }
-
-        cFlowStateBase* get() const {
-            return mp;
-        }
-
-        cFlowStateBase* mp;
-    };
-
-    // Owns the states.
-    class StateArray {
-      public:
-        StateArray() : mpArray(0), mNum(0) {
-        }
-        ~StateArray() {
-            delete[] mpArray;
+    // The states and their number.
+    struct States {
+        States() : mNum(0) {
         }
         void alloc(u32 num) {
-            Unk00123e24* array = new Unk00123e24[num];
-            delete[] mpArray;
-            mpArray = array;
+            mpArray.reset(new State[num]);
             mNum = num;
         }
         // Takes the other's states and their number, and leaves it the old ones to delete.
-        void take(StateArray& other) {
-            Unk00123e24* array = mpArray;
-            mpArray = other.mpArray;
-            other.mpArray = array;
+        void take(States& other) {
+            mpArray.swap(other.mpArray);
             mNum = other.mNum;
         }
-
         cFlowStateBase* get(s32 index) const {
             return mpArray[index].get();
         }
 
-        Unk00123e24* mpArray;
+        OwnedArray<State> mpArray;
         s32 mNum;
-    };
-
-    // Owns the parameters.
-    class ParamPtr {
-      public:
-        ParamPtr() : mp(0) {
-        }
-        explicit ParamPtr(MtObject* param) : mp(param) {
-        }
-        ~ParamPtr() {
-            delete mp;
-        }
-        void swap(ParamPtr& other) {
-            MtObject* param = mp;
-            mp = other.mp;
-            other.mp = param;
-        }
-        void reset(MtObject* param) {
-            ParamPtr(param).swap(*this);
-        }
-
-        MtObject* mp;
     };
 
     cFlowStateManager();
@@ -123,10 +71,10 @@ class cFlowStateManager : public MtObject {
     u32 unk0C;                 // their number
     u32 unk10;                 // the state to start in
     const MtDTI* unk14;        // the parameters' registration
-    StateArray mArray;
+    States mArray;
     s32 mStateNo;
     s32 unk24; // the state before
-    ParamPtr mParam;
+    OwnedPtr<MtObject> mParam;
     bool mbEnd;
 };
 

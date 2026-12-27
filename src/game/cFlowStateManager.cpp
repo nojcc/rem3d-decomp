@@ -15,17 +15,15 @@ static inline cFlowStateBase* toState(MtObject* object) {
     return object ? (isState(object) ? static_cast<cFlowStateBase*>(object) : 0) : 0;
 }
 
-cFlowStateManager::Unk00123e24::Unk00123e24() : mp(0) {
-}
-
-#ifdef NON_MATCHING
-// 004e3a48. Differs in the order of the loop's comparison, one branch target and the release of the old state.
 void cFlowStateManager::FUN_004e3a48(const MtDTI* const* dtis, u32 num) {
-    StateArray states;
+    States states;
     states.alloc(num);
-    for (u32 i = 0; i < states.mNum; i++) {
+    for (u32 i = 0; i < num; i++) {
         if (dtis[i]) {
             MtObject* object = dtis[i]->newInstance();
+            if (!object) {
+                return;
+            }
             cFlowStateBase* state = toState(object);
             if (!state) {
                 delete object;
@@ -36,7 +34,6 @@ void cFlowStateManager::FUN_004e3a48(const MtDTI* const* dtis, u32 num) {
     }
     mArray.take(states);
 }
-#endif
 
 #ifdef NON_MATCHING
 // The original has four more bytes of constant data before the pointers to members, and loads them another way.
@@ -56,11 +53,11 @@ void cFlowStateManager::vf10(MtPropertyList* list) {
 #endif
 
 MtObject* cFlowStateManager::FUN_004e4034() const {
-    return mParam.mp;
+    return mParam.get();
 }
 
 cFlowStateBase* cFlowStateManager::FUN_004e403c(u32 index) const {
-    return index < static_cast<u32>(mArray.mNum) ? mArray.mpArray[index].mp : 0;
+    return index < static_cast<u32>(mArray.mNum) ? mArray.get(index) : 0;
 }
 
 void cFlowStateManager::FUN_004e4054(MtObject* param) {
@@ -77,7 +74,7 @@ void cFlowStateManager::FUN_004e4064(u32 num) {
 }
 
 cFlowStateBase* cFlowStateManager::FUN_004e4068() const {
-    return mStateNo < mArray.mNum ? mArray.mpArray[mStateNo].mp : 0;
+    return mStateNo < mArray.mNum ? mArray.get(mStateNo) : 0;
 }
 
 void cFlowStateManager::FUN_004e4084(cFlowStateBase* state) {
@@ -90,7 +87,7 @@ void cFlowStateManager::vf18() {
             mParam.reset(unk14->newInstance());
         }
         for (s32 i = 0; i < mArray.mNum; i++) {
-            mArray.mpArray[i].mp->vf18(this);
+            mArray.get(i)->vf18(this);
         }
         FUN_004e422c(unk10);
     }
@@ -107,7 +104,7 @@ void cFlowStateManager::vf1C() {
 void cFlowStateManager::vf20() {
     if (unk04) {
         for (s32 i = 0; i < mArray.mNum; i++) {
-            mArray.mpArray[i].mp->vf28(this);
+            mArray.get(i)->vf28(this);
         }
     }
 }

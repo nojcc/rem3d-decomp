@@ -1,6 +1,6 @@
 address,name,unit
-00123e24,_ZN5mercs17cFlowStateManager11Unk00123e24C1Ev,src/game/cFlowStateManager
-00123e30,_ZN3app17cFlowStateManager11Unk00123e30C1Ev,src/demo/cFlowStateManager
+00123e24,<Func1>,src/game/cFlowStateManager
+00123e30,<Func1>,src/demo/cFlowStateManager
 0012f6d0,_ZN10cGUIObject4vf30ERK8MtMatrix,src/engine/cGUIObject
 0012f75c,_ZN10cGUIObject10setVisibleEb,src/engine/cGUIObject
 0012f918,_ZN10cGUIObject11setFixFrameEb,src/engine/cGUIObject
@@ -130,6 +130,7 @@ address,name,unit
 002f9844,_ZN19uColorCorrectFilter9CorrectorD1Ev,src/engine/uColorCorrectFilter
 003baa98,_ZN3app11uActionIcon10cIconParamC1Ev,src/demo/uActionIcon
 003bab0c,_ZN3app11uActionIcon10cIconParamD0Ev,src/demo/uActionIcon
+003d7ed4,_ZN3app17cFlowStateManager12FUN_003d7ed4EPKPK5MtDTIj,src/demo/cFlowStateManager
 003d84c0,_ZNK3app17cFlowStateManager12FUN_003d84c0Ev,src/demo/cFlowStateManager
 003d84c8,_ZNK3app17cFlowStateManager12FUN_003d84c8Ej,src/demo/cFlowStateManager
 003d84e0,_ZN3app17cFlowStateManager12FUN_003d84e0EP8MtObject,src/demo/cFlowStateManager
@@ -337,6 +338,7 @@ address,name,unit
 0049ac24,_ZN5mercs11uActionIcon10cIconParamC1Ev,src/game/uActionIcon
 0049ac98,_ZN5mercs11uActionIcon10cIconParamD0Ev,src/game/uActionIcon
 004ba594,_ZN5mercs11Unk004ba59412FUN_004ba594Ev,src/game/Unk004ba594
+004e3a48,_ZN5mercs17cFlowStateManager12FUN_004e3a48EPKPK5MtDTIj,src/game/cFlowStateManager
 004e4034,_ZNK5mercs17cFlowStateManager12FUN_004e4034Ev,src/game/cFlowStateManager
 004e403c,_ZNK5mercs17cFlowStateManager12FUN_004e403cEj,src/game/cFlowStateManager
 004e4054,_ZN5mercs17cFlowStateManager12FUN_004e4054EP8MtObject,src/game/cFlowStateManager
@@ -937,8 +939,8 @@ address,name,unit
 007b14e8,_ZN11uGsParticle12FUN_007b147cILj1EEEvRK7MtColor,src/engine/uGsParticle
 007b1554,_ZN11uGsParticle12FUN_007b147cILj2EEEvRK7MtColor,src/engine/uGsParticle
 007b15c0,_ZN11uGsParticle12FUN_007b147cILj3EEEvRK7MtColor,src/engine/uGsParticle
-007d7fa8,_ZN3app17cFlowStateManager11Unk00123e30D1Ev,src/demo/cFlowStateManager
-007f8320,_ZN5mercs17cFlowStateManager11Unk00123e24D1Ev,src/game/cFlowStateManager
+007d7fa8,_ZN3app8OwnedPtrINS_14cFlowStateBaseEED1Ev,src/demo/cFlowStateManager
+007f8320,_ZN5mercs8OwnedPtrINS_14cFlowStateBaseEED1Ev,src/game/cFlowStateManager
 007fbdb4,_ZNK11uGsParticle12FUN_007fbdb4ILj0EEEfv,src/engine/uGsParticle
 007fbdc0,_ZNK11uGsParticle12FUN_007fbdb4ILj1EEEfv,src/engine/uGsParticle
 007fbdcc,_ZNK11uGsParticle12FUN_007fbdb4ILj2EEEfv,src/engine/uGsParticle
