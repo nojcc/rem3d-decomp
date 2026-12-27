@@ -1,0 +1,10 @@
+*.3ds
+*.cci
+*.cia
+*.cxi
+*.app
+code.bin
+exefs/
+romfs/
+build/
+.DS_Store
