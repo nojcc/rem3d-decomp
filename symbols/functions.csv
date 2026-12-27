@@ -528,6 +528,9 @@ vaddr,name,mangled
 004739f8,sPad::Pad::Pad,_ZN4sPad3PadC1Ev
 00473a8c,sPad::Pad::~Pad,_ZN4sPad3PadD0Ev
 00473aec,sPad::Pad::~Pad,_ZN4sPad3PadD1Ev
+004742c4,uFog::Dti::~Dti,_ZN4uFog3DtiD1Ev
+004742c8,uFog::vf40,_ZN4uFog4vf40EP11Unk006ab550
+004742cc,uFog::~uFog,_ZN4uFogD0Ev
 00478ca4,MtDTI::FUN_00478ca4,
 00478e34,MtDTI::MtDTI,_ZN5MtDTIC1EPKcPKS_jjjjj
 00478f64,MtDTI::MtDTI,_ZN5MtDTIC1ERKS_
@@ -539,6 +542,7 @@ vaddr,name,mangled
 00492a24,cUnit::setDrawMode,_ZN5cUnit11setDrawModeEj
 00492a2c,cUnit::setDrawView,_ZN5cUnit11setDrawViewEj
 00492a4c,cUnit::setMoveLine,_ZN5cUnit11setMoveLineEj
+00492a68,uFog::vf10,_ZN4uFog4vf10EP14MtPropertyList
 00492a6c,cUnit::vf10,_ZN5cUnit4vf10EP14MtPropertyList
 004931ec,cUnit::vf2C,_ZN5cUnit4vf2CEPv
 004931f0,cUnit::vf3C,_ZN5cUnit4vf3CEv
@@ -1263,6 +1267,8 @@ vaddr,name,mangled
 006f07cc,sPad::Pad::FUN_006f07cc,_ZNK4sPad3Pad12FUN_006f07ccEv
 006f07d8,sPad::Pad::Dti::newInstance,_ZNK4sPad3Pad3Dti11newInstanceEv
 006f0898,sPad::Pad::getDTI,_ZNK4sPad3Pad6getDTIEv
+006f0900,uFog::Dti::newInstance,_ZNK4uFog3Dti11newInstanceEv
+006f0908,uFog::getDTI,_ZNK4uFog6getDTIEv
 006f1034,cUnit::getDrawMode,_ZNK5cUnit11getDrawModeEv
 006f103c,cUnit::getDrawView,_ZNK5cUnit11getDrawViewEv
 006f104c,cUnit::getMoveLine,_ZNK5cUnit11getMoveLineEv

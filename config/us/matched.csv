@@ -459,6 +459,9 @@ address,name,unit
 004739f8,_ZN4sPad3PadC1Ev,src/engine/sPad
 00473a8c,_ZN4sPad3PadD0Ev,src/engine/sPad
 00473aec,_ZN4sPad3PadD1Ev,src/engine/sPad
+004742c4,_ZN4uFog3DtiD1Ev,src/engine/uFog
+004742c8,_ZN4uFog4vf40EP11Unk006ab550,src/engine/uFog
+004742cc,_ZN4uFogD0Ev,src/engine/uFog
 00478bfc,_Z12FUN_00478bfcPKcj,src/engine/MtDTI
 00478c4c,_Z12FUN_00478c4cj,src/engine/MtDTI
 00478ca4,_ZN5MtDTI12FUN_00478ca4Ev,src/engine/MtDTI
@@ -467,6 +470,7 @@ address,name,unit
 00492a24,_ZN5cUnit11setDrawModeEj,src/engine/cUnit
 00492a2c,_ZN5cUnit11setDrawViewEj,src/engine/cUnit
 00492a4c,_ZN5cUnit11setMoveLineEj,src/engine/cUnit
+00492a68,_ZN4uFog4vf10EP14MtPropertyList,src/engine/uFog
 00492a6c,_ZN5cUnit4vf10EP14MtPropertyList,src/engine/cUnit
 004931ec,_ZN5cUnit4vf2CEPv,src/engine/cUnit
 004931f0,_ZN5cUnit4vf3CEv,src/engine/cUnit
@@ -1138,6 +1142,8 @@ address,name,unit
 006f07cc,_ZNK4sPad3Pad12FUN_006f07ccEv,src/engine/sPad
 006f07d8,_ZNK4sPad3Pad3Dti11newInstanceEv,src/engine/sPad
 006f0898,_ZNK4sPad3Pad6getDTIEv,src/engine/sPad
+006f0900,_ZNK4uFog3Dti11newInstanceEv,src/engine/uFog
+006f0908,_ZNK4uFog6getDTIEv,src/engine/uFog
 006f1034,_ZNK5cUnit11getDrawModeEv,src/engine/cUnit
 006f103c,_ZNK5cUnit11getDrawViewEv,src/engine/cUnit
 006f104c,_ZNK5cUnit11getMoveLineEv,src/engine/cUnit
