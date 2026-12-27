@@ -3,6 +3,7 @@ vaddr,name,unit
 00733ef4,__sti___9_cArea_cpp,src/engine/cArea
 0073417c,__sti___9_cUnit_cpp,src/engine/cUnit
 007341ec,__sti___9_cWind_cpp,src/engine/cWind
+00734ba8,__sti___9_sArea_cpp,src/engine/sArea
 007351fc,__sti___9_sMain_cpp,src/engine/sMain
 007352d0,__sti___9_sUnit_cpp,src/engine/sUnit
 007385c8,__sti___10_uCoord_cpp,src/engine/uCoord
@@ -162,6 +163,7 @@ vaddr,name,unit
 0085df18,_ZTV5MtDTI,
 0085dfd8,_ZTV5cUnit,
 0085e020,_ZTV5cWind,
+0085e088,_ZTV5sArea,
 0085e0c0,_ZTV5sMain,
 0085e158,_ZTV5sUnit,
 0085e3c0,_ZTV6rModel,
@@ -372,6 +374,9 @@ vaddr,name,unit
 0089a224,_ZTVN5nPrim10PrimVertexE,
 0089a2f0,_ZTVN5nZone13ShapeInfoAABBE,
 0089a3b8,_ZTVN5nZone13ShapeInfoBaseE,
+0089a844,_ZTVN5sArea3DtiE,
+0089a858,_ZTVN5sArea8AreaInfo3DtiE,
+0089a86c,_ZTVN5sArea8AreaInfoE,
 0089a88c,_ZTVN5sMain3DtiE,
 0089a8b4,_ZTVN5sUnit3DtiE,
 0089a8c8,_ZTVN5sUnit8MoveLine3DtiE,
@@ -414,6 +419,7 @@ vaddr,name,unit
 008be748,_ZN11Unk008be74810mpInstanceE,
 008be760,DAT_008be760,
 008be7a0,DAT_008be7a0,
+008be7a4,_ZN5sArea10mpInstanceE,
 008be7a8,DAT_008be7a8,
 008be7d0,_ZN14sLtGpuParticle10mpInstanceE,
 008be7d8,_ZN11Unk008be7d810mpInstanceE,
@@ -547,6 +553,8 @@ vaddr,name,unit
 0090edf8,_ZN5nZone13ShapeInfoAABB3DTIE,
 0090f1e8,_ZN11rCameraList3DTIE,
 0090f548,_ZN6rModel3DTIE,
+0090f764,_ZN5sArea3DTIE,
+0090f788,_ZN5sArea8AreaInfo3DTIE,
 0090fcdc,_ZN8sLtSound3DTIE,
 0090fd00,_ZN8sLtSound14CategoryFilter3DTIE,
 0090fd24,_ZN8sLtSound6Reverb3DTIE,
