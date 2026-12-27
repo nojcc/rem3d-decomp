@@ -5,19 +5,17 @@
 
 #include <string.h>
 
-// 00612454. One instruction short: the original loads 32, mIFree's attribute, before the add of mCoreList.
-#ifdef NON_MATCHING
 void cAIFSM::vf10(MtPropertyList* list) {
     cAIObject::vf10(list);
     list->FUN_002234b8(MtProperty(this, "mStatus", &mStatus));
     list->FUN_002234b8(MtProperty(this, "mCoreList", MtProperty::TYPE_CLASS_REF, &cAIFSM::FUN_0061361c,
-                                  &cAIFSM::FUN_00613648, 0, &cAIFSM::FUN_00612414, &cAIFSM::FUN_0061241c));
+                                  &cAIFSM::FUN_00613648, MtProperty::ATTR_ARRAY, &cAIFSM::FUN_00612414,
+                                  &cAIFSM::FUN_0061241c));
     list->FUN_002234b8(MtProperty(this, "Free Work", MtProperty::TYPE_GROUP, 4));
     list->FUN_002234b8(MtProperty(this, "mIFree", mIFree, MtProperty::ATTR_ARRAY, 8));
     list->FUN_002234b8(MtProperty(this, "mFFree", mFFree, MtProperty::ATTR_ARRAY, 8));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }
-#endif
 
 // Defined here and not in the class: its null member pointer then lies where the original's does in this file's table
 // of constants.
