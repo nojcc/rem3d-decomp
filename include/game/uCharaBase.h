@@ -38,7 +38,7 @@ class uCharaBase : public uGameModel {
     // the neighbours in the image, which are members of uCharaBase.
     u32 FUN_006fc83c() const;
 
-    char unkCA0[0x20];
+    char unkC9C[0x24];
     u8 unkCC0;
     u8 mArmor;
     char unkCC2[2];

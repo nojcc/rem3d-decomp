@@ -120,6 +120,7 @@ vaddr,name,unit
 0083d660,.constdata,src/engine/uGUI
 0083d9e4,.constdata,src/engine/uGsParticle
 0083dfa4,.constdata,src/engine/uShadow
+0083e1bc,.constdata,src/engine/uActorModel
 0083e214,.constdata,src/engine/uModel
 0083e3d4,.constdata,src/engine/uModelMotion
 0083e4a4,.constdata,src/engine/uMotionCamera
@@ -184,6 +185,7 @@ vaddr,name,unit
 008592a4,_ZTV11cPrimBuffer,
 008592c4,_ZTV11cRemoteCall,
 0085939c,_ZTV11rCameraList,
+008595e8,_ZTV11uActorModel,
 008596ec,_ZTV11uConstraint,
 00859810,_ZTV11uGsParticle,
 008598f8,_ZTV11uSpotShadow,
@@ -265,6 +267,9 @@ vaddr,name,unit
 00860a8c,_ZTVN11cBlendState3DtiE,
 00860adc,_ZTVN11cPrimBuffer3DtiE,
 00860af0,_ZTVN11cRemoteCall3DtiE,
+00860cb0,_ZTVN11uActorModel10Constraint3DtiE,
+00860cc4,_ZTVN11uActorModel10ConstraintE,
+00860cfc,_ZTVN11uActorModel3DtiE,
 00860d38,_ZTVN11uConstraint5Unk30E,
 00860f7c,_ZTVN12cGUIInstText3DtiE,
 0086106c,_ZTVN12uGrassEffect3DtiE,
@@ -725,6 +730,9 @@ vaddr,name,unit
 00910778,_ZN14uUniformShadow3DTIE,
 0091079c,_ZN11uSpotShadow3DTIE,
 009107c0,_ZN12uPointShadow3DTIE,
+009107e4,_ZN6uModel3DTIE,
+00910808,_ZN11uActorModel3DTIE,
+0091082c,_ZN11uActorModel10Constraint3DTIE,
 00910850,_ZN6uModel5Joint3DTIE,
 009108bc,_ZN6uModel6Motion3DTIE,
 00910904,_ZN13uMotionCamera3DTIE,

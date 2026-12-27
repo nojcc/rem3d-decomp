@@ -8,7 +8,7 @@ void cMercePopokarimuStateWalk::vf18(uCharaBase* chara, u32 arg, const void* par
     cMercePopokarimuState::vf18(chara, arg, param);
     uMercePopokarimu* enemy = static_cast<uMercePopokarimu*>(chara);
     enemy->unk1154 = 2;
-    if (enemy->unk27C != 1) {
+    if (enemy->mMotion[0].mMotionNo != 1) {
         enemy->vf64(1, 0, 0.0f, 0.0f, enemy->unk1244 * enemy->unk1248);
     }
     enemy->unk1390 = DAT_008ac6f0;

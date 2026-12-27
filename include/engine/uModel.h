@@ -11,8 +11,26 @@
 class uModel : public uBaseModel {
     MT_CLASS(uModel)
 
+    class Joint;
+
+    // What places a joint in place of its motion. Its factory makes nothing.
     class Constraint : public MtObject {
         MT_CLASS(Constraint)
+
+        virtual void vf18(Joint* joint, uModel* model) = 0; // sets the joint's matrix
+        virtual u32 vf1C() {                                // probably how many targets it has
+            return 0;
+        }
+        virtual Joint* vf20(u32 no) { // the joint of target no
+            return 0;
+        }
+        // Zero in every vtable in the image: removed.
+        virtual void vf24() {
+        }
+        virtual void vf28() {
+        }
+        virtual void vf2C() {
+        }
     };
 
     // Probably one motion being played on the model.
@@ -89,8 +107,9 @@ class uModel : public uBaseModel {
         }
         virtual void vf10(MtPropertyList* list);
 
-        Joint* FUN_00643918();         // the joint numbered mParent
-        void FUN_00643948(u32 parent); // sets mParent
+        void FUN_006432f4(Constraint* constraint); // sets mpConstraint
+        Joint* FUN_00643918();                     // the joint numbered mParent
+        void FUN_00643948(u32 parent);             // sets mParent
         void setSymmetry(u32 symmetry);
         void setNo(u32 no);
         void setAttr(u32 attr);
@@ -116,12 +135,13 @@ class uModel : public uBaseModel {
             return mType;
         }
 
-        char unk04[0x44];
+        u32 unk04;
+        MtMatrix unk08; // the joint's world matrix
         MtVector3 mOffset;
         MtQuaternion mQuat;
         MtVector3 mScale;
         MtVector3 mTrans;
-        void* mpConstraint;
+        Constraint* mpConstraint;
         f32 mLength;
         u32 mDepth;
         u32 mAttr : 8;
@@ -134,16 +154,41 @@ class uModel : public uBaseModel {
         uModel* unk9C; // probably the model the joint belongs to
     };
 
+    uModel();
+    virtual ~uModel();
+    virtual void vf10(MtPropertyList* list);
+    virtual void vf20();
+    virtual void vf28();
+    virtual const char* getName();
+    virtual void vf44();
+    virtual void vf48();
+    virtual const MtMatrix& vf4C(s32 no) const;
+    virtual void vf50(rModel* model);
+    virtual void vf54();
+    virtual void vf58();
+    virtual void vf5C();
     virtual void vf60();
     // Probably starts a motion.
     virtual void vf64(u32 no, u32 mode, f32 interp, f32 frame, f32 speed);
     virtual void vf68();
+    virtual void vf6C() {
+    } // removed from every vtable in the image
+
+    void FUN_0063b004(); // probably moves the motions
+    // The index in unk25C of the joint numbered no, 255 if the model has none.
+    u8 getJointIndex(u32 no) const {
+        return unk260[(u8)no];
+    }
+    Motion* getMotion(s8 no) {
+        return &mMotion[no];
+    }
 
     char unk238[0x25c - 0x238];
     Joint* unk25C; // the joints
-    char unk260[0x27c - 0x260];
-    u16 unk27C; // probably the number of the motion
-    char unk27E[0xca0 - 0x27e];
+    u8* unk260;    // the index in unk25C of each joint number, 255 for none
+    char unk264[0x278 - 0x264];
+    Motion mMotion[8];
+    char unkBF8[0xc9c - 0xbf8]; // derived classes' members start at 0xc9c
 };
 
 #endif

@@ -37,7 +37,12 @@ PROGRAMS = {"mercs": 1, "app": 2}  # the namespace of a program's classes; the e
 NAMES = {0: "the engine", 1: "the game", 2: "the demo"}
 
 # The classes whose C++ base is not the registered parent: full C++ name -> (the base, why).
-OTHER_BASES = {}
+OTHER_BASES = {
+    "uActorModel::Constraint": (
+        "uModel::Constraint",
+        "its vtable has the shape of uConstraint::cConstraint's, which is registered with that parent",
+    ),
+}
 
 # The template between a system with one instance and its registered parent.
 SINGLETON = "MtSingleton"
