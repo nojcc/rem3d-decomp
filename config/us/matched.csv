@@ -285,6 +285,7 @@ address,name,unit
 006439d8,_ZN6uModel5JointD0Ev,src/engine/uModel
 00643a14,_ZN6uModel5JointD1Ev,src/engine/uModel
 00643a90,_ZN6uModel6Motion11setMotionNoEj,src/engine/uModel
+00643b1c,_ZN6uModel6Motion4vf10EP14MtPropertyList,src/engine/uModelMotion
 00644300,_ZN6uModel6Motion12FUN_00644300Ev,src/engine/uModel
 00644304,_ZN6uModel6Motion8setFrameEf,src/engine/uModel
 00644310,_ZN6uModel6MotionC1Ev,src/engine/uModel
@@ -449,7 +450,9 @@ address,name,unit
 00719e30,_ZNK6uModel5Joint6getDTIEv,src/engine/uModel
 00719e3c,_ZNK6uModel5Joint7getAttrEv,src/engine/uModel
 00719e48,_ZNK6uModel5Joint7getTypeEv,src/engine/uModel
+00719e98,_ZNK6uModel6Motion11getMotionNoEv,src/engine/uModelMotion
 00719ea0,_ZNK6uModel6Motion12FUN_00719ea0Ev,src/engine/uModel
+00719eb0,_ZNK6uModel6Motion8getFrameEv,src/engine/uModelMotion
 00719eb8,_ZNK6uModel6Motion3Dti11newInstanceEv,src/engine/uModel
 00719ef8,_ZNK6uModel6Motion6getDTIEv,src/engine/uModel
 0071b954,_ZNK8MtObject4vf0CEv,src/engine/MtObject

@@ -27,6 +27,7 @@ vaddr,name,unit
 00815de4,.constdata,src/game/rCollisionAdjust
 008396d8,.constdata,src/engine/cUnit
 0083e214,.constdata,src/engine/uModel
+0083e3d4,.constdata,src/engine/uModelMotion
 0083fc50,.constdata,src/engine/cWind
 00841aa0,configuration_table,src/zlib/1.2.1/deflate
 00849d50,.constdata,src/demo/rEnemyParam
