@@ -1,6 +1,7 @@
 #ifndef ENGINE_R_GUI_H
 #define ENGINE_R_GUI_H
 
+#include "engine/MtRect.h"
 #include "engine/cResource.h"
 
 struct Unk006f0994;
@@ -23,7 +24,9 @@ class rGUI : public cResource {
     MT_CLASS(rGUI)
 
     Unk00475c18* mpData;
-    char unk64[0x1c];
+    char unk64[0xc];
+    MtSize unk70; // probably the size of the screen the layout was made for
+    char unk78[0x8];
 };
 
 #endif

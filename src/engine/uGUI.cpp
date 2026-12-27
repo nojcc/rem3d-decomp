@@ -1,7 +1,11 @@
 #include "engine/uGUI.h"
 #include "engine/MtPropertyList.h"
 #include "engine/cGUIInstance.h"
+#include "engine/sLtRender.h"
 #include "engine/sMain.h"
+
+// Probably what turns the layout over for a screen that is drawn the other way up.
+extern const MtMatrix DAT_00917548;
 
 uGUI::Dti uGUI::DTI("uGUI", dtiOf<uCoord>(), sizeof(uGUI), 0, 0, 0, 0);
 uGUIScheduler::Dti uGUIScheduler::DTI("uGUIScheduler", dtiOf<uGUI>(), sizeof(uGUIScheduler), 0, 0, 0, 0);
@@ -160,6 +164,91 @@ void uGUI::vf6C() {
 void uGUI::vf20() {
     FUN_0047591c(getDeltaTime() * getFrameRate() / sMain::mpInstance->getFps());
 }
+
+// NON_MATCHING: the original takes the difference of the times with its registers swapped, reads the two words of the
+// screen's size through a pointer to them, and keeps the test of the other screen apart from the two before it
+// (30 words).
+#ifdef NON_MATCHING
+void uGUI::FUN_0047591c(f32 delta) {
+    if (!(mFlag & 0x1)) {
+        return;
+    }
+    bool next = true;
+    while (true) {
+        if (mFlag & 0x100) {
+            unk128 = 0.0f;
+            unk12C = -1.0f;
+            setFlag(0x100, false);
+        }
+        Unk006f0994* step = vf84();
+        if (step == 0) {
+            break;
+        }
+        switch (step->unk4) {
+            case 0:
+                next = vf88(step);
+                break;
+            case 1:
+                next = vf8C(step);
+                break;
+            case 2:
+                next = vf94(step);
+                break;
+            case 3:
+                next = vfA4(step);
+                break;
+            case 4:
+                next = vfA8(step);
+                break;
+            case 5:
+                next = vfAC(step);
+                break;
+            default:
+                vf64(false);
+                break;
+        }
+        if (!next) {
+            break;
+        }
+        if (step->unk4 != 0) {
+            Unk006f0994* now = vf84();
+            if (now == 0 || (now->unk4 != 4 && now->unk4 != 5)) {
+                break;
+            }
+        }
+    }
+    if (unkF4) {
+        unkF4->FUN_001efe7c(unk120 - unk124);
+    }
+    unk124 = unk120;
+    unk120 += delta;
+    unk12C = unk128;
+    unk128 += delta;
+    if (unkF4) {
+        MtRect rect;
+        if (mFlag & 0x400) {
+            if (mFlag & 0x800) {
+                vf44();
+                vf48();
+            }
+            unkF4->FUN_001ef4a4(DAT_008edb80, &rect.l);
+        } else {
+            if (mpResource && (mFlag & 0x4)) {
+                *reinterpret_cast<MtSize*>(&rect.r) = mpResource->unk70;
+            } else {
+                rect.r = sLtRender::mpInstance->unk6c28;
+                rect.b = sLtRender::mpInstance->unk6c2c;
+            }
+            sLtRender* render = sLtRender::mpInstance;
+            const MtMatrix* matrix = &DAT_008edb80;
+            if (render->unk6c30 && render->isUpsideToTop() && !isFlag400()) {
+                matrix = &DAT_00917548;
+            }
+            unkF4->FUN_001ef4a4(*matrix, &rect.l);
+        }
+    }
+}
+#endif
 
 void uGUISubtitles::vf70() {
     unk858[0] = '\0';

@@ -121,6 +121,9 @@ class sLtRender : public cSystem {
     bool FUN_007200dc() const {
         return mSettings.mVSync;
     }
+    bool isUpsideToTop() const { // the name is ours
+        return mSettings.mUpsideToTop;
+    }
     bool FUN_007200ec() const {
         return mSettings.mYFlip;
     }
@@ -147,7 +150,9 @@ class sLtRender : public cSystem {
     char unk6bf0[0x8];
     MtObject** mpList6bf8;
     u32 mNum6bfc;
-    char unk6c00[0x30];
+    char unk6c00[0x28];
+    u32 unk6c28; // probably the width of the screen
+    u32 unk6c2c; // probably its height
     void* unk6c30;
     char unk6c34[0x68];
     bool mDithering;

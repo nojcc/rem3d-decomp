@@ -116,6 +116,10 @@ class uGUI : public uCoord {
             mFlag &= ~flag;
         }
     }
+    // Bit 0x400 of mFlag. The name is ours.
+    bool isFlag400() const {
+        return mFlag & 0x400 ? true : false;
+    }
     // The frames a second the layout was made for. The name is ours.
     f32 getFrameRate() const {
         return unk11C;
