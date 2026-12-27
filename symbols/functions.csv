@@ -843,8 +843,17 @@ vaddr,name,mangled
 00609348,sMain::sMain,_ZN5sMainC1Ev
 006096c0,sMain::~sMain,_ZN5sMainD0Ev
 00609724,sMain::~sMain,_ZN5sMainD1Ev
+006097d8,sUnit::vf30,_ZN5sUnit4vf30Eh
 00609808,sUnit::FUN_00609808,_ZN5sUnit12FUN_00609808EP5cUnitPKj
+006099d0,sUnit::vf10,_ZN5sUnit4vf10EP14MtPropertyList
+00609a6c,sUnit::FUN_00609a6c,_ZN5sUnit12FUN_00609a6cEP5cUnit
+00609b74,sUnit::vf34,_ZN5sUnit4vf34EPv
+00609cec,sUnit::vf38,_ZN5sUnit4vf38Eh
+00609f44,sUnit::vf1C,_ZN5sUnit4vf1CEv
+0060a030,sUnit::vf40,_ZN5sUnit4vf40Eh
+0060a1a4,sUnit::vf2C,_ZN5sUnit4vf2CEv
 0060a218,sUnit::Dti::~Dti,_ZN5sUnit3DtiD1Ev
+0060a21c,sUnit::vf18,_ZN5sUnit4vf18Ev
 0060a500,sUnit::MoveLine::FUN_0060a500,_ZN5sUnit8MoveLine12FUN_0060a500Ev
 0060a508,sUnit::MoveLine::FUN_0060a508,_ZN5sUnit8MoveLine12FUN_0060a508Eb
 0060a51c,sUnit::MoveLine::vf10,_ZN5sUnit8MoveLine4vf10EP14MtPropertyList
@@ -865,6 +874,10 @@ vaddr,name,mangled
 0060a9e0,sUnit::UnitGroup::UnitGroup,_ZN5sUnit9UnitGroupC2Ev
 0060aa10,sUnit::UnitGroup::~UnitGroup,_ZN5sUnit9UnitGroupD0Ev
 0060ab00,sUnit::UnitGroup::~UnitGroup,_ZN5sUnit9UnitGroupD1Ev
+0060ac74,sUnit::vf3C,_ZN5sUnit4vf3CEh
+0060ae30,sUnit::vf28,_ZN5sUnit4vf28Ev
+0060af84,sUnit::~sUnit,_ZN5sUnitD0Ev
+0060b078,sUnit::~sUnit,_ZN5sUnitD1Ev
 00611944,Unk00611944::Unk00611944,_ZN11Unk00611944C1Ejj
 006119fc,Unk00611944::~Unk00611944,_ZN11Unk00611944D1Ev
 00618d60,rModel::Dti::~Dti,_ZN6rModel3DtiD1Ev
@@ -1205,7 +1218,7 @@ vaddr,name,mangled
 006f104c,cUnit::getMoveLine,_ZNK5cUnit11getMoveLineEv
 006f105c,cUnit::FUN_006f105c,_ZNK5cUnit12FUN_006f105cEj
 006f1068,cUnit::vf0C,_ZNK5cUnit4vf0CEv
-006f1084,cUnit::vf1C,_ZNK5cUnit4vf1CEv
+006f1084,cUnit::vf1C,_ZNK5cUnit4vf1CEj
 006f108c,cUnit::Dti::newInstance,_ZNK5cUnit3Dti11newInstanceEv
 006f1094,cUnit::isFix,_ZNK5cUnit5isFixEv
 006f10a4,cUnit::getDTI,_ZNK5cUnit6getDTIEv
@@ -1331,6 +1344,7 @@ vaddr,name,mangled
 007186c4,sMain::getFrameWait,_ZNK5sMain12getFrameWaitEv
 007186cc,sMain::Dti::newInstance,_ZNK5sMain3Dti11newInstanceEv
 0071870c,sMain::getDTI,_ZNK5sMain6getDTIEv
+00718774,sUnit::Dti::newInstance,_ZNK5sUnit3Dti11newInstanceEv
 0071887c,sUnit::getDTI,_ZNK5sUnit6getDTIEv
 00718888,sUnit::MoveLine::Dti::newInstance,_ZNK5sUnit8MoveLine3Dti11newInstanceEv
 007188fc,sUnit::MoveLine::getDTI,_ZNK5sUnit8MoveLine6getDTIEv

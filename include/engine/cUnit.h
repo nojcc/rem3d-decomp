@@ -15,7 +15,7 @@ class cUnit : public MtObject {
     virtual void vf10(MtPropertyList* list);
     virtual void vf18() {
     }
-    virtual u32 vf1C() const {
+    virtual u32 vf1C(u32 no) const { // a word of the unit's groups
         return 0;
     }
     virtual void vf20() {

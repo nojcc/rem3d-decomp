@@ -56,6 +56,41 @@ class sUnit : public cSystem {
         MtArray mUnit;
     };
 
+    // moveLineNum and unitGroupNum are how many of the lines and groups are used.
+    sUnit(u32 moveLineNum, u32 unitGroupNum);
+    virtual ~sUnit();
+    virtual void vf10(MtPropertyList* list);
+    virtual void vf18(); // deletes every unit
+    virtual void vf1C(); // probably called once a frame
+    virtual void vf20() {
+    } // removed from every vtable in the image
+    virtual void vf24() {
+    } // removed from every vtable in the image
+    virtual void vf28();               // calls vf3C for every line
+    virtual void vf2C();               // calls vf40 for every line
+    virtual const char* vf30(u8 line); // the name of a line
+    virtual void vf34(void* context);  // probably draws the units; the context's class is unknown
+    virtual void vf38(u8 line);        // probably moves the units of a line
+    virtual void vf3C(u8 line);        // the same, with a second pass over them
+    virtual void vf40(u8 line);        // like vf3C, with no last pass
+
+    static u32 getMoveLineNum() { // the name is ours
+        return mpInstance->mMoveLineNum;
+    }
+    // Whether every group of unit is one of those that move. The name is ours.
+    bool isMoveGroup(cUnit* unit) const {
+        if (unit == 0) {
+            return false;
+        }
+        u32 num = (mUnitGroupNum + 31) >> 5;
+        for (u32 i = 0; i < num; i++) {
+            if (unit->FUN_006f105c(i) & ~mMoveGroup[i]) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     // The list of groups of unit: the given words, or the ones the unit answers with.
     void FUN_00609808(cUnit* unit, const u32* group);
     // Takes unit out of every group.
@@ -84,13 +119,16 @@ class sUnit : public cSystem {
     }
 
     static sUnit* mpInstance;
+    static const char* mLineName[64];  // "Line0" and on
+    static const char* mGroupName[32]; // "Group0" and on
 
     MoveLine mMoveLine[64];
-    u32 unk614;
-    u32 unk618;
+    u32 mMoveLineNum;
+    u32 unk618; // a CRC of the names of the lines
     UnitGroup mUnitGroup[128];
     u32 mUnitGroupNum;
-    u32 unk1420[8];
+    u32 mMoveGroup[4]; // probably the groups that move
+    u32 mDrawGroup[4]; // probably the groups that are drawn
 };
 
 #endif
