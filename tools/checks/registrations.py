@@ -9,6 +9,10 @@ declaration or takes its size. The sizes are the compiler's; the registrations a
 A class whose code shows another C++ base than the registered parent is listed in OTHER_BASES, and must derive from
 exactly the base listed there. An entry that no longer applies is an error.
 
+A class template declared with MT_CLASS is registered once for each of its arguments, under Name<Argument>. Each
+of those registrations is measured and compared as a class is, with the argument spelled as the registration spells
+it and looked up from the template's namespace, so the argument must be declared (incomplete will do) in include/.
+
 MtSingleton<T> is a layer the registrations do not mention: a class T that derives from MtSingleton<T> counts as
 deriving from MtSingleton's own base. Deriving from the MtSingleton of another class is an error.
 
@@ -43,6 +47,7 @@ HEAD = re.compile(
     r"\b(?:class|struct|union)\s+(?:__attribute__\s*\(\([^{}]*?\)\)\s*)?([A-Za-z_]\w*)\s*"
     r"(?::(?!:)\s*(?:(?:public|protected|private|virtual)\s+)*([\w:]+)(?:\s*<\s*([\w:]+))?[^;{()]*)?$"
 )
+TEMPLATE = re.compile(r"\btemplate\s*<")
 NAMESPACE = duplicate_types.NAMESPACE
 MARK = re.compile(r"\bMT_CLASS\s*\(\s*(\w+)\s*\)|\bstatic\s+Dti\s+DTI\s*;")
 
@@ -70,8 +75,10 @@ def declarations(paths, root):
                     stack.append({"kind": "namespace", "name": space.group(1)})
                 elif cls and not re.search(r"\benum\s+(?:class|struct)\b", head):
                     scope = [s["name"] for s in stack if s["kind"] != "block"]
+                    spaces = [s["name"] for s in stack if s["kind"] == "namespace"]
                     entry = {"kind": "class", "name": cls.group(1), "base": cls.group(2), "argument": cls.group(3),
-                             "registered": False, "scope": scope, "place": "%s:%d" % (path, line(text, m))}  # fmt: skip
+                             "registered": False, "scope": scope, "place": "%s:%d" % (path, line(text, m)),
+                             "namespaces": spaces, "template": bool(TEMPLATE.search(head))}  # fmt: skip
                     stack.append(entry)
                     marked.append(entry)
                 else:
@@ -124,6 +131,42 @@ def full_name(decl):
     return "::".join([*decl["scope"], decl["name"]])
 
 
+def one_argument_list(text):
+    """Whether text is <...> and nothing after it."""
+    depth = 0
+    for i, c in enumerate(text):
+        depth += {"<": 1, ">": -1}.get(c, 0)
+        if depth == 0:
+            return i == len(text) - 1 and c == ">"
+    return False
+
+
+def instances(decl, registry):
+    """(full name with arguments, registry key) for each registration of the class template decl declares."""
+    full = full_name(decl)
+    name, program = identity(full)
+    return [
+        (full + other[len(name) :], (other, p))
+        for other, p in sorted(registry)
+        if p == program and other.startswith(name + "<") and one_argument_list(other[len(name) :])
+    ]
+
+
+def measured(decls, registry):
+    """(name, namespaces, the name as written inside them) of each class whose size is needed."""
+    out = []
+    for d in decls:
+        if not d["registered"]:
+            continue
+        full = full_name(d)
+        names = [name for name, _ in instances(d, registry)] if d["template"] else [full]
+        for name in names:
+            spaces = d["namespaces"]
+            prefix = "".join(s + "::" for s in spaces)
+            out.append((name, spaces, name[len(prefix) :]))
+    return out
+
+
 def describe(key):
     return "nothing" if key is None else "%s of %s" % (key[0], NAMES[key[1]])
 
@@ -147,46 +190,56 @@ def problems(decls, registry, sizes, other_bases):
                 out.append("%s derives from %s<%s>, not from its own" % (where, SINGLETON, argument))
             base = base_of(known[SINGLETON], known)
         base = identity(base) if base else None
+        targets = [(full, key)] if key in registry else []
+        if d["registered"] and d["template"]:
+            targets = instances(d, registry)
         if not d["registered"]:
             if key in registry:
                 out.append("%s is registered, and declared without MT_CLASS" % where)
             continue
-        if key not in registry:
+        if not targets:
             if names.get(key[0]):
                 registered = ", ".join(NAMES[p] for p in sorted(names[key[0]]))
                 out.append("%s is declared for %s and registered for %s" % (where, NAMES[key[1]], registered))
             else:
                 out.append("%s has no registration" % where)
             continue
-        rows = registry[key]
-        if sizes[full] not in {size for size, _ in rows}:
-            out.append("%s has size 0x%x; registered 0x%x" % (where, sizes[full], rows[0][0]))
-        parents = [parent for _, parent in rows]
-        if full not in other_bases:
-            if base not in parents:
-                out.append("%s derives from %s; registered %s" % (where, describe(base), describe(parents[0])))
-            continue
-        listed = identity(other_bases[full][0])
-        if base in parents:
-            out.append("%s derives from its registered parent: remove it from OTHER_BASES" % where)
-        elif base != listed:
-            out.append("%s derives from %s; OTHER_BASES says %s" % (where, describe(base), describe(listed)))
+        for name, target in targets:
+            where = "%s: %s" % (d["place"], name)
+            rows = registry[target]
+            if sizes[name] not in {size for size, _ in rows}:
+                out.append("%s has size 0x%x; registered 0x%x" % (where, sizes[name], rows[0][0]))
+            parents = [parent for _, parent in rows]
+            if full not in other_bases:
+                if base not in parents:
+                    out.append("%s derives from %s; registered %s" % (where, describe(base), describe(parents[0])))
+                continue
+            listed = identity(other_bases[full][0])
+            if base in parents:
+                out.append("%s derives from its registered parent: remove it from OTHER_BASES" % where)
+            elif base != listed:
+                out.append("%s derives from %s; OTHER_BASES says %s" % (where, describe(base), describe(listed)))
     declared = {full_name(d) for d in decls if d["registered"] and identity(full_name(d)) in registry}
     out += ["OTHER_BASES: %s is not declared" % name for name in sorted(set(other_bases) - declared)]
     return out
 
 
+def size_of(i, spaces, written):
+    """An array as large as the class, written inside its namespaces so that a template's argument is found."""
+    text = 'extern "C" char size_%d[sizeof(%s)];\nchar size_%d[sizeof(%s)];\n' % (i, written, i, written)
+    for space in reversed(spaces):
+        text = "namespace %s {\n%s}\n" % (space, text)
+    return text
+
+
 def measure(project, headers, names):
-    """name -> sizeof, from an object the default compiler builds of every header."""
+    """name -> sizeof, from an object the default compiler builds of every header. names: as measured() gives."""
     out = project.build / "registrations"
     out.mkdir(parents=True, exist_ok=True)
     source = out / "sizes.cpp"
     source.write_text(
         "".join('#include "%s"\n' % Path(h).relative_to("include").as_posix() for h in sorted(headers))
-        + "".join(
-            'extern "C" char size_%d[sizeof(::%s)];\nchar size_%d[sizeof(::%s)];\n' % (i, n, i, n)
-            for i, n in enumerate(names)
-        )  # fmt: skip
+        + "".join(size_of(i, spaces, written) for i, (_, spaces, written) in enumerate(names))
     )
     settings = project.config["default"]
     compiler = "tools_cache/armcc/%s" % settings["compiler"]
@@ -197,7 +250,7 @@ def measure(project, headers, names):
     if r.returncode != 0:
         raise BuildError("measuring the classes:\n%s" % (r.stdout + r.stderr).strip())
     sizes = {y["name"]: y["size"] for y in Elf.load(obj).symbols()}
-    return {n: sizes["size_%d" % i] for i, n in enumerate(names)}
+    return {name: sizes["size_%d" % i] for i, (name, _, _) in enumerate(names)}
 
 
 def main():
@@ -209,16 +262,15 @@ def main():
         for d in decls
         if d["registered"] and not d["place"].startswith("include/")
     ]
-    registered = [full_name(d) for d in decls if d["registered"] and d["place"].startswith("include/")]
     headers = [p for p in paths if p.startswith("include/")]
     decls = [d for d in decls if not d["registered"] or d["place"].startswith("include/")]
-    bad += problems(
-        decls, registered_classes(ownership.Image(project)), measure(project, headers, registered), OTHER_BASES
-    )
+    registry = registered_classes(ownership.Image(project))
+    wanted = measured(decls, registry)
+    bad += problems(decls, registry, measure(project, headers, wanted), OTHER_BASES)
     if bad:
         print("\n".join(bad))
         return 1
-    print("registrations: %d classes agree" % len(registered))
+    print("registrations: %d classes agree" % len(wanted))
     return 0
 
 

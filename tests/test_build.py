@@ -358,9 +358,15 @@ def test_unused(game, compile_module):
 @needs_compiler
 def test_class_sizes(game):
     (game.root / "include").mkdir(exist_ok=True)
-    (game.root / "include" / "sized.h").write_text("namespace app {\nclass cSized { char unk00[0x24]; };\n}\n")
+    (game.root / "include" / "sized.h").write_text(
+        "namespace app {\nclass cSized { char unk00[0x24]; };\n"
+        "struct Tag;\ntemplate <class T> class cOf { char unk00[0x18]; };\n}\n"
+    )
     project = Project(game.root)
-    assert registrations.measure(project, ["include/sized.h"], ["app::cSized"]) == {"app::cSized": 0x24}
+    # A template's argument is looked up from its namespace.
+    wanted = [("app::cSized", ["app"], "cSized"), ("app::cOf<Tag>", ["app"], "cOf<Tag>")]
+    sizes = registrations.measure(project, ["include/sized.h"], wanted)
+    assert sizes == {"app::cSized": 0x24, "app::cOf<Tag>": 0x18}
 
 
 WIDGET = """struct Widget {

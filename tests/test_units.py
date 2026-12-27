@@ -201,6 +201,37 @@ def test_registration_parent_and_completeness(tmp_path):
     assert "declared without MT_CLASS" in registration_problems(tmp_path, bare)[0]
 
 
+def test_registration_templates(tmp_path):
+    registry = dict(REGISTRY)
+    registry[("cFlags<System>", 1)] = [(8, ("cRoot", 0))]
+    registry[("cFlags< Way::Front >", 1)] = [(8, ("cRoot", 0))]
+    registry[("cFlags<System>::cNode", 1)] = [(4, ("cRoot", 0))]  # a member, not an instantiation
+    declared = "class cRoot { MT_CLASS(cRoot) };\nnamespace mercs {\n"
+    declared += "template <class T> class cFlags : public cRoot { MT_CLASS(cFlags) };\n}\n"
+    (tmp_path / "a.h").write_text(declared)
+    decls, stray = registrations.declarations(["a.h"], tmp_path)
+    assert stray == []
+    assert registrations.measured(decls, registry) == [
+        ("cRoot", [], "cRoot"),
+        ("mercs::cFlags< Way::Front >", ["mercs"], "cFlags< Way::Front >"),
+        ("mercs::cFlags<System>", ["mercs"], "cFlags<System>"),
+    ]
+    assert registrations.size_of(0, ["mercs"], "cFlags<System>").startswith("namespace mercs {\n")
+
+    def found(**sizes):
+        all_sizes = {"cRoot": 4, "mercs::cFlags< Way::Front >": 8, "mercs::cFlags<System>": 8}
+        all_sizes.update({"mercs::cFlags<System>": sizes.get("system", 8)})
+        return registrations.problems(decls, registry, all_sizes, {})
+
+    assert [line for line in found() if "cFlags" in line] == []
+    wrong = [line for line in found(system=12) if "cFlags" in line]
+    assert len(wrong) == 1 and "mercs::cFlags<System> has size 0xc; registered 0x8" in wrong[0]
+
+    # A template that no registration names is as wrong as such a class.
+    bare = {key: rows for key, rows in registry.items() if not key[0].startswith("cFlags")}
+    assert any("cFlags has no registration" in line for line in registrations.problems(decls, bare, {"cRoot": 4}, {}))
+
+
 def test_registration_other_base(tmp_path):
     moved = DECLARED.replace("class cChild : public cOuter {", "class cChild : public cRoot {")
     moved = moved.replace("cLink : public cNode", "cLink : public cOuter::cNode")
