@@ -10,6 +10,7 @@ import duplicate_types
 import game_data
 import layout
 import matched_kept
+import progress
 import pytest
 import registrations
 import symbol_names
@@ -19,7 +20,6 @@ import words_off
 from layout import R_ARM_ABS32
 from project import BuildError
 
-import progress
 import symbols
 
 BX_LR = 0xE12FFF1E
