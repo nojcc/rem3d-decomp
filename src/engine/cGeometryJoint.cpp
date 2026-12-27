@@ -438,6 +438,74 @@ cCollisionNode::cCollisionNode(const MtDTI* geometryDTI) {
 }
 #endif
 
+// The array's members and the shapes' class check are compiled with other registers and one word less.
+#ifdef NON_MATCHING
+static inline bool isCollisionNode(const MtObject* object) {
+    return object->getDTI()->isKindOf(cCollisionNode::DTI);
+}
+
+// Takes the element at index out of array, deleting it if the array owns its elements.
+// The body of MtArray::FUN_0064dab0, which the image has inline here.
+static inline void removeAt(MtArray& array, s32 index) {
+    if (array.mAutoDelete && array.mpArray[index]) {
+        delete array.mpArray[index];
+    }
+    for (u32 i = index + 1; static_cast<s32>(i) < static_cast<s32>(array.mLength); i++) {
+        array.mpArray[i - 1] = array.mpArray[i];
+    }
+    array.mLength--;
+}
+
+static inline bool isOfClass(const MtObject* object, const MtDTI& type) {
+    return object->getDTI()->isKindOf(type);
+}
+
+void cCollisionNode::vf38(const cCollisionNode* source, bool keepDTI, bool copyShapes) {
+    bool other = !isCollisionNode(source);
+    if (other || source == this) {
+        return;
+    }
+    mbActive = source->mbActive;
+    if (!keepDTI) {
+        mpEditDTI = source->mpEditDTI;
+    }
+    u32 num = mGeometryArray.mLength;
+    u32 sourceNum = source->mGeometryArray.mLength;
+    if (num < sourceNum) {
+        u32 add = sourceNum - num;
+        for (u32 i = 0; i < add; i++) {
+            if (const_cast<cCollisionNode*>(source)->FUN_00131a04(i + num) != 0) {
+                MtObject* added = mpEditDTI->newInstance();
+                mGeometryArray.push(added);
+            }
+        }
+    } else {
+        u32 extra = num - sourceNum;
+        for (u32 i = 0; i < extra; i++) {
+            removeAt(mGeometryArray, mGeometryArray.mLength - 1);
+        }
+    }
+    if (copyShapes) {
+        for (u32 i = 0; i < sourceNum; i++) {
+            cGeometry* from = const_cast<cCollisionNode*>(source)->FUN_00131a04(i);
+            cGeometry* to = FUN_00131a04(i);
+            if (from) {
+                if (!to || !isOfClass(from, *mpEditDTI)) {
+                    if (to) {
+                        delete to;
+                    }
+                    to = static_cast<cGeometry*>(mpEditDTI->newInstance());
+                }
+                to->vf2C(from);
+            }
+        }
+    }
+    mBoundingAABB = source->mBoundingAABB;
+    unk48 = source->unk48;
+    unk4C = source->unk4C;
+}
+#endif
+
 cCollisionNode::~cCollisionNode() {
     vf5C();
 }

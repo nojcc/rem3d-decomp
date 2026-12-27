@@ -33,7 +33,8 @@ class cCollisionNode : public cObjectBase {
     virtual ~cCollisionNode();
     virtual void vf20();
     virtual void vf10(MtPropertyList* list);
-    virtual void vf38(const cCollisionNode* source, bool unk1, bool unk2); // Probably copies source
+    // Copies source: the class of its shapes unless keepDTI, and its shapes too if asked for.
+    virtual void vf38(const cCollisionNode* source, bool keepDTI, bool copyShapes);
     virtual void vf3C() {
     }
     virtual void vf40() {
@@ -68,7 +69,7 @@ class cCollisionNode : public cObjectBase {
     Unk00241360 mGeometryArray;
     MtAABB mBoundingAABB;
     u32 unk48;
-    u32 unk4C;
+    u8 unk4C;
 };
 
 // Shapes that follow joints, with an ID for each.
