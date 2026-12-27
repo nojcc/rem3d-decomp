@@ -202,6 +202,19 @@ void sScene::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mpTestTexture", "resource", &mpTestTexture, 0, 0));
 }
 
+#ifdef NON_MATCHING
+// 11 words against the original's 31: that also reads settings of the main and the graphics system and every word of
+// the used bits and does nothing with what it reads; reads of that kind are dropped here.
+void sScene::vf28() {
+    if (unk528 == 0) {
+        void* buffer = unk120[0];
+        unk530 = 0x600;
+        unk528 = reinterpret_cast<u32>(buffer);
+        memset(unk124, 0, sizeof(unk124));
+    }
+}
+#endif
+
 void sScene::vf2C() {
     if (unk528) {
         unk52C = unk528;
