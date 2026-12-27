@@ -5,7 +5,7 @@ namespace app {
 
 MT_NEW_INSTANCE(rTPSCamera::cElement)
 
-bool rTPSCamera::cElement::vf18(Unk001ddd30& reader) {
+bool rTPSCamera::cElement::vf18(Unk001de250& reader) {
     if (!cInterp::vf18(reader) || reader.FUN_001ddd30(&mTransPos, sizeof(mTransPos)) != sizeof(mTransPos) ||
         reader.FUN_001ddd30(&mRotatePos, sizeof(mRotatePos)) != sizeof(mRotatePos) ||
         reader.FUN_001ddd30(&mFront, sizeof(mFront)) != sizeof(mFront) ||

@@ -1,7 +1,6 @@
 #include "game/rSkillParam.h"
 
 #include "engine/MtStream.h"
-#include "engine/Unk001ddd30.h"
 #include "engine/Unk001de250.h"
 
 namespace mercs {
@@ -62,8 +61,7 @@ bool rSkillParam::vf2C(MtStream& stream) {
             cSkillEffect::Value& value = static_cast<cSkillEffect*>(effect.mpArray[j])->mValue;
             value.unk00 = reader.FUN_001de0f8();
             value.unk02 = reader.FUN_001de0f8();
-            // The same reader as Unk001ddd30, under the name its other users gave it.
-            reinterpret_cast<Unk001ddd30&>(reader).FUN_001ddd30(value.unk04, sizeof(value.unk04));
+            reader.FUN_001ddd30(value.unk04, sizeof(value.unk04));
         }
         mParam.push(param);
     }

@@ -290,7 +290,7 @@ address,name,unit
 004310bc,_ZN3app10cPcsCamera4vf1CEv,src/demo/cPcsCamera
 004310e8,_ZN3app10cPcsCameraC1EPNS_13uCameraManageE,src/demo/cPcsCamera
 00431184,_ZN3app10cPcsCameraD0Ev,src/demo/cPcsCamera
-0043350c,_ZN3app10rTPSCamera8cElement4vf18ER11Unk001ddd30,src/demo/rTPSCamera
+0043350c,_ZN3app10rTPSCamera8cElement4vf18ER11Unk001de250,src/demo/rTPSCamera
 00433614,_ZN3app10rTPSCamera8cElement3DtiD1Ev,src/demo/rTPSCamera
 00435124,_ZN3app11cCameraBase4vf50EP8MtMatrix,src/demo/cCameraBase
 00435150,_ZN3app11cCameraBase4vf3CEi,src/demo/cCameraBase
@@ -317,7 +317,7 @@ address,name,unit
 00437488,_ZN3app11cFreeCamera4vf1CEv,src/demo/cFreeCamera
 00437498,_ZN3app11cFreeCameraC1EPNS_13uCameraManageE,src/demo/cFreeCamera
 004374fc,_ZN3app11cFreeCameraD0Ev,src/demo/cFreeCamera
-00438ae8,_ZN3app11rCameraBase7cInterp4vf18ER11Unk001ddd30,src/demo/rCameraBase
+00438ae8,_ZN3app11rCameraBase7cInterp4vf18ER11Unk001de250,src/demo/rCameraBase
 00438b78,_ZN3app11rCameraBase7cInterp3DtiD1Ev,src/demo/rCameraBase
 00438b7c,_ZN3app11rCameraBase7cInterpC1Ev,src/demo/rCameraBase
 00438be4,_ZN3app11rCameraBase7cInterpD0Ev,src/demo/rCameraBase
@@ -589,7 +589,7 @@ address,name,unit
 005b1354,_ZN5mercs10cPcsCamera4vf1CEv,src/game/cPcsCamera
 005b1380,_ZN5mercs10cPcsCameraC1EPNS_13uCameraManageE,src/game/cPcsCamera
 005b141c,_ZN5mercs10cPcsCameraD0Ev,src/game/cPcsCamera
-005b3794,_ZN5mercs10rTPSCamera8cElement4vf18ER11Unk001ddd30,src/game/rTPSCamera
+005b3794,_ZN5mercs10rTPSCamera8cElement4vf18ER11Unk001de250,src/game/rTPSCamera
 005b389c,_ZN5mercs10rTPSCamera8cElement3DtiD1Ev,src/game/rTPSCamera
 005b53c0,_ZN5mercs11cCameraBase4vf50EP8MtMatrix,src/game/cCameraBase
 005b53ec,_ZN5mercs11cCameraBase4vf4CEP8MtMatrix,src/game/cCameraBase
@@ -617,7 +617,7 @@ address,name,unit
 005b7740,_ZN5mercs11cFreeCamera4vf1CEv,src/game/cFreeCamera
 005b7750,_ZN5mercs11cFreeCameraC1EPNS_13uCameraManageE,src/game/cFreeCamera
 005b77b4,_ZN5mercs11cFreeCameraD0Ev,src/game/cFreeCamera
-005b95f0,_ZN5mercs11rCameraBase7cInterp4vf18ER11Unk001ddd30,src/game/rCameraBase
+005b95f0,_ZN5mercs11rCameraBase7cInterp4vf18ER11Unk001de250,src/game/rCameraBase
 005b9680,_ZN5mercs11rCameraBase7cInterp3DtiD1Ev,src/game/rCameraBase
 005b9684,_ZN5mercs11rCameraBase7cInterpC1Ev,src/game/rCameraBase
 005b96ec,_ZN5mercs11rCameraBase7cInterpD0Ev,src/game/rCameraBase

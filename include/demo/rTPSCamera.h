@@ -18,7 +18,7 @@ class rTPSCamera : public rCameraBase {
               mFovDip(0.0f), mPitchMax(0.0f), mDistanceDip(0.0f) {
         }
         virtual void vf10(MtPropertyList* list);
-        virtual bool vf18(Unk001ddd30& reader);
+        virtual bool vf18(Unk001de250& reader);
 
         MtVector3 mRotatePos;
         MtVector3 mTransPos;

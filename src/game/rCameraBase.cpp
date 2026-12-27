@@ -27,7 +27,7 @@ void rCameraBase::cInterp::vf10(MtPropertyList* list) {
 }
 #endif
 
-bool rCameraBase::cInterp::vf18(Unk001ddd30& reader) {
+bool rCameraBase::cInterp::vf18(Unk001de250& reader) {
     mLagInterpGamma = reader.vf20();
     mLagMainGamma = reader.vf20();
     mLagWaitEpsilon = reader.vf20();

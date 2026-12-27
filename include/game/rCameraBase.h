@@ -2,7 +2,7 @@
 #define GAME_R_CAMERA_BASE_H
 
 #include "engine/MtHermiteCurve.h"
-#include "engine/Unk001ddd30.h"
+#include "engine/Unk001de250.h"
 #include "engine/cResource.h"
 
 namespace mercs {
@@ -17,7 +17,7 @@ class rCameraBase : public cResource {
         cInterp();
         virtual ~cInterp();
         virtual void vf10(MtPropertyList* list);
-        virtual bool vf18(Unk001ddd30& reader); // loads the members
+        virtual bool vf18(Unk001de250& reader); // loads the members
 
         f32 mLagInterpGamma;
         f32 mLagMainGamma;
