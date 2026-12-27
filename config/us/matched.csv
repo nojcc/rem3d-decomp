@@ -745,6 +745,11 @@ address,name,unit
 005ef45c,_ZN5mercs16rCollisionAdjust13CollisionListD0Ev,src/game/rCollisionAdjust
 005ef484,_ZN5mercs16rCollisionAdjust4vf10EP14MtPropertyList,src/game/rCollisionAdjust
 005efcb4,_ZN5mercs16rCollisionAdjust3DtiD1Ev,src/game/rCollisionAdjust
+005fda74,_ZN5nDraw6Buffer4vf10EP14MtPropertyList,src/engine/nDrawBuffer
+005fdbd4,_ZN5nDraw6Buffer3DtiD1Ev,src/engine/nDrawBuffer
+005fdbd8,_ZN5nDraw6BufferC1Ejj,src/engine/nDrawBuffer
+005fdc0c,_ZN5nDraw6BufferD0Ev,src/engine/nDrawBuffer
+005fdc34,_ZN5nDraw6BufferD1Ev,src/engine/nDrawBuffer
 00602180,_ZN5nDraw8Resource4vf10EP14MtPropertyList,src/engine/nDrawResource
 006023e8,_ZN5nDraw8Resource3DtiD1Ev,src/engine/nDrawResource
 006023ec,_ZN5nDraw8Resource12FUN_006023ecEv,src/engine/nDrawResource
@@ -753,6 +758,8 @@ address,name,unit
 00602554,_ZN5nDraw8Resource12FUN_00602554Ej,src/engine/nDrawResource
 00602558,_ZN5nDraw8ResourceC1Ev,src/engine/nDrawResource
 00602580,_ZN5nDraw8ResourceD0Ev,src/engine/nDrawResource
+006025a8,_ZN5nDraw9DMABuffer3DtiD1Ev,src/engine/nDrawBuffer
+00602648,_ZN5nDraw9DMABufferD0Ev,src/engine/nDrawBuffer
 006026d8,_ZN5nPrim10PrimVertex4vf10EP14MtPropertyList,src/engine/nPrimPrimVertex
 00602a80,_ZN5nPrim10PrimVertex3DtiD1Ev,src/engine/nPrimPrimVertex
 00602a84,_ZN5nPrim10PrimVertexD0Ev,src/engine/nPrimPrimVertex
@@ -1293,8 +1300,14 @@ address,name,unit
 00715ad8,_ZNK5mercs16rCollisionAdjust13CollisionList6getDTIEv,src/game/rCollisionAdjust
 00715ae4,_ZNK5mercs16rCollisionAdjust13CollisionList12FUN_00715ae4Ej,src/game/rCollisionAdjust
 00715b14,_ZNK5mercs16rCollisionAdjust13CollisionList12FUN_00715b14Ev,src/game/rCollisionAdjust
+007168a0,_ZNK5nDraw6Buffer12getUsageTypeEv,src/engine/nDrawBuffer
+007168a8,_ZNK5nDraw6Buffer14getAllocTargetEv,src/engine/nDrawBuffer
+007168b0,_ZNK5nDraw6Buffer3Dti11newInstanceEv,src/engine/nDrawBuffer
+00716910,_ZNK5nDraw6Buffer6getDTIEv,src/engine/nDrawBuffer
 00716de4,_ZNK5nDraw8Resource3Dti11newInstanceEv,src/engine/nDrawResource
 00716dec,_ZNK5nDraw8Resource6getDTIEv,src/engine/nDrawResource
+00716df8,_ZNK5nDraw9DMABuffer3Dti11newInstanceEv,src/engine/nDrawBuffer
+00716ecc,_ZNK5nDraw9DMABuffer6getDTIEv,src/engine/nDrawBuffer
 00716ed8,_ZNK5nPrim10PrimVertex3Dti11newInstanceEv,src/engine/nPrimPrimVertex
 00716fb0,_ZNK5nPrim10PrimVertex6getDTIEv,src/engine/nPrimPrimVertex
 007170f0,_ZNK5nZone13ShapeInfoAABB4vf34Ev,src/engine/nZoneShapeInfo
@@ -1408,6 +1421,7 @@ address,name,unit
 0074b870,__sti___15_cFreeCamera_cpp,src/game/cFreeCamera
 0074b8e0,__sti___15_cFreeCamera_cpp,src/demo/cFreeCamera
 0074c35c,__sti___15_cRemoteCall_cpp,src/engine/cRemoteCall
+0074c518,__sti___15_nDrawBuffer_cpp,src/engine/nDrawBuffer
 0074cf1c,__sti___15_rEnemyParam_cpp,src/game/rEnemyParam
 0074cff0,__sti___15_rEnemyParam_cpp,src/demo/rEnemyParam
 0074d19c,__sti___15_rSkillParam_cpp,src/game/rSkillParam

@@ -1,15 +1,9 @@
 #ifndef ENGINE_N_DRAW_TEXTURE_H
 #define ENGINE_N_DRAW_TEXTURE_H
 
-#include "engine/nDrawResource.h"
+#include "engine/nDrawBuffer.h"
 
 namespace nDraw {
-
-class Buffer : public Resource {
-    MT_CLASS(Buffer)
-
-    u8 unk10[0xc];
-};
 
 // Only what is used is declared.
 class Texture : public Buffer {

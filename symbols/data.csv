@@ -104,6 +104,7 @@ vaddr,name,unit
 0084a3a0,.constdata,src/demo/rCollisionAdjust
 0084a5f0,.constdata,src/demo/rEffectParamList
 0084b324,.constdata,src/engine/cPrimTagList
+0084b354,.constdata,src/engine/nDrawBuffer
 0084b390,.constdata,src/engine/Member
 0084ba0c,crc_table,src/zlib/1.2.1/crc32
 0084db08,extra_lbits,src/zlib/1.2.1/trees
@@ -330,8 +331,12 @@ vaddr,name,unit
 00899278,_ZTVN5mercs16rCollisionAdjust13CollisionList3DtiE,
 0089928c,_ZTVN5mercs16rCollisionAdjust13CollisionListE,
 008992ac,_ZTVN5mercs16rCollisionAdjust3DtiE,
+0089a0bc,_ZTVN5nDraw6Buffer3DtiE,
+0089a0d0,_ZTVN5nDraw6BufferE,
 0089a1a0,_ZTVN5nDraw8Resource3DtiE,
 0089a1b4,_ZTVN5nDraw8ResourceE,
+0089a1d4,_ZTVN5nDraw9DMABuffer3DtiE,
+0089a1e8,_ZTVN5nDraw9DMABufferE,
 0089a224,_ZTVN5nPrim10PrimVertexE,
 0089a2f0,_ZTVN5nZone13ShapeInfoAABBE,
 0089a3b8,_ZTVN5nZone13ShapeInfoBaseE,
@@ -522,6 +527,7 @@ vaddr,name,unit
 00915b58,_ZN4nHID11CameraParam3DTIE,
 00915ba0,_ZN4nHID17StereoCameraParam3DTIE,
 00916130,_ZN15MtCollisionUtil6MtList3DTIE,
+00916178,DAT_00916178,
 00916584,_ZN11MtNetObject3DTIE,
 009165a8,_ZN20MtPerformanceCounter3DTIE,
 009165cc,_ZN13MtPerformance3DTIE,
@@ -563,6 +569,8 @@ vaddr,name,unit
 0091f6a4,_ZN3app11sGameConfig3DTIE,
 0091f6c8,_ZN3app11sGameConfig8cControl3DTIE,
 00923500,_ZN12cPrimTagList3DTIE,
+0092356c,_ZN5nDraw6Buffer3DTIE,
+00923590,_ZN5nDraw9DMABuffer3DTIE,
 009235b4,_ZN8nNetwork6Member3DTIE,
 0092371c,_ZN10rGrassWind3DTIE,
 00923740,_ZN10rGrassWind9cParamSet3DTIE,

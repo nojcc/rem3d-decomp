@@ -851,6 +851,11 @@ vaddr,name,mangled
 005efcb4,mercs::rCollisionAdjust::Dti::~Dti,_ZN5mercs16rCollisionAdjust3DtiD1Ev
 005f22e0,mercs::Unk005f22e0::Unk005f22e0,_ZN5mercs11Unk005f22e0C1Ev
 005f2308,mercs::Unk005f22e0::~Unk005f22e0,_ZN5mercs11Unk005f22e0D1Ev
+005fda74,nDraw::Buffer::vf10,_ZN5nDraw6Buffer4vf10EP14MtPropertyList
+005fdbd4,nDraw::Buffer::Dti::~Dti,_ZN5nDraw6Buffer3DtiD1Ev
+005fdbd8,nDraw::Buffer::Buffer,_ZN5nDraw6BufferC1Ejj
+005fdc0c,nDraw::Buffer::~Buffer,_ZN5nDraw6BufferD0Ev
+005fdc34,nDraw::Buffer::~Buffer,_ZN5nDraw6BufferD1Ev
 00600a2c,nDraw::Texture::Texture,_ZN5nDraw7TextureC1EjjjjjjjjjPKv
 00600f1c,nDraw::Texture::operator new,_ZN5nDraw7TexturenwEjj
 00602180,nDraw::Resource::vf10,_ZN5nDraw8Resource4vf10EP14MtPropertyList
@@ -861,6 +866,8 @@ vaddr,name,mangled
 00602554,nDraw::Resource::FUN_00602554,_ZN5nDraw8Resource12FUN_00602554Ej
 00602558,nDraw::Resource::Resource,_ZN5nDraw8ResourceC1Ev
 00602580,nDraw::Resource::~Resource,_ZN5nDraw8ResourceD0Ev
+006025a8,nDraw::DMABuffer::Dti::~Dti,_ZN5nDraw9DMABuffer3DtiD1Ev
+00602648,nDraw::DMABuffer::~DMABuffer,_ZN5nDraw9DMABufferD0Ev
 006026d8,nPrim::PrimVertex::vf10,_ZN5nPrim10PrimVertex4vf10EP14MtPropertyList
 00602a80,nPrim::PrimVertex::Dti::~Dti,_ZN5nPrim10PrimVertex3DtiD1Ev
 00602a84,nPrim::PrimVertex::~PrimVertex,_ZN5nPrim10PrimVertexD0Ev
@@ -1405,8 +1412,14 @@ vaddr,name,mangled
 00715944,mercs::rEventCollision::CollisionList::getDTI,_ZNK5mercs15rEventCollision13CollisionList6getDTIEv
 00715a98,mercs::rCollisionAdjust::CollisionList::Dti::newInstance,_ZNK5mercs16rCollisionAdjust13CollisionList3Dti11newInstanceEv
 00715ad8,mercs::rCollisionAdjust::CollisionList::getDTI,_ZNK5mercs16rCollisionAdjust13CollisionList6getDTIEv
+007168a0,nDraw::Buffer::getUsageType,_ZNK5nDraw6Buffer12getUsageTypeEv
+007168a8,nDraw::Buffer::getAllocTarget,_ZNK5nDraw6Buffer14getAllocTargetEv
+007168b0,nDraw::Buffer::Dti::newInstance,_ZNK5nDraw6Buffer3Dti11newInstanceEv
+00716910,nDraw::Buffer::getDTI,_ZNK5nDraw6Buffer6getDTIEv
 00716de4,nDraw::Resource::Dti::newInstance,_ZNK5nDraw8Resource3Dti11newInstanceEv
 00716dec,nDraw::Resource::getDTI,_ZNK5nDraw8Resource6getDTIEv
+00716df8,nDraw::DMABuffer::Dti::newInstance,_ZNK5nDraw9DMABuffer3Dti11newInstanceEv
+00716ecc,nDraw::DMABuffer::getDTI,_ZNK5nDraw9DMABuffer6getDTIEv
 00716ed8,nPrim::PrimVertex::Dti::newInstance,_ZNK5nPrim10PrimVertex3Dti11newInstanceEv
 00716fb0,nPrim::PrimVertex::getDTI,_ZNK5nPrim10PrimVertex6getDTIEv
 007170f0,nZone::ShapeInfoAABB::vf34,_ZNK5nZone13ShapeInfoAABB4vf34Ev
@@ -1523,6 +1536,7 @@ vaddr,name,mangled
 00737d48,__sti___10_rModel_cpp,__sti___10_rModel_cpp
 00738b74,__sti___8_uFog_cpp,__sti___8_uFog_cpp
 0073e30c,__sti___12_MtObject_cpp,__sti___12_MtObject_cpp
+0074c518,__sti___15_nDrawBuffer_cpp,__sti___15_nDrawBuffer_cpp
 0075e5e0,__sti___17_nDrawResource_cpp,__sti___17_nDrawResource_cpp
 00790880,_tr_align,
 00790b60,_tr_flush_block,
