@@ -25,6 +25,7 @@ vaddr,name,unit
 00812c3c,.constdata,src/game/cFreeCamera
 00813694,_ZTVN5mercs10uCnsRotateE,
 00814b2c,.constdata,src/game/rEnemyParam
+00814b7c,.constdata,src/game/rLodParam
 00814cac,.constdata,src/game/rItemParam
 00815c9c,.constdata,src/game/rEventCollision
 00815de4,.constdata,src/game/rCollisionAdjust
@@ -53,6 +54,7 @@ vaddr,name,unit
 0084e4ec,extra_blbits,src/zlib/1.2.1/trees
 0084e538,z_errmsg,
 0084eec0,.constdata,src/demo/cFreeCamera
+0084f168,.constdata,src/demo/rLodParam
 0084f1dc,.constdata,src/demo/rItemParam
 0084fc60,.constdata,src/demo/cKillCount
 008523e4,.constdata,src/demo/cCameraControlInfo
@@ -106,6 +108,7 @@ vaddr,name,unit
 0086d5a8,_ZTVN3app12cNeckControlE,
 0087015c,_ZTVN3app20cZombieBaseStateTestE,
 00870c18,_ZTVN3app25cZombieBaseStateDeadHeadBE,
+00874f4c,_ZTVN3app9rLodParam6cParamE,
 00875d58,_ZTVN3app12rAttackParam11AttackParam3DtiE,
 00875d6c,_ZTVN3app12rAttackParam11AttackParamE,
 00875e60,_ZTVN3app10cPcsCamera15cPcsCameraParam3DtiE,
@@ -140,6 +143,7 @@ vaddr,name,unit
 00882e68,_ZTVN5mercs12cNeckControl3DtiE,
 00882e7c,_ZTVN5mercs12cNeckControlE,
 00894a0c,_ZTVN5mercs29cMajiniStateWindowClimbOver2FE,
+00895658,_ZTVN5mercs9rLodParam6cParamE,
 008966d0,_ZTVN5mercs12rAttackParam11AttackParam3DtiE,
 008966e4,_ZTVN5mercs12rAttackParam11AttackParamE,
 008967d8,_ZTVN5mercs10cPcsCamera15cPcsCameraParam3DtiE,
@@ -197,6 +201,8 @@ vaddr,name,unit
 008d9468,_ZN5mercs20cMerceBuiKichwaState3DTIE,
 008d95ac,_ZN5mercs28cMerceBuiKichwaStateAtkCatch3DTIE,
 008db0c8,_ZN5mercs11rEnemyParam6cParam3DTIE,
+008db0ec,_ZN5mercs9rLodParam3DTIE,
+008db110,_ZN5mercs9rLodParam6cParam3DTIE,
 008db268,_ZN5mercs10rItemParam9ItemParam3DTIE,
 008dcca8,_ZN5mercs29cMajiniStateWindowClimbOver2F3DTIE,
 008ddfdc,_ZN5mercs15cEventCollision3DTIE,
@@ -267,6 +273,8 @@ vaddr,name,unit
 0092675c,_ZN3app11cFreeCamera3DTIE,
 0092689c,_ZN3app10cPcsCamera15cPcsCameraParam3DTIE,
 009268c0,_ZN3app12cScopeCamera3DTIE,
+00926a4c,_ZN3app9rLodParam3DTIE,
+00926a70,_ZN3app9rLodParam6cParam3DTIE,
 00926b58,_ZN3app10rItemParam9ItemParam3DTIE,
 0092846c,_ZN3app10cKillCount6cCount3DTIE,
 00928490,_ZN3app10cKillCount6cDeath3DTIE,

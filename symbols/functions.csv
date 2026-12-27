@@ -202,6 +202,9 @@ vaddr,name,mangled
 003efb98,app::cNeckControl::~cNeckControl,_ZN3app12cNeckControlD0Ev
 003efc08,app::cNeckControl::~cNeckControl,_ZN3app12cNeckControlD1Ev
 003f3a98,app::cZombieBaseStateBase::cZombieBaseStateBase,_ZN3app20cZombieBaseStateBaseC1Ehj
+0042a5a0,app::rLodParam::vf10,_ZN3app9rLodParam4vf10EP14MtPropertyList
+0042a810,app::rLodParam::cParam::vf10,_ZN3app9rLodParam6cParam4vf10EP14MtPropertyList
+0042aa90,app::rLodParam::cParam::~cParam,_ZN3app9rLodParam6cParamD0Ev
 0042d264,app::rAttackParam::AttackParam::vf10,_ZN3app12rAttackParam11AttackParam4vf10EP14MtPropertyList
 0042d7e8,app::rAttackParam::AttackParam::AttackParam,_ZN3app12rAttackParam11AttackParamC1Ev
 0042d85c,app::rAttackParam::AttackParam::~AttackParam,_ZN3app12rAttackParam11AttackParamD0Ev
@@ -385,6 +388,9 @@ vaddr,name,mangled
 00501980,mercs::cNeckControl::~cNeckControl,_ZN5mercs12cNeckControlD1Ev
 0050c954,mercs::cMajiniStateBase::cMajiniStateBase,_ZN5mercs16cMajiniStateBaseC1Ehj
 0054d580,mercs::cMerceBuiKichwaStateAtkCatch::~cMerceBuiKichwaStateAtkCatch,_ZN5mercs28cMerceBuiKichwaStateAtkCatchD0Ev
+005a775c,mercs::rLodParam::vf10,_ZN5mercs9rLodParam4vf10EP14MtPropertyList
+005a79cc,mercs::rLodParam::cParam::vf10,_ZN5mercs9rLodParam6cParam4vf10EP14MtPropertyList
+005a7c4c,mercs::rLodParam::cParam::~cParam,_ZN5mercs9rLodParam6cParamD0Ev
 005ad5b0,mercs::rAttackParam::AttackParam::vf10,_ZN5mercs12rAttackParam11AttackParam4vf10EP14MtPropertyList
 005adb34,mercs::rAttackParam::AttackParam::AttackParam,_ZN5mercs12rAttackParam11AttackParamC1Ev
 005adba8,mercs::rAttackParam::AttackParam::~AttackParam,_ZN5mercs12rAttackParam11AttackParamD0Ev
@@ -646,6 +652,8 @@ vaddr,name,mangled
 006e4248,app::cNeckControl::getDTI,_ZNK3app12cNeckControl6getDTIEv
 006e6130,app::cZombieBaseStateTest::Dti::newInstance,_ZNK3app20cZombieBaseStateTest3Dti11newInstanceEv
 006e6b24,app::cZombieBaseStateDeadHeadB::Dti::newInstance,_ZNK3app25cZombieBaseStateDeadHeadB3Dti11newInstanceEv
+006eb2fc,app::rLodParam::cParam::Dti::newInstance,_ZNK3app9rLodParam6cParam3Dti11newInstanceEv
+006eb350,app::rLodParam::cParam::getDTI,_ZNK3app9rLodParam6cParam6getDTIEv
 006ebb70,app::rAttackParam::AttackParam::Dti::newInstance,_ZNK3app12rAttackParam11AttackParam3Dti11newInstanceEv
 006ebc18,app::rAttackParam::AttackParam::getDTI,_ZNK3app12rAttackParam11AttackParam6getDTIEv
 006ebd58,app::cPcsCamera::cPcsCameraParam::Dti::newInstance,_ZNK3app10cPcsCamera15cPcsCameraParam3Dti11newInstanceEv
@@ -729,6 +737,8 @@ vaddr,name,mangled
 006fda3c,mercs::cNeckControl::getDTI,_ZNK5mercs12cNeckControl6getDTIEv
 0070a604,mercs::uCnsRotate::Dti::newInstance,_ZNK5mercs10uCnsRotate3Dti11newInstanceEv
 0070fdbc,mercs::cMajiniStateWindowClimbOver2F::Dti::newInstance,_ZNK5mercs29cMajiniStateWindowClimbOver2F3Dti11newInstanceEv
+007109e0,mercs::rLodParam::cParam::Dti::newInstance,_ZNK5mercs9rLodParam6cParam3Dti11newInstanceEv
+00710a34,mercs::rLodParam::cParam::getDTI,_ZNK5mercs9rLodParam6cParam6getDTIEv
 0071189c,mercs::rAttackParam::AttackParam::Dti::newInstance,_ZNK5mercs12rAttackParam11AttackParam3Dti11newInstanceEv
 00711944,mercs::rAttackParam::AttackParam::getDTI,_ZNK5mercs12rAttackParam11AttackParam6getDTIEv
 00711a84,mercs::cPcsCamera::cPcsCameraParam::Dti::newInstance,_ZNK5mercs10cPcsCamera15cPcsCameraParam3Dti11newInstanceEv
