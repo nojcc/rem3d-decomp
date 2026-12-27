@@ -88,6 +88,12 @@ def classes(args):
     return run(sys.executable, "tools/checks/registrations.py")
 
 
+def link_order(args):
+    if not have_game():
+        return "skipped (no orig/us/code.bin)"
+    return run(sys.executable, "tools/checks/link_order.py")
+
+
 def tests(args):
     return run(sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests")
 
@@ -125,6 +131,7 @@ CHECKS = {
     "tests": tests,
     "build": build,
     "classes": classes,
+    "link-order": link_order,
 }
 
 

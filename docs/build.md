@@ -30,6 +30,10 @@ To use another compiler or other flags, edit `default` in `libraries.json`, or g
 The rows of the two tables in `symbols/` and of `matched.csv` are sorted by address, and nothing is in them twice.
 git merges these files line by line (`.gitattributes`), so branches that add rows do not conflict.
 
+A real name must also fit the order in which the linker put the functions ([Link order](executable.md#link-order)):
+`tools/checks/link_order.py` reports two names that cannot both be right. A name it rejects is a wrong one, so the
+function goes back to `FUN_<address>`. The script says what it cannot judge.
+
 A function goes to the address of its name: its symbol (the mangled name for C++) in `symbols/functions.csv`, or
 `FUN_<address>`, also as a C++ function or member. Data is found the same way, with `DAT_<address>` and
 `symbols/data.csv`. A file's `.data`, `.bss` or `.constdata` section is placed where its named objects say, and they
@@ -90,7 +94,7 @@ no range holds it.
 ## Checks
 
 ```bash
-python3 tools/check.py                # formatting, lint, duplicate declarations, tables, game data, tests, build, classes
+python3 tools/check.py                # formatting, lint, declarations, tables, game data, tests, build, classes, link order
 python3 tools/check.py --fix          # apply the formatters and sort the tables first
 python3 tools/progress.py             # matched code bytes
 python3 tools/check.py --only classes  # sizes and parents against the registrations
