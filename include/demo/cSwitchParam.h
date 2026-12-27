@@ -1,0 +1,39 @@
+#ifndef DEMO_C_SWITCH_PARAM_H
+#define DEMO_C_SWITCH_PARAM_H
+
+#include "engine/MtObject.h"
+#include "engine/MtString.h"
+
+namespace app {
+
+// 32 bytes. One set of a model's parts. Its functions are not written yet; the names of its members are ours.
+class cSwitchParam : public MtObject {
+    MT_CLASS(cSwitchParam)
+
+    // The parts the set turns on, one bit each, and its name. The names are ours.
+    struct Set {
+        void FUN_003f04cc() {
+            for (u32 i = 0; i < 4; i++) {
+                mBits[i] = 0;
+            }
+            mName = "";
+        }
+
+        u32 mBits[4];
+        MtString mName;
+    };
+
+    cSwitchParam() {
+        mSet.FUN_003f04cc();
+    }
+    virtual ~cSwitchParam();
+    virtual void vf10(MtPropertyList* list);
+
+    Set mSet;
+    MtString unk18;
+    bool unk1C; // set for the sets named Default and Sequence
+};
+
+} // namespace app
+
+#endif
