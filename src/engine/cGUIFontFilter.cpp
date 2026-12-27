@@ -176,3 +176,32 @@ cResource* cGUIFontFilterGradationOverlay::getTexture() {
 cResource* cGUIFontFilterTextureBlend::getTexture() {
     return mTexture.mp;
 }
+
+void cGUIFontFilterGradationOverlay::vf24(const Context& context, const DrawInfo& info, const Vertex& letter) {
+    if (mTexture.mp) {
+        Vertex* vertex = static_cast<Vertex*>(FUN_0048fb9c(context.mpBuffer, 1, sizeof(Vertex)));
+        if (vertex) {
+            *vertex = letter;
+        }
+    }
+}
+
+bool cGUIFontFilterGradationOverlay::vf2C() const {
+    return mTexture.mp == 0;
+}
+
+void cGUIFontFilterTextureBlend::vf24(const Context& context, const DrawInfo& info, const Vertex& letter) {
+    if (mTexture.mp) {
+        Vertex* vertex = static_cast<Vertex*>(FUN_0048fb9c(context.mpBuffer, 1, sizeof(Vertex)));
+        if (vertex) {
+            *vertex = letter;
+        }
+    }
+}
+
+bool cGUIFontFilterTextureBlend::vf2C() const {
+    return mTexture.mp == 0;
+}
+
+void cGUIFontFilterShading::vf24(const Context& context, const DrawInfo& info, const Vertex& letter) {
+}
