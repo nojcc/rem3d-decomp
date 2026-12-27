@@ -381,6 +381,7 @@ address,name,unit
 0044801c,_ZN3app11cGameRecord4vf10EP14MtPropertyList,src/demo/sRecord
 00448020,_ZN3app11cGameRecord3DtiD1Ev,src/demo/sRecord
 00448024,_ZN3app11cGameRecordD0Ev,src/demo/sRecord
+00448198,_ZN3app11cUserRecord3DtiD1Ev,src/demo/sRecord
 0044829c,_ZN3app12cStageRecord3DtiD1Ev,src/demo/sRecord
 00448a34,_ZN3app15cUnitVisibility12FUN_00448a34Ejb,src/demo/rScrollVisibility
 00448ab8,_ZN3app15cUnitVisibility4vf10EP14MtPropertyList,src/demo/rScrollVisibility
@@ -700,6 +701,7 @@ address,name,unit
 005c96f8,_ZN5mercs11cGameRecord4vf10EP14MtPropertyList,src/game/sRecord
 005c96fc,_ZN5mercs11cGameRecord3DtiD1Ev,src/game/sRecord
 005c9700,_ZN5mercs11cGameRecordD0Ev,src/game/sRecord
+005c9874,_ZN5mercs11cUserRecord3DtiD1Ev,src/game/sRecord
 005c9978,_ZN5mercs12cStageRecord3DtiD1Ev,src/game/sRecord
 005ca110,_ZN5mercs15cUnitVisibility12FUN_005ca110Ejb,src/game/rScrollVisibility
 005ca194,_ZN5mercs15cUnitVisibility4vf10EP14MtPropertyList,src/game/rScrollVisibility
@@ -1161,6 +1163,7 @@ address,name,unit
 006ed120,_ZNK3app10cKillCount12FUN_006ed120ERK5MtDTIj,src/demo/cKillCount
 006ed190,_ZNK3app11cGameRecord3Dti11newInstanceEv,src/demo/sRecord
 006ed1d0,_ZNK3app11cGameRecord6getDTIEv,src/demo/sRecord
+006ed1dc,_ZNK3app11cUserRecord3Dti11newInstanceEv,src/demo/sRecord
 006ed250,_ZNK3app12cStageRecord3Dti11newInstanceEv,src/demo/sRecord
 006ed4e4,_ZNK3app15cUnitVisibility12FUN_006ed4e4Ev,src/demo/rScrollVisibility
 006ed4f4,_ZNK3app15cUnitVisibility12FUN_006ed4f4Ev,src/demo/rScrollVisibility
@@ -1313,6 +1316,7 @@ address,name,unit
 00712fac,_ZNK5mercs10cKillCount12FUN_00712facERK5MtDTIj,src/game/cKillCount
 0071301c,_ZNK5mercs11cGameRecord3Dti11newInstanceEv,src/game/sRecord
 0071305c,_ZNK5mercs11cGameRecord6getDTIEv,src/game/sRecord
+00713068,_ZNK5mercs11cUserRecord3Dti11newInstanceEv,src/game/sRecord
 007130dc,_ZNK5mercs12cStageRecord3Dti11newInstanceEv,src/game/sRecord
 00713370,_ZNK5mercs15cUnitVisibility12FUN_00713370Ev,src/game/rScrollVisibility
 00713380,_ZNK5mercs15cUnitVisibility12FUN_00713380Ev,src/game/rScrollVisibility

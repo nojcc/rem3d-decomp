@@ -453,6 +453,8 @@ vaddr,name,mangled
 0044801c,app::cGameRecord::vf10,_ZN3app11cGameRecord4vf10EP14MtPropertyList
 00448020,app::cGameRecord::Dti::~Dti,_ZN3app11cGameRecord3DtiD1Ev
 00448024,app::cGameRecord::~cGameRecord,_ZN3app11cGameRecordD0Ev
+00448198,app::cUserRecord::Dti::~Dti,_ZN3app11cUserRecord3DtiD1Ev
+0044819c,app::cUserRecord::~cUserRecord,_ZN3app11cUserRecordD0Ev
 0044829c,app::cStageRecord::Dti::~Dti,_ZN3app12cStageRecord3DtiD1Ev
 004482a0,app::cStageRecord::~cStageRecord,_ZN3app12cStageRecordD0Ev
 00448ab8,app::cUnitVisibility::vf10,_ZN3app15cUnitVisibility4vf10EP14MtPropertyList
@@ -796,6 +798,8 @@ vaddr,name,mangled
 005c96f8,mercs::cGameRecord::vf10,_ZN5mercs11cGameRecord4vf10EP14MtPropertyList
 005c96fc,mercs::cGameRecord::Dti::~Dti,_ZN5mercs11cGameRecord3DtiD1Ev
 005c9700,mercs::cGameRecord::~cGameRecord,_ZN5mercs11cGameRecordD0Ev
+005c9874,mercs::cUserRecord::Dti::~Dti,_ZN5mercs11cUserRecord3DtiD1Ev
+005c9878,mercs::cUserRecord::~cUserRecord,_ZN5mercs11cUserRecordD0Ev
 005c9978,mercs::cStageRecord::Dti::~Dti,_ZN5mercs12cStageRecord3DtiD1Ev
 005c997c,mercs::cStageRecord::~cStageRecord,_ZN5mercs12cStageRecordD0Ev
 005ca194,mercs::cUnitVisibility::vf10,_ZN5mercs15cUnitVisibility4vf10EP14MtPropertyList
@@ -1317,6 +1321,8 @@ vaddr,name,mangled
 006ed120,app::cKillCount::FUN_006ed120,_ZNK3app10cKillCount12FUN_006ed120ERK5MtDTIj
 006ed190,app::cGameRecord::Dti::newInstance,_ZNK3app11cGameRecord3Dti11newInstanceEv
 006ed1d0,app::cGameRecord::getDTI,_ZNK3app11cGameRecord6getDTIEv
+006ed1dc,app::cUserRecord::Dti::newInstance,_ZNK3app11cUserRecord3Dti11newInstanceEv
+006ed244,app::cUserRecord::getDTI,_ZNK3app11cUserRecord6getDTIEv
 006ed250,app::cStageRecord::Dti::newInstance,_ZNK3app12cStageRecord3Dti11newInstanceEv
 006ed29c,app::cStageRecord::getDTI,_ZNK3app12cStageRecord6getDTIEv
 006ed564,app::cUnitVisibility::Dti::newInstance,_ZNK3app15cUnitVisibility3Dti11newInstanceEv
@@ -1454,6 +1460,8 @@ vaddr,name,mangled
 00712fac,mercs::cKillCount::FUN_00712fac,_ZNK5mercs10cKillCount12FUN_00712facERK5MtDTIj
 0071301c,mercs::cGameRecord::Dti::newInstance,_ZNK5mercs11cGameRecord3Dti11newInstanceEv
 0071305c,mercs::cGameRecord::getDTI,_ZNK5mercs11cGameRecord6getDTIEv
+00713068,mercs::cUserRecord::Dti::newInstance,_ZNK5mercs11cUserRecord3Dti11newInstanceEv
+007130d0,mercs::cUserRecord::getDTI,_ZNK5mercs11cUserRecord6getDTIEv
 007130dc,mercs::cStageRecord::Dti::newInstance,_ZNK5mercs12cStageRecord3Dti11newInstanceEv
 00713128,mercs::cStageRecord::getDTI,_ZNK5mercs12cStageRecord6getDTIEv
 007133f0,mercs::cUnitVisibility::Dti::newInstance,_ZNK5mercs15cUnitVisibility3Dti11newInstanceEv
