@@ -1,0 +1,52 @@
+#ifndef ENGINE_MT_STRING_H
+#define ENGINE_MT_STRING_H
+
+#include "engine/MtObject.h"
+#include <string.h>
+
+extern MtAllocator* DAT_008be710; // Probably the strings' allocator
+
+// Decrements a count atomically and returns it.
+s32 FUN_00804508(s32* count);
+
+// Probably a string shared between its copies. Its functions have no address: the names of the class, of its
+// members and of its functions are ours.
+class MtString {
+  public:
+    struct Data {
+        s32 mRefCount;
+        u32 mLength;
+        char mStr[1];
+    };
+
+    MtString() : mpData(0) {
+    }
+    ~MtString() {
+        release();
+    }
+
+    MtString& operator=(const char* str) {
+        release();
+        u32 length = strlen(str);
+        if (length == 0) {
+            mpData = 0;
+        } else {
+            mpData = static_cast<Data*>(DAT_008be710->alloc(length + 12, 16));
+            mpData->mRefCount = 1;
+            mpData->mLength = length;
+            strcpy(mpData->mStr, str);
+        }
+        return *this;
+    }
+
+    Data* mpData;
+
+  private:
+    void release() {
+        if (mpData && FUN_00804508(&mpData->mRefCount) == 0) {
+            DAT_008be710->free(mpData);
+        }
+    }
+};
+
+#endif

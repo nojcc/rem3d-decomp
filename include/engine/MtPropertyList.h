@@ -4,6 +4,7 @@
 #include "engine/MtEaseCurve.h"
 #include "engine/MtObject.h"
 #include "engine/MtQuaternion.h"
+#include "engine/MtString.h"
 #include "engine/MtVector.h"
 
 // One property of an object: either a member at mpData, or functions that read and write the value.
@@ -94,6 +95,10 @@ class MtProperty {
     MtProperty(MtObject* owner, const char* name, f32* data, u16 attr = 0, u32 count = 0)
         : mName(name), mType(TYPE_F32), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0), mSetCount(0),
           mIndex(0), mpNext(0), mpPrev(0) {
+    }
+    MtProperty(MtObject* owner, const char* name, MtString* data, u16 attr = 0, u32 count = 0)
+        : mName(name), mType(TYPE_STRING), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
+          mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
     }
     MtProperty(MtObject* owner, const char* name, MtVector3* data, u16 attr = 0, u32 count = 0)
         : mName(name), mType(TYPE_VECTOR3), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
