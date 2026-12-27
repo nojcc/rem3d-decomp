@@ -1062,6 +1062,20 @@ vaddr,name,mangled
 00697994,cResource::cResource,_ZN9cResourceC1Ev
 006979d8,cResource::~cResource,_ZN9cResourceD0Ev
 00697a00,cResource::~cResource,_ZN9cResourceD2Ev
+006ab0b0,uColorFog::setDensity,_ZN9uColorFog10setDensityEf
+006ab0c0,uColorFog::vf10,_ZN9uColorFog4vf10EP14MtPropertyList
+006ab4a4,uColorFog::FUN_006ab4a4,_ZN9uColorFog12FUN_006ab4a4ERK14MtHermiteCurve
+006ab4e0,uColorFog::setDistanceType,_ZN9uColorFog15setDistanceTypeEj
+006ab4f0,uColorFog::setExponentDensity,_ZN9uColorFog18setExponentDensityEf
+006ab500,uColorFog::Dti::~Dti,_ZN9uColorFog3DtiD1Ev
+006ab504,uColorFog::setEnd,_ZN9uColorFog6setEndEf
+006ab514,uColorFog::setColor,_ZN9uColorFog8setColorERK9MtVector3
+006ab540,uColorFog::setStart,_ZN9uColorFog8setStartEf
+006ab550,uColorFog::vf40,_ZN9uColorFog4vf40EP11Unk006ab550
+006ab59c,uColorFog::vf24,_ZN9uColorFog4vf24Ev
+006abc88,uColorFog::uColorFog,_ZN9uColorFogC1Ev
+006abe2c,uColorFog::~uColorFog,_ZN9uColorFogD0Ev
+006abea8,uColorFog::~uColorFog,_ZN9uColorFogD1Ev
 006b61f4,cGUIObject::isFixFrame,_ZNK10cGUIObject10isFixFrameEv
 006b6204,cGUIObject::getPriority,_ZNK10cGUIObject11getPriorityEv
 006b620c,cGUIObject::getLoopStartFrame,_ZNK10cGUIObject17getLoopStartFrameEv
@@ -1474,6 +1488,15 @@ vaddr,name,mangled
 0071f5c0,cGUIObj2D::FUN_0071f5c0,_ZNK9cGUIObj2D12FUN_0071f5c0EPfPKf
 0071f914,cGUIObj2D::Dti::newInstance,_ZNK9cGUIObj2D3Dti11newInstanceEv
 0071f91c,cGUIObj2D::getDTI,_ZNK9cGUIObj2D6getDTIEv
+007206f0,uColorFog::getDensity,_ZNK9uColorFog10getDensityEv
+007206f8,uColorFog::FUN_007206f8,_ZNK9uColorFog12FUN_007206f8Ev
+00720728,uColorFog::getDistanceType,_ZNK9uColorFog15getDistanceTypeEv
+00720730,uColorFog::getExponentDensity,_ZNK9uColorFog18getExponentDensityEv
+00720738,uColorFog::Dti::newInstance,_ZNK9uColorFog3Dti11newInstanceEv
+00720778,uColorFog::getDTI,_ZNK9uColorFog6getDTIEv
+00720784,uColorFog::getEnd,_ZNK9uColorFog6getEndEv
+0072078c,uColorFog::getColor,_ZNK9uColorFog8getColorEv
+007207b4,uColorFog::getStart,_ZNK9uColorFog8getStartEv
 0072223c,__aeabi_vec_delete,__aeabi_vec_delete
 0072224c,operator delete[],_ZdaPv
 00722300,operator new[],_Znaj
@@ -1485,6 +1508,7 @@ vaddr,name,mangled
 0072500c,__cxa_guard_release,__cxa_guard_release
 00725954,floorf,__hardfp_floorf
 00737d48,__sti___10_rModel_cpp,__sti___10_rModel_cpp
+00738b74,__sti___8_uFog_cpp,__sti___8_uFog_cpp
 0073e30c,__sti___12_MtObject_cpp,__sti___12_MtObject_cpp
 00790880,_tr_align,
 00790b60,_tr_flush_block,
