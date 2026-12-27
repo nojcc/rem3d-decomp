@@ -5,15 +5,6 @@
 
 namespace mercs {
 
-class Unk008be800 {
-  public:
-    u8 FUN_004d31f4(s32 index);
-    u8 FUN_004d324c(s32 index);
-    u8 FUN_004d3260(s32 index);
-};
-
-extern Unk008be800* DAT_008be800;
-
 // Keeps a copy of some of the current settings.
 class Unk004ba594 {
   public:

@@ -75,6 +75,9 @@ class sPad : public cSystem {
     };
 
     void FUN_00473cf4(s8 padNo, u32 time);
+    u8 FUN_004d31f4(s32 index);
+    u8 FUN_004d324c(s32 index);
+    u8 FUN_004d3260(s32 index);
 
     char unk14[0x12c];
 };
