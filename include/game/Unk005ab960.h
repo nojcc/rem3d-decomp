@@ -12,6 +12,7 @@ class Unk005ab960 {
 
   public:
     void FUN_005ab960(f32 value, f32 time);
+    void FUN_005ab7fc(s32 no);
 };
 
 } // namespace mercs

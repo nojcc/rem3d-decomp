@@ -4,6 +4,7 @@
 #include "game/sGameConfig.h"
 
 extern template class MtSingleton<mercs::sGameConfig>;
+extern template class MtSingleton<mercs::Unk005ab960>;
 
 namespace mercs {
 

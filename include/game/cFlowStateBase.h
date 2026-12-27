@@ -11,6 +11,7 @@ class cFlowStateManager;
 class cFlowStateBase : public MtObject {
     MT_CLASS(cFlowStateBase)
 
+    cFlowStateBase();
     virtual ~cFlowStateBase();
     virtual void vf18(cFlowStateManager* manager); // probably sets the state up
     virtual void vf1C(cFlowStateManager* manager); // probably enters it
