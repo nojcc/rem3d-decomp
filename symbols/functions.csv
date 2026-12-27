@@ -274,10 +274,12 @@ vaddr,name,mangled
 0042a810,app::rLodParam::cParam::vf10,_ZN3app9rLodParam6cParam4vf10EP14MtPropertyList
 0042aa90,app::rLodParam::cParam::~cParam,_ZN3app9rLodParam6cParamD0Ev
 0042d264,app::rAttackParam::AttackParam::vf10,_ZN3app12rAttackParam11AttackParam4vf10EP14MtPropertyList
+0042d7e4,app::rAttackParam::AttackParam::Dti::~Dti,_ZN3app12rAttackParam11AttackParam3DtiD1Ev
 0042d7e8,app::rAttackParam::AttackParam::AttackParam,_ZN3app12rAttackParam11AttackParamC1Ev
 0042d85c,app::rAttackParam::AttackParam::~AttackParam,_ZN3app12rAttackParam11AttackParamD0Ev
 0042da1c,app::rAttackParam::vf10,_ZN3app12rAttackParam4vf10EP14MtPropertyList
 0042ffb4,app::cPcsCamera::cPcsCameraParam::vf10,_ZN3app10cPcsCamera15cPcsCameraParam4vf10EP14MtPropertyList
+0043049c,app::cPcsCamera::cPcsCameraParam::Dti::~Dti,_ZN3app10cPcsCamera15cPcsCameraParam3DtiD1Ev
 004304a0,app::cPcsCamera::cPcsCameraParam::cPcsCameraParam,_ZN3app10cPcsCamera15cPcsCameraParamC1Ev
 004304e0,app::cPcsCamera::cPcsCameraParam::~cPcsCameraParam,_ZN3app10cPcsCamera15cPcsCameraParamD0Ev
 0043350c,app::rTPSCamera::cElement::vf18,_ZN3app10rTPSCamera8cElement4vf18ER11Unk001ddd30
@@ -491,10 +493,12 @@ vaddr,name,mangled
 005a79cc,mercs::rLodParam::cParam::vf10,_ZN5mercs9rLodParam6cParam4vf10EP14MtPropertyList
 005a7c4c,mercs::rLodParam::cParam::~cParam,_ZN5mercs9rLodParam6cParamD0Ev
 005ad5b0,mercs::rAttackParam::AttackParam::vf10,_ZN5mercs12rAttackParam11AttackParam4vf10EP14MtPropertyList
+005adb30,mercs::rAttackParam::AttackParam::Dti::~Dti,_ZN5mercs12rAttackParam11AttackParam3DtiD1Ev
 005adb34,mercs::rAttackParam::AttackParam::AttackParam,_ZN5mercs12rAttackParam11AttackParamC1Ev
 005adba8,mercs::rAttackParam::AttackParam::~AttackParam,_ZN5mercs12rAttackParam11AttackParamD0Ev
 005add68,mercs::rAttackParam::vf10,_ZN5mercs12rAttackParam4vf10EP14MtPropertyList
 005b0300,mercs::cPcsCamera::cPcsCameraParam::vf10,_ZN5mercs10cPcsCamera15cPcsCameraParam4vf10EP14MtPropertyList
+005b07e8,mercs::cPcsCamera::cPcsCameraParam::Dti::~Dti,_ZN5mercs10cPcsCamera15cPcsCameraParam3DtiD1Ev
 005b07ec,mercs::cPcsCamera::cPcsCameraParam::cPcsCameraParam,_ZN5mercs10cPcsCamera15cPcsCameraParamC1Ev
 005b082c,mercs::cPcsCamera::cPcsCameraParam::~cPcsCameraParam,_ZN5mercs10cPcsCamera15cPcsCameraParamD0Ev
 005b3794,mercs::rTPSCamera::cElement::vf18,_ZN5mercs10rTPSCamera8cElement4vf18ER11Unk001ddd30
