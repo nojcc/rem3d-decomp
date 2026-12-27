@@ -29,6 +29,7 @@ vaddr,name,unit
 00815c9c,.constdata,src/game/rEventCollision
 00815de4,.constdata,src/game/rCollisionAdjust
 00816090,.constdata,src/game/rEffectParamList
+0083955c,.constdata,src/engine/cGUIVariable
 008396d8,.constdata,src/engine/cUnit
 0083997c,DAT_0083997c,
 0083c1b8,.constdata,src/engine/sMain
@@ -63,12 +64,14 @@ vaddr,name,unit
 0085756c,extra_blbits,src/zlib/1.2.3/trees
 008575b8,unk_z_errmsg,
 0085877c,_ZTV10cGUIObject,
+008587c8,_ZTV10cGUIVarInt,
 00859050,_ZTV11MtNetObject,
 008592c4,_ZTV11cRemoteCall,
 008596ec,_ZTV11uConstraint,
 00859810,_ZTV11uGsParticle,
 00859ef0,_ZTV12cGUIInstNull,
 0085a01c,_ZTV12cGUIInstance,
+0085a074,_ZTV12cGUIVarFloat,
 0085a0a0,_ZTV12cPrimTagList,
 0085a6a8,_ZTV13MtPerformance,
 0085b090,_ZTV14MtMemoryStream,
@@ -214,6 +217,9 @@ vaddr,name,unit
 0090e4f8,_ZN12cGUIInstance3DTIE,
 0090e540,_ZN12cGUIInstNull3DTIE,
 0090e5f4,_ZN10cGUIObject3DTIE,
+0090e780,_ZN12cGUIVariable3DTIE,
+0090e7a4,_ZN10cGUIVarInt3DTIE,
+0090e7c8,_ZN12cGUIVarFloat3DTIE,
 0090e834,_ZN11cRemoteCall3DTIE,
 0090e87c,_ZN9cResource3DTIE,
 0090e8e8,_ZN5cUnit3DTIE,
