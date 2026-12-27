@@ -1,9 +1,9 @@
-#ifndef GAME_MERCENARIES_A_STAGE_BASE_H
-#define GAME_MERCENARIES_A_STAGE_BASE_H
+#ifndef GAME_A_STAGE_BASE_H
+#define GAME_A_STAGE_BASE_H
 
 #include "engine/cArea.h"
 
-namespace mercenaries {
+namespace mercs {
 
 class cFlowManageArea : public cArea {
     MT_CLASS(cFlowManageArea)
@@ -17,6 +17,6 @@ class aStageBase : public cFlowManageArea {
     char unk4C[0x158];
 };
 
-} // namespace mercenaries
+} // namespace mercs
 
 #endif

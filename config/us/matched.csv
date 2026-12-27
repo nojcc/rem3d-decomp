@@ -10,7 +10,7 @@ address,name,unit
 0066dba0,_ZN8MtObject12FUN_0066dba0ERK5MtDTI,src/engine/MtObject
 0066dc38,_ZN8MtObject3DtiD1Ev,src/engine/MtObject
 0066dc3c,_ZN8MtObjectD0Ev,src/engine/MtObject
-006fadd4,_ZN11mercenaries5aS00012FUN_006fadd4Ev,src/game/mercenaries/aS000
+006fadd4,_ZN5mercs5aS00012FUN_006fadd4Ev,src/game/aS000
 0071b954,_ZN8MtObject4vf0CEv,src/engine/MtObject
 0071b95c,_ZNK8MtObject3Dti11newInstanceEv,src/engine/MtObject
 0071b994,_ZNK8MtObject6getDTIEv,src/engine/MtObject
