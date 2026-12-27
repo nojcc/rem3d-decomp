@@ -38,6 +38,7 @@ vaddr,name,unit
 00849d50,.constdata,src/demo/rEnemyParam
 0084a258,.constdata,src/demo/rEventCollision
 0084a3a0,.constdata,src/demo/rCollisionAdjust
+0084b324,.constdata,src/engine/cPrimTagList
 0084ba0c,crc_table,src/zlib/1.2.1/crc32
 0084db08,extra_lbits,src/zlib/1.2.1/trees
 0084e100,_dist_code,
@@ -58,6 +59,7 @@ vaddr,name,unit
 008596ec,_ZTV11uConstraint,
 00859ef0,_ZTV12cGUIInstNull,
 0085a01c,_ZTV12cGUIInstance,
+0085a0a0,_ZTV12cPrimTagList,
 0085a6a8,_ZTV13MtPerformance,
 0085cfe0,_ZTV19uGrassWindDirection,
 0085d154,_ZTV20MtPerformanceCounter,
@@ -218,6 +220,7 @@ vaddr,name,unit
 0091eec4,_ZN3app15cEventCollision3DTIE,
 0091ef0c,_ZN3app15rEventCollision13CollisionList3DTIE,
 0091f008,_ZN3app16rCollisionAdjust13CollisionList3DTIE,
+00923500,_ZN12cPrimTagList3DTIE,
 00923740,_ZN10rGrassWind9cParamSet3DTIE,
 00925848,_ZN3app11uActionIcon10cIconParam3DTIE,
 0092663c,_ZN3app18cArrangeInfoMajini3DTIE,

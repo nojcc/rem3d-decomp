@@ -28,6 +28,13 @@ address,name,unit
 001ee10c,_ZN12cGUIInstNull12FUN_001ee10cEf,src/engine/cGUIInstNull
 001ee14c,_ZN12cGUIInstNull12FUN_001ee14cEf,src/engine/cGUIInstNull
 001ee260,_ZN12cGUIInstNullD0Ev,src/engine/cGUIInstNull
+001f0378,_ZN12cPrimTagList4vf10EP14MtPropertyList,src/engine/cPrimTagList
+001f0438,_ZN12cPrimTagList12FUN_001f0438Ev,src/engine/cPrimTagList
+001f0480,_ZN12cPrimTagList12FUN_001f0480Ev,src/engine/cPrimTagList
+001f04c8,_ZN12cPrimTagList12FUN_001f04c8Ev,src/engine/cPrimTagList
+001f05a0,_ZN12cPrimTagList12FUN_001f05a0Ev,src/engine/cPrimTagList
+001f05d4,_ZN12cPrimTagListC1Ev,src/engine/cPrimTagList
+001f0608,_ZN12cPrimTagListD0Ev,src/engine/cPrimTagList
 001fa2a8,_ZN12uOrthoCameraD0Ev,src/engine/uOrthoCamera
 00201b38,_ZN13MtPerformanceD0Ev,src/engine/sMain
 0020cedc,_ZNK13uCnsTinyChain10cChainNode6getLenEv,src/engine/uCnsTinyChain
@@ -428,6 +435,8 @@ address,name,unit
 006bfb34,_ZNK12cGUIInstNull12FUN_006bfb34Ev,src/engine/cGUIInstNull
 006bfb3c,_ZNK12cGUIInstNull12FUN_006bfb3cEv,src/engine/cGUIInstNull
 006bfb44,_ZNK12cGUIInstNull12FUN_006bfb44Ev,src/engine/cGUIInstNull
+006c06cc,_ZNK12cPrimTagList3Dti11newInstanceEv,src/engine/cPrimTagList
+006c0734,_ZNK12cPrimTagList6getDTIEv,src/engine/cPrimTagList
 006c0e14,_ZNK12uCuboidLight3Dti11newInstanceEv,src/engine/uLight
 006c1850,_ZNK13MtPerformance6getDTIEv,src/engine/sMain
 006c20a4,_ZNK13cParticleNode3Dti11newInstanceEv,src/engine/cParticleManager

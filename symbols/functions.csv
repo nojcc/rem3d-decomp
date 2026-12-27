@@ -45,6 +45,14 @@ vaddr,name,mangled
 001ee18c,cGUIInstNull::cGUIInstNull,_ZN12cGUIInstNullC1Ev
 001ee260,cGUIInstNull::~cGUIInstNull,_ZN12cGUIInstNullD0Ev
 001effc8,cGUIInstance::cGUIInstance,_ZN12cGUIInstanceC1Ev
+001f0378,cPrimTagList::vf10,_ZN12cPrimTagList4vf10EP14MtPropertyList
+001f0438,cPrimTagList::FUN_001f0438,_ZN12cPrimTagList12FUN_001f0438Ev
+001f0480,cPrimTagList::FUN_001f0480,_ZN12cPrimTagList12FUN_001f0480Ev
+001f04c8,cPrimTagList::FUN_001f04c8,_ZN12cPrimTagList12FUN_001f04c8Ev
+001f04cc,cPrimTagList::FUN_001f04cc,_ZN12cPrimTagList12FUN_001f04ccEPKNS_3TagE
+001f05a0,cPrimTagList::FUN_001f05a0,_ZN12cPrimTagList12FUN_001f05a0Ev
+001f05d4,cPrimTagList::cPrimTagList,_ZN12cPrimTagListC1Ev
+001f0608,cPrimTagList::~cPrimTagList,_ZN12cPrimTagListD0Ev
 001f9390,uCuboidLight::uCuboidLight,_ZN12uCuboidLightC1Ev
 001fa2a8,uOrthoCamera::~uOrthoCamera,_ZN12uOrthoCameraD0Ev
 00201b38,MtPerformance::~MtPerformance,_ZN13MtPerformanceD0Ev
@@ -402,6 +410,8 @@ vaddr,name,mangled
 006bfb34,cGUIInstNull::FUN_006bfb34,_ZNK12cGUIInstNull12FUN_006bfb34Ev
 006bfb3c,cGUIInstNull::FUN_006bfb3c,_ZNK12cGUIInstNull12FUN_006bfb3cEv
 006bfb44,cGUIInstNull::FUN_006bfb44,_ZNK12cGUIInstNull12FUN_006bfb44Ev
+006c06cc,cPrimTagList::Dti::newInstance,_ZNK12cPrimTagList3Dti11newInstanceEv
+006c0734,cPrimTagList::getDTI,_ZNK12cPrimTagList6getDTIEv
 006c0e14,uCuboidLight::Dti::newInstance,_ZNK12uCuboidLight3Dti11newInstanceEv
 006c1850,MtPerformance::getDTI,_ZNK13MtPerformance6getDTIEv
 006c20a4,cParticleNode::Dti::newInstance,_ZNK13cParticleNode3Dti11newInstanceEv
