@@ -13,8 +13,12 @@ class Unk0068d00c {
 
 extern Unk0068d00c* DAT_008be7e0;
 
-// Probably destroys a thread.
-void FUN_003a502c(u32 thread);
+// Probably destroys a thread. It hands the handle to the object whose pointer is at 0x91bd2c, so it is taken to be a
+// static member of that object's class: the link order does not allow a free function here.
+class Unk0091bd2c {
+  public:
+    static void FUN_003a502c(u32 thread);
+};
 
 // Probably the player's thread or one of its queues: built in place at 4 of the player and ended with it.
 class Unk00611944 {

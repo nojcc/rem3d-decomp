@@ -22,6 +22,10 @@ An accessor may be named after its property (`get`, `set` or `is` and the proper
 when it is the function registered for that property and its mangled name fits the link order between its neighbours.
 Otherwise it stays `FUN_<address>`.
 
+A member is declared `const` or not as its address says, placeholders included: every `const` member lies above every
+member that is not, and a free function below them all ([executable.md](executable.md#link-order)). The build's link
+order check holds this.
+
 ## Where things go
 
 `config/us/libraries.json` gives each library its folder and address ranges; a function's address decides its library

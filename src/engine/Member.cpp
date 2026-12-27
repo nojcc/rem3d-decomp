@@ -47,7 +47,7 @@ void Member::vf10(MtPropertyList* list) {
 }
 
 void Member::FUN_00678a08() {
-    FUN_001e1910(&mInfo);
+    mInfo.FUN_001e1910();
     mPID = -1;
     mRTT = 0;
     mLossRate = 0.0f;

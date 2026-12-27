@@ -38,12 +38,30 @@ def test_templates_and_c_names():
 
 
 def test_placeholders():
-    for symbol in ("FUN_00001000", "_ZN3Foo12FUN_00001000Ev", "_ZN3Foo4vf1CEv", "_ZN11Unk00001000C1Ev"):
+    for symbol in ("FUN_00001000", "_ZN11Unk00001000C1Ev"):
         assert rows(symbol) == [None]
     assert rows("_ZN3Foo11Unk00001000C1Ev", "_ZN5mercs11Unk00001000D1Ev") == [None, None]
     # One disagreement is one line, however many names it is with.
     lines = link_order.problems(rows("_ZN3Foo3zzzEv", "_ZN3Foo3barEv", "_ZN3Foo3bazEv"))
     assert len(lines) == 1 and "3zzz" in lines[0] and "and 1 more" in lines[0]
+
+
+def test_what_a_placeholder_says():
+    """Whether it is free, a member or a const member, and whether it is a template's."""
+    free, member, const = "_Z12FUN_00001000v", "_ZN3Foo4vf1CEv", "_ZNK3Foo12FUN_00001000Ev"
+    assert [r.section for r in rows(free, member, const)] == ["i._Z#", "i._ZN#", "i._ZNK"]
+    assert fits(free, "_Z3barv", member, "_ZN3Aaa3barEv", member, const, "_ZNK3Aaa3barEv", const, "memcpy")
+    assert not fits(const, member)
+    assert not fits(const, "_ZN5cWind3barEv")
+    assert not fits("_ZNK3Foo3barEv", member)
+    assert not fits("_ZN3Foo3barEv", free)
+    assert not fits("memcpy", member)
+    # Nothing of the class or of the name: any two of a kind fit, and so does a longer length of either.
+    assert fits("_ZN9zzzzzzzzz3barEv", member, "_ZN9zzzzzzzzz3bazEv")
+    assert fits("_ZN3Zzz3barEv", member) and fits(member, "_ZN2nn3barEv")
+    assert fits("unk_inflate", member)  # our own name says nothing
+    assert rows("_ZNK3Foo12FUN_00001000ILj1EEEvv")[0].section == "t._ZNK"
+    assert not fits("_ZN3FooIiE3barEv", const)
 
 
 def test_names_that_are_ours():

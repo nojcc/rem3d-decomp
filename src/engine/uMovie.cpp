@@ -20,7 +20,7 @@ void uMovie::Player::Decoder::FUN_00649200() {
             } while (unkB8);
         }
         DAT_008be7e0->FUN_0068d00c(this, reinterpret_cast<void (MtObject::*)()>(&Decoder::FUN_00648c68));
-        FUN_003a502c(unkC8);
+        Unk0091bd2c::FUN_003a502c(unkC8);
         unkC8 = 0;
     }
 }

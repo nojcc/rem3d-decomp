@@ -6,8 +6,10 @@ armlink sorted its sections by name, in ASCII (docs/executable.md, "Link order")
 reports names that cannot both be right. Every two names are compared, of any class, as far as both are known:
 
 - A helper armcc generated, <Func1>@file in the table, is in the section i.<Func1>: before every C++ name.
-- A function named FUN_<address> or vf<offset> is not compared, nor anything of a class Unk<address>: where such a
-  class is nested is a guess too.
+- Of a function named FUN_<address> or vf<offset> only the start of its C++ name is known: whether it is free,
+  a member or a const member, and whether it is a template's. That much is compared: free functions come before all
+  members, and members that are not const before all const ones. A C name of that kind says nothing.
+- Nothing of a class Unk<address> is compared: where such a class is nested is a guess too.
 - A function that ends in "mov r0, r0" made a tail call: the linker moved it next to its callee and dropped the branch.
   Where it lies says nothing about its name.
 - Of the outermost names of the two programs only the length is known (mercs and app stand in for them), and the
@@ -39,12 +41,15 @@ from armlink import MOV_R0_R0  # noqa: E402
 from project import BuildError, Project, owner  # noqa: E402
 
 PROGRAMS = ("mercs", "app")  # our names for the two programs' outermost names, of the right length
+# The start of a placeholder's section, up to what nothing is known of: "#" stands for some digit.
+START = re.compile(r"_Z(N[rVK]*|L)?")
 PLACEHOLDER = re.compile(r"(FUN_[0-9a-fA-F]{8}|vf[0-9A-F]+)$")
 OUR_CLASS = re.compile(r"Unk[0-9a-fA-F]{2,}$")
 LENGTH = re.compile(r"\d+")
 
-# section: the section's name; unknown: (where, what) for each part from which section is our own guess.
-Row = namedtuple("Row", "address name section unknown")
+# section: the section's name, or for a placeholder its start (partial); unknown: (where, what) for each part from
+# which section is our own guess.
+Row = namedtuple("Row", "address name section unknown partial", defaults=(False,))
 
 
 def parts(symbol):
@@ -73,24 +78,38 @@ def parts(symbol):
 
 
 def read_name(address, name, symbol):
-    """The Row of a name, or None for a placeholder."""
+    """The Row of a name, or None if it says nothing about where the function lies."""
     if not symbol.startswith("_Z"):
         if PLACEHOLDER.match(symbol):
             return None
         unknown = ((2, "unk_"),) if symbol.startswith("unk_") else ()
         return Row(address, name, "i." + symbol, unknown)
     found, template = parts(symbol)
-    if found and (PLACEHOLDER.match(found[-1][2]) or any(OUR_CLASS.match(part) for _, _, part in found)):
+    if any(OUR_CLASS.match(part) for _, _, part in found):
         return None
+    if found and PLACEHOLDER.match(found[-1][2]):
+        start = START.match(symbol).group()
+        if not start.startswith("_ZN") or start == "_ZN":  # a length follows, unless "const" already ends the start
+            start += "#"
+        return Row(address, name, ("t." if template else "i.") + start, (), True)
     unknown = []
     if len(found) > 1 and found[0][2] in PROGRAMS:
         unknown.append((2 + found[0][1], found[0][2] + "::" + found[1][2]))
     return Row(address, name, ("t." if template else "i.") + symbol, tuple(unknown))
 
 
+def cut(section, length):
+    """The start of a section's name, every digit counting as the same where it ends."""
+    start = section[:length]
+    return start[:-1] + "0" if start[-1] == "#" or start[-1].isdigit() else start
+
+
 def wrong(low, high):
     """Whether the names of two rows, low at the lower address, cannot both be right."""
     a, b = low.section, high.section
+    if low.partial or high.partial:
+        length = min(len(row.section) for row in (low, high) if row.partial)
+        a, b = (cut(section, length) for section in (a, b))
     if a <= b:
         return False
     at = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))

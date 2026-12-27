@@ -10,9 +10,9 @@ struct Unk001e1910 {
     char mName[0x20];
     bool mHost;
     bool mPrivate;
-};
 
-// Probably empties it; does nothing without one.
-void FUN_001e1910(Unk001e1910* info);
+    // Probably empties it; does nothing without one.
+    void FUN_001e1910();
+};
 
 #endif

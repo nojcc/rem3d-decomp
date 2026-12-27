@@ -36,6 +36,8 @@ by section name, in ASCII. Sections with the same name keep their input order. A
 So the `i.` sections run: the generated helpers (`<` sorts before `_`, so they lie between the assembly and the first
 `_Z` name; `<Func10>` comes before `<Func1>`), then C++ (`_Z<length>...`, `_ZN...`, `_ZNK...`, `_ZNSt`, `_ZSt`, thunks `_ZT`, `_Z<operator>`),
 then C names beginning `__`, then lower-case C names; the templates follow in the same order among themselves.
+So even a function without a name shows whether it is a const member: `tools/checks/link_order.py` compares a
+`FUN_<address>` or `vf<offset>` as far as that.
 Digits compare as characters: `_ZN10...` comes before `_ZN2nn...`, which comes before `_ZN30...`.
 
 **How well it holds.** For the engine's classes, `getDTI` and the DTI factory have fully known names, save for a

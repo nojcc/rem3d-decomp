@@ -110,15 +110,20 @@ struct cGUIFontFilter::DrawBuffer {
     }
     // Memory for the constants of the shader that is set.
     f32* allocConstants();
+    // Probably makes room in the buffer.
+    void FUN_0048993c();
+    // Probably two more functions of the engine's buffers: one finishes what is pending, one sets a state by the hash
+    // of its name.
+    void FUN_0048fdf4();
+    void FUN_0048df98(u32 hash, u32 value);
+    // Probably the function of the engine's buffers that gives memory for a number of items.
+    void* FUN_0048fb9c(s32 num, u32 size);
 };
-
-// Probably makes room in the buffer.
-void FUN_0048993c(cGUIFontFilter::DrawBuffer* buffer);
 
 inline f32* cGUIFontFilter::DrawBuffer::allocConstants() {
     u32 size = ((mpShader->mpInfo->mConstantNum & 0xffff) * 4 + 15) & ~15;
     if (mpTop + size > mpEnd) {
-        FUN_0048993c(this);
+        FUN_0048993c();
     }
     u8* top = mpTop;
     mpConstants = reinterpret_cast<f32*>(top);
@@ -134,14 +139,6 @@ struct FontFilterState {
     u32 unk08[3];
 };
 extern const FontFilterState DAT_008bfe40[];
-
-// Probably two more functions of the engine's buffers: one finishes what is pending, one sets a state by the hash of
-// its name.
-void FUN_0048fdf4(cGUIFontFilter::DrawBuffer* buffer);
-void FUN_0048df98(cGUIFontFilter::DrawBuffer* buffer, u32 hash, u32 value);
-
-// Probably the functions of the engine's buffers that gives memory for a number of items.
-void* FUN_0048fb9c(cGUIFontFilter::DrawBuffer* buffer, s32 num, u32 size);
 
 // The letter drawn around in one colour. Its draw function and factory are not written yet.
 class cGUIFontFilterBorder : public cGUIFontFilter {

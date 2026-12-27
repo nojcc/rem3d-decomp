@@ -32,7 +32,7 @@ void cGUIFontFilterShadow::vf18(MtPropertyList* list) {
 // The instructions that put the colour together are in another order.
 #ifdef NON_MATCHING
 void cGUIFontFilterShadow::vf24(const Context& context, const DrawInfo& info, const Vertex& letter) {
-    Vertex* vertex = static_cast<Vertex*>(FUN_0048fb9c(context.mpBuffer, 1, sizeof(Vertex)));
+    Vertex* vertex = static_cast<Vertex*>(context.mpBuffer->FUN_0048fb9c(1, sizeof(Vertex)));
     if (vertex) {
         MtColor shadow = mColor;
         MtColor color(shadow.c.r, shadow.c.g, shadow.c.b,
@@ -179,7 +179,7 @@ cResource* cGUIFontFilterTextureBlend::getTexture() {
 
 void cGUIFontFilterGradationOverlay::vf24(const Context& context, const DrawInfo& info, const Vertex& letter) {
     if (mTexture.mp) {
-        Vertex* vertex = static_cast<Vertex*>(FUN_0048fb9c(context.mpBuffer, 1, sizeof(Vertex)));
+        Vertex* vertex = static_cast<Vertex*>(context.mpBuffer->FUN_0048fb9c(1, sizeof(Vertex)));
         if (vertex) {
             *vertex = letter;
         }
@@ -192,7 +192,7 @@ bool cGUIFontFilterGradationOverlay::vf2C() const {
 
 void cGUIFontFilterTextureBlend::vf24(const Context& context, const DrawInfo& info, const Vertex& letter) {
     if (mTexture.mp) {
-        Vertex* vertex = static_cast<Vertex*>(FUN_0048fb9c(context.mpBuffer, 1, sizeof(Vertex)));
+        Vertex* vertex = static_cast<Vertex*>(context.mpBuffer->FUN_0048fb9c(1, sizeof(Vertex)));
         if (vertex) {
             *vertex = letter;
         }
@@ -209,19 +209,19 @@ void cGUIFontFilterShading::vf24(const Context& context, const DrawInfo& info, c
 void cGUIFontFilterGradationOverlay::vf28(Context& context) {
     if (context.unk08_20 == 1) {
         context.unk08_20 = 0;
-        FUN_0048fdf4(context.mpBuffer);
+        context.mpBuffer->FUN_0048fdf4();
     }
     u32 state = context.unk0C_0 + (context.unk08_0 ? 2 : 0);
-    FUN_0048df98(context.mpBuffer, 0xd73762ab, DAT_008bfe40[state].unk04);
+    context.mpBuffer->FUN_0048df98(0xd73762ab, DAT_008bfe40[state].unk04);
 }
 
 void cGUIFontFilterTextureBlend::vf28(Context& context) {
     if (context.unk08_20 == 1) {
         context.unk08_20 = 0;
-        FUN_0048fdf4(context.mpBuffer);
+        context.mpBuffer->FUN_0048fdf4();
     }
     u32 state = context.unk0C_0 + (context.unk08_0 ? 2 : 0);
-    FUN_0048df98(context.mpBuffer, 0xd73762ab, DAT_008bfe40[state].unk04);
+    context.mpBuffer->FUN_0048df98(0xd73762ab, DAT_008bfe40[state].unk04);
 }
 
 MT_NEW_INSTANCE(cGUIFontFilterGradationOverlay)
@@ -232,7 +232,7 @@ MT_NEW_INSTANCE(cGUIFontFilterTextureBlend)
 static inline void flush(cGUIFontFilter::Context& context) {
     if (context.unk08_20 == 1) {
         context.unk08_20 = 0;
-        FUN_0048fdf4(context.mpBuffer);
+        context.mpBuffer->FUN_0048fdf4();
     }
 }
 
@@ -249,7 +249,7 @@ void cGUIFontFilterGradationOverlay::vf20(Context& context) {
     if (mTexture.mp) {
         DrawBuffer* buffer = context.mpBuffer;
         u32 state = (context.unk08_0 ? 2 : 0) + context.unk0C_0;
-        FUN_0048df98(buffer, 0xd73762ab, DAT_008bfe40[state].unk08[0]);
+        buffer->FUN_0048df98(0xd73762ab, DAT_008bfe40[state].unk08[0]);
         buffer->setTexture(reinterpret_cast<const FontFilterTexture*>(mTexture.mp)->mpHandle);
     }
 }
@@ -258,7 +258,7 @@ void cGUIFontFilterTextureBlend::vf20(Context& context) {
     if (mTexture.mp) {
         DrawBuffer* buffer = context.mpBuffer;
         u32 state = (context.unk08_0 ? 2 : 0) + context.unk0C_0;
-        FUN_0048df98(buffer, 0xd73762ab, DAT_008bfe40[state].unk08[0]);
+        buffer->FUN_0048df98(0xd73762ab, DAT_008bfe40[state].unk08[0]);
         const FontFilterTexture* texture = reinterpret_cast<const FontFilterTexture*>(mTexture.mp);
         buffer->setTexture(texture->mpHandle);
         buffer->mFlag |= 2;
