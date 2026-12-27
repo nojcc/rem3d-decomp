@@ -1,4 +1,5 @@
 #include "engine/cGUIInstNull.h"
+#include "engine/MtPropertyList.h"
 #include "engine/Unk0046b3d0.h"
 
 // The name is ours: the scale a member takes, at least FLT_EPSILON while flag 20 is set.
@@ -13,6 +14,84 @@ static inline f32 limitScale(f32 scale, u32 limited) {
 static inline f32 smaller(f32 a, f32 b) {
     return a < b ? a : b;
 }
+
+// Not placed: the constants of both property lists are part of one table with those of functions not written yet.
+// cGUIInstance's words differ only in four offsets into it.
+#ifdef NON_MATCHING
+void cGUIInstance::vf10(MtPropertyList* list) {
+    list->FUN_002234b8(MtProperty(this, "Instance Property", MtProperty::TYPE_PAGE_BEGIN, 4));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty("mId", &mId, this, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(
+        MtProperty("Visible", MtProperty::TYPE_BOOL, this, &cGUIInstance::FUN_006c062c, &cGUIInstance::FUN_001ef210));
+    list->FUN_002234b8(
+        MtProperty("DrawUpper", MtProperty::TYPE_BOOL, this, &cGUIInstance::FUN_006bfc58, &cGUIInstance::FUN_001ef48c));
+    list->FUN_002234b8(
+        MtProperty("DrawLower", MtProperty::TYPE_BOOL, this, &cGUIInstance::FUN_006bfc48, &cGUIInstance::FUN_001ef474));
+    list->FUN_002234b8(
+        MtProperty("Play", MtProperty::TYPE_BOOL, this, &cGUIInstance::FUN_006c0604, &cGUIInstance::FUN_001eff4c));
+    list->FUN_002234b8(MtProperty("Mouse Reaction", MtProperty::TYPE_BOOL, this, &cGUIInstance::FUN_006bfc68,
+                                  &cGUIInstance::FUN_001ef9a4));
+    list->FUN_002234b8(
+        MtProperty("Priority", MtProperty::TYPE_U32, this, &cGUIInstance::FUN_006bfc40, &cGUIInstance::FUN_001ef40c));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END));
+}
+#endif
+
+// Close: the class test is branched differently, and the registers around it.
+#ifdef NON_MATCHING
+void cGUIInstNull::vf10(MtPropertyList* list) {
+    cGUIInstance::vf10(list);
+    list->FUN_002234b8(MtProperty(this, "Null Property", MtProperty::TYPE_PAGE_BEGIN, 4));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP, 4));
+    bool kind = DTI.isKindOf(*getDTI());
+    if (kind) {
+        list->FUN_002234b8(
+            MtProperty("DrawPass", MtProperty::TYPE_U32, this, &cGUIInstNull::getDrawPass, &cGUIInstNull::setDrawPass));
+        list->FUN_002234b8(MtProperty("DepthState", MtProperty::TYPE_U32, this, &cGUIInstNull::getDepthState,
+                                      &cGUIInstNull::setDepthState));
+    }
+    list->FUN_002234b8(
+        MtProperty("Alignment", MtProperty::TYPE_U32, this, &cGUIInstNull::getAlignment, &cGUIInstNull::setAlignment));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+    list->FUN_002234b8(MtProperty(this, "Position", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(
+        MtProperty("PosX", MtProperty::TYPE_F32, this, &cGUIInstNull::FUN_006bfa44, &cGUIInstNull::FUN_001ed47c));
+    list->FUN_002234b8(
+        MtProperty("PosY", MtProperty::TYPE_F32, this, &cGUIInstNull::FUN_006bfa4c, &cGUIInstNull::FUN_001ed4a0));
+    list->FUN_002234b8(
+        MtProperty("PosZ", MtProperty::TYPE_F32, this, &cGUIInstNull::FUN_006bfa54, &cGUIInstNull::FUN_001ed4c4));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+    list->FUN_002234b8(MtProperty(this, "Scale", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(
+        MtProperty("SclX", MtProperty::TYPE_F32, this, &cGUIInstNull::FUN_006bfb34, &cGUIInstNull::FUN_001ee0cc));
+    list->FUN_002234b8(
+        MtProperty("SclY", MtProperty::TYPE_F32, this, &cGUIInstNull::FUN_006bfb3c, &cGUIInstNull::FUN_001ee10c));
+    list->FUN_002234b8(
+        MtProperty("SclZ", MtProperty::TYPE_F32, this, &cGUIInstNull::FUN_006bfb44, &cGUIInstNull::FUN_001ee14c));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+    list->FUN_002234b8(MtProperty(this, "Rotation ", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(
+        MtProperty("RotationX", MtProperty::TYPE_F32, this, &cGUIInstNull::getRotationX, &cGUIInstNull::setRotationX));
+    list->FUN_002234b8(
+        MtProperty("RotationY", MtProperty::TYPE_F32, this, &cGUIInstNull::getRotationY, &cGUIInstNull::setRotationY));
+    list->FUN_002234b8(
+        MtProperty("RotationZ", MtProperty::TYPE_F32, this, &cGUIInstNull::getRotationZ, &cGUIInstNull::setRotationZ));
+    list->FUN_002234b8(
+        MtProperty("Rotation", MtProperty::TYPE_F32, this, &cGUIInstNull::getRotationZ, &cGUIInstNull::setRotationZ));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+    list->FUN_002234b8(MtProperty(this, "ColorControl Property", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty("ColorControl", MtProperty::TYPE_U32, this, &cGUIInstNull::getColorControl,
+                                  &cGUIInstNull::setColorControl));
+    list->FUN_002234b8(MtProperty("ColorScale", MtProperty::TYPE_VECTOR4, this, &cGUIInstNull::getColorScale,
+                                  &cGUIInstNull::setColorScale));
+    list->FUN_002234b8(MtProperty("AmbientColor", MtProperty::TYPE_COLOR, this, &cGUIInstNull::getAmbientColor,
+                                  &cGUIInstNull::setAmbientColor));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END));
+}
+#endif
 
 void cGUIInstNull::setDrawPass(u32 pass) {
     mDrawPass = pass;

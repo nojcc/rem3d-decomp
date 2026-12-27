@@ -19,10 +19,14 @@ class MtProperty {
         TYPE_S32 = 0x0a,
         TYPE_F32 = 0x0c,
         TYPE_STRING = 0x0e,
+        TYPE_COLOR = 0x0f,
         TYPE_VECTOR3 = 0x14,
+        TYPE_VECTOR4 = 0x15,
         TYPE_QUATERNION = 0x16,
-        TYPE_BUTTON = 0x18,    // runs a function; a guess
-        TYPE_GROUP = 0x19,     // opens a group of properties; a guess
+        TYPE_BUTTON = 0x18, // runs a function; a guess
+        TYPE_GROUP = 0x19,  // opens a group of properties; a guess
+        TYPE_PAGE_BEGIN = 0x1a,
+        TYPE_PAGE_END = 0x1b,
         TYPE_GROUP_END = 0x1f, // a guess
         TYPE_RANGE = 0x37      // a guess
     };
@@ -80,9 +84,9 @@ class MtProperty {
     // The start or end of a group, a float and an integer, naming the owner first. These are not inline.
     MtProperty(MtObject* owner, const char* name, Type type, u16 attr = 0);
     MtProperty(MtObject* owner, const char* name, f32* data, u16 attr = 0, u32 count = 0);
+    MtProperty(MtObject* owner, const char* name, s32* data, u16 attr = 0, u32 count = 0);
     // A resource of the named class. Not inline.
     MtProperty(MtObject* owner, const char* name, const char* typeName, void* data, u16 attr, u32 count);
-    MtProperty(MtObject* owner, const char* name, s32* data, u16 attr = 0, u32 count = 0);
     // A value behind a getter and a setter.
     template <class Get, class Set>
     MtProperty(const char* name, Type type, MtObject* owner, Get get, Set set, u16 attr = 0, Func getCount = 0,

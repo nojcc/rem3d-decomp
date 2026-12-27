@@ -36,6 +36,20 @@ class cGUIInstance : public MtObject {
     virtual void vf48();
     virtual void vf4C();
 
+    // Behind the properties Visible, DrawUpper, DrawLower, Play, Mouse Reaction and Priority, in that order.
+    bool FUN_006c062c() const;
+    void FUN_001ef210(bool value);
+    bool FUN_006bfc58() const;
+    void FUN_001ef48c(bool value);
+    bool FUN_006bfc48() const;
+    void FUN_001ef474(bool value);
+    bool FUN_006c0604() const;
+    void FUN_001eff4c(bool value);
+    bool FUN_006bfc68() const;
+    void FUN_001ef9a4(bool value);
+    u32 FUN_006bfc40() const;
+    void FUN_001ef40c(u32 value);
+
     enum {
         FLAG_DIRTY = 0x10000, // probably: the matrix has to be made again
         FLAG_20 = 0x100000
@@ -45,7 +59,7 @@ class cGUIInstance : public MtObject {
     MtMatrix mMatrix;
     u32 unk48;
     u32 unk4C;
-    s32 mId;
+    u32 mId;
     s32 unk54;
     u32 mFlag;
     u32 mPriority;
