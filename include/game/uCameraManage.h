@@ -1,0 +1,35 @@
+#ifndef GAME_U_CAMERA_MANAGE_H
+#define GAME_U_CAMERA_MANAGE_H
+
+#include "engine/MtArray.h"
+#include "engine/uCamera.h"
+#include "engine/uCoord.h"
+
+namespace mercs {
+
+class cCameraBase;
+
+class uCameraManage : public uCamera {
+    MT_CLASS(uCameraManage)
+
+    // Sets or clears a bit of mFlag.
+    void FUN_005be9a4(u32 no, bool on);
+    // The camera at an index of mCamera, or null.
+    cCameraBase* FUN_005becf0(u32 no);
+
+    char unkD0[4];
+    uCoord* mpParent;
+    char unkD8[0xc];
+    s32 mPadNo;
+    char unkE8[0x44];
+    s32 mCameraIdx;
+    char unk130[4];
+    MtArray mCamera;
+    char unk148[0x44];
+    u32 mFlag[1];
+    char unk190[0x30];
+};
+
+} // namespace mercs
+
+#endif

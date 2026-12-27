@@ -20,6 +20,7 @@ vaddr,name,unit
 007aa12c,scan_tree,src/zlib/1.2.3/trees
 007aa244,send_tree,src/zlib/1.2.1/trees
 007aa7b8,send_tree,src/zlib/1.2.3/trees
+00812c3c,.constdata,src/game/cFreeCamera
 00813694,_ZTVN5mercs10uCnsRotateE,
 00814b2c,.constdata,src/game/rEnemyParam
 00815c9c,.constdata,src/game/rEventCollision
@@ -82,6 +83,8 @@ vaddr,name,unit
 00882e68,_ZTVN5mercs12cNeckControl3DtiE,
 00882e7c,_ZTVN5mercs12cNeckControlE,
 00894a0c,_ZTVN5mercs29cMajiniStateWindowClimbOver2FE,
+00896b6c,_ZTVN5mercs11cCameraBaseE,
+00896c4c,_ZTVN5mercs11cFreeCameraE,
 00898010,_ZTVN5mercs14rStartPositionE,
 008991e4,_ZTVN5mercs15rEventCollision13CollisionList3DtiE,
 008991f8,_ZTVN5mercs15rEventCollision13CollisionListE,
@@ -95,6 +98,8 @@ vaddr,name,unit
 008d5594,static_l_desc,src/zlib/1.2.3/trees
 008d5838,_ZN5mercs11Unk008d583810mpInstanceE,
 008d5da0,_ZN5mercs11uActionIcon10cIconParam3DTIE,
+008d710c,_ZN5mercs11cCameraBase3DTIE,
+008d71e4,_ZN5mercs11cFreeCamera3DTIE,
 008d76a8,_ZN5mercs12cNeckControl3DTIE,
 008d76d0,_ZN5mercs12DAT_008d76d0E,
 008d76e0,_ZN5mercs12cNeckControl15NeckControlInfo3DTIE,

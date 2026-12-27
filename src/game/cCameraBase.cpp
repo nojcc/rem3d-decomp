@@ -1,0 +1,104 @@
+#include "game/cCameraBase.h"
+
+#include "engine/MtPropertyList.h"
+#include "game/rCameraBase.h"
+#include "game/uCameraManage.h"
+
+namespace mercs {
+
+cCameraBase::cCameraBase() : unk48(0) {
+}
+
+cCameraBase::cCameraBase(s32 cameraID, uCameraManage* manage)
+    : mCameraID(cameraID), mFarPlane(4000000.0f), mNearPlane(16.0f), mFov(40.0f), mCameraPos(DAT_008edab0),
+      mCameraUp(DAT_008edaf0), mTargetPos(DAT_008edb00), unk48(manage), unk50(DAT_008edb80), unk90(-1), unk94(-1),
+      mDepthRange(2.4f), mDepthLevel(49.3f), mDepthBias(1.0f) {
+}
+
+cCameraBase::~cCameraBase() {
+}
+
+MtObject* cCameraBase::Dti::newInstance() const {
+    return 0;
+}
+
+void cCameraBase::vf50(MtMatrix* out) {
+    out->FUN_0066d114(unk48->getNearPlane(), unk48->getFarPlane(), unk48->getFov() * (3.141593f / 180.0f),
+                      unk48->getAspect());
+}
+
+void cCameraBase::vf4C(MtMatrix* out) {
+    out->FUN_0066c6f8(unk48->getCameraPos(), unk48->getTargetPos(), unk48->getCameraUp());
+}
+
+void cCameraBase::vf3C(s32 cameraNo) {
+    if (unk90 != cameraNo) {
+        if (rCameraBase* resource = vf38()) {
+            if (resource->vf48() <= static_cast<u32>(cameraNo)) {
+                cameraNo = -1;
+            }
+            if (unk94 == -1 || unk94 == unk90) {
+                unk48->FUN_005be9a4(13, true);
+                unk94 = unk90;
+            }
+            unk90 = cameraNo;
+        }
+    }
+}
+
+#ifdef NON_MATCHING
+// 005b570c. Only difference: the original has four more bytes of constant data before the pointers to members.
+void cCameraBase::vf10(MtPropertyList* list) {
+    list->FUN_002234b8(MtProperty("mCameraID", &mCameraID, this, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty("mFov", &mFov, this));
+    list->FUN_002234b8(MtProperty("mCameraPos", &mCameraPos, this));
+    list->FUN_002234b8(MtProperty("mCameraUp", &mCameraUp, this));
+    list->FUN_002234b8(MtProperty("mTargetPos", &mTargetPos, this));
+    list->FUN_002234b8(
+        MtProperty("mCameraNo", MtProperty::TYPE_S32, this, &cCameraBase::FUN_00711f24, &cCameraBase::FUN_005b5bc0));
+    list->FUN_002234b8(MtProperty("mNearPlane", &mNearPlane, this));
+    list->FUN_002234b8(MtProperty("mFarPlane", &mFarPlane, this));
+    list->FUN_002234b8(MtProperty("Depth", MtProperty::TYPE_GROUP, this, MtProperty::ATTR_GROUP | 4));
+    list->FUN_002234b8(MtProperty("mDepthRange", &mDepthRange, this));
+    list->FUN_002234b8(MtProperty("mDepthLevel", &mDepthLevel, this));
+    list->FUN_002234b8(MtProperty("mDepthBias", &mDepthBias, this));
+    list->FUN_002234b8(MtProperty("", MtProperty::TYPE_GROUP_END, this, MtProperty::ATTR_GROUP));
+}
+#endif
+
+rCameraBase* cCameraBase::FUN_005b5bb8() {
+    return 0;
+}
+
+void cCameraBase::FUN_005b5bc0(s32 cameraNo) {
+    vf3C(cameraNo);
+}
+
+MtObject* cCameraBase::vf44() {
+    s32 index = unk48->mCameraIdx;
+    cCameraBase* camera = index == -1 ? 0 : unk48->FUN_005becf0(index);
+    MtObject* element = 0;
+    if (camera) {
+        if (rCameraBase* resource = camera->vf38()) {
+            element = resource->vf4C(camera->vf40());
+        }
+    }
+    return element;
+}
+
+void cCameraBase::FUN_005b5c4c() {
+}
+
+void cCameraBase::vf28() {
+    if (unk48 && unk48->mpParent) {
+        unk50 = unk48->mpParent->unkB0;
+    } else {
+        unk50 = DAT_008edb80;
+    }
+}
+
+s32 cCameraBase::vf40() const {
+    return unk90;
+}
+
+} // namespace mercs
