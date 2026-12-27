@@ -20,6 +20,7 @@ vaddr,name,unit
 007aa12c,scan_tree,src/zlib/1.2.3/trees
 007aa244,send_tree,src/zlib/1.2.1/trees
 007aa7b8,send_tree,src/zlib/1.2.3/trees
+00812ba8,.constdata,src/game/cCameraControlInfo
 00812c3c,.constdata,src/game/cFreeCamera
 00813694,_ZTVN5mercs10uCnsRotateE,
 00814b2c,.constdata,src/game/rEnemyParam
@@ -40,6 +41,7 @@ vaddr,name,unit
 0084e4ec,extra_blbits,src/zlib/1.2.1/trees
 0084e538,z_errmsg,
 0084eec0,.constdata,src/demo/cFreeCamera
+008523e4,.constdata,src/demo/cCameraControlInfo
 00853670,configuration_table,src/zlib/1.2.3/deflate
 00854a8c,crc_table,src/zlib/1.2.3/crc32
 00856b88,extra_lbits,src/zlib/1.2.3/trees

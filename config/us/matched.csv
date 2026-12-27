@@ -84,6 +84,7 @@ address,name,unit
 00437488,_ZN3app11cFreeCamera4vf1CEv,src/demo/cFreeCamera
 00437498,_ZN3app11cFreeCameraC1EPNS_13uCameraManageE,src/demo/cFreeCamera
 004374fc,_ZN3app11cFreeCameraD0Ev,src/demo/cFreeCamera
+004402dc,_ZN3app18cCameraControlInfo4vf10EP14MtPropertyList,src/demo/cCameraControlInfo
 004405d8,_ZN3app18cCameraControlInfo12FUN_004405d8Ev,src/demo/cCameraControlInfo
 004405dc,_ZN3app18cCameraControlInfoC1ERKS0_,src/demo/cCameraControlInfo
 0044063c,_ZN3app18cCameraControlInfoC1Eiiiiiiiiif,src/demo/cCameraControlInfo
@@ -225,6 +226,7 @@ address,name,unit
 005b7740,_ZN5mercs11cFreeCamera4vf1CEv,src/game/cFreeCamera
 005b7750,_ZN5mercs11cFreeCameraC1EPNS_13uCameraManageE,src/game/cFreeCamera
 005b77b4,_ZN5mercs11cFreeCameraD0Ev,src/game/cFreeCamera
+005c1298,_ZN5mercs18cCameraControlInfo4vf10EP14MtPropertyList,src/game/cCameraControlInfo
 005c1594,_ZN5mercs18cCameraControlInfo12FUN_005c1594Ev,src/game/cCameraControlInfo
 005c1598,_ZN5mercs18cCameraControlInfoC1ERKS0_,src/game/cCameraControlInfo
 005c15f8,_ZN5mercs18cCameraControlInfoC1Eiiiiiiiiif,src/game/cCameraControlInfo

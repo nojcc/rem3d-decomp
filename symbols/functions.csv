@@ -3,6 +3,7 @@ vaddr,name,mangled
 0010245c,__aeabi_vec_dtor_cookie,__aeabi_vec_dtor_cookie
 0012dd2c,MtProperty::MtProperty,_ZN10MtPropertyC1EP8MtObjectPKcNS_4TypeEt
 0012dea4,MtProperty::MtProperty,_ZN10MtPropertyC1EP8MtObjectPKcPftj
+0012df64,MtProperty::MtProperty,_ZN10MtPropertyC1EP8MtObjectPKcPitj
 0012e20c,MtProperty::MtProperty,_ZN10MtPropertyC1EP8MtObjectPKcS3_Pvtj
 0012f75c,cGUIObject::setVisible,_ZN10cGUIObject10setVisibleEb
 00138324,nCollision::cScrCommonFilter::FUN_00138324,_ZN10nCollision16cScrCommonFilter12FUN_00138324Ej
@@ -84,6 +85,7 @@ vaddr,name,mangled
 00437488,app::cFreeCamera::vf1C,_ZN3app11cFreeCamera4vf1CEv
 00437498,app::cFreeCamera::cFreeCamera,_ZN3app11cFreeCameraC1EPNS_13uCameraManageE
 004374fc,app::cFreeCamera::~cFreeCamera,_ZN3app11cFreeCameraD0Ev
+004402dc,app::cCameraControlInfo::vf10,_ZN3app18cCameraControlInfo4vf10EP14MtPropertyList
 004405d8,app::cCameraControlInfo::FUN_004405d8,_ZN3app18cCameraControlInfo12FUN_004405d8Ev
 004405dc,app::cCameraControlInfo::cCameraControlInfo,_ZN3app18cCameraControlInfoC1ERKS0_
 0044063c,app::cCameraControlInfo::cCameraControlInfo,_ZN3app18cCameraControlInfoC1Eiiiiiiiiif
@@ -197,6 +199,7 @@ vaddr,name,mangled
 005b7740,mercs::cFreeCamera::vf1C,_ZN5mercs11cFreeCamera4vf1CEv
 005b7750,mercs::cFreeCamera::cFreeCamera,_ZN5mercs11cFreeCameraC1EPNS_13uCameraManageE
 005b77b4,mercs::cFreeCamera::~cFreeCamera,_ZN5mercs11cFreeCameraD0Ev
+005c1298,mercs::cCameraControlInfo::vf10,_ZN5mercs18cCameraControlInfo4vf10EP14MtPropertyList
 005c1594,mercs::cCameraControlInfo::FUN_005c1594,_ZN5mercs18cCameraControlInfo12FUN_005c1594Ev
 005c1598,mercs::cCameraControlInfo::cCameraControlInfo,_ZN5mercs18cCameraControlInfoC1ERKS0_
 005c15f8,mercs::cCameraControlInfo::cCameraControlInfo,_ZN5mercs18cCameraControlInfoC1Eiiiiiiiiif

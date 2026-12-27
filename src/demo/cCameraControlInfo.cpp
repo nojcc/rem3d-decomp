@@ -3,9 +3,8 @@
 
 namespace app {
 
-// The words match, but not the constant table: the original's has 16 bytes first that nothing here reads, probably
-// the constants of an out-of-line copy of the integer property constructor that the linker dropped.
-#ifdef NON_MATCHING
+// The integer constructor is called here, not inlined. The linker kept another file's copy of it, but the constants of
+// this file's copy stayed, at the start of its table.
 void cCameraControlInfo::vf10(MtPropertyList* list) {
     // フラグ: flags
     list->FUN_002234b8(MtProperty(this, "\x83t\x83\x89\x83O", &unk04));
@@ -39,7 +38,6 @@ void cCameraControlInfo::vf10(MtPropertyList* list) {
     list->FUN_002234b8(
         MtProperty(this, "\x94\xad\x8e\xcb\x8c\xe3\x8d\x5c\x82\xa6\x8aJ\x8en\x83t\x83\x8c\x81[\x83\x80", &unk28));
 }
-#endif
 
 void cCameraControlInfo::FUN_004405d8() {
 }
