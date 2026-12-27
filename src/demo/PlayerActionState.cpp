@@ -129,4 +129,36 @@ void ClimbOver::vf2C(uCharaBase* chara) {
     }
 }
 
+#ifdef NON_MATCHING
+// The property lists match but for the constant data: the original has one more word before their tables, which
+// belongs to a function that is not written.
+extern f32 DAT_008d5190; // probably the speed of a jump across
+extern f32 DAT_008d5194; // probably the falling speed of a jump down
+
+void MoveActionParam::vf10(MtPropertyList* list) {
+    list->FUN_002234b8(MtProperty(this, "mPosition", &mPosition));
+    list->FUN_002234b8(MtProperty(this, "mDirection", &mDirection));
+    list->FUN_002234b8(MtProperty(this, "mExParam", &mExParam));
+}
+
+void EludeState::Param::vf10(MtPropertyList* list) {
+    list->FUN_002234b8(MtProperty(this, "way.x", &way.x));
+    list->FUN_002234b8(MtProperty(this, "way.y", &way.y));
+}
+
+void ActionCommandParam::vf10(MtPropertyList* list) {
+    list->FUN_002234b8(MtProperty(this, "mTargetSerialID", &mTargetSerialID));
+}
+
+void JumpDownState::vf10(MtPropertyList* list) {
+    cCharaStateBase::vf10(list);
+    list->FUN_002234b8(MtProperty(this, "JumpDown_FallSpeed", &DAT_008d5194));
+}
+
+void JumpAcrossState::vf10(MtPropertyList* list) {
+    cCharaStateBase::vf10(list);
+    list->FUN_002234b8(MtProperty(this, "JumpSpeed", &DAT_008d5190));
+}
+#endif
+
 } // namespace app
