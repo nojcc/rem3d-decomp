@@ -177,6 +177,7 @@ address,name,unit
 006f10a4,_ZNK5cUnit6getDTIEv,src/engine/cUnit
 006f10b0,_ZNK5cUnit6isMoveEv,src/engine/cUnit
 006f10d8,_ZNK5cUnit9getBeFlagEv,src/engine/cUnit
+006f10e4,_ZNK5cWind10getWindDirEv,src/engine/cWind
 006f115c,_ZNK5cWind13getSpeedCycleEv,src/engine/cWind
 006f1164,_ZNK5cWind13getSpeedParamEv,src/engine/cWind
 006f11b8,_ZNK5cWind14getDirYawCycleEv,src/engine/cWind

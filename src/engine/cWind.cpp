@@ -101,11 +101,9 @@ void cWind::setDirPitchCycleAdd(f32 value) {
     mDirPitch.unkC = value;
 }
 
-#ifdef NON_MATCHING
 MtVector3 cWind::getWindDir() const {
     return unk8.getNormalized();
 }
-#endif
 
 f32 cWind::getSpeedCycle() const {
     return mSpeed.unk8;

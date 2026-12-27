@@ -34,6 +34,11 @@ struct MtRange {
     }
 };
 
+// The length of the vector (x, y, z).
+inline f32 MtLength(f32 x, f32 y, f32 z) {
+    return sqrtf(x * x + y * y + z * z);
+}
+
 struct __attribute__((aligned(8))) MtVector3 {
     f32 x, y, z, pad;
 
@@ -57,14 +62,21 @@ struct __attribute__((aligned(8))) MtVector3 {
         pad = 0.0f;
         return *this;
     }
+    MtVector3& operator*=(f32 s) {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
     // The vector at length 1, or itself when it has none.
     MtVector3 getNormalized() const {
-        f32 length = sqrtf(x * x + y * y + z * z);
+        f32 length = MtLength(x, y, z);
         if (length < FLT_EPSILON) {
             return *this;
         }
-        f32 inverse = 1.0f / length;
-        return MtVector3(x * inverse, y * inverse, z * inverse);
+        MtVector3 result(*this);
+        result *= 1.0f / length;
+        return result;
     }
 };
 
