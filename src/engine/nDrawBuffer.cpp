@@ -24,6 +24,9 @@ Buffer::Buffer(u32 usageType, u32 allocTarget) {
     mAllocTarget = allocTarget;
 }
 
+Buffer::~Buffer() {
+}
+
 DMABuffer::~DMABuffer() {
     if (unk18) {
         DTI.getAllocator()->free(unk18);

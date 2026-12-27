@@ -18,6 +18,9 @@ void Resource::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mCRC", &mCRC, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
 }
 
+void Resource::FUN_00602178(bool value) {
+}
+
 void Resource::FUN_006023ec() {
     FUN_00804524(&mRefCount);
 }

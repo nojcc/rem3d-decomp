@@ -61,6 +61,7 @@ class sLtRender : public cSystem {
     void setDitherDisplay1(bool enable);
     void FUN_0069e9e8(u32 value);
     void FUN_0069e9fc(MtObject* object);
+    void FUN_0069ee94(MtObject* object); // probably forgets an object that it kept
     bool FUN_0069ea34(u32 display);
     static void FUN_0069ec6c();
     void setParallelRendering(bool enable);

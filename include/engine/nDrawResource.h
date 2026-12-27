@@ -23,6 +23,7 @@ class Resource : public MtObject {
     }
     virtual void vf10(MtPropertyList* list);
 
+    void FUN_00602178(bool value);                 // the same for a bool
     void FUN_006023ec();                           // probably adds a holder
     void FUN_006023f4(const void* data, u32 size); // probably sets mCRC from data
     void FUN_006024dc();                           // probably takes a holder away, and deletes after the last

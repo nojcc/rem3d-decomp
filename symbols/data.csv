@@ -124,6 +124,8 @@ vaddr,name,unit
 00840040,DAT_00840040,
 00840058,DAT_00840058,
 00840084,DAT_00840084,
+008401c8,.constdata,src/engine/nDrawTexture
+00840268,DAT_00840268,
 00841768,.constdata,src/engine/uFog
 00841aa0,configuration_table,src/zlib/1.2.1/deflate
 00849848,.constdata,src/demo/rAttackParam

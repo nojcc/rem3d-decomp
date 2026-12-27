@@ -22,8 +22,7 @@ class Buffer : public Resource {
     MT_CLASS(Buffer)
 
     Buffer(u32 usageType = 0, u32 allocTarget = 1);
-    virtual ~Buffer() {
-    }
+    virtual ~Buffer();
     virtual void vf10(MtPropertyList* list);
     virtual void vf18(); // removed from every buffer's vtable, like the next one
     virtual void vf1C();

@@ -1241,12 +1241,14 @@ vaddr,name,mangled
 005fdd14,nDraw::Texture::setDecodeMode,_ZN5nDraw7Texture13setDecodeModeEj
 005fdd34,nDraw::Texture::setEncodeMode,_ZN5nDraw7Texture13setEncodeModeEj
 005fdd54,nDraw::Texture::FUN_005fdd54,_ZN5nDraw7Texture12FUN_005fdd54Ejjjj
+005fde28,nDraw::Texture::vf10,_ZN5nDraw7Texture4vf10EP14MtPropertyList
 005ff4ac,nDraw::Texture::FUN_005ff4ac,_ZN5nDraw7Texture12FUN_005ff4acEjjjjjjjjjPKv
 005ff61c,nDraw::Texture::Dti::~Dti,_ZN5nDraw7Texture3DtiD1Ev
 005ff674,nDraw::Texture::FUN_005ff674,_ZN5nDraw7Texture12FUN_005ff674EjjPKv
 00600a2c,nDraw::Texture::Texture,_ZN5nDraw7TextureC1EjjjjjjjjjPKv
 00600ac4,nDraw::Texture::Texture,_ZN5nDraw7TextureC1EjjjjjjjjjjPKv
 00600f1c,nDraw::Texture::operator new,_ZN5nDraw7TexturenwEjj
+00602178,nDraw::Resource::FUN_00602178,_ZN5nDraw8Resource12FUN_00602178Eb
 00602180,nDraw::Resource::vf10,_ZN5nDraw8Resource4vf10EP14MtPropertyList
 006023e8,nDraw::Resource::Dti::~Dti,_ZN5nDraw8Resource3DtiD1Ev
 006023ec,nDraw::Resource::FUN_006023ec,_ZN5nDraw8Resource12FUN_006023ecEv
@@ -2140,8 +2142,17 @@ vaddr,name,mangled
 007168a8,nDraw::Buffer::getAllocTarget,_ZNK5nDraw6Buffer14getAllocTargetEv
 007168b0,nDraw::Buffer::Dti::newInstance,_ZNK5nDraw6Buffer3Dti11newInstanceEv
 00716910,nDraw::Buffer::getDTI,_ZNK5nDraw6Buffer6getDTIEv
+0071691c,nDraw::Texture::getGPUFormat,_ZNK5nDraw7Texture12getGPUFormatEv
+00716924,nDraw::Texture::getMiscFlags,_ZNK5nDraw7Texture12getMiscFlagsEv
 00716930,nDraw::Buffer::FUN_00716930,_ZNK5nDraw6Buffer12FUN_00716930Ev
+00716958,nDraw::Texture::getArrayCount,_ZNK5nDraw7Texture13getArrayCountEv
+00716964,nDraw::Texture::getLevelCount,_ZNK5nDraw7Texture13getLevelCountEv
 00716974,nDraw::Texture::Dti::newInstance,_ZNK5nDraw7Texture3Dti11newInstanceEv
+00716a38,nDraw::Texture::isSRGB,_ZNK5nDraw7Texture6isSRGBEv
+00716af8,nDraw::Texture::getDepth,_ZNK5nDraw7Texture8getDepthEv
+00716b08,nDraw::Texture::getWidth,_ZNK5nDraw7Texture8getWidthEv
+00716b14,nDraw::Texture::getFormat,_ZNK5nDraw7Texture9getFormatEv
+00716b20,nDraw::Texture::getHeight,_ZNK5nDraw7Texture9getHeightEv
 00716de4,nDraw::Resource::Dti::newInstance,_ZNK5nDraw8Resource3Dti11newInstanceEv
 00716dec,nDraw::Resource::getDTI,_ZNK5nDraw8Resource6getDTIEv
 00716df8,nDraw::DMABuffer::Dti::newInstance,_ZNK5nDraw9DMABuffer3Dti11newInstanceEv
