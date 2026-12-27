@@ -5,6 +5,16 @@
 #include "engine/cResource.h"
 #include <string.h>
 
+namespace nDraw {
+class Resource;
+}
+
+// What an rModel keeps for each of its materials: only the slot that makes a material to draw with is declared.
+class Unk007192d0 : public MtObject {
+  public:
+    virtual nDraw::Resource* vf18();
+};
+
 class rModel : public cResource {
     MT_CLASS(rModel)
 
@@ -39,10 +49,16 @@ class rModel : public cResource {
     virtual const char* getExt() const {
         return "mod";
     }
-    // Slots the vtable has; nothing is known of these functions.
-    virtual void vf40();
+    // Slots the vtable has; nothing is known of vf44.
+    virtual Unk007192d0* vf40(u32 no); // unk204[no]
     virtual void vf44();
     void FUN_00618d64(); // releases what was loaded
+
+    // A record of 0x20 bytes; only its first word is known to be read.
+    struct Unk98 {
+        u32 unk0;
+        char unk4[0x1c];
+    };
 
     u32 unk60;
     u32 unk64;
@@ -53,12 +69,12 @@ class rModel : public cResource {
     u32 unk78;
     u32 unk7C;
     u32 unk80;
-    u32 unk84;
+    u32 unk84; // the number of unk204
     u32 unk88;
     u32 unk8C;
     u32 unk90;
-    u32 unk94;
-    u32 unk98;
+    u32 unk94; // the number of unk98
+    Unk98* unk98;
     u32 unk9C;
     u32 unkA0;
     u32 unkA4;
@@ -68,7 +84,7 @@ class rModel : public cResource {
     f32 unkFC;
     s32 unk100[64];
     u32 unk200;
-    u32 unk204;
+    Unk007192d0** unk204;
     u32 unk208;
     bool unk20C;
 };

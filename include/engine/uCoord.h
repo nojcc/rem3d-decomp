@@ -9,18 +9,24 @@
 class uCoord : public cUnit {
     MT_CLASS(uCoord)
 
+    uCoord();
+    virtual ~uCoord();
     virtual void vf10(MtPropertyList* list);
     virtual bool vf30(MtSphere* sphere);
-    virtual void vf40();
+    // Stores the parent and the number of its joint, as the constructor does with no parent.
+    virtual void vf40(uCoord* parent, s32 no);
+    // Slots the vtable has; nothing is known of these functions' arguments.
     virtual void vf44();
     virtual void vf48();
-    virtual void vf4C();
+    virtual void vf4C() const; // const by the link order
 
-    char unk30[0x10];
+    uCoord* mpParent;
+    s32 mParentNo;
+    char unk38[8];
     MtVector3 mPos;
     MtQuaternion mQuat;
     MtVector3 mScale;
-    char unk70[0x40];
+    MtMatrix unk70;
     MtMatrix unkB0; // Probably the world matrix
 };
 

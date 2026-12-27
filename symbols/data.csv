@@ -140,6 +140,7 @@ vaddr,name,unit
 0085877c,_ZTV10cGUIObject,
 008587c8,_ZTV10cGUIVarInt,
 00858aa8,_ZTV10sVibration,
+00858b40,_ZTV10uBaseModel,
 00859050,_ZTV11MtNetObject,
 00859114,_ZTV11cAIQuadTree,
 00859158,_ZTV11cAITreeBase,

@@ -5,6 +5,59 @@
 // two vectors that follow the DTI object in memory, and defining them here places them ahead of it.
 MT_NEW_INSTANCE(uBaseModel)
 
+// NON_MATCHING: the statements are all here, and the stores and the zero registers are scheduled differently.
+#ifdef NON_MATCHING
+uBaseModel::uBaseModel() {
+    mDrawMode = 7;
+    mPos = DAT_008edab0;
+    mQuat = DAT_008edca0;
+    mScale = MtVector3(1.0f, 1.0f, 1.0f);
+    unk70 = DAT_008edb80;
+    unkB0 = DAT_008edb80;
+    mDebugFlags = 0;
+    mShaderQuality = -1;
+    mpMaterials = 0;
+    unkF8 = 0;
+    mpModel = 0;
+    mTransparency = 1.0f;
+    unk1C8 = -1;
+    memset(unk1DC, 0, sizeof(unk1DC));
+    memset(unk1D0, 0, sizeof(unk1D0));
+    memset(unk1EC, 0, sizeof(unk1EC));
+    unk22C = 0;
+    unk1CC = -1;
+    mVFCullLevel = 3;
+    mLODType = -1;
+    mMaxLightNum = 8;
+    mLightGroup = 1;
+    mCacheMode = 0;
+    mLightAttr = 0;
+    mZPrepassDist = 2000;
+    mPriorityBias = 0;
+    MtSphere sphere;
+    sphere.set(DAT_008edab0, 100.0f);
+    unk1B8 = sphere;
+    unk1E8 = 0;
+    FUN_00184104(1);
+    mpModel = 0;
+}
+#endif
+
+uBaseModel::~uBaseModel() {
+    for (u32 i = 0; i < unkF8; i++) {
+        if (mpMaterials[i]) {
+            mpMaterials[i]->FUN_006024dc();
+            mpMaterials[i] = 0;
+        }
+    }
+    DTI.getAllocator()->free(mpMaterials);
+    if (mpModel) {
+        mpModel->FUN_00697960();
+        mpModel = 0;
+    }
+    releaseUnk1D0();
+}
+
 void uBaseModel::FUN_00182de4(s32 type) {
     mLODType = type;
 }
@@ -19,7 +72,10 @@ u32 uBaseModel::FUN_00182e44() {
 
 void uBaseModel::FUN_00182e4c(nDraw::Resource* material, u32 no) {
     if (mpMaterials[no] != material) {
-        releaseMaterial(no);
+        if (mpMaterials[no]) {
+            mpMaterials[no]->FUN_006024dc();
+            mpMaterials[no] = 0;
+        }
         mpMaterials[no] = material;
         if (material) {
             material->FUN_006023ec();
@@ -71,7 +127,7 @@ void uBaseModel::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mLightAttr", &mLightAttr));
     list->FUN_002234b8(
         MtProperty(this, "mMaxLightNum", MtProperty::TYPE_U32, &uBaseModel::FUN_00183ae0, &uBaseModel::FUN_00183d70));
-    list->FUN_002234b8(MtProperty(this, "LightReciver", &unk1C4));
+    list->FUN_002234b8(MtProperty(this, "LightReciver", &unk1B8.r));
     list->FUN_002234b8(MtProperty(this, "Render", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | 4));
     list->FUN_002234b8(
         MtProperty(this, "mVFCullLevel", MtProperty::TYPE_S32, &uBaseModel::FUN_006bc7a0, &uBaseModel::FUN_00183d8c));
@@ -134,6 +190,72 @@ void uBaseModel::FUN_00184178(s32 distance) {
     mZPrepassDist = distance;
 }
 
+// NON_MATCHING: the loop over the records keeps the pointer and the value in each other's register (4 words).
+#ifdef NON_MATCHING
+void uBaseModel::vf50(rModel* model) {
+    if (mpModel == model) {
+        return;
+    }
+    if (mpModel) {
+        mpModel->FUN_00697960();
+        mpModel = 0;
+    }
+    releaseUnk1D0();
+    if (model) {
+        model->FUN_00697924();
+    }
+    for (u32 i = 0; i < unkF8; i++) {
+        if (mpMaterials[i]) {
+            mpMaterials[i]->FUN_006024dc();
+            mpMaterials[i] = 0;
+        }
+    }
+    unk1CC = -1;
+    nDraw::Resource** materials = 0;
+    u32 num = 0;
+    unkF8 = 0;
+    if (model) {
+        num = model->unk84;
+        if (num) {
+            materials = static_cast<nDraw::Resource**>(DTI.getAllocator()->alloc(num * sizeof(*materials), 16));
+            for (u32 i = 0; i < num; i++) {
+                materials[i] = model->vf40(i)->vf18();
+            }
+        }
+        u32 max = 0;
+        for (u32 i = 0; i < model->unk94; i++) {
+            u32 v = model->unk98[i].unk0;
+            max = v >= max ? v : max;
+        }
+        unk22C = (max + 31) / 32 * sizeof(u32);
+        if (unk22C == 0) {
+            unk22C = 4;
+        }
+        unk22C = unk22C > 64 ? 64 : unk22C;
+    } else {
+        unk22C = 0;
+    }
+    DTI.getAllocator()->free(mpMaterials);
+    mpModel = model;
+    mpMaterials = materials;
+    unkF8 = num;
+}
+#endif
+
+void uBaseModel::FUN_00184180() {
+    for (u32 i = 0; i < unkF8; i++) {
+        if (mpModel) {
+            if (mpMaterials[i]) {
+                mpMaterials[i]->FUN_006024dc();
+                mpMaterials[i] = 0;
+            }
+            mpMaterials[i] = mpModel->vf40(i)->vf18();
+            unk1CC = -1;
+            releaseUnk1D0();
+        }
+    }
+}
+
 void uBaseModel::FUN_00184230(s32 quality) {
     mShaderQuality = quality;
 }
@@ -144,6 +266,14 @@ void uBaseModel::vf20() {
 }
 
 void uBaseModel::vf28() {
+}
+
+bool uBaseModel::vf30(MtSphere* sphere) {
+    if (mpModel) {
+        *sphere = unk158;
+        return true;
+    }
+    return false;
 }
 
 const char* uBaseModel::getName() {

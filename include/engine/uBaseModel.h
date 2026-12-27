@@ -2,6 +2,7 @@
 #define ENGINE_U_BASE_MODEL_H
 
 #include "engine/MtPropertyList.h"
+#include "engine/MtSphere.h"
 #include "engine/nDrawResource.h"
 #include "engine/rModel.h"
 #include "engine/uCoord.h"
@@ -14,9 +15,13 @@ class uBaseModel : public uCoord {
     virtual ~uBaseModel();
     virtual void vf10(MtPropertyList* list);
     virtual void vf20();
+    virtual void vf24();
     virtual void vf28();
-    virtual const char* getName();    // the file name of the model
-    virtual void vf50(rModel* model); // probably sets mpModel
+    virtual void vf2C(void* context);
+    virtual bool vf30(MtSphere* sphere);
+    virtual const char* getName(); // the file name of the model
+    virtual void vf48();
+    virtual void vf50(rModel* model); // sets mpModel
     virtual void vf54();
     virtual void vf58();
     virtual void vf5C();
@@ -69,13 +74,6 @@ class uBaseModel : public uCoord {
         return mpModel;
     }
 
-    // Takes the holder off material no, if there is one. The name is ours.
-    void releaseMaterial(u32 no) {
-        if (mpMaterials[no]) {
-            mpMaterials[no]->FUN_006024dc();
-            mpMaterials[no] = 0;
-        }
-    }
     // Takes the holder off everything in unk1D0. The name is ours.
     void releaseUnk1D0() {
         for (u32 i = 0; i < 3; i++) {
@@ -102,14 +100,19 @@ class uBaseModel : public uCoord {
     s32 mZPrepassDist;
     s32 mPriorityBias;
     f32 mTransparency;
-    char unk154[0x1c4 - 0x154];
-    f32 unk1C4; // property LightReciver
+    u32 unk154;
+    MtSphere unk158; // what vf30 gives
+    char unk168[0x40];
+    MtVector3 unk1A8;
+    MtSphere unk1B8; // property LightReciver is its radius
     s32 unk1C8;
     s32 unk1CC;
     nDraw::Resource* unk1D0[3];
     u32 unk1DC[3];
     u32 unk1E8;
-    char unk1EC[0x238 - 0x1ec];
+    u32 unk1EC[16]; // of the size of unk108
+    u32 unk22C;     // from the model; probably the bytes of unk108 in use
+    char unk230[8];
 };
 
 #endif
