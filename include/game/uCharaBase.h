@@ -33,6 +33,9 @@ class uCharaBase : public uGameModel {
     void FUN_004fafc8(const MtVector3& pos);
     void FUN_004fb548(u32 arg1, u32 arg2);
     void FUN_005a99a0();
+    void FUN_004faed8(f32 value, u32 arg);
+    uCharaBase* FUN_004f9f58(); // probably the other character of a grapple
+    void FUN_004fbee4(u32 arg1, u32 arg2);
 
     // Probably the ID in the registration of the object's class. The class is inferred from
     // the neighbours in the image, which are members of uCharaBase.
@@ -49,6 +52,8 @@ class uCharaBase : public uGameModel {
     cCharaStateManager* mStateManager;
     char unkCF4[0x44];
 };
+
+// Probably the angles the unit is turned by.
 
 } // namespace mercs
 

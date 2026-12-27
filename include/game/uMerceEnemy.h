@@ -52,6 +52,7 @@ class uMerceEnemy : public uEnemyBase {
         unk1124 = direction;
     }
     void FUN_004f87e0(const MtVector3& pos, u32 arg);
+    void FUN_004faac8();
 
     char unk1110[0x14];
     f32 unk1124;

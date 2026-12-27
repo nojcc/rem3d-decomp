@@ -9,6 +9,7 @@ class Unk005e41f4 {
   public:
     void FUN_005e3fe8(const MtVector3& pos, bool flag, f32 value1, f32 value2);
     void FUN_005e41f4(bool on);
+    void FUN_005e3ecc();
     MtFloat3 getUnk220() const {
         return unk220;
     }

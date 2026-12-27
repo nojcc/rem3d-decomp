@@ -3,6 +3,7 @@
 
 #include "engine/MtVector.h"
 #include "game/cMerceState.h"
+#include "game/uMerceChainSaw.h"
 
 namespace mercs {
 
@@ -10,8 +11,24 @@ namespace mercs {
 class cMerceChainSawState : public cMerceState {
     MT_CLASS(cMerceChainSawState)
 
+    // What a state is entered with; the names are ours.
+    struct Param {
+        u32 unk00[2];
+        MtVector3 unk08; // probably where the target is
+        f32 unk18;       // probably the direction to face
+        bool unk1C;
+        bool unk1D;
+    };
+    // What a damage state is entered with; the name is ours.
+    struct DmgParam {
+        u32 unk00;
+        bool unk04;
+    };
+
     cMerceChainSawState(u8 unk0C) : cMerceState(unk0C), unk0D(false) {
     }
+    // Probably picks the point the enemy looks at, hands it to the enemy and returns it.
+    MtVector3 FUN_0051ce9c(uMerceEnemy* enemy);
 
     bool unk0D; // probably whether unk10 is looked at
     MtVector3 unk10;
@@ -97,6 +114,137 @@ class cMerceChainSawStateGetUp : public cMerceChainSawState {
     virtual void vf2C(uCharaBase* chara);
     virtual void vf30(uCharaBase* chara) {
     }
+};
+
+class cMerceChainSawStateRun : public cMerceChainSawState {
+    MT_CLASS(cMerceChainSawStateRun)
+
+    cMerceChainSawStateRun() : cMerceChainSawState(3) {
+    }
+    virtual ~cMerceChainSawStateRun();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf1C() {
+    }
+    virtual void vf20() {
+    }
+    virtual void vf24() {
+    }
+    virtual void vf28() {
+    }
+    virtual void vf2C(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara) {
+        static_cast<uMerceEnemy*>(chara)->unkE88.FUN_005e3ecc();
+    }
+};
+
+class cMerceChainSawStateAtkCut : public cMerceChainSawState {
+    MT_CLASS(cMerceChainSawStateAtkCut)
+
+    cMerceChainSawStateAtkCut() : cMerceChainSawState(5) {
+    }
+    virtual ~cMerceChainSawStateAtkCut();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf1C() {
+    }
+    virtual void vf20() {
+    }
+    virtual void vf24() {
+    }
+    virtual void vf28() {
+    }
+    virtual void vf2C(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara) {
+        static_cast<uMerceChainSaw*>(chara)->unk1394 = 0;
+    }
+
+    f32 unk20; // probably the time left
+};
+
+class cMerceChainSawStateAtkTurnCut : public cMerceChainSawState {
+    MT_CLASS(cMerceChainSawStateAtkTurnCut)
+
+    cMerceChainSawStateAtkTurnCut() : cMerceChainSawState(5) {
+    }
+    virtual ~cMerceChainSawStateAtkTurnCut();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf1C() {
+    }
+    virtual void vf20() {
+    }
+    virtual void vf24() {
+    }
+    virtual void vf28() {
+    }
+    virtual void vf2C(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara) {
+        static_cast<uMerceChainSaw*>(chara)->unk1394 = 0;
+    }
+
+    f32 unk20;
+};
+
+class cMerceChainSawStateAtkCritical : public cMerceChainSawState {
+    MT_CLASS(cMerceChainSawStateAtkCritical)
+
+    cMerceChainSawStateAtkCritical() : cMerceChainSawState(7) {
+    }
+    virtual ~cMerceChainSawStateAtkCritical();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf1C() {
+    }
+    virtual void vf20() {
+    }
+    virtual void vf24() {
+    }
+    virtual void vf28() {
+    }
+    virtual void vf2C(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara) {
+        static_cast<uMerceChainSaw*>(chara)->unk1394 = 0;
+    }
+};
+
+class cMerceChainSawStateDmg : public cMerceChainSawState {
+    MT_CLASS(cMerceChainSawStateDmg)
+
+    cMerceChainSawStateDmg() : cMerceChainSawState(9) {
+    }
+    virtual ~cMerceChainSawStateDmg();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf1C() {
+    }
+    virtual void vf20() {
+    }
+    virtual void vf24() {
+    }
+    virtual void vf28() {
+    }
+    virtual void vf2C(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara) {
+    }
+};
+
+class cMerceChainSawStateDmgStagger : public cMerceChainSawState {
+    MT_CLASS(cMerceChainSawStateDmgStagger)
+
+    cMerceChainSawStateDmgStagger() : cMerceChainSawState(9) {
+    }
+    virtual ~cMerceChainSawStateDmgStagger();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf1C() {
+    }
+    virtual void vf20() {
+    }
+    virtual void vf24() {
+    }
+    virtual void vf28() {
+    }
+    virtual void vf2C(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara) {
+        static_cast<uMerceEnemy*>(chara)->FUN_004faac8();
+    }
+
+    f32 unk20;
 };
 
 } // namespace mercs
