@@ -4,10 +4,13 @@
 #include "engine/MtObject.h"
 #include "engine/MtVector.h"
 
+class MtArray;
+
 // One property of an object: either a member at mpData, or functions that read and write the value.
 class MtProperty {
   public:
     enum Type {
+        TYPE_ARRAY = 0x01,
         TYPE_CLASS_PTR = 0x02,
         TYPE_BOOL = 0x03,
         TYPE_U32 = 0x06,
@@ -26,6 +29,10 @@ class MtProperty {
     };
     typedef void (MtObject::*Func)();
 
+    MtProperty(const char* name, MtArray* data, MtObject* owner, u16 attr = 0)
+        : mName(name), mType(TYPE_ARRAY), mAttr(attr), mpOwner(owner), mpData(data), mCount(0), mSet(0), mSetCount(0),
+          mIndex(0), mpNext(0), mpPrev(0) {
+    }
     MtProperty(const char* name, bool* data, MtObject* owner, u16 attr = 0)
         : mName(name), mType(TYPE_BOOL), mAttr(attr), mpOwner(owner), mpData(data), mCount(0), mSet(0), mSetCount(0),
           mIndex(0), mpNext(0), mpPrev(0) {
@@ -52,6 +59,9 @@ class MtProperty {
         : mName(name), mType(type), mAttr(attr), mpOwner(owner), mpData(0), mSet(0), mSetCount(0), mIndex(0), mpNext(0),
           mpPrev(0) {
     }
+    // The start or end of a group, and a float, naming the owner first. These two are not inline.
+    MtProperty(MtObject* owner, const char* name, Type type, u16 attr = 0);
+    MtProperty(MtObject* owner, const char* name, f32* data, u16 attr = 0, u32 count = 0);
     // A value behind a getter and a setter.
     template <class Get, class Set>
     MtProperty(const char* name, Type type, MtObject* owner, Get get, Set set, u16 attr = 0, Func getCount = 0,

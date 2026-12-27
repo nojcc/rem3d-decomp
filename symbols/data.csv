@@ -21,10 +21,12 @@ vaddr,name,unit
 007aa244,send_tree,src/zlib/1.2.1/trees
 007aa7b8,send_tree,src/zlib/1.2.3/trees
 00813694,_ZTVN5mercs10uCnsRotateE,
+00814b2c,.constdata,src/game/rEnemyParam
 00815c9c,.constdata,src/game/rEventCollision
 00815de4,.constdata,src/game/rCollisionAdjust
 008396d8,.constdata,src/engine/cUnit
 00841aa0,configuration_table,src/zlib/1.2.1/deflate
+00849d50,.constdata,src/demo/rEnemyParam
 0084a258,.constdata,src/demo/rEventCollision
 0084a3a0,.constdata,src/demo/rCollisionAdjust
 0084ba0c,crc_table,src/zlib/1.2.1/crc32
@@ -54,6 +56,8 @@ vaddr,name,unit
 00861c94,_ZTVN15MtCollisionUtil6MtListE,
 00862568,_ZTVN16rAIWayPointGraph4LinkE,
 008677c0,_ZTVN3app11uActionIcon10cIconParamE,
+0086cb88,_ZTVN3app11rEnemyParam6cParam3DtiE,
+0086cb9c,_ZTVN3app11rEnemyParam6cParamE,
 0087015c,_ZTVN3app20cZombieBaseStateTestE,
 00870c18,_ZTVN3app25cZombieBaseStateDeadHeadBE,
 00876550,_ZTVN3app12cScopeCameraE,
@@ -62,6 +66,8 @@ vaddr,name,unit
 00878140,_ZTVN3app16rCollisionAdjust13CollisionList3DtiE,
 00878154,_ZTVN3app16rCollisionAdjust13CollisionListE,
 00879d4c,_ZTVN5mercs11uActionIcon10cIconParamE,
+00882300,_ZTVN5mercs11rEnemyParam6cParam3DtiE,
+00882314,_ZTVN5mercs11rEnemyParam6cParamE,
 00894a0c,_ZTVN5mercs29cMajiniStateWindowClimbOver2FE,
 00898010,_ZTVN5mercs14rStartPositionE,
 008991e4,_ZTVN5mercs15rEventCollision13CollisionList3DtiE,
@@ -77,6 +83,7 @@ vaddr,name,unit
 008d78d8,_ZN5mercs10uCnsRotate3DTIE,
 008d9468,_ZN5mercs20cMerceBuiKichwaState3DTIE,
 008d95ac,_ZN5mercs28cMerceBuiKichwaStateAtkCatch3DTIE,
+008db0c8,_ZN5mercs11rEnemyParam6cParam3DTIE,
 008dcca8,_ZN5mercs29cMajiniStateWindowClimbOver2F3DTIE,
 008de024,_ZN5mercs15rEventCollision13CollisionList3DTIE,
 008de168,_ZN5mercs16rCollisionAdjust13CollisionList3DTIE,
@@ -99,6 +106,7 @@ vaddr,name,unit
 00916fc0,_ZN13cParticleNode3DTIE,
 00917cb4,_ZN16rAIWayPointGraph4Link3DTIE,
 00918524,_ZN19uGrassWindDirection3DTIE,
+0091e0b8,_ZN3app11rEnemyParam6cParam3DTIE,
 0091e16c,_ZN3app20cZombieBaseStateTest3DTIE,
 0091eafc,_ZN3app25cZombieBaseStateDeadHeadB3DTIE,
 0091ef0c,_ZN3app15rEventCollision13CollisionList3DTIE,
