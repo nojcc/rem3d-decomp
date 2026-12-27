@@ -562,6 +562,7 @@ vaddr,name,mangled
 00494410,cWind::cWind,_ZN5cWindC1Ev
 00494578,cWind::~cWind,_ZN5cWindD0Ev
 004975e0,mercs::sAchievement::FUN_004975e0,_ZN5mercs12sAchievement12FUN_004975e0Ej
+00497900,mercs::Unk008d5830::FUN_00497900,_ZN5mercs11Unk008d583012FUN_00497900Ej
 004984e0,mercs::sGameConfig::vf10,_ZN5mercs11sGameConfig4vf10EP14MtPropertyList
 00498890,mercs::sGameConfig::vf1C,_ZN5mercs11sGameConfig4vf1CEv
 00498894,mercs::sGameConfig::Dti::~Dti,_ZN5mercs11sGameConfig3DtiD1Ev
@@ -614,6 +615,8 @@ vaddr,name,mangled
 004f7e14,mercs::uMerceEnemy::FUN_004f7e14,_ZN5mercs11uMerceEnemy12FUN_004f7e14Eatfffj
 004f87e0,mercs::uMerceEnemy::FUN_004f87e0,_ZN5mercs11uMerceEnemy12FUN_004f87e0ERK9MtVector3j
 004fafc8,mercs::uCharaBase::FUN_004fafc8,_ZN5mercs10uCharaBase12FUN_004fafc8ERK9MtVector3
+004fca88,mercs::FUN_004fca88,_ZN5mercs12FUN_004fca88EP8MtObject
+004fed24,mercs::Unk004fed24::FUN_004fed24,_ZN5mercs11Unk004fed2412FUN_004fed24Ei
 00500eb0,mercs::cNeckControl::NeckControlInfo::Dti::~Dti,_ZN5mercs12cNeckControl15NeckControlInfo3DtiD1Ev
 00500eb4,mercs::cNeckControl::NeckControlInfo::NeckControlInfo,_ZN5mercs12cNeckControl15NeckControlInfoC1Ebjfffff
 00500f08,mercs::cNeckControl::NeckControlInfo::~NeckControlInfo,_ZN5mercs12cNeckControl15NeckControlInfoD1Ev
@@ -630,7 +633,11 @@ vaddr,name,mangled
 00536388,mercs::cMerceGarradorStateRun::vf2C,_ZN5mercs22cMerceGarradorStateRun4vf2CEPNS_10uCharaBaseE
 005410bc,mercs::cMerceGatlinggunStateTurn::vf18,_ZN5mercs25cMerceGatlinggunStateTurn4vf18EPNS_10uCharaBaseEjPKv
 0054d580,mercs::cMerceBuiKichwaStateAtkCatch::~cMerceBuiKichwaStateAtkCatch,_ZN5mercs28cMerceBuiKichwaStateAtkCatchD0Ev
+005659d0,mercs::EmotionStateBase::vf30,_ZN5mercs16EmotionStateBase4vf30EPNS_10uCharaBaseE
+00567f64,mercs::EmotionProvokeState::vf30,_ZN5mercs19EmotionProvokeState4vf30EPNS_10uCharaBaseE
+00572fec,mercs::sPlayer::FUN_00572fec,_ZN5mercs7sPlayer12FUN_00572fecEP8MtObject
 005861c4,mercs::Unk005861c4::FUN_005861c4,_ZN5mercs11Unk005861c412FUN_005861c4Ev
+00598b34,mercs::OpeningState::vf30,_ZN5mercs12OpeningState4vf30EPNS_10uCharaBaseE
 005a775c,mercs::rLodParam::vf10,_ZN5mercs9rLodParam4vf10EP14MtPropertyList
 005a79cc,mercs::rLodParam::cParam::vf10,_ZN5mercs9rLodParam6cParam4vf10EP14MtPropertyList
 005a7c4c,mercs::rLodParam::cParam::~cParam,_ZN5mercs9rLodParam6cParamD0Ev
@@ -650,6 +657,7 @@ vaddr,name,mangled
 005a94ac,mercs::rSkillParam::~rSkillParam,_ZN5mercs11rSkillParamD1Ev
 005a98a0,mercs::cSkillEffect::Dti::~Dti,_ZN5mercs12cSkillEffect3DtiD1Ev
 005a98a4,mercs::cSkillEffect::~cSkillEffect,_ZN5mercs12cSkillEffectD0Ev
+005a99a0,mercs::uCharaBase::FUN_005a99a0,_ZN5mercs10uCharaBase12FUN_005a99a0Ev
 005ad5b0,mercs::rAttackParam::AttackParam::vf10,_ZN5mercs12rAttackParam11AttackParam4vf10EP14MtPropertyList
 005adb30,mercs::rAttackParam::AttackParam::Dti::~Dti,_ZN5mercs12rAttackParam11AttackParam3DtiD1Ev
 005adb34,mercs::rAttackParam::AttackParam::AttackParam,_ZN5mercs12rAttackParam11AttackParamC1Ev
@@ -702,9 +710,11 @@ vaddr,name,mangled
 005b9680,mercs::rCameraBase::cInterp::Dti::~Dti,_ZN5mercs11rCameraBase7cInterp3DtiD1Ev
 005b9684,mercs::rCameraBase::cInterp::cInterp,_ZN5mercs11rCameraBase7cInterpC2Ev
 005b96ec,mercs::rCameraBase::cInterp::~cInterp,_ZN5mercs11rCameraBase7cInterpD0Ev
+005bd1e8,mercs::Unk005bd1e8::FUN_005bd1e8,_ZN5mercs11Unk005bd1e812FUN_005bd1e8Ej
 005bddc4,mercs::uCameraManage::vf48,_ZN5mercs13uCameraManage4vf48Ev
 005be3c0,mercs::uCameraManage::vf20,_ZN5mercs13uCameraManage4vf20Ev
 005be488,mercs::uCameraManage::Dti::~Dti,_ZN5mercs13uCameraManage3DtiD1Ev
+005be9a4,mercs::Unk005bd1e8::FUN_005be9a4,_ZN5mercs11Unk005bd1e812FUN_005be9a4Eii
 005c1298,mercs::cCameraControlInfo::vf10,_ZN5mercs18cCameraControlInfo4vf10EP14MtPropertyList
 005c1594,mercs::cCameraControlInfo::Dti::~Dti,_ZN5mercs18cCameraControlInfo3DtiD1Ev
 005c1598,mercs::cCameraControlInfo::cCameraControlInfo,_ZN5mercs18cCameraControlInfoC1ERKS0_
@@ -1263,6 +1273,7 @@ vaddr,name,mangled
 006fac98,mercs::cFlowStateManager::Dti::newInstance,_ZNK5mercs17cFlowStateManager3Dti11newInstanceEv
 006fad14,mercs::cFlowStateManager::getDTI,_ZNK5mercs17cFlowStateManager6getDTIEv
 006fc738,mercs::rItemParam::ItemParam::getDTI,_ZNK5mercs10rItemParam9ItemParam6getDTIEv
+006fc83c,mercs::uCharaBase::FUN_006fc83c,_ZNK5mercs10uCharaBase12FUN_006fc83cEv
 006fd3c8,mercs::rEnemyParam::cParam::Dti::newInstance,_ZNK5mercs11rEnemyParam6cParam3Dti11newInstanceEv
 006fd41c,mercs::rEnemyParam::cParam::getDTI,_ZNK5mercs11rEnemyParam6cParam6getDTIEv
 006fd9b0,mercs::cNeckControl::NeckControlInfo::Dti::newInstance,_ZNK5mercs12cNeckControl15NeckControlInfo3Dti11newInstanceEv

@@ -11,6 +11,11 @@ class uCharaBase : public uGameModel {
     MT_CLASS(uCharaBase)
 
     void FUN_004fafc8(const MtVector3& pos);
+    void FUN_005a99a0();
+
+    // Probably the ID in the registration of the object's class. The class is inferred from
+    // the neighbours in the image, which are members of uCharaBase.
+    u32 FUN_006fc83c() const;
 
     char unkCA0[0x20];
     u8 unkCC0;

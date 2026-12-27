@@ -1,6 +1,7 @@
 #ifndef GAME_S_PLAYER_H
 #define GAME_S_PLAYER_H
 
+#include "engine/MtObject.h"
 #include "engine/MtSingleton.h"
 
 namespace mercs {
@@ -8,7 +9,7 @@ namespace mercs {
 class uCameraManage;
 
 // The element of sPlayer's list: probably a player. Its name, after its method, and the accessors' names are ours.
-struct Unk005861c4 {
+struct Unk005861c4 : public MtObject {
     uCameraManage* FUN_005861c4(); // the camera it is seen through
 
     bool isFlag(u32 bit) const {
@@ -18,7 +19,7 @@ struct Unk005861c4 {
         return isFlag(1);
     }
 
-    char unk00[0xcb0];
+    char unk04[0xcac];
     u32 unkCB0;
 };
 
@@ -56,6 +57,9 @@ class sPlayer : public MtSingleton<sPlayer> {
         Node* mpHead;
         Node* mpEnd;
     };
+
+    // Probably finds the object's place in the list.
+    void* FUN_00572fec(MtObject* object);
 
     List unk18;
 };
