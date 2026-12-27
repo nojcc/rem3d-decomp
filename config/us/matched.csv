@@ -1324,6 +1324,9 @@ address,name,unit
 00606548,_ZN5nZone16ShapeInfoCapsule4vf18ERKNS_13ShapeInfoBaseE,src/engine/nZone
 006065a8,_ZN5nZone16ShapeInfoCapsuleC1Ev,src/engine/nZone
 00606620,_ZN5nZone16ShapeInfoCapsuleD0Ev,src/engine/nZone
+006068fc,_ZN5nZone17ShapeInfoCylinder4vf18ERKNS_13ShapeInfoBaseE,src/engine/nZone
+0060695c,_ZN5nZone17ShapeInfoCylinderC1Ev,src/engine/nZone
+006069cc,_ZN5nZone17ShapeInfoCylinderD0Ev,src/engine/nZone
 00607634,_ZN5sArea12FUN_00607634Ej,src/engine/sArea
 00607638,_ZN5sArea12FUN_00607638EPK5MtDTI,src/engine/sArea
 006076f4,_ZN5sArea12FUN_006076f4EPK5MtDTI,src/engine/sArea
@@ -2297,6 +2300,10 @@ address,name,unit
 00718114,_ZNK5nZone16ShapeInfoCapsule4vf20Ev,src/engine/nZone
 007181c8,_ZNK5nZone16ShapeInfoCapsule4vf24ERK9MtVector3,src/engine/nZone
 007181d0,_ZNK5nZone16ShapeInfoCapsule6getDTIEv,src/engine/nZone
+007181dc,_ZNK5nZone17ShapeInfoCylinder4vf34Ev,src/engine/nZone
+0071823c,_ZNK5nZone17ShapeInfoCylinder4vf20Ev,src/engine/nZone
+007182e8,_ZNK5nZone17ShapeInfoCylinder4vf24ERK9MtVector3,src/engine/nZone
+007182f0,_ZNK5nZone17ShapeInfoCylinder6getDTIEv,src/engine/nZone
 0071855c,_ZNK5sArea5MyDTI11newInstanceEv,src/engine/sArea
 00718634,_ZNK5sArea6getDTIEv,src/engine/sArea
 00718650,_ZNK5sArea8AreaInfo5MyDTI11newInstanceEv,src/engine/sArea

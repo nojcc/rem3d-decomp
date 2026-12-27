@@ -4,6 +4,7 @@
 #include "engine/MtColor.h"
 #include "engine/MtEaseCurve.h"
 #include "engine/MtCapsule.h"
+#include "engine/MtCylinder.h"
 #include "engine/MtFloat2.h"
 #include "engine/MtHermiteCurve.h"
 #include "engine/MtMatrix.h"
@@ -57,6 +58,7 @@ class MtProperty {
         TYPE_CAPSULE = 0x2e,
         TYPE_AABB = 0x2f,
         TYPE_OBB = 0x30,
+        TYPE_CYLINDER = 0x31,
         TYPE_RANGEF = 0x37,
         TYPE_HERMITE_CURVE = 0x39,
         TYPE_SEPARATOR = 0x46, // past the end of the table; a guess
@@ -204,6 +206,10 @@ class MtProperty {
     }
     MtProperty(MtObject* owner, const char* name, MtCapsule* data, u16 attr = 0, u32 count = 0)
         : mName(name), mType(TYPE_CAPSULE), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
+          mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
+    }
+    MtProperty(MtObject* owner, const char* name, MtCylinder* data, u16 attr = 0, u32 count = 0)
+        : mName(name), mType(TYPE_CYLINDER), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
           mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
     }
     // The start or end of a group.

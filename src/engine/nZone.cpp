@@ -519,6 +519,44 @@ MtVector3 ShapeInfoCapsule::vf34() const {
 MT_NEW_INSTANCE(ShapeInfoAABB)
 #endif
 
+ShapeInfoCylinder::ShapeInfoCylinder() {
+    mCylinder.set(MtVector3(0.0f, 100.0f, 0.0f), MtVector3(0.0f, 0.0f, 0.0f), 50.0f);
+}
+
+#ifdef NON_MATCHING
+// Not matching: the allocation and the construction take each other's registers.
+MT_NEW_INSTANCE(ShapeInfoCylinder)
+
+// Not matching: the game calls vf34, which the compiler here puts inline.
+void ShapeInfoCylinder::vf38(const MtVector3& pos) {
+    MtVector3 move = pos - vf34();
+    mCylinder.p0 = mCylinder.p0 + move;
+    mCylinder.p1 = mCylinder.p1 + move;
+}
+#endif
+
+bool ShapeInfoCylinder::vf18(const ShapeInfoBase& other) {
+    const ShapeInfoCylinder& cylinder = static_cast<const ShapeInfoCylinder&>(other);
+    mDecay = cylinder.mDecay;
+    mCylinder = cylinder.mCylinder;
+    return true;
+}
+
+ShapeInfoCylinder::~ShapeInfoCylinder() {
+}
+
+u32 ShapeInfoCylinder::vf20() const {
+    return 6;
+}
+
+bool ShapeInfoCylinder::vf24(const MtVector3& pos) const {
+    return MtCylinder::FUN_001bddc0(mCylinder, pos);
+}
+
+MtVector3 ShapeInfoCylinder::vf34() const {
+    return addScaled(mCylinder.p0, mCylinder.p1 - mCylinder.p0, 0.5f);
+}
+
 #ifdef NON_MATCHING
 // Not matching: the tables of constants do not have the same layout.
 void ShapeInfoBase::vf10(MtPropertyList* list) {
@@ -605,6 +643,18 @@ void ShapeInfoCapsule::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP, 4));
     list->FUN_002234b8(MtProperty(this, "mCapsule", &mCapsule));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+}
+
+void ShapeInfoCylinder::vf10(MtPropertyList* list) {
+    ShapeInfoBase::vf10(list);
+    list->FUN_002234b8(MtProperty(this, "Shape", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Position0", &mCylinder.p0, 2));
+    list->FUN_002234b8(MtProperty(this, "Position1", &mCylinder.p1, 2));
+    list->FUN_002234b8(MtProperty(this, "Radius", &mCylinder.r, 2));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "mCylinder", &mCylinder));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }
 #endif
