@@ -420,6 +420,16 @@ address,name,unit
 0024e444,_ZN15cPrimTagManagerD0Ev,src/engine/cPrimTagManager
 0024e4cc,_ZN15cPrimTagManagernwEjj,src/engine/cPrimTagManager
 0024e868,_ZN15rCnsJointOffsetC1Ev,src/engine/rCnsJointOffset
+00252534,_ZN15uCnsJointOffset4vf64Ev,src/engine/uCnsJointOffset
+002526e4,_ZN15uCnsJointOffset4vf10EP14MtPropertyList,src/engine/uCnsJointOffset
+00252a78,_ZN15uCnsJointOffset4vf2CEPv,src/engine/uCnsJointOffset
+00252a7c,_ZN15uCnsJointOffset5MyDTID1Ev,src/engine/uCnsJointOffset
+00253fe0,_ZN15uCnsJointOffset4vf5CEv,src/engine/uCnsJointOffset
+00253fe4,_ZN15uCnsJointOffset4vf58Ev,src/engine/uCnsJointOffset
+00254010,_ZN15uCnsJointOffset12FUN_00254010Ev,src/engine/uCnsJointOffset
+00254018,_ZN15uCnsJointOffset12FUN_00254018Ej,src/engine/uCnsJointOffset
+00254064,_ZN15uCnsJointOffsetC1Ev,src/engine/uCnsJointOffset
+00254124,_ZN15uCnsJointOffsetD0Ev,src/engine/uCnsJointOffset
 0025584c,_ZN16MtBlockAllocator4vf10EP14MtPropertyList,src/engine/MtAllocator
 00255910,_ZN16MtBlockAllocator5MyDTID1Ev,src/engine/MtAllocator
 0025595c,_ZN16MtBlockAllocator4vf30EPv,src/engine/MtAllocator
@@ -1800,6 +1810,8 @@ address,name,unit
 006c7f34,_ZNK15cGUIInstMessage12FUN_006c7f34Ev,src/engine/cGUIInstMessage
 006c8810,_ZNK15cPrimTagManager5MyDTI11newInstanceEv,src/engine/cPrimTagManager
 006c8850,_ZNK15cPrimTagManager6getDTIEv,src/engine/cPrimTagManager
+006c8d04,_ZNK15uCnsJointOffset5MyDTI11newInstanceEv,src/engine/uCnsJointOffset
+006c8d44,_ZNK15uCnsJointOffset6getDTIEv,src/engine/uCnsJointOffset
 006c8f50,_ZNK16MtBlockAllocator6getDTIEv,src/engine/MtAllocator
 006ca344,_ZNK16rAIWayPointGraph4Link5MyDTI11newInstanceEv,src/engine/rAIWayPointGraph
 006cb38c,_ZNK17cGUIInstAnimation12FUN_006cb38cEv,src/engine/cGUIInstance
@@ -2422,6 +2434,7 @@ address,name,unit
 007686c8,__sti___19_cPrimTagManager_cpp,src/engine/cPrimTagManager
 00769274,__sti___19_rEventCollision_cpp,src/game/rEventCollision
 00769384,__sti___19_rEventCollision_cpp,src/demo/rEventCollision
+00769e6c,__sti___19_uCnsJointOffset_cpp,src/engine/uCnsJointOffset
 00776418,__sti___20_cParticleManager_cpp,src/engine/cParticleManager
 007799dc,__sti___20_rCollisionAdjust_cpp,src/game/rCollisionAdjust
 00779ac4,__sti___20_rCollisionAdjust_cpp,src/demo/rCollisionAdjust

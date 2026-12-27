@@ -64,6 +64,7 @@ vaddr,name,unit
 007686c8,__sti___19_cPrimTagManager_cpp,src/engine/cPrimTagManager
 00769274,__sti___19_rEventCollision_cpp,src/game/rEventCollision
 00769384,__sti___19_rEventCollision_cpp,src/demo/rEventCollision
+00769e6c,__sti___19_uCnsJointOffset_cpp,src/engine/uCnsJointOffset
 00776418,__sti___20_cParticleManager_cpp,src/engine/cParticleManager
 007799dc,__sti___20_rCollisionAdjust_cpp,src/game/rCollisionAdjust
 00779ac4,__sti___20_rCollisionAdjust_cpp,src/demo/rCollisionAdjust
@@ -130,6 +131,7 @@ vaddr,name,unit
 0083c5b4,.constdata,src/engine/sScene
 0083c844,.constdata,src/engine/sUnit
 0083c95c,.constdata,src/engine/uBaseModel
+0083cd7c,.constdata,src/engine/uCnsJointOffset
 0083cdc4,.constdata,src/engine/uCnsMatrix
 0083cf74,.constdata,src/engine/uColorCorrectFilter
 0083d03c,.constdata,src/engine/uConstraint
@@ -239,6 +241,7 @@ vaddr,name,unit
 0085bab4,_ZTV15cGUIInstMessage,
 0085bc0c,_ZTV15cPrimTagManager,
 0085bc2c,_ZTV15rCnsJointOffset,
+0085bda0,_ZTV15uCnsJointOffset,
 0085bed0,_ZTV16MtBlockAllocator,
 0085c65c,_ZTV17cGUIInstAnimation,
 0085c8dc,_ZTV18MtDefaultAllocator,
@@ -324,6 +327,7 @@ vaddr,name,unit
 00861d50,_ZTVN15MtHeapAllocator5MyDTIE,
 00861d8c,_ZTVN15cGUIInstMessage5MyDTIE,
 00861db4,_ZTVN15cPrimTagManager5MyDTIE,
+00861e94,_ZTVN15uCnsJointOffset5MyDTIE,
 00861ed0,_ZTVN16MtBlockAllocator5MyDTIE,
 00862190,_ZTVN16cParticleManager5MyDTIE,
 00862568,_ZTVN16rAIWayPointGraph4LinkE,
@@ -775,6 +779,7 @@ vaddr,name,unit
 009100f0,_ZN6uCnsIK3DTIE,
 00910114,_ZN6uCnsIK9uCnsJoint3DTIE,
 00910138,_ZN6uCnsIK9JointInfo3DTIE,
+0091015c,_ZN15uCnsJointOffset3DTIE,
 00910180,_ZN10uCnsMatrix3DTIE,
 00910210,_ZN19uColorCorrectFilter3DTIE,
 00910234,_ZN19uColorCorrectFilter9Corrector3DTIE,
@@ -848,6 +853,7 @@ vaddr,name,unit
 00917cb4,_ZN16rAIWayPointGraph4Link3DTIE,
 00917cfc,_ZN6rCnsIK3DTIE,
 00917d20,_ZN6rCnsIK9JointInfo3DTIE,
+00917d44,_ZN15rCnsJointOffset3DTIE,
 00917d68,_ZN10rCnsMatrix3DTIE,
 00918350,_ZN10sVibration3DTIE,
 00918428,_ZN9uEffect2D3DTIE,

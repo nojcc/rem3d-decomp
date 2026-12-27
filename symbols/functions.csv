@@ -531,6 +531,17 @@ vaddr,name,mangled
 0024e444,cPrimTagManager::~cPrimTagManager,_ZN15cPrimTagManagerD0Ev
 0024e4cc,cPrimTagManager::operator new,_ZN15cPrimTagManagernwEjj
 0024e868,rCnsJointOffset::rCnsJointOffset,_ZN15rCnsJointOffsetC1Ev
+00252534,uCnsJointOffset::vf64,_ZN15uCnsJointOffset4vf64Ev
+0025253c,uCnsJointOffset::vf60,_ZN15uCnsJointOffset4vf60EP9cResource
+002526e4,uCnsJointOffset::vf10,_ZN15uCnsJointOffset4vf10EP14MtPropertyList
+00252a78,uCnsJointOffset::vf2C,_ZN15uCnsJointOffset4vf2CEPv
+00252a7c,uCnsJointOffset::MyDTI::~MyDTI,_ZN15uCnsJointOffset5MyDTID1Ev
+00253fe0,uCnsJointOffset::vf5C,_ZN15uCnsJointOffset4vf5CEv
+00253fe4,uCnsJointOffset::vf58,_ZN15uCnsJointOffset4vf58Ev
+00254010,uCnsJointOffset::FUN_00254010,_ZN15uCnsJointOffset12FUN_00254010Ev
+00254018,uCnsJointOffset::FUN_00254018,_ZN15uCnsJointOffset12FUN_00254018Ej
+00254064,uCnsJointOffset::uCnsJointOffset,_ZN15uCnsJointOffsetC1Ev
+00254124,uCnsJointOffset::~uCnsJointOffset,_ZN15uCnsJointOffsetD0Ev
 0025584c,MtBlockAllocator::vf10,_ZN16MtBlockAllocator4vf10EP14MtPropertyList
 00255910,MtBlockAllocator::MyDTI::~MyDTI,_ZN16MtBlockAllocator5MyDTID1Ev
 00255914,MtBlockAllocator::memFree,_ZN16MtBlockAllocator7memFreeEPv
@@ -2144,6 +2155,8 @@ vaddr,name,mangled
 006c7f34,cGUIInstMessage::FUN_006c7f34,_ZNK15cGUIInstMessage12FUN_006c7f34Ev
 006c8810,cPrimTagManager::MyDTI::newInstance,_ZNK15cPrimTagManager5MyDTI11newInstanceEv
 006c8850,cPrimTagManager::getDTI,_ZNK15cPrimTagManager6getDTIEv
+006c8d04,uCnsJointOffset::MyDTI::newInstance,_ZNK15uCnsJointOffset5MyDTI11newInstanceEv
+006c8d44,uCnsJointOffset::getDTI,_ZNK15uCnsJointOffset6getDTIEv
 006c8ec8,MtBlockAllocator::MyDTI::newInstance,_ZNK16MtBlockAllocator5MyDTI11newInstanceEv
 006c8f50,MtBlockAllocator::getDTI,_ZNK16MtBlockAllocator6getDTIEv
 006ca344,rAIWayPointGraph::Link::MyDTI::newInstance,_ZNK16rAIWayPointGraph4Link5MyDTI11newInstanceEv
