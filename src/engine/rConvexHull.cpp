@@ -5,10 +5,6 @@
 
 #include <math.h>
 
-// The limits a box that is being grown starts from: the lowest and the highest vector.
-extern const MtVector3 DAT_008edb10;
-extern const MtVector3 DAT_008edb20;
-
 cGeomConvexHull::MyDTI cGeomConvexHull::DTI("cGeomConvexHull", dtiOf<MtGeomConvex>(), sizeof(cGeomConvexHull));
 rConvexHull::MyDTI rConvexHull::DTI("rConvexHull", dtiOf<cResource>(), sizeof(rConvexHull));
 

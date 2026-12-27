@@ -1,7 +1,8 @@
-// One original file: one static initialiser registers these classes, with cMotionSequenceSupport,
-// cCollisionNodeObject and cCollisionNodeGroup, which are not here yet: the registrations follow once all of them
-// are. The file's name is a guess within the length the order of the initialisers allows.
+// One original file: one static initialiser registers these classes, with cMotionSequenceSupport and
+// cCollisionNodeObject, which are not here yet: the registrations follow once all of them are. The file's name
+// is a guess within the length the order of the initialisers allows.
 #include "engine/cCollisionNode.h"
+#include "engine/cCollisionNodeGroup.h"
 #include "engine/cGeometryExpansion.h"
 #include "engine/cGeometryJoint.h"
 
@@ -11,6 +12,14 @@
 
 namespace nCollision {
 
+// Defined before the factories: the group's factory inlines it.
+cCollisionNodeGroup::cCollisionNodeGroup() : mGroupNodeArray(false) {
+    mAreaAABB.min = DAT_008edb20;
+    mAreaAABB.max = DAT_008edb10;
+    unk3C = 0;
+}
+
+MT_NEW_INSTANCE(cCollisionNodeGroup)
 MT_NEW_INSTANCE(cObjectBase)
 MT_NEW_INSTANCE(cGeometry)
 MT_NEW_INSTANCE(cGeometryExpansion)
@@ -24,6 +33,11 @@ MT_NEW_INSTANCE(cGeometryJoint)
 #ifdef NON_MATCHING
 void cObjectBase::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "Active", &mbActive));
+}
+
+void cCollisionNodeGroup::vf10(MtPropertyList* list) {
+    list->FUN_002234b8(MtProperty(this, "mAreaAABB", &mAreaAABB));
+    list->FUN_002234b8(MtProperty(this, "mGroupNodeArray", mGroupNodeArray));
 }
 #endif
 
@@ -403,4 +417,11 @@ void cGeometryJointGroup::FUN_00139a34(u32 number) {
     }
 }
 #endif
+
+cCollisionNodeGroup::~cCollisionNodeGroup() {
+    mGroupNodeArray.release();
+}
+
+MT_ALIGNED_NEW(cCollisionNodeGroup)
+
 } // namespace nCollision
