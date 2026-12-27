@@ -50,7 +50,7 @@ uBaseModel::~uBaseModel() {
             mpMaterials[i] = 0;
         }
     }
-    DTI.getAllocator()->free(mpMaterials);
+    DTI.getAllocator()->memFree(mpMaterials);
     if (mpModel) {
         mpModel->FUN_00697960();
         mpModel = 0;
@@ -217,7 +217,7 @@ void uBaseModel::vf50(rModel* model) {
     if (model) {
         num = model->unk84;
         if (num) {
-            materials = static_cast<nDraw::Resource**>(DTI.getAllocator()->alloc(num * sizeof(*materials), 16));
+            materials = static_cast<nDraw::Resource**>(DTI.getAllocator()->memAlloc(num * sizeof(*materials), 16));
             for (u32 i = 0; i < num; i++) {
                 materials[i] = model->vf40(i)->vf18();
             }
@@ -235,7 +235,7 @@ void uBaseModel::vf50(rModel* model) {
     } else {
         unk22C = 0;
     }
-    DTI.getAllocator()->free(mpMaterials);
+    DTI.getAllocator()->memFree(mpMaterials);
     mpModel = model;
     mpMaterials = materials;
     unkF8 = num;

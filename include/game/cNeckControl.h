@@ -30,7 +30,7 @@ class cNeckControl : public MtObject {
         virtual void vf10(MtPropertyList* list);
 
         static void operator delete[](void* p) {
-            DTI.getAllocator()->free(p);
+            DTI.getAllocator()->memFree(p);
         }
 
         bool mActive;

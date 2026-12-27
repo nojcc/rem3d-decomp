@@ -9,7 +9,7 @@ MT_NEW_INSTANCE(cPrimTexHandleManager)
 MT_ALIGNED_NEW(cPrimTexHandleManager)
 
 cPrimTexHandleManager::cPrimTexHandleManager(u32 textureMax) : unk04(0), mTextureMax(textureMax), unk0C(0) {
-    unk04 = static_cast<Entry*>(DTI.getAllocator()->alloc(mTextureMax * sizeof(Entry), 16));
+    unk04 = static_cast<Entry*>(DTI.getAllocator()->memAlloc(mTextureMax * sizeof(Entry), 16));
     if (unk04 == 0) {
         mTextureMax = 0;
         return;
@@ -22,7 +22,7 @@ cPrimTexHandleManager::cPrimTexHandleManager(u32 textureMax) : unk04(0), mTextur
 
 cPrimTexHandleManager::~cPrimTexHandleManager() {
     if (unk04) {
-        DTI.getAllocator()->free(unk04);
+        DTI.getAllocator()->memFree(unk04);
         unk04 = 0;
     }
 }

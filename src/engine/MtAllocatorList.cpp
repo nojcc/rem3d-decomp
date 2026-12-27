@@ -53,9 +53,9 @@ void MtAllocator::FUN_0066d3b4(u32 type, void* p) {
     DAT_008ee014.FUN_0080a9f0();
     char* first = Unk008edcc0::getInstance()->unk000;
     if (type == 8 || type == 10) {
-        reinterpret_cast<MtAllocator*>(first)->free(p);
+        reinterpret_cast<MtAllocator*>(first)->memFree(p);
     } else {
-        reinterpret_cast<MtAllocator*>(first + 0xa4)->free(p);
+        reinterpret_cast<MtAllocator*>(first + 0xa4)->memFree(p);
     }
     DAT_008ee014.FUN_0080aa64();
 }

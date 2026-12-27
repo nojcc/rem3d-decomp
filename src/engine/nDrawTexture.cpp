@@ -127,7 +127,7 @@ Texture::~Texture() {
                 unk34[i] = 0;
             }
         }
-        DTI.getAllocator()->free(unk34);
+        DTI.getAllocator()->memFree(unk34);
         unk34 = 0;
     }
     if (unk38) {
@@ -137,11 +137,11 @@ Texture::~Texture() {
                 unk38[i] = 0;
             }
         }
-        DTI.getAllocator()->free(unk38);
+        DTI.getAllocator()->memFree(unk38);
         unk38 = 0;
     }
     unk3C = 0;
-    DTI.getAllocator()->free(unk48);
+    DTI.getAllocator()->memFree(unk48);
     if (unk74) {
         if (unk74->unk18) {
             unk74->unk18->FUN_006024dc();
@@ -171,7 +171,7 @@ Texture::~Texture() {
             unk74->unk30->FUN_006024dc();
             unk74->unk30 = 0;
         }
-        DTI.getAllocator()->free(unk74);
+        DTI.getAllocator()->memFree(unk74);
         unk74 = 0;
     }
     switch (mUsageType) {

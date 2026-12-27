@@ -70,10 +70,10 @@ u32 MtMemoryStream::vf40(const void* src, u32 size) {
     if (mMode & MODE_GROW) {
         while (mPos + size >= mSize) {
             u32 newSize = mSize * 2;
-            u8* buffer = static_cast<u8*>(mpAllocator->alloc(newSize, 16));
+            u8* buffer = static_cast<u8*>(mpAllocator->memAlloc(newSize, 16));
             memcpy(buffer, mpBuffer, mPos);
             mSize = newSize;
-            mpAllocator->free(mpBuffer);
+            mpAllocator->memFree(mpBuffer);
             mpBuffer = buffer;
         }
     }
@@ -116,12 +116,12 @@ MtMemoryStream::MtMemoryStream(u32 size, u32 mode, MtAllocator* allocator) : mpA
     mPos = 0;
     mSize = size;
     mMode = mode;
-    mpBuffer = static_cast<u8*>(mpAllocator->alloc(size, 16));
+    mpBuffer = static_cast<u8*>(mpAllocator->memAlloc(size, 16));
 }
 
 MtMemoryStream::~MtMemoryStream() {
     if (mMode & MODE_GROW) {
-        mpAllocator->free(mpBuffer);
+        mpAllocator->memFree(mpBuffer);
     }
     mpBuffer = 0;
     mPos = 0;

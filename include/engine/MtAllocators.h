@@ -8,10 +8,10 @@
 class MtDefaultAllocator : public MtAllocator {
     MT_CLASS(MtDefaultAllocator)
 
-    virtual void* alloc(u32 size, u32 align);
-    virtual void* alloc(u32 size, u32 align, u32 id);
+    virtual void* memAlloc(u32 size, u32 align);
+    virtual void* memAlloc(u32 size, u32 align, u32 id);
     virtual void* vf28(u32 size, u32 align, u32 id, u32 flags);
-    virtual void free(void* p);
+    virtual void memFree(void* p);
     virtual u32 vf30(void* p);
 };
 
@@ -21,12 +21,12 @@ class MtHeapAllocator : public MtAllocator {
 
     virtual ~MtHeapAllocator();
     virtual void vf10(MtPropertyList* list);
-    virtual void* alloc(u32 size, u32 align);
-    virtual void* alloc(u32 size, u32 align, u32 id);
+    virtual void* memAlloc(u32 size, u32 align);
+    virtual void* memAlloc(u32 size, u32 align, u32 id);
     virtual void* vf28(u32, u32, u32, u32) {
         return 0;
     } // removed from the vtable in the image
-    virtual void free(void* p);
+    virtual void memFree(void* p);
     virtual u32 vf30(void* p);
 
     // The heap's own record, at the start of its area.
@@ -62,12 +62,12 @@ class MtBlockAllocator : public MtAllocator {
 
     virtual ~MtBlockAllocator();
     virtual void vf10(MtPropertyList* list);
-    virtual void* alloc(u32 size, u32 align);
-    virtual void* alloc(u32 size, u32 align, u32 id);
+    virtual void* memAlloc(u32 size, u32 align);
+    virtual void* memAlloc(u32 size, u32 align, u32 id);
     virtual void* vf28(u32, u32, u32, u32) {
         return 0;
     } // removed from the vtable in the image
-    virtual void free(void* p);
+    virtual void memFree(void* p);
     virtual u32 vf30(void* p);
     virtual void vf34(); // arguments not known
 
@@ -84,12 +84,12 @@ class MtVirtualAllocator : public MtAllocator {
 
     virtual ~MtVirtualAllocator();
     virtual void vf10(MtPropertyList* list);
-    virtual void* alloc(u32 size, u32 align);
-    virtual void* alloc(u32 size, u32 align, u32 id);
+    virtual void* memAlloc(u32 size, u32 align);
+    virtual void* memAlloc(u32 size, u32 align, u32 id);
     virtual void* vf28(u32, u32, u32, u32) {
         return 0;
     } // removed from the vtable in the image
-    virtual void free(void* p);
+    virtual void memFree(void* p);
     virtual u32 vf30(void* p);
     virtual void vf34(); // arguments not known
 

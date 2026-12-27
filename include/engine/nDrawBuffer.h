@@ -47,7 +47,7 @@ class DMABuffer : public Buffer {
 
     DMABuffer() {
         unk1C = 0;
-        unk18 = DTI.getAllocator()->alloc(0, 16);
+        unk18 = DTI.getAllocator()->memAlloc(0, 16);
         unk14 = 0;
         if (unk18 == 0) {
             Unk00916178::get().FUN_00809390("DmaBuffer memAlloc Failed!!");

@@ -23,7 +23,7 @@ class cSystem : public MtObject {
         return &DTI;
     }
     static void* operator new(size_t size) throw() {
-        return DTI.getAllocator()->alloc(size, 16, DTI.mID);
+        return DTI.getAllocator()->memAlloc(size, 16, DTI.mID);
     }
     static void operator delete(void* p);
     static void* operator new(size_t size, u32 align) throw();

@@ -44,11 +44,11 @@ u32 rAIWayPoint::Link::getNumberOfAttribute() {
 
 void rAIWayPoint::Link::setNumberOfAttribute(u32 num) {
     if (mpAttribute) {
-        DTI.getAllocator()->free(mpAttribute);
+        DTI.getAllocator()->memFree(mpAttribute);
         mpAttribute = 0;
     }
     if (num) {
-        mpAttribute = static_cast<u32*>(DTI.getAllocator()->alloc(num * sizeof(u32), 16));
+        mpAttribute = static_cast<u32*>(DTI.getAllocator()->memAlloc(num * sizeof(u32), 16));
         memset(mpAttribute, 0, num * sizeof(u32));
     }
     mNumberOfAttribute = num;
@@ -66,7 +66,7 @@ rAIWayPoint::Link::Link() {
 
 rAIWayPoint::Link::~Link() {
     if (!unk4 && mpAttribute) {
-        DTI.getAllocator()->free(mpAttribute);
+        DTI.getAllocator()->memFree(mpAttribute);
     }
 }
 
@@ -145,11 +145,11 @@ u32 rAIWayPoint::Node::getNumberOfExpData() {
 
 void rAIWayPoint::Node::setNumberOfExpData(u32 num) {
     if (mpExpData) {
-        DTI.getAllocator()->free(mpExpData);
+        DTI.getAllocator()->memFree(mpExpData);
         mpExpData = 0;
     }
     if (num) {
-        mpExpData = static_cast<u32*>(DTI.getAllocator()->alloc(num * sizeof(u32), 16));
+        mpExpData = static_cast<u32*>(DTI.getAllocator()->memAlloc(num * sizeof(u32), 16));
         memset(mpExpData, 0, num * sizeof(u32));
     }
     mNumberOfExpData = num;
@@ -161,11 +161,11 @@ u32 rAIWayPoint::Node::getNumberOfAttribute() {
 
 void rAIWayPoint::Node::setNumberOfAttribute(u32 num) {
     if (mpAttribute) {
-        DTI.getAllocator()->free(mpAttribute);
+        DTI.getAllocator()->memFree(mpAttribute);
         mpAttribute = 0;
     }
     if (num) {
-        mpAttribute = static_cast<u32*>(DTI.getAllocator()->alloc(num * sizeof(u32), 16));
+        mpAttribute = static_cast<u32*>(DTI.getAllocator()->memAlloc(num * sizeof(u32), 16));
         memset(mpAttribute, 0, num * sizeof(u32));
     }
     mNumberOfAttribute = num;
@@ -202,10 +202,10 @@ rAIWayPoint::Node::~Node() {
     }
     if (!unk30) {
         if (mpAttribute) {
-            DTI.getAllocator()->free(mpAttribute);
+            DTI.getAllocator()->memFree(mpAttribute);
         }
         if (mpExpData) {
-            DTI.getAllocator()->free(mpExpData);
+            DTI.getAllocator()->memFree(mpExpData);
         }
     }
 }
@@ -234,6 +234,6 @@ rAIWayPoint::~rAIWayPoint() {
         delete[] unk78;
     }
     if (unk7C) {
-        DTI.getAllocator()->free(unk7C);
+        DTI.getAllocator()->memFree(unk7C);
     }
 }

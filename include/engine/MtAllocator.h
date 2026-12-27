@@ -8,6 +8,8 @@
 #include "engine/Unk00267658.h"
 
 // A source of memory. vf10 names mName, mType, mAttr, mTotalSize, mUsedSize and mMaxUsedSize; the other names are ours.
+// By the link order the function that frees comes after the registration class and before the two that allocate; ours
+// fit that.
 class MtAllocator : public MtObject {
     MT_CLASS(MtAllocator)
 
@@ -16,10 +18,10 @@ class MtAllocator : public MtObject {
     // Probably set the allocator up: vf18 also puts it in the list of them.
     virtual void vf18(const char* name, u16 type, u32 unk, u16 attr);
     virtual void vf1C(const char* name, u16 type, u32 unk, u16 attr);
-    virtual void* alloc(u32 size, u32 align) = 0;
-    virtual void* alloc(u32 size, u32 align, u32 id) = 0; // id: the class's, from its registration
+    virtual void* memAlloc(u32 size, u32 align) = 0;
+    virtual void* memAlloc(u32 size, u32 align, u32 id) = 0; // id: the class's, from its registration
     virtual void* vf28(u32 size, u32 align, u32 id, u32 flags) = 0;
-    virtual void free(void* p) = 0;
+    virtual void memFree(void* p) = 0;
     virtual u32 vf30(void* p) = 0; // the size of a block
 
     // Enter and leave the critical section, if mAttr asks for it.

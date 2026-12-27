@@ -27,7 +27,7 @@ class MtString {
         if (length == 0) {
             mpData = 0;
         } else {
-            mpData = static_cast<Data*>(DAT_008be710->alloc(length + 12, 16));
+            mpData = static_cast<Data*>(DAT_008be710->memAlloc(length + 12, 16));
             mpData->mRefCount = 1;
             mpData->mLength = length;
             strcpy(mpData->mStr, str);
@@ -43,7 +43,7 @@ class MtString {
         if (length == 0) {
             mpData = 0;
         } else {
-            mpData = static_cast<Data*>(DAT_008be710->alloc(length + 12, 16));
+            mpData = static_cast<Data*>(DAT_008be710->memAlloc(length + 12, 16));
             mpData->mRefCount = 1;
             mpData->mLength = length;
             strcpy(mpData->mStr, str);
@@ -72,7 +72,7 @@ class MtString {
   private:
     void release() {
         if (mpData && FUN_00804508(&mpData->mRefCount) == 0) {
-            DAT_008be710->free(mpData);
+            DAT_008be710->memFree(mpData);
         }
     }
 };

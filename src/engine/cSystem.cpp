@@ -44,9 +44,9 @@ void cSystem::FUN_0064ef7c() {
 #endif
 
 void cSystem::operator delete(void* p) {
-    DTI.getAllocator()->free(p);
+    DTI.getAllocator()->memFree(p);
 }
 
 void* cSystem::operator new(size_t size, u32 align) throw() {
-    return DTI.getAllocator()->alloc(size, align, DTI.mID);
+    return DTI.getAllocator()->memAlloc(size, align, DTI.mID);
 }

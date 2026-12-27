@@ -26,7 +26,7 @@ static inline MtVector3 normalized(const MtVector3& v, f32 length) {
 sEffect::~sEffect() {
     mpInstance = 0;
     if (mpTempBuff) {
-        DTI.getAllocator()->free(mpTempBuff);
+        DTI.getAllocator()->memFree(mpTempBuff);
         mpTempBuff = 0;
         mTempBuffSize = 0;
     }
@@ -307,7 +307,7 @@ sEffect::sEffect() {
     mRandom.FUN_0066dcc0(mRandomSeed);
     mTempBuffSize = 0x8000;
     mpTempBuff = 0;
-    mpTempBuff = DTI.getAllocator()->alloc(mTempBuffSize, 16);
+    mpTempBuff = DTI.getAllocator()->memAlloc(mTempBuffSize, 16);
     mEffectFps = sMain::mpInstance ? sMain::mpInstance->mFps : 60.0f;
     mEffectFpsEnable = false;
     mDefaultScreenSize.w = 420;

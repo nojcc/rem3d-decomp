@@ -10,7 +10,7 @@ class cAITreeBase : public cAITask {
         MT_CLASS(Node)
 
         static void operator delete[](void* p) {
-            DTI.getAllocator()->free(p);
+            DTI.getAllocator()->memFree(p);
         }
         virtual ~Node();
 

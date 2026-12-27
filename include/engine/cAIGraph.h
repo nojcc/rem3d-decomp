@@ -11,7 +11,7 @@ class cAIGraph : public cAITask {
     // Frees memory with the graph's allocator. The name is ours.
     static void freeMemory(void* p) {
         if (p) {
-            DTI.getAllocator()->free(p);
+            DTI.getAllocator()->memFree(p);
         }
     }
 
@@ -32,7 +32,7 @@ class cAIGraph : public cAITask {
         };
 
         static void operator delete[](void* p) {
-            DTI.getAllocator()->free(p);
+            DTI.getAllocator()->memFree(p);
         }
         virtual ~Node();
         virtual void vf10(MtPropertyList* list);
@@ -58,7 +58,7 @@ class cAIGraph : public cAITask {
         MT_CLASS(Area)
 
         static void operator delete[](void* p) {
-            DTI.getAllocator()->free(p);
+            DTI.getAllocator()->memFree(p);
         }
         virtual ~Area();
 

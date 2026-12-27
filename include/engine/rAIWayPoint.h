@@ -14,10 +14,10 @@ class rAIWayPoint : public cResource {
         MT_CLASS(Link)
 
         static void* operator new[](size_t size) throw() {
-            return DTI.getAllocator()->alloc(size, 16, DTI.mID);
+            return DTI.getAllocator()->memAlloc(size, 16, DTI.mID);
         }
         static void operator delete[](void* p) {
-            DTI.getAllocator()->free(p);
+            DTI.getAllocator()->memFree(p);
         }
 
         Link();

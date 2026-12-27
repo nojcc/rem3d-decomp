@@ -89,10 +89,10 @@ u32 FUN_00478bfc(const char* str, u32 crc);
         return &DTI;                                                                                      \
     }                                                                                                     \
     static void* operator new(size_t size) throw() {                                                      \
-        return DTI.getAllocator()->alloc(size, 16, DTI.mID);                                              \
+        return DTI.getAllocator()->memAlloc(size, 16, DTI.mID);                                           \
     }                                                                                                     \
     static void operator delete(void* p) {                                                                \
-        DTI.getAllocator()->free(p);                                                                      \
+        DTI.getAllocator()->memFree(p);                                                                   \
     }                                                                                                     \
     static void* operator new(size_t size, u32 align) throw();
 
@@ -107,9 +107,9 @@ u32 FUN_00478bfc(const char* str, u32 crc);
         return new T args;                  \
     }
 
-#define MT_ALIGNED_NEW(T)                                       \
-    void* T::operator new(size_t size, u32 align) throw() {     \
-        return DTI.getAllocator()->alloc(size, align, DTI.mID); \
+#define MT_ALIGNED_NEW(T)                                          \
+    void* T::operator new(size_t size, u32 align) throw() {        \
+        return DTI.getAllocator()->memAlloc(size, align, DTI.mID); \
     }
 
 #endif

@@ -33,9 +33,9 @@ cPrimTagList::Result sLtPrimitive::vf34(void* context) {
     cPrim* prim = mpPrim[0];
     u32 num = prim->mpTagList->getMarkNum();
     if (num != 0) {
-        void* work = DAT_008ee120[6]->alloc(num * 8, 16);
+        void* work = DAT_008ee120[6]->memAlloc(num * 8, 16);
         prim->FUN_004925e0(work);
-        DAT_008ee120[6]->free(work);
+        DAT_008ee120[6]->memFree(work);
         DrawList list;
         list.mpEntries = prim->mpTagList->getMarkEntry(0);
         list.mNum = num;

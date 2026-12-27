@@ -26,7 +26,7 @@ class Unk0066fd64 : public MtObject {
     }
     virtual ~Unk0066fd64() {
         if (unk04) {
-            cAIGraph::DTI.getAllocator()->free(unk04);
+            cAIGraph::DTI.getAllocator()->memFree(unk04);
         }
         unk04 = 0;
         unk0C = 0;

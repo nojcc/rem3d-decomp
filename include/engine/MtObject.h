@@ -43,11 +43,11 @@ class MtObject {
 #include "engine/MtAllocator.h"
 
 inline void* MtObject::operator new(size_t size) throw() {
-    return DAT_008ee120[1]->alloc(size, 16);
+    return DAT_008ee120[1]->memAlloc(size, 16);
 }
 
 inline void MtObject::operator delete(void* p) {
-    DAT_008ee120[1]->free(p);
+    DAT_008ee120[1]->memFree(p);
 }
 
 #endif

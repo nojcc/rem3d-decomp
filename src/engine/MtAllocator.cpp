@@ -96,11 +96,11 @@ MtAllocator::~MtAllocator() {
     FUN_0066d354();
 }
 
-void* MtDefaultAllocator::alloc(u32 size, u32 align) {
+void* MtDefaultAllocator::memAlloc(u32 size, u32 align) {
     return vf28(size, align, 0, 0);
 }
 
-void* MtDefaultAllocator::alloc(u32 size, u32 align, u32 id) {
+void* MtDefaultAllocator::memAlloc(u32 size, u32 align, u32 id) {
     return vf28(size, align, id, 0);
 }
 
@@ -122,7 +122,7 @@ void* MtDefaultAllocator::vf28(u32 size, u32 align, u32, u32) {
 
 #ifdef NON_MATCHING
 // The original calls the last function and returns; here the call is a tail call.
-void MtDefaultAllocator::free(void* p) {
+void MtDefaultAllocator::memFree(void* p) {
     if (!p) {
         return;
     }
@@ -174,7 +174,7 @@ static inline void insertFree(MtHeapAllocator::Block* lists, MtHeapAllocator::Bl
 #ifdef NON_MATCHING
 // The original keeps two additions of constants apart that are joined here (the size asked for, and the number of the
 // list), computes both list numbers in one stack slot and rounds the block's address with other registers.
-void* MtHeapAllocator::alloc(u32 size, u32 align) {
+void* MtHeapAllocator::memAlloc(u32 size, u32 align) {
     FUN_0018d13c();
     u32 units = (align + sizeof(Block) + size + 15) >> 4;
     Block* prevFree = &mFreeList[listIndex(units)];
@@ -219,7 +219,7 @@ void* MtHeapAllocator::alloc(u32 size, u32 align) {
 }
 
 // The original calls the last function and returns, at both ends; here the calls are tail calls.
-void MtHeapAllocator::free(void* p) {
+void MtHeapAllocator::memFree(void* p) {
     if (!p) {
         return;
     }
@@ -250,8 +250,8 @@ void MtHeapAllocator::free(void* p) {
 }
 #endif
 
-void* MtHeapAllocator::alloc(u32 size, u32 align, u32) {
-    return alloc(size, align);
+void* MtHeapAllocator::memAlloc(u32 size, u32 align, u32) {
+    return memAlloc(size, align);
 }
 
 u32 MtHeapAllocator::vf30(void* p) {
@@ -281,11 +281,11 @@ void MtVirtualAllocator::vf10(MtPropertyList* list) {
     MtAllocator::vf10(list);
 }
 
-void* MtBlockAllocator::alloc(u32 size, u32 align, u32) {
-    return alloc(size, align);
+void* MtBlockAllocator::memAlloc(u32 size, u32 align, u32) {
+    return memAlloc(size, align);
 }
 
-void* MtBlockAllocator::alloc(u32 size, u32) {
+void* MtBlockAllocator::memAlloc(u32 size, u32) {
     FUN_0018d13c();
     void* p = 0;
     if (mBlockSize >= size && mEmptyPt) {
@@ -301,7 +301,7 @@ void* MtBlockAllocator::alloc(u32 size, u32) {
 
 #ifdef NON_MATCHING
 // The original calls the last function and returns; here the call is a tail call.
-void MtBlockAllocator::free(void* p) {
+void MtBlockAllocator::memFree(void* p) {
     if (!p) {
         return;
     }
@@ -328,8 +328,8 @@ MtBlockAllocator::~MtBlockAllocator() {
     FUN_0066d3b4(type, mpArea);
 }
 
-void* MtVirtualAllocator::alloc(u32 size, u32 align, u32) {
-    return alloc(size, align);
+void* MtVirtualAllocator::memAlloc(u32 size, u32 align, u32) {
+    return memAlloc(size, align);
 }
 
 u32 MtVirtualAllocator::vf30(void* p) {

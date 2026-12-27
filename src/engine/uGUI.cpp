@@ -346,11 +346,11 @@ void uGUI::vf64(bool play) {
 #endif
 
 void* uGUI::vf74(u32 size) {
-    return DTI.getAllocator()->alloc(size, 16);
+    return DTI.getAllocator()->memAlloc(size, 16);
 }
 
 void uGUI::vf78(void* p) {
-    DTI.getAllocator()->free(p);
+    DTI.getAllocator()->memFree(p);
 }
 
 void uGUI::vf7C(Unk006f0994*, Unk006f0994*) {
