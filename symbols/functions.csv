@@ -364,6 +364,7 @@ vaddr,name,mangled
 0046b5e8,Unk0046b3d0::FUN_0046b5e8,_ZN11Unk0046b3d012FUN_0046b5e8ERK9MtVector4S2_
 0046bf18,nHID::CameraParam::~CameraParam,_ZN4nHID11CameraParamD0Ev
 0046c7e4,nHID::StereoCameraParam::vf10,_ZN4nHID17StereoCameraParam4vf10EP14MtPropertyList
+0046ce04,nHID::StereoCameraParam::Dti::~Dti,_ZN4nHID17StereoCameraParam3DtiD1Ev
 0046ce08,nHID::StereoCameraParam::~StereoCameraParam,_ZN4nHID17StereoCameraParamD0Ev
 00470ae8,Unk008be7a0::FUN_00470ae8,
 00472ebc,sPad::Pad::FUN_00472ebc,_ZN4sPad3Pad12FUN_00472ebcEt
@@ -563,12 +564,14 @@ vaddr,name,mangled
 00603714,nZone::ShapeInfoAABB::FUN_00603714,_ZN5nZone13ShapeInfoAABB12FUN_00603714ERK9MtVector3
 0060371c,nZone::ShapeInfoAABB::FUN_0060371c,_ZN5nZone13ShapeInfoAABB12FUN_0060371cERK9MtVector3
 00603c90,nZone::ShapeInfoAABB::vf18,_ZN5nZone13ShapeInfoAABB4vf18ERKNS_13ShapeInfoBaseE
+00603ce8,nZone::ShapeInfoAABB::Dti::~Dti,_ZN5nZone13ShapeInfoAABB3DtiD1Ev
 00603cec,nZone::ShapeInfoAABB::FUN_00603cec,_ZN5nZone13ShapeInfoAABB12FUN_00603cecERK9MtVector3
 00603cf4,nZone::ShapeInfoAABB::FUN_00603cf4,_ZN5nZone13ShapeInfoAABB12FUN_00603cf4ERK9MtVector3j
 00603da0,nZone::ShapeInfoAABB::ShapeInfoAABB,_ZN5nZone13ShapeInfoAABBC1Ev
 00603e10,nZone::ShapeInfoAABB::~ShapeInfoAABB,_ZN5nZone13ShapeInfoAABBD0Ev
 006043a4,nZone::ShapeInfoBase::vf38,_ZN5nZone13ShapeInfoBase4vf38ERK9MtVector3
 006044c4,nZone::ShapeInfoBase::vf18,_ZN5nZone13ShapeInfoBase4vf18ERKS0_
+006044d4,nZone::ShapeInfoBase::Dti::~Dti,_ZN5nZone13ShapeInfoBase3DtiD1Ev
 006044d8,nZone::ShapeInfoBase::FUN_006044d8,_ZN5nZone13ShapeInfoBase12FUN_006044d8Ef
 0060450c,nZone::ShapeInfoBase::ShapeInfoBase,_ZN5nZone13ShapeInfoBaseC1Ev
 00604528,nZone::ShapeInfoBase::~ShapeInfoBase,_ZN5nZone13ShapeInfoBaseD0Ev

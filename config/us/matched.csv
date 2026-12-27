@@ -344,6 +344,7 @@ address,name,unit
 0045f4e4,_ZN3app16rCollisionAdjust4vf10EP14MtPropertyList,src/demo/rCollisionAdjust
 0046bf18,_ZN4nHID11CameraParamD0Ev,src/engine/nHIDCameraParam
 0046c7e4,_ZN4nHID17StereoCameraParam4vf10EP14MtPropertyList,src/engine/nHIDCameraParam
+0046ce04,_ZN4nHID17StereoCameraParam3DtiD1Ev,src/engine/nHIDCameraParam
 0046ce08,_ZN4nHID17StereoCameraParamD0Ev,src/engine/nHIDCameraParam
 00472ebc,_ZN4sPad3Pad12FUN_00472ebcEt,src/engine/sPad
 00473938,_ZN4sPad3Pad12FUN_00473938Et,src/engine/sPad
@@ -567,6 +568,7 @@ address,name,unit
 00603e10,_ZN5nZone13ShapeInfoAABBD0Ev,src/engine/nZoneShapeInfo
 006043a4,_ZN5nZone13ShapeInfoBase4vf38ERK9MtVector3,src/engine/nZoneShapeInfo
 006044c4,_ZN5nZone13ShapeInfoBase4vf18ERKS0_,src/engine/nZoneShapeInfo
+006044d4,_ZN5nZone13ShapeInfoBase3DtiD1Ev,src/engine/nZoneShapeInfo
 006044d8,_ZN5nZone13ShapeInfoBase12FUN_006044d8Ef,src/engine/nZoneShapeInfo
 0060450c,_ZN5nZone13ShapeInfoBaseC1Ev,src/engine/nZoneShapeInfo
 00604528,_ZN5nZone13ShapeInfoBaseD0Ev,src/engine/nZoneShapeInfo
