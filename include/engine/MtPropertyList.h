@@ -1,0 +1,95 @@
+#ifndef ENGINE_MT_PROPERTY_LIST_H
+#define ENGINE_MT_PROPERTY_LIST_H
+
+#include "engine/MtObject.h"
+#include "engine/MtVector.h"
+
+// One property of an object: either a member at mpData, or functions that read and write the value.
+class MtProperty {
+  public:
+    enum Type {
+        TYPE_CLASS_PTR = 0x02,
+        TYPE_BOOL = 0x03,
+        TYPE_U32 = 0x06,
+        TYPE_S32 = 0x0a,
+        TYPE_F32 = 0x0c,
+        TYPE_VECTOR3 = 0x14
+    };
+    enum Attr {
+        ATTR_READ_ONLY = 0x01, // a guess
+        ATTR_ARRAY = 0x20,     // a guess
+        ATTR_ACCESSOR = 0x80   // a guess
+    };
+    typedef void (MtObject::*Func)();
+
+    MtProperty(const char* name, bool* data, MtObject* owner, u16 attr = 0)
+        : mName(name), mType(TYPE_BOOL), mAttr(attr), mpOwner(owner), mpData(data), mCount(0), mSet(0), mSetCount(0),
+          mIndex(0), mpNext(0), mpPrev(0) {
+    }
+    MtProperty(const char* name, u32* data, MtObject* owner, u16 attr = 0)
+        : mName(name), mType(TYPE_U32), mAttr(attr), mpOwner(owner), mpData(data), mCount(0), mSet(0), mSetCount(0),
+          mIndex(0), mpNext(0), mpPrev(0) {
+    }
+    MtProperty(const char* name, s32* data, MtObject* owner, u16 attr = 0)
+        : mName(name), mType(TYPE_S32), mAttr(attr), mpOwner(owner), mpData(data), mCount(0), mSet(0), mSetCount(0),
+          mIndex(0), mpNext(0), mpPrev(0) {
+    }
+    MtProperty(const char* name, f32* data, MtObject* owner, u16 attr = 0)
+        : mName(name), mType(TYPE_F32), mAttr(attr), mpOwner(owner), mpData(data), mCount(0), mSet(0), mSetCount(0),
+          mIndex(0), mpNext(0), mpPrev(0) {
+    }
+    MtProperty(const char* name, MtVector3* data, MtObject* owner, u16 attr = 0)
+        : mName(name), mType(TYPE_VECTOR3), mAttr(attr), mpOwner(owner), mpData(data), mCount(0), mSet(0), mSetCount(0),
+          mIndex(0), mpNext(0), mpPrev(0) {
+    }
+    // A value behind a getter and a setter.
+    template <class Get, class Set>
+    MtProperty(const char* name, Type type, MtObject* owner, Get get, Set set, u16 attr = 0, Func getCount = 0,
+               Func setCount = 0)
+        : mName(name), mType(type), mAttr(attr | ATTR_ACCESSOR), mpOwner(owner), mGet(reinterpret_cast<Func>(get)),
+          mGetCount(getCount), mSet(reinterpret_cast<Func>(set)), mSetCount(setCount), mIndex(0), mpNext(0), mpPrev(0) {
+    }
+    // An array behind accessors that take an index, and two for its length.
+    template <class Get, class Set, class GetCount, class SetCount>
+    MtProperty(const char* name, Type type, MtObject* owner, Get get, Set set, GetCount getCount, SetCount setCount,
+               u16 attr = 0)
+        : mName(name), mType(type), mAttr(attr | ATTR_ACCESSOR | ATTR_ARRAY), mpOwner(owner),
+          mGet(reinterpret_cast<Func>(get)), mGetCount(reinterpret_cast<Func>(getCount)),
+          mSet(reinterpret_cast<Func>(set)), mSetCount(reinterpret_cast<Func>(setCount)), mIndex(0), mpNext(0),
+          mpPrev(0) {
+    }
+
+    const char* mName;
+    u16 mType;
+    u16 mAttr;
+    MtObject* mpOwner;
+    union {
+        void* mpData;
+        Func mGet;
+    };
+    union {
+        u32 mCount;
+        Func mGetCount;
+    };
+    Func mSet;
+    Func mSetCount;
+    u32 mIndex;
+    MtProperty* mpNext;
+    MtProperty* mpPrev;
+};
+
+// The properties a class declares.
+class MtPropertyList : public MtObject {
+    MT_CLASS(MtPropertyList)
+
+    MtPropertyList() : mpElement(0) {
+    }
+    virtual ~MtPropertyList();
+
+    // Adds a copy of prop at the head of the list.
+    void FUN_002234b8(const MtProperty& prop);
+
+    MtProperty* mpElement;
+};
+
+#endif

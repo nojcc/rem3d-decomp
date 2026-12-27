@@ -9,6 +9,7 @@ class cResource : public MtObject {
 
     cResource();
     virtual ~cResource();
+    virtual void vf10(MtPropertyList* list);
     virtual void vf18();
     virtual const char* getExt() const; // the file's extension
     virtual void vf20();
