@@ -62,7 +62,31 @@ class Section:
         return self.address is not None and not self.context and not self.elsewhere
 
 
-def load_objects(all_units, names_of_plain):
+def is_helper(symbol):
+    """A function armcc generates and numbers in its file: <Func1>, <Func2> and so on."""
+    return symbol["name"].startswith("<Func") and symbol["shndx"] != SHN_UNDEF
+
+
+def plain_helper_names(obj, plain):
+    """Give the generated helpers of a file with NON_MATCHING code the names they have without it, which the function
+    table uses: armcc numbers them after what the file holds. The same function refers to the same helper at the same
+    place in both compiles. A helper only NON_MATCHING code refers to gets a name that no row has."""
+    defined = {y["name"]: y["shndx"] for y in plain.symbols() if y["type"] == STT_FUNC and y["shndx"] != SHN_UNDEF}
+    symbols, relocations = list(plain.symbols()), plain.relocations()
+    found = {}  # symbol index in obj -> the name without NON_MATCHING
+    for y in obj.symbols:
+        if y["type"] != STT_FUNC or y["shndx"] == SHN_UNDEF or y["name"] not in defined:
+            continue
+        there = {offset: symbols[k] for offset, _, k in relocations.get(defined[y["name"]], [])}
+        for offset, _, k in obj.relocations.get(y["shndx"], []):
+            if is_helper(obj.symbols[k]) and offset in there and is_helper(there[offset]):
+                found[k] = there[offset]["name"]
+    for y in obj.symbols:
+        if is_helper(y):
+            y["name"] = found.get(y["index"], y["name"] + " (NON_MATCHING)")
+
+
+def load_objects(all_units, plain_of):
     """The objects, one copy of each COMDAT group: the first object's, which is the one GNU ld keeps. The kept
     sections list the others as their copies."""
     objects, groups, kept = [], {}, {}
@@ -117,13 +141,17 @@ def load_objects(all_units, names_of_plain):
         for y in obj.symbols:
             if y["bind"] != 0 and y["name"] and y["shndx"] in obj.sections:
                 obj.defined[y["name"]] = y["shndx"]
-        obj.plain = names_of_plain(unit)
+        plain = plain_of(unit)
+        obj.plain = None
+        if plain:
+            plain_helper_names(obj, plain)
+            obj.plain = function_names(plain)
         objects.append(obj)
     return objects
 
 
-def function_names(path):
-    return {y["name"] for y in Elf.load(path).symbols() if y["type"] == STT_FUNC and y["shndx"] != SHN_UNDEF}
+def function_names(elf):
+    return {y["name"] for y in elf.symbols() if y["type"] == STT_FUNC and y["shndx"] != SHN_UNDEF}
 
 
 def function_symbols(section):
@@ -248,11 +276,11 @@ def place_init(section, names, project, original):
 
 class Layout:
     def __init__(self, project, names, functions, all_units, original):
-        def names_of_plain(unit):
-            return function_names(unit.plain) if unit.plain else None
+        def plain_of(unit):
+            return Elf.load(unit.plain) if unit.plain else None
 
         self.project, self.names, self.functions = project, names, functions
-        self.objects = load_objects(all_units, names_of_plain)
+        self.objects = load_objects(all_units, plain_of)
         self.sections = [s for o in self.objects for s in o.sections.values()]
         for s in self.sections:
             if s.kind == "code":

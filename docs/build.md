@@ -38,7 +38,9 @@ A function goes to the address of its name: its symbol (the mangled name for C++
 `FUN_<address>`, also as a C++ function or member. Data is found the same way, with `DAT_<address>` and
 `symbols/data.csv`. armcc names a helper it generates `<Func1>`, `<Func2>` and so on, anew in every file (the default
 constructor that `new T[n]` needs when `T`'s constructor only has default arguments, say), so such a row's mangled
-name carries its file: `<Func1>@src/game/cFlowStateManager`. A file's `.data`, `.bss` or `.constdata` section is placed where its named objects say, and they
+name carries its file: `<Func1>@src/game/cFlowStateManager`. The number is the one the compile without
+`NON_MATCHING` gives, and it can change when the file changes; the build fails if a row's helper is gone. A file's
+`.data`, `.bss` or `.constdata` section is placed where its named objects say, and they
 must agree; a section without named objects can be named by its section name with a unit. Every reference from
 placed code or data must end at a named address, so a wrong call or a wrong global changes bytes and fails. A
 table of strings is the exception: the linker merged string literals one at a time, so a placed pointer to one takes

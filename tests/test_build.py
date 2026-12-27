@@ -678,9 +678,12 @@ HELPER = """struct %(name)s {
 
 @needs_compiler
 def test_generated_helper(game, compile_module):
-    """Each file has its own <Func1>; a row names the file."""
+    """Each file has its own <Func1>; a row names the file, and the number is the one without NON_MATCHING code."""
     for name, function in (("Left", "lefts"), ("Right", "rights")):
         source = HELPER % {"name": name, "function": function}
+        if name == "Right":  # NON_MATCHING code before it: the compiler numbers the helpers anew with it
+            extra = HELPER % {"name": "Extra", "function": "extras"}
+            source = "#ifdef NON_MATCHING\n" + extra + "#endif\n" + source
         (game.root / "src" / "game" / (function + ".cpp")).write_text(source)
     functions = {"_Z5leftsi": 0x100800, "_Z6rightsi": 0x100900, "__aeabi_vec_new_nocookie": 0x102600}
     game.describe(dict(functions, _Znaj=0x102700))
