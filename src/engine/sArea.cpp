@@ -109,7 +109,7 @@ void sArea::vf28() {
     }
     for (u32 i = 0; i < mAreaPt; i++) {
         mpArea[i] = static_cast<cArea*>(dtis[i]->newInstance());
-        mpArea[i]->mNo = i;
+        mpArea[i]->mAreaPt = i;
     }
 }
 
@@ -163,7 +163,7 @@ void sArea::FUN_00607b7c(const MtDTI* dti) {
     }
     for (s32 i = keep; i < num; i++) {
         mpArea[i] = static_cast<cArea*>(path[i]->mpDTI->newInstance());
-        mpArea[i]->mNo = i;
+        mpArea[i]->mAreaPt = i;
     }
     mAreaPt = num;
 }

@@ -84,6 +84,7 @@ vaddr,name,unit
 008177e0,.constdata,src/game/rScrollVisibility
 0081829c,DAT_0081829c,
 008386e8,.constdata,src/engine/uMovie
+00838dbc,.constdata,src/engine/cArea
 0083955c,.constdata,src/engine/cGUIVariable
 008396d8,.constdata,src/engine/cUnit
 0083997c,DAT_0083997c,
@@ -161,6 +162,7 @@ vaddr,name,unit
 0085db90,_ZTV30cGUIFontFilterGradationOverlay,
 0085ddcc,_ZTV4uFog,
 0085df18,_ZTV5MtDTI,
+0085df4c,_ZTV5cArea,
 0085dfd8,_ZTV5cUnit,
 0085e020,_ZTV5cWind,
 0085e088,_ZTV5sArea,
@@ -416,6 +418,7 @@ vaddr,name,unit
 008b6494,DAT_008b6494,
 008b6568,DAT_008b6568,
 008be710,DAT_008be710,
+008be72c,.data,src/engine/cArea
 008be744,DAT_008be744,
 008be748,_ZN11Unk008be74810mpInstanceE,
 008be760,DAT_008be760,
@@ -527,6 +530,7 @@ vaddr,name,unit
 008edab0,DAT_008edab0,
 008edac0,DAT_008edac0,
 008edca0,DAT_008edca0,
+008edcc0,_ZN11Unk008edcc09mInstanceE,
 008ee120,DAT_008ee120,
 008f1b94,_ZN8MtObject3DTIE,
 0090dcc8,_ZN12MtFileStream3DTIE,

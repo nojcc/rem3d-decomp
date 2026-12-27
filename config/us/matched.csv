@@ -483,6 +483,16 @@ address,name,unit
 00478c4c,_Z12FUN_00478c4cj,src/engine/MtDTI
 00478ca4,_ZN5MtDTI12FUN_00478ca4Ev,src/engine/MtDTI
 00478f64,_ZN5MtDTIC1ERKS_,src/engine/MtDTI
+00488970,_ZN5cArea4vf28Ev,src/engine/cArea
+00488980,_ZN5cArea4vf10EP14MtPropertyList,src/engine/cArea
+00488c68,_ZN5cArea4vf1CEv,src/engine/cArea
+00488c6c,_ZN5cArea4vf18Ev,src/engine/cArea
+00488c74,_ZN5cArea4vf20Ev,src/engine/cArea
+00488c78,_ZN5cArea3DtiD1Ev,src/engine/cArea
+00488c80,_ZN5cArea4vf24Ev,src/engine/cArea
+00488c84,_ZN5cArea4vf2CEv,src/engine/cArea
+00488cf8,_ZN5cAreaD0Ev,src/engine/cArea
+00488d34,_ZN5cAreaD1Ev,src/engine/cArea
 00492a1c,_ZN5cUnit4vf30Ev,src/engine/cUnit
 00492a24,_ZN5cUnit11setDrawModeEj,src/engine/cUnit
 00492a2c,_ZN5cUnit11setDrawViewEj,src/engine/cUnit
@@ -1248,6 +1258,8 @@ address,name,unit
 006f0898,_ZNK4sPad3Pad6getDTIEv,src/engine/sPad
 006f0900,_ZNK4uFog3Dti11newInstanceEv,src/engine/uFog
 006f0908,_ZNK4uFog6getDTIEv,src/engine/uFog
+006f0e40,_ZNK5cArea3Dti11newInstanceEv,src/engine/cArea
+006f0e48,_ZNK5cArea6getDTIEv,src/engine/cArea
 006f1034,_ZNK5cUnit11getDrawModeEv,src/engine/cUnit
 006f103c,_ZNK5cUnit11getDrawViewEv,src/engine/cUnit
 006f104c,_ZNK5cUnit11getMoveLineEv,src/engine/cUnit
@@ -1499,6 +1511,7 @@ address,name,unit
 00720784,_ZNK9uColorFog6getEndEv,src/engine/uFog
 0072078c,_ZNK9uColorFog8getColorEv,src/engine/uFog
 007207b4,_ZNK9uColorFog8getStartEv,src/engine/uFog
+00733ef4,__sti___9_cArea_cpp,src/engine/cArea
 0073417c,__sti___9_cUnit_cpp,src/engine/cUnit
 007341ec,__sti___9_cWind_cpp,src/engine/cWind
 00734ba8,__sti___9_sArea_cpp,src/engine/sArea
