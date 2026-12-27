@@ -159,6 +159,8 @@ vaddr,name,unit
 0083e3d4,.constdata,src/engine/uModelMotion
 0083e4a4,.constdata,src/engine/uMotionCamera
 0083ef84,.constdata,src/engine/nHIDCameraParam
+0083f01c,.constdata,src/engine/nYuv
+0083f04c,.constdata,src/engine/nYuvEncodeParam
 0083f714,.constdata,src/engine/MtNetObject
 0083f748,.constdata,src/engine/cAIPacket
 0083fa38,.constdata,src/engine/cGUIFontFilter
@@ -459,6 +461,8 @@ vaddr,name,unit
 00878174,_ZTVN3app16rCollisionAdjust5MyDTIE,
 00878ca0,_ZTVN4nHID11CameraParamE,
 00878d08,_ZTVN4nHID17StereoCameraParamE,
+00878dd8,_ZTVN4nYuv11EncodeParamE,
+00878e0c,_ZTVN4nYuv9RgbBufferE,
 00878e40,_ZTVN4nYuv9YuvBufferE,
 00878f20,_ZTVN4sPad3Pad5MyDTIE,
 00878f34,_ZTVN4sPad3PadE,
@@ -905,6 +909,8 @@ vaddr,name,unit
 00915b58,_ZN4nHID11CameraParam3DTIE,
 00915ba0,_ZN4nHID17StereoCameraParam3DTIE,
 00915bc4,_ZN4nYuv9YuvBuffer3DTIE,
+00915be8,_ZN4nYuv9RgbBuffer3DTIE,
+00915c0c,_ZN4nYuv11EncodeParam3DTIE,
 00916130,_ZN15MtCollisionUtil6MtList3DTIE,
 00916178,DAT_00916178,
 00916584,_ZN11MtNetObject3DTIE,

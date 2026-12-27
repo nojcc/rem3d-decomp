@@ -1123,6 +1123,18 @@ vaddr,name,mangled
 0046df88,nPad::AccReader::FUN_0046df88,_ZN4nPad9AccReader12FUN_0046df88Ev
 0046e264,nPad::AccReader::AccReader,_ZN4nPad9AccReaderC1Ev
 0046e334,nPad::AccReader::operator new,_ZN4nPad9AccReadernwEjj
+0046e3d8,nYuv::EncodeParam::FUN_0046e3d8,_ZN4nYuv11EncodeParam12FUN_0046e3d8Ejj
+0046e400,nYuv::EncodeParam::vf10,_ZN4nYuv11EncodeParam4vf10EP14MtPropertyList
+0046e7b0,nYuv::EncodeParam::MyDTI::~MyDTI,_ZN4nYuv11EncodeParam5MyDTID1Ev
+0046e7b4,nYuv::EncodeParam::EncodeParam,_ZN4nYuv11EncodeParamC1Ev
+0046e7c4,nYuv::EncodeParam::~EncodeParam,_ZN4nYuv11EncodeParamD0Ev
+0046e7ec,nYuv::EncodeParam::~EncodeParam,_ZN4nYuv11EncodeParamD1Ev
+0046e85c,nYuv::RgbBuffer::vf10,_ZN4nYuv9RgbBuffer4vf10EP14MtPropertyList
+0046e9ec,nYuv::RgbBuffer::MyDTI::~MyDTI,_ZN4nYuv9RgbBuffer5MyDTID1Ev
+0046e9f0,nYuv::RgbBuffer::FUN_0046e9f0,_ZN4nYuv9RgbBuffer12FUN_0046e9f0Ev
+0046eb6c,nYuv::RgbBuffer::RgbBuffer,_ZN4nYuv9RgbBufferC1Ev
+0046eb9c,nYuv::RgbBuffer::~RgbBuffer,_ZN4nYuv9RgbBufferD0Ev
+0046ec00,nYuv::RgbBuffer::~RgbBuffer,_ZN4nYuv9RgbBufferD1Ev
 0046ec4c,nYuv::YuvBuffer::vf10,_ZN4nYuv9YuvBuffer4vf10EP14MtPropertyList
 0046eed4,nYuv::YuvBuffer::MyDTI::~MyDTI,_ZN4nYuv9YuvBuffer5MyDTID1Ev
 0046eed8,nYuv::YuvBuffer::FUN_0046eed8,_ZN4nYuv9YuvBuffer12FUN_0046eed8Ev
@@ -2780,6 +2792,10 @@ vaddr,name,mangled
 006eff68,nHID::CameraParam::getDTI,_ZNK4nHID11CameraParam6getDTIEv
 006effe8,nHID::StereoCameraParam::MyDTI::newInstance,_ZNK4nHID17StereoCameraParam5MyDTI11newInstanceEv
 006f0070,nHID::StereoCameraParam::getDTI,_ZNK4nHID17StereoCameraParam6getDTIEv
+006f01ec,nYuv::EncodeParam::MyDTI::newInstance,_ZNK4nYuv11EncodeParam5MyDTI11newInstanceEv
+006f022c,nYuv::EncodeParam::getDTI,_ZNK4nYuv11EncodeParam6getDTIEv
+006f0238,nYuv::RgbBuffer::MyDTI::newInstance,_ZNK4nYuv9RgbBuffer5MyDTI11newInstanceEv
+006f029c,nYuv::RgbBuffer::getDTI,_ZNK4nYuv9RgbBuffer6getDTIEv
 006f02a8,nYuv::YuvBuffer::MyDTI::newInstance,_ZNK4nYuv9YuvBuffer5MyDTI11newInstanceEv
 006f0318,nYuv::YuvBuffer::getDTI,_ZNK4nYuv9YuvBuffer6getDTIEv
 006f0334,Unk006f0334::FUN_006f0334,_ZN11Unk006f033412FUN_006f0334Ej

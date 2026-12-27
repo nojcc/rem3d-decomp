@@ -3,8 +3,57 @@
 
 #include "engine/MtAllocator.h"
 #include "engine/MtObject.h"
+#include "engine/nDrawTexture.h"
 
 namespace nYuv {
+
+class EncodeParam : public MtObject {
+    MT_CLASS(EncodeParam)
+
+    EncodeParam();
+    virtual ~EncodeParam();
+    virtual void vf10(MtPropertyList* list);
+
+    void FUN_0046e3d8(u32 outputFormat, u32 inputFormat);
+
+    u32 mInputFormat;
+    u32 mOutputFormat;
+    u32 mRotation;
+    u32 mBlockAlignment;
+    u32 mStandardCoefficient;
+    u8 mAlpha;
+};
+
+class RgbBuffer : public MtObject {
+    MT_CLASS(RgbBuffer)
+
+    RgbBuffer();
+    virtual ~RgbBuffer();
+    virtual void vf10(MtPropertyList* list);
+
+    void FUN_0046e9f0();
+    void FUN_0046ea2c(u32 format, u32 width, u32 height); // Probably creates the texture; not written
+
+    // Releases the texture and clears its description. The name is ours.
+    void clear() {
+        if (mpTexture) {
+            mpTexture->FUN_006024dc();
+            mpTexture = 0;
+        }
+        mFormat = 0;
+        mTransferSize = 0;
+        mEncode = true;
+        unk11 = false;
+        unk12 = true;
+    }
+
+    nDraw::Texture* mpTexture;
+    u32 mFormat;
+    u32 mTransferSize;
+    bool mEncode;
+    bool unk11;
+    bool unk12;
+};
 
 class YuvBuffer : public MtObject {
     MT_CLASS(YuvBuffer)

@@ -9,20 +9,37 @@ class Unk003ada8c {
 
 namespace nYuv {
 
-// 0046ec4c. The original's file holds more property lists: its constants lie 0x10 further into the table, and there
-// the list's add is called where here it is inlined.
-#ifdef NON_MATCHING
+void RgbBuffer::vf10(MtPropertyList* list) {
+    const u16 attr = MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP;
+    list->FUN_002234b8(MtProperty(this, "mpTexture", reinterpret_cast<MtObject**>(&mpTexture), attr));
+    list->FUN_002234b8(MtProperty(this, "mFormat", &mFormat, attr));
+    list->FUN_002234b8(MtProperty(this, "mTransferSize", &mTransferSize, attr));
+    list->FUN_002234b8(MtProperty(this, "mEncode", &mEncode, attr));
+}
+
+void RgbBuffer::FUN_0046e9f0() {
+    clear();
+}
+
+RgbBuffer::RgbBuffer() : mpTexture(0), mFormat(0), mTransferSize(0), mEncode(true), unk11(false), unk12(true) {
+}
+
+RgbBuffer::~RgbBuffer() {
+    clear();
+}
+
+MT_NEW_INSTANCE(RgbBuffer)
+
 void YuvBuffer::vf10(MtPropertyList* list) {
     const u16 attr = MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP;
     list->FUN_002234b8(MtProperty(this, "mSize", &mSize, attr));
     list->FUN_002234b8(MtProperty(this, "mFormat", &mFormat, attr));
-    list->FUN_002234b8(MtProperty(this, "mWidth", &mWidth, attr));
+    list->FUN_002234b8(MtProperty(this, "mWight", &mWidth, attr));
     list->FUN_002234b8(MtProperty(this, "mHeight", &mHeight, attr));
     list->FUN_002234b8(MtProperty(this, "mTransferSize", &mTransferSize, attr));
     list->FUN_002234b8(MtProperty(this, "mSendSize", &mSendSize, attr));
     list->FUN_002234b8(MtProperty(this, "mEncode", &mEncode, attr));
 }
-#endif
 
 void YuvBuffer::FUN_0046eed8() {
     clear();
