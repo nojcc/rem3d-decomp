@@ -433,6 +433,7 @@ vaddr,name,mangled
 00447750,app::cKillCount::cKill::Dti::~Dti,_ZN3app10cKillCount5cKill3DtiD1Ev
 00447754,app::cKillCount::cKill::~cKill,_ZN3app10cKillCount5cKillD0Ev
 0044777c,app::cKillCount::FUN_0044777c,_ZN3app10cKillCount12FUN_0044777cERK5MtDTIS3_
+0044783c,app::cStageRecord::vf1C,_ZN3app12cStageRecord4vf1CEv
 00447844,app::cKillCount::FUN_00447844,_ZN3app10cKillCount12FUN_00447844Ev
 004478ac,app::cKillCount::cCount::vf18,_ZN3app10cKillCount6cCount4vf18Ev
 004478b4,app::cKillCount::cCount::FUN_004478b4,_ZN3app10cKillCount6cCount12FUN_004478b4ERK5MtDTIj
@@ -446,12 +447,14 @@ vaddr,name,mangled
 00447ca0,app::cKillCount::cDeath::vf10,_ZN3app10cKillCount6cDeath4vf10EP14MtPropertyList
 00447d70,app::cKillCount::cDeath::Dti::~Dti,_ZN3app10cKillCount6cDeath3DtiD1Ev
 00447d74,app::cKillCount::cDeath::~cDeath,_ZN3app10cKillCount6cDeathD0Ev
-00447d9c,app::cKillCount::cKillCount,_ZN3app10cKillCountC2Ev
+00447d9c,app::cKillCount::cKillCount,_ZN3app10cKillCountC1Ev
 00447dd8,app::cKillCount::~cKillCount,_ZN3app10cKillCountD0Ev
 00447e04,app::cKillCount::~cKillCount,_ZN3app10cKillCountD1Ev
 0044801c,app::cGameRecord::vf10,_ZN3app11cGameRecord4vf10EP14MtPropertyList
 00448020,app::cGameRecord::Dti::~Dti,_ZN3app11cGameRecord3DtiD1Ev
 00448024,app::cGameRecord::~cGameRecord,_ZN3app11cGameRecordD0Ev
+0044829c,app::cStageRecord::Dti::~Dti,_ZN3app12cStageRecord3DtiD1Ev
+004482a0,app::cStageRecord::~cStageRecord,_ZN3app12cStageRecordD0Ev
 00448ab8,app::cUnitVisibility::vf10,_ZN3app15cUnitVisibility4vf10EP14MtPropertyList
 00448f24,app::cUnitVisibility::Dti::~Dti,_ZN3app15cUnitVisibility3DtiD1Ev
 00448f28,app::cUnitVisibility::vf18,_ZN3app15cUnitVisibility4vf18Ev
@@ -775,6 +778,7 @@ vaddr,name,mangled
 005c8ae8,mercs::cKillCount::cKill::Dti::~Dti,_ZN5mercs10cKillCount5cKill3DtiD1Ev
 005c8aec,mercs::cKillCount::cKill::~cKill,_ZN5mercs10cKillCount5cKillD0Ev
 005c8b14,mercs::cKillCount::FUN_005c8b14,_ZN5mercs10cKillCount12FUN_005c8b14ERK5MtDTIS3_
+005c8bf0,mercs::cStageRecord::vf1C,_ZN5mercs12cStageRecord4vf1CEv
 005c8bf8,mercs::cKillCount::FUN_005c8bf8,_ZN5mercs10cKillCount12FUN_005c8bf8Ev
 005c8c60,mercs::cKillCount::cCount::vf18,_ZN5mercs10cKillCount6cCount4vf18Ev
 005c8c68,mercs::cKillCount::cCount::FUN_005c8c68,_ZN5mercs10cKillCount6cCount12FUN_005c8c68ERK5MtDTIj
@@ -786,11 +790,14 @@ vaddr,name,mangled
 005c902c,mercs::cKillCount::cCount::~cCount,_ZN5mercs10cKillCount6cCountD0Ev
 005c911c,mercs::cKillCount::cDeath::Dti::~Dti,_ZN5mercs10cKillCount6cDeath3DtiD1Ev
 005c9120,mercs::cKillCount::cDeath::~cDeath,_ZN5mercs10cKillCount6cDeathD0Ev
+005c91b8,mercs::cKillCount::cKillCount,_ZN5mercs10cKillCountC1Ev
 005c94b4,mercs::cKillCount::~cKillCount,_ZN5mercs10cKillCountD0Ev
 005c94e0,mercs::cKillCount::~cKillCount,_ZN5mercs10cKillCountD1Ev
 005c96f8,mercs::cGameRecord::vf10,_ZN5mercs11cGameRecord4vf10EP14MtPropertyList
 005c96fc,mercs::cGameRecord::Dti::~Dti,_ZN5mercs11cGameRecord3DtiD1Ev
 005c9700,mercs::cGameRecord::~cGameRecord,_ZN5mercs11cGameRecordD0Ev
+005c9978,mercs::cStageRecord::Dti::~Dti,_ZN5mercs12cStageRecord3DtiD1Ev
+005c997c,mercs::cStageRecord::~cStageRecord,_ZN5mercs12cStageRecordD0Ev
 005ca194,mercs::cUnitVisibility::vf10,_ZN5mercs15cUnitVisibility4vf10EP14MtPropertyList
 005ca600,mercs::cUnitVisibility::Dti::~Dti,_ZN5mercs15cUnitVisibility3DtiD1Ev
 005ca604,mercs::cUnitVisibility::vf18,_ZN5mercs15cUnitVisibility4vf18Ev
@@ -1310,6 +1317,8 @@ vaddr,name,mangled
 006ed120,app::cKillCount::FUN_006ed120,_ZNK3app10cKillCount12FUN_006ed120ERK5MtDTIj
 006ed190,app::cGameRecord::Dti::newInstance,_ZNK3app11cGameRecord3Dti11newInstanceEv
 006ed1d0,app::cGameRecord::getDTI,_ZNK3app11cGameRecord6getDTIEv
+006ed250,app::cStageRecord::Dti::newInstance,_ZNK3app12cStageRecord3Dti11newInstanceEv
+006ed29c,app::cStageRecord::getDTI,_ZNK3app12cStageRecord6getDTIEv
 006ed564,app::cUnitVisibility::Dti::newInstance,_ZNK3app15cUnitVisibility3Dti11newInstanceEv
 006ed5e4,app::cUnitVisibility::getDTI,_ZNK3app15cUnitVisibility6getDTIEv
 006ed658,app::cPlaneVisibility::Dti::newInstance,_ZNK3app16cPlaneVisibility3Dti11newInstanceEv
@@ -1445,6 +1454,8 @@ vaddr,name,mangled
 00712fac,mercs::cKillCount::FUN_00712fac,_ZNK5mercs10cKillCount12FUN_00712facERK5MtDTIj
 0071301c,mercs::cGameRecord::Dti::newInstance,_ZNK5mercs11cGameRecord3Dti11newInstanceEv
 0071305c,mercs::cGameRecord::getDTI,_ZNK5mercs11cGameRecord6getDTIEv
+007130dc,mercs::cStageRecord::Dti::newInstance,_ZNK5mercs12cStageRecord3Dti11newInstanceEv
+00713128,mercs::cStageRecord::getDTI,_ZNK5mercs12cStageRecord6getDTIEv
 007133f0,mercs::cUnitVisibility::Dti::newInstance,_ZNK5mercs15cUnitVisibility3Dti11newInstanceEv
 00713470,mercs::cUnitVisibility::getDTI,_ZNK5mercs15cUnitVisibility6getDTIEv
 007134e4,mercs::cPlaneVisibility::Dti::newInstance,_ZNK5mercs16cPlaneVisibility3Dti11newInstanceEv
