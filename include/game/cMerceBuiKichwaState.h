@@ -8,8 +8,6 @@ namespace mercs {
 class cMerceBuiKichwaState : public cMerceState {
     MT_CLASS(cMerceBuiKichwaState)
 
-    virtual ~cMerceBuiKichwaState();
-
     char unk10[0x10];
 };
 

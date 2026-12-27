@@ -8,7 +8,11 @@ namespace mercs {
 class cMerceState : public cCharaStateBase {
     MT_CLASS(cMerceState)
 
+    cMerceState(u8 unk0C) : cCharaStateBase(unk0C, 0) {
+    }
+    virtual ~cMerceState();
     virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf2C(uCharaBase* chara);
 };
 
 } // namespace mercs

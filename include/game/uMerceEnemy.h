@@ -42,6 +42,7 @@ class uMerceEnemy : public uEnemyBase {
     void FUN_004f8efc();
     void FUN_004f9c58();
     void FUN_004f9cec(u32 arg1, u32 arg2, bool flag);
+    void FUN_004f7dd8(s8 layer, u16 no, f32 interp, f32 speed, f32 frame, u32 attr); // probably sets a motion
     void setUnk1194(u32 value) {
         u32 old = unk1194;
         unk1198 = old;

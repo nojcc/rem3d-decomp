@@ -13,7 +13,8 @@ class uEnemyBase : public uCharaBase {
     MtObject* mpTarget;
     char unkE04[0x84];
     Unk005e41f4 unkE88;
-    char unk10C8[0x48];
+    char unk10C8[0x44];
+    f32 unk110C; // probably a time in seconds
 };
 
 } // namespace mercs

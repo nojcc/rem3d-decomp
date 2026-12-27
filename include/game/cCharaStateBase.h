@@ -21,6 +21,9 @@ class cCharaStateBase : public MtObject {
     virtual void vf2C(uCharaBase* chara);
     virtual void vf30(uCharaBase* chara);
 
+    u32 FUN_006ffb90() const;    // probably the step of the state
+    void FUN_0050c860(u32 step); // probably sets it
+
     u32 unk04;
     u32 unk08;
     u8 unk0C;
