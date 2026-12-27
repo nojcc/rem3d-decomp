@@ -1,4 +1,7 @@
 #include "demo/cNeckControl.h"
+#include "engine/cUnit.h"
+
+#include <math.h>
 
 namespace app {
 
@@ -154,6 +157,25 @@ void cNeckControl::FUN_003ef9fc(bool active, f32 time) {
 void cNeckControl::FUN_003ef9b8(const NeckControlInfo* info, s32 index) {
     NeckControlInfo& dst = unk38.unk0[index];
     dst = *info;
+}
+
+f32 cNeckControl::FUN_003ed2b0(f32 angle) {
+    f32 a = fabsf(angle);
+    f32 speed = 0.0f;
+    if (mSpeed <= a) {
+        speed = mSpeed;
+    } else if (mSpeedSmall <= a) {
+        speed = mSpeedSmall;
+    }
+    f32 step = static_cast<cUnit*>(mpOwner)->mDeltaTime * speed;
+    if (angle >= 0.0f) {
+        if (step > angle) {
+            step = angle;
+        }
+    } else if (step < angle) {
+        step = angle;
+    }
+    return step;
 }
 
 void cNeckControl::FUN_003ed31c(s32 num) {

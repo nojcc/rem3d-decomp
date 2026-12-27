@@ -17,6 +17,7 @@ address,name,unit
 003ed2a4,_ZN3app12cNeckControl12FUN_003ed2a4Ef,src/demo/cNeckControl
 003ed2a8,_ZN3app12cNeckControl12FUN_003ed2a8Ef,src/demo/cNeckControl
 003ed2ac,_ZN3app12cNeckControl12FUN_003ed2acEf,src/demo/cNeckControl
+003ed2b0,_ZN3app12cNeckControl12FUN_003ed2b0Ef,src/demo/cNeckControl
 003ed31c,_ZN3app12cNeckControl12FUN_003ed31cEi,src/demo/cNeckControl
 003ed320,_ZN3app12cNeckControl12FUN_003ed320EP6uModelf,src/demo/cNeckControl
 003ed384,_ZN3app12cNeckControl12FUN_003ed384Ef,src/demo/cNeckControl

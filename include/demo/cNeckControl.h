@@ -141,6 +141,8 @@ class cNeckControl : public MtObject {
     u8 FUN_003ee880();
     // Sets the mode if it is below 3.
     void FUN_003ee888(u32 mode);
+    // How far the neck may turn this frame toward angle. Probably.
+    f32 FUN_003ed2b0(f32 angle);
 
     MtObject* mpOwner;
     u8 mMode;
