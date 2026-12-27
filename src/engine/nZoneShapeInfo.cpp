@@ -1,5 +1,6 @@
 #include "engine/nZoneShapeInfo.h"
 
+#include "engine/MtMatrix.h"
 #include "engine/MtPropertyList.h"
 
 namespace nZone {
@@ -8,6 +9,23 @@ namespace nZone {
 inline void setBox(MtAABB& box, const MtVector3& min, const MtVector3& max) {
     box.min = min;
     box.max = max;
+}
+
+// Whether the value lies between the two ends, given in either order. The name is ours.
+inline bool isBetween(const f32& value, const f32& from, f32 to) {
+    f32 low, high;
+    if (from < to) {
+        high = to;
+        low = from;
+    } else {
+        high = from;
+        low = to;
+    }
+    bool inside = true;
+    if (value < low || value > high) {
+        inside = false;
+    }
+    return inside;
 }
 
 MT_NEW_INSTANCE(ShapeInfoBase)
@@ -25,6 +43,73 @@ void ShapeInfoBase::FUN_006044d8(f32 decay) {
 }
 
 ShapeInfoBase::ShapeInfoBase() : mDecay(1.0f) {
+}
+
+MT_NEW_INSTANCE(ShapeInfoArea)
+
+#ifdef NON_MATCHING
+// Short of the game's: the constants of the matrix are copied through other registers.
+// The point moved by the matrix, divided by its fourth value. The name is ours.
+inline MtVector3 transformCoord(const MtVector3& p, const MtMatrix& m) {
+    f32 w = (m.v[3].w + m.v[0].w * p.x) + (m.v[1].w * p.y + m.v[2].w * p.z);
+    w = w == 0.0f ? 0.0f : 1.0f / w;
+    f32 x = (m.v[3].x + m.v[0].x * p.x) + (m.v[1].x * p.y + m.v[2].x * p.z);
+    f32 y = (m.v[3].y + m.v[0].y * p.x) + (m.v[1].y * p.y + m.v[2].y * p.z);
+    f32 z = (m.v[3].z + m.v[0].z * p.x) + (m.v[1].z * p.y + m.v[2].z * p.z);
+    return MtVector3(x * w, y * w, z * w);
+}
+
+void ShapeInfoArea::vf38(const MtVector3& pos) {
+    MtVector3 move = pos - vf34();
+    MtMatrix m;
+    m.v[0] = MtVector4(1.0f, 0.0f, 0.0f, 0.0f);
+    m.v[1] = MtVector4(0.0f, 1.0f, 0.0f, 0.0f);
+    m.v[2] = MtVector4(0.0f, 0.0f, 1.0f, 0.0f);
+    m.v[3] = MtVector4(move.x, move.y, move.z, 1.0f);
+    for (u32 i = 0; i < 4; ++i) {
+        mVertex[i] = transformCoord(mVertex[i], m);
+    }
+    mBottom += move.y;
+}
+#endif
+
+void ShapeInfoArea::FUN_00603e70(u32 count) {
+}
+
+bool ShapeInfoArea::vf18(const ShapeInfoBase& other) {
+    const ShapeInfoArea& area = static_cast<const ShapeInfoArea&>(other);
+    mDecay = area.mDecay;
+    for (u32 i = 0; i < 4; ++i) {
+        mVertex[i] = area.mVertex[i];
+    }
+    mBottom = area.mBottom;
+    mHeight = area.mHeight;
+    return true;
+}
+
+void ShapeInfoArea::setBottom(f32 bottom) {
+    mBottom = bottom;
+    mVertex[0].y = bottom;
+    mVertex[1].y = bottom;
+    mVertex[2].y = bottom;
+    mVertex[3].y = bottom;
+}
+
+void ShapeInfoArea::setVertex(const MtVector3& pos, u32 index) {
+    mVertex[index] = pos;
+    mVertex[0].y = mBottom;
+    mVertex[1].y = mBottom;
+    mVertex[2].y = mBottom;
+    mVertex[3].y = mBottom;
+}
+
+ShapeInfoArea::ShapeInfoArea() {
+    mBottom = 0.0f;
+    mHeight = 100.0f;
+    mVertex[0] = MtVector3(50.0f, 0.0f, 50.0f);
+    mVertex[1] = MtVector3(50.0f, 0.0f, -50.0f);
+    mVertex[2] = MtVector3(-50.0f, 0.0f, -50.0f);
+    mVertex[3] = MtVector3(-50.0f, 0.0f, 50.0f);
 }
 
 void ShapeInfoAABB::vf38(const MtVector3& pos) {
@@ -221,6 +306,67 @@ MtVector3 ShapeInfoAABB::FUN_007172b0(u32 corner) const {
 }
 #endif
 
+ShapeInfoArea::~ShapeInfoArea() {
+}
+
+MtVector3 ShapeInfoArea::vf34() const {
+    return FUN_00717418();
+}
+
+MtVector3 ShapeInfoArea::FUN_00717418() const {
+    MtVector3 sum(DAT_008edab0);
+    for (u32 i = 0; i < 4; ++i) {
+        sum += mVertex[i];
+    }
+    sum *= 0.25f;
+    return sum + MtVector3(0.0f, mHeight * 0.5f, 0.0f);
+}
+
+u32 ShapeInfoArea::vf20() const {
+    return 1;
+}
+
+u32 ShapeInfoArea::FUN_007174e0() const {
+    return 4;
+}
+
+f32 ShapeInfoArea::getBottom() const {
+    return mBottom;
+}
+
+MtVector3 ShapeInfoArea::getVertex(u32 index) const {
+    return mVertex[index];
+}
+
+bool ShapeInfoArea::vf24(const MtVector3& pos) const {
+    if (!isBetween(pos.y, mVertex[0].y, mVertex[0].y + mHeight)) {
+        return false;
+    }
+    return FUN_007175c8(pos);
+}
+
+bool ShapeInfoArea::FUN_007175c8(const MtVector3& pos) const {
+    s32 winding = 0;
+    for (u32 i = 0; i < 4; ++i) {
+        const MtVector3 a = mVertex[i & 3];
+        const MtVector3 b = mVertex[(i + 1) & 3];
+        bool leftA = pos.x <= a.x;
+        bool underA = pos.z <= a.z;
+        bool leftB = pos.x <= b.x;
+        bool underB = pos.z <= b.z;
+        if (underA != underB) {
+            if (leftA == leftB) {
+                if (leftA) {
+                    winding += underA ? -1 : 1;
+                }
+            } else if ((b.x - a.x) * (pos.z - a.z) / (b.z - a.z) + a.x >= pos.x) {
+                winding += underA ? -1 : 1;
+            }
+        }
+    }
+    return winding != 0;
+}
+
 #ifdef NON_MATCHING
 // Short of the game's: the constructor inlined here takes other registers for the constants.
 MT_NEW_INSTANCE(ShapeInfoAABB)
@@ -233,6 +379,18 @@ void ShapeInfoBase::vf10(MtPropertyList* list) {
     list->FUN_002234b8(
         MtProperty(this, "CenterPos", MtProperty::TYPE_VECTOR3, &ShapeInfoBase::vf34, &ShapeInfoBase::vf38, 2));
     list->FUN_002234b8(MtProperty(this, "mDecay", &mDecay));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+}
+
+void ShapeInfoArea::vf10(MtPropertyList* list) {
+    ShapeInfoBase::vf10(list);
+    list->FUN_002234b8(MtProperty(this, "Shape", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "mVertex", MtProperty::TYPE_VECTOR3, &ShapeInfoArea::getVertex,
+                                  &ShapeInfoArea::setVertex, 0, &ShapeInfoArea::FUN_007174e0,
+                                  &ShapeInfoArea::FUN_00603e70));
+    list->FUN_002234b8(
+        MtProperty(this, "mBottom", MtProperty::TYPE_F32, &ShapeInfoArea::getBottom, &ShapeInfoArea::setBottom));
+    list->FUN_002234b8(MtProperty(this, "mHeight", &mHeight));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }
 

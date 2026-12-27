@@ -33,6 +33,35 @@ class ShapeInfoBase : public MtObject {
     f32 mDecay;
 };
 
+// A prism: a quadrilateral seen from above, from one height up to another.
+class ShapeInfoArea : public ShapeInfoBase {
+    MT_CLASS(ShapeInfoArea)
+
+    ShapeInfoArea();
+    virtual ~ShapeInfoArea();
+    virtual void vf10(MtPropertyList* list);
+    virtual bool vf18(const ShapeInfoBase& other);
+    virtual u32 vf20() const;
+    virtual bool vf24(const MtVector3& pos) const;
+    virtual MtVector3 vf34() const;
+    virtual void vf38(const MtVector3& pos);
+
+    // The getters and setters of the properties.
+    MtVector3 getVertex(u32 index) const;
+    void setVertex(const MtVector3& pos, u32 index);
+    u32 FUN_007174e0() const;
+    void FUN_00603e70(u32 count);
+    f32 getBottom() const;
+    void setBottom(f32 bottom);
+
+    MtVector3 FUN_00717418() const;                // what vf34 returns
+    bool FUN_007175c8(const MtVector3& pos) const; // whether the position is inside, seen from above
+
+    f32 mBottom;
+    f32 mHeight;
+    MtVector3 mVertex[4];
+};
+
 // An axis-aligned box. Its corners are the properties "v000" to "v111", whose digits say for z, y and x whether
 // the least or the greatest value is meant.
 class ShapeInfoAABB : public ShapeInfoBase {
