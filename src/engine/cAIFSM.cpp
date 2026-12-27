@@ -29,7 +29,7 @@ inline cAIFSM::Core::Core(cAIFSM* owner) {
     unk0D = false;
     unk0E = false;
     unk10 = 0;
-    unk14 = 0;
+    mpClusterInfo = 0;
     unk18 = 0;
     unk1C = 0;
     unk58 = 0;
@@ -40,6 +40,9 @@ inline cAIFSM::Core::Core(cAIFSM* owner) {
 
 MT_NEW_INSTANCE(cAIFSM::Core)
 
+// 006132c4 and 0061335c, the destructors of Core, are not written: they match, but the destructor they pass for the
+// array of ClusterInfo is at cAIObject's D1, 006965a8, and no name of ClusterInfo's can lie there.
+
 void cAIFSM::Core::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mpResource", "resource", &mpResource, 0, 0));
     list->FUN_002234b8(
@@ -48,6 +51,35 @@ void cAIFSM::Core::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mIFree", mIFree, MtProperty::ATTR_ARRAY, 8));
     list->FUN_002234b8(MtProperty(this, "mFFree", mFFree, MtProperty::ATTR_ARRAY, 8));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+}
+
+// 00613650, the constructor, is not written: it passes the helper the compiler makes for an array of cores, 00123e70,
+// which the function table cannot name.
+
+cAIFSM::~cAIFSM() {
+    clearCores();
+}
+
+void cAIFSM::vf20() {
+    for (u32 i = 0; i < unk08; i++) {
+        unk10 = &mCoreList[i];
+        vf24(unk10);
+        unk10->FUN_00612b98();
+        vf28(unk10);
+    }
+}
+
+void cAIFSM::vf24(Core* core) {
+}
+
+void cAIFSM::vf28(Core* core) {
+}
+
+cResource* cAIFSM::FUN_00612420(u32 index) {
+    if (!mCoreList || index >= unk08) {
+        return 0;
+    }
+    return mCoreList[index].mpResource;
 }
 
 u32 cAIFSM::FUN_00612414() {
@@ -116,6 +148,9 @@ u32 cAIFSMData::FUN_006b5d8c() const {
 MtObject* cAIFSMData::FUN_006b5f34(u32 index) const {
     return (mpCore && index < unk44) ? mpCore[index] : 0;
 }
+
+MT_NEW_INSTANCE(cAIFSM)
+MT_NEW_INSTANCE(cAIFSM::Core::ClusterInfo)
 
 MT_NEW_INSTANCE(cAIFSMData)
 

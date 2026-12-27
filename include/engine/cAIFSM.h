@@ -11,11 +11,37 @@ class cAIFSM : public cAIObject {
     class Core : public MtObject {
         MT_CLASS(Core)
 
-        // Which member the parameter sets is a guess: the factory leaves it at 0.
+        // What one cluster is doing. The names of the members are not known.
+        class ClusterInfo : public cAIObject {
+            MT_CLASS(ClusterInfo)
+
+            ClusterInfo() : unk04(0), unk08(0), unk0C(0), unk10(false), unk11(false), unk14(0), unk18(-1.0f), unk1C(0) {
+            }
+
+            static void operator delete[](void* p) {
+                DTI.getAllocator()->memFree(p);
+            }
+
+            u32 unk04;
+            void* unk08;
+            u32 unk0C;
+            bool unk10;
+            bool unk11;
+            u32 unk14;
+            f32 unk18;
+            u32 unk1C;
+        };
+
+        // Which member the parameter sets is a guess: every core's factory and array leave it at 0.
         Core(cAIFSM* owner = 0);
         virtual ~Core(); // not written
         virtual void vf10(MtPropertyList* list);
 
+        static void operator delete[](void* p) {
+            DTI.getAllocator()->memFree(p);
+        }
+
+        void FUN_00612b98(); // not written
         u32 FUN_00613220();
         void FUN_00613228(u32 status); // not written
 
@@ -25,9 +51,9 @@ class cAIFSM : public cAIObject {
         bool unk0D;
         bool unk0E;
         u32 unk10;
-        u32 unk14;
+        ClusterInfo* mpClusterInfo;
         u32 unk18;
-        u32 unk1C;
+        ClusterInfo* unk1C;
         cAIFSM* unk20;
         cAIConditionTree unk24;
         void (MtObject::*unk58)();
@@ -36,18 +62,35 @@ class cAIFSM : public cAIObject {
         f32 mFFree[8];
     };
 
+    cAIFSM(); // not written
     virtual ~cAIFSM();
     virtual void vf10(MtPropertyList* list);
+    virtual void vf18();
+    virtual void vf1C(u32 index);
+    virtual void vf20();
+    virtual void vf24(Core* core);
+    virtual void vf28(Core* core);
+
+    // Its name is ours.
+    void clearCores() {
+        if (mCoreList) {
+            delete[] mCoreList;
+        }
+        unk08 = 0;
+        mCoreList = 0;
+    }
 
     u32 FUN_00612414();
     void FUN_0061241c(u32 num);
+    cResource* FUN_00612420(u32 index);
     MtObject* FUN_0061361c(u32 index);
     void FUN_00613648(MtObject* core, u32 index);
 
     u32 unk04;
     u32 unk08; // the number of cores
     Core* mCoreList;
-    char unk10[8];
+    Core* unk10; // the core that vf20 is at
+    f32 unk14;
     u32 mStatus;
     s32 mIFree[8];
     f32 mFFree[8];
