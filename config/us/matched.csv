@@ -84,6 +84,10 @@ address,name,unit
 0013e958,_ZN10rCnsMatrix4vf2CER8MtStream,src/engine/rCnsMatrix
 0013e9c0,_ZN10rCnsMatrix5MyDTID1Ev,src/engine/rCnsMatrix
 0013e9c4,_ZN10rCnsMatrixD0Ev,src/engine/rCnsMatrix
+001455f0,_ZN10rGeometry24vf2CER8MtStream,src/engine/rGeometry2
+001456bc,_ZN10rGeometry25MyDTID1Ev,src/engine/rGeometry2
+001456c0,_ZN10rGeometry24vf3CEv,src/engine/rGeometry2
+0014a9e0,_ZN10rGeometry2D0Ev,src/engine/rGeometry2
 0014b930,_ZN10rGrassWind5MyDTID1Ev,src/engine/rGrassWind
 0014bd00,_ZN10rGrassWind9cParamSet5MyDTID1Ev,src/engine/rGrassWind
 0018185c,_ZN10sVibration11VibrateSlotD1Ev,src/engine/sVibration
@@ -2760,6 +2764,9 @@ address,name,unit
 006b72f0,_ZNK10rCnsMatrix5MyDTI11newInstanceEv,src/engine/rCnsMatrix
 006b73d8,_ZNK10rCnsMatrix6getDTIEv,src/engine/rCnsMatrix
 006b73e4,_ZNK10rCnsMatrix6getExtEv,src/engine/rCnsMatrix
+006b75dc,_ZNK10rGeometry25MyDTI11newInstanceEv,src/engine/rGeometry2
+006b7638,_ZNK10rGeometry26getDTIEv,src/engine/rGeometry2
+006b7644,_ZNK10rGeometry26getExtEv,src/engine/rGeometry2
 006b7848,_ZNK10rGrassWind9cParamSet5MyDTI11newInstanceEv,src/engine/rGrassWind
 006bbde8,_ZNK10sVibration4vf2CEv,src/engine/sVibration
 006bbdf0,_ZNK10sVibration12FUN_006bbdf0Ej,src/engine/sVibration

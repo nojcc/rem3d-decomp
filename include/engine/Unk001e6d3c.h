@@ -12,7 +12,7 @@ class Unk001e6d3c {
     explicit Unk001e6d3c(u32 size = 0x8000); // in the image only the replaced calls are left
     ~Unk001e6d3c();
 
-    bool FUN_001e6d3c(MtStream& stream, u32 version, MtObject* object, u32 flag);
+    u32 FUN_001e6d3c(MtStream& stream, u32 version, MtObject* object, u32 flag); // not 0 on success
 
     char unk00[0x100];
     u32 unk100;

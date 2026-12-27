@@ -96,6 +96,10 @@ vaddr,name,mangled
 0013e958,rCnsMatrix::vf2C,_ZN10rCnsMatrix4vf2CER8MtStream
 0013e9c0,rCnsMatrix::MyDTI::~MyDTI,_ZN10rCnsMatrix5MyDTID1Ev
 0013e9c4,rCnsMatrix::~rCnsMatrix,_ZN10rCnsMatrixD0Ev
+001455f0,rGeometry2::vf2C,_ZN10rGeometry24vf2CER8MtStream
+001456bc,rGeometry2::MyDTI::~MyDTI,_ZN10rGeometry25MyDTID1Ev
+001456c0,rGeometry2::vf3C,_ZN10rGeometry24vf3CEv
+0014a9e0,rGeometry2::~rGeometry2,_ZN10rGeometry2D0Ev
 0014b930,rGrassWind::MyDTI::~MyDTI,_ZN10rGrassWind5MyDTID1Ev
 0014bd00,rGrassWind::cParamSet::MyDTI::~MyDTI,_ZN10rGrassWind9cParamSet5MyDTID1Ev
 0014bdf4,rGrassWind::cParamSet::cParamSet,_ZN10rGrassWind9cParamSetC1Ej
@@ -3623,6 +3627,9 @@ vaddr,name,mangled
 006b72f0,rCnsMatrix::MyDTI::newInstance,_ZNK10rCnsMatrix5MyDTI11newInstanceEv
 006b73d8,rCnsMatrix::getDTI,_ZNK10rCnsMatrix6getDTIEv
 006b73e4,rCnsMatrix::getExt,_ZNK10rCnsMatrix6getExtEv
+006b75dc,rGeometry2::MyDTI::newInstance,_ZNK10rGeometry25MyDTI11newInstanceEv
+006b7638,rGeometry2::getDTI,_ZNK10rGeometry26getDTIEv
+006b7644,rGeometry2::getExt,_ZNK10rGeometry26getExtEv
 006b7848,rGrassWind::cParamSet::MyDTI::newInstance,_ZNK10rGrassWind9cParamSet5MyDTI11newInstanceEv
 006bbde8,sVibration::vf2C,_ZNK10sVibration4vf2CEv
 006bbdf0,sVibration::FUN_006bbdf0,_ZNK10sVibration12FUN_006bbdf0Ej
