@@ -1272,6 +1272,8 @@ vaddr,name,mangled
 0066db9c,MtObject::vf10,_ZN8MtObject4vf10EP14MtPropertyList
 0066dc38,MtObject::Dti::~Dti,_ZN8MtObject3DtiD1Ev
 0066dc3c,MtObject::~MtObject,_ZN8MtObjectD0Ev
+00670fe8,cAIGraph::Node::~Node,_ZN8cAIGraph4NodeD0Ev
+00671074,cAIGraph::Node::~Node,_ZN8cAIGraph4NodeD1Ev
 00676ea0,nNetwork::SessionListener::vf4C,_ZN8nNetwork15SessionListener4vf4CEv
 00676ea4,nNetwork::SessionListener::vf48,_ZN8nNetwork15SessionListener4vf48Ev
 00676ea8,nNetwork::SessionListener::vf28,_ZN8nNetwork15SessionListener4vf28Ejj
@@ -1849,6 +1851,8 @@ vaddr,name,mangled
 0071b954,MtObject::vf0C,_ZNK8MtObject4vf0CEv
 0071b95c,MtObject::Dti::newInstance,_ZNK8MtObject3Dti11newInstanceEv
 0071b994,MtObject::getDTI,_ZNK8MtObject6getDTIEv
+0071bca0,cAIGraph::Node::Dti::newInstance,_ZNK8cAIGraph4Node3Dti11newInstanceEv
+0071bd00,cAIGraph::Node::getDTI,_ZNK8cAIGraph4Node6getDTIEv
 0071c670,nNetwork::SessionListener::Dti::newInstance,_ZNK8nNetwork15SessionListener3Dti11newInstanceEv
 0071c678,nNetwork::SessionListener::getDTI,_ZNK8nNetwork15SessionListener6getDTIEv
 0071ca30,nNetwork::Member::isTerminate,_ZNK8nNetwork6Member11isTerminateEv

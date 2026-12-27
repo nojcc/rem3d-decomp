@@ -1,5 +1,7 @@
 #include "engine/cAIPacket.h"
+#include "engine/cAIGraph.h"
 
+MT_NEW_INSTANCE(cAIGraph::Node)
 MT_NEW_INSTANCE(cAIPacketList)
 MT_NEW_INSTANCE(cAIPacketQueue)
 
@@ -42,3 +44,21 @@ cAIPacketQueue::~cAIPacketQueue() {
     unk4 = 0;
     unk8 = 0;
 }
+
+cAIGraph::Node::~Node() {
+    if (unk13 == 1) {
+        while (unk0C) {
+            Link* link = unk0C;
+            unk0C = link->unk08;
+            link->unlink();
+            cAIGraph::DTI.getAllocator()->free(link);
+        }
+    }
+}
+
+#ifdef NON_MATCHING
+void cAIGraph::Node::vf10(MtPropertyList* list) {
+    list->FUN_002234b8(MtProperty(this, "mID", &mID, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "mNumberOfLink", &mNumberOfLink, MtProperty::ATTR_READ_ONLY));
+}
+#endif
