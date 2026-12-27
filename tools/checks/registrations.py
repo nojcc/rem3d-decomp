@@ -47,6 +47,10 @@ OTHER_BASES = {
         "mercs::cMerceState",
         "the vtables of its subclasses use cMerceState's functions, and they call 0x4f435c, linked among them",
     ),
+    "mercs::cMerceChickenState": (
+        "mercs::cMerceState",
+        "the vtables of its subclasses use the four empty functions cMerceState's other subclasses share",
+    ),
 }
 
 # The template between a system with one instance and its registered parent.

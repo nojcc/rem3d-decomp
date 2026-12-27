@@ -52,6 +52,9 @@ class uMerceEnemy : public uEnemyBase {
         unk1198 = old;
         unk1194 = value;
     }
+    void setUnk1128(const MtVector3& pos) {
+        unk1128 = pos;
+    }
     void setUnk1124(f32 direction) {
         unk1124 = direction;
     }

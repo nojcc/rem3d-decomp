@@ -30,6 +30,8 @@ struct Unk005ed758 {
     char unk00[0xe9];
     u8 unkE9;
     u8 unkEA;
+    char unkEB[0x246];
+    u8 unk331;
 };
 
 class Unk005ed954 {
@@ -49,6 +51,7 @@ class Unk005c4e58 {
 class Unk005ac85c {
   public:
     void FUN_005ac85c(u32 request, const MtVector3& pos);
+    void FUN_005ac7f8(u32 arg);
 };
 
 // A part of a character whose class is unknown.
@@ -59,7 +62,9 @@ struct UnkCF8 {
     u32 unk44;
     char unk48[0x28];
     bool unk70;
-    char unk71[0xbf];
+    char unk71[3];
+    u32 unk74; // bit 0: probably whether it is on the ground
+    char unk78[0xb8];
     bool unk130;
 };
 
