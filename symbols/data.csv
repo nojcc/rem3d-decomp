@@ -22,8 +22,10 @@ vaddr,name,unit
 007aa7b8,send_tree,src/zlib/1.2.3/trees
 00813694,_ZTVN5mercs10uCnsRotateE,
 00815c9c,.constdata,src/game/rEventCollision
+00815de4,.constdata,src/game/rCollisionAdjust
 00841aa0,configuration_table,src/zlib/1.2.1/deflate
 0084a258,.constdata,src/demo/rEventCollision
+0084a3a0,.constdata,src/demo/rCollisionAdjust
 0084ba0c,crc_table,src/zlib/1.2.1/crc32
 0084db08,extra_lbits,src/zlib/1.2.1/trees
 0084e100,_dist_code,
@@ -55,11 +57,15 @@ vaddr,name,unit
 00876550,_ZTVN3app12cScopeCameraE,
 008780ac,_ZTVN3app15rEventCollision13CollisionList3DtiE,
 008780c0,_ZTVN3app15rEventCollision13CollisionListE,
+00878140,_ZTVN3app16rCollisionAdjust13CollisionList3DtiE,
+00878154,_ZTVN3app16rCollisionAdjust13CollisionListE,
 00879d4c,_ZTVN5mercs11uActionIcon10cIconParamE,
 00894a0c,_ZTVN5mercs29cMajiniStateWindowClimbOver2FE,
 00898010,_ZTVN5mercs14rStartPositionE,
 008991e4,_ZTVN5mercs15rEventCollision13CollisionList3DtiE,
 008991f8,_ZTVN5mercs15rEventCollision13CollisionListE,
+00899278,_ZTVN5mercs16rCollisionAdjust13CollisionList3DtiE,
+0089928c,_ZTVN5mercs16rCollisionAdjust13CollisionListE,
 0089accc,_ZTVN6rModel3DtiE,
 0089b390,_ZTVN8MtObject3DtiE,
 008cd648,static_l_desc,src/zlib/1.2.1/trees
@@ -71,6 +77,7 @@ vaddr,name,unit
 008d95ac,_ZN5mercs28cMerceBuiKichwaStateAtkCatch3DTIE,
 008dcca8,_ZN5mercs29cMajiniStateWindowClimbOver2F3DTIE,
 008de024,_ZN5mercs15rEventCollision13CollisionList3DTIE,
+008de168,_ZN5mercs16rCollisionAdjust13CollisionList3DTIE,
 008e08f8,_ZN5mercs14rStartPosition3DTIE,
 008e4cc4,_ZN7MtArray3DTIE,
 008f1b94,_ZN8MtObject3DTIE,
@@ -92,6 +99,7 @@ vaddr,name,unit
 0091e16c,_ZN3app20cZombieBaseStateTest3DTIE,
 0091eafc,_ZN3app25cZombieBaseStateDeadHeadB3DTIE,
 0091ef0c,_ZN3app15rEventCollision13CollisionList3DTIE,
+0091f008,_ZN3app16rCollisionAdjust13CollisionList3DTIE,
 00923740,_ZN10rGrassWind9cParamSet3DTIE,
 00925848,_ZN3app11uActionIcon10cIconParam3DTIE,
 0092663c,_ZN3app18cArrangeInfoMajini3DTIE,
