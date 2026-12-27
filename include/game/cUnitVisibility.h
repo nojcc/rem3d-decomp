@@ -5,7 +5,7 @@
 #include "engine/MtObject.h"
 #include "engine/MtString.h"
 #include "engine/Unk001de250.h"
-#include "engine/Unk005e4824.h"
+#include "game/Unk005e4824.h"
 
 namespace mercs {
 

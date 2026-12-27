@@ -40,16 +40,21 @@ class MtArray : public MtObject {
     }
     // Adds element at the end, making room for 16 more when the list is full.
     void push(MtObject* element) {
-        if (mLength >= unk08) {
-            u32 num = unk08 + 16;
-            MtObject** array = static_cast<MtObject**>(DTI.getAllocator()->alloc(num * sizeof(MtObject*), 16));
-            memset(array, 0, num * sizeof(MtObject*));
-            memcpy(array, mpArray, mLength * sizeof(MtObject*));
-            DTI.getAllocator()->free(mpArray);
-            mpArray = array;
-            unk08 = num;
+        if (mLength < unk08) {
+            mpArray[mLength++] = element;
+        } else {
+            reserve(unk08 + 16);
+            mpArray[mLength++] = element;
         }
-        mpArray[mLength++] = element;
+    }
+    // Moves the elements to an array with room for num of them.
+    void reserve(u32 num) {
+        MtObject** array = static_cast<MtObject**>(DTI.getAllocator()->alloc(num * sizeof(MtObject*), 16));
+        memset(array, 0, num * sizeof(MtObject*));
+        memcpy(array, mpArray, mLength * sizeof(MtObject*));
+        DTI.getAllocator()->free(mpArray);
+        mpArray = array;
+        unk08 = num;
     }
     // Takes out the element at index, deleting it if the array owns its elements.
     void FUN_0064dab0(s32 index);

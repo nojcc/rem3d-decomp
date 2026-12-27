@@ -363,6 +363,8 @@ vaddr,name,mangled
 0044df38,app::cArrangeInfoMajini::cArrangeInfoMajini,_ZN3app18cArrangeInfoMajiniC1Ev
 0044e658,app::rArrange::ArrangeList::ArrangeList,_ZN3app8rArrange11ArrangeListC1Ev
 00452184,app::FUN_00452184,_ZN3app12FUN_00452184Eh
+004547f0,app::Unk004547f0::Unk004547f0,_ZN3app11Unk004547f0C1Ej
+00454800,app::Unk004547f0::Unk004547f0,_ZN3app11Unk004547f0C1Ett
 00455380,app::Unk00455380::Unk00455380,_ZN3app11Unk00455380C1Ev
 0045b2c4,app::cEventCollision::vf10,_ZN3app15cEventCollision4vf10EP14MtPropertyList
 0045b744,app::cEventCollision::FUN_0045b744,_ZN3app15cEventCollision12FUN_0045b744Ev
@@ -577,8 +579,8 @@ vaddr,name,mangled
 005cb1c4,mercs::rScrollVisibility::~rScrollVisibility,_ZN5mercs17rScrollVisibilityD0Ev
 005cb1f0,mercs::rScrollVisibility::~rScrollVisibility,_ZN5mercs17rScrollVisibilityD1Ev
 005d9b60,mercs::FUN_005d9b60,_ZN5mercs12FUN_005d9b60Eh
-005e4824,Unk005e4824::Unk005e4824,_ZN11Unk005e4824C1Ej
-005e4834,Unk005e4824::Unk005e4824,_ZN11Unk005e4824C1Ett
+005e4824,mercs::Unk005e4824::Unk005e4824,_ZN5mercs11Unk005e4824C1Ej
+005e4834,mercs::Unk005e4824::Unk005e4824,_ZN5mercs11Unk005e4824C1Ett
 005e535c,mercs::Unk005e535c::Unk005e535c,_ZN5mercs11Unk005e535cC1Ev
 005eb230,mercs::cEventCollision::vf10,_ZN5mercs15cEventCollision4vf10EP14MtPropertyList
 005eb6b0,mercs::cEventCollision::FUN_005eb6b0,_ZN5mercs15cEventCollision12FUN_005eb6b0Ev
@@ -862,6 +864,7 @@ vaddr,name,mangled
 006ed750,app::rScrollVisibility::getExt,_ZNK3app17rScrollVisibility6getExtEv
 006edb9c,app::cArrangeInfoMajini::Dti::newInstance,_ZNK3app18cArrangeInfoMajini3Dti11newInstanceEv
 006edbe8,app::rArrange::ArrangeList::Dti::newInstance,_ZNK3app8rArrange11ArrangeList3Dti11newInstanceEv
+006ee360,app::Unk004547f0::operator!=,_ZNK3app11Unk004547f0neERKS0_
 006eeaa8,app::cEventCollision::FUN_006eeaa8,_ZNK3app15cEventCollision12FUN_006eeaa8Ev
 006eeab8,app::cEventCollision::FUN_006eeab8,_ZNK3app15cEventCollision12FUN_006eeab8Ei
 006eeadc,app::cEventCollision::Dti::newInstance,_ZNK3app15cEventCollision3Dti11newInstanceEv
@@ -958,7 +961,7 @@ vaddr,name,mangled
 007135d0,mercs::rScrollVisibility::getDTI,_ZNK5mercs17rScrollVisibility6getDTIEv
 007135dc,mercs::rScrollVisibility::getExt,_ZNK5mercs17rScrollVisibility6getExtEv
 007140a8,mercs::rStartPosition::Dti::newInstance,_ZNK5mercs14rStartPosition3Dti11newInstanceEv
-00715028,Unk005e4824::operator!=,_ZNK11Unk005e4824neERKS_
+00715028,mercs::Unk005e4824::operator!=,_ZNK5mercs11Unk005e4824neERKS0_
 00715770,mercs::cEventCollision::FUN_00715770,_ZNK5mercs15cEventCollision12FUN_00715770Ev
 00715780,mercs::cEventCollision::FUN_00715780,_ZNK5mercs15cEventCollision12FUN_00715780Ei
 007157a4,mercs::cEventCollision::Dti::newInstance,_ZNK5mercs15cEventCollision3Dti11newInstanceEv

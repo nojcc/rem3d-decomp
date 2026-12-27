@@ -5,7 +5,7 @@
 #include "engine/MtObject.h"
 #include "engine/MtString.h"
 #include "engine/Unk001de250.h"
-#include "engine/Unk005e4824.h"
+#include "demo/Unk004547f0.h"
 
 namespace app {
 
@@ -26,8 +26,8 @@ class cUnitVisibility : public MtObject {
     bool load(Unk001de250& in) {
         vf18();
         u32 magic = in.vf0C();
-        Unk005e4824 version(in.vf0C());
-        Unk005e4824 current(0, 2);
+        Unk004547f0 version(in.vf0C());
+        Unk004547f0 current(0, 2);
         if (magic != 0x54494e55 /* "UNIT" */ || version != current) {
             return false;
         }

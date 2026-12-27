@@ -107,8 +107,8 @@ cUnitVisibility* cPlaneVisibility::FUN_0044911c(const char* name) {
 bool cPlaneVisibility::FUN_00449184(Unk001de250& in) {
     vf18();
     u32 magic = in.vf0C();
-    Unk005e4824 version(in.vf0C());
-    Unk005e4824 current(0, 2);
+    Unk004547f0 version(in.vf0C());
+    Unk004547f0 current(0, 2);
     if (magic != 0x4e414c50 /* "PLAN" */ || version != current) {
         return false;
     }
@@ -116,7 +116,8 @@ bool cPlaneVisibility::FUN_00449184(Unk001de250& in) {
     u32 num = in.vf0C();
     for (u32 i = 0; i < num; i++) {
         cUnitVisibility* unit = new cUnitVisibility;
-        if (!unit->load(in)) {
+        bool ok = unit->load(in);
+        if (!ok) {
             delete unit;
             vf18();
             return false;
@@ -162,13 +163,12 @@ cPlaneVisibility* rScrollVisibility::FUN_004497a8(u32 planeNo) {
     return result;
 }
 
-#ifdef NON_MATCHING
 bool rScrollVisibility::vf2C(MtStream& stream) {
     vf3C();
     Unk001de250 in(&stream, 0x1000);
     u32 magic = in.vf0C();
-    Unk005e4824 version(in.vf0C());
-    Unk005e4824 current(0, 2);
+    Unk004547f0 version(in.vf0C());
+    Unk004547f0 current(0, 2);
     if (magic != 0x445653 /* "SVD" */ || version != current) {
         return false;
     }
@@ -184,7 +184,6 @@ bool rScrollVisibility::vf2C(MtStream& stream) {
     }
     return true;
 }
-#endif
 
 void rScrollVisibility::vf3C() {
     mPlaneList.deleteAll();

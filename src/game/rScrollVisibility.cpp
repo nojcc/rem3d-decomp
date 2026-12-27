@@ -116,7 +116,8 @@ bool cPlaneVisibility::FUN_005ca860(Unk001de250& in) {
     u32 num = in.vf0C();
     for (u32 i = 0; i < num; i++) {
         cUnitVisibility* unit = new cUnitVisibility;
-        if (!unit->load(in)) {
+        bool ok = unit->load(in);
+        if (!ok) {
             delete unit;
             vf18();
             return false;
@@ -162,7 +163,6 @@ cPlaneVisibility* rScrollVisibility::FUN_005cae84(u32 planeNo) {
     return result;
 }
 
-#ifdef NON_MATCHING
 bool rScrollVisibility::vf2C(MtStream& stream) {
     vf3C();
     Unk001de250 in(&stream, 0x1000);
@@ -184,7 +184,6 @@ bool rScrollVisibility::vf2C(MtStream& stream) {
     }
     return true;
 }
-#endif
 
 void rScrollVisibility::vf3C() {
     mPlaneList.deleteAll();
