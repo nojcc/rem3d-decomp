@@ -100,6 +100,36 @@ class cMerceChickenStateJump : public cMerceChickenState {
     virtual void vf30(uCharaBase* chara);
 };
 
+class cMerceChickenStateDie : public cMerceChickenState {
+    MT_CLASS(cMerceChickenStateDie)
+
+    cMerceChickenStateDie() : cMerceChickenState(11) {
+    }
+    virtual ~cMerceChickenStateDie();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf2C(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara) {
+    }
+
+    f32 unk14;       // probably how long it shrinks
+    MtVector3 unk18; // the scale it died with
+};
+
+class cMerceChickenStateDieAir : public cMerceChickenState {
+    MT_CLASS(cMerceChickenStateDieAir)
+
+    cMerceChickenStateDieAir() : cMerceChickenState(11) {
+    }
+    virtual ~cMerceChickenStateDieAir();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf2C(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara) {
+    }
+
+    f32 unk14;       // probably how long it shrinks
+    MtVector3 unk18; // the scale it died with
+};
+
 } // namespace mercs
 
 #endif

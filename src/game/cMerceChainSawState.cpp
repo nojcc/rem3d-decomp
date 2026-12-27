@@ -1,6 +1,6 @@
 #include "game/cMerceChainSawState.h"
-#include "engine/sMain.h"
 #include "engine/Unk008be7f0.h"
+#include "game/FrameTime.h"
 #include "game/Unk004fca88.h"
 #include "game/sPlayer.h"
 #include "game/uCameraManage.h"
@@ -71,12 +71,6 @@ static inline void setEach(MtVector3& v, f32 value) {
     v.y = value;
     v.z = value;
     v.pad = 0.0f;
-}
-
-// Frames of the game's time in seconds. The name is ours.
-static inline f32 toSeconds(f32 frames) {
-    f32 second = 1.0f / sMain::getInstance()->mFps;
-    return frames * second;
 }
 
 void cMerceChainSawStateWait::vf18(uCharaBase* chara, u32 arg, const void* param) {

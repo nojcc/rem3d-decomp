@@ -1,4 +1,5 @@
 #include "game/cMerceChickenState.h"
+#include "game/FrameTime.h"
 
 namespace mercs {
 
@@ -9,6 +10,8 @@ MT_NEW_INSTANCE(cMerceChickenStateWait)
 MT_NEW_INSTANCE(cMerceChickenStateMove)
 MT_NEW_INSTANCE(cMerceChickenStateEscape)
 MT_NEW_INSTANCE(cMerceChickenStateJump)
+MT_NEW_INSTANCE(cMerceChickenStateDie)
+MT_NEW_INSTANCE(cMerceChickenStateDieAir)
 
 #ifdef NON_MATCHING
 // Only the registers of chara and param are swapped.
@@ -171,6 +174,126 @@ void cMerceChickenStateJump::vf2C(uCharaBase* chara) {
         Unk005ed758* part = chicken->unkCFC->FUN_005ed758(0);
         if (part && part->unk331) {
             chicken->unkD1C->FUN_005ac7f8(300);
+        }
+    }
+}
+#endif
+
+cMerceChickenStateDie::~cMerceChickenStateDie() {
+}
+
+#ifdef NON_MATCHING
+// Only the register of unkCB0 differs.
+void cMerceChickenStateDie::vf18(uCharaBase* chara, u32 arg, const void* param) {
+    cMerceChickenState::vf18(chara, arg, param);
+    uMerceChicken* chicken = static_cast<uMerceChicken*>(chara);
+    chicken->FUN_004f7e14(0, 21, 4.0f, 0.0f, 1.0f, 0);
+    chicken->unkD18->FUN_005c4e58(17, -1, 0);
+    chicken->unk1194 |= 2;
+    chicken->unkCF4->FUN_005e9270(0.0f, false);
+    chicken->unkCB0 |= 2;
+    unk14 = 1.0f;
+    unk18 = chicken->mScale;
+    unk10 = 0.0f;
+}
+#endif
+
+#ifdef NON_MATCHING
+// Same length; registers around the scale differ, and the game's time object is loaded once for both steps.
+void cMerceChickenStateDie::vf2C(uCharaBase* chara) {
+    uMerceChicken* chicken = static_cast<uMerceChicken*>(chara);
+    switch (FUN_006ffb90()) {
+        case 0:
+            if (chicken->mMotion[0].mState & 4) {
+                unk10 = 0.0f;
+                FUN_0050c860(1);
+            }
+            break;
+        case 1:
+            unk10 += toSeconds(chicken->mDeltaTime);
+            if (unk10 > 0.1f) {
+                chicken->FUN_004f8160();
+                unk10 = unk14;
+                FUN_0050c860(2);
+            }
+            break;
+        case 2: {
+            f32 rate = unk10 / unk14;
+            MtVector3 ratio(1.0f, rate, 1.0f);
+            chicken->mScale = MtVector3(unk18.x * ratio.x, unk18.y * ratio.y, unk18.z * ratio.z);
+            unk10 -= toSeconds(chicken->mDeltaTime);
+            if (unk10 <= 0.0f) {
+                chicken->vf3C();
+            }
+            break;
+        }
+    }
+}
+#endif
+
+cMerceChickenStateDieAir::~cMerceChickenStateDieAir() {
+}
+
+#ifdef NON_MATCHING
+// Only the register of unkCB0 differs.
+void cMerceChickenStateDieAir::vf18(uCharaBase* chara, u32 arg, const void* param) {
+    cMerceChickenState::vf18(chara, arg, param);
+    uMerceChicken* chicken = static_cast<uMerceChicken*>(chara);
+    chicken->FUN_004f7e14(0, 23, 4.0f, 0.0f, 1.0f, 0);
+    chicken->unkD18->FUN_005c4e58(17, -1, 0);
+    chicken->unk1194 |= 2;
+    chicken->unkCF4->FUN_005e9270(0.0f, false);
+    chicken->unkCB0 |= 2;
+    unk14 = 1.0f;
+    unk18 = chicken->mScale;
+    unk10 = 0.0f;
+}
+#endif
+
+#ifdef NON_MATCHING
+// Same length; registers around 1.0f and the scale differ, and the game's time object is loaded once.
+void cMerceChickenStateDieAir::vf2C(uCharaBase* chara) {
+    uMerceChicken* chicken = static_cast<uMerceChicken*>(chara);
+    u32 step = FUN_006ffb90();
+    uModel::Motion& motion = chicken->mMotion[0];
+    switch (step) {
+        case 0:
+            if (motion.mState & 4) {
+                unk10 = 0.0f;
+                FUN_0050c860(1);
+            }
+            break;
+        case 1:
+            chicken->FUN_0050524c();
+            if ((chicken->unkCF8->unk74 & 1) || (unk10 += toSeconds(chicken->mDeltaTime)) > 300.0f) {
+                chicken->FUN_004f7e14(0, 24, 0.0f, 0.0f, 1.0f, 0);
+                chicken->FUN_00505410(false);
+                FUN_0050c860(2);
+            }
+            break;
+        case 2:
+            if (motion.mState & 4) {
+                unk10 = 0.0f;
+                FUN_0050c860(3);
+            }
+            break;
+        case 3:
+            unk10 += toSeconds(chicken->mDeltaTime);
+            if (unk10 > 0.1f) {
+                chicken->FUN_004f8160();
+                unk10 = unk14;
+                FUN_0050c860(4);
+            }
+            break;
+        case 4: {
+            f32 rate = unk10 / unk14;
+            MtVector3 ratio(1.0f, rate, 1.0f);
+            chicken->mScale = MtVector3(unk18.x * ratio.x, unk18.y * ratio.y, unk18.z * ratio.z);
+            unk10 -= toSeconds(chicken->mDeltaTime);
+            if (unk10 <= 0.0f) {
+                chicken->vf3C();
+            }
+            break;
         }
     }
 }
