@@ -1,10 +1,19 @@
-// The shape class's property list and some other functions of the two shape classes are not written yet.
+// Some functions of the two shape classes are not written yet.
 #include "engine/rGeometry2.h"
 
 #include "engine/MtPropertyList.h"
 #include "engine/MtStream.h"
 #include "engine/Unk001e6d3c.h"
 #include "engine/rGeometry2Group.h"
+
+// Whether object is a shape, and whether it is an array of them. The names are ours.
+static inline bool isShape(const MtObject* object) {
+    return object->getDTI()->isKindOf(rGeometry2::cGeometry::DTI);
+}
+
+static inline bool isShapeArray(const MtObject* object) {
+    return object->getDTI()->isKindOf(rGeometry2::cGeometryArray::DTI);
+}
 
 void rGeometry2::cGeometry::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "WorldGeometry", MtProperty::TYPE_PAGE_BEGIN, 4));
@@ -123,6 +132,42 @@ void rGeometry2::cGeometryArray::vf2C(const MtObject* source) {
     vf38(static_cast<const nCollision::cCollisionNode*>(source), false, true);
 }
 
+void rGeometry2::cGeometryArray::vf38(const nCollision::cCollisionNode* source, bool keepDTI, bool copyShapes) {
+    bool other = !isShapeArray(source);
+    if (other) {
+        return;
+    }
+    const cGeometryArray* from = static_cast<const cGeometryArray*>(source);
+    nCollision::cCollisionNode::vf38(source, keepDTI, copyShapes);
+    if (mpAddonObject && from->mpAddonObject && mpAddonObject->getDTI()->mID == from->mpAddonObject->getDTI()->mID) {
+        MtPropertyList list;
+        MtPropertyList sourceList;
+        mpAddonObject->vf10(&list);
+        from->mpAddonObject->vf10(&sourceList);
+        MtProperty* property = list.FUN_006c353c();
+        MtProperty* sourceProperty = sourceList.FUN_006c353c();
+        while (property && sourceProperty) {
+            property->FUN_00127f44(*sourceProperty);
+            property = property->mpNext;
+            sourceProperty = sourceProperty->mpNext;
+        }
+    } else {
+        if (mpAddonObject) {
+            delete mpAddonObject;
+            mpAddonObject = 0;
+        }
+        if (from->mpAddonObject) {
+            mpAddonObject = FUN_00138aac(from->mpAddonObject, 0);
+        }
+    }
+    mFlgEnableSequence = from->mFlgEnableSequence;
+    mMotionListIndex = from->mMotionListIndex;
+    mSequenceIndex = from->mSequenceIndex;
+    mTargetSequenceBitIndex = from->mTargetSequenceBitIndex;
+    unk5C = from->unk5C;
+    unk60 = from->unk60;
+}
+
 void rGeometry2::cGeometryArray::vf34(bool active) {
     if (!vf30() && active) {
         u32 num = FUN_006b648c();
@@ -159,6 +204,54 @@ void rGeometry2::cGeometry::vf20() {
         FUN_0014640c();
         vf38();
     }
+}
+
+void rGeometry2::cGeometry::vf2C(const MtObject* source) {
+    bool other = !isShape(source);
+    if (other) {
+        return;
+    }
+    const cGeometry* from = static_cast<const cGeometry*>(source);
+    nCollision::cGeometry::vf2C(source);
+    if (from->mpGeometry) {
+        if (!mpAttachGeometry || mpAttachGeometry->getDTI()->mID != from->mpGeometry->getDTI()->mID) {
+            if (mpAttachGeometry) {
+                delete mpAttachGeometry;
+                mpAttachGeometry = 0;
+            }
+            mpAttachGeometry = static_cast<MtGeometry*>(from->mpGeometry->getDTI()->newInstance());
+        }
+        mpAttachGeometry->vf30(from->mpAttachGeometry ? *from->mpAttachGeometry : *from->mpGeometry);
+    } else if (mpAttachGeometry) {
+        delete mpAttachGeometry;
+        mpAttachGeometry = 0;
+    }
+    mAttachMode = from->mAttachMode;
+    mJointNo0 = from->mJointNo0;
+    mJointNo1 = from->mJointNo1;
+    mbScale = from->mbScale;
+    if (mpAddonObject && from->mpAddonObject && mpAddonObject->getDTI()->mID == from->mpAddonObject->getDTI()->mID) {
+        MtPropertyList list;
+        MtPropertyList sourceList;
+        mpAddonObject->vf10(&list);
+        from->mpAddonObject->vf10(&sourceList);
+        MtProperty* property = list.FUN_006c353c();
+        MtProperty* sourceProperty = sourceList.FUN_006c353c();
+        while (property && sourceProperty) {
+            property->FUN_00127f44(*sourceProperty);
+            property = property->mpNext;
+            sourceProperty = sourceProperty->mpNext;
+        }
+    } else {
+        if (mpAddonObject) {
+            delete mpAddonObject;
+            mpAddonObject = 0;
+        }
+        if (from->mpAddonObject) {
+            mpAddonObject = FUN_00138aac(from->mpAddonObject, 0);
+        }
+    }
+    mpAttachModel = from->mpAttachModel;
 }
 
 void rGeometry2::cGeometry::vf34(bool active) {
