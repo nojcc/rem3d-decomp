@@ -110,10 +110,10 @@ SIZES = {"cRoot": 4, "cOuter": 4, "cOuter::cNode": 8, "cChild": 8, "cChild::cLin
 SIZES.update({"mercs::cTool": 8, "app::cTool": 12})
 
 
-def registration_problems(tmp_path, text, sizes=SIZES):
+def registration_problems(tmp_path, text, sizes=SIZES, other_bases=None):
     (tmp_path / "a.h").write_text(text)
     decls, stray = registrations.declarations(["a.h"], tmp_path)
-    return stray + registrations.problems(decls, REGISTRY, sizes)
+    return stray + registrations.problems(decls, REGISTRY, sizes, other_bases or {})
 
 
 def test_registrations_agree(tmp_path):
@@ -147,6 +147,22 @@ def test_registration_parent_and_completeness(tmp_path):
     assert len(found) == 1 and "derives from cRoot of the engine; registered cOuter of the engine" in found[0]
     bare = DECLARED.replace("class cRoot { MT_CLASS(cRoot) };", "class cRoot {};")
     assert "declared without MT_CLASS" in registration_problems(tmp_path, bare)[0]
+
+
+def test_registration_other_base(tmp_path):
+    moved = DECLARED.replace("class cChild : public cOuter {", "class cChild : public cRoot {")
+    moved = moved.replace("cLink : public cNode", "cLink : public cOuter::cNode")
+
+    def found(text, **other_bases):
+        entries = {name: (base, "why") for name, base in other_bases.items()}
+        return registration_problems(tmp_path, text, other_bases=entries)
+
+    assert found(moved, cChild="cRoot") == []
+    wrong = found(moved, cChild="cOuter::cNode")
+    assert len(wrong) == 1 and "derives from cRoot of the engine; OTHER_BASES says cOuter::cNode" in wrong[0]
+    stale = found(DECLARED, cChild="cRoot")
+    assert len(stale) == 1 and "remove it from OTHER_BASES" in stale[0]
+    assert found(DECLARED, cGone="cRoot") == ["OTHER_BASES: cGone is not declared"]
 
 
 def test_duplicate_types_leaves_out_third_party(tmp_path):

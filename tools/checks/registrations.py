@@ -6,6 +6,9 @@ registers for its program (no namespace: the engine; mercs: the game; app: the d
 parent. A class the executable registers must be declared that way, so that nothing derives from an incomplete
 declaration or takes its size. The sizes are the compiler's; the registrations are read from code.bin.
 
+A class whose code shows another C++ base than the registered parent is listed in OTHER_BASES, and must derive from
+exactly the base listed there. An entry that no longer applies is an error.
+
 Exit codes: 0 pass, 1 a class is wrong.
 """
 
@@ -25,6 +28,9 @@ from project import BuildError, Project  # noqa: E402
 
 PROGRAMS = {"mercs": 1, "app": 2}  # the namespace of a program's classes; the engine's have neither
 NAMES = {0: "the engine", 1: "the game", 2: "the demo"}
+
+# The classes whose C++ base is not the registered parent: full C++ name -> (the base, why).
+OTHER_BASES = {}
 
 # A class's head, before its brace: the name and the first base.
 HEAD = re.compile(
@@ -116,8 +122,9 @@ def describe(key):
     return "nothing" if key is None else "%s of %s" % (key[0], NAMES[key[1]])
 
 
-def problems(decls, registry, sizes):
-    """A line for each declaration that disagrees with the registry. sizes: full name -> sizeof."""
+def problems(decls, registry, sizes, other_bases):
+    """A line for each declaration that disagrees with the registry. sizes: full name -> sizeof; other_bases: as
+    OTHER_BASES."""
     known = {full_name(d): d for d in decls}
     names = collections.defaultdict(set)
     for name, program in registry:
@@ -143,8 +150,18 @@ def problems(decls, registry, sizes):
         rows = registry[key]
         if sizes[full] not in {size for size, _ in rows}:
             out.append("%s has size 0x%x; registered 0x%x" % (where, sizes[full], rows[0][0]))
-        if base not in [parent for _, parent in rows]:
-            out.append("%s derives from %s; registered %s" % (where, describe(base), describe(rows[0][1])))
+        parents = [parent for _, parent in rows]
+        if full not in other_bases:
+            if base not in parents:
+                out.append("%s derives from %s; registered %s" % (where, describe(base), describe(parents[0])))
+            continue
+        listed = identity(other_bases[full][0])
+        if base in parents:
+            out.append("%s derives from its registered parent: remove it from OTHER_BASES" % where)
+        elif base != listed:
+            out.append("%s derives from %s; OTHER_BASES says %s" % (where, describe(base), describe(listed)))
+    declared = {full_name(d) for d in decls if d["registered"] and identity(full_name(d)) in registry}
+    out += ["OTHER_BASES: %s is not declared" % name for name in sorted(set(other_bases) - declared)]
     return out
 
 
@@ -184,7 +201,9 @@ def main():
     registered = [full_name(d) for d in decls if d["registered"] and d["place"].startswith("include/")]
     headers = [p for p in paths if p.startswith("include/")]
     decls = [d for d in decls if not d["registered"] or d["place"].startswith("include/")]
-    bad += problems(decls, registered_classes(ownership.Image(project)), measure(project, headers, registered))
+    bad += problems(
+        decls, registered_classes(ownership.Image(project)), measure(project, headers, registered), OTHER_BASES
+    )
     if bad:
         print("\n".join(bad))
         return 1
