@@ -8,6 +8,21 @@ namespace app {
 class cPcsCamera : public cCameraBase {
     MT_CLASS(cPcsCamera)
 
+    // Probably what one of the camera's views is set up with. The names are the property labels.
+    class cCameraBaseParam : public MtObject {
+        MT_CLASS(cCameraBaseParam)
+
+        virtual ~cCameraBaseParam();
+        virtual void vf10(MtPropertyList* list);
+
+        f32 mFarPlane;
+        f32 mNearPlane;
+        f32 mFov;
+        MtVector3 mCameraPos;
+        MtVector3 mCameraUp;
+        MtVector3 mTargetPos;
+    };
+
     // Probably how the camera rolls to each side.
     class cPcsCameraParam : public MtObject {
         MT_CLASS(cPcsCameraParam)
@@ -27,7 +42,17 @@ class cPcsCamera : public cCameraBase {
         f32 mRollAngleD;
     };
 
-    char unkA8[0x110];
+    virtual ~cPcsCamera();
+    virtual void vf10(MtPropertyList* list);
+
+    // The type is not known: it is registered as a class reference, and from its label it is probably an
+    // rCameraBase::cInterp.
+    MtObject* mpInterp;
+    char unkAC[0x2c];
+    cCameraBaseParam mCurrentCamera;
+    cCameraBaseParam mDefaultCamera;
+    cCameraBaseParam mTargetCamera;
+    char unk198[0x20];
 };
 
 } // namespace app
