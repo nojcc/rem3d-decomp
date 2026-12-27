@@ -814,6 +814,8 @@ vaddr,name,mangled
 00222bf0,MtMemoryStream::MtMemoryStream,_ZN14MtMemoryStreamC1EjjP11MtAllocator
 00222c4c,MtMemoryStream::~MtMemoryStream,_ZN14MtMemoryStreamD0Ev
 00222cb0,MtMemoryStream::~MtMemoryStream,_ZN14MtMemoryStreamD1Ev
+00222d34,nNetwork::FUN_00222d34,_ZN8nNetwork12FUN_00222d34Et
+00222d68,nNetwork::FUN_00222d68,_ZN8nNetwork12FUN_00222d68Et
 002233f0,MtPropertyList::MtPropertyList,_ZN14MtPropertyListC1Ev
 00223444,MtPropertyList::~MtPropertyList,_ZN14MtPropertyListD1Ev
 002234b8,MtPropertyList::FUN_002234b8,_ZN14MtPropertyList12FUN_002234b8ERK10MtProperty
@@ -3319,9 +3321,14 @@ vaddr,name,mangled
 00671628,cPrimObj::vf10,_ZN8cPrimObj4vf10EP14MtPropertyList
 0067162c,cPrimObj::MyDTI::~MyDTI,_ZN8cPrimObj5MyDTID1Ev
 00671630,cPrimObj::~cPrimObj,_ZN8cPrimObjD0Ev
+006716ec,nNetwork::FlexBuffer::FUN_006716ec,_ZN8nNetwork10FlexBuffer12FUN_006716ecEPvjj
+0067177c,nNetwork::FlexBuffer::FUN_0067177c,_ZN8nNetwork10FlexBuffer12FUN_0067177cEPKvj
+00671828,nNetwork::FlexBuffer::FUN_00671828,_ZN8nNetwork10FlexBuffer12FUN_00671828EPvj
+006718c4,nNetwork::FlexBuffer::FUN_006718c4,_ZN8nNetwork10FlexBuffer12FUN_006718c4Ej
 00671d5c,nNetwork::FlexBuffer::FlexBuffer,_ZN8nNetwork10FlexBufferC1Ejj
 00671f10,nNetwork::FlexBuffer::operator new,_ZN8nNetwork10FlexBuffernwEjj
 00672c00,nNetwork::ProtocolUnrel::vf10,_ZN8nNetwork13ProtocolUnrel4vf10EP14MtPropertyList
+00672d34,nNetwork::ProtocolUnrel::vf28,_ZN8nNetwork13ProtocolUnrel4vf28EiP11Unk00672d34
 006731ec,nNetwork::ProtocolUnrel::MyDTI::~MyDTI,_ZN8nNetwork13ProtocolUnrel5MyDTID1Ev
 006731f0,nNetwork::ProtocolUnrel::Queue::vf10,_ZN8nNetwork13ProtocolUnrel5Queue4vf10EP14MtPropertyList
 0067334c,nNetwork::ProtocolUnrel::Queue::MyDTI::~MyDTI,_ZN8nNetwork13ProtocolUnrel5Queue5MyDTID1Ev
@@ -3368,6 +3375,8 @@ vaddr,name,mangled
 00678ac4,nNetwork::Member::Member,_ZN8nNetwork6MemberC1Ev
 00678b10,nNetwork::Member::~Member,_ZN8nNetwork6MemberD0Ev
 00678b48,nNetwork::Member::~Member,_ZN8nNetwork6MemberD1Ev
+00678b94,Unk00678b94::FUN_00678b94,_ZN11Unk00678b9412FUN_00678b94Ej
+00678dbc,Unk00678b94::FUN_00678dbc,_ZN11Unk00678b9412FUN_00678dbcEj
 0067be3c,nNetwork::Protocol::vf10,_ZN8nNetwork8Protocol4vf10EP14MtPropertyList
 0067bfac,nNetwork::Protocol::vf18,_ZN8nNetwork8Protocol4vf18Ev
 0067bfb0,nNetwork::Protocol::MyDTI::~MyDTI,_ZN8nNetwork8Protocol5MyDTID1Ev
@@ -3401,6 +3410,7 @@ vaddr,name,mangled
 00692c18,Unk00692c00::vf34,_ZN11Unk00692c004vf34EbPKN11MtNetObject5FatalE
 00692c24,Unk00692c00::vf38,_ZN11Unk00692c004vf38EbPKN11MtNetObject5FatalE
 00692c30,Unk00692c00::vf1C,_ZN11Unk00692c004vf1CEPKN11MtNetObject5FatalE
+00693194,Unk008be7f0::FUN_00693194,_ZN11Unk008be7f012FUN_00693194EjjPKvj
 00693464,Unk00692c00::vf3C,_ZN11Unk00692c004vf3CEbPKN11MtNetObject5FatalE
 00693470,Unk00693470::FUN_00693470,_ZN11Unk0069347012FUN_00693470EPKN11MtNetObject5FatalE
 00694e00,MtRayHit::FUN_00694e00,_ZN8MtRayHit12FUN_00694e00ERK9MtVector3S2_bff
@@ -4835,6 +4845,7 @@ vaddr,name,mangled
 0071f22c,MtGeomRay::vf9C,_ZNK9MtGeomRay4vf9CERK8MtSphereRK9MtVector3P8MtRayHit
 0071f250,MtGeomRay::vfA0,_ZNK9MtGeomRay4vfA0ERK9MtCapsuleRK9MtVector3P8MtRayHit
 0071f274,MtGeomRay::vfB0,_ZNK9MtGeomRay4vfB0ERK9MtPlaneXZRK9MtVector3P8MtRayHit
+0071f298,Unk0071f298::FUN_0071f298,_ZNK11Unk0071f29812FUN_0071f298Ev
 0071f494,cAIPacket::getDTI,_ZNK9cAIPacket6getDTIEv
 0071f560,cGUIObj2D::FUN_0071f560,_ZNK9cGUIObj2D12FUN_0071f560Ev
 0071f568,cGUIObj2D::FUN_0071f568,_ZNK9cGUIObj2D12FUN_0071f568Ev

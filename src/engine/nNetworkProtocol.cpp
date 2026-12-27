@@ -3,6 +3,9 @@
 #include "engine/ProtocolUnrel.h"
 #include "engine/ProtocolHybrid.h"
 #include "engine/ProtocolBroadcast.h"
+#include "engine/Unk0066de50.h"
+#include "engine/Unk008be7f0.h"
+#include "engine/Unk0071f298.h"
 
 #include <string.h>
 
@@ -40,6 +43,119 @@ void ProtocolUnrel::vf20(s32 index) {
         mpQueue[index] = 0;
     }
 }
+
+#ifdef NON_MATCHING
+// 248 bytes against 260: the original keeps what push returns in a register and tests it, where this jumps past
+// the count.
+void ProtocolUnrel::vf24(const void* data, u32 size, s32 index, u32 type, u32 priority) {
+    if (mpQueue[index]) {
+        Header header;
+        header.mType = type;
+        header.mSize = size;
+        header.mTime = DAT_00916338.FUN_0071f298();
+        header.mPriority = priority;
+        if (mpQueue[index]->push(data, header)) {
+            mpQueue[index]->mTotal[header.mPriority] += header.mSize + 4;
+        }
+    }
+}
+#endif
+
+u32 ProtocolUnrel::vf28(s32 index, Unk00672d34* packet) {
+    Queue* queue = mpQueue[index];
+    if (!queue) {
+        return 0;
+    }
+    queue->mSmoothedSpace = (packet->vf1C() + queue->mSmoothedSpace * 9) / 10;
+    if (queue->mpData->isEmpty()) {
+        return 0;
+    }
+
+    // The priorities from the last down that fit into the space are sent whole, the one that does not is sent in
+    // part, and those below it are dropped.
+    u32 space = queue->mSmoothedSpace;
+    u32 cutoff = 0;
+    u32 priority = 15;
+    for (s32 i = 1; i < 16; i++) {
+        priority--;
+        if (queue->mTotal[priority] > space) {
+            cutoff = priority;
+            queue->mRandom = 1.0f - static_cast<f32>(space) / static_cast<f32>(queue->mTotal[priority]);
+            break;
+        }
+        if (priority != 0) {
+            space -= queue->mTotal[priority];
+        } else {
+            queue->mRandom = 0.0f;
+        }
+    }
+    queue->mCutoff = cutoff;
+
+    u32 count = 0;
+    while (!queue->mpData->isEmpty() && queue->getNextLength() < packet->vf1C()) {
+        u8 data[0x800];
+        Header header;
+        header.mSize = sizeof(data);
+        queue->pop(header, data);
+        queue->mTotal[header.mPriority] -= header.mSize + 4;
+
+        PacketHead head;
+        head.mSize = FUN_00222d34(header.mSize + 4);
+        head.mProtocol = mId;
+        head.mType = header.mType;
+        if (header.mPriority & 0x20) {
+            head.unk3 = 1;
+        } else {
+            head.unk3 = 0;
+        }
+        if (header.mPriority < queue->mCutoff) {
+            continue;
+        }
+        if (header.mPriority == queue->mCutoff && queue->mRandom != 0.0f &&
+            DAT_0090dc70.FUN_0066dd6c() * (1.0f / 4294967296.0f) < queue->mRandom) {
+            continue;
+        }
+        packet->vf28(&head, sizeof(head), false);
+        if (head.unk3 & 1) {
+            packet->vf28(data, header.mSize, true);
+        } else {
+            packet->vf28(data, header.mSize, false);
+        }
+        count++;
+    }
+
+    {
+        Header next;
+        if (queue->peek(next, 0)) {
+            queue->mQueueDelay = DAT_00916338.FUN_0071f298() - next.mTime;
+        } else {
+            queue->mQueueDelay = 0;
+            queue->mCutoff = 0;
+        }
+    }
+    return count;
+}
+
+#ifdef NON_MATCHING
+// 140 bytes against 144: the original loads the pointer to what takes the packet before the call's other
+// arguments, and gives the size and the type each other's registers.
+void ProtocolUnrel::vf34(u32 arg0, Unk00678b94* packet) {
+    const PacketHead* head = static_cast<const PacketHead*>(packet->FUN_00678b94(sizeof(PacketHead)));
+    s32 size = FUN_00222d68(head->mSize) - 4;
+    u32 type = head->mType;
+    if (head->unk3 & 1) {
+        const void* data = packet->FUN_00678dbc(size);
+        if (data) {
+            DAT_008be7f0->FUN_00693194(type, arg0, data, size);
+        }
+    } else {
+        const void* data = packet->FUN_00678b94(size);
+        if (data) {
+            DAT_008be7f0->FUN_00693194(type, arg0, data, size);
+        }
+    }
+}
+#endif
 
 MT_NEW_INSTANCE(ProtocolUnrel::Queue)
 

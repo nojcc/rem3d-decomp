@@ -31,6 +31,50 @@ template <class Header> class PacketQueue : public QueueBase {
         list->FUN_002234b8(countProperty("Length", static_cast<Getter>(&PacketQueue::getLength)));
     }
 
+    // Queues a packet's bytes and its header, if both buffers have room. The names of these five are ours.
+    bool push(const void* data, Header& header) {
+        header.mPosition = mpData->mWritePos;
+        if (mpData->FUN_006718c4(mpData->getSize() + header.mSize) &&
+            mpHeader->FUN_006718c4(mpHeader->getSize() + sizeof(Header))) {
+            mpData->FUN_0067177c(data, header.mSize);
+            mpHeader->FUN_0067177c(&header, sizeof(Header));
+            return true;
+        }
+        return false;
+    }
+    // The header of a packet that waits, counted from the first.
+    bool peek(Header& header, u32 index) {
+        if (index < getCount()) {
+            mpHeader->FUN_006716ec(&header, sizeof(Header), index * sizeof(Header));
+            return true;
+        }
+        return false;
+    }
+    s32 getPacketSize(u32 index) {
+        if (index < getCount()) {
+            Header header;
+            mpHeader->FUN_006716ec(&header, sizeof(Header), index * sizeof(Header));
+            return header.mSize;
+        }
+        return -1;
+    }
+    // The bytes that the first packet takes where it is sent: its own and four in front.
+    u32 getNextLength() {
+        Header header;
+        peek(header, 0);
+        return header.mSize + 4;
+    }
+    // Takes the first packet. header.mSize says how many bytes data has room for.
+    bool pop(Header& header, void* data) {
+        s32 size = getPacketSize(0);
+        if (size >= 0 && static_cast<s32>(header.mSize) >= size) {
+            mpHeader->FUN_00671828(&header, sizeof(Header));
+            mpData->FUN_00671828(data, header.mSize);
+            return true;
+        }
+        return false;
+    }
+
     u32 getCount() const {
         return mpHeader->getSize() / sizeof(Header);
     }

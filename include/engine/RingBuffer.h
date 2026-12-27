@@ -13,6 +13,9 @@ class RingBuffer : public MtObject {
 
     // How many bytes wait to be read; the top bit of a position is not part of it. The original adds
     // that bit before masking it off. The name is ours.
+    bool isEmpty() const {
+        return mReadPos == mWritePos;
+    }
     u32 getSize() const {
         return (mWritePos - mReadPos + 0x80000000) & 0x7fffffff;
     }

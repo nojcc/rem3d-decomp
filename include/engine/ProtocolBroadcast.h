@@ -40,8 +40,8 @@ class ProtocolBroadcast : public Protocol {
         }
     }
     virtual void vf20(s32 index);
-    virtual void vf24(const void* data, u32 size, s32 index, u32 arg3, u32 type);
-    virtual void vf28();
+    virtual void vf24(const void* data, u32 size, s32 index, u32 type, u32 priority);
+    virtual u32 vf28(s32 index, Unk00672d34* packet);
     virtual u32 vf2C(s32 index) const {
         if (index != 8) {
             return 0;
@@ -54,7 +54,7 @@ class ProtocolBroadcast : public Protocol {
         }
         return 0;
     }
-    virtual void vf34(u32 arg0, RingBuffer* buffer);
+    virtual void vf34(u32 arg0, Unk00678b94* packet);
 
     Queue* mpQueue;
     s32 unk10; // how many indices use the queue
