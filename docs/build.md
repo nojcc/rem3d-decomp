@@ -61,9 +61,10 @@ One copy of each COMDAT group is kept, the first in path order.
 ## Checks
 
 ```bash
-python3 tools/check.py                # formatting, lint, duplicate declarations, tables, game data, tests, build
+python3 tools/check.py                # formatting, lint, duplicate declarations, tables, game data, tests, build, classes
 python3 tools/check.py --fix          # apply the formatters and sort the tables first
 python3 tools/progress.py             # matched code bytes
+python3 tools/check.py --only classes  # sizes and parents against the registrations
 python3 tools/checks/matched_kept.py --write   # after matching new functions
 python3 tools/words_off.py build/us/obj/src/....o <symbol>   # how far a function is from the original
 ```

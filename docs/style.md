@@ -53,10 +53,13 @@ class cExample : public cParent {   // the parent its registration names
     }
     virtual ~cExample();
 
-    u32 unk04;                      // sizeof(cExample) must be the registered size
+    u32 unk04;                      // up to the registered size
 };
 ```
 
+- Every class the executable registers is declared with `MT_CLASS`, with the registered parent and size and in its
+  program's namespace, even when only a class nested in it is of interest: declare the parents too and fill the
+  unknown part with `unk` members. `tools/check.py` compares each with the registrations.
 - In the `.cpp`, `MT_NEW_INSTANCE(cExample)` defines the factory and `cExample::~cExample() {}` the destructors.
 - A factory or destructor with `mov r0, r0` where a call would be calls an empty function. Declare that base or
   member destructor and define it in another file, so that it is not inlined.

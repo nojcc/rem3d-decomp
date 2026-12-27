@@ -12,6 +12,7 @@ from pathlib import Path
 import compiler
 import matched_kept
 import pytest
+import registrations
 from elf import STT_FUNC, Elf
 from project import BuildError, Project
 
@@ -280,6 +281,14 @@ def test_vtable_slots(game, compile_module):
                 game.run(compile_module)
         else:
             game.run(compile_module)
+
+
+@needs_compiler
+def test_class_sizes(game):
+    (game.root / "include").mkdir(exist_ok=True)
+    (game.root / "include" / "sized.h").write_text("namespace app {\nclass cSized { char unk00[0x24]; };\n}\n")
+    project = Project(game.root)
+    assert registrations.measure(project, ["include/sized.h"], ["app::cSized"]) == {"app::cSized": 0x24}
 
 
 @needs_compiler

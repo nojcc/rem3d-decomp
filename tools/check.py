@@ -5,7 +5,7 @@
     python3 tools/check.py --fix           apply the formatters first
     python3 tools/check.py --only tests,types
 
-build and matched need your orig/us/code.bin and are skipped without it; objects runs in their place. Everything
+build and classes need your orig/us/code.bin; without it build only compiles and classes is skipped. Everything
 else that cannot run is a failure. Without wibo on PATH the script runs itself in the build image.
 """
 
@@ -82,6 +82,12 @@ def game_data(args):
     return run(sys.executable, "tools/checks/game_data.py")
 
 
+def classes(args):
+    if not have_game():
+        return "skipped (no orig/us/code.bin)"
+    return run(sys.executable, "tools/checks/registrations.py")
+
+
 def tests(args):
     return run(sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests")
 
@@ -118,6 +124,7 @@ CHECKS = {
     "game-data": game_data,
     "tests": tests,
     "build": build,
+    "classes": classes,
 }
 
 

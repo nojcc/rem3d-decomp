@@ -102,8 +102,8 @@ def registrations(image):
                 offset = (w & 0xFFFFFF) - ((w & 0x800000) << 1)
                 this = reg.get(0)
                 if a + 8 + 4 * offset == REGISTER:
-                    last = {"object": this, "name": image.string(reg[1]), "tag": stack.get(12), "vtable": None,
-                            "unit": index, "initialiser": start}  # fmt: skip
+                    last = {"object": this, "name": image.string(reg[1]), "parent": reg.get(2), "size": reg.get(3),
+                            "tag": stack.get(12), "vtable": None, "unit": index, "initialiser": start}  # fmt: skip
                     out.append(last)
                 for r in (1, 2, 3, 12, 14):
                     reg.pop(r, None)

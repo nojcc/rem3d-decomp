@@ -8,6 +8,8 @@ import duplicate_types
 import game_data
 import matched_kept
 import progress
+import pytest
+import registrations
 import symbol_tables
 import words_off
 
@@ -74,6 +76,76 @@ def test_duplicate_types_by_scope(tmp_path):
     (tmp_path / "c.h").write_text("namespace one {\nclass A {};\nvoid f(int);\n}\n")
     found = duplicate_types.duplicates(["a.h", "c.h"], tmp_path)
     assert [line.split()[:2] for line in found] == [["function", "one::f"], ["type", "one::A"]]
+
+
+REGISTRY = {
+    ("cRoot", 0): [(4, None)],
+    ("cTool", 1): [(8, ("cRoot", 0))],
+    ("cTool", 2): [(12, ("cRoot", 0))],
+    ("cOuter", 0): [(4, ("cRoot", 0))],
+    ("cOuter::cNode", 0): [(8, ("cRoot", 0))],
+    ("cChild", 0): [(8, ("cOuter", 0))],
+    ("cChild::cLink", 0): [(8, ("cOuter::cNode", 0))],
+}
+
+DECLARED = """
+class cRoot { MT_CLASS(cRoot) };
+class cOuter : public cRoot { MT_CLASS(cOuter)
+    class cNode : public cRoot { MT_CLASS(cNode) };
+};
+class cChild : public cOuter { MT_CLASS(cChild)
+    class cLink : public cNode { MT_CLASS(cLink) }; // a member type of the outer class's base
+};
+namespace mercs {
+class cTool : public cRoot { MT_CLASS(cTool) };
+}
+namespace app {
+class __attribute__((aligned(8))) cTool : public cRoot { static Dti DTI; };
+}
+struct Helper { int x; };
+"""
+
+SIZES = {"cRoot": 4, "cOuter": 4, "cOuter::cNode": 8, "cChild": 8, "cChild::cLink": 8}
+SIZES.update({"mercs::cTool": 8, "app::cTool": 12})
+
+
+def registration_problems(tmp_path, text, sizes=SIZES):
+    (tmp_path / "a.h").write_text(text)
+    decls, stray = registrations.declarations(["a.h"], tmp_path)
+    return stray + registrations.problems(decls, REGISTRY, sizes)
+
+
+def test_registrations_agree(tmp_path):
+    assert registration_problems(tmp_path, DECLARED) == []
+
+
+@pytest.mark.parametrize(
+    "added, sizes, message",
+    [
+        ("class cNobody : public cRoot { MT_CLASS(cNobody) };", {"cNobody": 4}, "has no registration"),
+        ("", {"app::cTool": 8}, "has size 0x8; registered 0xc"),
+        ("class cChild2 : public cRoot { MT_CLASS(cChild2) };", {"cChild2": 4}, "has no registration"),
+        ("namespace mercs { class cOuter { MT_CLASS(cOuter) }; }", {"mercs::cOuter": 4}, "registered for the engine"),
+        ("class cTool : public cRoot { MT_CLASS(cTool) };", {"cTool": 8}, "registered for the game, the demo"),
+        ("namespace app { class cRoot; class cOuter {}; }", {}, None),
+        ("class cOuter;\nclass cOther { MT_CLASS(cRoot) };", {}, "is not in the body of its class"),
+        ("MT_CLASS(cRoot)", {}, "is not in the body of its class"),
+    ],
+)
+def test_registration_problems(tmp_path, added, sizes, message):
+    found = registration_problems(tmp_path, DECLARED + added, dict(SIZES, **sizes))
+    if message is None:
+        assert found == []
+    else:
+        assert len(found) == 1 and message in found[0]
+
+
+def test_registration_parent_and_completeness(tmp_path):
+    wrong = DECLARED.replace("class cChild : public cOuter {", "class cChild : public cRoot {")
+    found = registration_problems(tmp_path, wrong.replace("cLink : public cNode", "cLink : public cOuter::cNode"))
+    assert len(found) == 1 and "derives from cRoot of the engine; registered cOuter of the engine" in found[0]
+    bare = DECLARED.replace("class cRoot { MT_CLASS(cRoot) };", "class cRoot {};")
+    assert "declared without MT_CLASS" in registration_problems(tmp_path, bare)[0]
 
 
 def test_game_data():
