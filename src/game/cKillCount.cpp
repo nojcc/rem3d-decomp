@@ -1,10 +1,73 @@
 #include "game/cKillCount.h"
+#include "game/sAchievement.h"
+#include "nex/Unk0039b810.h"
 
 namespace mercs {
+
+cKillCount::Dti cKillCount::DTI("cKillCount", dtiOf<MtObject>(), sizeof(cKillCount), 0, 0, 0, 1);
+cKillCount::cCount::Dti cKillCount::cCount::DTI("cKillCount::cCount", dtiOf<MtObject>(), sizeof(cCount), 0, 0, 0, 1);
+cKillCount::cDeath::Dti cKillCount::cDeath::DTI("cKillCount::cDeath", dtiOf<cCount>(), sizeof(cDeath), 0, 0, 0, 1);
+cKillCount::cKill::Dti cKillCount::cKill::DTI("cKillCount::cKill", dtiOf<cCount>(), sizeof(cKill), 0, 0, 0, 1);
 
 MT_NEW_INSTANCE(cKillCount::cKill)
 MT_NEW_INSTANCE(cKillCount::cCount)
 MT_NEW_INSTANCE(cKillCount::cDeath)
+
+// Counts the entry and reports achievement no. The name is ours.
+inline void countUp(cKillCount::cCount* count, u32 no) {
+    count->mCount++;
+    sAchievement::getInstance()->FUN_004975e0(no);
+}
+
+void cKillCount::FUN_005c8b14(const MtDTI& dead, const MtDTI& killer) {
+    for (u32 i = 0; i < mDeath.mLength; i++) {
+        cDeath* count = static_cast<cDeath*>(mDeath.mpArray[i]);
+        if (count->FUN_005c8ef8(dead, 0)) {
+            count->mCount++;
+        }
+    }
+    for (u32 i = 0; i < mKill.mLength; i++) {
+        cKill* count = static_cast<cKill*>(mKill.mpArray[i]);
+        if (count->FUN_005c8ef8(dead, 0) && count->FUN_005c8c68(killer, 0)) {
+            countUp(count, 0);
+        }
+    }
+}
+
+void cKillCount::FUN_005c8bf8() {
+    for (u32 i = 0; i < mDeath.mLength;) {
+        static_cast<cDeath*>(mDeath.mpArray[i++])->clear();
+    }
+    for (u32 i = 0; i < mKill.mLength;) {
+        static_cast<cKill*>(mKill.mpArray[i++])->clear();
+    }
+}
+
+u32 cKillCount::FUN_00712f0c(const MtDTI& dead, const MtDTI& killer, u32 flags) const {
+    if ((dead.mID & 0xf0000000) == 0x80000000 && (killer.mID & 0xf0000000) == 0x80000000) {
+        for (u32 i = 0; i < mKill.mLength; i++) {
+            MtObject* obj = mKill.mpArray[i];
+            cKill* count = static_cast<cKill*>(obj);
+            if (count->FUN_005c8ef8(dead, flags) && count->FUN_005c8c68(killer, flags)) {
+                return count->mCount;
+            }
+        }
+    }
+    return 0;
+}
+
+u32 cKillCount::FUN_00712fac(const MtDTI& dead, u32 flags) const {
+    if ((dead.mID & 0xf0000000) != 0x80000000) {
+        for (u32 i = 0; i < mDeath.mLength; i++) {
+            MtObject* obj = mDeath.mpArray[i];
+            cDeath* count = static_cast<cDeath*>(obj);
+            if (count->FUN_005c8ef8(dead, flags)) {
+                return count->mCount;
+            }
+        }
+    }
+    return 0;
+}
 
 #ifdef NON_MATCHING
 void cKillCount::cKill::vf10(MtPropertyList* list) {

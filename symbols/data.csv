@@ -9,6 +9,8 @@ vaddr,name,unit
 00740174,__sti___12_sLtSound_cpp,src/engine/sLtSound
 00741594,__sti___13_cResource_cpp,src/engine/cResource
 00742cd8,__sti___11_uFilter_cpp,src/engine/uFilter
+00746f74,__sti___14_cKillCount_cpp,src/game/cKillCount
+0074716c,__sti___14_cKillCount_cpp,src/demo/cKillCount
 00748368,__sti___14_rGrassWind_cpp,src/engine/rGrassWind
 0074b66c,__sti___15_cCameraBase_cpp,src/game/cCameraBase
 0074b6d8,__sti___15_cCameraBase_cpp,src/demo/cCameraBase
@@ -206,6 +208,7 @@ vaddr,name,unit
 008767b0,_ZTVN3app18cCameraControlInfo3DtiE,
 008767c4,_ZTVN3app18cCameraControlInfoE,
 00876b44,_ZTVN3app16rEffectParamList11EffectParamE,
+00876bf4,_ZTVN3app10cKillCount3DtiE,
 00876c08,_ZTVN3app10cKillCount5cKill3DtiE,
 00876c1c,_ZTVN3app10cKillCount5cKillE,
 00876c44,_ZTVN3app10cKillCount6cCount3DtiE,
@@ -275,6 +278,7 @@ vaddr,name,unit
 008971f8,_ZTVN5mercs18cCameraControlInfo3DtiE,
 0089720c,_ZTVN5mercs18cCameraControlInfoE,
 0089758c,_ZTVN5mercs16rEffectParamList11EffectParamE,
+0089763c,_ZTVN5mercs10cKillCount3DtiE,
 00897650,_ZTVN5mercs10cKillCount5cKill3DtiE,
 00897664,_ZTVN5mercs10cKillCount5cKillE,
 0089768c,_ZTVN5mercs10cKillCount6cCount3DtiE,
@@ -329,6 +333,7 @@ vaddr,name,unit
 008abad8,.data,src/game/cNeckControl
 008b5968,.data,src/game/cEventCollision
 008b5970,.data,src/game/rEventCollision
+008b6368,.data,src/game/cKillCount
 008b6494,DAT_008b6494,
 008b6568,DAT_008b6568,
 008be710,DAT_008be710,
@@ -347,12 +352,15 @@ vaddr,name,unit
 008cc250,.data,src/demo/rEventCollision
 008cd648,static_l_desc,src/zlib/1.2.1/trees
 008cdcf0,.data,src/demo/cCharaStateBase
+008d4eb0,.data,src/demo/cKillCount
 008d5150,DAT_008d5150,
 008d5594,static_l_desc,src/zlib/1.2.3/trees
 008d5680,_ZGVN11MtSingletonIN3app11sGameConfigELj1EE10sInstancesE,
 008d5684,_ZN11MtSingletonIN3app11sGameConfigELj1EE10sInstancesE,
 008d56d0,_ZGVN11MtSingletonIN3app7sPlayerELj1EE10sInstancesE,
 008d56d4,_ZN11MtSingletonIN3app7sPlayerELj1EE10sInstancesE,
+008d582c,_ZGVN11MtSingletonIN5mercs12sAchievementELj1EE10sInstancesE,
+008d5830,_ZN11MtSingletonIN5mercs12sAchievementELj1EE10sInstancesE,
 008d5834,_ZGVN11MtSingletonIN5mercs11sGameConfigELj1EE10sInstancesE,
 008d5838,_ZN11MtSingletonIN5mercs11sGameConfigELj1EE10sInstancesE,
 008d5894,_ZGVN11MtSingletonIN5mercs7sPlayerELj1EE10sInstancesE,
@@ -399,6 +407,7 @@ vaddr,name,unit
 008e08f8,_ZN5mercs14rStartPosition3DTIE,
 008e091c,_ZN5mercs14rStartPosition9PointData3DTIE,
 008e0a60,_ZN5mercs16cSessionListener3DTIE,
+008e0cd0,_ZN5mercs10cKillCount3DTIE,
 008e0cf4,_ZN5mercs10cKillCount6cCount3DTIE,
 008e0d18,_ZN5mercs10cKillCount6cDeath3DTIE,
 008e0d3c,_ZN5mercs10cKillCount5cKill3DTIE,
@@ -508,6 +517,7 @@ vaddr,name,unit
 00926b58,_ZN3app10rItemParam9ItemParam3DTIE,
 00927bd8,_ZN3app17cArrangeListParam12cArrangeList3DTIE,
 009283b8,_ZN3app14rStartPosition9PointData3DTIE,
+00928448,_ZN3app10cKillCount3DTIE,
 0092846c,_ZN3app10cKillCount6cCount3DTIE,
 00928490,_ZN3app10cKillCount6cDeath3DTIE,
 009284b4,_ZN3app10cKillCount5cKill3DTIE,

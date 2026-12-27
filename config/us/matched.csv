@@ -336,9 +336,12 @@ address,name,unit
 00446900,_ZN3app16rEffectParamList11EffectParamD0Ev,src/demo/rEffectParamList
 00446ce8,_ZN3app16rEffectParamList4vf10EP14MtPropertyList,src/demo/rEffectParamList
 004474a4,_ZN3app10cKillCount4vf10EP14MtPropertyList,src/demo/cKillCount
+004475e4,_ZN3app10cKillCount3DtiD1Ev,src/demo/cKillCount
 004475e8,_ZN3app10cKillCount5cKill4vf10EP14MtPropertyList,src/demo/cKillCount
 00447750,_ZN3app10cKillCount5cKill3DtiD1Ev,src/demo/cKillCount
 00447754,_ZN3app10cKillCount5cKillD0Ev,src/demo/cKillCount
+0044777c,_ZN3app10cKillCount12FUN_0044777cERK5MtDTIS3_,src/demo/cKillCount
+00447844,_ZN3app10cKillCount12FUN_00447844Ev,src/demo/cKillCount
 004478ac,_ZN3app10cKillCount6cCount4vf18Ev,src/demo/cKillCount
 004478b4,_ZN3app10cKillCount6cCount12FUN_004478b4ERK5MtDTIj,src/demo/cKillCount
 004479e8,_ZN3app10cKillCount6cCount12FUN_004479e8EPKc,src/demo/cKillCount
@@ -616,8 +619,11 @@ address,name,unit
 005c7af0,_ZN5mercs16rEffectParamList11EffectParamC1Ev,src/game/rEffectParamList
 005c7b80,_ZN5mercs16rEffectParamList11EffectParamD0Ev,src/game/rEffectParamList
 005c7f68,_ZN5mercs16rEffectParamList4vf10EP14MtPropertyList,src/game/rEffectParamList
+005c897c,_ZN5mercs10cKillCount3DtiD1Ev,src/game/cKillCount
 005c8ae8,_ZN5mercs10cKillCount5cKill3DtiD1Ev,src/game/cKillCount
 005c8aec,_ZN5mercs10cKillCount5cKillD0Ev,src/game/cKillCount
+005c8b14,_ZN5mercs10cKillCount12FUN_005c8b14ERK5MtDTIS3_,src/game/cKillCount
+005c8bf8,_ZN5mercs10cKillCount12FUN_005c8bf8Ev,src/game/cKillCount
 005c8c60,_ZN5mercs10cKillCount6cCount4vf18Ev,src/game/cKillCount
 005c8c68,_ZN5mercs10cKillCount6cCount12FUN_005c8c68ERK5MtDTIj,src/game/cKillCount
 005c8d9c,_ZN5mercs10cKillCount6cCount12FUN_005c8d9cEPKc,src/game/cKillCount
@@ -989,6 +995,8 @@ address,name,unit
 006ecffc,_ZNK3app10cKillCount6cCount6getDTIEv,src/demo/cKillCount
 006ed008,_ZNK3app10cKillCount6cDeath3Dti11newInstanceEv,src/demo/cKillCount
 006ed068,_ZNK3app10cKillCount6cDeath6getDTIEv,src/demo/cKillCount
+006ed080,_ZNK3app10cKillCount12FUN_006ed080ERK5MtDTIS3_j,src/demo/cKillCount
+006ed120,_ZNK3app10cKillCount12FUN_006ed120ERK5MtDTIj,src/demo/cKillCount
 006ed4e4,_ZNK3app15cUnitVisibility12FUN_006ed4e4Ev,src/demo/rScrollVisibility
 006ed4f4,_ZNK3app15cUnitVisibility12FUN_006ed4f4Ev,src/demo/rScrollVisibility
 006ed504,_ZNK3app15cUnitVisibility12FUN_006ed504Ev,src/demo/rScrollVisibility
@@ -1118,6 +1126,8 @@ address,name,unit
 00712e88,_ZNK5mercs10cKillCount6cCount6getDTIEv,src/game/cKillCount
 00712e94,_ZNK5mercs10cKillCount6cDeath3Dti11newInstanceEv,src/game/cKillCount
 00712ef4,_ZNK5mercs10cKillCount6cDeath6getDTIEv,src/game/cKillCount
+00712f0c,_ZNK5mercs10cKillCount12FUN_00712f0cERK5MtDTIS3_j,src/game/cKillCount
+00712fac,_ZNK5mercs10cKillCount12FUN_00712facERK5MtDTIj,src/game/cKillCount
 00713370,_ZNK5mercs15cUnitVisibility12FUN_00713370Ev,src/game/rScrollVisibility
 00713380,_ZNK5mercs15cUnitVisibility12FUN_00713380Ev,src/game/rScrollVisibility
 00713390,_ZNK5mercs15cUnitVisibility12FUN_00713390Ev,src/game/rScrollVisibility
@@ -1240,6 +1250,8 @@ address,name,unit
 0073e30c,__sti___12_MtObject_cpp,src/engine/MtObject
 00740174,__sti___12_sLtSound_cpp,src/engine/sLtSound
 00742cd8,__sti___11_uFilter_cpp,src/engine/uFilter
+00746f74,__sti___14_cKillCount_cpp,src/game/cKillCount
+0074716c,__sti___14_cKillCount_cpp,src/demo/cKillCount
 00748368,__sti___14_rGrassWind_cpp,src/engine/rGrassWind
 0074b66c,__sti___15_cCameraBase_cpp,src/game/cCameraBase
 0074b6d8,__sti___15_cCameraBase_cpp,src/demo/cCameraBase

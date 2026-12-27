@@ -1,10 +1,66 @@
 #include "demo/cKillCount.h"
+#include "nex/Unk0039b810.h"
 
 namespace app {
+
+cKillCount::Dti cKillCount::DTI("cKillCount", dtiOf<MtObject>(), sizeof(cKillCount), 0, 0, 0, 2);
+cKillCount::cCount::Dti cKillCount::cCount::DTI("cKillCount::cCount", dtiOf<MtObject>(), sizeof(cCount), 0, 0, 0, 2);
+cKillCount::cDeath::Dti cKillCount::cDeath::DTI("cKillCount::cDeath", dtiOf<cCount>(), sizeof(cDeath), 0, 0, 0, 2);
+cKillCount::cKill::Dti cKillCount::cKill::DTI("cKillCount::cKill", dtiOf<cCount>(), sizeof(cKill), 0, 0, 0, 2);
 
 MT_NEW_INSTANCE(cKillCount::cKill)
 MT_NEW_INSTANCE(cKillCount::cCount)
 MT_NEW_INSTANCE(cKillCount::cDeath)
+
+void cKillCount::FUN_0044777c(const MtDTI& dead, const MtDTI& killer) {
+    for (u32 i = 0; i < mDeath.mLength; i++) {
+        cDeath* count = static_cast<cDeath*>(mDeath.mpArray[i]);
+        if (count->FUN_00447b44(dead, 0)) {
+            count->mCount++;
+        }
+    }
+    for (u32 i = 0; i < mKill.mLength; i++) {
+        cKill* count = static_cast<cKill*>(mKill.mpArray[i]);
+        if (count->FUN_00447b44(dead, 0) && count->FUN_004478b4(killer, 0)) {
+            count->mCount++;
+        }
+    }
+}
+
+void cKillCount::FUN_00447844() {
+    for (u32 i = 0; i < mDeath.mLength;) {
+        static_cast<cDeath*>(mDeath.mpArray[i++])->clear();
+    }
+    for (u32 i = 0; i < mKill.mLength;) {
+        static_cast<cKill*>(mKill.mpArray[i++])->clear();
+    }
+}
+
+u32 cKillCount::FUN_006ed080(const MtDTI& dead, const MtDTI& killer, u32 flags) const {
+    if ((dead.mID & 0xf0000000) == 0x80000000 && (killer.mID & 0xf0000000) == 0x80000000) {
+        for (u32 i = 0; i < mKill.mLength; i++) {
+            MtObject* obj = mKill.mpArray[i];
+            cKill* count = static_cast<cKill*>(obj);
+            if (count->FUN_00447b44(dead, flags) && count->FUN_004478b4(killer, flags)) {
+                return count->mCount;
+            }
+        }
+    }
+    return 0;
+}
+
+u32 cKillCount::FUN_006ed120(const MtDTI& dead, u32 flags) const {
+    if ((dead.mID & 0xf0000000) != 0x80000000) {
+        for (u32 i = 0; i < mDeath.mLength; i++) {
+            MtObject* obj = mDeath.mpArray[i];
+            cDeath* count = static_cast<cDeath*>(obj);
+            if (count->FUN_00447b44(dead, flags)) {
+                return count->mCount;
+            }
+        }
+    }
+    return 0;
+}
 
 void cKillCount::cKill::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mDead", MtProperty::TYPE_STRING, &cKill::FUN_006ecf84, &cKill::FUN_004479e8,

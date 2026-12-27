@@ -1,6 +1,7 @@
 #ifndef DEMO_C_KILL_COUNT_H
 #define DEMO_C_KILL_COUNT_H
 
+#include "engine/MtArray.h"
 #include "engine/MtPropertyList.h"
 
 namespace app {
@@ -18,6 +19,9 @@ class cKillCount : public MtObject {
         virtual const MtDTI* vf18();
         virtual const MtDTI* vf1C();
 
+        void clear() { // the name is ours
+            mCount = 0;
+        }
         // Whether type matches the class held in mKiller.
         bool FUN_004478b4(const MtDTI& type, u32 flags);
         const char* FUN_006ecf84() const;
@@ -50,8 +54,17 @@ class cKillCount : public MtObject {
     virtual ~cKillCount();
     virtual void vf10(MtPropertyList* list);
 
-    cDeath mDeath;
-    cKill mKill;
+    // Counts a death of dead by killer in every entry that matches.
+    void FUN_0044777c(const MtDTI& dead, const MtDTI& killer);
+    // Sets every count to 0.
+    void FUN_00447844();
+    // The count of the first entry that matches, or 0. Only classes whose ID starts with 8 are looked up by killer,
+    // and only others without one.
+    u32 FUN_006ed080(const MtDTI& dead, const MtDTI& killer, u32 flags) const;
+    u32 FUN_006ed120(const MtDTI& dead, u32 flags) const;
+
+    MtArray mDeath; // of cDeath
+    MtArray mKill;  // of cKill
 };
 
 } // namespace app

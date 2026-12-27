@@ -398,9 +398,12 @@ vaddr,name,mangled
 00446900,app::rEffectParamList::EffectParam::~EffectParam,_ZN3app16rEffectParamList11EffectParamD0Ev
 00446ce8,app::rEffectParamList::vf10,_ZN3app16rEffectParamList4vf10EP14MtPropertyList
 004474a4,app::cKillCount::vf10,_ZN3app10cKillCount4vf10EP14MtPropertyList
+004475e4,app::cKillCount::Dti::~Dti,_ZN3app10cKillCount3DtiD1Ev
 004475e8,app::cKillCount::cKill::vf10,_ZN3app10cKillCount5cKill4vf10EP14MtPropertyList
 00447750,app::cKillCount::cKill::Dti::~Dti,_ZN3app10cKillCount5cKill3DtiD1Ev
 00447754,app::cKillCount::cKill::~cKill,_ZN3app10cKillCount5cKillD0Ev
+0044777c,app::cKillCount::FUN_0044777c,_ZN3app10cKillCount12FUN_0044777cERK5MtDTIS3_
+00447844,app::cKillCount::FUN_00447844,_ZN3app10cKillCount12FUN_00447844Ev
 004478ac,app::cKillCount::cCount::vf18,_ZN3app10cKillCount6cCount4vf18Ev
 004478b4,app::cKillCount::cCount::FUN_004478b4,_ZN3app10cKillCount6cCount12FUN_004478b4ERK5MtDTIj
 004479e8,app::cKillCount::cCount::FUN_004479e8,_ZN3app10cKillCount6cCount12FUN_004479e8EPKc
@@ -547,6 +550,7 @@ vaddr,name,mangled
 0049440c,cWind::Dti::~Dti,_ZN5cWind3DtiD1Ev
 00494410,cWind::cWind,_ZN5cWindC1Ev
 00494578,cWind::~cWind,_ZN5cWindD0Ev
+004975e0,mercs::sAchievement::FUN_004975e0,_ZN5mercs12sAchievement12FUN_004975e0Ej
 004984e0,mercs::sGameConfig::vf10,_ZN5mercs11sGameConfig4vf10EP14MtPropertyList
 00498890,mercs::sGameConfig::vf1C,_ZN5mercs11sGameConfig4vf1CEv
 00498894,mercs::sGameConfig::Dti::~Dti,_ZN5mercs11sGameConfig3DtiD1Ev
@@ -680,8 +684,11 @@ vaddr,name,mangled
 005c7af0,mercs::rEffectParamList::EffectParam::EffectParam,_ZN5mercs16rEffectParamList11EffectParamC1Ev
 005c7b80,mercs::rEffectParamList::EffectParam::~EffectParam,_ZN5mercs16rEffectParamList11EffectParamD0Ev
 005c7f68,mercs::rEffectParamList::vf10,_ZN5mercs16rEffectParamList4vf10EP14MtPropertyList
+005c897c,mercs::cKillCount::Dti::~Dti,_ZN5mercs10cKillCount3DtiD1Ev
 005c8ae8,mercs::cKillCount::cKill::Dti::~Dti,_ZN5mercs10cKillCount5cKill3DtiD1Ev
 005c8aec,mercs::cKillCount::cKill::~cKill,_ZN5mercs10cKillCount5cKillD0Ev
+005c8b14,mercs::cKillCount::FUN_005c8b14,_ZN5mercs10cKillCount12FUN_005c8b14ERK5MtDTIS3_
+005c8bf8,mercs::cKillCount::FUN_005c8bf8,_ZN5mercs10cKillCount12FUN_005c8bf8Ev
 005c8c60,mercs::cKillCount::cCount::vf18,_ZN5mercs10cKillCount6cCount4vf18Ev
 005c8c68,mercs::cKillCount::cCount::FUN_005c8c68,_ZN5mercs10cKillCount6cCount12FUN_005c8c68ERK5MtDTIj
 005c8d9c,mercs::cKillCount::cCount::FUN_005c8d9c,_ZN5mercs10cKillCount6cCount12FUN_005c8d9cEPKc
@@ -1081,6 +1088,8 @@ vaddr,name,mangled
 006ecffc,app::cKillCount::cCount::getDTI,_ZNK3app10cKillCount6cCount6getDTIEv
 006ed008,app::cKillCount::cDeath::Dti::newInstance,_ZNK3app10cKillCount6cDeath3Dti11newInstanceEv
 006ed068,app::cKillCount::cDeath::getDTI,_ZNK3app10cKillCount6cDeath6getDTIEv
+006ed080,app::cKillCount::FUN_006ed080,_ZNK3app10cKillCount12FUN_006ed080ERK5MtDTIS3_j
+006ed120,app::cKillCount::FUN_006ed120,_ZNK3app10cKillCount12FUN_006ed120ERK5MtDTIj
 006ed564,app::cUnitVisibility::Dti::newInstance,_ZNK3app15cUnitVisibility3Dti11newInstanceEv
 006ed5e4,app::cUnitVisibility::getDTI,_ZNK3app15cUnitVisibility6getDTIEv
 006ed658,app::cPlaneVisibility::Dti::newInstance,_ZNK3app16cPlaneVisibility3Dti11newInstanceEv
@@ -1190,6 +1199,8 @@ vaddr,name,mangled
 00712e88,mercs::cKillCount::cCount::getDTI,_ZNK5mercs10cKillCount6cCount6getDTIEv
 00712e94,mercs::cKillCount::cDeath::Dti::newInstance,_ZNK5mercs10cKillCount6cDeath3Dti11newInstanceEv
 00712ef4,mercs::cKillCount::cDeath::getDTI,_ZNK5mercs10cKillCount6cDeath6getDTIEv
+00712f0c,mercs::cKillCount::FUN_00712f0c,_ZNK5mercs10cKillCount12FUN_00712f0cERK5MtDTIS3_j
+00712fac,mercs::cKillCount::FUN_00712fac,_ZNK5mercs10cKillCount12FUN_00712facERK5MtDTIj
 007133f0,mercs::cUnitVisibility::Dti::newInstance,_ZNK5mercs15cUnitVisibility3Dti11newInstanceEv
 00713470,mercs::cUnitVisibility::getDTI,_ZNK5mercs15cUnitVisibility6getDTIEv
 007134e4,mercs::cPlaneVisibility::Dti::newInstance,_ZNK5mercs16cPlaneVisibility3Dti11newInstanceEv
