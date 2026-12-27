@@ -28,11 +28,13 @@ by section name, in ASCII. Sections with the same name keep their input order. A
 | section | holds |
 |---|---|
 | `.text` and other names before `i.` | hand-written assembly |
+| `i.<Func<n>>` | helpers armcc generates, such as a default constructor made from a default argument; `n` starts again in each file |
 | `i.<symbol>` | functions, inline ones included |
 | `i.__sti___<n>_<file>_cpp` | static initialisers (`n` is the length of `<file>_cpp`) |
 | `t.<symbol>` | instances of templates and members of class templates |
 
-So the `i.` sections run: C++ (`_Z<length>...`, `_ZN...`, `_ZNK...`, `_ZNSt`, `_ZSt`, thunks `_ZT`, `_Z<operator>`),
+So the `i.` sections run: the generated helpers (`<` sorts before `_`, so they lie between the assembly and the first
+`_Z` name; `<Func10>` comes before `<Func1>`), then C++ (`_Z<length>...`, `_ZN...`, `_ZNK...`, `_ZNSt`, `_ZSt`, thunks `_ZT`, `_Z<operator>`),
 then C names beginning `__`, then lower-case C names; the templates follow in the same order among themselves.
 Digits compare as characters: `_ZN10...` comes before `_ZN2nn...`, which comes before `_ZN30...`.
 

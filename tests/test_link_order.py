@@ -72,3 +72,18 @@ def test_rows_that_are_compared():
     ]
     found = link_order.compared_rows(table, functions, LIBRARIES, bytes(original), 0x1000)
     assert [r.address for r in found] == [0x1010]
+
+
+def test_generated_helpers():
+    # Their section is i.<Func1>, without the file, and '<' sorts before '_'; "<Func10>" before "<Func1>".
+    functions = {a: {"size": 8, "thumb": False} for a in (0x1000, 0x1008, 0x1010)}
+    table = [
+        (0x1000, "Foo::<Func10>", "<Func10>@src/game/b"),
+        (0x1008, "Foo::<Func1>", "<Func1>@src/game/a"),
+        (0x1010, "Foo::bar", "_ZN3Foo3barEv"),
+    ]
+    found = link_order.compared_rows(table, functions, LIBRARIES, bytes(0x2000), 0x1000)
+    assert [r.section for r in found] == ["i.<Func10>", "i.<Func1>", "i._ZN3Foo3barEv"]
+    assert not link_order.problems(found)
+    late = [(0x1000, "Foo::bar", "_ZN3Foo3barEv"), (0x1008, "Foo::<Func1>", "<Func1>@src/game/a")]
+    assert link_order.problems(link_order.compared_rows(late, functions, LIBRARIES, bytes(0x2000), 0x1000))

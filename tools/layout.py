@@ -263,6 +263,7 @@ class Layout:
                 place_vtable(s, names)
             else:
                 place_data(s, names, project)
+        self._check_helpers()
         self._mark_elsewhere()
         self.definitions = {}
         for obj in self.objects:
@@ -277,6 +278,13 @@ class Layout:
             self._check_vtables(original)
         self._check_unused()
         self._check_overlaps()
+
+    def _check_helpers(self):
+        """A row for a generated helper names one that its file has: armcc may number them anew after an edit."""
+        have = {(s.obj.unit.name, s.label) for s in self.sections if s.kind == "code"}
+        for unit, name in sorted(self.names.helpers):
+            if (unit, name) not in have:
+                raise BuildError("symbols/functions.csv: %s@%s: %s has no such function" % (name, unit, unit))
 
     def _mark_elsewhere(self):
         """The functions that "elsewhere" names are not placed: references to them go to the original's code."""

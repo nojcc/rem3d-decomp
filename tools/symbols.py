@@ -2,12 +2,16 @@
 
 symbols/functions.csv (vaddr,name,mangled) names functions; a C++ function also has the symbol armcc gives it.
 symbols/data.csv (vaddr,name,unit) names data; a row with a unit (a source path without its suffix) applies to
-that file only, for statics and for a section without a named object. A name FUN_<8 hex digits> or
+that file only, for statics and for a section without a named object. armcc names a helper it generates <Func1>,
+<Func2> and so on, anew in every file: such a row's mangled name is <Func1>@src/dir/file, which applies to that
+file only (a row's unit, without a column for it). A name FUN_<8 hex digits> or
 DAT_<8 hex digits> needs no row, also as a C++ function or member (the last part of its mangled name).
 """
 
 import csv
 import re
+
+from project import BuildError
 
 AUTO = re.compile(r"^(FUN|DAT)_([0-9a-fA-F]{8})$")
 # The base object and complete object names of a constructor or destructor share one body.
@@ -61,8 +65,15 @@ class Names:
         self.functions = {}
         self.data = {}
         self.unit_data = {}
+        self.helpers = {}  # (unit, <FuncN>) -> address
         for r in self._rows(root / "symbols" / "functions.csv"):
             addr = int(r["vaddr"], 16)
+            helper, _, unit = (r.get("mangled") or "").partition("@")
+            if helper.startswith("<"):
+                if not unit:
+                    raise BuildError("symbols/functions.csv: %s needs its file: %s@src/..." % (helper, helper))
+                self.helpers[unit, helper] = addr
+                continue
             self.functions[r["name"]] = addr
             if r.get("mangled"):
                 self.functions[r["mangled"]] = addr
@@ -81,6 +92,8 @@ class Names:
 
     def lookup(self, sym, unit=None):
         """The address of a symbol, or None."""
+        if (unit, sym) in self.helpers:
+            return self.helpers[unit, sym]
         for name in (sym, alias(sym)):
             if name is None:
                 continue

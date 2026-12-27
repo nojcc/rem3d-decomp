@@ -663,3 +663,41 @@ def test_refuses_wrong_inputs(game, compile_module):
     config.write_text(json.dumps(data))
     with pytest.raises(BuildError, match="sha256"):
         game.run(compile_module)
+
+
+# Two files whose array new needs a default constructor that only a default argument gives: armcc generates <Func1>.
+HELPER = """struct %(name)s {
+    explicit %(name)s(int* p = 0) : p(p) {}
+    int* p;
+};
+%(name)s* %(function)s(int n) {
+    return new %(name)s[n];
+}
+"""
+
+
+@needs_compiler
+def test_generated_helper(game, compile_module):
+    """Each file has its own <Func1>; a row names the file."""
+    for name, function in (("Left", "lefts"), ("Right", "rights")):
+        source = HELPER % {"name": name, "function": function}
+        (game.root / "src" / "game" / (function + ".cpp")).write_text(source)
+    functions = {"_Z5leftsi": 0x100800, "_Z6rightsi": 0x100900, "__aeabi_vec_new_nocookie": 0x102600}
+    game.describe(dict(functions, _Znaj=0x102700))
+    table = game.root / "symbols" / "functions.csv"
+    rows = [r for r in table.read_text().splitlines() if "<Func1>" not in r]
+    rows += ["00100a00,Left::<Func1>,<Func1>@src/game/lefts", "00100a40,Right::<Func1>,<Func1>@src/game/rights"]
+    write_csv(table, rows[0], rows[1:])
+    with open(game.root / "config" / "us" / "functions.csv", "a") as f:
+        f.write("00100a00,12,12,0,func\n00100a40,12,12,0,func\n")
+    game.original = game.make_original(compile_module)
+    for address in (0x100A00, 0x100A40):
+        assert word(game.original, address) == 0xE3A01000  # mov r1, #0
+    game.run(compile_module)
+    report = json.loads((game.root / "build" / "us" / "report.json").read_text())
+    placed = {f["address"]: (f["name"], f["unit"]) for f in report["functions"]}
+    assert placed["00100a00"] == ("<Func1>", "src/game/lefts")
+    assert placed["00100a40"] == ("<Func1>", "src/game/rights")
+    game.edit("symbols/functions.csv", "<Func1>@src/game/rights", "<Func2>@src/game/rights")
+    with pytest.raises(BuildError, match="<Func2>@src/game/rights: src/game/rights has no such function"):
+        game.run(compile_module)

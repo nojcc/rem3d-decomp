@@ -13,6 +13,7 @@ import pytest
 import registrations
 import symbol_tables
 import words_off
+from project import BuildError
 
 import symbols
 
@@ -54,6 +55,18 @@ def test_names(tmp_path):
         assert names.lookup(mangled) == 0x123456
     assert names.lookup("_ZN12FUN_00123456C1Ev") is None  # a class's name is not the function's
     assert symbols.alias("_ZN3FooD0Ev") is None
+
+
+def test_names_of_generated_helpers(tmp_path):
+    (tmp_path / "symbols").mkdir()
+    table = tmp_path / "symbols" / "functions.csv"
+    table.write_text("vaddr,name,mangled\n00100000,a,<Func1>@src/a\n00100010,b,<Func1>@src/b\n")
+    names = symbols.Names(tmp_path)
+    assert names.lookup("<Func1>", "src/a") == 0x100000 and names.lookup("<Func1>", "src/b") == 0x100010
+    assert names.lookup("<Func1>", "src/c") is None and names.lookup("<Func1>") is None
+    table.write_text("vaddr,name,mangled\n00100000,a,<Func1>\n")
+    with pytest.raises(BuildError, match="needs its file"):
+        symbols.Names(tmp_path)
 
 
 def test_words_off():

@@ -5,6 +5,7 @@ armlink sorted its sections by name, in ASCII (docs/executable.md, "Link order")
 "t.<symbol>" for an instance of a template. So of two real names, the one at the lower address sorts first. This
 reports names that cannot both be right. Every two names are compared, of any class, as far as both are known:
 
+- A helper armcc generated, <Func1>@file in the table, is in the section i.<Func1>: before every C++ name.
 - A function named FUN_<address> or vf<offset> is not compared, nor anything of a class Unk<address>: where such a
   class is nested is a guess too.
 - A function that ends in "mov r0, r0" made a tail call: the linker moved it next to its callee and dropped the branch.
@@ -103,10 +104,13 @@ def compared_rows(rows, functions, libraries, original, base):
     found = []
     for address, name, mangled in rows:
         symbol = mangled or name
+        helper = symbol.startswith("<")
+        if helper:
+            symbol = symbol.partition("@")[0]  # the file is not part of the section's name
         function = functions.get(address)
         if function is None or "::" in symbol or owner(libraries, address) in (None, "runtime"):
             continue
-        if not symbol.startswith("_Z") and (symbol.startswith("__") or address < first_cpp):
+        if not (helper or symbol.startswith("_Z")) and (symbol.startswith("__") or address < first_cpp):
             continue
         last = address + function["size"] - 4
         if not function["thumb"] and struct.unpack_from("<I", original, last - base)[0] == MOV_R0_R0:
