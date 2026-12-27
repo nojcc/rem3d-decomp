@@ -12,6 +12,9 @@ class cSystem : public MtObject {
     virtual void vf18();
     virtual void vf1C();
 
+    void FUN_0064eee4(); // probably enters the critical section
+    void FUN_0064ef7c(); // probably leaves it
+
     char unk04[0xc]; // probably a critical section
     bool unk10;
 };

@@ -4,6 +4,7 @@ vaddr,name,unit
 0073417c,__sti___9_cUnit_cpp,src/engine/cUnit
 007341ec,__sti___9_cWind_cpp,src/engine/cWind
 007351fc,__sti___9_sMain_cpp,src/engine/sMain
+007352d0,__sti___9_sUnit_cpp,src/engine/sUnit
 007385c8,__sti___10_uCoord_cpp,src/engine/uCoord
 0073b15c,__sti___11_cSystem_cpp,src/engine/cSystem
 00740174,__sti___12_sLtSound_cpp,src/engine/sLtSound
@@ -311,6 +312,11 @@ vaddr,name,unit
 0089a2f0,_ZTVN5nZone13ShapeInfoAABBE,
 0089a3b8,_ZTVN5nZone13ShapeInfoBaseE,
 0089a88c,_ZTVN5sMain3DtiE,
+0089a8b4,_ZTVN5sUnit3DtiE,
+0089a8c8,_ZTVN5sUnit8MoveLine3DtiE,
+0089a8dc,_ZTVN5sUnit8MoveLineE,
+0089a8fc,_ZTVN5sUnit9UnitGroup3DtiE,
+0089a910,_ZTVN5sUnit9UnitGroupE,
 0089accc,_ZTVN6rModel3DtiE,
 0089aed0,_ZTVN6uCoord3DtiE,
 0089af40,_ZTVN6uModel5Joint3DtiE,
@@ -345,6 +351,7 @@ vaddr,name,unit
 008be7e4,_ZN5sMain13mBuildVersionE,
 008be7e8,_ZN5sMain10mpInstanceE,
 008be7f0,DAT_008be7f0,
+008be82c,_ZN5sUnit10mpInstanceE,
 008bfd2c,DAT_008bfd2c,
 008bfe40,DAT_008bfe40,
 008bfee0,_ZN10sVibration10mpInstanceE,
@@ -448,6 +455,9 @@ vaddr,name,unit
 0090fd24,_ZN8sLtSound6Reverb3DTIE,
 0090fd48,_ZN5sMain3DTIE,
 0090fdfc,_ZN4sPad3Pad3DTIE,
+0090ff1c,_ZN5sUnit3DTIE,
+0090ff40,_ZN5sUnit8MoveLine3DTIE,
+0090ff64,_ZN5sUnit9UnitGroup3DTIE,
 00910018,_ZN10uBaseModel3DTIE,
 00910084,_ZN7uCamera3DTIE,
 00910210,_ZN19uColorCorrectFilter3DTIE,

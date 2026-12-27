@@ -9,8 +9,8 @@ cUnit::cUnit() {
     unk04_10 = 0x13;
     mDrawView = 0xf;
     mDrawMode = 0;
-    unk0C = 0;
-    unk10 = 0;
+    mpNext = 0;
+    mpPrev = 0;
     mRno = 0;
     mDeltaTime = 1.0f;
     mUnitParam = 0;

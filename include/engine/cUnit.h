@@ -72,8 +72,8 @@ class cUnit : public MtObject {
     u32 mDrawView : 10;
     u32 unk04_26 : 6;
     u32 mDrawMode;
-    u32 unk0C;
-    u32 unk10;
+    cUnit* mpNext; // in its move line of sUnit
+    cUnit* mpPrev;
     f32 mDeltaTime;
     u32 mUnitGroup[4];
     u32 mRno;
