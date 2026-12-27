@@ -58,6 +58,10 @@ vaddr,name,mangled
 0014b930,rGrassWind::MyDTI::~MyDTI,_ZN10rGrassWind5MyDTID1Ev
 0014bd00,rGrassWind::cParamSet::MyDTI::~MyDTI,_ZN10rGrassWind9cParamSet5MyDTID1Ev
 0014bdf4,rGrassWind::cParamSet::cParamSet,_ZN10rGrassWind9cParamSetC1Ej
+0014eec8,sCollision::TriangleInfo::TriangleInfo,_ZN10sCollision12TriangleInfoC1Ev
+0014efa4,sCollision::TriangleInfo::~TriangleInfo,_ZN10sCollision12TriangleInfoD1Ev
+0017b300,Unk0017b300::Unk0017b300,_ZN11Unk0017b300C1EjjM8MtObjectFvvEjjjjjjb
+0017b420,Unk0017b300::operator=,_ZN11Unk0017b300aSERKS_
 0018180c,sVibration::VibrateSlot::VibrateSlot,_ZN10sVibration11VibrateSlotC1Ev
 0018185c,sVibration::VibrateSlot::~VibrateSlot,_ZN10sVibration11VibrateSlotD1Ev
 00181890,sVibration::FUN_00181890,_ZN10sVibration12FUN_00181890Ev

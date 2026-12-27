@@ -2,7 +2,10 @@
 #define ENGINE_U_CNS_IK_H
 
 #include "engine/MtMatrix.h"
+#include "engine/Unk0017b300.h"
 #include "engine/MtVector.h"
+#include "engine/cResource.h"
+#include "engine/sCollision.h"
 #include "engine/uConstraint.h"
 
 // Inverse kinematics over a chain of up to four joints.
@@ -31,7 +34,7 @@ class uCnsIK : public uConstraint {
             return 0;
         } // removed from the vtable in the image
 
-        u32 unk68;
+        uCnsIK* unk68; // the owner of the joint
         JointInfo* mpJointInfo;
         bool mIsEffector;
     };
@@ -74,6 +77,12 @@ class uCnsIK : public uConstraint {
     };
 
     uCnsIK();
+    virtual ~uCnsIK() {
+        if (mpCnsIKRes) {
+            mpCnsIKRes->FUN_00697960();
+            mpCnsIKRes = 0;
+        }
+    }
 
     virtual void vf10(MtPropertyList* list);
     virtual void vf2C(void* context);
@@ -128,14 +137,18 @@ class uCnsIK : public uConstraint {
     }
 
     MtMatrix unk68; // the effector's rotation
-    char unkA8[0x10];
+    MtVector3 unkA8;
     cResource* mpCnsIKRes;
     u32 unkBC;     // "IK Status"
     s32 mJointNum; // the number of joints in use, from the first
     s32 mEffNo;    // the last of them
-    char unkC8[0xa4];
-    s32 unk16C; // "Dir"
-    s32 unk170; // "Up"
+    u32 unkC8;
+    sCollision::TriangleInfo unkD0;
+    u32 unk168;
+    u8 unk16C; // "Dir"
+    u8 unk170Pad[3];
+    u8 unk170; // "Up"
+    u8 unk174Pad[3];
     s32 mFitUp;
     s32 mFitDir;
     u32 unk17C;
@@ -160,12 +173,16 @@ class uCnsIK : public uConstraint {
     f32 mGroundDistance;
     f32 unkB0C; // "Ground Level"
     u32 unkB10[2];
-    s32 unkB18; // "Effector Limit Mode"
-    s32 unkB1C; // "Joint Limit Mode"
-    s32 unkB20; // "Collision Mode"
-    s32 unkB24; // "Effector Behavior"
-    s32 unkB28; // "Limit Coordinate"
-    u32 unkB2C;
+    u8 unkB18; // "Effector Limit Mode"
+    u8 unkB18Pad[3];
+    u8 unkB1C; // "Joint Limit Mode"
+    u8 unkB1CPad[3];
+    u8 unkB20; // "Collision Mode"
+    u8 unkB20Pad[3];
+    u8 unkB24; // "Effector Behavior"
+    u8 unkB24Pad[3];
+    u8 unkB28; // "Limit Coordinate"
+    u8 unkB28Pad[3];
     MtVector3 unkB30; // "Limit Coordinate Offset"
     u32 mEffectorControl;
     u32 unkB44;
@@ -173,7 +190,14 @@ class uCnsIK : public uConstraint {
     MtVector3 mTransScale;
     MtVector3 mCenterPosOffset;
     s32 mCenterRefJntNo;
-    char unkBAC[0xe4];
+    u32 unkBAC;
+    Unk0017b300 unkBB0; // the "SCollision Param" group
+    f32 unkC78;
+    f32 unkC7C;
+    f32 unkC80;
+    f32 unkC84;
+    f32 unkC88;
+    bool unkC8C;
     MtVector3 mEffectorPos;
     MtVector3 mUpVectorPos;
     uModel* unkCB0; // "mpEffectorTargetModel"
@@ -187,8 +211,6 @@ class uCnsIK : public uConstraint {
     bool mEffectorTargetModelEnable;
     bool mUpVectorTargetModelEnable;
     bool mUseScale;
-    u16 unkCCA;
-    u32 unkCCC;
 };
 
 #endif

@@ -11,7 +11,86 @@ uCnsIK::uCnsJoint::MyDTI uCnsIK::uCnsJoint::DTI("uCnsIK::uCnsJoint", dtiOf<uCons
 uCnsIK::JointInfo::MyDTI uCnsIK::JointInfo::DTI("uCnsIK::JointInfo", dtiOf<MtObject>(), sizeof(JointInfo));
 uCnsIK::MyDTI uCnsIK::DTI("uCnsIK", dtiOf<uConstraint>(), sizeof(uCnsIK));
 
-// Its constant table starts after that of the constructor, which is not written yet.
+// The attribute bits 0x10 and 0x800 of the properties below have no known meaning.
+
+// The image loads 0 again for the fourth member of each vector after a call; here one register keeps it.
+#ifdef NON_MATCHING
+uCnsIK::uCnsIK() : unkBB0(0x7fffffff, 0x3fffffff, 0, 0, 10, 0, 1, 1, 0, true) {
+    mpCnsIKRes = 0;
+    unkBC = 0;
+    mJointNum = 3;
+    mEffNo = 2;
+    for (s32 i = 0; i < 4; i++) {
+        mJointInfo[i].unk238 = i;
+        mJointInfo[i].mpOwner = this;
+        mJointInfo[i].mCnsJoint.unk68 = this;
+    }
+    mJointInfo[0].FUN_00634dbc(1);
+    mJointInfo[1].FUN_00634dbc(2);
+    mJointInfo[2].FUN_00634dbc(3);
+    unk16C = 4;
+    unk170 = 2;
+    mFitDir = 1;
+    mFitUp = 2;
+    mEffectorLimitEnable = false;
+    mEffPitchMin = -45.0f;
+    mEffPitchMax = 45.0f;
+    mEffRotMin = -90.0f;
+    mEffRotMax = 90.0f;
+    mEffDistMin = 20.0f;
+    mEffDistMax = 100.0f;
+    unkB28 = 0;
+    unkB30 = DAT_008edab0;
+    mJointLimitEnable = false;
+    unkB18 = 0;
+    unkB1C = 1;
+    unkB24 = 0;
+    unkA8 = DAT_008edab0;
+    mCollisionEnable = false;
+    unkB0C = -100000000.0f;
+    unkAF8 = DAT_008edaf0;
+    mGroundDistance = 200.0f;
+    unkC8 = 0;
+    mHeelOffset = 10.0f;
+    mHeelHeight = 10.0f;
+    unkAE8 = true;
+    unkAE9 = false;
+    unkAEC = 100.0f;
+    unkAF0 = 50.0f;
+    unkB20 = 0;
+    unkBB0 = DAT_0090f888;
+    mEffectorPos = MtVector3(0.0f, 0.0f, 0.0f);
+    unkCC4 = false;
+    unkCC5 = false;
+    mUpVectorPos = MtVector3(0.0f, 0.0f, 0.0f);
+    unkCB0 = 0;
+    unkCB4 = 0;
+    mEffectorTargetModelEnable = false;
+    unkCC6 = false;
+    unkCB8 = 0;
+    unkCBC = 0;
+    mUpVectorTargetModelEnable = false;
+    unkC88 = 100.0f;
+    unkC8C = false;
+    unkC78 = 0.5f;
+    unkC7C = 0.5f;
+    unkC80 = 0.0f;
+    unkC84 = 200.0f;
+    mEffectorControl = 0;
+    const MtMatrix& identity = MtMatrix::identity();
+    MtMatrix& offset = mOffsetMat;
+    offset.v[0] = identity.v[0];
+    offset.v[1] = identity.v[1];
+    offset.v[2] = identity.v[2];
+    offset.v[3] = identity.v[3];
+    mTransScale = DAT_008edac0;
+    mCenterPosOffset = DAT_008edab0;
+    mCenterRefJntNo = -1;
+    mUseScale = true;
+}
+#endif
+
+// Its constant table starts after that of the constructor, which is not matched yet.
 #ifdef NON_MATCHING
 void uCnsIK::JointInfo::vf10(MtPropertyList* list) {
     list->FUN_002234b8(
@@ -24,7 +103,7 @@ void uCnsIK::JointInfo::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mLen", &mLen, MtProperty::ATTR_READ_ONLY));
     list->FUN_002234b8(MtProperty(this, "mCnsJoint", mCnsJoint, MtProperty::ATTR_GROUP));
     if (mpJoint) {
-        list->FUN_002234b8(MtProperty(this, "mpJoint", &mpJoint, 0x12));
+        list->FUN_002234b8(MtProperty(this, "mpJoint", &mpJoint, MtProperty::ATTR_GROUP | 0x10));
     }
 }
 #endif
@@ -219,7 +298,7 @@ cResource* uCnsIK::vf64() {
 void uCnsIK::vf2C(void* context) {
 }
 
-// Its constant table starts after that of the constructor, which is not written yet.
+// Its constant table starts after that of the constructor, which is not matched yet.
 #ifdef NON_MATCHING
 void uCnsIK::vf10(MtPropertyList* list) {
     uConstraint::vf10(list);
@@ -227,8 +306,8 @@ void uCnsIK::vf10(MtPropertyList* list) {
                                   reinterpret_cast<MtProperty::GetResource>(&uCnsIK::vf64),
                                   static_cast<MtProperty::SetResource>(&uCnsIK::vf60)));
     list->FUN_002234b8(MtProperty(this, "UpVector", MtProperty::TYPE_GROUP, 4));
-    list->FUN_002234b8(MtProperty(this, "Dir", &unk16C));
-    list->FUN_002234b8(MtProperty(this, "Up", &unk170));
+    list->FUN_002234b8(MtProperty(this, "Dir", reinterpret_cast<s32*>(&unk16C)));
+    list->FUN_002234b8(MtProperty(this, "Up", reinterpret_cast<s32*>(&unk170)));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
     list->FUN_002234b8(MtProperty(this, "IK Option", MtProperty::TYPE_GROUP, 4));
     list->FUN_002234b8(MtProperty(this, "mUseScale", &mUseScale));
@@ -276,15 +355,15 @@ void uCnsIK::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mEffRotMax", &mEffRotMax));
     list->FUN_002234b8(MtProperty(this, "mEffDistMin", &mEffDistMin));
     list->FUN_002234b8(MtProperty(this, "mEffDistMax", &mEffDistMax));
-    list->FUN_002234b8(MtProperty(this, "Effector Limit Mode", &unkB18, 0x800));
-    list->FUN_002234b8(MtProperty(this, "Joint Limit Mode", &unkB1C, 0x800));
-    list->FUN_002234b8(MtProperty(this, "Limit Coordinate", &unkB28));
+    list->FUN_002234b8(MtProperty(this, "Effector Limit Mode", reinterpret_cast<s32*>(&unkB18), 0x800));
+    list->FUN_002234b8(MtProperty(this, "Joint Limit Mode", reinterpret_cast<s32*>(&unkB1C), 0x800));
+    list->FUN_002234b8(MtProperty(this, "Limit Coordinate", reinterpret_cast<s32*>(&unkB28)));
     list->FUN_002234b8(MtProperty(this, "Limit Coordinate Offset", &unkB30));
-    list->FUN_002234b8(MtProperty(this, "Effector Behavior", &unkB24, 0x800));
+    list->FUN_002234b8(MtProperty(this, "Effector Behavior", reinterpret_cast<s32*>(&unkB24), 0x800));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
     list->FUN_002234b8(MtProperty(this, "Collision Option", MtProperty::TYPE_GROUP));
     list->FUN_002234b8(MtProperty(this, "mCollisionEnable", &mCollisionEnable, 0x800));
-    list->FUN_002234b8(MtProperty(this, "Collision Mode", &unkB20, 0x800));
+    list->FUN_002234b8(MtProperty(this, "Collision Mode", reinterpret_cast<s32*>(&unkB20), 0x800));
     list->FUN_002234b8(MtProperty(this, "mHeelOffset", &mHeelOffset, 0x800));
     list->FUN_002234b8(MtProperty(this, "mHeelHeight", &mHeelHeight, 0x800));
     list->FUN_002234b8(MtProperty(this, "Fit Heel", &unkAE8));
@@ -295,11 +374,21 @@ void uCnsIK::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "Check Lower", &unkAF0, 0x800));
     list->FUN_002234b8(MtProperty(this, "Ground Level", &unkB0C, 0x800));
     list->FUN_002234b8(MtProperty(this, "Ground Normal", &unkAF8, 0x800));
-    list->FUN_002234b8(MtProperty(this, "mGroundDistance", &mGroundDistance, 0x3));
+    list->FUN_002234b8(
+        MtProperty(this, "mGroundDistance", &mGroundDistance, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
     list->FUN_002234b8(MtProperty(this, "SCollision Param", MtProperty::TYPE_GROUP));
     vf88(list);
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+}
+#endif
+
+// Its constant table starts after that of the constructor, which is not matched yet.
+#ifdef NON_MATCHING
+void uCnsIK::vf88(MtPropertyList* list) {
+    list->FUN_002234b8(MtProperty(this, "CollisionType", &unkBB0.unk00));
+    list->FUN_002234b8(MtProperty(this, "CollisionFilter", &unkBB0.unk08));
+    list->FUN_002234b8(MtProperty(this, "CollisionCheckGroupBit", &unkBB0.unk04));
 }
 #endif
 
