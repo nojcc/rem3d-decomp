@@ -3,7 +3,8 @@
 
 #include "engine/MtArray.h"
 #include "engine/MtString.h"
-#include "engine/cResource.h"
+#include "engine/cGUIObject.h"
+#include "engine/rGUI.h"
 #include "engine/uCoord.h"
 
 class cGUIInstance;
@@ -22,11 +23,30 @@ struct Unk00476374 {
     u32 unk0[4];
 };
 
+// What unk8 of an entry below points at.
+struct Unk004751c8 {
+    u32 unk0;
+    u32 unk4; // the frame it ends at, if unk14 is 0
+    u32 unk8;
+    u32 unkC;
+    u32 unk10;          // the number of actions at unk20
+    u32 unk14;          // how it ends
+    u32 unk18;          // the frame it ends at, if unk14 is 1
+    Unk006f0994* unk1C; // the step that follows
+    Unk00476374* unk20;
+};
+
 // What slots 0x9C and 0xA0 take.
 struct Unk00474320 {
-    u32 unk0;   // the number of entries at unk4
-    void* unk4; // entries of 0x40 bytes
-    void* unk8;
+    u32 unk0; // the number of objects at unk4
+    cGUIObject::Unk64* unk4;
+    Unk004751c8* unk8;
+};
+
+// What unkC of a step of type 5 points at: a call of other steps.
+struct Unk00475634 {
+    Unk006f0994* unk0; // what is called
+    Unk006f0994* unk4; // where it goes on afterwards
 };
 
 // A unit that shows a GUI layout.
@@ -34,6 +54,7 @@ class uGUI : public uCoord {
     MT_CLASS(uGUI)
 
     uGUI();
+    virtual ~uGUI();
 
     virtual void vf10(MtPropertyList* list);
     virtual void vf18();
@@ -73,6 +94,20 @@ class uGUI : public uCoord {
     virtual bool vfA8(Unk006f0994* step);
     virtual bool vfAC(Unk006f0994* step);
 
+    void FUN_0047591c(f32 delta); // runs the steps and advances by delta frames
+    // The step with the number. The function has no address: the name is ours.
+    Unk006f0994* findStep(u32 id) const {
+        if (mpResource) {
+            Unk006f0994* steps = mpResource->mpData->unkA8;
+            for (u32 i = 0; i < mpResource->mpData->unk40; i++, steps++) {
+                if (steps->unk0 == id) {
+                    return steps;
+                }
+            }
+        }
+        return 0;
+    }
+
     // The accessors of the properties.
     void FUN_004743bc(u32 priority);    // Priority
     void FUN_00474c04(bool dualScreen); // DualScreen
@@ -102,16 +137,18 @@ class uGUI : public uCoord {
         return mFlag & 0x10000 ? true : false;
     }
 
-    cResource* mpResource; // an rGUI
-    cGUIInstance* unkF4;   // probably the root of the layout's instances
-    u32 unkF8;
-    MtArray unkFC; // the property Variable
+    rGUI* mpResource;
+    cGUIInstance* unkF4; // probably the root of the layout's instances
+    void* unkF8;         // freed with vf78
+    MtArray unkFC;       // the property Variable
     u32 unk110;
     Unk00474320* unk114;
-    u32 unk118;
+    cGUIObject::Unk64* unk118;
     f32 unk11C;
     f32 unk120;
-    u32 unk124[3];
+    f32 unk124; // unk120 as it was before the last update
+    f32 unk128; // the frames since the step was entered
+    f32 unk12C; // unk128 as it was before the last update
     Unk006f0994* unk130;
     u32 unk134;
     Unk006f0994* unk138[8]; // the steps to return to; unk134 counts them

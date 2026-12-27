@@ -1,5 +1,7 @@
 #include "engine/uGUI.h"
 #include "engine/MtPropertyList.h"
+#include "engine/cGUIInstance.h"
+#include "engine/sMain.h"
 
 uGUI::Dti uGUI::DTI("uGUI", dtiOf<uCoord>(), sizeof(uGUI), 0, 0, 0, 0);
 uGUIScheduler::Dti uGUIScheduler::DTI("uGUIScheduler", dtiOf<uGUI>(), sizeof(uGUIScheduler), 0, 0, 0, 0);
@@ -9,8 +11,42 @@ uGUISubtitles::Dti uGUISubtitles::DTI("uGUISubtitles", dtiOf<uGUI>(), sizeof(uGU
 
 MT_NEW_INSTANCE(uGUI)
 
+void uGUI::vf9C(const Unk00474320* entry, bool first) {
+    cGUIObject::Unk64* object = entry->unk4;
+    for (u32 i = 0; i < entry->unk0; i++, object++) {
+        object->FUN_00469b00(first, unk128, unk12C);
+    }
+}
+
+bool uGUI::vf8C(Unk006f0994*) {
+    if (unk134) {
+        Unk00475634* call = static_cast<Unk00475634*>(unk138[unk134 - 1]->unkC);
+        unk134--;
+        vf80(call->unk4, true);
+    } else {
+        vf64(false);
+    }
+    return true;
+}
+
 void uGUI::FUN_004743bc(u32 priority) {
     unk15C = priority;
+}
+
+void uGUI::vf90(cGUIInstance* instance) {
+    if (unkF4 != instance) {
+        instance->mFlag &= ~0x8;
+        instance->vf20();
+    }
+    for (cGUIInstance* child = instance->mpChild; child; child = child->mpNext) {
+        vf90(child);
+    }
+    mFlag |= 0x1000;
+}
+
+bool uGUI::vf88(Unk006f0994* step) {
+    vf80(static_cast<Unk006f0994*>(step->unkC), true);
+    return true;
 }
 
 void uGUI::FUN_00474c04(bool dualScreen) {
@@ -39,6 +75,78 @@ void uGUI::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }
 
+bool uGUI::vfA0(const Unk00474320* entry) {
+    const Unk004751c8* end = entry->unk8;
+    switch (end->unk14) {
+        case 0:
+            if (unk128 >= end->unk4) {
+                return true;
+            }
+            break;
+        case 1: {
+            u32 limit = end->unk18;
+            u32 frame = static_cast<u32>(unk128);
+            if (frame >= limit) {
+                return true;
+            }
+            break;
+        }
+    }
+    return false;
+}
+
+// NON_MATCHING: the original sets bit 0x100 of the flags before it clears bit 0x200.
+#ifdef NON_MATCHING
+void uGUI::vf80(Unk006f0994* step, bool tell) {
+    if (tell) {
+        vf7C(step, vf84());
+    }
+    if ((mFlag & 0x2) && unk130 && unk130->unk4) {
+        return;
+    }
+    unk130 = step;
+    mFlag |= 0x100;
+    unk128 = 0.0f;
+    unk12C = 0.0f;
+    mFlag &= ~0x200;
+}
+#endif
+
+bool uGUI::vf94(Unk006f0994* step) {
+    Unk00474320* entry = &unk114[reinterpret_cast<u32>(step->unkC)];
+    Unk004751c8* state = entry->unk8;
+    if (!(mFlag & 0x200)) {
+        const Unk00476374* action = state->unk20;
+        for (u32 i = 0; i < state->unk10; i++) {
+            vf98(action++);
+        }
+        cGUIObject::Unk64* object = unk118;
+        for (u32 i = 0; i < mpResource->mpData->unk78; i++, object++) {
+            object->FUN_00469b00(true, step->unk0, -1.0f);
+        }
+        vf9C(entry, true);
+        mFlag |= 0x200;
+    } else {
+        vf9C(entry, false);
+    }
+    if (vfA0(entry)) {
+        vf80(state->unk1C, true);
+        return true;
+    }
+    return false;
+}
+
+bool uGUI::vfAC(Unk006f0994* step) {
+    Unk00475634* call = static_cast<Unk00475634*>(step->unkC);
+    if (unk134 >= 8) {
+        vf80(call->unk4, true);
+        return true;
+    }
+    unk138[unk134++] = step;
+    vf80(call->unk0, true);
+    return true;
+}
+
 void uGUI::FUN_00475690(bool on) {
     if (on) {
         mFlag |= 0x4;
@@ -59,6 +167,58 @@ void uGUI::FUN_00475874(bool on) {
 }
 
 void uGUI::vf6C() {
+}
+
+// NON_MATCHING: the original multiplies into the other register.
+#ifdef NON_MATCHING
+void uGUI::vf20() {
+    f32 frames = mDeltaTime;
+    frames *= unk11C;
+    FUN_0047591c(frames / sMain::mpInstance->mFps);
+}
+#endif
+
+void uGUISubtitles::vf70() {
+    unk858[0] = '\0';
+    if (unk16C) {
+        unk16C->FUN_00697960();
+        unk16C = 0;
+    }
+    uGUI::vf70();
+}
+
+void uGUI::vf70() {
+    vf64(false);
+    if (unkF4) {
+        delete unkF4;
+        unkF4 = 0;
+    }
+    if (unkF8) {
+        vf78(unkF8);
+        unkF8 = 0;
+    }
+    unkFC.deleteAll();
+    if (mpResource) {
+        u32 num = mpResource->mpData->unk44;
+        for (u32 i = 0; i < num; i++) {
+            if (unk114[i].unk4) {
+                vf78(unk114[i].unk4);
+                unk114[i].unk4 = 0;
+            }
+        }
+        if (unk114) {
+            vf78(unk114);
+            unk114 = 0;
+        }
+        if (unk118) {
+            vf78(unk118);
+            unk118 = 0;
+        }
+        if (mpResource) {
+            mpResource->FUN_00697960();
+            mpResource = 0;
+        }
+    }
 }
 
 void uGUI::FUN_0047635c(bool wait) {
@@ -84,6 +244,39 @@ const char* uGUI::getName() {
     return path + pos;
 }
 
+void uGUI::vf18() {
+}
+
+void uGUI::vf28() {
+}
+
+// NON_MATCHING: the original keeps the two stores of the flags apart when play is false.
+#ifdef NON_MATCHING
+void uGUI::vf64(bool play) {
+    if (unkF4 == 0) {
+        mFlag &= ~0x1;
+        return;
+    }
+    if (play) {
+        if (!(mFlag & 0x1)) {
+            unk120 = 0.0f;
+            unk124 = 0.0f;
+            unk134 = 0;
+            if (mpResource) {
+                unk130 = mpResource->mpData->unk90;
+                if (!(mFlag & 0x1000)) {
+                    vf90(unkF4);
+                }
+            }
+        }
+        mFlag |= 0x1;
+    } else {
+        mFlag &= ~0x1;
+        mFlag &= ~0x1000;
+    }
+}
+#endif
+
 void* uGUI::vf74(u32 size) {
     return DTI.getAllocator()->alloc(size, 16);
 }
@@ -97,6 +290,31 @@ void uGUI::vf7C(Unk006f0994*, Unk006f0994*) {
 
 bool uGUI::vfA4(Unk006f0994*) {
     return false;
+}
+
+uGUI::~uGUI() {
+    vf70();
+}
+
+MT_ALIGNED_NEW(uGUI)
+
+void uGUIScheduler::vf5C(cResource* resource) {
+    uGUI::vf5C(resource);
+    if (mpResource) {
+        vf64(true);
+        FUN_0047591c(0.0f);
+    }
+}
+
+void uGUIScheduler::FUN_00216d64(u32 id) {
+    if (mFlag & 0x1) {
+        Unk006f0994* step = findStep(id);
+        if (step) {
+            mFlag &= ~0x2;
+            vf80(step, true);
+            mFlag |= 0x2;
+        }
+    }
 }
 
 void uGUIScheduler::vf10(MtPropertyList* list) {

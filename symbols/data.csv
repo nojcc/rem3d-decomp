@@ -212,6 +212,7 @@ vaddr,name,unit
 0085dac8,_ZTV26cGUIFontFilterTextureBlend,
 0085db90,_ZTV30cGUIFontFilterGradationOverlay,
 0085ddcc,_ZTV4uFog,
+0085de18,_ZTV4uGUI,
 0085df18,_ZTV5MtDTI,
 0085df4c,_ZTV5cArea,
 0085dfd8,_ZTV5cUnit,
