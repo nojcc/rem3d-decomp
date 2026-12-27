@@ -6,6 +6,75 @@
 #include "engine/Unk001e6d3c.h"
 #include "engine/rGeometry2Group.h"
 
+void rGeometry2::cGeometry::vf10(MtPropertyList* list) {
+    list->FUN_002234b8(MtProperty(this, "WorldGeometry", MtProperty::TYPE_PAGE_BEGIN, 4));
+    if (getGeometry()) {
+        switch (static_cast<u8>(getGeometry()->mType)) {
+            case 5:
+                list->FUN_002234b8(MtProperty(this, "WorldGeometry[Sphere]", MtProperty::TYPE_SPHERE,
+                                              &cGeometry::FUN_0014785c, &cGeometry::FUN_00147a14,
+                                              MtProperty::ATTR_GROUP));
+                break;
+            case 6:
+                list->FUN_002234b8(MtProperty(this, "WorldGeometry[Capsule]", MtProperty::TYPE_CAPSULE,
+                                              &cGeometry::FUN_00147f58, &cGeometry::FUN_0014836c,
+                                              MtProperty::ATTR_GROUP));
+                break;
+            case 8:
+                list->FUN_002234b8(MtProperty(this, "WorldGeometry[OBB]", MtProperty::TYPE_OBB,
+                                              &cGeometry::FUN_001466d0, &cGeometry::FUN_00146f64,
+                                              MtProperty::ATTR_GROUP));
+                break;
+            case 9:
+                list->FUN_002234b8(MtProperty(this, "WorldGeometry[Cylinder]", MtProperty::TYPE_CYLINDER,
+                                              &cGeometry::FUN_00148db0, &cGeometry::FUN_001491c4,
+                                              MtProperty::ATTR_GROUP));
+                break;
+            case 19:
+                list->FUN_002234b8(MtProperty(this, "WorldGeometry[SweptSphere]", MtProperty::TYPE_SPHERE,
+                                              &cGeometry::FUN_0014a5bc, &cGeometry::FUN_0014a5e8,
+                                              MtProperty::ATTR_GROUP));
+                break;
+        }
+    }
+    list->FUN_002234b8(MtProperty(this, "Scale", &mbScale));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END));
+    list->FUN_002234b8(MtProperty(this, "AttachInfo", MtProperty::TYPE_PAGE_BEGIN, 4));
+    list->FUN_002234b8(MtProperty(this, "mAttachMode", &mAttachMode));
+    list->FUN_002234b8(MtProperty(this, "Joint", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "mJointNo0", &mJointNo0));
+    list->FUN_002234b8(MtProperty(this, "mJointNo1", &mJointNo1));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END));
+    list->FUN_002234b8(MtProperty(this, "AddonInfo", MtProperty::TYPE_PAGE_BEGIN, 4));
+    list->FUN_002234b8(MtProperty(this, "Addon", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "mpAddonObject", &mpAddonObject, 4));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END));
+    nCollision::cGeometry::vf10(list);
+    MtProperty* shape = list->FUN_006c34a8("Geometry");
+    if (shape && (shape->mAttr & 4)) {
+        shape->mAttr ^= 4;
+    }
+    list->FUN_002234b8(
+        MtProperty(this, "mpAttachGeometry", reinterpret_cast<MtObject**>(&mpAttachGeometry), MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "mpAttachModel", &mpAttachModel, 0x12));
+    list->FUN_002234b8(MtProperty(this, "mBeforeAttachPos0", &mBeforeAttachPos0, 0x2000));
+    list->FUN_002234b8(MtProperty(this, "ListUI(rGeometry2::cGeometry)", MtProperty::TYPE_PAGE_BEGIN));
+    list->FUN_002234b8(MtProperty(this, "Attach", &mAttachMode, MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "Jnt0", &mJointNo0, MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "Jnt1", &mJointNo1, MtProperty::ATTR_GROUP));
+    if (mpAddonObject) {
+        MtPropertyList addonList;
+        mpAddonObject->vf10(&addonList);
+        for (MtProperty* property = addonList.FUN_006c353c(); property; property = property->mpNext) {
+            property->mAttr |= 0x2000 | MtProperty::ATTR_GROUP;
+            list->FUN_002234b8(*property);
+        }
+    }
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END));
+}
+
 rGeometry2::cGeometryArray::cGeometryArray(const MtDTI* geometryDTI) : nCollision::cCollisionNode(geometryDTI) {
     mpAddonObject = 0;
     unk54 = 0;
@@ -28,8 +97,7 @@ rGeometry2::cGeometryArray::MyDTI rGeometry2::cGeometryArray::DTI("rGeometry2::c
                                                                   sizeof(rGeometry2::cGeometryArray));
 rGeometry2::MyDTI rGeometry2::DTI("rGeometry2", dtiOf<cResource>(), sizeof(rGeometry2));
 
-// The original calls the property's constructors by type and by number, which are inlined here until the
-// file has the shape class's property list too.
+// One entry is not written yet.
 #ifdef NON_MATCHING
 void rGeometry2::cGeometryArray::vf10(MtPropertyList* list) {
     nCollision::cCollisionNode::vf10(list);
@@ -134,8 +202,6 @@ rGeometry2::cGeometry::~cGeometry() {
     }
 }
 
-// Its constants are part of the file's, which wait for the shape class's property list.
-#ifdef NON_MATCHING
 void rGeometry2::vf10(MtPropertyList* list) {
     cResource::vf10(list);
     list->FUN_002234b8(MtProperty(this, "mMagic", &mMagic, MtProperty::ATTR_READ_ONLY));
@@ -144,7 +210,6 @@ void rGeometry2::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mpParentResource", "resource", &mpParentResource,
                                   MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP, 0));
 }
-#endif
 
 bool rGeometry2::vf2C(MtStream& stream) {
     vf3C();

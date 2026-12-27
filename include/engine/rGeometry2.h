@@ -5,6 +5,7 @@
 #include "engine/cResource.h"
 
 class rGeometry2Group;
+struct MtCylinder;
 
 // A file of collision shapes.
 class rGeometry2 : public cResource {
@@ -37,6 +38,18 @@ class rGeometry2 : public cResource {
         virtual void vf40(u32 type);
 
         void FUN_0014640c();
+
+        // The shape in the world as each type, read and written by the property list.
+        MtSphere FUN_0014785c() const;
+        void FUN_00147a14(const MtSphere& sphere);
+        MtCapsule FUN_00147f58() const;
+        void FUN_0014836c(const MtCapsule& capsule);
+        MtOBB FUN_001466d0() const;
+        void FUN_00146f64(const MtOBB& obb);
+        MtCylinder FUN_00148db0() const;
+        void FUN_001491c4(const MtCylinder& cylinder);
+        MtSphere FUN_0014a5bc() const; // of a swept sphere
+        void FUN_0014a5e8(const MtSphere& sphere);
 
         MtGeometry* mpAttachGeometry;
         u8 mAttachMode;

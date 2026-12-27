@@ -140,9 +140,11 @@ address,name,unit
 00145380,_ZN10rGeometry214cGeometryArrayC1EPK5MtDTI,src/engine/rGeometry2
 001453c4,_ZN10rGeometry214cGeometryArrayD0Ev,src/engine/rGeometry2
 00145424,_ZN10rGeometry214cGeometryArrayD1Ev,src/engine/rGeometry2
+00145464,_ZN10rGeometry24vf10EP14MtPropertyList,src/engine/rGeometry2
 001455f0,_ZN10rGeometry24vf2CER8MtStream,src/engine/rGeometry2
 001456bc,_ZN10rGeometry25MyDTID1Ev,src/engine/rGeometry2
 001456c0,_ZN10rGeometry24vf3CEv,src/engine/rGeometry2
+001456ec,_ZN10rGeometry29cGeometry4vf10EP14MtPropertyList,src/engine/rGeometry2
 0014632c,_ZN10rGeometry29cGeometry4vf3CEv,src/engine/rGeometry2
 001463a0,_ZN10rGeometry29cGeometry4vf40Ej,src/engine/rGeometry2
 0014a8f4,_ZN10rGeometry29cGeometry4vf20Ev,src/engine/rGeometry2

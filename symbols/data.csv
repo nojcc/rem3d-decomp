@@ -217,6 +217,7 @@ vaddr,name,unit
 0084b354,.constdata,src/engine/nDrawBuffer
 0084b390,.constdata,src/engine/Member
 0084b4c4,.constdata,src/engine/rAIWayPoint
+0084b5bc,.constdata,src/engine/rGeometry2
 0084ba0c,crc_table,src/zlib/1.2.1/crc32
 0084da0c,lbase,src/zlib/1.2.1/inftrees
 0084db08,extra_lbits,src/zlib/1.2.1/trees

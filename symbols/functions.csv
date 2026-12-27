@@ -22,6 +22,7 @@ vaddr,name,mangled
 0012dd2c,MtProperty::MtProperty,_ZN10MtPropertyC1EP8MtObjectPKcNS_4TypeEt
 0012de44,MtProperty::MtProperty,_ZN10MtPropertyC1EP8MtObjectPKcPbtj
 0012dea4,MtProperty::MtProperty,_ZN10MtPropertyC1EP8MtObjectPKcPftj
+0012df04,MtProperty::MtProperty,_ZN10MtPropertyC1EP8MtObjectPKcPhtj
 0012df64,MtProperty::MtProperty,_ZN10MtPropertyC1EP8MtObjectPKcPitj
 0012dfc4,MtProperty::MtProperty,_ZN10MtPropertyC1EP8MtObjectPKcPjtj
 0012e144,MtProperty::MtProperty,_ZN10MtPropertyC1EP8MtObjectPKcS3_MS0_KFP9cResourcevEMS0_FvS5_EtMS0_FvvESB_
@@ -173,6 +174,7 @@ vaddr,name,mangled
 00145380,rGeometry2::cGeometryArray::cGeometryArray,_ZN10rGeometry214cGeometryArrayC1EPK5MtDTI
 001453c4,rGeometry2::cGeometryArray::~cGeometryArray,_ZN10rGeometry214cGeometryArrayD0Ev
 00145424,rGeometry2::cGeometryArray::~cGeometryArray,_ZN10rGeometry214cGeometryArrayD1Ev
+00145464,rGeometry2::vf10,_ZN10rGeometry24vf10EP14MtPropertyList
 001455f0,rGeometry2::vf2C,_ZN10rGeometry24vf2CER8MtStream
 001456bc,rGeometry2::MyDTI::~MyDTI,_ZN10rGeometry25MyDTID1Ev
 001456c0,rGeometry2::vf3C,_ZN10rGeometry24vf3CEv
