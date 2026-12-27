@@ -171,6 +171,8 @@ class cNeckControl : public MtObject {
     f32 mSpeed;
     f32 mSpeedSmall;
     Unk005e535c unk80;
+    u32 unk90;
+    u32 unk94;
     f32 mStareRate;
     f32 mAngleH;
     f32 mAngleV;

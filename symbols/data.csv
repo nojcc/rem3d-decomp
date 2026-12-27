@@ -15,6 +15,7 @@ vaddr,name,unit
 00742cd8,__sti___13_uLtFilter_cpp,src/engine/uLtFilter
 00746f74,__sti___14_cKillCount_cpp,src/game/cKillCount
 0074716c,__sti___14_cKillCount_cpp,src/demo/cKillCount
+00747600,__sti___14_cSkillPack_cpp,src/game/cSkillPack
 00748368,__sti___14_rGrassWind_cpp,src/engine/rGrassWind
 0074b66c,__sti___15_cCameraBase_cpp,src/game/cCameraBase
 0074b6d8,__sti___15_cCameraBase_cpp,src/demo/cCameraBase
@@ -82,6 +83,7 @@ vaddr,name,unit
 00816090,.constdata,src/game/rEffectParamList
 00817474,.constdata,src/game/rStartPosition
 008177e0,.constdata,src/game/rScrollVisibility
+0081798c,DAT_0081798c,
 0081829c,DAT_0081829c,
 008386e8,.constdata,src/engine/uMovie
 00838dbc,.constdata,src/engine/cArea
@@ -301,12 +303,16 @@ vaddr,name,unit
 00886e28,_ZTVN5mercs15cCharaStateBase3DtiE,
 00894a0c,_ZTVN5mercs29cMajiniStateWindowClimbOver2FE,
 00895658,_ZTVN5mercs9rLodParam6cParamE,
+008963ec,_ZTVN5mercs10cSkillPack3DtiE,
+00896400,_ZTVN5mercs10cSkillPackE,
 00896420,_ZTVN5mercs11rSkillParam10SkillParam3DtiE,
 00896434,_ZTVN5mercs11rSkillParam10SkillParamE,
 00896454,_ZTVN5mercs11rSkillParam3DtiE,
 00896468,_ZTVN5mercs11rSkillParamE,
 008964b4,_ZTVN5mercs12cSkillEffect3DtiE,
 008964c8,_ZTVN5mercs12cSkillEffectE,
+008964e8,_ZTVN5mercs13cSkillManager3DtiE,
+008964fc,_ZTVN5mercs13cSkillManagerE,
 008966d0,_ZTVN5mercs12rAttackParam11AttackParam3DtiE,
 008966e4,_ZTVN5mercs12rAttackParam11AttackParamE,
 00896704,_ZTVN5mercs12rAttackParam3DtiE,
@@ -460,6 +466,7 @@ vaddr,name,unit
 008d5838,_ZN11MtSingletonIN5mercs11sGameConfigELj1EE10sInstancesE,
 008d5894,_ZGVN11MtSingletonIN5mercs7sPlayerELj1EE10sInstancesE,
 008d5898,_ZN11MtSingletonIN5mercs7sPlayerELj1EE10sInstancesE,
+008d58a0,_ZN11MtSingletonIN5mercs6sSkillELj1EE10sInstancesE,
 008d58a8,_ZN5mercs11Unk005ab96010mpInstanceE,
 008d58b4,_ZGVN11MtSingletonIN5mercs7sRecordELj1EE10sInstancesE,
 008d58b8,_ZN11MtSingletonIN5mercs7sRecordELj1EE10sInstancesE,
@@ -522,6 +529,8 @@ vaddr,name,unit
 008e0e80,_ZN5mercs15cUnitVisibility3DTIE,
 008e0ea4,_ZN5mercs16cPlaneVisibility3DTIE,
 008e0ec8,_ZN5mercs17rScrollVisibility3DTIE,
+008e0fa0,_ZN5mercs13cSkillManager3DTIE,
+008e0fc4,_ZN5mercs10cSkillPack3DTIE,
 008e0fe8,_ZN5mercs11rSkillParam3DTIE,
 008e100c,_ZN5mercs11rSkillParam10SkillParam3DTIE,
 008e1030,_ZN5mercs12cSkillEffect3DTIE,

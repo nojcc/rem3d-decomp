@@ -1,0 +1,33 @@
+#ifndef GAME_S_SKILL_H
+#define GAME_S_SKILL_H
+
+#include "engine/MtSingleton.h"
+#include "game/rSkillParam.h"
+
+namespace mercs {
+
+// The table of skills.
+class sSkill : public MtSingleton<sSkill> {
+    MT_CLASS(sSkill)
+
+    sSkill();
+    virtual ~sSkill();
+
+    const cSkillEffect::Value* FUN_005aaefc(s32 id, u32 no);
+    f32 FUN_005ab140(s32 type); // the most the effects of a type can add up to
+
+    // An effect of a skill, or null. The name is ours. Of an effect, unk00 is its type, unk02 its flags and unk04
+    // its value by the skill's level.
+    static const cSkillEffect::Value* getEffect(s32 id, u32 no) {
+        if (id == -1 || id > 30 || no > 3) {
+            return 0;
+        }
+        return getInstance()->FUN_005aaefc(id, no);
+    }
+
+    char unk18[0x1a4];
+};
+
+} // namespace mercs
+
+#endif
