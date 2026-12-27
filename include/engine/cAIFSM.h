@@ -3,6 +3,7 @@
 
 #include "engine/cAIConditionTree.h"
 #include "engine/cAIObject.h"
+#include "engine/cAIUserProcessContainer.h"
 #include "engine/cResource.h"
 
 class cAIFSM : public cAIObject {
@@ -94,6 +95,10 @@ class cAIFSM : public cAIObject {
     u32 mStatus;
     s32 mIFree[8];
     f32 mFFree[8];
+};
+
+class cAIFSMProcessContainer : public cAIUserProcessContainer {
+    MT_CLASS(cAIFSMProcessContainer)
 };
 
 #endif

@@ -151,6 +151,7 @@ MtObject* cAIFSMData::FUN_006b5f34(u32 index) const {
 
 MT_NEW_INSTANCE(cAIFSM)
 MT_NEW_INSTANCE(cAIFSM::Core::ClusterInfo)
+MT_NEW_INSTANCE(cAIFSMProcessContainer)
 
 MT_NEW_INSTANCE(cAIFSMData)
 
