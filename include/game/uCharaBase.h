@@ -31,6 +31,7 @@ class uCharaBase : public uGameModel {
     virtual void vfBC();
 
     void FUN_004fafc8(const MtVector3& pos);
+    void FUN_004fb548(u32 arg1, u32 arg2);
     void FUN_005a99a0();
 
     // Probably the ID in the registration of the object's class. The class is inferred from

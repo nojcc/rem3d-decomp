@@ -37,6 +37,11 @@ class uMerceEnemy : public uEnemyBase {
     virtual void vf110();
 
     void FUN_004f7e14(s8 layer, u16 no, f32 interp, f32 speed, f32 frame, u32 attr); // probably sets a motion
+    void setUnk1194(u32 value) {
+        u32 old = unk1194;
+        unk1198 = old;
+        unk1194 = value;
+    }
     void setUnk1124(f32 direction) {
         unk1124 = direction;
     }
@@ -47,7 +52,15 @@ class uMerceEnemy : public uEnemyBase {
     MtVector3 unk1128;
     char unk1138[0x18];
     u8 unk1150;
-    char unk1151[0x10f];
+    char unk1151[3];
+    u32 unk1154; // probably the kind of action
+    char unk1158[0x3c];
+    u32 unk1194;
+    u32 unk1198; // the value unk1194 had before
+    char unk119C[0xa8];
+    f32 unk1244;
+    f32 unk1248;
+    char unk124C[0x14];
     MtVector3 unk1260;
     char unk1270[0x118];
 };

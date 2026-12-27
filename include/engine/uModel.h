@@ -141,7 +141,9 @@ class uModel : public uBaseModel {
 
     char unk238[0x25c - 0x238];
     Joint* unk25C; // the joints
-    char unk260[0xca0 - 0x260];
+    char unk260[0x27c - 0x260];
+    u16 unk27C; // probably the number of the motion
+    char unk27E[0xca0 - 0x27e];
 };
 
 #endif
