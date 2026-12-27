@@ -648,6 +648,7 @@ vaddr,name,mangled
 00502298,mercs::cSwitchParts::~cSwitchParts,_ZN5mercs12cSwitchPartsD1Ev
 0050c924,mercs::cCharaStateBase::Dti::~Dti,_ZN5mercs15cCharaStateBase3DtiD1Ev
 0050c954,mercs::cMajiniStateBase::cMajiniStateBase,_ZN5mercs16cMajiniStateBaseC1Ehj
+005197b0,mercs::uMerceChickenThink::vf5C,_ZN5mercs18uMerceChickenThink4vf5CEv
 0051cf98,mercs::cMerceGarradorState::FUN_0051cf98,_ZN5mercs19cMerceGarradorState12FUN_0051cf98EPNS_11uMerceEnemyE
 00536388,mercs::cMerceGarradorStateRun::vf2C,_ZN5mercs22cMerceGarradorStateRun4vf2CEPNS_10uCharaBaseE
 005410bc,mercs::cMerceGatlinggunStateTurn::vf18,_ZN5mercs25cMerceGatlinggunStateTurn4vf18EPNS_10uCharaBaseEjPKv
