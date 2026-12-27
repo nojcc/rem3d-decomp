@@ -1,6 +1,7 @@
 #ifndef ENGINE_N_ZONE_H
 #define ENGINE_N_ZONE_H
 
+#include "engine/MtOBB.h"
 #include "engine/MtObject.h"
 #include "engine/MtVector.h"
 
@@ -100,6 +101,29 @@ class ShapeInfoAABB : public ShapeInfoBase {
     void FUN_00603cf4(const MtVector3& pos, u32 corner);
 
     MtAABB mAABB;
+};
+
+// A box at any angle.
+class ShapeInfoOBB : public ShapeInfoBase {
+    MT_CLASS(ShapeInfoOBB)
+
+    ShapeInfoOBB();
+    virtual ~ShapeInfoOBB();
+    virtual void vf10(MtPropertyList* list);
+    virtual bool vf18(const ShapeInfoBase& other);
+    virtual u32 vf20() const;
+    virtual bool vf24(const MtVector3& pos) const;
+    virtual MtVector3 vf34() const;
+    virtual void vf38(const MtVector3& pos);
+
+    // The getter and the setter of the property "Height".
+    f32 getHeight() const;
+    void setHeight(f32 height);
+
+    MtOBB mOBB;
+    f32 mDecayY; // mDecay is the one along x when the extended decay is on
+    f32 mDecayZ;
+    bool mIsEnableExtendedDecay;
 };
 
 } // namespace nZone

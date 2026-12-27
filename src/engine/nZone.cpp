@@ -367,6 +367,71 @@ bool ShapeInfoArea::FUN_007175c8(const MtVector3& pos) const {
     return winding != 0;
 }
 
+MT_NEW_INSTANCE(ShapeInfoOBB)
+
+void ShapeInfoOBB::vf38(const MtVector3& pos) {
+    MtMatrix& coord = mOBB.coord;
+    MtVector3 center = vf34();
+    f32 x = pos.x - center.x, y = pos.y - center.y, z = pos.z - center.z;
+    coord.v[3] += MtVector4(x, y, z, 0.0f);
+}
+
+bool ShapeInfoOBB::vf18(const ShapeInfoBase& other) {
+    const ShapeInfoOBB& box = static_cast<const ShapeInfoOBB&>(other);
+    mDecay = box.mDecay;
+    mOBB = box.mOBB;
+    mDecayY = box.mDecayY;
+    mDecayZ = box.mDecayZ;
+    mIsEnableExtendedDecay = box.mIsEnableExtendedDecay;
+    return true;
+}
+
+#ifdef NON_MATCHING
+// Short of the game's: two sums take each other's registers.
+void ShapeInfoOBB::setHeight(f32 height) {
+    if (height >= 0.0f) {
+        MtVector3 move = mOBB.getRow(1);
+        move *= height - getHeight();
+        move *= 0.5f;
+        MtMatrix coord = mOBB.coord;
+        coord.v[3] = mOBB.coord.v[3] + MtVector4(move.x, move.y, move.z, 0.0f);
+        mOBB.coord = coord;
+        mOBB.extent.y = height > 0.0f ? height * 0.5f : 0.0f;
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+// Short of the game's: the matrices and the box are copied through other registers.
+ShapeInfoOBB::ShapeInfoOBB() : mDecayY(1.0f), mDecayZ(1.0f), mIsEnableExtendedDecay(false) {
+    MtMatrix coord;
+    coord.v[0] = MtVector4(1.0f, 0.0f, 0.0f, 0.0f);
+    coord.v[1] = MtVector4(0.0f, 1.0f, 0.0f, 0.0f);
+    coord.v[2] = MtVector4(0.0f, 0.0f, 1.0f, 0.0f);
+    coord.v[3] = MtVector4(0.0f, 50.0f, 0.0f, 1.0f);
+    mOBB = MtOBB(coord, MtVector3(50.0f, 50.0f, 50.0f));
+}
+#endif
+
+ShapeInfoOBB::~ShapeInfoOBB() {
+}
+
+u32 ShapeInfoOBB::vf20() const {
+    return 3;
+}
+
+bool ShapeInfoOBB::vf24(const MtVector3& pos) const {
+    return MtOBB::FUN_001c32cc(mOBB, pos);
+}
+
+MtVector3 ShapeInfoOBB::vf34() const {
+    return mOBB.getRow(3);
+}
+
+f32 ShapeInfoOBB::getHeight() const {
+    return mOBB.extent.y * 2.0f;
+}
+
 #ifdef NON_MATCHING
 // Short of the game's: the constructor inlined here takes other registers for the constants.
 MT_NEW_INSTANCE(ShapeInfoAABB)
@@ -420,6 +485,25 @@ void ShapeInfoAABB::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP));
     list->FUN_002234b8(MtProperty(this, "mAABB", &mAABB));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+}
+
+void ShapeInfoOBB::vf10(MtPropertyList* list) {
+    ShapeInfoBase::vf10(list);
+    list->FUN_002234b8(MtProperty(this, "Extended Decay", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "mIsEnableExtendedDecay", &mIsEnableExtendedDecay));
+    list->FUN_002234b8(MtProperty(this, "mDecayX", &mDecay, 2));
+    list->FUN_002234b8(MtProperty(this, "mDecayY", &mDecayY));
+    list->FUN_002234b8(MtProperty(this, "mDecayZ", &mDecayZ));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+    list->FUN_002234b8(MtProperty(this, "Shape", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(
+        MtProperty(this, "Height", MtProperty::TYPE_F32, &ShapeInfoOBB::getHeight, &ShapeInfoOBB::setHeight, 2));
+    list->FUN_002234b8(MtProperty(this, "mOBB.extent", &mOBB.extent));
+    list->FUN_002234b8(MtProperty(this, "mOBB.coord", &mOBB.coord));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP));
+    list->FUN_002234b8(MtProperty(this, "mOBB", &mOBB, 2));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }
 #endif

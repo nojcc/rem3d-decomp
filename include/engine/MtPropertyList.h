@@ -6,6 +6,7 @@
 #include "engine/MtFloat2.h"
 #include "engine/MtHermiteCurve.h"
 #include "engine/MtMatrix.h"
+#include "engine/MtOBB.h"
 #include "engine/MtObject.h"
 #include "engine/MtQuaternion.h"
 #include "engine/MtRect.h"
@@ -51,6 +52,7 @@ class MtProperty {
         TYPE_FLOAT3 = 0x23,
         TYPE_EASE_CURVE = 0x28,
         TYPE_AABB = 0x2f,
+        TYPE_OBB = 0x30,
         TYPE_RANGEF = 0x37,
         TYPE_HERMITE_CURVE = 0x39,
         TYPE_SEPARATOR = 0x46, // past the end of the table; a guess
@@ -187,6 +189,10 @@ class MtProperty {
     MtProperty(MtObject* owner, const char* name, MtMatrix* data, u16 attr = 0, u32 count = 0)
         : mName(name), mType(TYPE_MATRIX), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
           mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
+    }
+    MtProperty(MtObject* owner, const char* name, MtOBB* data, u16 attr = 0, u32 count = 0)
+        : mName(name), mType(TYPE_OBB), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0), mSetCount(0),
+          mIndex(0), mpNext(0), mpPrev(0) {
     }
     // The start or end of a group.
     MtProperty(MtObject* owner, const char* name, Type type, u16 attr = 0)

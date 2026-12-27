@@ -140,6 +140,8 @@ vaddr,name,mangled
 0018d1dc,MtAllocator::FUN_0018d1dc,_ZN11MtAllocator12FUN_0018d1dcEv
 0018d258,MtAllocator::~MtAllocator,_ZN11MtAllocatorD0Ev
 0018d29c,MtAllocator::~MtAllocator,_ZN11MtAllocatorD1Ev
+001c32c4,nZone::ShapeInfoOBB::vf24,_ZNK5nZone12ShapeInfoOBB4vf24ERK9MtVector3
+001c32cc,MtOBB::FUN_001c32cc,_ZN5MtOBB12FUN_001c32ccERKS_RK9MtVector3
 001c6c60,MtNetUniqueId::FUN_001c6c60,_ZN13MtNetUniqueId12FUN_001c6c60Ev
 001c6cb8,MtNetObject::vf20,_ZN11MtNetObject4vf20Ev
 001c6d48,MtNetObject::vf10,_ZN11MtNetObject4vf10EP14MtPropertyList
@@ -1557,6 +1559,13 @@ vaddr,name,mangled
 006026d8,nPrim::PrimVertex::vf10,_ZN5nPrim10PrimVertex4vf10EP14MtPropertyList
 00602a80,nPrim::PrimVertex::MyDTI::~MyDTI,_ZN5nPrim10PrimVertex5MyDTID1Ev
 00602a84,nPrim::PrimVertex::~PrimVertex,_ZN5nPrim10PrimVertexD0Ev
+00602d64,nZone::ShapeInfoOBB::vf38,_ZN5nZone12ShapeInfoOBB4vf38ERK9MtVector3
+00602dec,nZone::ShapeInfoOBB::vf10,_ZN5nZone12ShapeInfoOBB4vf10EP14MtPropertyList
+006031a0,nZone::ShapeInfoOBB::vf18,_ZN5nZone12ShapeInfoOBB4vf18ERKNS_13ShapeInfoBaseE
+00603274,nZone::ShapeInfoOBB::MyDTI::~MyDTI,_ZN5nZone12ShapeInfoOBB5MyDTID1Ev
+00603278,nZone::ShapeInfoOBB::setHeight,_ZN5nZone12ShapeInfoOBB9setHeightEf
+00603418,nZone::ShapeInfoOBB::ShapeInfoOBB,_ZN5nZone12ShapeInfoOBBC1Ev
+006035f4,nZone::ShapeInfoOBB::~ShapeInfoOBB,_ZN5nZone12ShapeInfoOBBD0Ev
 00603654,nZone::ShapeInfoAABB::vf38,_ZN5nZone13ShapeInfoAABB4vf38ERK9MtVector3
 006036ec,nZone::ShapeInfoAABB::FUN_006036ec,_ZN5nZone13ShapeInfoAABB12FUN_006036ecERK9MtVector3
 006036f4,nZone::ShapeInfoAABB::FUN_006036f4,_ZN5nZone13ShapeInfoAABB12FUN_006036f4ERK9MtVector3
@@ -2620,6 +2629,11 @@ vaddr,name,mangled
 00716ecc,nDraw::DMABuffer::getDTI,_ZNK5nDraw9DMABuffer6getDTIEv
 00716ed8,nPrim::PrimVertex::MyDTI::newInstance,_ZNK5nPrim10PrimVertex5MyDTI11newInstanceEv
 00716fb0,nPrim::PrimVertex::getDTI,_ZNK5nPrim10PrimVertex6getDTIEv
+0071705c,nZone::ShapeInfoOBB::vf34,_ZNK5nZone12ShapeInfoOBB4vf34Ev
+00717088,nZone::ShapeInfoOBB::vf20,_ZNK5nZone12ShapeInfoOBB4vf20Ev
+00717090,nZone::ShapeInfoOBB::MyDTI::newInstance,_ZNK5nZone12ShapeInfoOBB5MyDTI11newInstanceEv
+007170d0,nZone::ShapeInfoOBB::getDTI,_ZNK5nZone12ShapeInfoOBB6getDTIEv
+007170dc,nZone::ShapeInfoOBB::getHeight,_ZNK5nZone12ShapeInfoOBB9getHeightEv
 007170f0,nZone::ShapeInfoAABB::vf34,_ZNK5nZone13ShapeInfoAABB4vf34Ev
 00717144,nZone::ShapeInfoAABB::vf20,_ZNK5nZone13ShapeInfoAABB4vf20Ev
 0071714c,nZone::ShapeInfoAABB::FUN_0071714c,_ZNK5nZone13ShapeInfoAABB12FUN_0071714cEv

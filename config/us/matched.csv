@@ -96,6 +96,7 @@ address,name,unit
 0018d1d8,_ZN11MtAllocator12FUN_0018d1d8Ej,src/engine/MtAllocator
 0018d258,_ZN11MtAllocatorD0Ev,src/engine/MtAllocator
 0018d29c,_ZN11MtAllocatorD2Ev,src/engine/MtAllocator
+001c32c4,_ZNK5nZone12ShapeInfoOBB4vf24ERK9MtVector3,src/engine/nZone
 001c4810,_Z12FUN_001c4810RK11Unk001c4810RK9MtVector4Pf,src/engine/Unk001c4810
 001c53b4,_Z12FUN_001c53b4RK9MtVector4S1_,src/engine/Unk001c53b4
 001c6d48,_ZN11MtNetObject4vf10EP14MtPropertyList,src/engine/MtNetObject
@@ -1287,6 +1288,10 @@ address,name,unit
 006026d8,_ZN5nPrim10PrimVertex4vf10EP14MtPropertyList,src/engine/nPrim
 00602a80,_ZN5nPrim10PrimVertex5MyDTID1Ev,src/engine/nPrim
 00602a84,_ZN5nPrim10PrimVertexD0Ev,src/engine/nPrim
+00602d64,_ZN5nZone12ShapeInfoOBB4vf38ERK9MtVector3,src/engine/nZone
+006031a0,_ZN5nZone12ShapeInfoOBB4vf18ERKNS_13ShapeInfoBaseE,src/engine/nZone
+00603274,_ZN5nZone12ShapeInfoOBB5MyDTID1Ev,src/engine/nZone
+006035f4,_ZN5nZone12ShapeInfoOBBD0Ev,src/engine/nZone
 00603654,_ZN5nZone13ShapeInfoAABB4vf38ERK9MtVector3,src/engine/nZone
 006036ec,_ZN5nZone13ShapeInfoAABB12FUN_006036ecERK9MtVector3,src/engine/nZone
 006036f4,_ZN5nZone13ShapeInfoAABB12FUN_006036f4ERK9MtVector3,src/engine/nZone
@@ -2245,6 +2250,11 @@ address,name,unit
 00716ecc,_ZNK5nDraw9DMABuffer6getDTIEv,src/engine/nDrawBuffer
 00716ed8,_ZNK5nPrim10PrimVertex5MyDTI11newInstanceEv,src/engine/nPrim
 00716fb0,_ZNK5nPrim10PrimVertex6getDTIEv,src/engine/nPrim
+0071705c,_ZNK5nZone12ShapeInfoOBB4vf34Ev,src/engine/nZone
+00717088,_ZNK5nZone12ShapeInfoOBB4vf20Ev,src/engine/nZone
+00717090,_ZNK5nZone12ShapeInfoOBB5MyDTI11newInstanceEv,src/engine/nZone
+007170d0,_ZNK5nZone12ShapeInfoOBB6getDTIEv,src/engine/nZone
+007170dc,_ZNK5nZone12ShapeInfoOBB9getHeightEv,src/engine/nZone
 007170f0,_ZNK5nZone13ShapeInfoAABB4vf34Ev,src/engine/nZone
 00717144,_ZNK5nZone13ShapeInfoAABB4vf20Ev,src/engine/nZone
 0071714c,_ZNK5nZone13ShapeInfoAABB12FUN_0071714cEv,src/engine/nZone

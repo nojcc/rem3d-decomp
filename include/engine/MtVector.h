@@ -153,6 +153,16 @@ struct __attribute__((aligned(8))) MtVector4 {
         w = v.w;
         return *this;
     }
+    MtVector4 operator+(const MtVector4& v) const {
+        return MtVector4(x + v.x, y + v.y, z + v.z, w + v.w);
+    }
+    MtVector4& operator+=(const MtVector4& v) {
+        x += v.x;
+        y += v.y;
+        z += v.z;
+        w += v.w;
+        return *this;
+    }
     bool operator!=(const MtVector4& v) const {
         return x != v.x || y != v.y || z != v.z || w != v.w;
     }
