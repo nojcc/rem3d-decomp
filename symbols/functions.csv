@@ -22,6 +22,7 @@ vaddr,name,mangled
 004932c4,cUnit::cUnit,_ZN5cUnitC1Ev
 0049ac24,mercs::uActionIcon::cIconParam::cIconParam,_ZN5mercs11uActionIcon10cIconParamC1Ev
 0049ac98,mercs::uActionIcon::cIconParam::~cIconParam,_ZN5mercs11uActionIcon10cIconParamD0Ev
+004ba594,mercs::Unk004ba594::FUN_004ba594,_ZN5mercs11Unk004ba59412FUN_004ba594Ev
 0050c954,mercs::cMajiniStateBase::cMajiniStateBase,_ZN5mercs16cMajiniStateBaseC1Ehj
 0054d580,mercs::cMerceBuiKichwaStateAtkCatch::~cMerceBuiKichwaStateAtkCatch,_ZN5mercs28cMerceBuiKichwaStateAtkCatchD0Ev
 00618d60,rModel::Dti::~Dti,_ZN6rModel3DtiD1Ev

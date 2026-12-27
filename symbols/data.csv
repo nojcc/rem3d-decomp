@@ -22,6 +22,7 @@ vaddr,name,unit
 00898010,_ZTVN5mercs14rStartPositionE,
 0089accc,_ZTVN6rModel3DtiE,
 0089b390,_ZTVN8MtObject3DtiE,
+008d5838,_ZN5mercs11Unk008d583810mpInstanceE,
 008d5da0,_ZN5mercs11uActionIcon10cIconParam3DTIE,
 008d78d8,_ZN5mercs10uCnsRotate3DTIE,
 008d9468,_ZN5mercs20cMerceBuiKichwaState3DTIE,
