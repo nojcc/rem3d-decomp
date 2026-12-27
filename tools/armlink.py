@@ -1,6 +1,6 @@
 """armlink.py: the two things the game's linker did to the code that GNU ld does not do.
 
---branchnop: a branch to the next instruction is mov r0, r0.
+--branchnop: a branch to the next instruction, conditional or not, is mov r0, r0.
 --inline: an unconditional BL to a function of one instruction and bx lr (or of bx lr alone) is that instruction,
 and mov r0, r0 for bx lr alone. (nop, e320f000, is not the linker's: armcc emits it.)
 
@@ -13,7 +13,7 @@ import struct
 
 BX_LR = 0xE12FFF1E
 MOV_R0_R0 = 0xE1A00000
-BRANCH_TO_NEXT = 0xEAFFFFFF
+BRANCH_TO_NEXT = 0x0AFFFFFF  # a B without its condition
 R_ARM_PC24, R_ARM_CALL, R_ARM_JUMP24 = 1, 28, 29
 
 
@@ -56,6 +56,6 @@ def apply(image, calls):
         if typ in (R_ARM_PC24, R_ARM_CALL) and instruction is not None and (w & 0xFF000000) == 0xEB000000:
             struct.pack_into("<I", image, off, instruction)
             inlined += 1
-        elif typ in (R_ARM_PC24, R_ARM_JUMP24) and w == BRANCH_TO_NEXT:
+        elif typ in (R_ARM_PC24, R_ARM_JUMP24) and w & 0x0FFFFFFF == BRANCH_TO_NEXT and w >> 28 != 0xF:
             struct.pack_into("<I", image, off, MOV_R0_R0)
     return inlined

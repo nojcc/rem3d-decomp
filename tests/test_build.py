@@ -10,6 +10,7 @@ import struct
 from pathlib import Path
 from types import SimpleNamespace
 
+import armlink
 import compiler
 import elsewhere
 import matched_kept
@@ -244,6 +245,13 @@ def test_matching_build(game, compile_module):
     assert 0xE1A00000 in words  # the branch to the next function
     assert 0xE3A00001 in words  # one() inlined by the linker
     assert matched_kept.main(["--root", str(game.root), "--write"]) == 0
+
+
+@pytest.mark.parametrize("branch", [0xEAFFFFFF, 0x1AFFFFFF], ids=["unconditional", "conditional"])
+def test_branch_to_next(branch):
+    image = bytearray(struct.pack("<2I", branch, branch - 1))  # the second goes one word further back
+    armlink.apply(image, [(0, armlink.R_ARM_JUMP24, None), (4, armlink.R_ARM_JUMP24, None)])
+    assert struct.unpack("<2I", image) == (0xE1A00000, branch - 1)
 
 
 @needs_compiler

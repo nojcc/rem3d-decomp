@@ -68,7 +68,7 @@ any other.
 
 GNU ld links the objects. Two things the original linker did are applied afterwards (`tools/armlink.py`):
 
-- a branch to the next instruction is a no-op;
+- a branch to the next instruction is `mov r0, r0`, whether it is conditional or not;
 - a `bl` to a function of one instruction and `bx lr` is that instruction, and a `bl` to a function that is only
   `bx lr` is `mov r0, r0`.
 
