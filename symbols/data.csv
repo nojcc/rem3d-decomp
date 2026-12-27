@@ -68,6 +68,7 @@ vaddr,name,unit
 007686c8,__sti___19_cPrimTagManager_cpp,src/engine/cPrimTagManager
 00769274,__sti___19_rEventCollision_cpp,src/game/rEventCollision
 00769384,__sti___19_rEventCollision_cpp,src/demo/rEventCollision
+00769494,__sti___19_rGeometry2Group_cpp,src/engine/rGeometry2Group
 00769e6c,__sti___19_uCnsJointOffset_cpp,src/engine/uCnsJointOffset
 00776418,__sti___20_cParticleManager_cpp,src/engine/cParticleManager
 007799dc,__sti___20_rCollisionAdjust_cpp,src/game/rCollisionAdjust
@@ -228,6 +229,7 @@ vaddr,name,unit
 0084fc20,.constdata,src/demo/rStartPosition
 0084fc60,.constdata,src/demo/cKillCount
 0084fcb8,.constdata,src/demo/rScrollVisibility
+0084ff20,.constdata,src/engine/rGeometry2Group
 008523e4,.constdata,src/demo/cCameraControlInfo
 00852464,.constdata,src/demo/uCnsGlobalRotX
 00852570,DAT_00852570,
@@ -316,6 +318,7 @@ vaddr,name,unit
 0085bb24,_ZTV15cGeomConvexHull,
 0085bc0c,_ZTV15cPrimTagManager,
 0085bc2c,_ZTV15rCnsJointOffset,
+0085bc78,_ZTV15rGeometry2Group,
 0085bda0,_ZTV15uCnsJointOffset,
 0085bed0,_ZTV16MtBlockAllocator,
 0085c4c8,_ZTV17MtGeomLineSegment,
@@ -423,6 +426,7 @@ vaddr,name,unit
 00861d8c,_ZTVN15cGUIInstMessage5MyDTIE,
 00861da0,_ZTVN15cGeomConvexHull5MyDTIE,
 00861db4,_ZTVN15cPrimTagManager5MyDTIE,
+00861ddc,_ZTVN15rGeometry2Group5MyDTIE,
 00861e18,_ZTVN15rNavigationMesh8nodeData5MyDTIE,
 00861e2c,_ZTVN15rNavigationMesh8nodeDataE,
 00861e94,_ZTVN15uCnsJointOffset5MyDTIE,
@@ -1337,6 +1341,7 @@ vaddr,name,unit
 009284d8,_ZN3app15cUnitVisibility3DTIE,
 009284fc,_ZN3app16cPlaneVisibility3DTIE,
 00928520,_ZN3app17rScrollVisibility3DTIE,
+0092861c,_ZN15rGeometry2Group3DTIE,
 0092a5a0,_ZN3app14cFlowStateBase3DTIE,
 0092a630,_ZN3app11cCameraBase3DTIE,
 0092a654,_ZN3app18cCameraControlInfo3DTIE,

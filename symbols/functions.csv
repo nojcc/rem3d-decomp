@@ -930,6 +930,11 @@ vaddr,name,mangled
 0024e444,cPrimTagManager::~cPrimTagManager,_ZN15cPrimTagManagerD0Ev
 0024e4cc,cPrimTagManager::operator new,_ZN15cPrimTagManagernwEjj
 0024e868,rCnsJointOffset::rCnsJointOffset,_ZN15rCnsJointOffsetC1Ev
+0024e934,rGeometry2Group::vf10,_ZN15rGeometry2Group4vf10EP14MtPropertyList
+0024ed50,rGeometry2Group::MyDTI::~MyDTI,_ZN15rGeometry2Group5MyDTID1Ev
+0024ed54,rGeometry2Group::vf3C,_ZN15rGeometry2Group4vf3CEv
+0024edd0,rGeometry2Group::~rGeometry2Group,_ZN15rGeometry2GroupD0Ev
+0024edfc,rGeometry2Group::~rGeometry2Group,_ZN15rGeometry2GroupD1Ev
 0024f560,rNavigationMesh::FUN_0024f560,_ZN15rNavigationMesh12FUN_0024f560Ej
 0024f570,rNavigationMesh::FUN_0024f570,_ZN15rNavigationMesh12FUN_0024f570EP8MtObjectj
 0024f5dc,rNavigationMesh::vf10,_ZN15rNavigationMesh4vf10EP14MtPropertyList
@@ -3944,6 +3949,8 @@ vaddr,name,mangled
 006c8714,cGeomConvexHull::getDTI,_ZNK15cGeomConvexHull6getDTIEv
 006c8810,cPrimTagManager::MyDTI::newInstance,_ZNK15cPrimTagManager5MyDTI11newInstanceEv
 006c8850,cPrimTagManager::getDTI,_ZNK15cPrimTagManager6getDTIEv
+006c8934,rGeometry2Group::getDTI,_ZNK15rGeometry2Group6getDTIEv
+006c8940,rGeometry2Group::getExt,_ZNK15rGeometry2Group6getExtEv
 006c8b9c,rNavigationMesh::nodeData::MyDTI::newInstance,_ZNK15rNavigationMesh8nodeData5MyDTI11newInstanceEv
 006c8c44,rNavigationMesh::nodeData::getDTI,_ZNK15rNavigationMesh8nodeData6getDTIEv
 006c8d04,uCnsJointOffset::MyDTI::newInstance,_ZNK15uCnsJointOffset5MyDTI11newInstanceEv
