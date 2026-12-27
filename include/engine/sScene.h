@@ -4,6 +4,7 @@
 #include "engine/MtSingleton.h"
 #include "engine/MtVector.h"
 #include "engine/cSystem.h"
+#include "engine/MtVector.h"
 #include "engine/cUnit.h"
 
 namespace nDraw {
@@ -20,7 +21,9 @@ struct Unk00620178 {
 
     char unk00[0x10];
     Unk10* unk10;
-    char unk14[0x18c];
+    char unk14[0xcc];
+    MtVector3 unkE0; // added to the positions of the lights of shadows
+    char unkF0[0xb0];
     u32 unk1A0;
     char unk1A4[0x30];
     u32 unk1D4_0 : 1;

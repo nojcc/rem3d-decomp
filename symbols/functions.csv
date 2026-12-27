@@ -177,6 +177,7 @@ vaddr,name,mangled
 001dbeec,uSpotShadow::vf44,_ZN11uSpotShadow4vf44EPv
 001dbefc,uSpotShadow::FUN_001dbefc,_ZN11uSpotShadow12FUN_001dbefcEPvj
 001dc038,uSpotShadow::vf24,_ZN11uSpotShadow4vf24Ev
+001dc344,uSpotShadow::uSpotShadow(),_ZN11uSpotShadowC1Ev
 001dc3c4,uSpotShadow::~uSpotShadow,_ZN11uSpotShadowD0Ev
 001dd668,Unk001de250::FUN_001dd668,_ZN11Unk001de25012FUN_001dd668EPcj
 001ddd30,Unk001de250::FUN_001ddd30,_ZN11Unk001de25012FUN_001ddd30EPvj
@@ -349,6 +350,7 @@ vaddr,name,mangled
 00234c8c,Unk0023505c::FUN_00234c8c,_ZN11Unk0023505c12FUN_00234c8cEv
 00234e70,Unk0023505c::FUN_00234e70,_ZN11Unk0023505c12FUN_00234e70Ev
 002352b4,sLtGpuParticle::FUN_002352b4,_ZN14sLtGpuParticle12FUN_002352b4Ej
+0023e3d8,"uUniformShadow::FUN_0023e3d8(void*, MtMatrix*, MtMatrix*)",_ZN14uUniformShadow12FUN_0023e3d8EPvP8MtMatrixS2_
 0023e760,uUniformShadow::vf40,_ZN14uUniformShadow4vf40EPv
 0023ed1c,uUniformShadow::vf10,_ZN14uUniformShadow4vf10EP14MtPropertyList
 0023ef30,uUniformShadow::Dti::~Dti,_ZN14uUniformShadow3DtiD1Ev
@@ -1455,6 +1457,7 @@ vaddr,name,mangled
 006616ec,uCamera::uCamera,_ZN7uCameraC1Ev
 00668650,uFilter::vf10,_ZN7uFilter4vf10EP14MtPropertyList
 00668ba0,uFilter::Dti::~Dti,_ZN7uFilter3DtiD1Ev
+0066b12c,"uShadow::FUN_0066b12c(void*, MtMatrix const&, MtMatrix const&, MtRect const&, unsigned int)",_ZN7uShadow12FUN_0066b12cEPvRK8MtMatrixS3_RK6MtRectj
 0066b264,uShadow::setMapSize,_ZN7uShadow10setMapSizeEj
 0066b2d0,uShadow::setStandBy,_ZN7uShadow10setStandByEb
 0066b320,uShadow::vf40,_ZN7uShadow4vf40EPv

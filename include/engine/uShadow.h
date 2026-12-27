@@ -5,6 +5,8 @@
 #include "engine/cUnit.h"
 
 class MtPropertyList;
+struct MtMatrix;
+struct MtRect;
 
 namespace nDraw {
 class RasterizerState;
@@ -26,6 +28,9 @@ class uShadow : public cUnit {
     virtual void vf48(); // probably makes the depth map
 
     void FUN_0066b430(MtPropertyList* list); // declares the properties that all shadows have
+
+    // Draws what casts the shadow into the part of the map, or into one of its faces.
+    void FUN_0066b12c(void* context, const MtMatrix& view, const MtMatrix& proj, const MtRect& rect, u32 face);
 
     u32 getMapSize() const {
         return mMapSize;

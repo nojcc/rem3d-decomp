@@ -1,3 +1,4 @@
+#include "engine/MtMatrix.h"
 #include "engine/MtPropertyList.h"
 #include "engine/nDrawRasterizerState.h"
 #include "engine/nDrawSamplerState.h"
@@ -12,6 +13,20 @@
 // What the two states of a shadow map are made from.
 const nDraw::RasterizerState::Desc sRasterizerDesc = { 1, 2, 2, { 0, 0, 0 }, 0, 0, 1.0f, 0.0f, 10.0f };
 const nDraw::SamplerState::Desc sSamplerDesc = { 0x209200, { 0, 0 }, FLT_MAX, { 0, 0, 0, 0 }, 1.0f, 0 };
+
+// The faces of the cube that a point light's map is made of: where each looks (+x, -x, +y, -y, +z, -z) and which way is
+// up (-y, -y, +z, -z, -y, -y). The file's static initialiser builds both.
+extern const MtVector3 DAT_009106b8[6];
+extern const MtVector3 DAT_00910718[6];
+
+uSpotShadow::uSpotShadow() {
+    unk60 = 2;
+    unk64 = 2;
+    mLightPos = MtVector3(0.0f, 0.0f, 0.0f);
+    mLightDir = MtVector3(0.0f, 0.0f, 1.0f);
+    mLightCone = 45.0f;
+    mLightSpread = 15.0f;
+}
 
 MtObject* uShadow::Dti::newInstance() const {
     return 0;
@@ -235,3 +250,58 @@ void uPointShadow::vf48() {
         }
     }
 }
+
+void uUniformShadow::vf44(void* context) {
+    if (mpDepthMap) {
+        MtMatrix view;
+        MtMatrix proj;
+        FUN_0023e3d8(context, &view, &proj);
+        FUN_0066b12c(context, view, proj, MtRect(0, 0, mMapSize, mMapSize), 0);
+    }
+}
+
+#ifdef NON_MATCHING
+// 35 words differ: the locals are where the original has them, but it loads the light's members in another order and
+// stores the target before the eye.
+void uSpotShadow::FUN_001dbefc(void* context, u32 arg1) {
+    if (mpDepthMap) {
+        const MtVector3& offset = static_cast<Unk00620178*>(context)->unkE0;
+        MtMatrix view;
+        MtMatrix proj;
+        MtVector3 target;
+        MtVector3 eye(mLightPos.x + offset.x, mLightPos.y + offset.y, mLightPos.z + offset.z);
+        MtVector3 up;
+        up.x = 0.0f;
+        target = MtVector3(eye.x + mLightDir.x, eye.y + mLightDir.y, eye.z + mLightDir.z);
+        if (fabsf(mLightDir.y) > 0.9999f) {
+            up.y = 0.0f;
+            up.z = 1.0f;
+        } else {
+            up.y = 1.0f;
+            up.z = 0.0f;
+        }
+        view.FUN_0066c6f8(eye, target, up);
+        proj.FUN_0066d114(16.0f, mShadowViewDistance, mLightCone * (3.141593f / 180.0f), 1.0f);
+        FUN_0066b12c(context, view, proj, MtRect(0, 0, mMapSize, mMapSize), 0);
+    }
+}
+
+// With the two arrays defined static in this file 7 words differ: the angle and the far distance are loaded the other
+// way round, and two additions of addresses are swapped. They are not defined yet, because the initialiser that builds
+// them also registers the classes.
+void uPointShadow::FUN_001fa9a8(void* context, u32 arg1) {
+    if (mpDepthMap) {
+        const MtVector3& offset = static_cast<Unk00620178*>(context)->unkE0;
+        MtVector3 eye(mLightPos.x + offset.x, mLightPos.y + offset.y, mLightPos.z + offset.z);
+        MtMatrix proj;
+        proj.FUN_0066d114(16.0f, mShadowViewDistance, 1.5707964f, 1.0f);
+        for (u32 i = 0; i < 6; i++) {
+            MtMatrix view;
+            view.FUN_0066c6f8(
+                eye, MtVector3(eye.x + DAT_009106b8[i].x, eye.y + DAT_009106b8[i].y, eye.z + DAT_009106b8[i].z),
+                DAT_00910718[i]);
+            FUN_0066b12c(context, view, proj, MtRect(0, 0, mMapSize, mMapSize), i);
+        }
+    }
+}
+#endif

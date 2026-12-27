@@ -24,6 +24,8 @@ struct MtRect {
 
     MtRect() : l(0), t(0), r(0), b(0) {
     }
+    MtRect(s32 l, s32 t, s32 r, s32 b) : l(l), t(t), r(r), b(b) {
+    }
 };
 
 #endif
