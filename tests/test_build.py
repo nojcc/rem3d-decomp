@@ -304,7 +304,11 @@ def test_string_table(game, compile_module):
 @needs_compiler
 def test_unused(game, compile_module):
     config = game.root / "config" / "us" / "libraries.json"
-    game.edit("src/game/second.cpp", "int again() {", "int dropped() {\n    return 9;\n}\nint again() {")
+    game.edit(
+        "src/game/second.cpp",
+        "int again() {",
+        "int absent();\nint dropped() {\n    return absent() + 9;\n}\nint again() {",
+    )
     with pytest.raises(BuildError, match="_Z7droppedv has no address and nothing calls it"):
         game.run(compile_module)
     for names, message in (
