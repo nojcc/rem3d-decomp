@@ -5,13 +5,20 @@
 
 namespace mercs {
 
+class uCharaBase;
+
 class uMerceThink : public uEnemyThink {
     MT_CLASS(uMerceThink)
 
+    uMerceThink();
+    virtual ~uMerceThink();
+    virtual void vf10(MtPropertyList* list);
+    virtual void vf18();
+    virtual void vf20();
     virtual void vf40();
-    virtual void vf44();
+    virtual void vf44(void* target);
     virtual void vf48();
-    virtual void vf4C();
+    virtual void vf4C(u32 arg1, u32 arg2, u32 arg3);
     virtual void vf50() {
     } // removed from every vtable in the image
     virtual void vf54();
@@ -21,15 +28,22 @@ class uMerceThink : public uEnemyThink {
     virtual void vf64();
     virtual void vf68() {
     } // empty here; the classes below have their own
-    virtual void vf6C();
-    virtual void vf70();
+    virtual u32 vf6C();
+    virtual u32 vf70();
     virtual void vf74();
     virtual void vf78();
     virtual void vf7C();
     virtual void vf80();
     virtual void vf84();
 
-    char unk38[0x10];
+    void FUN_004fd31c();
+    void FUN_004fd8d4();
+    bool FUN_004fda6c(uCharaBase* chara);
+
+    uCharaBase* unk38; // the character it thinks for
+    u8 unk3C;
+    bool unk3D;
+    char unk3E[0xa];
     f32 unk48; // probably the time spent on the current action
     char unk4C[0x1c];
 };

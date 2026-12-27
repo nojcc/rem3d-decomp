@@ -522,6 +522,7 @@ vaddr,name,unit
 008876a0,_ZTVN5mercs16uCnsWaistControl5MyDTIE,
 008876b4,_ZTVN5mercs16uCnsWaistControlE,
 00889620,_ZTVN5mercs21cMerceChickenStateDieE,
+00889740,_ZTVN5mercs21uMercePopokarimuThinkE,
 00889a28,_ZTVN5mercs22cMerceChainSawStateDieE,
 00889a78,_ZTVN5mercs22cMerceChainSawStateDmgE,
 00889ac8,_ZTVN5mercs22cMerceChainSawStateRunE,
@@ -725,6 +726,7 @@ vaddr,name,unit
 008aba60,.data,src/game/uCameraManage
 008aba70,.data,src/game/cCharaStateBase
 008abad8,.data,src/game/cNeckControl
+008ac6a0,DAT_008ac6a0,
 008b4780,_ZN5mercs12DAT_008b4780E,
 008b5968,.data,src/game/cEventCollision
 008b5970,.data,src/game/rEventCollision
@@ -883,6 +885,7 @@ vaddr,name,unit
 008daa04,_ZN5mercs24cMercePopokarimuStateDie3DTIE,
 008daa28,_ZN5mercs27cMercePopokarimuStateWarpIn3DTIE,
 008daa4c,_ZN5mercs28cMercePopokarimuStateWarpOut3DTIE,
+008dab4c,_ZN5mercs21uMercePopokarimuThink3DTIE,
 008db0a4,_ZN5mercs11rEnemyParam3DTIE,
 008db0c8,_ZN5mercs11rEnemyParam6cParam3DTIE,
 008db0ec,_ZN5mercs9rLodParam3DTIE,

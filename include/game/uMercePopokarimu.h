@@ -12,10 +12,10 @@ class uMercePopokarimu : public uMerceEnemy {
     void FUN_00513190();       // sets unk1394 to 7
     void FUN_005133b4(u32 no); // probably moves it to place no of seven
 
-    u8 unk1384;
+    s8 unk1384;
     f32 unk1388; // probably how long it still waits
     f32 unk138C;
-    f32 unk1390;
+    f32 unk1390; // probably the time it cannot grab again
     u32 unk1394; // probably the place it warps to
     bool unk1398;
     char unk1399[0xf];

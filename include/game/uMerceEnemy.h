@@ -1,8 +1,8 @@
 #ifndef GAME_U_MERCE_ENEMY_H
 #define GAME_U_MERCE_ENEMY_H
 
-#include "engine/cUnit.h"
 #include "game/uEnemyBase.h"
+#include "game/uMerceThink.h"
 
 namespace mercs {
 
@@ -10,15 +10,6 @@ namespace mercs {
 class Unk005c6668 {
   public:
     void FUN_005c6668();
-};
-
-// What thinks for an enemy, probably a uMerceThink.
-class UnkThink : public cUnit {
-  public:
-    virtual void vf40();
-    virtual void vf44(void* arg);
-    virtual void vf48();
-    virtual void vf4C(u32 arg1, u32 arg2, u32 arg3);
 };
 
 class uMerceEnemy : public uEnemyBase {
@@ -74,6 +65,9 @@ class uMerceEnemy : public uEnemyBase {
     uCharaBase* FUN_004fcd1c(u32 no);                          // probably the player of a number
     bool FUN_004fc878(uCharaBase* target, u32 arg1, u32 arg2); // probably whether an attack hits
     void* FUN_004fab58();
+    void FUN_004f3bbc(void* target);
+    u32 FUN_004f8518(u32 range); // probably a random number below range
+    bool FUN_004f1ea0(const MtVector3& from, const MtVector3& to);
     f32 FUN_004e6cb4(const MtVector3& pos); // probably the direction to a point
     void FUN_004f90e0();
     void FUN_004f9e5c();
@@ -85,18 +79,21 @@ class uMerceEnemy : public uEnemyBase {
     char unk1110[0x14];
     f32 unk1124;
     MtVector3 unk1128;
-    char unk1138[0x18];
+    u8 unk1138; // probably the kind of damage
+    char unk1139[0x17];
     u8 unk1150;
     char unk1151[3];
     u32 unk1154; // probably the kind of action
     char unk1158[0x2c];
     u8 unk1184;
-    char unk1185[0xf];
+    char unk1185[3];
+    u32 unk1188; // probably flags of the last damage
+    char unk118C[8];
     u32 unk1194;
     u32 unk1198; // the value unk1194 had before
     char unk119C[0x84];
-    UnkThink* unk1220;
-    u32 unk1224; // probably a level
+    uMerceThink* unk1220; // what thinks for it
+    u32 unk1224;          // probably a level
     char unk1228[0x1c];
     f32 unk1244;
     f32 unk1248;

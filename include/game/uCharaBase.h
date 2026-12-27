@@ -14,7 +14,7 @@ union UnkValue {
 
 // Three numbers that, unlike MtVector3, are copied and returned as a block: the angles a unit is turned by, and
 // also a velocity. The name is ours.
-struct UnkAngle {
+struct __attribute__((aligned(8))) UnkAngle {
     f32 x, y, z;
     UnkValue unk0C; // probably padding
 
@@ -145,6 +145,7 @@ class uCharaBase : public uGameModel {
     // Probably the ID in the registration of the object's class. The class is inferred from
     // the neighbours in the image, which are members of uCharaBase.
     u32 FUN_006fc83c() const;
+    bool FUN_006fc884() const; // probably whether its time stands still
 
     char unkC9C[0x14];
     u32 unkCB0; // probably flags
@@ -167,6 +168,8 @@ class uCharaBase : public uGameModel {
     Unk005ac85c* unkD1C;
     char unkD20[0x18];
 };
+
+f32 FUN_004e6230(f32 angle); // probably brings an angle into -pi to pi
 
 // Probably the direction from one point to another, as seen by something that faces the angle.
 f32 FUN_004e6390(const MtVector3& from, const MtVector3& to, f32 angle);
