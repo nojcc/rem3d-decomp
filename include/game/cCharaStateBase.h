@@ -5,20 +5,21 @@
 
 namespace mercs {
 
+class uCharaBase;
+
 // The base of the states of the characters.
 class cCharaStateBase : public MtObject {
     MT_CLASS(cCharaStateBase)
 
     cCharaStateBase(u8 unk0C, u32 unk08);
-    // Slots the vtable has; nothing is known of these functions.
     virtual void vf10(MtPropertyList* list);
-    virtual void vf18();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param); // probably enters the state
     virtual void vf1C();
     virtual void vf20();
     virtual void vf24();
     virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
+    virtual void vf2C(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara);
 
     u32 unk04;
     u32 unk08;

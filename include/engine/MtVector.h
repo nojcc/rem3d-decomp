@@ -83,6 +83,10 @@ struct __attribute__((aligned(8))) MtVector3 {
     f32 length() const {
         return MtLength(x, y, z);
     }
+    // The name is ours: the squared length.
+    f32 lengthSq() const {
+        return x * x + y * y + z * z;
+    }
     // The vector at length 1, or itself when it has none.
     MtVector3 getNormalized() const {
         f32 length = MtLength(x, y, z);

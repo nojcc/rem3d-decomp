@@ -10,7 +10,7 @@ class cMajiniStateWindowClimbOver2F : public cMajiniStateBase {
 
     cMajiniStateWindowClimbOver2F() : cMajiniStateBase(4, 0), unk1C(0.0f) {
     }
-    virtual void vf18();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
 
     u32 unk10;
     u32 unk14;

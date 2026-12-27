@@ -1,0 +1,14 @@
+#ifndef GAME_U_GAME_MODEL_H
+#define GAME_U_GAME_MODEL_H
+
+#include "engine/uModel.h"
+
+namespace mercs {
+
+class uGameModel : public uModel {
+    MT_CLASS(uGameModel)
+};
+
+} // namespace mercs
+
+#endif

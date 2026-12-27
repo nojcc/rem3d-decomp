@@ -605,11 +605,15 @@ vaddr,name,mangled
 004ec8cc,mercs::rItemParam::ItemParam::Dti::~Dti,_ZN5mercs10rItemParam9ItemParam3DtiD1Ev
 004ec8d0,mercs::rItemParam::ItemParam::ItemParam,_ZN5mercs10rItemParam9ItemParamC1Ev
 004ec974,mercs::rItemParam::ItemParam::~ItemParam,_ZN5mercs10rItemParam9ItemParamD0Ev
+004f435c,mercs::cMerceGatlinggunState::vf18,_ZN5mercs21cMerceGatlinggunState4vf18EPNS_10uCharaBaseEjPKv
 004f4458,mercs::rEnemyParam::vf10,_ZN5mercs11rEnemyParam4vf10EP14MtPropertyList
 004f461c,mercs::rEnemyParam::Dti::~Dti,_ZN5mercs11rEnemyParam3DtiD1Ev
 004f4620,mercs::rEnemyParam::cParam::vf10,_ZN5mercs11rEnemyParam6cParam4vf10EP14MtPropertyList
 004f4fec,mercs::rEnemyParam::cParam::Dti::~Dti,_ZN5mercs11rEnemyParam6cParam3DtiD1Ev
 004f4ff0,mercs::rEnemyParam::cParam::~cParam,_ZN5mercs11rEnemyParam6cParamD0Ev
+004f7e14,mercs::uMerceEnemy::FUN_004f7e14,_ZN5mercs11uMerceEnemy12FUN_004f7e14Eatfffj
+004f87e0,mercs::uMerceEnemy::FUN_004f87e0,_ZN5mercs11uMerceEnemy12FUN_004f87e0ERK9MtVector3j
+004fafc8,mercs::uCharaBase::FUN_004fafc8,_ZN5mercs10uCharaBase12FUN_004fafc8ERK9MtVector3
 00500eb0,mercs::cNeckControl::NeckControlInfo::Dti::~Dti,_ZN5mercs12cNeckControl15NeckControlInfo3DtiD1Ev
 00500eb4,mercs::cNeckControl::NeckControlInfo::NeckControlInfo,_ZN5mercs12cNeckControl15NeckControlInfoC1Ebjfffff
 00500f08,mercs::cNeckControl::NeckControlInfo::~NeckControlInfo,_ZN5mercs12cNeckControl15NeckControlInfoD1Ev
@@ -622,6 +626,9 @@ vaddr,name,mangled
 00502298,mercs::cSwitchParts::~cSwitchParts,_ZN5mercs12cSwitchPartsD1Ev
 0050c924,mercs::cCharaStateBase::Dti::~Dti,_ZN5mercs15cCharaStateBase3DtiD1Ev
 0050c954,mercs::cMajiniStateBase::cMajiniStateBase,_ZN5mercs16cMajiniStateBaseC1Ehj
+0051cf98,mercs::cMerceGarradorState::FUN_0051cf98,_ZN5mercs19cMerceGarradorState12FUN_0051cf98EPNS_11uMerceEnemyE
+00536388,mercs::cMerceGarradorStateRun::vf2C,_ZN5mercs22cMerceGarradorStateRun4vf2CEPNS_10uCharaBaseE
+005410bc,mercs::cMerceGatlinggunStateTurn::vf18,_ZN5mercs25cMerceGatlinggunStateTurn4vf18EPNS_10uCharaBaseEjPKv
 0054d580,mercs::cMerceBuiKichwaStateAtkCatch::~cMerceBuiKichwaStateAtkCatch,_ZN5mercs28cMerceBuiKichwaStateAtkCatchD0Ev
 005861c4,mercs::Unk005861c4::FUN_005861c4,_ZN5mercs11Unk005861c412FUN_005861c4Ev
 005a775c,mercs::rLodParam::vf10,_ZN5mercs9rLodParam4vf10EP14MtPropertyList
@@ -779,6 +786,7 @@ vaddr,name,mangled
 005e3e08,mercs::cSessionListener::vf44,_ZN5mercs16cSessionListener4vf44Ev
 005e3e68,mercs::cSessionListener::vf50,_ZN5mercs16cSessionListener4vf50Ev
 005e3e88,mercs::cSessionListener::~cSessionListener,_ZN5mercs16cSessionListenerD0Ev
+005e41f4,mercs::Unk005e41f4::FUN_005e41f4,_ZN5mercs11Unk005e41f412FUN_005e41f4Eb
 005e4824,mercs::Unk005e4824::Unk005e4824,_ZN5mercs11Unk005e4824C1Ej
 005e4834,mercs::Unk005e4824::Unk005e4824,_ZN5mercs11Unk005e4824C1Ett
 005e535c,mercs::Unk005e535c::Unk005e535c,_ZN5mercs11Unk005e535cC1Ev
@@ -1261,6 +1269,8 @@ vaddr,name,mangled
 006fd9fc,mercs::cNeckControl::Dti::newInstance,_ZNK5mercs12cNeckControl3Dti11newInstanceEv
 006fda3c,mercs::cNeckControl::getDTI,_ZNK5mercs12cNeckControl6getDTIEv
 006fdadc,mercs::cSwitchParts::getDTI,_ZNK5mercs12cSwitchParts6getDTIEv
+00707650,mercs::Unk00707650Vector::FUN_00707650,_ZNK5mercs17Unk00707650Vector12FUN_00707650Ev
+00707778,mercs::Unk00707650::FUN_00707778,_ZNK5mercs11Unk0070765012FUN_00707778Ev
 0070a604,mercs::uCnsRotate::Dti::newInstance,_ZNK5mercs10uCnsRotate3Dti11newInstanceEv
 0070fdbc,mercs::cMajiniStateWindowClimbOver2F::Dti::newInstance,_ZNK5mercs29cMajiniStateWindowClimbOver2F3Dti11newInstanceEv
 007109e0,mercs::rLodParam::cParam::Dti::newInstance,_ZNK5mercs9rLodParam6cParam3Dti11newInstanceEv
