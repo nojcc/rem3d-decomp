@@ -191,8 +191,11 @@ void cGeometry::vf10(MtPropertyList* list) {
 }
 #endif
 
-// One branch and the order of two instructions differ: the original has the last store after the copy's branch.
-#ifdef NON_MATCHING
+// Which shape geometry is, as far as its users compare it. The name is ours.
+static inline u8 getType(const MtGeometry* geometry) {
+    return geometry->mType;
+}
+
 void cGeometry::FUN_0013cf64(MtGeometry* geometry, bool localAllocate) {
     if (!geometry) {
         FUN_0013d08c();
@@ -200,7 +203,7 @@ void cGeometry::FUN_0013cf64(MtGeometry* geometry, bool localAllocate) {
         FUN_0013d08c();
         mpGeometry = geometry;
     } else {
-        if (!mbLocalAllocate || static_cast<u8>(mpGeometry->mType) != static_cast<u8>(geometry->mType)) {
+        if (!mbLocalAllocate || getType(mpGeometry) != getType(geometry)) {
             FUN_0013d08c();
             mpGeometry = static_cast<MtGeometry*>(geometry->getDTI()->newInstance());
             mpGeometry->vf30(*geometry);
@@ -212,7 +215,6 @@ void cGeometry::FUN_0013cf64(MtGeometry* geometry, bool localAllocate) {
         }
     }
 }
-#endif
 
 MtGeometry* cGeometry::getGeometry() {
     return mpGeometry;
@@ -260,10 +262,10 @@ u32 cGeometry::FUN_006b711c() const {
     return mpGeometry ? static_cast<u8>(mpGeometry->mType) : 0;
 }
 
-// Three words off: the original loads both shapes before it tests either.
-#ifdef NON_MATCHING
 bool cGeometry::FUN_006b7130(const cGeometry* other) const {
-    if (mpGeometry && other->mpGeometry) {
+    const MtGeometry* mine = mpGeometry;
+    const MtGeometry* theirs = other->mpGeometry;
+    if (mine && theirs) {
         const MtAABB& a = mGeometryAABB;
         const MtAABB& b = other->mGeometryAABB;
         if (a.min.x > b.max.x || a.max.x < b.min.x || a.min.z > b.max.z || a.max.z < b.min.z || a.min.y > b.max.y ||
@@ -274,7 +276,6 @@ bool cGeometry::FUN_006b7130(const cGeometry* other) const {
     }
     return false;
 }
-#endif
 
 void cGeometryJoint::setAttachMode(u8 mode) {
     mAttachMode = mode;
@@ -660,10 +661,14 @@ void cCollisionNode::FUN_00131a28() {
 // The test of the parent unit's state and the two pointers is compiled with branches, not conditional code.
 #ifdef NON_MATCHING
 void cGeometryJointGroup::vf20() {
-    if (unk64 && unk64->getBeFlag() != 2 && unk64->getBeFlag() != 1) {
-        FUN_00139878(0);
+    if (unk64) {
+        u32 flag = unk64->getBeFlag();
+        if (flag != 2 && flag != 1) {
+            FUN_00139878(0);
+        }
     }
-    if (unk64 && mpMotionSequenceSupport) {
+    bool support = unk64 && mpMotionSequenceSupport;
+    if (support) {
         vf34(static_cast<Unk0013b3ac*>(mpMotionSequenceSupport)->FUN_0013b3ac());
     }
     cCollisionNode::vf20();
