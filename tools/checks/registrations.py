@@ -14,7 +14,8 @@ of those registrations is measured and compared as a class is, with the argument
 it and looked up from the template's namespace, so the argument must be declared (incomplete will do) in include/.
 
 MtSingleton<T> is a layer the registrations do not mention: a class T that derives from MtSingleton<T> counts as
-deriving from MtSingleton's own base. Deriving from the MtSingleton of another class is an error.
+deriving from MtSingleton's own base. Deriving from the MtSingleton of another class is an error. Any other class
+template without a registration is a layer in the same way, one step deep: its base is a plain class.
 
 Exit codes: 0 pass, 1 a class is wrong.
 """
@@ -203,6 +204,8 @@ def problems(decls, registry, sizes, other_bases):
             if argument is None or not ("::" + full).endswith("::" + argument):
                 out.append("%s derives from %s<%s>, not from its own" % (where, SINGLETON, argument))
             base = base_of(known[SINGLETON], known)
+        elif base in known and known[base]["template"] and not known[base]["registered"]:
+            base = base_of(known[base], known)
         base = identity(base) if base else None
         targets = [(full, key)] if key in registry else []
         if d["registered"] and d["template"]:

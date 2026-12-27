@@ -251,6 +251,24 @@ def test_registration_other_base(tmp_path):
 SINGLETON = "template <class T, unsigned N = 1> class MtSingleton : public cRoot {};\n"
 
 
+def test_registration_template_base(tmp_path):
+    layer = "template <class T> class Layer : public cOuter { T value; };\n"
+    through = DECLARED.replace("class cChild : public cOuter {", "class cChild : public Layer<int> {")
+    assert registration_problems(tmp_path, layer + through) == []
+
+    def found(template):
+        return registration_problems(tmp_path, template + through)
+
+    registered = found(layer.replace("T value;", "MT_CLASS(Layer) T value;"))
+    assert any("derives from Layer of the engine; registered cOuter of the engine" in f for f in registered)
+    wrong = found(layer.replace("public cOuter", "public cRoot"))
+    assert "cChild derives from cRoot of the engine; registered cOuter of the engine" in wrong[0]
+    nested = through.replace("public Layer<int> {", "public Upper<int> {")
+    upper = layer + "template <class T> class Upper : public Layer<T> {};\n"
+    stopped = registration_problems(tmp_path, upper + nested)
+    assert len(stopped) == 1 and "derives from Layer of the engine; registered cOuter of the engine" in stopped[0]
+
+
 def test_registration_singleton_layer(tmp_path):
     own = SINGLETON + DECLARED.replace("class cTool : public cRoot {", "class cTool : public MtSingleton<cTool> {")
     assert registration_problems(tmp_path, own) == []
