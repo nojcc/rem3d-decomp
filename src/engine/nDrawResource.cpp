@@ -51,7 +51,7 @@ void Resource::FUN_006024dc() {
     }
     if (count == 1) {
         if (mRefFrame >= DAT_008bfd2c) {
-            Unk008be7d8::getInstance()->FUN_0069e9fc(this);
+            sLtRender::getInstance()->FUN_0069e9fc(this);
         } else {
             delete this;
         }

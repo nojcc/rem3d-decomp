@@ -2,23 +2,13 @@
 #define ENGINE_N_DRAW_RESOURCE_H
 
 #include "engine/MtObject.h"
+#include "engine/sLtRender.h"
 
 namespace nDraw {
 
 class Resource;
 
 } // namespace nDraw
-
-// Probably what deletes a resource once the frame that uses it is over.
-class Unk008be7d8 {
-  public:
-    static Unk008be7d8* mpInstance; // the only one; not volatile
-    static Unk008be7d8* getInstance() {
-        return mpInstance;
-    }
-
-    void FUN_0069e9fc(nDraw::Resource* resource); // probably keeps it until then
-};
 
 extern s32 DAT_008bfd2c; // probably the number of the frame
 

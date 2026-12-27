@@ -103,6 +103,7 @@ vaddr,name,unit
 0083ae00,DAT_0083ae00,
 0083ae20,DAT_0083ae20,
 0083b4dc,.constdata,src/engine/sLtPrimitive
+0083bb4c,.constdata,src/engine/sLtRender
 0083c1b8,.constdata,src/engine/sMain
 0083c95c,.constdata,src/engine/uBaseModel
 0083cf74,.constdata,src/engine/uColorCorrectFilter
@@ -219,6 +220,7 @@ vaddr,name,unit
 0085f334,_ZTV9cAIObject,
 0085f354,_ZTV9cAIPacket,
 0085f374,_ZTV9cGUIObj2D,
+0085f564,_ZTV9sLtRender,
 0085f718,_ZTV9uColorFog,
 0085fb48,_ZTVN10nCollision16cScrCommonFilter3DtiE,
 0085fb5c,_ZTVN10nCollision16cScrCommonFilterE,
@@ -496,7 +498,7 @@ vaddr,name,unit
 008be7b4,_ZN7sEffect10mpInstanceE,
 008be7b8,DAT_008be7b8,
 008be7d0,_ZN14sLtGpuParticle10mpInstanceE,
-008be7d8,_ZN11Unk008be7d810mpInstanceE,
+008be7d8,_ZN9sLtRender10mpInstanceE,
 008be7e0,DAT_008be7e0,
 008be7e4,_ZN5sMain13mBuildVersionE,
 008be7e8,_ZN5sMain10mpInstanceE,
@@ -649,6 +651,7 @@ vaddr,name,unit
 0090f788,_ZN5sArea8AreaInfo3DTIE,
 0090fbbc,_ZN7sEffect3DTIE,
 0090fc70,_ZN12sLtPrimitive3DTIE,
+0090fc94,_ZN9sLtRender3DTIE,
 0090fcdc,_ZN8sLtSound3DTIE,
 0090fd00,_ZN8sLtSound14CategoryFilter3DTIE,
 0090fd24,_ZN8sLtSound6Reverb3DTIE,
