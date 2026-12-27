@@ -6,9 +6,27 @@
 #include "engine/cResource.h"
 #include "engine/uCoord.h"
 
-// What slot 0x84 of uGUI returns; only its first word is known to be read.
+class cGUIInstance;
+class Unk0046b3d0;
+
+// A step of a flow, as a uGUI follows it; what slot 0x84 returns.
 struct Unk006f0994 {
-    u32 unk0;
+    u32 unk0; // probably its number
+    u32 unk4; // its type, which picks the slot that runs it
+    u32 unk8;
+    void* unkC; // the next step, a number or a table, by the type
+};
+
+// An action of a step: what slot 0x98 takes. Only its size is known from uGUI's own code.
+struct Unk00476374 {
+    u32 unk0[4];
+};
+
+// What slots 0x9C and 0xA0 take.
+struct Unk00474320 {
+    u32 unk0;   // the number of entries at unk4
+    void* unk4; // entries of 0x40 bytes
+    void* unk8;
 };
 
 // A unit that shows a GUI layout.
@@ -18,14 +36,17 @@ class uGUI : public uCoord {
     uGUI();
 
     virtual void vf10(MtPropertyList* list);
+    virtual void vf18();
+    virtual void vf20();
+    virtual void vf28();
+    virtual void vf2C(void* context);
     virtual const char* getName(); // the file name of the layout
-    // The virtual functions this class adds. Where a function takes arguments that are not yet established, it is
-    // declared with none.
+    // The virtual functions this class adds.
     virtual void vf50() {
     } // removed from every vtable in the image
-    virtual void vf54();
-    virtual void vf58();
-    virtual void vf5C(cResource* resource); // sets mpResource
+    virtual void vf54(Unk0046b3d0* context); // draws
+    virtual void vf58(Unk0046b3d0* context); // draws
+    virtual void vf5C(cResource* resource);  // sets mpResource
     virtual void vf60() {
     } // removed from every vtable in the image
     virtual void vf64(bool play); // sets the property Play
@@ -34,21 +55,23 @@ class uGUI : public uCoord {
     virtual void vf70();
     virtual void* vf74(u32 size); // allocates
     virtual void vf78(void* p);   // frees
-    virtual void vf7C();          // empty
-    virtual void vf80();
+    // Told of a change of step; empty here.
+    virtual void vf7C(Unk006f0994* step, Unk006f0994* previous);
+    virtual void vf80(Unk006f0994* step, bool tell); // goes to the step
     virtual Unk006f0994* vf84() const {
         return unk130;
     }
-    virtual void vf88();
-    virtual void vf8C();
-    virtual void vf90();
-    virtual void vf94();
-    virtual void vf98();
-    virtual void vf9C();
-    virtual void vfA0();
-    virtual u32 vfA4();
-    virtual void vfA8();
-    virtual void vfAC();
+    // vf88, vf8C, vf94 and vfA4 to vfAC run the step of types 0, 1, 2 and 3 to 5.
+    virtual bool vf88(Unk006f0994* step);
+    virtual bool vf8C(Unk006f0994* step);
+    virtual void vf90(cGUIInstance* instance); // sets up the instance and its descendants
+    virtual bool vf94(Unk006f0994* step);
+    virtual void vf98(const Unk00476374* action);
+    virtual void vf9C(const Unk00474320* entry, bool first);
+    virtual bool vfA0(const Unk00474320* entry);
+    virtual bool vfA4(Unk006f0994* step);
+    virtual bool vfA8(Unk006f0994* step);
+    virtual bool vfAC(Unk006f0994* step);
 
     // The accessors of the properties.
     void FUN_004743bc(u32 priority);    // Priority
@@ -80,18 +103,18 @@ class uGUI : public uCoord {
     }
 
     cResource* mpResource; // an rGUI
-    u32 unkF4;
+    cGUIInstance* unkF4;   // probably the root of the layout's instances
     u32 unkF8;
     MtArray unkFC; // the property Variable
     u32 unk110;
-    u32 unk114;
+    Unk00474320* unk114;
     u32 unk118;
     f32 unk11C;
     f32 unk120;
     u32 unk124[3];
     Unk006f0994* unk130;
     u32 unk134;
-    u32 unk138[8];
+    Unk006f0994* unk138[8]; // the steps to return to; unk134 counts them
     u32 mFlag;
     u32 unk15C; // the property Priority
     u32 unk160;
@@ -103,6 +126,7 @@ class uGUIScheduler : public uGUI {
     MT_CLASS(uGUIScheduler)
 
     virtual void vf10(MtPropertyList* list);
+    virtual void vf5C(cResource* resource);
 
     void FUN_00216d64(u32 id); // FlowId
     u32 FUN_006c281c() const {
@@ -115,6 +139,7 @@ class uGUISubtitles : public uGUI {
     MT_CLASS(uGUISubtitles)
 
     virtual void vf10(MtPropertyList* list);
+    virtual void vf70();
 
     class Subtitles : public MtObject {
         MT_CLASS(Subtitles)

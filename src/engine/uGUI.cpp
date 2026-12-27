@@ -92,11 +92,11 @@ void uGUI::vf78(void* p) {
     DTI.getAllocator()->free(p);
 }
 
-void uGUI::vf7C() {
+void uGUI::vf7C(Unk006f0994*, Unk006f0994*) {
 }
 
-u32 uGUI::vfA4() {
-    return 0;
+bool uGUI::vfA4(Unk006f0994*) {
+    return false;
 }
 
 void uGUIScheduler::vf10(MtPropertyList* list) {

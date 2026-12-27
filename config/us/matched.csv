@@ -666,8 +666,8 @@ address,name,unit
 004742c8,_ZN4uFog4vf40EP5cDraw,src/engine/uFog
 004742cc,_ZN4uFogD0Ev,src/engine/uFog
 004743bc,_ZN4uGUI12FUN_004743bcEj,src/engine/uGUI
-00474b68,_ZN4uGUI4vf7CEv,src/engine/uGUI
-00474bdc,_ZN4uGUI4vfA4Ev,src/engine/uGUI
+00474b68,_ZN4uGUI4vf7CEP11Unk006f0994S1_,src/engine/uGUI
+00474bdc,_ZN4uGUI4vfA4EP11Unk006f0994,src/engine/uGUI
 00474c04,_ZN4uGUI12FUN_00474c04Eb,src/engine/uGUI
 00474d14,_ZN4uGUI4vf10EP14MtPropertyList,src/engine/uGUI
 00475690,_ZN4uGUI12FUN_00475690Eb,src/engine/uGUI
