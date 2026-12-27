@@ -8,6 +8,7 @@ vaddr,name,unit
 00734ba8,__sti___9_sArea_cpp,src/engine/sArea
 007351fc,__sti___9_sMain_cpp,src/engine/sMain
 007352d0,__sti___9_sUnit_cpp,src/engine/sUnit
+00737afc,__sti___10_rCnsIK_cpp,src/engine/rCnsIK
 007385c8,__sti___10_uCoord_cpp,src/engine/uCoord
 0073b15c,__sti___11_cSystem_cpp,src/engine/cSystem
 0073b9bc,__sti___11_sRecord_cpp,src/game/sRecord
@@ -20,6 +21,7 @@ vaddr,name,unit
 00746f74,__sti___14_cKillCount_cpp,src/game/cKillCount
 0074716c,__sti___14_cKillCount_cpp,src/demo/cKillCount
 00747600,__sti___14_cSkillPack_cpp,src/game/cSkillPack
+00747f3c,__sti___14_rCnsMatrix_cpp,src/engine/rCnsMatrix
 00748368,__sti___14_rGrassWind_cpp,src/engine/rGrassWind
 0074a818,__sti___15_MtAllocator_cpp,src/engine/MtAllocator
 0074b600,__sti___15_cBlendState_cpp,src/engine/cBlendState
@@ -45,6 +47,7 @@ vaddr,name,unit
 00759fd0,__sti___16_uModelMotion_cpp,src/engine/uModelMotion
 0075a040,__sti___16_uOrthoCamera_cpp,src/engine/uOrthoCamera
 0075df18,__sti___17_cParticleNode_cpp,src/engine/cParticleNode
+0075e8e8,__sti___17_rCnsTinyChain_cpp,src/engine/rCnsTinyChain
 0075faac,__sti___17_uCameraManage_cpp,src/game/uCameraManage
 0075fb90,__sti___17_uCameraManage_cpp,src/demo/uCameraManage
 00763cd4,__sti___18_cPrimTexHandle_cpp,src/engine/cPrimTexHandle
@@ -141,6 +144,8 @@ vaddr,name,unit
 00840084,DAT_00840084,
 008401c8,.constdata,src/engine/nDrawTexture
 00840268,DAT_00840268,
+00840b10,.constdata,src/engine/rCnsIK
+00840bb0,.constdata,src/engine/rCnsMatrix
 00841054,.constdata,src/engine/sVibration
 00841768,.constdata,src/engine/uFog
 00841aa0,configuration_table,src/zlib/1.2.1/deflate
@@ -181,6 +186,7 @@ vaddr,name,unit
 008575b8,unk_z_errmsg,
 0085877c,_ZTV10cGUIObject,
 008587c8,_ZTV10cGUIVarInt,
+00858860,_ZTV10rCnsMatrix,
 00858aa8,_ZTV10sVibration,
 00858b40,_ZTV10uBaseModel,
 00858e08,_ZTV11MtAllocator,
@@ -208,6 +214,7 @@ vaddr,name,unit
 0085a38c,_ZTV12uPointShadow,
 0085a6a8,_ZTV13MtPerformance,
 0085a6f0,_ZTV13cAIPacketList,
+0085a7e8,_ZTV13rCnsTinyChain,
 0085ab6c,_ZTV13uGUIScheduler,
 0085ac24,_ZTV13uGUISubtitles,
 0085acdc,_ZTV13uMotionCamera,
@@ -245,6 +252,7 @@ vaddr,name,unit
 0085e088,_ZTV5sArea,
 0085e0c0,_ZTV5sMain,
 0085e158,_ZTV5sUnit,
+0085e328,_ZTV6rCnsIK,
 0085e3c0,_ZTV6rModel,
 0085e570,_ZTV6sScene,
 0085e6b8,_ZTV6uCoord,
@@ -266,6 +274,7 @@ vaddr,name,unit
 0085f764,_ZTV9uEffect2D,
 0085fb48,_ZTVN10nCollision16cScrCommonFilter5MyDTIE,
 0085fb5c,_ZTVN10nCollision16cScrCommonFilterE,
+0085fedc,_ZTVN10rCnsMatrix5MyDTIE,
 00860018,_ZTVN10rGrassWind5MyDTIE,
 0086002c,_ZTVN10rGrassWind9cParamSet5MyDTIE,
 00860840,_ZTVN10sVibration11VibrateSlotE,
@@ -293,6 +302,7 @@ vaddr,name,unit
 0086106c,_ZTVN12uGrassEffect5MyDTIE,
 00861094,_ZTVN12uOrthoCamera5MyDTIE,
 008611c8,_ZTVN13cParticleNode5MyDTIE,
+00861204,_ZTVN13rCnsTinyChain5MyDTIE,
 00861370,_ZTVN13uGUIScheduler5MyDTIE,
 00861384,_ZTVN13uGUISubtitles5MyDTIE,
 00861398,_ZTVN13uGUISubtitles9Subtitles5MyDTIE,
@@ -507,6 +517,9 @@ vaddr,name,unit
 0089a8dc,_ZTVN5sUnit8MoveLineE,
 0089a8fc,_ZTVN5sUnit9UnitGroup5MyDTIE,
 0089a910,_ZTVN5sUnit9UnitGroupE,
+0089abc4,_ZTVN6rCnsIK5MyDTIE,
+0089abd8,_ZTVN6rCnsIK9JointInfo5MyDTIE,
+0089abec,_ZTVN6rCnsIK9JointInfoE,
 0089accc,_ZTVN6rModel5MyDTIE,
 0089adf0,_ZTVN6uCnsIK5MyDTIE,
 0089ae04,_ZTVN6uCnsIK9JointInfo5MyDTIE,
@@ -672,6 +685,7 @@ vaddr,name,unit
 008e4bec,_ZN18MtVirtualAllocator3DTIE,
 008e4cc4,_ZN7MtArray3DTIE,
 008e5990,DAT_008e5990,
+008ed9b0,DAT_008ed9b0,
 008eda00,DAT_008eda00,
 008eda10,DAT_008eda10,
 008edab0,DAT_008edab0,
@@ -715,6 +729,7 @@ vaddr,name,unit
 0090edb0,_ZN5nZone13ShapeInfoBase3DTIE,
 0090edf8,_ZN5nZone13ShapeInfoAABB3DTIE,
 0090f1e8,_ZN11rCameraList3DTIE,
+0090f254,_ZN13rCnsTinyChain3DTIE,
 0090f29c,_ZN11rConstraint3DTIE,
 0090f548,_ZN6rModel3DTIE,
 0090f764,_ZN5sArea3DTIE,
@@ -807,6 +822,9 @@ vaddr,name,unit
 00917470,_ZN5nDraw7Texture3DTIE,
 00917548,DAT_00917548,
 00917cb4,_ZN16rAIWayPointGraph4Link3DTIE,
+00917cfc,_ZN6rCnsIK3DTIE,
+00917d20,_ZN6rCnsIK9JointInfo3DTIE,
+00917d68,_ZN10rCnsMatrix3DTIE,
 00918350,_ZN10sVibration3DTIE,
 00918428,_ZN9uEffect2D3DTIE,
 009184b8,_ZN12uGrassEffect3DTIE,

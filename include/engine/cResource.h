@@ -22,7 +22,7 @@ class cResource : public MtObject {
     virtual void vf30();
     virtual void vf34();
     virtual void vf38();
-    virtual void vf3C();
+    virtual void vf3C(); // probably frees what was loaded
 
     // Probably releases a loaded resource.
     void FUN_00697960();

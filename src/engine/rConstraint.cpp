@@ -15,6 +15,3 @@ void rConstraint::vf10(MtPropertyList* list) {
 
 rConstraint::rConstraint() : mID(0), mPri(1000) {
 }
-
-rConstraint::~rConstraint() {
-}

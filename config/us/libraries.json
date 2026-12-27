@@ -30,6 +30,7 @@
   },
   "elsewhere": [
     "_ZN10MtPropertyC1EP8MtObjectPKcNS_4TypeEt",
+    "_ZN10MtPropertyC1EP8MtObjectPKcPbtj",
     "_ZN10MtPropertyC1EP8MtObjectPKcPftj",
     "_ZN10MtPropertyC1EP8MtObjectPKcPjtj",
     "_ZN10MtPropertyC1EP8MtObjectPKcPitj"

@@ -37,6 +37,10 @@ address,name,unit
 001385f4,_ZN10nCollision16cScrCommonFilter5MyDTID1Ev,src/engine/cScrCommonFilter
 001385f8,_ZN10nCollision16cScrCommonFilterC1Ev,src/engine/cScrCommonFilter
 00138620,_ZN10nCollision16cScrCommonFilterD0Ev,src/engine/cScrCommonFilter
+0013e810,_ZN10rCnsMatrix4vf10EP14MtPropertyList,src/engine/rCnsMatrix
+0013e958,_ZN10rCnsMatrix4vf2CER8MtStream,src/engine/rCnsMatrix
+0013e9c0,_ZN10rCnsMatrix5MyDTID1Ev,src/engine/rCnsMatrix
+0013e9c4,_ZN10rCnsMatrixD0Ev,src/engine/rCnsMatrix
 0014b930,_ZN10rGrassWind5MyDTID1Ev,src/engine/rGrassWind
 0014bd00,_ZN10rGrassWind9cParamSet5MyDTID1Ev,src/engine/rGrassWind
 0018185c,_ZN10sVibration11VibrateSlotD1Ev,src/engine/sVibration
@@ -132,6 +136,7 @@ address,name,unit
 001cda40,_ZN11rAIWayPointD1Ev,src/engine/rAIWayPoint
 001cdca4,_ZN11rCameraList5MyDTID1Ev,src/engine/rCameraList
 001cdca8,_ZN11rCameraListD0Ev,src/engine/rCameraList
+001cdd0c,_ZN13rCnsTinyChain4vf10EP14MtPropertyList,src/engine/rCnsTinyChain
 001cdd10,_ZN11rConstraint4vf10EP14MtPropertyList,src/engine/rConstraint
 001cde50,_ZN11rConstraint5MyDTID1Ev,src/engine/rConstraint
 001cde54,_ZN11rConstraintC1Ev,src/engine/rConstraint
@@ -310,6 +315,10 @@ address,name,unit
 00201e3c,_ZN13cAIPacketList4vf10EP14MtPropertyList,src/engine/cAIPacket
 00201f24,_ZN13cAIPacketListD0Ev,src/engine/cAIPacket
 00208aac,_ZN13cParticleNode5MyDTID1Ev,src/engine/cParticleNode
+00209624,_ZN13rCnsTinyChain4vf2CER8MtStream,src/engine/rCnsTinyChain
+00209788,_ZN13rCnsTinyChain5MyDTID1Ev,src/engine/rCnsTinyChain
+0020978c,_ZN13rCnsTinyChain4vf3CEv,src/engine/rCnsTinyChain
+00209814,_ZN13rCnsTinyChainD0Ev,src/engine/rCnsTinyChain
 0020cedc,_ZN13uCnsTinyChain10cChainNode12FUN_0020cedcEv,src/engine/uCnsTinyChain
 00216bd8,_ZN13uGUIScheduler4vf5CEP9cResource,src/engine/uGUI
 00216c1c,_ZN13uGUIScheduler4vf10EP14MtPropertyList,src/engine/uGUI
@@ -1244,6 +1253,16 @@ address,name,unit
 0060ae30,_ZN5sUnit4vf28Ev,src/engine/sUnit
 0060af84,_ZN5sUnitD0Ev,src/engine/sUnit
 0060b078,_ZN5sUnitD1Ev,src/engine/sUnit
+006142c8,_ZN6rCnsIK4vf10EP14MtPropertyList,src/engine/rCnsIK
+00614d8c,_ZN6rCnsIK4vf2CER8MtStream,src/engine/rCnsIK
+00614df4,_ZN6rCnsIK5MyDTID1Ev,src/engine/rCnsIK
+00614df8,_ZN6rCnsIK9JointInfo4vf10EP14MtPropertyList,src/engine/rCnsIK
+00614f54,_ZN6rCnsIK9JointInfo5MyDTID1Ev,src/engine/rCnsIK
+00614f58,_ZN6rCnsIK9JointInfoC1Ev,src/engine/rCnsIK
+00614f98,_ZN6rCnsIK9JointInfoD0Ev,src/engine/rCnsIK
+00614fc0,_ZN6rCnsIK9JointInfoD1Ev,src/engine/rCnsIK
+00614fc4,_ZN6rCnsIKC1Ev,src/engine/rCnsIK
+006151c4,_ZN6rCnsIKD0Ev,src/engine/rCnsIK
 00618d60,_ZN6rModel5MyDTID1Ev,src/engine/rModel
 0061902c,_ZN6rModelD0Ev,src/engine/rModel
 0061f1d8,_ZN6sScene4vf10EP14MtPropertyList,src/engine/sScene
@@ -1560,6 +1579,9 @@ address,name,unit
 006b698c,_ZNK10nCollision16cScrCommonFilter12FUN_006b698cEv,src/engine/cScrCommonFilter
 006b6994,_ZNK10nCollision16cScrCommonFilter5MyDTI11newInstanceEv,src/engine/cScrCommonFilter
 006b69f0,_ZNK10nCollision16cScrCommonFilter6getDTIEv,src/engine/cScrCommonFilter
+006b72f0,_ZNK10rCnsMatrix5MyDTI11newInstanceEv,src/engine/rCnsMatrix
+006b73d8,_ZNK10rCnsMatrix6getDTIEv,src/engine/rCnsMatrix
+006b73e4,_ZNK10rCnsMatrix6getExtEv,src/engine/rCnsMatrix
 006b7848,_ZNK10rGrassWind9cParamSet5MyDTI11newInstanceEv,src/engine/rGrassWind
 006bbde8,_ZNK10sVibration4vf2CEv,src/engine/sVibration
 006bbdf0,_ZNK10sVibration12FUN_006bbdf0Ej,src/engine/sVibration
@@ -1688,6 +1710,9 @@ address,name,unit
 006c18c4,_ZNK13cAIPacketList5MyDTI11newInstanceEv,src/engine/cAIPacket
 006c1914,_ZNK13cAIPacketList6getDTIEv,src/engine/cAIPacket
 006c20a4,_ZNK13cParticleNode5MyDTI11newInstanceEv,src/engine/cParticleManager
+006c2188,_ZNK13rCnsTinyChain5MyDTI11newInstanceEv,src/engine/rCnsTinyChain
+006c2214,_ZNK13rCnsTinyChain6getDTIEv,src/engine/rCnsTinyChain
+006c2220,_ZNK13rCnsTinyChain6getExtEv,src/engine/rCnsTinyChain
 006c27c8,_ZNK13uGUIScheduler5MyDTI11newInstanceEv,src/engine/uGUI
 006c281c,_ZNK13uGUIScheduler12FUN_006c281cEv,src/engine/uGUI
 006c283c,_ZNK13uGUISubtitles12FUN_006c283cEv,src/engine/uGUI
@@ -2094,6 +2119,11 @@ address,name,unit
 007188fc,_ZNK5sUnit8MoveLine6getDTIEv,src/engine/sUnit
 00718908,_ZNK5sUnit9UnitGroup5MyDTI11newInstanceEv,src/engine/sUnit
 0071896c,_ZNK5sUnit9UnitGroup6getDTIEv,src/engine/sUnit
+00719050,_ZNK6rCnsIK5MyDTI11newInstanceEv,src/engine/rCnsIK
+00719090,_ZNK6rCnsIK6getDTIEv,src/engine/rCnsIK
+0071909c,_ZNK6rCnsIK6getExtEv,src/engine/rCnsIK
+007190a8,_ZNK6rCnsIK9JointInfo5MyDTI11newInstanceEv,src/engine/rCnsIK
+0071911c,_ZNK6rCnsIK9JointInfo6getDTIEv,src/engine/rCnsIK
 007192dc,_ZNK6rModel5MyDTI11newInstanceEv,src/engine/rModel
 007193b8,_ZNK6rModel6getDTIEv,src/engine/rModel
 007193c4,_ZNK6rModel6getExtEv,src/engine/rModel
@@ -2273,6 +2303,7 @@ address,name,unit
 00734ba8,__sti___9_sArea_cpp,src/engine/sArea
 007351fc,__sti___9_sMain_cpp,src/engine/sMain
 007352d0,__sti___9_sUnit_cpp,src/engine/sUnit
+00737afc,__sti___10_rCnsIK_cpp,src/engine/rCnsIK
 00737d48,__sti___10_rModel_cpp,src/engine/rModel
 0073849c,__sti___10_uCnsIK_cpp,src/engine/uCnsIK
 007385c8,__sti___10_uCoord_cpp,src/engine/uCoord
@@ -2289,6 +2320,7 @@ address,name,unit
 00746f74,__sti___14_cKillCount_cpp,src/game/cKillCount
 0074716c,__sti___14_cKillCount_cpp,src/demo/cKillCount
 00747600,__sti___14_cSkillPack_cpp,src/game/cSkillPack
+00747f3c,__sti___14_rCnsMatrix_cpp,src/engine/rCnsMatrix
 00748368,__sti___14_rGrassWind_cpp,src/engine/rGrassWind
 0074a818,__sti___15_MtAllocator_cpp,src/engine/MtAllocator
 0074b600,__sti___15_cBlendState_cpp,src/engine/cBlendState
@@ -2317,6 +2349,7 @@ address,name,unit
 0075a040,__sti___16_uOrthoCamera_cpp,src/engine/uOrthoCamera
 0075df18,__sti___17_cParticleNode_cpp,src/engine/cParticleNode
 0075e5e0,__sti___17_nDrawResource_cpp,src/engine/nDrawResource
+0075e8e8,__sti___17_rCnsTinyChain_cpp,src/engine/rCnsTinyChain
 0075faac,__sti___17_uCameraManage_cpp,src/game/uCameraManage
 0075fb90,__sti___17_uCameraManage_cpp,src/demo/uCameraManage
 00763cd4,__sti___18_cPrimTexHandle_cpp,src/engine/cPrimTexHandle

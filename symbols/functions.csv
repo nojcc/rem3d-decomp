@@ -55,6 +55,10 @@ vaddr,name,mangled
 001385f4,nCollision::cScrCommonFilter::MyDTI::~MyDTI,_ZN10nCollision16cScrCommonFilter5MyDTID1Ev
 001385f8,nCollision::cScrCommonFilter::cScrCommonFilter,_ZN10nCollision16cScrCommonFilterC1Ev
 00138620,nCollision::cScrCommonFilter::~cScrCommonFilter,_ZN10nCollision16cScrCommonFilterD0Ev
+0013e810,rCnsMatrix::vf10,_ZN10rCnsMatrix4vf10EP14MtPropertyList
+0013e958,rCnsMatrix::vf2C,_ZN10rCnsMatrix4vf2CER8MtStream
+0013e9c0,rCnsMatrix::MyDTI::~MyDTI,_ZN10rCnsMatrix5MyDTID1Ev
+0013e9c4,rCnsMatrix::~rCnsMatrix,_ZN10rCnsMatrixD0Ev
 0014b930,rGrassWind::MyDTI::~MyDTI,_ZN10rGrassWind5MyDTID1Ev
 0014bd00,rGrassWind::cParamSet::MyDTI::~MyDTI,_ZN10rGrassWind9cParamSet5MyDTID1Ev
 0014bdf4,rGrassWind::cParamSet::cParamSet,_ZN10rGrassWind9cParamSetC1Ej
@@ -183,6 +187,7 @@ vaddr,name,mangled
 001cda40,rAIWayPoint::~rAIWayPoint,_ZN11rAIWayPointD1Ev
 001cdca4,rCameraList::MyDTI::~MyDTI,_ZN11rCameraList5MyDTID1Ev
 001cdca8,rCameraList::~rCameraList,_ZN11rCameraListD0Ev
+001cdd0c,rCnsTinyChain::vf10,_ZN13rCnsTinyChain4vf10EP14MtPropertyList
 001cdd10,rConstraint::vf10,_ZN11rConstraint4vf10EP14MtPropertyList
 001cde50,rConstraint::MyDTI::~MyDTI,_ZN11rConstraint5MyDTID1Ev
 001cde54,rConstraint::rConstraint,_ZN11rConstraintC2Ev
@@ -283,6 +288,7 @@ vaddr,name,mangled
 001dedb0,MtFileStream::MtFileStream,_ZN12MtFileStreamC1Ev
 001dedc8,MtFileStream::~MtFileStream,_ZN12MtFileStreamD0Ev
 001e1910,Unk001e1910::FUN_001e1910,_ZN11Unk001e191012FUN_001e1910Ev
+001e6d3c,Unk001e6d3c::FUN_001e6d3c,_ZN11Unk001e6d3c12FUN_001e6d3cER8MtStreamjP8MtObjectj
 001ec8b8,cGUIInstNull::vf38,_ZN12cGUIInstNull4vf38ERK8MtMatrixPKi
 001ed274,cGUIInstNull::setDrawPass,_ZN12cGUIInstNull11setDrawPassEj
 001ed28c,cGUIInstNull::FUN_001ed28c,_ZN12cGUIInstNull12FUN_001ed28cERK9MtVector4
@@ -400,6 +406,10 @@ vaddr,name,mangled
 00201f24,cAIPacketList::~cAIPacketList,_ZN13cAIPacketListD0Ev
 00208aac,cParticleNode::MyDTI::~MyDTI,_ZN13cParticleNode5MyDTID1Ev
 00208ff8,cParticleNode::cParticleNode,_ZN13cParticleNodeC1Ej
+00209624,rCnsTinyChain::vf2C,_ZN13rCnsTinyChain4vf2CER8MtStream
+00209788,rCnsTinyChain::MyDTI::~MyDTI,_ZN13rCnsTinyChain5MyDTID1Ev
+0020978c,rCnsTinyChain::vf3C,_ZN13rCnsTinyChain4vf3CEv
+00209814,rCnsTinyChain::~rCnsTinyChain,_ZN13rCnsTinyChainD0Ev
 0020cedc,uCnsTinyChain::cChainNode::FUN_0020cedc,_ZN13uCnsTinyChain10cChainNode12FUN_0020cedcEv
 00216bd8,uGUIScheduler::vf5C,_ZN13uGUIScheduler4vf5CEP9cResource
 00216c1c,uGUIScheduler::vf10,_ZN13uGUIScheduler4vf10EP14MtPropertyList
@@ -1488,6 +1498,16 @@ vaddr,name,mangled
 0060b078,sUnit::~sUnit,_ZN5sUnitD1Ev
 00611944,Unk00611944::Unk00611944,_ZN11Unk00611944C1Ejj
 006119fc,Unk00611944::~Unk00611944,_ZN11Unk00611944D1Ev
+006142c8,rCnsIK::vf10,_ZN6rCnsIK4vf10EP14MtPropertyList
+00614d8c,rCnsIK::vf2C,_ZN6rCnsIK4vf2CER8MtStream
+00614df4,rCnsIK::MyDTI::~MyDTI,_ZN6rCnsIK5MyDTID1Ev
+00614df8,rCnsIK::JointInfo::vf10,_ZN6rCnsIK9JointInfo4vf10EP14MtPropertyList
+00614f54,rCnsIK::JointInfo::MyDTI::~MyDTI,_ZN6rCnsIK9JointInfo5MyDTID1Ev
+00614f58,rCnsIK::JointInfo::JointInfo,_ZN6rCnsIK9JointInfoC1Ev
+00614f98,rCnsIK::JointInfo::~JointInfo,_ZN6rCnsIK9JointInfoD0Ev
+00614fc0,rCnsIK::JointInfo::~JointInfo,_ZN6rCnsIK9JointInfoD1Ev
+00614fc4,rCnsIK::rCnsIK,_ZN6rCnsIKC1Ev
+006151c4,rCnsIK::~rCnsIK,_ZN6rCnsIKD0Ev
 00618d60,rModel::MyDTI::~MyDTI,_ZN6rModel5MyDTID1Ev
 0061902c,rModel::~rModel,_ZN6rModelD0Ev
 0061ce78,sScene::FUN_0061ce78,_ZN6sScene12FUN_0061ce78Ejj
@@ -1892,6 +1912,9 @@ vaddr,name,mangled
 006b698c,nCollision::cScrCommonFilter::FUN_006b698c,_ZNK10nCollision16cScrCommonFilter12FUN_006b698cEv
 006b6994,nCollision::cScrCommonFilter::MyDTI::newInstance,_ZNK10nCollision16cScrCommonFilter5MyDTI11newInstanceEv
 006b69f0,nCollision::cScrCommonFilter::getDTI,_ZNK10nCollision16cScrCommonFilter6getDTIEv
+006b72f0,rCnsMatrix::MyDTI::newInstance,_ZNK10rCnsMatrix5MyDTI11newInstanceEv
+006b73d8,rCnsMatrix::getDTI,_ZNK10rCnsMatrix6getDTIEv
+006b73e4,rCnsMatrix::getExt,_ZNK10rCnsMatrix6getExtEv
 006b7848,rGrassWind::cParamSet::MyDTI::newInstance,_ZNK10rGrassWind9cParamSet5MyDTI11newInstanceEv
 006bbde8,sVibration::vf2C,_ZNK10sVibration4vf2CEv
 006bbdf0,sVibration::FUN_006bbdf0,_ZNK10sVibration12FUN_006bbdf0Ej
@@ -2025,6 +2048,9 @@ vaddr,name,mangled
 006c18c4,cAIPacketList::MyDTI::newInstance,_ZNK13cAIPacketList5MyDTI11newInstanceEv
 006c1914,cAIPacketList::getDTI,_ZNK13cAIPacketList6getDTIEv
 006c20a4,cParticleNode::MyDTI::newInstance,_ZNK13cParticleNode5MyDTI11newInstanceEv
+006c2188,rCnsTinyChain::MyDTI::newInstance,_ZNK13rCnsTinyChain5MyDTI11newInstanceEv
+006c2214,rCnsTinyChain::getDTI,_ZNK13rCnsTinyChain6getDTIEv
+006c2220,rCnsTinyChain::getExt,_ZNK13rCnsTinyChain6getExtEv
 006c27c8,uGUIScheduler::MyDTI::newInstance,_ZNK13uGUIScheduler5MyDTI11newInstanceEv
 006c281c,uGUIScheduler::FUN_006c281c,_ZNK13uGUIScheduler12FUN_006c281cEv
 006c283c,uGUISubtitles::FUN_006c283c,_ZNK13uGUISubtitles12FUN_006c283cEv
@@ -2426,6 +2452,11 @@ vaddr,name,mangled
 007188fc,sUnit::MoveLine::getDTI,_ZNK5sUnit8MoveLine6getDTIEv
 00718908,sUnit::UnitGroup::MyDTI::newInstance,_ZNK5sUnit9UnitGroup5MyDTI11newInstanceEv
 0071896c,sUnit::UnitGroup::getDTI,_ZNK5sUnit9UnitGroup6getDTIEv
+00719050,rCnsIK::MyDTI::newInstance,_ZNK6rCnsIK5MyDTI11newInstanceEv
+00719090,rCnsIK::getDTI,_ZNK6rCnsIK6getDTIEv
+0071909c,rCnsIK::getExt,_ZNK6rCnsIK6getExtEv
+007190a8,rCnsIK::JointInfo::MyDTI::newInstance,_ZNK6rCnsIK9JointInfo5MyDTI11newInstanceEv
+0071911c,rCnsIK::JointInfo::getDTI,_ZNK6rCnsIK9JointInfo6getDTIEv
 007192dc,rModel::MyDTI::newInstance,_ZNK6rModel5MyDTI11newInstanceEv
 007193b8,rModel::getDTI,_ZNK6rModel6getDTIEv
 007193c4,rModel::getExt,_ZNK6rModel6getExtEv

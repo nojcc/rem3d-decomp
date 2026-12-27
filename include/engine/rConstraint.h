@@ -8,7 +8,8 @@ class rConstraint : public cResource {
     MT_CLASS(rConstraint)
 
     rConstraint();
-    virtual ~rConstraint();
+    virtual ~rConstraint() {
+    } // inline: the image has no plain destructor of this class for the derived ones to call
     virtual void vf10(MtPropertyList* list);
     virtual void vf40() {
     } // removed from the vtable in the image
