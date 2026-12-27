@@ -4,6 +4,7 @@
 #include "engine/MtEaseCurve.h"
 #include "engine/MtObject.h"
 #include "engine/MtQuaternion.h"
+#include "engine/MtRect.h"
 #include "engine/MtString.h"
 #include "engine/MtVector.h"
 
@@ -28,6 +29,9 @@ class MtProperty {
         TYPE_F32 = 0x0c,
         TYPE_STRING = 0x0e,
         TYPE_COLOR = 0x0f,
+        TYPE_POINT = 0x10,
+        TYPE_SIZE = 0x11,
+        TYPE_RECT = 0x12,
         TYPE_MATRIX = 0x13,
         TYPE_VECTOR3 = 0x14,
         TYPE_VECTOR4 = 0x15,
@@ -108,6 +112,18 @@ class MtProperty {
     }
     MtProperty(MtObject* owner, const char* name, MtString* data, u16 attr = 0, u32 count = 0)
         : mName(name), mType(TYPE_STRING), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
+          mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
+    }
+    MtProperty(MtObject* owner, const char* name, MtPoint* data, u16 attr = 0, u32 count = 0)
+        : mName(name), mType(TYPE_POINT), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
+          mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
+    }
+    MtProperty(MtObject* owner, const char* name, MtSize* data, u16 attr = 0, u32 count = 0)
+        : mName(name), mType(TYPE_SIZE), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
+          mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
+    }
+    MtProperty(MtObject* owner, const char* name, MtRect* data, u16 attr = 0, u32 count = 0)
+        : mName(name), mType(TYPE_RECT), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
           mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
     }
     MtProperty(MtObject* owner, const char* name, MtVector3* data, u16 attr = 0, u32 count = 0)

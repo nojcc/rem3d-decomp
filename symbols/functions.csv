@@ -294,6 +294,9 @@ vaddr,name,mangled
 00469b00,cGUIObject::Unk64::FUN_00469b00,_ZN10cGUIObject5Unk6412FUN_00469b00Ebff
 0046b3d0,Unk0046b3d0::FUN_0046b3d0,_ZN11Unk0046b3d012FUN_0046b3d0Ev
 0046b5e8,Unk0046b3d0::FUN_0046b5e8,_ZN11Unk0046b3d012FUN_0046b5e8ERK9MtVector4S2_
+0046bf18,nHID::CameraParam::~CameraParam,_ZN4nHID11CameraParamD0Ev
+0046c7e4,nHID::StereoCameraParam::vf10,_ZN4nHID17StereoCameraParam4vf10EP14MtPropertyList
+0046ce08,nHID::StereoCameraParam::~StereoCameraParam,_ZN4nHID17StereoCameraParamD0Ev
 00470ae8,Unk008be7a0::FUN_00470ae8,
 00472ebc,sPad::Pad::FUN_00472ebc,_ZN4sPad3Pad12FUN_00472ebcEt
 00473938,sPad::Pad::FUN_00473938,_ZN4sPad3Pad12FUN_00473938Et
@@ -690,6 +693,10 @@ vaddr,name,mangled
 006eec7c,app::rEventCollision::CollisionList::getDTI,_ZNK3app15rEventCollision13CollisionList6getDTIEv
 006eedd0,app::rCollisionAdjust::CollisionList::Dti::newInstance,_ZNK3app16rCollisionAdjust13CollisionList3Dti11newInstanceEv
 006eee10,app::rCollisionAdjust::CollisionList::getDTI,_ZNK3app16rCollisionAdjust13CollisionList6getDTIEv
+006eff00,nHID::CameraParam::Dti::newInstance,_ZNK4nHID11CameraParam3Dti11newInstanceEv
+006eff68,nHID::CameraParam::getDTI,_ZNK4nHID11CameraParam6getDTIEv
+006effe8,nHID::StereoCameraParam::Dti::newInstance,_ZNK4nHID17StereoCameraParam3Dti11newInstanceEv
+006f0070,nHID::StereoCameraParam::getDTI,_ZNK4nHID17StereoCameraParam6getDTIEv
 006f0798,sPad::Pad::FUN_006f0798,_ZNK4sPad3Pad12FUN_006f0798Ev
 006f07ac,sPad::Pad::FUN_006f07ac,_ZNK4sPad3Pad12FUN_006f07acEv
 006f07b4,sPad::Pad::FUN_006f07b4,_ZNK4sPad3Pad12FUN_006f07b4Ev

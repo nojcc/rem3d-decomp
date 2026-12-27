@@ -38,6 +38,7 @@ vaddr,name,unit
 0083d9e4,.constdata,src/engine/uGsParticle
 0083e214,.constdata,src/engine/uModel
 0083e3d4,.constdata,src/engine/uModelMotion
+0083ef84,.constdata,src/engine/nHIDCameraParam
 0083f714,.constdata,src/engine/MtNetObject
 0083fc50,.constdata,src/engine/cWind
 00841aa0,configuration_table,src/zlib/1.2.1/deflate
@@ -131,6 +132,8 @@ vaddr,name,unit
 008780c0,_ZTVN3app15rEventCollision13CollisionListE,
 00878140,_ZTVN3app16rCollisionAdjust13CollisionList3DtiE,
 00878154,_ZTVN3app16rCollisionAdjust13CollisionListE,
+00878ca0,_ZTVN4nHID11CameraParamE,
+00878d08,_ZTVN4nHID17StereoCameraParamE,
 00878f20,_ZTVN4sPad3Pad3DtiE,
 00878f34,_ZTVN4sPad3PadE,
 00879d4c,_ZTVN5mercs11uActionIcon10cIconParamE,
@@ -245,6 +248,8 @@ vaddr,name,unit
 009108bc,_ZN6uModel6Motion3DTIE,
 0091094c,_ZN12uOrthoCamera3DTIE,
 009154b8,_ZN3app8rArrange11ArrangeList3DTIE,
+00915b58,_ZN4nHID11CameraParam3DTIE,
+00915ba0,_ZN4nHID17StereoCameraParam3DTIE,
 00916130,_ZN15MtCollisionUtil6MtList3DTIE,
 00916584,_ZN11MtNetObject3DTIE,
 009165a8,_ZN20MtPerformanceCounter3DTIE,
