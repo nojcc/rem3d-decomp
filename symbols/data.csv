@@ -57,6 +57,7 @@ vaddr,name,unit
 0077ea10,__sti___22_cCameraControlInfo_cpp,src/demo/cCameraControlInfo
 007805b8,__sti___22_cPrimBufferManager_cpp,src/engine/cPrimBufferManager
 00785680,__sti___23_uColorCorrectFilter_cpp,src/engine/uColorCorrectFilter
+0078ba90,__sti___25_cPrimTexHandleManager_cpp,src/engine/cPrimTexHandleManager
 00791680,build_tree,src/zlib/1.2.1/trees
 00791e04,build_tree,src/zlib/1.2.3/trees
 00792588,compress_block,src/zlib/1.2.1/trees
@@ -111,6 +112,7 @@ vaddr,name,unit
 0083f714,.constdata,src/engine/MtNetObject
 0083f748,.constdata,src/engine/cAIPacket
 0083fa38,.constdata,src/engine/cGUIFontFilter
+0083fc40,.constdata,src/engine/cPrimTexHandleManager
 0083fc50,.constdata,src/engine/cWind
 0083ffe0,.constdata,src/engine/nDrawResource
 00840040,DAT_00840040,
@@ -191,6 +193,7 @@ vaddr,name,unit
 0085d1b8,_ZTV20cAICopiableParameter,
 0085d2f4,_ZTV20cGUIFontFilterShadow,
 0085d32c,_ZTV20cGUIInstAnimVariable,
+0085d6ac,_ZTV21cPrimTexHandleManager,
 0085dac8,_ZTV26cGUIFontFilterTextureBlend,
 0085db90,_ZTV30cGUIFontFilterGradationOverlay,
 0085ddcc,_ZTV4uFog,
@@ -247,6 +250,7 @@ vaddr,name,unit
 00862b78,_ZTVN19uColorCorrectFilter3DtiE,
 00862b8c,_ZTVN19uColorCorrectFilter9Corrector3DtiE,
 00862ba0,_ZTVN19uColorCorrectFilter9CorrectorE,
+00862df4,_ZTVN21cPrimTexHandleManager3DtiE,
 008675f0,_ZTVN3app11sGameConfig3DtiE,
 00867604,_ZTVN3app11sGameConfig8cControl3DtiE,
 00867618,_ZTVN3app11sGameConfig8cControlE,
@@ -691,6 +695,7 @@ vaddr,name,unit
 00917008,_ZN18cPrimBufferManager3DTIE,
 0091702c,_ZN8cPrimObj3DTIE,
 00917050,_ZN15cPrimTagManager3DTIE,
+00917074,_ZN21cPrimTexHandleManager3DTIE,
 00917098,_ZN5cWind3DTIE,
 009171a4,_ZN10nCollision16cScrCommonFilter3DTIE,
 009173bc,_ZN5nDraw8Resource3DTIE,

@@ -3,21 +3,28 @@
 
 #include "engine/cPrimObj.h"
 
-// Only what is used is declared.
+// Probably owns the texture handles.
 class cPrimTexHandleManager : public cPrimObj {
     MT_CLASS(cPrimTexHandleManager)
 
-    cPrimTexHandleManager(u32 num);
+    // Eight bytes for each texture.
+    struct Entry {
+        u32 unk0;
+        u32 unk4;
+    };
+
+    cPrimTexHandleManager(u32 textureMax = 0x401);
     virtual ~cPrimTexHandleManager();
+    virtual void vf10(MtPropertyList* list);
 
     // The name is ours.
     void set0C(u32 value) {
         unk0C = value;
     }
 
-    void* unk04;
-    u32 unk08; // the number of handles
-    u32 unk0C;
+    Entry* unk04;
+    u32 mTextureMax;
+    u32 unk0C; // probably the number of entries in use
 };
 
 #endif
