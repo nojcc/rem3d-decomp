@@ -15,7 +15,7 @@ class MtStream : public MtObject {
     virtual void vf20(); // removed from every vtable in the image
     virtual void vf24();
     virtual u32 vf28();  // the position
-    virtual void vf2C(); // removed from every vtable in the image
+    virtual void vf2C(); // closes it, as MtFileStream shows
     virtual void vf30();
     virtual u32 vf34(void* dst, u32 size); // reads, and returns how much
     virtual u32 vf38(void* dst, u32 size); // probably another kind of read
