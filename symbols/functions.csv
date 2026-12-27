@@ -18,6 +18,12 @@ vaddr,name,mangled
 0012e144,MtProperty::MtProperty,_ZN10MtPropertyC1EP8MtObjectPKcS3_MS0_KFP9cResourcevEMS0_FvS5_EtMS0_FvvESB_
 0012e20c,MtProperty::MtProperty,_ZN10MtPropertyC1EP8MtObjectPKcS3_Pvtj
 0012e340,MtTriangle::MtTriangle,_ZN10MtTriangleC1Ev
+0012e358,cAIFSMData::FUN_0012e358,_ZN10cAIFSMData12FUN_0012e358Ej
+0012e35c,cAIFSMData::FUN_0012e35c,_ZN10cAIFSMData12FUN_0012e35cEj
+0012e3f0,cAIFSMData::vf10,_ZN10cAIFSMData4vf10EP14MtPropertyList
+0012e84c,cAIFSMData::MyDTI::~MyDTI,_ZN10cAIFSMData5MyDTID1Ev
+0012e9a0,cAIFSMData::FUN_0012e9a0,_ZN10cAIFSMData12FUN_0012e9a0EP8MtObjectj
+0012e9b8,cAIFSMData::~cAIFSMData,_ZN10cAIFSMDataD0Ev
 0012f6d0,cGUIObject::vf30,_ZN10cGUIObject4vf30ERK8MtMatrix
 0012f75c,cGUIObject::setVisible,_ZN10cGUIObject10setVisibleEb
 0012f918,cGUIObject::setFixFrame,_ZN10cGUIObject11setFixFrameEb
@@ -2235,6 +2241,7 @@ vaddr,name,mangled
 00693464,Unk00692c00::vf3C,_ZN11Unk00692c004vf3CEbPKN11MtNetObject5FatalE
 00693470,Unk00693470::FUN_00693470,_ZN11Unk0069347012FUN_00693470EPKN11MtNetObject5FatalE
 00696554,MtVector3::MtVector3,_ZN9MtVector3C1Ev
+00696568,cAIObject::vf10,_ZN9cAIObject4vf10EP14MtPropertyList
 00696570,cAIObject::cAIObject,_ZN9cAIObjectC2Ev
 00696580,cAIObject::~cAIObject,_ZN9cAIObjectD0Ev
 006965ac,cAIObject::~cAIObject,_ZN9cAIObjectD2Ev
@@ -2349,6 +2356,10 @@ vaddr,name,mangled
 006af128,uEffect2D::uEffect2D,_ZN9uEffect2DC1Ev
 006af258,uEffect2D::~uEffect2D,_ZN9uEffect2DD0Ev
 006af284,uEffect2D::~uEffect2D,_ZN9uEffect2DD1Ev
+006b5d8c,cAIFSMData::FUN_006b5d8c,_ZNK10cAIFSMData12FUN_006b5d8cEv
+006b5e44,cAIFSMData::MyDTI::newInstance,_ZNK10cAIFSMData5MyDTI11newInstanceEv
+006b5ec8,cAIFSMData::getDTI,_ZNK10cAIFSMData6getDTIEv
+006b5f34,cAIFSMData::FUN_006b5f34,_ZNK10cAIFSMData12FUN_006b5f34Ej
 006b61f4,cGUIObject::isFixFrame,_ZNK10cGUIObject10isFixFrameEv
 006b6204,cGUIObject::getPriority,_ZNK10cGUIObject11getPriorityEv
 006b620c,cGUIObject::getLoopStartFrame,_ZNK10cGUIObject17getLoopStartFrameEv

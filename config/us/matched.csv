@@ -4,6 +4,10 @@ address,name,unit
 0012669c,_ZN10MtGeomAABB4vf30ERK10MtGeometry,src/engine/MtGeomAABB
 00126ad4,_ZN10MtGeomLine4vf30ERK10MtGeometry,src/engine/MtGeomLine
 0012e340,_ZN10MtTriangleC1Ev,src/engine/nZone
+0012e35c,_ZN10cAIFSMData12FUN_0012e35cEj,src/engine/cAIFSMData
+0012e84c,_ZN10cAIFSMData5MyDTID1Ev,src/engine/cAIFSMData
+0012e9a0,_ZN10cAIFSMData12FUN_0012e9a0EP8MtObjectj,src/engine/cAIFSMData
+0012e9b8,_ZN10cAIFSMDataD0Ev,src/engine/cAIFSMData
 0012f6d0,_ZN10cGUIObject4vf30ERK8MtMatrix,src/engine/cGUIObject
 0012f75c,_ZN10cGUIObject10setVisibleEb,src/engine/cGUIObject
 0012f918,_ZN10cGUIObject11setFixFrameEb,src/engine/cGUIObject
@@ -1891,6 +1895,10 @@ address,name,unit
 006af11c,_ZN9uEffect2D12FUN_006af11cEj,src/engine/uEffect2D
 006af258,_ZN9uEffect2DD0Ev,src/engine/uEffect2D
 006af284,_ZN9uEffect2DD1Ev,src/engine/uEffect2D
+006b5d8c,_ZNK10cAIFSMData12FUN_006b5d8cEv,src/engine/cAIFSMData
+006b5e44,_ZNK10cAIFSMData5MyDTI11newInstanceEv,src/engine/cAIFSMData
+006b5ec8,_ZNK10cAIFSMData6getDTIEv,src/engine/cAIFSMData
+006b5f34,_ZNK10cAIFSMData12FUN_006b5f34Ej,src/engine/cAIFSMData
 006b61f4,_ZNK10cGUIObject10isFixFrameEv,src/engine/cGUIObject
 006b6204,_ZNK10cGUIObject11getPriorityEv,src/engine/cGUIObject
 006b620c,_ZNK10cGUIObject17getLoopStartFrameEv,src/engine/cGUIObject

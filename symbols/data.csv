@@ -223,6 +223,7 @@ vaddr,name,unit
 00857380,unk__length_code,
 0085756c,extra_blbits,src/zlib/1.2.3/trees
 008575b8,unk_z_errmsg,
+008586e0,_ZTV10cAIFSMData,
 0085877c,_ZTV10cGUIObject,
 008587c8,_ZTV10cGUIVarInt,
 00858860,_ZTV10rCnsMatrix,
@@ -793,6 +794,7 @@ vaddr,name,unit
 0090de14,_ZN6uMovie3DTIE,
 0090de38,_ZN6uMovie6Player3DTIE,
 0090de80,_ZN6uMovie6Player7Decoder3DTIE,
+0090dfc4,_ZN10cAIFSMData3DTIE,
 0090e0c0,_ZN9cAIObject3DTIE,
 0090e420,_ZN20cAICopiableParameter3DTIE,
 0090e468,_ZN5cArea3DTIE,
