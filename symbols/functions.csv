@@ -948,7 +948,7 @@ vaddr,name,mangled
 003f2dcc,app::uCnsGlobalRotX::~uCnsGlobalRotX,_ZN3app14uCnsGlobalRotXD0Ev
 003f39a4,app::StateBase::FUN_003f39a4,_ZN3app9StateBase12FUN_003f39a4Ej
 003f3a68,app::cCharaStateBase::MyDTI::~MyDTI,_ZN3app15cCharaStateBase5MyDTID1Ev
-003f3a98,app::cZombieBaseStateBase::cZombieBaseStateBase,_ZN3app20cZombieBaseStateBaseC1Ehj
+003f3a98,app::cCharaStateBase::cCharaStateBase,_ZN3app15cCharaStateBaseC1Ehj
 003f3d60,app::uCnsWaistControl::FUN_00510db8,_ZN3app16uCnsWaistControl12FUN_00510db8EPNS_16rCnsWaistControlE
 003f3f84,app::uCnsWaistControl::FUN_00510fdc,_ZN3app16uCnsWaistControl12FUN_00510fdcEf
 003f3ff4,app::uCnsWaistControl::FUN_0051104c,_ZN3app16uCnsWaistControl12FUN_0051104cEi
@@ -1439,7 +1439,7 @@ vaddr,name,mangled
 00507804,mercs::uCnsGlobalRotX::~uCnsGlobalRotX,_ZN5mercs14uCnsGlobalRotXD0Ev
 0050783c,mercs::uCnsGlobalRotX::~uCnsGlobalRotX,_ZN5mercs14uCnsGlobalRotXD1Ev
 0050c924,mercs::cCharaStateBase::MyDTI::~MyDTI,_ZN5mercs15cCharaStateBase5MyDTID1Ev
-0050c954,mercs::cMajiniStateBase::cMajiniStateBase,_ZN5mercs16cMajiniStateBaseC1Ehj
+0050c954,mercs::cCharaStateBase::cCharaStateBase,_ZN5mercs15cCharaStateBaseC1Ehj
 00510aec,mercs::uCnsGlobalOffset::vf10,_ZN5mercs16uCnsGlobalOffset4vf10EP14MtPropertyList
 00510c38,mercs::uCnsGlobalOffset::vf3C,_ZN5mercs16uCnsGlobalOffset4vf3CEv
 00510c3c,mercs::uCnsGlobalOffset::vf20,_ZN5mercs16uCnsGlobalOffset4vf20Ev

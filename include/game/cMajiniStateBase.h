@@ -8,7 +8,8 @@ namespace mercs {
 class cMajiniStateBase : public cCharaStateBase {
     MT_CLASS(cMajiniStateBase)
 
-    cMajiniStateBase(u8 unk0C, u32 unk08);
+    cMajiniStateBase(u8 unk0C, u32 unk08) : cCharaStateBase(unk0C, unk08) {
+    }
 };
 
 } // namespace mercs

@@ -8,7 +8,8 @@ namespace app {
 class cZombieBaseStateBase : public cCharaStateBase {
     MT_CLASS(cZombieBaseStateBase)
 
-    cZombieBaseStateBase(u8 unk0C, u32 unk08);
+    cZombieBaseStateBase(u8 unk0C, u32 unk08) : cCharaStateBase(unk0C, unk08) {
+    }
 };
 
 } // namespace app
