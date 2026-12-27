@@ -120,6 +120,7 @@ vaddr,name,unit
 00814594,_ZN5mercs12DAT_00814594E,
 008145a8,_ZN5mercs12DAT_008145a8E,
 00814930,_ZN5mercs12DAT_00814930E,
+008149b4,_ZN5mercs12DAT_008149b4E,
 00814b2c,.constdata,src/game/rEnemyParam
 00814b7c,.constdata,src/game/rLodParam
 00814cac,.constdata,src/game/rItemParam

@@ -9,6 +9,7 @@ namespace mercs {
 
 extern const f32 DAT_008ac6f0;
 extern const f32 DAT_00814930[]; // probably how long it waits, by some level
+extern const f32 DAT_008149b4[]; // probably another time, by the same level
 
 // What the states of Popokarimu derive from.
 class cMercePopokarimuState : public cMerceState {

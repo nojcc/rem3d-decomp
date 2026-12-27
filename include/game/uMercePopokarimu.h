@@ -12,7 +12,7 @@ class uMercePopokarimu : public uMerceEnemy {
 
     u8 unk1384;
     f32 unk1388; // probably how long it still waits
-    char unk138C[4];
+    f32 unk138C;
     f32 unk1390;
     char unk1394[0x14];
     MtVector3 unk13A8; // the scale it has outside a warp

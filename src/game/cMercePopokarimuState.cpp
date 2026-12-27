@@ -217,6 +217,29 @@ void cMercePopokarimuStateWalkStop::vf18(uCharaBase* chara, u32 arg, const void*
     enemy->FUN_004fb548(9, 1);
 }
 
+#ifdef NON_MATCHING
+// The original also keeps a zero in a saved register, for the last argument of vf4C.
+void cMercePopokarimuStateWalkStop::vf2C(uCharaBase* chara) {
+    uMercePopokarimu* enemy = static_cast<uMercePopokarimu*>(chara);
+    enemy->FUN_005131a0();
+    u32 step = FUN_006ffb90();
+    uModel::Motion& motion = enemy->mMotion[0];
+    switch (step) {
+        case 0:
+            if (motion.mState & 4) {
+                FUN_0050c860(1);
+                enemy->vf64(5, 4, 15.0f, 0.0f, enemy->unk1244 * enemy->unk1248);
+            }
+            break;
+        case 1:
+            if ((motion.mState & 4) && enemy->FUN_006fcb10()) {
+                enemy->unk1220->vf4C(2, 0, 0);
+            }
+            break;
+    }
+}
+#endif
+
 cMercePopokarimuStateRunBgn::~cMercePopokarimuStateRunBgn() {
 }
 
@@ -467,6 +490,32 @@ void cMercePopokarimuStateLand::vf18(uCharaBase* chara, u32 arg, const void* par
 }
 #endif
 
+#ifdef NON_MATCHING
+// Same length; a zero is kept in another register and the call to vf64 is set up in another order.
+void cMercePopokarimuStateLand::vf2C(uCharaBase* chara) {
+    uMercePopokarimu* enemy = static_cast<uMercePopokarimu*>(chara);
+    uModel::Motion& motion = enemy->mMotion[0];
+    if (FUN_006ffb90() == 0) {
+        FUN_0050c860(1);
+    } else if (FUN_006ffb90() == 1) {
+        if (motion.mPrevFrame > 0.0f) {
+            enemy->unk1154 = 2;
+            enemy->unk1384 = 0;
+            FUN_0050c860(2);
+        }
+    } else if (FUN_006ffb90() == 2) {
+        if (motion.mState & 4) {
+            enemy->vf64(41, 4, 10.0f, 0.0f, 1.0f);
+            FUN_0050c860(3);
+        }
+    } else if (FUN_006ffb90() == 3) {
+        if (motion.mState & 4) {
+            enemy->unk1150 = 1;
+        }
+    }
+}
+#endif
+
 cMercePopokarimuStateAtckArm::~cMercePopokarimuStateAtckArm() {
 }
 
@@ -524,6 +573,34 @@ void cMercePopokarimuStateAtckJump::vf18(uCharaBase* chara, u32 arg, const void*
     enemy->unkCF8->unk70 = false;
     enemy->unkCF8->unk71 = 1;
     unk20 = enemy->mPos.y;
+}
+#endif
+
+#ifdef NON_MATCHING
+// Three instructions short: the original keeps 0.0f and a zero byte in saved registers from the start.
+void cMercePopokarimuStateAtckJump::vf2C(uCharaBase* chara) {
+    uMercePopokarimu* enemy = static_cast<uMercePopokarimu*>(chara);
+    cMerceState::vf2C(chara);
+    if (FUN_006ffb90() == 0) {
+        if (enemy->mPos.y < unk20) {
+            FUN_0050c860(1);
+        } else {
+            unk20 = enemy->mPos.y;
+        }
+    } else if (FUN_006ffb90() == 1) {
+        if (enemy->unkCF8->unk74 & 1) {
+            enemy->vf64(29, 4, 0.0f, 0.0f, 1.0f);
+            enemy->unkCF8->unk07 = 1;
+            enemy->unkCF8->unk70 = true;
+            enemy->unkCF8->unk71 = 0;
+            FUN_0050c860(2);
+        }
+    } else if (FUN_006ffb90() == 2) {
+        if (enemy->mMotion[0].mState & 4) {
+            enemy->unk1150 = 1;
+        }
+    }
+    enemy->unk138C = DAT_008149b4[enemy->unk1224];
 }
 #endif
 
@@ -661,6 +738,45 @@ void cMercePopokarimuStateGetup::vf2C(uCharaBase* chara) {
 
 cMercePopokarimuStateDmgFall::~cMercePopokarimuStateDmgFall() {
 }
+
+#ifdef NON_MATCHING
+// Same length; the registers of x and z and the order of the moves that set up the call differ.
+void cMercePopokarimuStateDmgFall::vf18(uCharaBase* chara, u32 arg, const void* param) {
+    cMercePopokarimuState::vf18(chara, arg, param);
+    uMercePopokarimu* enemy = static_cast<uMercePopokarimu*>(chara);
+    enemy->unk1154 = 0x300008;
+    enemy->unk1384 = 1;
+    const MtVector4& row = enemy->unk25C->unk08.v[3];
+    MtVector3 joint(row.x, row.y, row.z);
+    if (enemy->mPos.y < joint.y) {
+        joint.y = (joint.y - enemy->mPos.y) * 0.5f;
+        enemy->mPos = joint;
+    }
+    enemy->vf64(44, 4, 0.0f, 0.0f, 1.0f);
+}
+#endif
+
+#ifdef NON_MATCHING
+// Same length; a zero is loaded before the branch and the call to vf64 is set up in another order.
+void cMercePopokarimuStateDmgFall::vf2C(uCharaBase* chara) {
+    uMercePopokarimu* enemy = static_cast<uMercePopokarimu*>(chara);
+    cMerceState::vf2C(chara);
+    if (FUN_006ffb90() == 0) {
+        FUN_0050c860(1);
+    } else if (FUN_006ffb90() == 1) {
+        if (enemy->unkCF8->unk74 & 1) {
+            enemy->unk1154 &= ~8;
+            enemy->unk1384 = 0;
+            enemy->vf64(45, 4, 30.0f, 0.0f, 1.0f);
+            FUN_0050c860(2);
+        }
+    } else if (FUN_006ffb90() == 2) {
+        if (enemy->mMotion[0].mState & 4) {
+            enemy->unk1150 = 1;
+        }
+    }
+}
+#endif
 
 cMercePopokarimuStateDie::~cMercePopokarimuStateDie() {
 }
