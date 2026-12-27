@@ -162,6 +162,7 @@ address,name,unit
 002261e8,_ZN14cGUIFontFilter4vf20ERNS_7ContextE,src/engine/cGUIFontFilter
 00234884,_ZN11uGsParticle12FUN_00234884Ej,src/engine/uGsParticle
 0023f57c,_ZN15MtCollisionUtil11MtDtiObject12FUN_0023f57cEj,src/engine/MtCollisionUtil
+0024d538,_ZNK11Unk0024d53812FUN_0024d538Ev,src/engine/Unk0024d538
 0025e010,_ZN16cParticleManager3DtiD1Ev,src/engine/cParticleManager
 002f7340,_ZN19uColorCorrectFilter4vf10EP14MtPropertyList,src/engine/uColorCorrectFilter
 002f9438,_ZN19uColorCorrectFilter3DtiD1Ev,src/engine/uColorCorrectFilter
