@@ -114,6 +114,7 @@ vaddr,name,unit
 0084fc60,.constdata,src/demo/cKillCount
 0084fcb8,.constdata,src/demo/rScrollVisibility
 008523e4,.constdata,src/demo/cCameraControlInfo
+00852624,_ZTVN3app10uCnsRotateE,
 00853670,configuration_table,src/zlib/1.2.3/deflate
 00854a8c,crc_table,src/zlib/1.2.3/crc32
 00856b88,extra_lbits,src/zlib/1.2.3/trees
@@ -231,6 +232,7 @@ vaddr,name,unit
 00876f14,_ZTVN3app17rScrollVisibility3DtiE,
 00876f28,_ZTVN3app17rScrollVisibilityE,
 00877558,_ZTVN3app14rStartPosition9PointDataE,
+00877578,_ZTVN3app14rStartPositionE,
 0087766c,_ZTVN3app16cSessionListener3DtiE,
 00877680,_ZTVN3app16cSessionListenerE,
 008777a0,_ZTV11MtSingletonIN3app11sGameConfigELj1EE,
@@ -401,6 +403,8 @@ vaddr,name,unit
 008d62b0,_ZN5mercs15cFlowManageArea3DTIE,
 008d62d4,_ZN5mercs14cFlowStateBase3DTIE,
 008d631c,_ZN5mercs17cFlowStateManager3DTIE,
+008d6e18,_ZN5mercs18cArrangeInfoMajini3DTIE,
+008d6e84,_ZN5mercs8rArrange11ArrangeList3DTIE,
 008d707c,_ZN5mercs12rAttackParam3DTIE,
 008d70a0,_ZN5mercs12rAttackParam11AttackParam3DTIE,
 008d710c,_ZN5mercs11cCameraBase3DTIE,
@@ -559,6 +563,7 @@ vaddr,name,unit
 00926a70,_ZN3app9rLodParam6cParam3DTIE,
 00926b58,_ZN3app10rItemParam9ItemParam3DTIE,
 00927bd8,_ZN3app17cArrangeListParam12cArrangeList3DTIE,
+00928394,_ZN3app14rStartPosition3DTIE,
 009283b8,_ZN3app14rStartPosition9PointData3DTIE,
 00928448,_ZN3app10cKillCount3DTIE,
 0092846c,_ZN3app10cKillCount6cCount3DTIE,
@@ -571,3 +576,4 @@ vaddr,name,unit
 0092a630,_ZN3app11cCameraBase3DTIE,
 0092a654,_ZN3app18cCameraControlInfo3DTIE,
 0092a6c0,_ZN3app11rCameraBase7cInterp3DTIE,
+0092a7bc,_ZN3app10uCnsRotate3DTIE,

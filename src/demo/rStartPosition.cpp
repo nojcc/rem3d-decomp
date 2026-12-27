@@ -4,6 +4,7 @@
 
 namespace app {
 
+MT_NEW_INSTANCE(rStartPosition)
 MT_NEW_INSTANCE(rStartPosition::PointData)
 
 void rStartPosition::vf10(MtPropertyList* list) {

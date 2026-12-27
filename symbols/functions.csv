@@ -777,6 +777,8 @@ vaddr,name,mangled
 005cb1ac,mercs::rScrollVisibility::FUN_005cb1ac,_ZN5mercs17rScrollVisibility12FUN_005cb1acEj
 005cb1c4,mercs::rScrollVisibility::~rScrollVisibility,_ZN5mercs17rScrollVisibilityD0Ev
 005cb1f0,mercs::rScrollVisibility::~rScrollVisibility,_ZN5mercs17rScrollVisibilityD1Ev
+005d0ec4,mercs::cArrangeInfoMajini::cArrangeInfoMajini,_ZN5mercs18cArrangeInfoMajiniC1Ev
+005d15e4,mercs::rArrange::ArrangeList::ArrangeList,_ZN5mercs8rArrange11ArrangeListC1Ev
 005d9b60,mercs::FUN_005d9b60,_ZN5mercs12FUN_005d9b60Eh
 005d9cfc,mercs::rStartPosition::vf10,_ZN5mercs14rStartPosition4vf10EP14MtPropertyList
 005da0dc,mercs::rStartPosition::PointData::vf10,_ZN5mercs14rStartPosition9PointData4vf10EP14MtPropertyList
@@ -1180,6 +1182,7 @@ vaddr,name,mangled
 006e42e8,app::cSwitchParts::getDTI,_ZNK3app12cSwitchParts6getDTIEv
 006e6130,app::cZombieBaseStateTest::Dti::newInstance,_ZNK3app20cZombieBaseStateTest3Dti11newInstanceEv
 006e6b24,app::cZombieBaseStateDeadHeadB::Dti::newInstance,_ZNK3app25cZombieBaseStateDeadHeadB3Dti11newInstanceEv
+006e8420,app::uCnsRotate::Dti::newInstance,_ZNK3app10uCnsRotate3Dti11newInstanceEv
 006eb2fc,app::rLodParam::cParam::Dti::newInstance,_ZNK3app9rLodParam6cParam3Dti11newInstanceEv
 006eb350,app::rLodParam::cParam::getDTI,_ZNK3app9rLodParam6cParam6getDTIEv
 006ebb70,app::rAttackParam::AttackParam::Dti::newInstance,_ZNK3app12rAttackParam11AttackParam3Dti11newInstanceEv
@@ -1225,6 +1228,7 @@ vaddr,name,mangled
 006ed750,app::rScrollVisibility::getExt,_ZNK3app17rScrollVisibility6getExtEv
 006edb9c,app::cArrangeInfoMajini::Dti::newInstance,_ZNK3app18cArrangeInfoMajini3Dti11newInstanceEv
 006edbe8,app::rArrange::ArrangeList::Dti::newInstance,_ZNK3app8rArrange11ArrangeList3Dti11newInstanceEv
+006ee080,app::rStartPosition::Dti::newInstance,_ZNK3app14rStartPosition3Dti11newInstanceEv
 006ee10c,app::rStartPosition::PointData::Dti::newInstance,_ZNK3app14rStartPosition9PointData3Dti11newInstanceEv
 006ee1c0,app::rStartPosition::PointData::getDTI,_ZNK3app14rStartPosition9PointData6getDTIEv
 006ee2c8,app::cSessionListener::Dti::newInstance,_ZNK3app16cSessionListener3Dti11newInstanceEv
@@ -1345,6 +1349,8 @@ vaddr,name,mangled
 0071355c,mercs::rScrollVisibility::Dti::newInstance,_ZNK5mercs17rScrollVisibility3Dti11newInstanceEv
 007135d0,mercs::rScrollVisibility::getDTI,_ZNK5mercs17rScrollVisibility6getDTIEv
 007135dc,mercs::rScrollVisibility::getExt,_ZNK5mercs17rScrollVisibility6getExtEv
+00713ae0,mercs::cArrangeInfoMajini::Dti::newInstance,_ZNK5mercs18cArrangeInfoMajini3Dti11newInstanceEv
+00713b2c,mercs::rArrange::ArrangeList::Dti::newInstance,_ZNK5mercs8rArrange11ArrangeList3Dti11newInstanceEv
 007140a8,mercs::rStartPosition::Dti::newInstance,_ZNK5mercs14rStartPosition3Dti11newInstanceEv
 00714134,mercs::rStartPosition::PointData::Dti::newInstance,_ZNK5mercs14rStartPosition9PointData3Dti11newInstanceEv
 007141e8,mercs::rStartPosition::PointData::getDTI,_ZNK5mercs14rStartPosition9PointData6getDTIEv
