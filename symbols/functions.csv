@@ -2163,6 +2163,13 @@ vaddr,name,mangled
 00646a28,Unk0089b074::Unk0089b074,_ZN11Unk0089b074C2EPvjjPKc
 00646a98,Unk0089b074::~Unk0089b074,_ZN11Unk0089b074D0Ev
 00646afc,uMovie::Player::vf10,_ZN6uMovie6Player4vf10EP14MtPropertyList
+00646d90,uMovie::Player::FUN_00646d90,_ZN6uMovie6Player12FUN_00646d90EPS0_
+00646dac,uMovie::Player::FUN_00646dac,_ZN6uMovie6Player12FUN_00646dacEPS0_
+00646db8,uMovie::Player::FUN_00646db8,_ZN6uMovie6Player12FUN_00646db8EPS0_
+00646de8,uMovie::Player::FUN_00646de8,_ZN6uMovie6Player12FUN_00646de8EPS0_y
+00646e3c,uMovie::Player::FUN_00646e3c,_ZN6uMovie6Player12FUN_00646e3cEPS0_PPh
+00646ff0,uMovie::Player::FUN_00646ff0,_ZN6uMovie6Player12FUN_00646ff0EPS0_
+0064712c,uMovie::Player::FUN_0064712c,_ZN6uMovie6Player12FUN_0064712cEPS0_j
 00647ec8,uMovie::Player::MyDTI::~MyDTI,_ZN6uMovie6Player5MyDTID1Ev
 00647ecc,uMovie::Player::FUN_00647ecc,_ZN6uMovie6Player12FUN_00647eccEv
 00648194,uMovie::vf20,_ZN6uMovie4vf20Ev

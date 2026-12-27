@@ -1739,6 +1739,10 @@ address,name,unit
 006468a8,_ZN6uMovie6Player11AsyncReader4vf48Ev,src/engine/uMovie
 006468c4,_ZN6uMovie6Player11AsyncReaderD0Ev,src/engine/uMovie
 00646afc,_ZN6uMovie6Player4vf10EP14MtPropertyList,src/engine/uMovie
+00646d90,_ZN6uMovie6Player12FUN_00646d90EPS0_,src/engine/uMovie
+00646dac,_ZN6uMovie6Player12FUN_00646dacEPS0_,src/engine/uMovie
+00646de8,_ZN6uMovie6Player12FUN_00646de8EPS0_y,src/engine/uMovie
+00646ff0,_ZN6uMovie6Player12FUN_00646ff0EPS0_,src/engine/uMovie
 00647ec8,_ZN6uMovie6Player5MyDTID1Ev,src/engine/uMovie
 00648194,_ZN6uMovie4vf20Ev,src/engine/uMovie
 00649290,_ZN6uMovie6Player7Decoder4vf10EP14MtPropertyList,src/engine/uMovie

@@ -169,10 +169,25 @@ class uMovie : public cUnit {
         void FUN_00647ecc(); // not written; probably stops the movie
         void FUN_0064819c(); // not written
 
+        // What the video library is given to read the movie with: a table of these at 0x838728.
+        static u64 FUN_00646d90(Player* player);                // the stream's length
+        static u64 FUN_00646dac(Player* player);                // the position
+        static bool FUN_00646db8(Player* player);               // whether all of it has been read
+        static bool FUN_00646de8(Player* player, u64 position); // moves the position
+        static bool FUN_00646e3c(Player* player, u8** data);    // reads the next packet
+        static u32 FUN_00646ff0(Player* player);                // makes the packet's buffer
+        static bool FUN_00647040(Player* player, u32 size);     // sets the packet's size
+        static bool FUN_0064712c(Player* player, u32 size);     // passes over that many bytes
+
+        // The length of the movie's file. The name is ours; it is inlined wherever it is used.
+        u32 getLength() {
+            return unk138->vf48();
+        }
+
         // The names of the members are not known.
         Unk00611944 unk04;
-        u32 unk138;
-        u32 unk13C;
+        MtStream* unk138; // the movie's file
+        u8* unk13C;       // the packet's buffer
         u32 unk140;
         u32 unk144;
         u32 unk148;

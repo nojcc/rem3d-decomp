@@ -46,6 +46,88 @@ void uMovie::vf3C() {
 void uMovie::vf18() {
 }
 
+u64 uMovie::Player::FUN_00646d90(Player* player) {
+    return player->getLength();
+}
+
+u64 uMovie::Player::FUN_00646dac(Player* player) {
+    return player->unk14C;
+}
+
+// 00646db8, 00646e3c and 0064712c are not matched. In each the original moves the length it has read to another
+// register before it loads the position.
+#ifdef NON_MATCHING
+bool uMovie::Player::FUN_00646db8(Player* player) {
+    return player->unk14C >= player->getLength();
+}
+#endif
+
+bool uMovie::Player::FUN_00646de8(Player* player, u64 position) {
+    u32 offset = static_cast<u32>(position);
+    if (player->getLength() < offset) {
+        return false;
+    }
+    if (player->unk138->vf4C(offset, 0) != offset) {
+        return false;
+    }
+    player->unk14C = offset;
+    return true;
+}
+
+#ifdef NON_MATCHING
+bool uMovie::Player::FUN_00646e3c(Player* player, u8** data) {
+    if (player->unk14C >= player->getLength()) {
+        return false;
+    }
+    *data = player->unk13C;
+    if (!player->unk148) {
+        u32 size = player->getLength() < player->unk14C + player->unk144 ? player->getLength() - player->unk14C
+                                                                         : player->unk144;
+        player->unk148 = player->unk138->vf34(player->unk13C, size);
+    } else if (player->unk140) {
+        u32 rest = player->unk148 - player->unk140;
+        u8* work = static_cast<u8*>(getMovieAllocator()->memAlloc(rest, 32));
+        memcpy(work, player->unk13C + player->unk140, rest);
+        memcpy(player->unk13C, work, rest);
+        if (work) {
+            getMovieAllocator()->memFree(work);
+        }
+        u32 size = player->unk144 - rest;
+        if (player->getLength() < rest + size + player->unk14C) {
+            size = player->getLength() - (player->unk14C + rest);
+        }
+        player->unk148 = player->unk138->vf34(player->unk13C + rest, size) + rest;
+        player->unk140 = 0;
+    }
+    return true;
+}
+#endif
+
+u32 uMovie::Player::FUN_00646ff0(Player* player) {
+    if (!player->unk13C) {
+        player->unk13C = static_cast<u8*>(getMovieAllocator()->memAlloc(player->unk144, 32));
+    }
+    return player->unk144;
+}
+
+// 00647040, FUN_00647040, is not written here.
+#ifdef NON_MATCHING
+bool uMovie::Player::FUN_0064712c(Player* player, u32 size) {
+    if (player->unk14C + size > player->getLength()) {
+        return false;
+    }
+    if (size) {
+        if (player->unk148 == size) {
+            player->unk148 = 0;
+        } else {
+            player->unk140 = size;
+        }
+        player->unk14C += size;
+    }
+    return true;
+}
+#endif
+
 void uMovie::Player::vf10(MtPropertyList* list) {
 }
 
