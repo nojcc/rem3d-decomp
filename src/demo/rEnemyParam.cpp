@@ -6,9 +6,9 @@ MT_NEW_INSTANCE(rEnemyParam::cParam)
 
 void rEnemyParam::vf10(MtPropertyList* list) {
     cResource::vf10(list);
-    list->FUN_002234b8(MtProperty("magic", &magic, this, MtProperty::ATTR_READ_ONLY));
-    list->FUN_002234b8(MtProperty("num", &num, this, MtProperty::ATTR_READ_ONLY));
-    list->FUN_002234b8(MtProperty("data", &data, this, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "magic", &magic, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "num", &num, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "data", data, MtProperty::ATTR_READ_ONLY));
 }
 
 void rEnemyParam::cParam::vf10(MtPropertyList* list) {
@@ -27,7 +27,7 @@ void rEnemyParam::cParam::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "PartsHp6", &mPartsHp[5]));
     list->FUN_002234b8(MtProperty(this, "PartsHp7", &mPartsHp[6]));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
-    list->FUN_002234b8(MtProperty("Rank", &mRank, this));
+    list->FUN_002234b8(MtProperty(this, "Rank", &mRank));
     list->FUN_002234b8(MtProperty(this, "\x95\x94\x88\xca\x91\xcf\x90\xab", MtProperty::TYPE_GROUP, 4)); // resistance of body parts
     list->FUN_002234b8(MtProperty(this, "ParasResist1", &mParasResist[0]));
     list->FUN_002234b8(MtProperty(this, "ParasResist2", &mParasResist[1]));

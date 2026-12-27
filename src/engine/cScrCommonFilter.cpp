@@ -41,19 +41,19 @@ void cScrCommonFilter::FUN_00138498(u32 group) {
 // properties of the classes that follow this one, which fill the table first.
 #ifdef NON_MATCHING
 void cScrCommonFilter::vf10(MtPropertyList* list) {
-    list->FUN_002234b8(MtProperty("mScrType", &mScrType, this));
-    list->FUN_002234b8(MtProperty("ScrGroup", MtProperty::TYPE_U32, this, &cScrCommonFilter::getScrGroup,
+    list->FUN_002234b8(MtProperty(this, "mScrType", &mScrType));
+    list->FUN_002234b8(MtProperty(this, "ScrGroup", MtProperty::TYPE_U32, &cScrCommonFilter::getScrGroup,
                                   &cScrCommonFilter::FUN_00138498));
-    list->FUN_002234b8(MtProperty("ScrGroup(Index)", MtProperty::TYPE_U32, this, &cScrCommonFilter::FUN_006b698c,
+    list->FUN_002234b8(MtProperty(this, "ScrGroup(Index)", MtProperty::TYPE_U32, &cScrCommonFilter::FUN_006b698c,
                                   &cScrCommonFilter::FUN_00138324));
 }
 
 void cScrCommonFilter::FUN_001384d0(MtPropertyList* list, MtObject* owner, const char* typeName, const char* groupName,
                                     const char* indexName) {
-    list->FUN_002234b8(MtProperty(typeName, &mScrType, this));
-    list->FUN_002234b8(MtProperty(groupName, MtProperty::TYPE_U32, this, &cScrCommonFilter::getScrGroup,
+    list->FUN_002234b8(MtProperty(this, typeName, &mScrType));
+    list->FUN_002234b8(MtProperty(this, groupName, MtProperty::TYPE_U32, &cScrCommonFilter::getScrGroup,
                                   &cScrCommonFilter::FUN_00138498, 1));
-    list->FUN_002234b8(MtProperty(indexName, MtProperty::TYPE_U8, this, &cScrCommonFilter::FUN_006b698c,
+    list->FUN_002234b8(MtProperty(this, indexName, MtProperty::TYPE_U8, &cScrCommonFilter::FUN_006b698c,
                                   &cScrCommonFilter::FUN_00138324, 1));
 }
 #endif

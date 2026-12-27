@@ -16,8 +16,8 @@ cFreeCamera::~cFreeCamera() {
 
 void cFreeCamera::vf10(MtPropertyList* list) {
     cCameraBase::vf10(list);
-    list->FUN_002234b8(MtProperty("mCtrlSpeed", &mCtrlSpeed, this));
-    list->FUN_002234b8(MtProperty("mRotateSpeed", &mRotateSpeed, this));
+    list->FUN_002234b8(MtProperty(this, "mCtrlSpeed", &mCtrlSpeed));
+    list->FUN_002234b8(MtProperty(this, "mRotateSpeed", &mRotateSpeed));
 }
 
 void cFreeCamera::vf18() {

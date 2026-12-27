@@ -28,6 +28,10 @@
       "--fpmode=fast"
     ]
   },
+  "elsewhere": [
+    "_ZN10MtPropertyC1EP8MtObjectPKcNS_4TypeEt",
+    "_ZN10MtPropertyC1EP8MtObjectPKcPftj"
+  ],
   "libraries": {
     "game": {
       "dir": "src/game",

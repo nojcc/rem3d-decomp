@@ -57,38 +57,38 @@ void rEventCollision::CollisionList::FUN_0045e1e0(const MtVector3& point, u32 in
 
 void rEventCollision::vf10(MtPropertyList* list) {
     cResource::vf10(list);
-    list->FUN_002234b8(MtProperty("magic", &magic, this, MtProperty::ATTR_READ_ONLY));
-    list->FUN_002234b8(MtProperty("count", &count, this, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "magic", &magic, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "count", &count, MtProperty::ATTR_READ_ONLY));
     list->FUN_002234b8(
-        MtProperty("Mode", MtProperty::TYPE_U32, this, &rEventCollision::FUN_006eed90, &rEventCollision::FUN_0045eba0));
-    list->FUN_002234b8(MtProperty("CollisionData", MtProperty::TYPE_CLASS_REF, this, &rEventCollision::FUN_0045e53c,
-                                  &rEventCollision::FUN_0045e554, &rEventCollision::FUN_0045e588,
+        MtProperty(this, "Mode", MtProperty::TYPE_U32, &rEventCollision::FUN_006eed90, &rEventCollision::FUN_0045eba0));
+    list->FUN_002234b8(MtProperty(this, "CollisionData", MtProperty::TYPE_CLASS_REF, &rEventCollision::FUN_0045e53c,
+                                  &rEventCollision::FUN_0045e554, 0, &rEventCollision::FUN_0045e588,
                                   &rEventCollision::FUN_0045e590));
 }
 
 void rEventCollision::CollisionList::vf10(MtPropertyList* list) {
     list->FUN_002234b8(
-        MtProperty("Shape", MtProperty::TYPE_U32, this, &CollisionList::FUN_006eec34, &CollisionList::FUN_0045db20));
-    list->FUN_002234b8(MtProperty("ShapeType", MtProperty::TYPE_U32, this, &CollisionList::FUN_006eec34,
+        MtProperty(this, "Shape", MtProperty::TYPE_U32, &CollisionList::FUN_006eec34, &CollisionList::FUN_0045db20));
+    list->FUN_002234b8(MtProperty(this, "ShapeType", MtProperty::TYPE_U32, &CollisionList::FUN_006eec34,
                                   &CollisionList::FUN_0045db20, MtProperty::ATTR_READ_ONLY));
-    list->FUN_002234b8(MtProperty("mJointNo", &mJointNo, this));
-    list->FUN_002234b8(MtProperty("mWorldPos", &mWorldPos, this));
-    list->FUN_002234b8(MtProperty("mAngle", &mAngle, this));
-    list->FUN_002234b8(MtProperty("Point", MtProperty::TYPE_VECTOR3, this, &CollisionList::FUN_006eec88,
-                                  &CollisionList::FUN_0045e1e0, &CollisionList::FUN_0045e1cc,
+    list->FUN_002234b8(MtProperty(this, "mJointNo", &mJointNo));
+    list->FUN_002234b8(MtProperty(this, "mWorldPos", &mWorldPos));
+    list->FUN_002234b8(MtProperty(this, "mAngle", &mAngle));
+    list->FUN_002234b8(MtProperty(this, "Point", MtProperty::TYPE_VECTOR3, &CollisionList::FUN_006eec88,
+                                  &CollisionList::FUN_0045e1e0, 0, &CollisionList::FUN_0045e1cc,
                                   &CollisionList::FUN_0045e1d4));
-    list->FUN_002234b8(MtProperty("mRadius", &mRadius, this));
-    list->FUN_002234b8(MtProperty("mWidth", &mWidth, this));
-    list->FUN_002234b8(MtProperty("mHeight", &mHeight, this));
-    list->FUN_002234b8(MtProperty("mDepth", &mDepth, this));
-    list->FUN_002234b8(MtProperty("mSequenceUse", &mSequenceUse, this));
-    list->FUN_002234b8(MtProperty("mSequenceNo", &mSequenceNo, this));
-    list->FUN_002234b8(MtProperty("mIsHitDeg", &mIsHitDeg, this));
-    list->FUN_002234b8(MtProperty("mHitDegType", &mHitDegType, this));
-    list->FUN_002234b8(MtProperty("mHitDegStart", &mHitDegStart, this));
-    list->FUN_002234b8(MtProperty("mHitDegEnd", &mHitDegEnd, this));
-    list->FUN_002234b8(MtProperty("mHitAbleChara", &mHitAbleChara, this));
-    list->FUN_002234b8(MtProperty("mHitCondition", &mHitCondition, this));
+    list->FUN_002234b8(MtProperty(this, "mRadius", &mRadius));
+    list->FUN_002234b8(MtProperty(this, "mWidth", &mWidth));
+    list->FUN_002234b8(MtProperty(this, "mHeight", &mHeight));
+    list->FUN_002234b8(MtProperty(this, "mDepth", &mDepth));
+    list->FUN_002234b8(MtProperty(this, "mSequenceUse", &mSequenceUse));
+    list->FUN_002234b8(MtProperty(this, "mSequenceNo", &mSequenceNo));
+    list->FUN_002234b8(MtProperty(this, "mIsHitDeg", &mIsHitDeg));
+    list->FUN_002234b8(MtProperty(this, "mHitDegType", &mHitDegType));
+    list->FUN_002234b8(MtProperty(this, "mHitDegStart", &mHitDegStart));
+    list->FUN_002234b8(MtProperty(this, "mHitDegEnd", &mHitDegEnd));
+    list->FUN_002234b8(MtProperty(this, "mHitAbleChara", &mHitAbleChara));
+    list->FUN_002234b8(MtProperty(this, "mHitCondition", &mHitCondition));
 }
 
 } // namespace app

@@ -11,19 +11,19 @@ void cEventCollision::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mpResource", "resource", &mpResource, 0, 0));
     if (mpResource->mMode == 1) {
         list->FUN_002234b8(
-            MtProperty("set resource parent", static_cast<MtProperty::Func>(&cEventCollision::FUN_0045b744), this, 10));
+            MtProperty(this, "set resource parent", static_cast<MtProperty::Func>(&cEventCollision::FUN_0045b744), 10));
     }
-    list->FUN_002234b8(MtProperty("mIsActive", &mIsActive, this, MtProperty::ATTR_READ_ONLY));
-    list->FUN_002234b8(MtProperty("HitResultGroup", MtProperty::TYPE_GROUP, this, 4));
-    list->FUN_002234b8(MtProperty("HitResult", MtProperty::TYPE_BOOL, this, &cEventCollision::FUN_006eeb1c,
-                                  &cEventCollision::FUN_0045b8f4, &cEventCollision::FUN_006eeaa8,
-                                  &cEventCollision::FUN_0045b788, MtProperty::ATTR_READ_ONLY));
-    list->FUN_002234b8(MtProperty("", MtProperty::TYPE_GROUP_END, this));
-    list->FUN_002234b8(MtProperty("CollisionActiveGroup", MtProperty::TYPE_GROUP, this, 4));
-    list->FUN_002234b8(MtProperty("CollisionActive", MtProperty::TYPE_BOOL, this, &cEventCollision::FUN_006eeab8,
-                                  &cEventCollision::FUN_0045b8f4, &cEventCollision::FUN_006eeaa8,
-                                  &cEventCollision::FUN_0045b788, MtProperty::ATTR_READ_ONLY));
-    list->FUN_002234b8(MtProperty("", MtProperty::TYPE_GROUP_END, this));
+    list->FUN_002234b8(MtProperty(this, "mIsActive", &mIsActive, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "HitResultGroup", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "HitResult", MtProperty::TYPE_BOOL, &cEventCollision::FUN_006eeb1c,
+                                  &cEventCollision::FUN_0045b8f4, MtProperty::ATTR_READ_ONLY,
+                                  &cEventCollision::FUN_006eeaa8, &cEventCollision::FUN_0045b788));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+    list->FUN_002234b8(MtProperty(this, "CollisionActiveGroup", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "CollisionActive", MtProperty::TYPE_BOOL, &cEventCollision::FUN_006eeab8,
+                                  &cEventCollision::FUN_0045b8f4, MtProperty::ATTR_READ_ONLY,
+                                  &cEventCollision::FUN_006eeaa8, &cEventCollision::FUN_0045b788));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }
 #endif
 

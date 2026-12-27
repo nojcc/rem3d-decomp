@@ -49,20 +49,20 @@ void cCameraBase::vf3C(s32 cameraNo) {
 #ifdef NON_MATCHING
 // 005b570c. Only difference: the original has four more bytes of constant data before the pointers to members.
 void cCameraBase::vf10(MtPropertyList* list) {
-    list->FUN_002234b8(MtProperty("mCameraID", &mCameraID, this, MtProperty::ATTR_READ_ONLY));
-    list->FUN_002234b8(MtProperty("mFov", &mFov, this));
-    list->FUN_002234b8(MtProperty("mCameraPos", &mCameraPos, this));
-    list->FUN_002234b8(MtProperty("mCameraUp", &mCameraUp, this));
-    list->FUN_002234b8(MtProperty("mTargetPos", &mTargetPos, this));
+    list->FUN_002234b8(MtProperty(this, "mCameraID", &mCameraID, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "mFov", &mFov));
+    list->FUN_002234b8(MtProperty(this, "mCameraPos", &mCameraPos));
+    list->FUN_002234b8(MtProperty(this, "mCameraUp", &mCameraUp));
+    list->FUN_002234b8(MtProperty(this, "mTargetPos", &mTargetPos));
     list->FUN_002234b8(
-        MtProperty("mCameraNo", MtProperty::TYPE_S32, this, &cCameraBase::FUN_00711f24, &cCameraBase::FUN_005b5bc0));
-    list->FUN_002234b8(MtProperty("mNearPlane", &mNearPlane, this));
-    list->FUN_002234b8(MtProperty("mFarPlane", &mFarPlane, this));
-    list->FUN_002234b8(MtProperty("Depth", MtProperty::TYPE_GROUP, this, MtProperty::ATTR_GROUP | 4));
-    list->FUN_002234b8(MtProperty("mDepthRange", &mDepthRange, this));
-    list->FUN_002234b8(MtProperty("mDepthLevel", &mDepthLevel, this));
-    list->FUN_002234b8(MtProperty("mDepthBias", &mDepthBias, this));
-    list->FUN_002234b8(MtProperty("", MtProperty::TYPE_GROUP_END, this, MtProperty::ATTR_GROUP));
+        MtProperty(this, "mCameraNo", MtProperty::TYPE_S32, &cCameraBase::FUN_00711f24, &cCameraBase::FUN_005b5bc0));
+    list->FUN_002234b8(MtProperty(this, "mNearPlane", &mNearPlane));
+    list->FUN_002234b8(MtProperty(this, "mFarPlane", &mFarPlane));
+    list->FUN_002234b8(MtProperty(this, "Depth", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | 4));
+    list->FUN_002234b8(MtProperty(this, "mDepthRange", &mDepthRange));
+    list->FUN_002234b8(MtProperty(this, "mDepthLevel", &mDepthLevel));
+    list->FUN_002234b8(MtProperty(this, "mDepthBias", &mDepthBias));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, MtProperty::ATTR_GROUP));
 }
 #endif
 

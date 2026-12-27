@@ -134,42 +134,42 @@ void rCollisionAdjust::CollisionList::FUN_0045f384(u32 num) {
 
 void rCollisionAdjust::vf10(MtPropertyList* list) {
     cResource::vf10(list);
-    list->FUN_002234b8(MtProperty("magic", &magic, this, MtProperty::ATTR_READ_ONLY));
-    list->FUN_002234b8(MtProperty("count", &count, this, MtProperty::ATTR_READ_ONLY));
-    list->FUN_002234b8(MtProperty("Mode", MtProperty::TYPE_U32, this, &rCollisionAdjust::FUN_006eef30,
+    list->FUN_002234b8(MtProperty(this, "magic", &magic, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "count", &count, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "Mode", MtProperty::TYPE_U32, &rCollisionAdjust::FUN_006eef30,
                                   &rCollisionAdjust::FUN_0045fdfc));
-    list->FUN_002234b8(MtProperty("CollisionData", MtProperty::TYPE_CLASS_REF, this, &rCollisionAdjust::FUN_0045f6c4,
-                                  &rCollisionAdjust::FUN_0045f6dc, &rCollisionAdjust::FUN_0045f710,
+    list->FUN_002234b8(MtProperty(this, "CollisionData", MtProperty::TYPE_CLASS_REF, &rCollisionAdjust::FUN_0045f6c4,
+                                  &rCollisionAdjust::FUN_0045f6dc, 0, &rCollisionAdjust::FUN_0045f710,
                                   &rCollisionAdjust::FUN_0045f718));
 }
 
 void rCollisionAdjust::CollisionList::vf10(MtPropertyList* list) {
     list->FUN_002234b8(
-        MtProperty("Shape", MtProperty::TYPE_U32, this, &CollisionList::FUN_0045ed10, &CollisionList::FUN_0045ed20));
+        MtProperty(this, "Shape", MtProperty::TYPE_U32, &CollisionList::FUN_0045ed10, &CollisionList::FUN_0045ed20));
     list->FUN_002234b8(
-        MtProperty("JointNo", MtProperty::TYPE_S32, this, &CollisionList::FUN_006eed98, &CollisionList::FUN_0045ecf8));
-    list->FUN_002234b8(MtProperty("Point", MtProperty::TYPE_VECTOR3, this, &CollisionList::FUN_006eee1c,
-                                  &CollisionList::FUN_0045f390, &CollisionList::FUN_0045f344,
+        MtProperty(this, "JointNo", MtProperty::TYPE_S32, &CollisionList::FUN_006eed98, &CollisionList::FUN_0045ecf8));
+    list->FUN_002234b8(MtProperty(this, "Point", MtProperty::TYPE_VECTOR3, &CollisionList::FUN_006eee1c,
+                                  &CollisionList::FUN_0045f390, 0, &CollisionList::FUN_0045f344,
                                   &CollisionList::FUN_0045f34c));
     list->FUN_002234b8(
-        MtProperty("Radius", MtProperty::TYPE_F32, this, &CollisionList::FUN_006eee4c, &CollisionList::FUN_0045f3c0));
+        MtProperty(this, "Radius", MtProperty::TYPE_F32, &CollisionList::FUN_006eee4c, &CollisionList::FUN_0045f3c0));
     list->FUN_002234b8(
-        MtProperty("Width", MtProperty::TYPE_F32, this, &CollisionList::FUN_006eeda8, &CollisionList::FUN_0045ed08));
+        MtProperty(this, "Width", MtProperty::TYPE_F32, &CollisionList::FUN_006eeda8, &CollisionList::FUN_0045ed08));
     list->FUN_002234b8(
-        MtProperty("Height", MtProperty::TYPE_F32, this, &CollisionList::FUN_006eedb0, &CollisionList::FUN_0045ed18));
+        MtProperty(this, "Height", MtProperty::TYPE_F32, &CollisionList::FUN_006eedb0, &CollisionList::FUN_0045ed18));
     list->FUN_002234b8(
-        MtProperty("Depth", MtProperty::TYPE_F32, this, &CollisionList::FUN_006eeda0, &CollisionList::FUN_0045ed00));
-    list->FUN_002234b8(MtProperty("DamageAttr", &mDamageAttr, this));
-    list->FUN_002234b8(MtProperty("SequenceUse", &mSequenceUse, this));
-    list->FUN_002234b8(MtProperty("SequenceNo", &mSequenceNo, this));
+        MtProperty(this, "Depth", MtProperty::TYPE_F32, &CollisionList::FUN_006eeda0, &CollisionList::FUN_0045ed00));
+    list->FUN_002234b8(MtProperty(this, "DamageAttr", &mDamageAttr));
+    list->FUN_002234b8(MtProperty(this, "SequenceUse", &mSequenceUse));
+    list->FUN_002234b8(MtProperty(this, "SequenceNo", &mSequenceNo));
     list->FUN_002234b8(
-        MtProperty("ObjType", MtProperty::TYPE_U32, this, &CollisionList::FUN_006eedb8, &CollisionList::FUN_0045ed28));
-    list->FUN_002234b8(MtProperty("EyeHit", &mEyeHit, this));
-    list->FUN_002234b8(MtProperty("UserParamS32", MtProperty::TYPE_S32, this, &CollisionList::FUN_0045f360,
-                                  &CollisionList::FUN_0045f378, &CollisionList::FUN_006eedc8,
+        MtProperty(this, "ObjType", MtProperty::TYPE_U32, &CollisionList::FUN_006eedb8, &CollisionList::FUN_0045ed28));
+    list->FUN_002234b8(MtProperty(this, "EyeHit", &mEyeHit));
+    list->FUN_002234b8(MtProperty(this, "UserParamS32", MtProperty::TYPE_S32, &CollisionList::FUN_0045f360,
+                                  &CollisionList::FUN_0045f378, 0, &CollisionList::FUN_006eedc8,
                                   &CollisionList::FUN_0045f388));
-    list->FUN_002234b8(MtProperty("UserParamF32", MtProperty::TYPE_F32, this, &CollisionList::FUN_0045f354,
-                                  &CollisionList::FUN_0045f36c, &CollisionList::FUN_006eedc0,
+    list->FUN_002234b8(MtProperty(this, "UserParamF32", MtProperty::TYPE_F32, &CollisionList::FUN_0045f354,
+                                  &CollisionList::FUN_0045f36c, 0, &CollisionList::FUN_006eedc0,
                                   &CollisionList::FUN_0045f384));
 }
 

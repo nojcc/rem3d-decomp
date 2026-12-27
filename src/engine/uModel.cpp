@@ -10,28 +10,28 @@ uModel::Joint::Joint() {
 }
 
 void uModel::Joint::vf10(MtPropertyList* list) {
-    list->FUN_002234b8(MtProperty("State", MtProperty::TYPE_GROUP, this, 4));
+    list->FUN_002234b8(MtProperty(this, "State", MtProperty::TYPE_GROUP, 4));
     list->FUN_002234b8(
-        MtProperty("mAttr", MtProperty::TYPE_U32, this, &Joint::getAttr, &Joint::setAttr, MtProperty::ATTR_GROUP));
-    list->FUN_002234b8(MtProperty("mParent", MtProperty::TYPE_U32, this, &Joint::FUN_00719d9c, &Joint::FUN_00643948,
+        MtProperty(this, "mAttr", MtProperty::TYPE_U32, &Joint::getAttr, &Joint::setAttr, MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "mParent", MtProperty::TYPE_U32, &Joint::FUN_00719d9c, &Joint::FUN_00643948,
                                   MtProperty::ATTR_GROUP));
-    list->FUN_002234b8(MtProperty("mSymmetry", MtProperty::TYPE_U32, this, &Joint::getSymmetry, &Joint::setSymmetry,
+    list->FUN_002234b8(MtProperty(this, "mSymmetry", MtProperty::TYPE_U32, &Joint::getSymmetry, &Joint::setSymmetry,
                                   MtProperty::ATTR_GROUP));
     list->FUN_002234b8(
-        MtProperty("mType", MtProperty::TYPE_U32, this, &Joint::getType, &Joint::setType, MtProperty::ATTR_GROUP));
-    list->FUN_002234b8(MtProperty("mNo", MtProperty::TYPE_U32, this, &Joint::getNo, &Joint::setNo,
+        MtProperty(this, "mType", MtProperty::TYPE_U32, &Joint::getType, &Joint::setType, MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "mNo", MtProperty::TYPE_U32, &Joint::getNo, &Joint::setNo,
                                   MtProperty::ATTR_GROUP | MtProperty::ATTR_READ_ONLY));
-    list->FUN_002234b8(MtProperty("mChildNum", MtProperty::TYPE_U32,
-                                  MtProperty::ATTR_GROUP | MtProperty::ATTR_READ_ONLY, this, &Joint::getChildNum));
-    list->FUN_002234b8(MtProperty("mLength", &mLength, this, MtProperty::ATTR_GROUP));
-    list->FUN_002234b8(MtProperty("mOffset", &mOffset, this, MtProperty::ATTR_GROUP));
-    list->FUN_002234b8(MtProperty("Constraint", MtProperty::TYPE_GROUP, this, 4));
-    list->FUN_002234b8(MtProperty("mpConstraint", &mpConstraint, this));
-    list->FUN_002234b8(MtProperty("Coord", MtProperty::TYPE_GROUP, this, 4));
-    list->FUN_002234b8(MtProperty("mQuat", &mQuat, this));
-    list->FUN_002234b8(MtProperty("mScale", &mScale, this));
-    list->FUN_002234b8(MtProperty("mTrans", &mTrans, this));
-    list->FUN_002234b8(MtProperty("mDepth", &mDepth, this));
+    list->FUN_002234b8(MtProperty(this, "mChildNum", MtProperty::TYPE_U32, &Joint::getChildNum,
+                                  MtProperty::ATTR_GROUP | MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "mLength", &mLength, MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "mOffset", &mOffset, MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "Constraint", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "mpConstraint", reinterpret_cast<MtObject**>(&mpConstraint)));
+    list->FUN_002234b8(MtProperty(this, "Coord", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "mQuat", &mQuat));
+    list->FUN_002234b8(MtProperty(this, "mScale", &mScale));
+    list->FUN_002234b8(MtProperty(this, "mTrans", &mTrans));
+    list->FUN_002234b8(MtProperty(this, "mDepth", &mDepth));
 }
 
 uModel::Joint* uModel::Joint::FUN_00643918() {

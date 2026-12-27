@@ -6,8 +6,6 @@
 #include "engine/MtQuaternion.h"
 #include "engine/MtVector.h"
 
-class MtArray;
-
 // One property of an object: either a member at mpData, or functions that read and write the value.
 class MtProperty {
   public:
@@ -20,6 +18,7 @@ class MtProperty {
         TYPE_U16 = 0x05,
         TYPE_U32 = 0x06,
         TYPE_S32 = 0x0a,
+        TYPE_S64 = 0x0b,
         TYPE_F32 = 0x0c,
         TYPE_STRING = 0x0e,
         TYPE_COLOR = 0x0f,
@@ -42,81 +41,86 @@ class MtProperty {
     };
     typedef void (MtObject::*Func)();
 
-    MtProperty(const char* name, MtArray* data, MtObject* owner, u16 attr = 0)
-        : mName(name), mType(TYPE_CLASS), mAttr(attr), mpOwner(owner), mpData(data), mCount(0), mSet(0), mSetCount(0),
-          mIndex(0), mpNext(0), mpPrev(0) {
-    }
-    MtProperty(const char* name, void* data, MtObject* owner, u16 attr = 0)
-        : mName(name), mType(TYPE_CLASS_REF), mAttr(attr), mpOwner(owner), mpData(data), mCount(0), mSet(0),
+    // Every constructor takes the object first. A member's constructor also takes the length of an array, else 0.
+    // Keep those of the members in the order of their types: their constants are laid out in it.
+    MtProperty(MtObject* owner, const char* name, MtObject& data, u16 attr = 0, u32 count = 0)
+        : mName(name), mType(TYPE_CLASS), mAttr(attr), mpOwner(owner), mpData(&data), mCount(count), mSet(0),
           mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
     }
-    MtProperty(const char* name, bool* data, MtObject* owner, u16 attr = 0)
-        : mName(name), mType(TYPE_BOOL), mAttr(attr), mpOwner(owner), mpData(data), mCount(0), mSet(0), mSetCount(0),
+    MtProperty(MtObject* owner, const char* name, MtObject** data, u16 attr = 0, u32 count = 0)
+        : mName(name), mType(TYPE_CLASS_REF), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
+          mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
+    }
+    MtProperty(MtObject* owner, const char* name, bool* data, u16 attr = 0, u32 count = 0)
+        : mName(name), mType(TYPE_BOOL), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
+          mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
+    }
+    MtProperty(MtObject* owner, const char* name, u8* data, u16 attr = 0, u32 count = 0)
+        : mName(name), mType(TYPE_U8), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0), mSetCount(0),
           mIndex(0), mpNext(0), mpPrev(0) {
     }
-    MtProperty(const char* name, u16* data, MtObject* owner, u16 attr = 0)
-        : mName(name), mType(TYPE_U16), mAttr(attr), mpOwner(owner), mpData(data), mCount(0), mSet(0), mSetCount(0),
+    MtProperty(MtObject* owner, const char* name, u16* data, u16 attr = 0, u32 count = 0)
+        : mName(name), mType(TYPE_U16), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0), mSetCount(0),
           mIndex(0), mpNext(0), mpPrev(0) {
     }
-    // count: the length of an array, else 0.
-    MtProperty(const char* name, u32* data, MtObject* owner, u16 attr = 0, u32 count = 0)
+    MtProperty(MtObject* owner, const char* name, u32* data, u16 attr = 0, u32 count = 0)
         : mName(name), mType(TYPE_U32), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0), mSetCount(0),
           mIndex(0), mpNext(0), mpPrev(0) {
     }
-    MtProperty(const char* name, s32* data, MtObject* owner, u16 attr = 0)
-        : mName(name), mType(TYPE_S32), mAttr(attr), mpOwner(owner), mpData(data), mCount(0), mSet(0), mSetCount(0),
+    MtProperty(MtObject* owner, const char* name, s32* data, u16 attr = 0, u32 count = 0)
+        : mName(name), mType(TYPE_S32), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0), mSetCount(0),
           mIndex(0), mpNext(0), mpPrev(0) {
     }
-    MtProperty(const char* name, f32* data, MtObject* owner, u16 attr = 0)
-        : mName(name), mType(TYPE_F32), mAttr(attr), mpOwner(owner), mpData(data), mCount(0), mSet(0), mSetCount(0),
+    MtProperty(MtObject* owner, const char* name, s64* data, u16 attr = 0, u32 count = 0)
+        : mName(name), mType(TYPE_S64), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0), mSetCount(0),
           mIndex(0), mpNext(0), mpPrev(0) {
     }
-    MtProperty(const char* name, MtVector3* data, MtObject* owner, u16 attr = 0)
-        : mName(name), mType(TYPE_VECTOR3), mAttr(attr), mpOwner(owner), mpData(data), mCount(0), mSet(0), mSetCount(0),
+    MtProperty(MtObject* owner, const char* name, f32* data, u16 attr = 0, u32 count = 0)
+        : mName(name), mType(TYPE_F32), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0), mSetCount(0),
           mIndex(0), mpNext(0), mpPrev(0) {
     }
-    MtProperty(const char* name, MtQuaternion* data, MtObject* owner, u16 attr = 0)
-        : mName(name), mType(TYPE_QUATERNION), mAttr(attr), mpOwner(owner), mpData(data), mCount(0), mSet(0),
+    MtProperty(MtObject* owner, const char* name, MtVector3* data, u16 attr = 0, u32 count = 0)
+        : mName(name), mType(TYPE_VECTOR3), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
+          mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
+    }
+    MtProperty(MtObject* owner, const char* name, MtQuaternion* data, u16 attr = 0, u32 count = 0)
+        : mName(name), mType(TYPE_QUATERNION), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
           mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
     }
     // An event: a function to call, with no value.
-    MtProperty(const char* name, Func func, MtObject* owner, u16 attr)
+    MtProperty(MtObject* owner, const char* name, Func func, u16 attr = 0)
         : mName(name), mType(TYPE_EVENT), mAttr(attr), mpOwner(owner), mGet(func), mCount(0), mSet(0), mSetCount(0),
           mIndex(0), mpNext(0), mpPrev(0) {
     }
-    MtProperty(const char* name, MtEaseCurve* data, MtObject* owner, u16 attr = 0)
-        : mName(name), mType(TYPE_EASE_CURVE), mAttr(attr), mpOwner(owner), mpData(data), mCount(0), mSet(0),
+    MtProperty(MtObject* owner, const char* name, MtEaseCurve* data, u16 attr = 0, u32 count = 0)
+        : mName(name), mType(TYPE_EASE_CURVE), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
           mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
     }
     // The start or end of a group.
-    MtProperty(const char* name, Type type, MtObject* owner, u16 attr = 0)
+    MtProperty(MtObject* owner, const char* name, Type type, u16 attr = 0)
         : mName(name), mType(type), mAttr(attr | ATTR_GROUP), mpOwner(owner), mpData(0), mSet(0), mSetCount(0),
           mIndex(0), mpNext(0), mpPrev(0) {
     }
-    // The start or end of a group, a float and an integer, naming the owner first. These are not inline.
-    MtProperty(MtObject* owner, const char* name, Type type, u16 attr = 0);
-    MtProperty(MtObject* owner, const char* name, f32* data, u16 attr = 0, u32 count = 0);
-    MtProperty(MtObject* owner, const char* name, s32* data, u16 attr = 0, u32 count = 0);
     // A resource of the named class. Not inline.
     MtProperty(MtObject* owner, const char* name, const char* typeName, void* data, u16 attr, u32 count);
-    // A value behind a getter and a setter.
-    template <class Get, class Set>
-    MtProperty(const char* name, Type type, MtObject* owner, Get get, Set set, u16 attr = 0, Func getCount = 0,
-               Func setCount = 0)
-        : mName(name), mType(type), mAttr(attr | ATTR_ACCESSOR), mpOwner(owner), mGet(reinterpret_cast<Func>(get)),
-          mGetCount(getCount), mSet(reinterpret_cast<Func>(set)), mSetCount(setCount), mIndex(0), mpNext(0), mpPrev(0) {
-    }
     // A value behind a getter alone.
-    template <class Get>
-    MtProperty(const char* name, Type type, u16 attr, MtObject* owner, Get get, Func set = 0, Func getCount = 0,
-               Func setCount = 0)
+    template <class R, class C>
+    MtProperty(MtObject* owner, const char* name, Type type, R (C::*get)() const, u16 attr = 0, Func set = 0,
+               Func getCount = 0, Func setCount = 0)
         : mName(name), mType(type), mAttr(attr | ATTR_ACCESSOR), mpOwner(owner), mGet(reinterpret_cast<Func>(get)),
           mGetCount(getCount), mSet(set), mSetCount(setCount), mIndex(0), mpNext(0), mpPrev(0) {
     }
+    // A value behind a getter and a setter.
+    template <class Get, class C, class V>
+    MtProperty(MtObject* owner, const char* name, Type type, Get get, void (C::*set)(V), u16 attr = 0,
+               Func getCount = 0, Func setCount = 0)
+        : mName(name), mType(type), mAttr(attr | ATTR_ACCESSOR), mpOwner(owner), mGet(reinterpret_cast<Func>(get)),
+          mGetCount(getCount), mSet(reinterpret_cast<Func>(set)), mSetCount(setCount), mIndex(0), mpNext(0), mpPrev(0) {
+    }
     // An array behind accessors that take an index, and two for its length.
     template <class Get, class Set, class GetCount, class SetCount>
-    MtProperty(const char* name, Type type, MtObject* owner, Get get, Set set, GetCount getCount, SetCount setCount,
-               u16 attr = 0)
+    MtProperty(MtObject* owner, const char* name, Type type, Get get, Set set, u16 attr, GetCount getCount,
+               SetCount setCount)
         : mName(name), mType(type), mAttr(attr | ATTR_ACCESSOR | ATTR_ARRAY), mpOwner(owner),
           mGet(reinterpret_cast<Func>(get)), mGetCount(reinterpret_cast<Func>(getCount)),
           mSet(reinterpret_cast<Func>(set)), mSetCount(reinterpret_cast<Func>(setCount)), mIndex(0), mpNext(0),
