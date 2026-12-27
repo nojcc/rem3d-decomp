@@ -79,6 +79,15 @@ address,name,unit
 0018491c,_ZN10uBaseModel7getNameEv,src/engine/uBaseModel
 001856b8,_ZN10uBaseModelD0Ev,src/engine/uBaseModel
 0018578c,_ZN10uBaseModelD1Ev,src/engine/uBaseModel
+00185844,_ZN10uCnsMatrix4vf64Ev,src/engine/uCnsMatrix
+0018584c,_ZN10uCnsMatrix4vf60EP9cResource,src/engine/uCnsMatrix
+00185a08,_ZN10uCnsMatrix4vf10EP14MtPropertyList,src/engine/uCnsMatrix
+00185bfc,_ZN10uCnsMatrix4vf2CEPv,src/engine/uCnsMatrix
+00185c00,_ZN10uCnsMatrix5MyDTID1Ev,src/engine/uCnsMatrix
+001869f4,_ZN10uCnsMatrix12FUN_001869f4Ev,src/engine/uCnsMatrix
+001869fc,_ZN10uCnsMatrix12FUN_001869fcEj,src/engine/uCnsMatrix
+00186a48,_ZN10uCnsMatrixC1Ev,src/engine/uCnsMatrix
+00186b2c,_ZN10uCnsMatrixD0Ev,src/engine/uCnsMatrix
 0018cd68,_ZN11MtAllocator12FUN_0018cd68Ev,src/engine/MtAllocator
 0018cd70,_ZN11MtAllocator12FUN_0018cd70Ev,src/engine/MtAllocator
 0018cd80,_ZN11MtAllocator12FUN_0018cd80Ev,src/engine/MtAllocator
@@ -161,10 +170,12 @@ address,name,unit
 001d42d8,_ZN11uConstraint11cConstraint5MyDTID1Ev,src/engine/uConstraint
 001d42dc,_ZN11uConstraint11cConstraint4vf18EPN6uModel5JointEPS1_,src/engine/uConstraint
 001d431c,_ZN11uConstraint11cConstraintD0Ev,src/engine/uConstraint
+001d4400,_ZN10uCnsMatrix4vf58Ev,src/engine/uCnsMatrix
 001d442c,_ZN11uConstraint12FUN_001d442cEP6uModelj,src/engine/uConstraint
 001d4498,_ZN11uConstraint12FUN_001d4498EPN6uModel5JointE,src/engine/uConstraint
 001d45d8,_ZN11uConstraint4vf10EP14MtPropertyList,src/engine/uConstraint
 001d4b84,_ZN11uConstraint4vf70EP6uModel,src/engine/uConstraint
+001d4bb0,_ZN10uCnsMatrix4vf5CEv,src/engine/uCnsMatrix
 001d4bb4,_ZN11uConstraint12FUN_001d4bb4Ev,src/engine/uConstraint
 001d4c44,_ZN11uConstraint4vf4CEj,src/engine/uConstraint
 001d5b84,_ZN11uConstraint4vf48Ev,src/engine/uConstraint
@@ -1637,6 +1648,8 @@ address,name,unit
 006bc7c0,_ZNK10uBaseModel12FUN_006bc7c0Ev,src/engine/uBaseModel
 006bc7d0,_ZNK10uBaseModel5MyDTI11newInstanceEv,src/engine/uBaseModel
 006bc81c,_ZNK10uBaseModel12FUN_006bc81cEv,src/engine/uBaseModel
+006bc824,_ZNK10uCnsMatrix5MyDTI11newInstanceEv,src/engine/uCnsMatrix
+006bc864,_ZNK10uCnsMatrix6getDTIEv,src/engine/uCnsMatrix
 006bcdb8,_ZNK11MtAllocator5MyDTI11newInstanceEv,src/engine/MtAllocator
 006bcdc0,_ZNK11MtAllocator6getDTIEv,src/engine/MtAllocator
 006bd390,_ZNK11MtNetObject6getDTIEv,src/engine/MtNetObject
@@ -2366,6 +2379,7 @@ address,name,unit
 00747600,__sti___14_cSkillPack_cpp,src/game/cSkillPack
 00747f3c,__sti___14_rCnsMatrix_cpp,src/engine/rCnsMatrix
 00748368,__sti___14_rGrassWind_cpp,src/engine/rGrassWind
+007498e0,__sti___14_uCnsMatrix_cpp,src/engine/uCnsMatrix
 0074a818,__sti___15_MtAllocator_cpp,src/engine/MtAllocator
 0074b600,__sti___15_cBlendState_cpp,src/engine/cBlendState
 0074b66c,__sti___15_cCameraBase_cpp,src/game/cCameraBase

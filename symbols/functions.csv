@@ -118,6 +118,15 @@ vaddr,name,mangled
 00185404,uBaseModel::uBaseModel,_ZN10uBaseModelC1Ev
 001856b8,uBaseModel::~uBaseModel,_ZN10uBaseModelD0Ev
 0018578c,uBaseModel::~uBaseModel,_ZN10uBaseModelD1Ev
+00185844,uCnsMatrix::vf64,_ZN10uCnsMatrix4vf64Ev
+0018584c,uCnsMatrix::vf60,_ZN10uCnsMatrix4vf60EP9cResource
+00185a08,uCnsMatrix::vf10,_ZN10uCnsMatrix4vf10EP14MtPropertyList
+00185bfc,uCnsMatrix::vf2C,_ZN10uCnsMatrix4vf2CEPv
+00185c00,uCnsMatrix::MyDTI::~MyDTI,_ZN10uCnsMatrix5MyDTID1Ev
+001869f4,uCnsMatrix::FUN_001869f4,_ZN10uCnsMatrix12FUN_001869f4Ev
+001869fc,uCnsMatrix::FUN_001869fc,_ZN10uCnsMatrix12FUN_001869fcEj
+00186a48,uCnsMatrix::uCnsMatrix,_ZN10uCnsMatrixC1Ev
+00186b2c,uCnsMatrix::~uCnsMatrix,_ZN10uCnsMatrixD0Ev
 00189d38,Unk00189d38::Unk00189d38,_ZN11Unk00189d38C1Ev
 00189f88,uGrassWind::uGrassWind,_ZN10uGrassWindC1Ejfff
 0018cd68,MtAllocator::FUN_0018cd68,_ZN11MtAllocator12FUN_0018cd68Ev
@@ -214,10 +223,12 @@ vaddr,name,mangled
 001d42dc,uConstraint::cConstraint::vf18,_ZN11uConstraint11cConstraint4vf18EPN6uModel5JointEPS1_
 001d431c,uConstraint::cConstraint::~cConstraint,_ZN11uConstraint11cConstraintD0Ev
 001d4344,uConstraint::vf60,_ZN11uConstraint4vf60EP9cResource
+001d4400,uCnsMatrix::vf58,_ZN10uCnsMatrix4vf58Ev
 001d442c,uConstraint::FUN_001d442c,_ZN11uConstraint12FUN_001d442cEP6uModelj
 001d4498,uConstraint::FUN_001d4498,_ZN11uConstraint12FUN_001d4498EPN6uModel5JointE
 001d45d8,uConstraint::vf10,_ZN11uConstraint4vf10EP14MtPropertyList
 001d4b84,uConstraint::vf70,_ZN11uConstraint4vf70EP6uModel
+001d4bb0,uCnsMatrix::vf5C,_ZN10uCnsMatrix4vf5CEv
 001d4bb4,uConstraint::FUN_001d4bb4,_ZN11uConstraint12FUN_001d4bb4Ev
 001d4c44,uConstraint::vf4C,_ZN11uConstraint4vf4CEj
 001d5b84,uConstraint::vf48,_ZN11uConstraint4vf48Ev
@@ -1972,6 +1983,8 @@ vaddr,name,mangled
 006bc7c0,uBaseModel::FUN_006bc7c0,_ZNK10uBaseModel12FUN_006bc7c0Ev
 006bc7d0,uBaseModel::MyDTI::newInstance,_ZNK10uBaseModel5MyDTI11newInstanceEv
 006bc81c,uBaseModel::FUN_006bc81c,_ZNK10uBaseModel12FUN_006bc81cEv
+006bc824,uCnsMatrix::MyDTI::newInstance,_ZNK10uCnsMatrix5MyDTI11newInstanceEv
+006bc864,uCnsMatrix::getDTI,_ZNK10uCnsMatrix6getDTIEv
 006bcdb8,MtAllocator::MyDTI::newInstance,_ZNK11MtAllocator5MyDTI11newInstanceEv
 006bcdc0,MtAllocator::getDTI,_ZNK11MtAllocator6getDTIEv
 006bd390,MtNetObject::getDTI,_ZNK11MtNetObject6getDTIEv

@@ -24,6 +24,7 @@ vaddr,name,unit
 00747600,__sti___14_cSkillPack_cpp,src/game/cSkillPack
 00747f3c,__sti___14_rCnsMatrix_cpp,src/engine/rCnsMatrix
 00748368,__sti___14_rGrassWind_cpp,src/engine/rGrassWind
+007498e0,__sti___14_uCnsMatrix_cpp,src/engine/uCnsMatrix
 0074a818,__sti___15_MtAllocator_cpp,src/engine/MtAllocator
 0074b600,__sti___15_cBlendState_cpp,src/engine/cBlendState
 0074b66c,__sti___15_cCameraBase_cpp,src/game/cCameraBase
@@ -129,6 +130,7 @@ vaddr,name,unit
 0083c5b4,.constdata,src/engine/sScene
 0083c844,.constdata,src/engine/sUnit
 0083c95c,.constdata,src/engine/uBaseModel
+0083cdc4,.constdata,src/engine/uCnsMatrix
 0083cf74,.constdata,src/engine/uColorCorrectFilter
 0083d03c,.constdata,src/engine/uConstraint
 0083d0d4,.constdata,src/engine/uCoord
@@ -197,6 +199,7 @@ vaddr,name,unit
 00858860,_ZTV10rCnsMatrix,
 00858aa8,_ZTV10sVibration,
 00858b40,_ZTV10uBaseModel,
+00858ba8,_ZTV10uCnsMatrix,
 00858e08,_ZTV11MtAllocator,
 00859050,_ZTV11MtNetObject,
 00859114,_ZTV11cAIQuadTree,
@@ -289,6 +292,7 @@ vaddr,name,unit
 00860850,_ZTVN10sVibration12PadVibrationE,
 00860860,_ZTVN10sVibration15CameraVibrationE,
 00860870,_ZTVN10sVibration5MyDTIE,
+008608bc,_ZTVN10uCnsMatrix5MyDTIE,
 00860988,_ZTVN11MtAllocator5MyDTIE,
 00860a58,_ZTVN11cAITreeBase4NodeE,
 00860a8c,_ZTVN11cBlendState5MyDTIE,
@@ -771,6 +775,7 @@ vaddr,name,unit
 009100f0,_ZN6uCnsIK3DTIE,
 00910114,_ZN6uCnsIK9uCnsJoint3DTIE,
 00910138,_ZN6uCnsIK9JointInfo3DTIE,
+00910180,_ZN10uCnsMatrix3DTIE,
 00910210,_ZN19uColorCorrectFilter3DTIE,
 00910234,_ZN19uColorCorrectFilter9Corrector3DTIE,
 00910258,_ZN11uConstraint3DTIE,
