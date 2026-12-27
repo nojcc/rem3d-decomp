@@ -1,0 +1,30 @@
+#ifndef GAME_UNK_008D58D8_H
+#define GAME_UNK_008D58D8_H
+
+#include "engine/MtNetObject.h"
+#include "engine/MtSingleton.h"
+
+namespace mercs {
+
+// Probably keeps a list of objects to pass a session's events to: its functions have the arguments of
+// nNetwork::SessionListener's.
+class Unk008d58d8 {
+    MT_SINGLETON(Unk008d58d8)
+
+    void FUN_005e0604();
+    void FUN_005e07e0();
+    void FUN_005e07f0();
+    void FUN_005e1020(u32 id, u32 arg1);
+    void FUN_005e142c(u32 arg0, u32 arg1);
+    void FUN_005e1470(u32 id, u32 arg1);
+    void FUN_005e175c(bool succeeded, const MtNetObject::Fatal* error);
+    void FUN_005e17b8(bool succeeded, u32 arg1, const MtNetObject::Fatal* error);
+    void FUN_005e1ee4(bool succeeded, const MtNetObject::Fatal* error);
+    void FUN_005e1f40(bool succeeded, const MtNetObject::Fatal* error);
+    void FUN_005e2914();
+    void FUN_005e2948();
+};
+
+} // namespace mercs
+
+#endif
