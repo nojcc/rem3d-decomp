@@ -22,6 +22,7 @@ vaddr,name,unit
 00747600,__sti___14_cSkillPack_cpp,src/game/cSkillPack
 00748368,__sti___14_rGrassWind_cpp,src/engine/rGrassWind
 0074a818,__sti___15_MtAllocator_cpp,src/engine/MtAllocator
+0074b600,__sti___15_cBlendState_cpp,src/engine/cBlendState
 0074b66c,__sti___15_cCameraBase_cpp,src/game/cCameraBase
 0074b6d8,__sti___15_cCameraBase_cpp,src/demo/cCameraBase
 0074b870,__sti___15_cFreeCamera_cpp,src/game/cFreeCamera
@@ -250,6 +251,7 @@ vaddr,name,unit
 00860870,_ZTVN10sVibration3DtiE,
 00860988,_ZTVN11MtAllocator3DtiE,
 00860a58,_ZTVN11cAITreeBase4NodeE,
+00860a8c,_ZTVN11cBlendState3DtiE,
 00860adc,_ZTVN11cPrimBuffer3DtiE,
 00860af0,_ZTVN11cRemoteCall3DtiE,
 00860d38,_ZTVN11uConstraint5Unk30E,

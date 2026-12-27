@@ -133,6 +133,7 @@ vaddr,name,mangled
 001c7524,MtNetObject::~MtNetObject,_ZN11MtNetObjectD1Ev
 001c8c24,cAIQuadTree::~cAIQuadTree,_ZN11cAIQuadTreeD0Ev
 001c8e5c,cAITreeBase::Node::~Node,_ZN11cAITreeBase4NodeD1Ev
+001c8efc,cBlendState::Dti::~Dti,_ZN11cBlendState3DtiD1Ev
 001c8f00,cBlendState::cBlendState,_ZN11cBlendStateC1Ev
 001c8f30,cBlendState::~cBlendState,_ZN11cBlendStateD0Ev
 001ca380,cPrimBuffer::FUN_001ca380,_ZN11cPrimBuffer12FUN_001ca380Ev
