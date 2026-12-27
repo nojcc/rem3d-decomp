@@ -1,5 +1,8 @@
 # Resident Evil: The Mercenaries 3D
 
+[![Code](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fnojcc%2Frem3d-decomp%2Fmain%2Fprogress%2Fcode.json)](config/us/matched.csv)
+[![Functions](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fnojcc%2Frem3d-decomp%2Fmain%2Fprogress%2Ffunctions.json)](config/us/matched.csv)
+
 A WIP matching decompilation of *Resident Evil: The Mercenaries 3D* for the Nintendo 3DS. The goal
 is source code that compiles to the same bytes as the original game.
 

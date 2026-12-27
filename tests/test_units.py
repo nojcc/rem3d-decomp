@@ -8,13 +8,13 @@ import armlink
 import duplicate_types
 import game_data
 import matched_kept
-import progress
 import pytest
 import registrations
 import symbol_tables
 import words_off
 from project import BuildError
 
+import progress
 import symbols
 
 BX_LR = 0xE12FFF1E

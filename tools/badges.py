@@ -26,8 +26,9 @@ HERE = Path(__file__).resolve().parent
 for folder in (HERE, HERE / "checks"):
     sys.path.insert(0, str(folder))
 from matched_kept import read_list  # noqa: E402
-from progress import summarize  # noqa: E402
 from project import VERSION, BuildError, Project  # noqa: E402
+
+from progress import summarize  # noqa: E402
 
 
 def pct(value):
