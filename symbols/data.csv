@@ -129,6 +129,7 @@ vaddr,name,unit
 008181cc,.constdata,src/engine/MtAllocator
 0081829c,DAT_0081829c,
 008386e8,.constdata,src/engine/uMovie
+00838b28,.constdata,src/engine/cAIFSM
 00838dbc,.constdata,src/engine/cArea
 00838e1c,.constdata,src/engine/cGUIInstMessage
 0083955c,.constdata,src/engine/cGUIVariable
@@ -322,6 +323,8 @@ vaddr,name,unit
 0085f564,_ZTV9sLtRender,
 0085f718,_ZTV9uColorFog,
 0085f764,_ZTV9uEffect2D,
+0085f8ac,_ZTVN10cAIFSMData4CoreE,
+0085f8f4,_ZTVN10cAIFSMData7ClusterE,
 0085fb48,_ZTVN10nCollision16cScrCommonFilter5MyDTIE,
 0085fb5c,_ZTVN10nCollision16cScrCommonFilterE,
 0085fedc,_ZTVN10rCnsMatrix5MyDTIE,
@@ -604,6 +607,7 @@ vaddr,name,unit
 0089a8dc,_ZTVN5sUnit8MoveLineE,
 0089a8fc,_ZTVN5sUnit9UnitGroup5MyDTIE,
 0089a910,_ZTVN5sUnit9UnitGroupE,
+0089ab68,_ZTVN6cAIFSM4CoreE,
 0089abc4,_ZTVN6rCnsIK5MyDTIE,
 0089abd8,_ZTVN6rCnsIK9JointInfo5MyDTIE,
 0089abec,_ZTVN6rCnsIK9JointInfoE,
@@ -803,6 +807,9 @@ vaddr,name,unit
 0090de38,_ZN6uMovie6Player3DTIE,
 0090de80,_ZN6uMovie6Player7Decoder3DTIE,
 0090dfc4,_ZN10cAIFSMData3DTIE,
+0090dfe8,_ZN10cAIFSMData7Cluster3DTIE,
+0090e00c,_ZN10cAIFSMData4Core3DTIE,
+0090e054,_ZN6cAIFSM4Core3DTIE,
 0090e0c0,_ZN9cAIObject3DTIE,
 0090e420,_ZN20cAICopiableParameter3DTIE,
 0090e468,_ZN5cArea3DTIE,

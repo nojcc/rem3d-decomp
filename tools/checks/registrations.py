@@ -42,6 +42,7 @@ OTHER_BASES = {
         "uModel::Constraint",
         "its vtable has the shape of uConstraint::cConstraint's, which is registered with that parent",
     ),
+    "cAIFSM::Core": ("MtObject", "its constructor, destructors and vf10 call nothing of cAIObject's"),
 }
 
 # The template between a system with one instance and its registered parent.
