@@ -39,4 +39,9 @@ class cResource : public MtObject {
     u64 mID;
 };
 
+extern void* DAT_008be820; // probably the resource system
+
+// Probably the resource system's copy of a resource whose attributes have bit 3.
+cResource* FUN_006a3634(void* resources, cResource* res, u32 mode);
+
 #endif

@@ -301,6 +301,7 @@ vaddr,name,mangled
 003cd4a4,app::cArrangeListParam::cArrangeList::vf10,_ZN3app17cArrangeListParam12cArrangeList4vf10EP14MtPropertyList
 003cd630,app::cArrangeListParam::cArrangeList::Dti::~Dti,_ZN3app17cArrangeListParam12cArrangeList3DtiD1Ev
 003cd634,app::cArrangeListParam::cArrangeList::~cArrangeList,_ZN3app17cArrangeListParam12cArrangeListD0Ev
+003cd890,app::cArrangeListParam::FUN_003cd890,_ZN3app17cArrangeListParam12FUN_003cd890EPNS0_12cArrangeListEi
 003d7ed4,app::cFlowStateManager::FUN_003d7ed4,_ZN3app17cFlowStateManager12FUN_003d7ed4EPKPK5MtDTIj
 003d807c,app::cFlowStateManager::vf10,_ZN3app17cFlowStateManager4vf10EP14MtPropertyList
 003d84c0,app::cFlowStateManager::FUN_003d84c0,_ZN3app17cFlowStateManager12FUN_003d84c0Ev
@@ -601,6 +602,7 @@ vaddr,name,mangled
 004ab018,mercs::cArrangeListParam::cArrangeList::vf10,_ZN5mercs17cArrangeListParam12cArrangeList4vf10EP14MtPropertyList
 004ab1a4,mercs::cArrangeListParam::cArrangeList::Dti::~Dti,_ZN5mercs17cArrangeListParam12cArrangeList3DtiD1Ev
 004ab1a8,mercs::cArrangeListParam::cArrangeList::~cArrangeList,_ZN5mercs17cArrangeListParam12cArrangeListD0Ev
+004ab404,mercs::cArrangeListParam::FUN_004ab404,_ZN5mercs17cArrangeListParam12FUN_004ab404EPNS0_12cArrangeListEi
 004ba594,mercs::Unk004ba594::FUN_004ba594,_ZN5mercs11Unk004ba59412FUN_004ba594Ev
 004ba620,mercs::cOptionMerceParameter::FUN_004ba620,_ZN5mercs21cOptionMerceParameter12FUN_004ba620Eb
 004e3980,mercs::cFlowManageArea::Dti::~Dti,_ZN5mercs15cFlowManageArea3DtiD1Ev
@@ -1231,7 +1233,11 @@ vaddr,name,mangled
 006dbb10,app::sGameConfig::getDTI,_ZNK3app11sGameConfig6getDTIEv
 006dbb68,app::sGameConfig::cControl::getDTI,_ZNK3app11sGameConfig8cControl6getDTIEv
 006dbe64,app::uActionIcon::cIconParam::getDTI,_ZNK3app11uActionIcon10cIconParam6getDTIEv
+006debf4,app::cArrangeListParam::FUN_006debf4,_ZNK3app17cArrangeListParam12FUN_006debf4Ev
 006dec88,app::cArrangeListParam::cArrangeList::getDTI,_ZNK3app17cArrangeListParam12cArrangeList6getDTIEv
+006dec94,app::cArrangeListParam::FUN_006dec94,_ZNK3app17cArrangeListParam12FUN_006dec94Ei
+006deca0,app::cArrangeListParam::FUN_006deca0,_ZNK3app17cArrangeListParam12FUN_006deca0Ev
+006ded2c,app::cArrangeListParam::getDTI,_ZNK3app17cArrangeListParam6getDTIEv
 006e0cf4,app::cFlowStateManager::Dti::newInstance,_ZNK3app17cFlowStateManager3Dti11newInstanceEv
 006e0d70,app::cFlowStateManager::getDTI,_ZNK3app17cFlowStateManager6getDTIEv
 006e2fd8,app::rItemParam::ItemParam::getDTI,_ZNK3app10rItemParam9ItemParam6getDTIEv
@@ -1349,7 +1355,11 @@ vaddr,name,mangled
 006f1fd8,mercs::sGameConfig::getDTI,_ZNK5mercs11sGameConfig6getDTIEv
 006f2030,mercs::sGameConfig::cControl::getDTI,_ZNK5mercs11sGameConfig8cControl6getDTIEv
 006f232c,mercs::uActionIcon::cIconParam::getDTI,_ZNK5mercs11uActionIcon10cIconParam6getDTIEv
+006f4ee8,mercs::cArrangeListParam::FUN_006f4ee8,_ZNK5mercs17cArrangeListParam12FUN_006f4ee8Ev
 006f4f7c,mercs::cArrangeListParam::cArrangeList::getDTI,_ZNK5mercs17cArrangeListParam12cArrangeList6getDTIEv
+006f4f88,mercs::cArrangeListParam::FUN_006f4f88,_ZNK5mercs17cArrangeListParam12FUN_006f4f88Ei
+006f4f94,mercs::cArrangeListParam::FUN_006f4f94,_ZNK5mercs17cArrangeListParam12FUN_006f4f94Ev
+006f5020,mercs::cArrangeListParam::getDTI,_ZNK5mercs17cArrangeListParam6getDTIEv
 006fac98,mercs::cFlowStateManager::Dti::newInstance,_ZNK5mercs17cFlowStateManager3Dti11newInstanceEv
 006fad14,mercs::cFlowStateManager::getDTI,_ZNK5mercs17cFlowStateManager6getDTIEv
 006fc738,mercs::rItemParam::ItemParam::getDTI,_ZNK5mercs10rItemParam9ItemParam6getDTIEv

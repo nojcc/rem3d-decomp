@@ -61,6 +61,33 @@ class MtArray : public MtObject {
     }
     // Takes out the element at index, deleting it if the array owns its elements.
     void FUN_0064dab0(s32 index);
+    // Takes out the element at index as FUN_0064dab0 does, inline.
+    void erase(s32 index) {
+        if (mAutoDelete && mpArray[index]) {
+            delete mpArray[index];
+        }
+        for (u32 i = index + 1; (s32)i < (s32)mLength; i++) {
+            mpArray[i - 1] = mpArray[i];
+        }
+        mLength--;
+    }
+    // Sets the length: new entries are empty, and those past the new length are taken out.
+    void resize(u32 num) {
+        if (unk08 < num) {
+            reserve(num);
+        }
+        if (mLength < num) {
+            for (u32 i = mLength; i < num; i++) {
+                mpArray[i] = 0;
+            }
+            mLength = num;
+        } else {
+            while (mLength > num) {
+                s32 last = mLength - 1;
+                erase(last);
+            }
+        }
+    }
 
     u32 mLength;
     u32 unk08;
