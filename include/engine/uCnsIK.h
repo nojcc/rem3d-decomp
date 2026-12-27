@@ -44,8 +44,8 @@ class uCnsIK : public uConstraint {
 
         JointInfo();
         virtual void vf10(MtPropertyList* list);
-        s32 FUN_0071990c() const { // "mJtNo"
-            return mJtNo;
+        s32 FUN_0071990c() const { // "mJntNo"
+            return mJntNo;
         }
         bool FUN_00634dbc(s32 no); // sets it
 
@@ -60,7 +60,7 @@ class uCnsIK : public uConstraint {
         f32 unk198;
         f32 mOffset;
         f32 mScaleOffset;
-        s32 mJtNo;
+        s32 mJntNo;
         uCnsJoint mCnsJoint;
         MtObject* mpJoint;
         uCnsIK* mpOwner;
@@ -73,7 +73,7 @@ class uCnsIK : public uConstraint {
         bool unk241;
         f32 mRotMin;
         f32 mRotMax;
-        bool mRreverse;
+        bool mReverse;
     };
 
     uCnsIK();
@@ -128,7 +128,7 @@ class uCnsIK : public uConstraint {
     u32 count() const {
         u32 num = 0;
         for (u32 i = 0; i < 4; i++) {
-            if (mJointInfo[i].mJtNo == -1) {
+            if (mJointInfo[i].mJntNo == -1) {
                 break;
             }
             num++;

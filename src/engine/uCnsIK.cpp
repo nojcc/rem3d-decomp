@@ -90,14 +90,14 @@ uCnsIK::uCnsIK() : unkBB0(0x7fffffff, 0x3fffffff, 0, 0, 10, 0, 1, 1, 0, true) {
 }
 #endif
 
-// Its constant table starts after that of the constructor, which is not matched yet.
+// The code matches, but its constant table starts after that of the constructor, which is not matched yet.
 #ifdef NON_MATCHING
 void uCnsIK::JointInfo::vf10(MtPropertyList* list) {
     list->FUN_002234b8(
-        MtProperty(this, "mJtNo", MtProperty::TYPE_S32, &JointInfo::FUN_0071990c, &JointInfo::FUN_00634dbc));
+        MtProperty(this, "mJntNo", MtProperty::TYPE_S32, &JointInfo::FUN_0071990c, &JointInfo::FUN_00634dbc));
     list->FUN_002234b8(MtProperty(this, "mRotMin", &mRotMin));
     list->FUN_002234b8(MtProperty(this, "mRotMax", &mRotMax));
-    list->FUN_002234b8(MtProperty(this, "mRreverse", &mRreverse));
+    list->FUN_002234b8(MtProperty(this, "mReverse", &mReverse));
     list->FUN_002234b8(MtProperty(this, "mOffset", &mOffset));
     list->FUN_002234b8(MtProperty(this, "mScaleOffset", &mScaleOffset));
     list->FUN_002234b8(MtProperty(this, "mLen", &mLen, MtProperty::ATTR_READ_ONLY));
@@ -114,7 +114,7 @@ bool uCnsIK::JointInfo::FUN_00634dbc(s32 no) {
     if (no < 0) {
         no = -1;
     }
-    mJtNo = no;
+    mJntNo = no;
     uModel* model = mpOwner->vf68();
     if (model) {
         if (unk238 == 0) {
@@ -138,7 +138,7 @@ bool uCnsIK::JointInfo::FUN_00634dbc(s32 no) {
 uCnsIK::JointInfo::JointInfo() : unk194(0.0f) {
     unk234 = 0.0f;
     unk240 = false;
-    mJtNo = -1;
+    mJntNo = -1;
     mpJoint = 0;
     mRotMin = -90.0f;
     mRotMax = 90.0f;
@@ -156,7 +156,7 @@ uCnsIK::JointInfo::JointInfo() : unk194(0.0f) {
     unk198 = 1.0f;
     mCnsJoint.mpJointInfo = this;
     unk238 = 0;
-    mRreverse = false;
+    mReverse = false;
 }
 #endif
 
@@ -171,7 +171,7 @@ u32 uCnsIK::FUN_006324bc() {
 void uCnsIK::vf50(u32 value) {
     uConstraint::vf50(value);
     for (s32 i = 0; i < 4; i++) {
-        if (mJointInfo[i].mJtNo == -1) {
+        if (mJointInfo[i].mJntNo == -1) {
             break;
         }
         if (i >= 1) {
@@ -190,7 +190,7 @@ void uCnsIK::vf58() {
         mEffNo = num - 1;
     }
     for (s32 i = 0; i < mJointNum; i++) {
-        mJointInfo[i].FUN_00634dbc(mJointInfo[i].mJtNo);
+        mJointInfo[i].FUN_00634dbc(mJointInfo[i].mJntNo);
     }
     for (s32 i = mJointNum; i < 4; i++) {
         mJointInfo[i].FUN_00634dbc(-1);
@@ -298,7 +298,7 @@ cResource* uCnsIK::vf64() {
 void uCnsIK::vf2C(void* context) {
 }
 
-// Its constant table starts after that of the constructor, which is not matched yet.
+// The code matches, but its constant table starts after that of the constructor, which is not matched yet.
 #ifdef NON_MATCHING
 void uCnsIK::vf10(MtPropertyList* list) {
     uConstraint::vf10(list);
@@ -316,7 +316,8 @@ void uCnsIK::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mEffNo", &mEffNo, MtProperty::ATTR_READ_ONLY));
     list->FUN_002234b8(MtProperty(this, "Joint List", MtProperty::TYPE_GROUP, 4));
     list->FUN_002234b8(MtProperty(this, "mJointInfo", MtProperty::TYPE_CLASS_REF, &uCnsIK::FUN_0062ea28,
-                                  &uCnsIK::FUN_00634da4, 0, &uCnsIK::FUN_006324bc, &uCnsIK::FUN_006324c4));
+                                  &uCnsIK::FUN_00634da4, MtProperty::ATTR_ARRAY, &uCnsIK::FUN_006324bc,
+                                  &uCnsIK::FUN_006324c4));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
     list->FUN_002234b8(MtProperty(this, "IK Status", MtProperty::TYPE_U32, &uCnsIK::FUN_006352f4, MtProperty::Func(),
                                   MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
@@ -393,7 +394,7 @@ void uCnsIK::vf88(MtPropertyList* list) {
 #endif
 
 void uCnsIK::FUN_00634da4(JointInfo* info, u32 index) {
-    mJointInfo[index].FUN_00634dbc(info->mJtNo);
+    mJointInfo[index].FUN_00634dbc(info->mJntNo);
 }
 
 void uCnsIK::uCnsJoint::vf10(MtPropertyList* list) {
