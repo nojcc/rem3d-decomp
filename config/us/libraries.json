@@ -89,16 +89,29 @@
     },
     "zlib": {
       "dir": "src/zlib",
+      "flags": [
+        "--cpu=MPCore",
+        "--arm",
+        "--c90",
+        "--apcs=//interwork",
+        "--split_sections",
+        "--signed_chars",
+        "-O3",
+        "-Otime",
+        "--fpmode=fast"
+      ],
+      "unused": [
+        "_tr_tally", "deflateBound", "deflateCopy", "deflateParams", "deflatePrime", "deflateSetDictionary",
+        "get_crc_table", "zError", "zlibCompileFlags", "zlibVersion"
+      ],
       "ranges": [
-        ["0x790880", "0x79120c"],
-        ["0x7912e4", "0x79427c"],
-        ["0x794700", "0x796790"],
+        ["0x790880", "0x796790"],
         ["0x796bc8", "0x797250"],
         ["0x79727c", "0x797290"],
-        ["0x79efe4", "0x7a0694"],
-        ["0x7a07d8", "0x7a12a8"],
+        ["0x79efe4", "0x7a12a8"],
         ["0x7a5468", "0x7aad2c"],
-        ["0x7adcf0", "0x7adf48"]
+        ["0x7adcf0", "0x7adf48"],
+        ["0x7ae758", "0x7ae774"]
       ]
     },
     "runtime": {
