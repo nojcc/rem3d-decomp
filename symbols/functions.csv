@@ -348,6 +348,7 @@ vaddr,name,mangled
 00217400,uGUISubtitles::Subtitles::FUN_00217400,_ZN13uGUISubtitles9Subtitles12FUN_00217400ERK8MtString
 00217480,uGUISubtitles::Subtitles::vf10,_ZN13uGUISubtitles9Subtitles4vf10EP14MtPropertyList
 002175e4,uGUISubtitles::Subtitles::Dti::~Dti,_ZN13uGUISubtitles9Subtitles3DtiD1Ev
+002175e8,uGUISubtitles::Subtitles::Subtitles,_ZN13uGUISubtitles9SubtitlesC1Ev
 00218350,uMotionCamera::FUN_00218350,_ZN13uMotionCamera12FUN_00218350Ev
 002183a0,uMotionCamera::FUN_002183a0,_ZN13uMotionCamera12FUN_002183a0Ev
 002183a8,uMotionCamera::FUN_002183a8,_ZN13uMotionCamera12FUN_002183a8EP11rCameraList
@@ -1901,11 +1902,14 @@ vaddr,name,mangled
 006c18c4,cAIPacketList::Dti::newInstance,_ZNK13cAIPacketList3Dti11newInstanceEv
 006c1914,cAIPacketList::getDTI,_ZNK13cAIPacketList6getDTIEv
 006c20a4,cParticleNode::Dti::newInstance,_ZNK13cParticleNode3Dti11newInstanceEv
+006c27c8,uGUIScheduler::Dti::newInstance,_ZNK13uGUIScheduler3Dti11newInstanceEv
 006c281c,uGUIScheduler::FUN_006c281c,_ZNK13uGUIScheduler12FUN_006c281cEv
 006c283c,uGUISubtitles::FUN_006c283c,_ZNK13uGUISubtitles12FUN_006c283cEv
 006c2844,uGUISubtitles::FUN_006c2844,_ZNK13uGUISubtitles12FUN_006c2844Ev
+006c2850,uGUISubtitles::Dti::newInstance,_ZNK13uGUISubtitles3Dti11newInstanceEv
 006c28f8,uGUISubtitles::Subtitles::FUN_006c28f8,_ZNK13uGUISubtitles9Subtitles12FUN_006c28f8Ev
 006c2900,uGUISubtitles::Subtitles::FUN_006c2900,_ZNK13uGUISubtitles9Subtitles12FUN_006c2900Ev
+006c2908,uGUISubtitles::Subtitles::Dti::newInstance,_ZNK13uGUISubtitles9Subtitles3Dti11newInstanceEv
 006c2974,uMotionCamera::Dti::newInstance,_ZNK13uMotionCamera3Dti11newInstanceEv
 006c29b4,uMotionCamera::getDTI,_ZNK13uMotionCamera6getDTIEv
 006c3440,MtMemoryStream::getDTI,_ZNK14MtMemoryStream6getDTIEv

@@ -188,12 +188,21 @@ class uGUIScheduler : public uGUI {
 class uGUISubtitles : public uGUI {
     MT_CLASS(uGUISubtitles)
 
+    uGUISubtitles() : unk16C(0), unk170(-1) {
+        unk858[0] = '\0';
+        for (u32 i = 0, num = 21; i < num; i++) {
+            unk174[i].unk50 = this;
+        }
+    }
     virtual void vf10(MtPropertyList* list);
     virtual void vf70();
 
     class Subtitles : public MtObject {
         MT_CLASS(Subtitles)
 
+        Subtitles() : unk04(0), unk08(-1), unk0C(1), unk50(0) {
+            unk0D[0] = '\0';
+        }
         virtual void vf10(MtPropertyList* list);
 
         // The accessors of the properties.

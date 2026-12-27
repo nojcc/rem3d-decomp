@@ -10,6 +10,9 @@ uGUISubtitles::Subtitles::Dti uGUISubtitles::Subtitles::DTI("uGUISubtitles::Subt
 uGUISubtitles::Dti uGUISubtitles::DTI("uGUISubtitles", dtiOf<uGUI>(), sizeof(uGUISubtitles), 0, 0, 0, 0);
 
 MT_NEW_INSTANCE(uGUI)
+MT_NEW_INSTANCE(uGUIScheduler)
+MT_NEW_INSTANCE(uGUISubtitles::Subtitles)
+MT_NEW_INSTANCE(uGUISubtitles)
 
 void uGUI::vf9C(const Unk00474320* entry, bool first) {
     cGUIObject::Unk64* object = entry->unk4;
@@ -267,6 +270,18 @@ void uGUI::vf7C(Unk006f0994*, Unk006f0994*) {
 bool uGUI::vfA4(Unk006f0994*) {
     return false;
 }
+
+// NON_MATCHING: the original zeroes unk138 with other registers, and calls the function at 0x4697e0 with 0 for unk11C
+// (37 words). That function gives 60 for 0; its class is not established.
+#ifdef NON_MATCHING
+uGUI::uGUI()
+    : mpResource(0), unkF4(0), unkF8(0), unk110(0), unk114(0), unk118(0), unk120(0.0f), unk130(0), unk134(0), mFlag(0),
+      unk15C(0), unk160(1) {
+    mDrawMode = 1;
+    memset(unk138, 0, sizeof(unk138));
+    unk11C = 60.0f;
+}
+#endif
 
 uGUI::~uGUI() {
     vf70();
