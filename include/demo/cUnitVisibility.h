@@ -15,7 +15,7 @@ class cUnitVisibility : public MtObject {
 
     cUnitVisibility() {
         for (u32 i = 0; i < 8; i++) {
-            mVisible.set(i);
+            FUN_00448a34(i, true);
         }
     }
     virtual ~cUnitVisibility();

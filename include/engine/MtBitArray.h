@@ -18,8 +18,7 @@ template <u32 N> class MtBitArray {
         return (mWords[i >> 5] & (1 << (i & 31))) != 0;
     }
     u32 getWord(u32 n) const {
-        const u32* words = mWords;
-        return words[n];
+        return mWords[n];
     }
     void setWord(u32 n, u32 word) {
         mWords[n] = word;
