@@ -29,6 +29,7 @@ vaddr,name,unit
 0074b8e0,__sti___15_cFreeCamera_cpp,src/demo/cFreeCamera
 0074c2f0,__sti___15_cPrimBuffer_cpp,src/engine/cPrimBuffer
 0074c35c,__sti___15_cRemoteCall_cpp,src/engine/cRemoteCall
+0074c75c,__sti___15_rAIWayPoint_cpp,src/engine/rAIWayPoint
 0074cf1c,__sti___15_rEnemyParam_cpp,src/game/rEnemyParam
 0074cff0,__sti___15_rEnemyParam_cpp,src/demo/rEnemyParam
 0074d19c,__sti___15_rSkillParam_cpp,src/game/rSkillParam
@@ -149,6 +150,7 @@ vaddr,name,unit
 0084b324,.constdata,src/engine/cPrimTagList
 0084b354,.constdata,src/engine/nDrawBuffer
 0084b390,.constdata,src/engine/Member
+0084b4c4,.constdata,src/engine/rAIWayPoint
 0084ba0c,crc_table,src/zlib/1.2.1/crc32
 0084da0c,lbase,src/zlib/1.2.1/inftrees
 0084db08,extra_lbits,src/zlib/1.2.1/trees
@@ -184,6 +186,7 @@ vaddr,name,unit
 0085917c,_ZTV11cBlendState,
 008592a4,_ZTV11cPrimBuffer,
 008592c4,_ZTV11cRemoteCall,
+00859354,_ZTV11rAIWayPoint,
 0085939c,_ZTV11rCameraList,
 008595e8,_ZTV11uActorModel,
 008596ec,_ZTV11uConstraint,
@@ -269,6 +272,11 @@ vaddr,name,unit
 00860a8c,_ZTVN11cBlendState3DtiE,
 00860adc,_ZTVN11cPrimBuffer3DtiE,
 00860af0,_ZTVN11cRemoteCall3DtiE,
+00860b94,_ZTVN11rAIWayPoint4Link3DtiE,
+00860ba8,_ZTVN11rAIWayPoint4LinkE,
+00860bc8,_ZTVN11rAIWayPoint4Node3DtiE,
+00860bdc,_ZTVN11rAIWayPoint4NodeE,
+00860bfc,_ZTVN11rAIWayPoint3DtiE,
 00860cb0,_ZTVN11uActorModel10Constraint3DtiE,
 00860cc4,_ZTVN11uActorModel10ConstraintE,
 00860cfc,_ZTVN11uActorModel3DtiE,
@@ -815,6 +823,9 @@ vaddr,name,unit
 0092356c,_ZN5nDraw6Buffer3DTIE,
 00923590,_ZN5nDraw9DMABuffer3DTIE,
 009235b4,_ZN8nNetwork6Member3DTIE,
+00923620,_ZN11rAIWayPoint3DTIE,
+00923644,_ZN11rAIWayPoint4Link3DTIE,
+00923668,_ZN11rAIWayPoint4Node3DTIE,
 0092371c,_ZN10rGrassWind3DTIE,
 00923740,_ZN10rGrassWind9cParamSet3DTIE,
 00925848,_ZN3app11uActionIcon10cIconParam3DTIE,
