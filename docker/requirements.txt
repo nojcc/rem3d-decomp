@@ -1,0 +1,4 @@
+# Formatters, linter and test runner, pinned (tools/check.py checks the versions).
+clang-format==19.1.7
+ruff==0.17.6
+pytest==9.2.0
