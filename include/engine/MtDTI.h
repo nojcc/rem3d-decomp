@@ -71,7 +71,8 @@ MtDTI* FUN_00478c4c(u32 id);
 u32 FUN_00478bfc(const char* str, u32 crc);
 
 // What a registered class declares: its registration, the factory it holds, and allocation through the allocator
-// the registration names. MT_NEW_INSTANCE defines the factory.
+// the registration names. MT_NEW_INSTANCE defines the factory. The allocation with an explicit alignment is not
+// inline in the image; MT_ALIGNED_NEW defines it for a class that has it.
 #define MT_CLASS(T)                                                                                       \
   public:                                                                                                 \
     class Dti : public MtDTI {                                                                            \
@@ -91,11 +92,23 @@ u32 FUN_00478bfc(const char* str, u32 crc);
     }                                                                                                     \
     static void operator delete(void* p) {                                                                \
         DTI.getAllocator()->free(p);                                                                      \
-    }
+    }                                                                                                     \
+    static void* operator new(size_t size, u32 align) throw();
 
 #define MT_NEW_INSTANCE(T)                  \
     MtObject* T::Dti::newInstance() const { \
         return new T;                       \
+    }
+
+// The same for a class whose factory passes arguments to the constructor.
+#define MT_NEW_INSTANCE_ARGS(T, args)       \
+    MtObject* T::Dti::newInstance() const { \
+        return new T args;                  \
+    }
+
+#define MT_ALIGNED_NEW(T)                                       \
+    void* T::operator new(size_t size, u32 align) throw() {     \
+        return DTI.getAllocator()->alloc(size, align, DTI.mID); \
     }
 
 #endif

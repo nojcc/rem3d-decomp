@@ -13,6 +13,19 @@ class MtDtiObject : public MtObject {
     MtDTI* unk04; // the registration with the DtiID property's id
 };
 
+class MtList : public MtObject {
+    MT_CLASS(MtList)
+
+    virtual void vf10(MtPropertyList* list);
+
+    MtList() : unk04(0), unk08(0), mAutoDelete(false) {
+    }
+
+    u32 unk04;
+    u32 unk08;
+    bool mAutoDelete;
+};
+
 } // namespace MtCollisionUtil
 
 #endif

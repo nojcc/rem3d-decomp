@@ -1,0 +1,74 @@
+#ifndef ENGINE_R_MODEL_H
+#define ENGINE_R_MODEL_H
+
+#include "engine/MtVector.h"
+#include "engine/cResource.h"
+#include <string.h>
+
+class rModel : public cResource {
+    MT_CLASS(rModel)
+
+    virtual void vf10(MtPropertyList* list);
+
+    rModel() : unkFC(0.0f) {
+        mAttr = 16;
+        unk68 = 0;
+        unk6C = 0;
+        unk60 = 0;
+        unk74 = 0;
+        unk70 = 0;
+        unk88 = 0;
+        unk8C = 0;
+        unk90 = 0;
+        unk64 = 0;
+        unk84 = 0;
+        unkA0 = 0;
+        unkA4 = 0;
+        unk9C = 0;
+        unk7C = 0;
+        unk94 = 0;
+        unk98 = 0;
+        unk204 = 0;
+        unk200 = 0;
+        unk208 = 0;
+        unk78 = 0;
+        unk80 = 0;
+        memset(unk100, 0xff, sizeof(unk100));
+        unk20C = true;
+    }
+    virtual ~rModel();
+    virtual const char* getExt() const {
+        return "mod";
+    }
+    void FUN_00618d64(); // releases what was loaded
+
+    u32 unk60;
+    u32 unk64;
+    u32 unk68;
+    u32 unk6C;
+    u32 unk70;
+    u32 unk74;
+    u32 unk78;
+    u32 unk7C;
+    u32 unk80;
+    u32 unk84;
+    u32 unk88;
+    u32 unk8C;
+    u32 unk90;
+    u32 unk94;
+    u32 unk98;
+    u32 unk9C;
+    u32 unkA0;
+    u32 unkA4;
+    char unkA8[0x10];
+    MtAABB unkB8;
+    char unkD8[0x24];
+    f32 unkFC;
+    s32 unk100[64];
+    u32 unk200;
+    u32 unk204;
+    u32 unk208;
+    bool unk20C;
+};
+
+#endif

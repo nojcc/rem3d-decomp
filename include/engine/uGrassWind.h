@@ -1,0 +1,44 @@
+#ifndef ENGINE_U_GRASS_WIND_H
+#define ENGINE_U_GRASS_WIND_H
+
+#include "engine/MtVector.h"
+#include "engine/cUnit.h"
+
+class uGrassEffect : public cUnit {
+    MT_CLASS(uGrassEffect)
+
+    char unk30[0x79c];
+};
+
+class uGrassWind : public uGrassEffect {
+    MT_CLASS(uGrassWind)
+
+    uGrassWind(u32 unk, f32 x, f32 y, f32 z);
+
+    u32 unk7CC;
+    char unk7D0[0x18];
+};
+
+class uGrassWindDirection : public uGrassWind {
+    MT_CLASS(uGrassWindDirection)
+
+    virtual bool vf0C();
+
+    class Unk7F8 {
+      public:
+        Unk7F8();
+
+        u32 unk00;
+    };
+
+    uGrassWindDirection(MtFloat3 direction) : uGrassWind(100, 100.0f, 1.0f, 1.0f), unk7E8(direction) {
+        unk7CC = 1;
+    }
+
+    MtFloat3 unk7E8;
+    u32 unk7F4;
+    Unk7F8 unk7F8;
+    char unk7FC[0x9c];
+};
+
+#endif
