@@ -3,13 +3,18 @@
 
 #include "engine/cResource.h"
 
+// The base of the constraint resources; its factory makes nothing.
 class rConstraint : public cResource {
     MT_CLASS(rConstraint)
 
     rConstraint();
     virtual ~rConstraint();
+    virtual void vf10(MtPropertyList* list);
+    virtual void vf40() {
+    } // removed from the vtable in the image
 
-    char unk60[8];
+    u32 mID; // hides cResource's mID; the property list shows this one
+    u32 mPri;
 };
 
 #endif

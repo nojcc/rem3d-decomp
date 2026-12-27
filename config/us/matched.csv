@@ -132,6 +132,10 @@ address,name,unit
 001cda40,_ZN11rAIWayPointD1Ev,src/engine/rAIWayPoint
 001cdca4,_ZN11rCameraList5MyDTID1Ev,src/engine/rCameraList
 001cdca8,_ZN11rCameraListD0Ev,src/engine/rCameraList
+001cdd10,_ZN11rConstraint4vf10EP14MtPropertyList,src/engine/rConstraint
+001cde50,_ZN11rConstraint5MyDTID1Ev,src/engine/rConstraint
+001cde54,_ZN11rConstraintC1Ev,src/engine/rConstraint
+001cde7c,_ZN11rConstraintD0Ev,src/engine/rConstraint
 001d0508,_ZN11uActorModel10Constraint12FUN_001d0508Ev,src/engine/uActorModel
 001d0510,_ZN11uActorModel10Constraint12FUN_001d0510Ej,src/engine/uActorModel
 001d0584,_ZN11uActorModel10Constraint4vf10EP14MtPropertyList,src/engine/uActorModel
@@ -1570,6 +1574,8 @@ address,name,unit
 006bdd30,_ZNK11rCameraList5MyDTI11newInstanceEv,src/engine/rCameraList
 006bdd88,_ZNK11rCameraList6getDTIEv,src/engine/rCameraList
 006bdd94,_ZNK11rCameraList6getExtEv,src/engine/rCameraList
+006bdda0,_ZNK11rConstraint5MyDTI11newInstanceEv,src/engine/rConstraint
+006bdda8,_ZNK11rConstraint6getDTIEv,src/engine/rConstraint
 006be324,_ZNK11uActorModel10Constraint5MyDTI11newInstanceEv,src/engine/uActorModel
 006be374,_ZNK11uActorModel10Constraint6getDTIEv,src/engine/uActorModel
 006be380,_ZNK11uActorModel5MyDTI11newInstanceEv,src/engine/uActorModel
@@ -2264,6 +2270,7 @@ address,name,unit
 0074c35c,__sti___15_cRemoteCall_cpp,src/engine/cRemoteCall
 0074c518,__sti___15_nDrawBuffer_cpp,src/engine/nDrawBuffer
 0074c75c,__sti___15_rAIWayPoint_cpp,src/engine/rAIWayPoint
+0074cc9c,__sti___15_rConstraint_cpp,src/engine/rConstraint
 0074cf1c,__sti___15_rEnemyParam_cpp,src/game/rEnemyParam
 0074cff0,__sti___15_rEnemyParam_cpp,src/demo/rEnemyParam
 0074d19c,__sti___15_rSkillParam_cpp,src/game/rSkillParam
