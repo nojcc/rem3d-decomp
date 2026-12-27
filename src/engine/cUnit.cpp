@@ -56,6 +56,9 @@ const char* cUnit::getName() {
     return getDTI()->getName();
 }
 
+void cUnit::vf18() {
+}
+
 void cUnit::vf3C() {
     if (isFix() || !(mBeFlag == 2 || mBeFlag == 1)) {
         return;

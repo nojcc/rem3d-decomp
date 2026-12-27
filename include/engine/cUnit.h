@@ -15,8 +15,7 @@ class cUnit : public MtObject {
         return mBeFlag == 2 || mBeFlag == 1;
     }
     virtual void vf10(MtPropertyList* list);
-    virtual void vf18() {
-    }
+    virtual void vf18();             // empty; out of line, so that calling it leaves the image's nop
     virtual u32 vf1C(u32 no) const { // a word of the unit's groups
         return 0;
     }
