@@ -10,13 +10,13 @@ class cMerceState : public cCharaStateBase {
 
     cMerceState(u8 unk0C) : cCharaStateBase(unk0C, 0) {
     }
-    virtual ~cMerceState();
     virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
     virtual void vf1C(uCharaBase* chara);
     virtual void vf20(uCharaBase* chara);
     virtual void vf24(uCharaBase* chara);
     virtual void vf28(uCharaBase* chara);
     virtual void vf2C(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara);
 };
 
 } // namespace mercs

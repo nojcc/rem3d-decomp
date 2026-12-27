@@ -12,6 +12,7 @@ class cCharaStateBase : public MtObject {
     MT_CLASS(cCharaStateBase)
 
     cCharaStateBase(u8 unk0C, u32 unk08);
+    virtual ~cCharaStateBase();
     virtual void vf10(MtPropertyList* list);
     virtual void vf18(uCharaBase* chara, u32 arg, const void* param); // probably enters the state
     virtual void vf1C(uCharaBase* chara);
