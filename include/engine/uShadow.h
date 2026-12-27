@@ -32,6 +32,10 @@ class uShadow : public cUnit {
     // Draws what casts the shadow into the part of the map, or into one of its faces.
     void FUN_0066b12c(void* context, const MtMatrix& view, const MtMatrix& proj, const MtRect& rect, u32 face);
 
+    void updateRasterizerState(); // makes the state anew; the name is ours
+    // Drops a light that is being removed. The name is ours.
+    void checkTargetLight();
+
     u32 getMapSize() const {
         return mMapSize;
     }

@@ -4,6 +4,7 @@
 #include "engine/nDrawSamplerState.h"
 #include "engine/nDrawTexture.h"
 #include "engine/sScene.h"
+#include "engine/uLight.h"
 #include "engine/uPointShadow.h"
 #include "engine/uSpotShadow.h"
 #include "engine/uUniformShadow.h"
@@ -12,7 +13,8 @@
 
 // What the two states of a shadow map are made from.
 const nDraw::RasterizerState::Desc sRasterizerDesc = { 1, 2, 2, { 0, 0, 0 }, 0, 0, 1.0f, 0.0f, 10.0f };
-const nDraw::SamplerState::Desc sSamplerDesc = { 0x209200, { 0, 0 }, FLT_MAX, { 0, 0, 0, 0 }, 1.0f, 0 };
+const nDraw::SamplerState::Desc sSamplerDesc = { 0,    2,   2, 0x82, 0, { 0, 0 }, FLT_MAX, { 0.0f, 0.0f, 0.0f, 0.0f },
+                                                 1.0f, 0.0f };
 
 // The faces of the cube that a point light's map is made of: where each looks (+x, -x, +y, -y, +z, -z) and which way is
 // up (-y, -y, +z, -z, -y, -y). The file's static initialiser builds both.
@@ -26,6 +28,37 @@ uSpotShadow::uSpotShadow() {
     mLightDir = MtVector3(0.0f, 0.0f, 1.0f);
     mLightCone = 45.0f;
     mLightSpread = 15.0f;
+}
+
+// Whether the object is of the type, and the object as that type if it is; the names are ours.
+template <class T> inline bool isA(const MtObject* object) {
+    return object->getDTI()->isKindOf(T::DTI);
+}
+
+template <class T> inline T* toClass(MtObject* object) {
+    if (isA<T>(object)) {
+        return static_cast<T*>(object);
+    }
+    return 0;
+}
+
+inline void uShadow::checkTargetLight() {
+    cUnit* light = static_cast<cUnit*>(mpTargetLight);
+    if (light && !(light->mBeFlag == 2 || light->mBeFlag == 1)) {
+        mpTargetLight = 0;
+    }
+}
+
+inline void uShadow::updateRasterizerState() {
+    nDraw::RasterizerState::Desc desc = sRasterizerDesc;
+    desc.unk10 = 2;
+    desc.unk00_24 = 2;
+    desc.unk1C = 1.0f / mShadowViewDistance;
+    if (mpRasterizerState) {
+        mpRasterizerState->FUN_006024dc();
+        mpRasterizerState = 0;
+    }
+    mpRasterizerState = new (16) nDraw::RasterizerState(desc);
 }
 
 MtObject* uShadow::Dti::newInstance() const {
@@ -302,6 +335,108 @@ void uPointShadow::FUN_001fa9a8(void* context, u32 arg1) {
                 DAT_00910718[i]);
             FUN_0066b12c(context, view, proj, MtRect(0, 0, mMapSize, mMapSize), i);
         }
+    }
+}
+#endif
+
+void uUniformShadow::vf24() {
+    checkTargetLight();
+    if (mTargetLightEnable && mpTargetLight && isA<uInfiniteLight>(mpTargetLight)) {
+        uInfiniteLight* light = toClass<uInfiniteLight>(mpTargetLight);
+        mLightDir = light->unkE0;
+    }
+    if (unk7C) {
+        unk7C = false;
+        f32 nearZ = 100.0f;
+        f32 farZ = mBackforwardViewDistance + mShadowViewDistance;
+        nDraw::SamplerState::Desc desc = sSamplerDesc;
+        desc.unk00_8 = 3;
+        desc.unk00_11 = 3;
+        desc.unk00_0 = 6;
+        desc.unk10[0] = 1.0f;
+        desc.unk10[1] = 1.0f;
+        desc.unk10[2] = 1.0f;
+        desc.unk10[3] = 1.0f;
+        desc.unk20 = mShadowDepthScale / mMapSize;
+        desc.unk24 = mShadowDepthBias / (farZ - nearZ) + nearZ / (farZ - nearZ);
+        desc.unk00_31 = false;
+        if (mpSamplerState) {
+            mpSamplerState->FUN_006024dc();
+            mpSamplerState = 0;
+        }
+        mpSamplerState = new (16) nDraw::SamplerState(desc);
+    }
+}
+
+void uSpotShadow::vf24() {
+    checkTargetLight();
+    if (mTargetLightEnable && mpTargetLight && isA<uSpotLight>(mpTargetLight)) {
+        uSpotLight* light = toClass<uSpotLight>(mpTargetLight);
+        mLightDir = light->unk120;
+        mLightPos = light->unk110;
+        mLightCone = light->unk138;
+        mLightSpread = light->unk13C;
+        mShadowViewDistance = light->unk134;
+    }
+    if (unk7C) {
+        unk7C = false;
+        f32 nearZ = 16.0f;
+        f32 farZ = mShadowViewDistance;
+        nDraw::SamplerState::Desc desc = sSamplerDesc;
+        desc.unk00_8 = 3;
+        desc.unk00_11 = 3;
+        desc.unk00_0 = 6;
+        desc.unk10[0] = 1.0f;
+        desc.unk10[1] = 1.0f;
+        desc.unk10[2] = 1.0f;
+        desc.unk10[3] = 1.0f;
+        desc.unk20 = mShadowDepthScale / mMapSize;
+        desc.unk24 = mShadowDepthBias / (farZ - nearZ) + nearZ / (farZ - nearZ);
+        desc.unk00_31 = true;
+        if (mpSamplerState) {
+            mpSamplerState->FUN_006024dc();
+            mpSamplerState = 0;
+        }
+        mpSamplerState = new (16) nDraw::SamplerState(desc);
+    }
+    if (unk7D) {
+        unk7D = false;
+        updateRasterizerState();
+    }
+}
+
+#ifdef NON_MATCHING
+// 8 words differ: in the copy of the light's position two float registers change places.
+void uPointShadow::vf24() {
+    checkTargetLight();
+    if (mTargetLightEnable && mpTargetLight && isA<uPointLight>(mpTargetLight)) {
+        uPointLight* light = toClass<uPointLight>(mpTargetLight);
+        mLightPos = light->unkF0;
+    }
+    if (unk7C) {
+        unk7C = false;
+        f32 nearZ = 16.0f;
+        f32 farZ = mShadowViewDistance;
+        nDraw::SamplerState::Desc desc = sSamplerDesc;
+        desc.unk00_8 = 3;
+        desc.unk00_11 = 3;
+        desc.unk00_0 = 6;
+        desc.unk10[0] = 1.0f;
+        desc.unk10[1] = 1.0f;
+        desc.unk10[2] = 1.0f;
+        desc.unk10[3] = 1.0f;
+        desc.unk20 = mShadowDepthScale / mMapSize;
+        desc.unk24 = mShadowDepthBias / (farZ - nearZ) + nearZ / (farZ - nearZ);
+        desc.unk00_31 = true;
+        if (mpSamplerState) {
+            mpSamplerState->FUN_006024dc();
+            mpSamplerState = 0;
+        }
+        mpSamplerState = new (16) nDraw::SamplerState(desc);
+    }
+    if (unk7D) {
+        unk7D = false;
+        updateRasterizerState();
     }
 }
 #endif

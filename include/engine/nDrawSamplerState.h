@@ -11,12 +11,16 @@ class SamplerState : public Resource {
 
     // What a state is made from; the names of the fields are ours.
     struct Desc {
-        u32 unk00;
+        u32 unk00_0 : 8;
+        u32 unk00_8 : 3;
+        u32 unk00_11 : 3;
+        u32 unk00_14 : 17;
+        u32 unk00_31 : 1;
         u32 unk04[2];
         f32 unk0C;
-        u32 unk10[4];
+        f32 unk10[4]; // probably the colour of the border
         f32 unk20;
-        u32 unk24;
+        f32 unk24;
     };
 
     SamplerState(const Desc& desc);
