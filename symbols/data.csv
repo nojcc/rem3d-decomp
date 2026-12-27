@@ -3,9 +3,12 @@ vaddr,name,unit
 00733ef4,__sti___9_cArea_cpp,src/engine/cArea
 0073417c,__sti___9_cUnit_cpp,src/engine/cUnit
 007341ec,__sti___9_cWind_cpp,src/engine/cWind
+007351fc,__sti___9_sMain_cpp,src/engine/sMain
 007385c8,__sti___10_uCoord_cpp,src/engine/uCoord
 0073b15c,__sti___11_cSystem_cpp,src/engine/cSystem
+00740174,__sti___12_sLtSound_cpp,src/engine/sLtSound
 00741594,__sti___13_cResource_cpp,src/engine/cResource
+00742cd8,__sti___11_uFilter_cpp,src/engine/uFilter
 00748368,__sti___14_rGrassWind_cpp,src/engine/rGrassWind
 0074b66c,__sti___15_cCameraBase_cpp,src/game/cCameraBase
 0074b6d8,__sti___15_cCameraBase_cpp,src/demo/cCameraBase
@@ -16,6 +19,8 @@ vaddr,name,unit
 0074cff0,__sti___15_rEnemyParam_cpp,src/demo/rEnemyParam
 00755458,__sti___16_cNeckControl_cpp,src/game/cNeckControl
 00755590,__sti___16_cNeckControl_cpp,src/demo/cNeckControl
+00758480,__sti___16_rAttackParam_cpp,src/game/rAttackParam
+00758560,__sti___16_rAttackParam_cpp,src/demo/rAttackParam
 00759eac,__sti___16_uGrassEffect_cpp,src/engine/uGrassEffect
 00759fd0,__sti___16_uModelMotion_cpp,src/engine/uModelMotion
 0075a040,__sti___16_uOrthoCamera_cpp,src/engine/uOrthoCamera
@@ -32,6 +37,7 @@ vaddr,name,unit
 00779ac4,__sti___20_rCollisionAdjust_cpp,src/demo/rCollisionAdjust
 0077e998,__sti___22_cCameraControlInfo_cpp,src/game/cCameraControlInfo
 0077ea10,__sti___22_cCameraControlInfo_cpp,src/demo/cCameraControlInfo
+00785680,__sti___23_uColorCorrectFilter_cpp,src/engine/uColorCorrectFilter
 00791680,build_tree,src/zlib/1.2.1/trees
 00791e04,build_tree,src/zlib/1.2.3/trees
 00792588,compress_block,src/zlib/1.2.1/trees
@@ -146,6 +152,7 @@ vaddr,name,unit
 00861c94,_ZTVN15MtCollisionUtil6MtListE,
 00862190,_ZTVN16cParticleManager3DtiE,
 00862568,_ZTVN16rAIWayPointGraph4LinkE,
+00862b78,_ZTVN19uColorCorrectFilter3DtiE,
 00862b8c,_ZTVN19uColorCorrectFilter9Corrector3DtiE,
 00862ba0,_ZTVN19uColorCorrectFilter9CorrectorE,
 008677c0,_ZTVN3app11uActionIcon10cIconParamE,
@@ -164,6 +171,7 @@ vaddr,name,unit
 00874f4c,_ZTVN3app9rLodParam6cParamE,
 00875d58,_ZTVN3app12rAttackParam11AttackParam3DtiE,
 00875d6c,_ZTVN3app12rAttackParam11AttackParamE,
+00875d8c,_ZTVN3app12rAttackParam3DtiE,
 00875e60,_ZTVN3app10cPcsCamera15cPcsCameraParam3DtiE,
 00875e74,_ZTVN3app10cPcsCamera15cPcsCameraParamE,
 00875ea8,_ZTVN3app10cPcsCamera16cCameraBaseParamE,
@@ -221,6 +229,7 @@ vaddr,name,unit
 00895658,_ZTVN5mercs9rLodParam6cParamE,
 008966d0,_ZTVN5mercs12rAttackParam11AttackParam3DtiE,
 008966e4,_ZTVN5mercs12rAttackParam11AttackParamE,
+00896704,_ZTVN5mercs12rAttackParam3DtiE,
 008967d8,_ZTVN5mercs10cPcsCamera15cPcsCameraParam3DtiE,
 008967ec,_ZTVN5mercs10cPcsCamera15cPcsCameraParamE,
 00896820,_ZTVN5mercs10cPcsCamera16cCameraBaseParamE,
@@ -257,6 +266,7 @@ vaddr,name,unit
 008992ac,_ZTVN5mercs16rCollisionAdjust3DtiE,
 0089a2f0,_ZTVN5nZone13ShapeInfoAABBE,
 0089a3b8,_ZTVN5nZone13ShapeInfoBaseE,
+0089a88c,_ZTVN5sMain3DtiE,
 0089accc,_ZTVN6rModel3DtiE,
 0089aed0,_ZTVN6uCoord3DtiE,
 0089af40,_ZTVN6uModel5Joint3DtiE,
@@ -264,7 +274,10 @@ vaddr,name,unit
 0089af88,_ZTVN6uModel6Motion3DtiE,
 0089af9c,_ZTVN6uModel6MotionE,
 0089b19c,_ZTVN7cSystem3DtiE,
+0089b354,_ZTVN7uFilter3DtiE,
 0089b390,_ZTVN8MtObject3DtiE,
+0089c398,_ZTVN8sLtSound14CategoryFilter3DtiE,
+0089c3ec,_ZTVN8sLtSound3DtiE,
 0089c420,_ZTVN8sLtSound6Reverb3DtiE,
 0089c434,_ZTVN8sLtSound6ReverbE,
 0089c590,_ZTVN9cResource3DtiE,
@@ -295,6 +308,7 @@ vaddr,name,unit
 008d62b0,_ZN5mercs15cFlowManageArea3DTIE,
 008d62d4,_ZN5mercs14cFlowStateBase3DTIE,
 008d631c,_ZN5mercs17cFlowStateManager3DTIE,
+008d707c,_ZN5mercs12rAttackParam3DTIE,
 008d70a0,_ZN5mercs12rAttackParam11AttackParam3DTIE,
 008d710c,_ZN5mercs11cCameraBase3DTIE,
 008d7130,_ZN5mercs18cCameraControlInfo3DTIE,
@@ -355,12 +369,14 @@ vaddr,name,unit
 0090edf8,_ZN5nZone13ShapeInfoAABB3DTIE,
 0090f1e8,_ZN11rCameraList3DTIE,
 0090f548,_ZN6rModel3DTIE,
+0090fcdc,_ZN8sLtSound3DTIE,
 0090fd00,_ZN8sLtSound14CategoryFilter3DTIE,
 0090fd24,_ZN8sLtSound6Reverb3DTIE,
 0090fd48,_ZN5sMain3DTIE,
 0090fdfc,_ZN4sPad3Pad3DTIE,
 00910018,_ZN10uBaseModel3DTIE,
 00910084,_ZN7uCamera3DTIE,
+00910210,_ZN19uColorCorrectFilter3DTIE,
 00910234,_ZN19uColorCorrectFilter9Corrector3DTIE,
 00910258,_ZN11uConstraint3DTIE,
 009102a0,_ZN6uCoord3DTIE,
@@ -388,6 +404,8 @@ vaddr,name,unit
 00917cb4,_ZN16rAIWayPointGraph4Link3DTIE,
 009184b8,_ZN12uGrassEffect3DTIE,
 00918524,_ZN19uGrassWindDirection3DTIE,
+009185b4,_ZN7uFilter3DTIE,
+0091de3c,_ZN3app12rAttackParam3DTIE,
 0091de60,_ZN3app12rAttackParam11AttackParam3DTIE,
 0091dfa8,_ZN3app12cNeckControl3DTIE,
 0091dfd0,_ZN3app12cNeckControl12DAT_0091dfd0E,

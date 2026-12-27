@@ -288,6 +288,8 @@ void sMain::FUN_00609334() {
 
 MT_NEW_INSTANCE(sMain)
 
+sMain::Dti sMain::DTI("sMain", dtiOf<cSystem>(), sizeof(sMain));
+
 sMain::~sMain() {
     vf2C();
     mpInstance = 0;

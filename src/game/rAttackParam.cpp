@@ -91,6 +91,10 @@ rAttackParam::AttackParam::~AttackParam() {
 
 MT_NEW_INSTANCE(rAttackParam::AttackParam)
 
+rAttackParam::Dti rAttackParam::DTI("rAttackParam", dtiOf<cResource>(), sizeof(rAttackParam), 0, 0, 0, 1);
+rAttackParam::AttackParam::Dti rAttackParam::AttackParam::DTI("rAttackParam::AttackParam", dtiOf<MtObject>(),
+                                                              sizeof(rAttackParam::AttackParam), 0, 0, 0, 1);
+
 #ifdef NON_MATCHING
 void rAttackParam::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "magic", &magic, MtProperty::ATTR_READ_ONLY));

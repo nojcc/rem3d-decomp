@@ -153,6 +153,7 @@ address,name,unit
 0023f57c,_ZN15MtCollisionUtil11MtDtiObject12FUN_0023f57cEj,src/engine/MtCollisionUtil
 0025e010,_ZN16cParticleManager3DtiD1Ev,src/engine/cParticleManager
 002f7340,_ZN19uColorCorrectFilter4vf10EP14MtPropertyList,src/engine/uColorCorrectFilter
+002f9438,_ZN19uColorCorrectFilter3DtiD1Ev,src/engine/uColorCorrectFilter
 002f9498,_ZN19uColorCorrectFilter9Corrector10getFactor2Ev,src/engine/uColorCorrectFilter
 002f94c0,_ZN19uColorCorrectFilter9Corrector10setFactor2ERK9MtVector3,src/engine/uColorCorrectFilter
 002f9520,_ZN19uColorCorrectFilter9Corrector4vf10EP14MtPropertyList,src/engine/uColorCorrectFilter
@@ -254,6 +255,7 @@ address,name,unit
 0042d7e4,_ZN3app12rAttackParam11AttackParam3DtiD1Ev,src/demo/rAttackParam
 0042d7e8,_ZN3app12rAttackParam11AttackParamC1Ev,src/demo/rAttackParam
 0042d85c,_ZN3app12rAttackParam11AttackParamD0Ev,src/demo/rAttackParam
+0042de9c,_ZN3app12rAttackParam3DtiD1Ev,src/demo/rAttackParam
 0043049c,_ZN3app10cPcsCamera15cPcsCameraParam3DtiD1Ev,src/demo/cPcsCamera
 004304a0,_ZN3app10cPcsCamera15cPcsCameraParamC1Ev,src/demo/cPcsCamera
 004304e0,_ZN3app10cPcsCamera15cPcsCameraParamD0Ev,src/demo/cPcsCamera
@@ -503,6 +505,7 @@ address,name,unit
 005adb30,_ZN5mercs12rAttackParam11AttackParam3DtiD1Ev,src/game/rAttackParam
 005adb34,_ZN5mercs12rAttackParam11AttackParamC1Ev,src/game/rAttackParam
 005adba8,_ZN5mercs12rAttackParam11AttackParamD0Ev,src/game/rAttackParam
+005ae1e8,_ZN5mercs12rAttackParam3DtiD1Ev,src/game/rAttackParam
 005b07e8,_ZN5mercs10cPcsCamera15cPcsCameraParam3DtiD1Ev,src/game/cPcsCamera
 005b07ec,_ZN5mercs10cPcsCamera15cPcsCameraParamC1Ev,src/game/cPcsCamera
 005b082c,_ZN5mercs10cPcsCamera15cPcsCameraParamD0Ev,src/game/cPcsCamera
@@ -658,6 +661,7 @@ address,name,unit
 00608cd0,_ZN5sMain12FUN_00608cd0Ev,src/engine/sMain
 00608cd8,_ZN5sMain12FUN_00608cd8Ev,src/engine/sMain
 00609310,_ZN5sMain12FUN_00609310Ev,src/engine/sMain
+0060931c,_ZN5sMain3DtiD1Ev,src/engine/sMain
 00609320,_ZN5sMain4vf2CEv,src/engine/sMain
 00609334,_ZN5sMain12FUN_00609334Ev,src/engine/sMain
 006096c0,_ZN5sMainD0Ev,src/engine/sMain
@@ -688,6 +692,7 @@ address,name,unit
 0064ef74,_ZN7cSystem3DtiD1Ev,src/engine/cSystem
 006616e8,_ZN7uCamera3DtiD1Ev,src/engine/uCamera
 006616ec,_ZN7uCameraC1Ev,src/engine/uCamera
+00668ba0,_ZN7uFilter3DtiD1Ev,src/engine/uFilter
 0066c6dc,_ZN3app11cCameraBase4vf4CEP8MtMatrix,src/demo/cCameraBase
 0066c6f8,_ZN8MtMatrix12FUN_0066c6f8ERK9MtVector3S2_S2_,src/engine/MtMatrix
 0066d114,_ZN8MtMatrix12FUN_0066d114Effff,src/engine/MtMatrix
@@ -695,7 +700,9 @@ address,name,unit
 0066dba0,_ZN8MtObject12FUN_0066dba0ERK5MtDTI,src/engine/MtObject
 0066dc38,_ZN8MtObject3DtiD1Ev,src/engine/MtObject
 0066dc3c,_ZN8MtObjectD0Ev,src/engine/MtObject
+00686738,_ZN8sLtSound14CategoryFilter3DtiD1Ev,src/engine/sLtSound
 00686778,_ZN8sLtSound14CategoryFilterD0Ev,src/engine/sLtSound
+0068da88,_ZN8sLtSound3DtiD1Ev,src/engine/sLtSound
 0068eb94,_ZN8sLtSound6Reverb10setDensityEf,src/engine/sLtSound
 0068ebf4,_ZN8sLtSound6Reverb10setERLevelEf,src/engine/sLtSound
 0068ec8c,_ZN8sLtSound6Reverb10setFRLevelEf,src/engine/sLtSound
@@ -1094,10 +1101,13 @@ address,name,unit
 0071f914,_ZNK9cGUIObj2D3Dti11newInstanceEv,src/engine/cGUIObj2D
 0073417c,__sti___9_cUnit_cpp,src/engine/cUnit
 007341ec,__sti___9_cWind_cpp,src/engine/cWind
+007351fc,__sti___9_sMain_cpp,src/engine/sMain
 00737d48,__sti___10_rModel_cpp,src/engine/rModel
 007385c8,__sti___10_uCoord_cpp,src/engine/uCoord
 0073b15c,__sti___11_cSystem_cpp,src/engine/cSystem
 0073e30c,__sti___12_MtObject_cpp,src/engine/MtObject
+00740174,__sti___12_sLtSound_cpp,src/engine/sLtSound
+00742cd8,__sti___11_uFilter_cpp,src/engine/uFilter
 00748368,__sti___14_rGrassWind_cpp,src/engine/rGrassWind
 0074b66c,__sti___15_cCameraBase_cpp,src/game/cCameraBase
 0074b6d8,__sti___15_cCameraBase_cpp,src/demo/cCameraBase
@@ -1108,6 +1118,8 @@ address,name,unit
 0074cff0,__sti___15_rEnemyParam_cpp,src/demo/rEnemyParam
 00755458,__sti___16_cNeckControl_cpp,src/game/cNeckControl
 00755590,__sti___16_cNeckControl_cpp,src/demo/cNeckControl
+00758480,__sti___16_rAttackParam_cpp,src/game/rAttackParam
+00758560,__sti___16_rAttackParam_cpp,src/demo/rAttackParam
 00759eac,__sti___16_uGrassEffect_cpp,src/engine/uGrassEffect
 00759fd0,__sti___16_uModelMotion_cpp,src/engine/uModelMotion
 0075a040,__sti___16_uOrthoCamera_cpp,src/engine/uOrthoCamera
@@ -1124,6 +1136,7 @@ address,name,unit
 00779ac4,__sti___20_rCollisionAdjust_cpp,src/demo/rCollisionAdjust
 0077e998,__sti___22_cCameraControlInfo_cpp,src/game/cCameraControlInfo
 0077ea10,__sti___22_cCameraControlInfo_cpp,src/demo/cCameraControlInfo
+00785680,__sti___23_uColorCorrectFilter_cpp,src/engine/uColorCorrectFilter
 00790880,_tr_align,src/zlib/1.2.1/trees
 00790b60,_tr_flush_block,src/zlib/1.2.1/trees
 0079120c,_tr_init,src/zlib/1.2.1/trees
