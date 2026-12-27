@@ -1,0 +1,13 @@
+#ifndef ENGINE_CGUI_INST_ROOT_H
+#define ENGINE_CGUI_INST_ROOT_H
+
+#include "engine/cGUIInstance.h"
+
+class cGUIInstRoot : public cGUIInstance {
+    MT_CLASS(cGUIInstRoot)
+
+    virtual ~cGUIInstRoot();
+    virtual void vf38(const MtMatrix& matrix, const s32* rect);
+};
+
+#endif

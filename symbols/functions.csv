@@ -159,7 +159,7 @@ vaddr,name,mangled
 001ee14c,cGUIInstNull::FUN_001ee14c,_ZN12cGUIInstNull12FUN_001ee14cEf
 001ee18c,cGUIInstNull::cGUIInstNull,_ZN12cGUIInstNullC1Ev
 001ee260,cGUIInstNull::~cGUIInstNull,_ZN12cGUIInstNullD0Ev
-001ee2bc,cGUIInstRoot::vf38,_ZN12cGUIInstRoot4vf38ERK8MtMatrix
+001ee2bc,cGUIInstRoot::vf38,_ZN12cGUIInstRoot4vf38ERK8MtMatrixPKi
 001effc8,cGUIInstance::cGUIInstance,_ZN12cGUIInstanceC1Ev
 001f0158,cGUIVarFloat::vf10,_ZN12cGUIVarFloat4vf10EP14MtPropertyList
 001f0320,cGUIVarFloat::FUN_001f0320,_ZN12cGUIVarFloat12FUN_001f0320Ef
