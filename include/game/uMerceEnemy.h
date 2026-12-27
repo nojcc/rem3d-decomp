@@ -5,6 +5,8 @@
 
 namespace mercs {
 
+class Unk00583a80;
+
 class uMerceEnemy : public uEnemyBase {
     MT_CLASS(uMerceEnemy)
 
@@ -37,6 +39,9 @@ class uMerceEnemy : public uEnemyBase {
     virtual void vf110();
 
     void FUN_004f7e14(s8 layer, u16 no, f32 interp, f32 speed, f32 frame, u32 attr); // probably sets a motion
+    void FUN_004f8efc();
+    void FUN_004f9c58();
+    void FUN_004f9cec(u32 arg1, u32 arg2, bool flag);
     void setUnk1194(u32 value) {
         u32 old = unk1194;
         unk1198 = old;
@@ -62,7 +67,8 @@ class uMerceEnemy : public uEnemyBase {
     f32 unk1248;
     char unk124C[0x14];
     MtVector3 unk1260;
-    char unk1270[0x118];
+    char unk1270[0x114];
+    Unk00583a80* unk1384;
 };
 
 } // namespace mercs
