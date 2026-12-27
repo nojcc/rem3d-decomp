@@ -823,7 +823,7 @@ address,name,unit
 0064ef74,_ZN7cSystem3DtiD1Ev,src/engine/cSystem
 006616e8,_ZN7uCamera3DtiD1Ev,src/engine/uCamera
 006616ec,_ZN7uCameraC1Ev,src/engine/uCamera
-00668ba0,_ZN7uFilter3DtiD1Ev,src/engine/uFilter
+00668ba0,_ZN7uFilter3DtiD1Ev,src/engine/uLtFilter
 0066c6dc,_ZN3app11cCameraBase4vf4CEP8MtMatrix,src/demo/cCameraBase
 0066c6f8,_ZN8MtMatrix12FUN_0066c6f8ERK9MtVector3S2_S2_,src/engine/MtMatrix
 0066d114,_ZN8MtMatrix12FUN_0066d114Effff,src/engine/MtMatrix
@@ -1333,7 +1333,7 @@ address,name,unit
 0073b15c,__sti___11_cSystem_cpp,src/engine/cSystem
 0073e30c,__sti___12_MtObject_cpp,src/engine/MtObject
 00740174,__sti___12_sLtSound_cpp,src/engine/sLtSound
-00742cd8,__sti___11_uFilter_cpp,src/engine/uFilter
+00742cd8,__sti___13_uLtFilter_cpp,src/engine/uLtFilter
 00746f74,__sti___14_cKillCount_cpp,src/game/cKillCount
 0074716c,__sti___14_cKillCount_cpp,src/demo/cKillCount
 00748368,__sti___14_rGrassWind_cpp,src/engine/rGrassWind

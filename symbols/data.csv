@@ -9,7 +9,7 @@ vaddr,name,unit
 0073b15c,__sti___11_cSystem_cpp,src/engine/cSystem
 00740174,__sti___12_sLtSound_cpp,src/engine/sLtSound
 00741594,__sti___13_cResource_cpp,src/engine/cResource
-00742cd8,__sti___11_uFilter_cpp,src/engine/uFilter
+00742cd8,__sti___13_uLtFilter_cpp,src/engine/uLtFilter
 00746f74,__sti___14_cKillCount_cpp,src/game/cKillCount
 0074716c,__sti___14_cKillCount_cpp,src/demo/cKillCount
 00748368,__sti___14_rGrassWind_cpp,src/engine/rGrassWind
