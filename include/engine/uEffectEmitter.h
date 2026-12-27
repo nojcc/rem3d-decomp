@@ -15,7 +15,7 @@ class uEffectEmitter : public cUnit {
 
     uEffectEmitter();
     virtual ~uEffectEmitter();
-    virtual void vf10(MtPropertyList* list); // not written yet
+    virtual void vf10(MtPropertyList* list);
     virtual void vf18();
     virtual void vf20(); // not written yet
     virtual void vf3C();
@@ -90,6 +90,9 @@ class uEffectEmitter : public cUnit {
         return mKillNo;
     }
     void setKillNo(u32 no);
+
+    MtVector3 getAngle() const;            // not written yet
+    void setAngle(const MtVector3& angle); // not written yet
 
     rEffectList* getEffectList() {
         return mpEffectList;
