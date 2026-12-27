@@ -475,6 +475,9 @@ vaddr,name,mangled
 001cde50,rConstraint::MyDTI::~MyDTI,_ZN11rConstraint5MyDTID1Ev
 001cde54,rConstraint::rConstraint,_ZN11rConstraintC2Ev
 001cde7c,rConstraint::~rConstraint,_ZN11rConstraintD0Ev
+001cdea8,rConvexHull::vf2C,_ZN11rConvexHull4vf2CER8MtStream
+001ce1a4,rConvexHull::vf3C,_ZN11rConvexHull4vf3CEv
+001ce29c,rConvexHull::~rConvexHull,_ZN11rConvexHullD0Ev
 001d0508,uActorModel::Constraint::FUN_001d0508,_ZN11uActorModel10Constraint12FUN_001d0508Ev
 001d0510,uActorModel::Constraint::FUN_001d0510,_ZN11uActorModel10Constraint12FUN_001d0510Ej
 001d0584,uActorModel::Constraint::vf10,_ZN11uActorModel10Constraint4vf10EP14MtPropertyList
@@ -597,6 +600,7 @@ vaddr,name,mangled
 001dc3c4,uSpotShadow::~uSpotShadow,_ZN11uSpotShadowD0Ev
 001dd668,Unk001de250::FUN_001dd668,_ZN11Unk001de25012FUN_001dd668EPcj
 001ddd30,Unk001de250::FUN_001ddd30,_ZN11Unk001de25012FUN_001ddd30EPvj
+001ddff0,Unk001de250::FUN_001ddff0,_ZN11Unk001de25012FUN_001ddff0Ev
 001de0f8,Unk001de250::FUN_001de0f8,_ZN11Unk001de25012FUN_001de0f8Ev
 001de1c4,Unk001de250::vf0C,_ZN11Unk001de2504vf0CEv
 001de250,Unk001de250::Unk001de250,_ZN11Unk001de250C1EP8MtStreamj
@@ -3382,6 +3386,7 @@ vaddr,name,mangled
 006972d8,cGUIObj2D::setControlPoint,_ZN9cGUIObj2D15setControlPointEj
 0069730c,cGUIObj2D::MyDTI::~MyDTI,_ZN9cGUIObj2D5MyDTID1Ev
 00697374,cGUIObj2D::~cGUIObj2D,_ZN9cGUIObj2DD0Ev
+00697554,rConvexHull::vf10,_ZN11rConvexHull4vf10EP14MtPropertyList
 00697558,cResource::vf10,_ZN9cResource4vf10EP14MtPropertyList
 00697924,cResource::FUN_00697924,_ZN9cResource12FUN_00697924Ev
 00697960,cResource::FUN_00697960,_ZN9cResource12FUN_00697960Ev
@@ -3613,6 +3618,8 @@ vaddr,name,mangled
 006bdd94,rCameraList::getExt,_ZNK11rCameraList6getExtEv
 006bdda0,rConstraint::MyDTI::newInstance,_ZNK11rConstraint5MyDTI11newInstanceEv
 006bdda8,rConstraint::getDTI,_ZNK11rConstraint6getDTIEv
+006bddb4,rConvexHull::MyDTI::newInstance,_ZNK11rConvexHull5MyDTI11newInstanceEv
+006bdea4,rConvexHull::getDTI,_ZNK11rConvexHull6getDTIEv
 006be324,uActorModel::Constraint::MyDTI::newInstance,_ZNK11uActorModel10Constraint5MyDTI11newInstanceEv
 006be374,uActorModel::Constraint::getDTI,_ZNK11uActorModel10Constraint6getDTIEv
 006be380,uActorModel::MyDTI::newInstance,_ZNK11uActorModel5MyDTI11newInstanceEv

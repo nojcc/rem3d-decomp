@@ -22,6 +22,7 @@ class Unk001de250 {
     u32 FUN_001ddd30(void* dst, u32 size);
     void FUN_001dd668(char* str, u32 size); // the next string
     u32 FUN_001de0f8();                     // the next value, of fewer than four bytes
+    f32 FUN_001ddff0();                     // the next number
 
     MtStream* mpStream;
     char unk08[0x10];
