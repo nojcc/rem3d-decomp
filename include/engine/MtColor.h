@@ -20,6 +20,8 @@ struct MtColor {
         c.b = b;
         c.a = a;
     }
+    explicit MtColor(u32 rgba) : rgba(rgba) {
+    }
     MtColor(const MtColor& other) : rgba(other.rgba) {
     }
     MtColor& operator=(const MtColor& other) {

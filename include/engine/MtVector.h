@@ -6,6 +6,8 @@
 #include <float.h>
 #include <math.h>
 
+struct MtVector3;
+
 // Vectors as the engine copies them: component by component, the three-component one with its padding zeroed.
 struct MtFloat3 {
     f32 x, y, z;
@@ -14,6 +16,7 @@ struct MtFloat3 {
     }
     MtFloat3(f32 x, f32 y, f32 z) : x(x), y(y), z(z) {
     }
+    MtFloat3(const MtVector3& v);
 };
 
 // A least value and how far above it to go.
@@ -138,6 +141,12 @@ struct __attribute__((aligned(8))) MtVector4 {
         return x != v.x || y != v.y || z != v.z || w != v.w;
     }
 };
+
+inline MtFloat3::MtFloat3(const MtVector3& v) {
+    x = v.x;
+    y = v.y;
+    z = v.z;
+}
 
 extern const MtVector3 DAT_008edab0; // zero
 extern const MtVector3 DAT_008edaf0; // Probably the up axis

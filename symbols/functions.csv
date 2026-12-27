@@ -653,6 +653,9 @@ vaddr,name,mangled
 005efcb4,mercs::rCollisionAdjust::Dti::~Dti,_ZN5mercs16rCollisionAdjust3DtiD1Ev
 005f22e0,mercs::Unk005f22e0::Unk005f22e0,_ZN5mercs11Unk005f22e0C1Ev
 005f2308,mercs::Unk005f22e0::~Unk005f22e0,_ZN5mercs11Unk005f22e0D1Ev
+006026d8,nPrim::PrimVertex::vf10,_ZN5nPrim10PrimVertex4vf10EP14MtPropertyList
+00602a80,nPrim::PrimVertex::Dti::~Dti,_ZN5nPrim10PrimVertex3DtiD1Ev
+00602a84,nPrim::PrimVertex::~PrimVertex,_ZN5nPrim10PrimVertexD0Ev
 00603654,nZone::ShapeInfoAABB::vf38,_ZN5nZone13ShapeInfoAABB4vf38ERK9MtVector3
 006036ec,nZone::ShapeInfoAABB::FUN_006036ec,_ZN5nZone13ShapeInfoAABB12FUN_006036ecERK9MtVector3
 006036f4,nZone::ShapeInfoAABB::FUN_006036f4,_ZN5nZone13ShapeInfoAABB12FUN_006036f4ERK9MtVector3
@@ -1031,6 +1034,8 @@ vaddr,name,mangled
 00715944,mercs::rEventCollision::CollisionList::getDTI,_ZNK5mercs15rEventCollision13CollisionList6getDTIEv
 00715a98,mercs::rCollisionAdjust::CollisionList::Dti::newInstance,_ZNK5mercs16rCollisionAdjust13CollisionList3Dti11newInstanceEv
 00715ad8,mercs::rCollisionAdjust::CollisionList::getDTI,_ZNK5mercs16rCollisionAdjust13CollisionList6getDTIEv
+00716ed8,nPrim::PrimVertex::Dti::newInstance,_ZNK5nPrim10PrimVertex3Dti11newInstanceEv
+00716fb0,nPrim::PrimVertex::getDTI,_ZNK5nPrim10PrimVertex6getDTIEv
 007170f0,nZone::ShapeInfoAABB::vf34,_ZNK5nZone13ShapeInfoAABB4vf34Ev
 00717144,nZone::ShapeInfoAABB::vf20,_ZNK5nZone13ShapeInfoAABB4vf20Ev
 0071714c,nZone::ShapeInfoAABB::FUN_0071714c,_ZNK5nZone13ShapeInfoAABB12FUN_0071714cEv

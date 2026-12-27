@@ -72,6 +72,7 @@ vaddr,name,unit
 0083955c,.constdata,src/engine/cGUIVariable
 008396d8,.constdata,src/engine/cUnit
 0083997c,DAT_0083997c,
+00839980,.constdata,src/engine/nPrimPrimVertex
 0083c1b8,.constdata,src/engine/sMain
 0083cf74,.constdata,src/engine/uColorCorrectFilter
 0083d9e4,.constdata,src/engine/uGsParticle
@@ -264,6 +265,7 @@ vaddr,name,unit
 00899278,_ZTVN5mercs16rCollisionAdjust13CollisionList3DtiE,
 0089928c,_ZTVN5mercs16rCollisionAdjust13CollisionListE,
 008992ac,_ZTVN5mercs16rCollisionAdjust3DtiE,
+0089a224,_ZTVN5nPrim10PrimVertexE,
 0089a2f0,_ZTVN5nZone13ShapeInfoAABBE,
 0089a3b8,_ZTVN5nZone13ShapeInfoBaseE,
 0089a88c,_ZTVN5sMain3DtiE,
@@ -365,6 +367,7 @@ vaddr,name,unit
 0090e87c,_ZN9cResource3DTIE,
 0090e8c4,_ZN7cSystem3DTIE,
 0090e8e8,_ZN5cUnit3DTIE,
+0090ed8c,_ZN5nPrim10PrimVertex3DTIE,
 0090edb0,_ZN5nZone13ShapeInfoBase3DTIE,
 0090edf8,_ZN5nZone13ShapeInfoAABB3DTIE,
 0090f1e8,_ZN11rCameraList3DTIE,

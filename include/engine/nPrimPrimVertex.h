@@ -1,0 +1,49 @@
+#ifndef ENGINE_N_PRIM_PRIM_VERTEX_H
+#define ENGINE_N_PRIM_PRIM_VERTEX_H
+
+#include "engine/MtColor.h"
+#include "engine/MtObject.h"
+#include "engine/MtVector.h"
+
+namespace nPrim {
+
+// Probably a vertex of a primitive. The member names are the property names.
+class PrimVertex : public MtObject {
+    MT_CLASS(PrimVertex)
+
+    // Which of the members are properties. The names are ours.
+    enum Elements {
+        ELEMENT_POS = 0x01,
+        ELEMENT_COLOR = 0x02,
+        ELEMENT_SCALE = 0x04,
+        ELEMENT_HDR_INTENSITY = 0x08,
+        ELEMENT_BINORMAL = 0x10,
+        ELEMENT_TEX_COORD = 0x20,
+        ELEMENT_NORMAL = 0x40,
+        ELEMENT_TANGENT = 0x80
+    };
+
+    PrimVertex()
+        : mPos(DAT_008edab0), mColor(0u), mScale(1.0f), mHdrIntensity(0x100), mBinormal(0), unk20(0), mTexCoordU(0.0f),
+          mTexCoordV(0.0f), mNormal(DAT_008edab0), mTangent(DAT_008edab0), unk50(-1) {
+    }
+    virtual ~PrimVertex() {
+    }
+    virtual void vf10(MtPropertyList* list);
+
+    MtFloat3 mPos;
+    MtColor mColor;
+    f32 mScale;
+    u32 mHdrIntensity;
+    u32 mBinormal;
+    u32 unk20;
+    f32 mTexCoordU;
+    f32 mTexCoordV;
+    MtVector3 mNormal;
+    MtVector3 mTangent;
+    u32 unk50; // the Elements
+};
+
+} // namespace nPrim
+
+#endif
