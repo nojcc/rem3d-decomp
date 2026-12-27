@@ -216,6 +216,7 @@ address,name,unit
 003b6358,_ZN30cGUIFontFilterGradationOverlay4vf24ERKN14cGUIFontFilter7ContextERKNS0_8DrawInfoERKNS0_6VertexE,src/engine/cGUIFontFilter
 003b63a4,_ZN30cGUIFontFilterGradationOverlay4vf28ERN14cGUIFontFilter7ContextE,src/engine/cGUIFontFilter
 003b64ac,_ZN30cGUIFontFilterGradationOverlayD0Ev,src/engine/cGUIFontFilter
+003b7368,_ZN3app10sGameFlags12FUN_003b7368Ej,src/demo/sGameFlags
 003b8984,_ZN3app11sGameConfig4vf1CEv,src/demo/sGameConfig
 003b8988,_ZN3app11sGameConfig3DtiD1Ev,src/demo/sGameConfig
 003b898c,_ZN3app11sGameConfig4vf18Ev,src/demo/sGameConfig
@@ -246,6 +247,7 @@ address,name,unit
 003d8768,_ZN3app17cFlowStateManagerD0Ev,src/demo/cFlowStateManager
 003d87f8,_ZN3app17cFlowStateManagerD1Ev,src/demo/cFlowStateManager
 003d8870,_ZN3app17cFlowStateManager12FUN_003d8870EPKPK5MtDTIj,src/demo/cFlowStateManager
+003dcc9c,_ZN3app14cCharaListener4vf1CEv,src/demo/cCharaListener
 003de450,_ZN3app10rItemParam4vf10EP14MtPropertyList,src/demo/rItemParam
 003debc8,_ZN3app10rItemParam9ItemParam4vf10EP14MtPropertyList,src/demo/rItemParam
 003deeb8,_ZN3app10rItemParam9ItemParamC1Ev,src/demo/rItemParam
@@ -500,6 +502,7 @@ address,name,unit
 00493fe8,_ZN5cWind19setDirPitchCycleAddEf,src/engine/cWind
 0049440c,_ZN5cWind3DtiD1Ev,src/engine/cWind
 00494578,_ZN5cWindD0Ev,src/engine/cWind
+004947cc,_ZN5mercs10sGameFlags12FUN_004947ccEj,src/game/sGameFlags
 00498890,_ZN5mercs11sGameConfig4vf1CEv,src/game/sGameConfig
 00498894,_ZN5mercs11sGameConfig3DtiD1Ev,src/game/sGameConfig
 00498898,_ZN5mercs11sGameConfig4vf18Ev,src/game/sGameConfig
@@ -533,6 +536,7 @@ address,name,unit
 004e42f4,_ZN5mercs17cFlowStateManagerD0Ev,src/game/cFlowStateManager
 004e4384,_ZN5mercs17cFlowStateManagerD1Ev,src/game/cFlowStateManager
 004e43fc,_ZN5mercs17cFlowStateManager12FUN_004e43fcEPKPK5MtDTIj,src/game/cFlowStateManager
+004ea6b0,_ZN5mercs14cCharaListener4vf1CEv,src/game/cCharaListener
 004ebe68,_ZN5mercs10rItemParam4vf10EP14MtPropertyList,src/game/rItemParam
 004ec5e0,_ZN5mercs10rItemParam9ItemParam4vf10EP14MtPropertyList,src/game/rItemParam
 004ec8d0,_ZN5mercs10rItemParam9ItemParamC1Ev,src/game/rItemParam

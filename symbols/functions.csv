@@ -282,6 +282,7 @@ vaddr,name,mangled
 003b63a4,cGUIFontFilterGradationOverlay::vf28,_ZN30cGUIFontFilterGradationOverlay4vf28ERN14cGUIFontFilter7ContextE
 003b6414,cGUIFontFilterGradationOverlay::vf20,_ZN30cGUIFontFilterGradationOverlay4vf20ERN14cGUIFontFilter7ContextE
 003b64ac,cGUIFontFilterGradationOverlay::~cGUIFontFilterGradationOverlay,_ZN30cGUIFontFilterGradationOverlayD0Ev
+003b7368,app::sGameFlags::FUN_003b7368,_ZN3app10sGameFlags12FUN_003b7368Ej
 003b866c,app::sGameConfig::vf10,_ZN3app11sGameConfig4vf10EP14MtPropertyList
 003b8984,app::sGameConfig::vf1C,_ZN3app11sGameConfig4vf1CEv
 003b8988,app::sGameConfig::Dti::~Dti,_ZN3app11sGameConfig3DtiD1Ev
@@ -318,6 +319,7 @@ vaddr,name,mangled
 003d8768,app::cFlowStateManager::~cFlowStateManager,_ZN3app17cFlowStateManagerD0Ev
 003d87f8,app::cFlowStateManager::~cFlowStateManager,_ZN3app17cFlowStateManagerD1Ev
 003d8870,app::cFlowStateManager::FUN_003d8870,_ZN3app17cFlowStateManager12FUN_003d8870EPKPK5MtDTIj
+003dcc9c,app::cCharaListener::vf1C,_ZN3app14cCharaListener4vf1CEv
 003de450,app::rItemParam::vf10,_ZN3app10rItemParam4vf10EP14MtPropertyList
 003debc8,app::rItemParam::ItemParam::vf10,_ZN3app10rItemParam9ItemParam4vf10EP14MtPropertyList
 003deeb4,app::rItemParam::ItemParam::Dti::~Dti,_ZN3app10rItemParam9ItemParam3DtiD1Ev
@@ -567,6 +569,7 @@ vaddr,name,mangled
 0049440c,cWind::Dti::~Dti,_ZN5cWind3DtiD1Ev
 00494410,cWind::cWind,_ZN5cWindC1Ev
 00494578,cWind::~cWind,_ZN5cWindD0Ev
+004947cc,mercs::sGameFlags::FUN_004947cc,_ZN5mercs10sGameFlags12FUN_004947ccEj
 004975e0,mercs::sAchievement::FUN_004975e0,_ZN5mercs12sAchievement12FUN_004975e0Ej
 00497900,mercs::Unk008d5830::FUN_00497900,_ZN5mercs11Unk008d583012FUN_00497900Ej
 004984e0,mercs::sGameConfig::vf10,_ZN5mercs11sGameConfig4vf10EP14MtPropertyList
@@ -608,6 +611,7 @@ vaddr,name,mangled
 004e42f4,mercs::cFlowStateManager::~cFlowStateManager,_ZN5mercs17cFlowStateManagerD0Ev
 004e4384,mercs::cFlowStateManager::~cFlowStateManager,_ZN5mercs17cFlowStateManagerD1Ev
 004e43fc,mercs::cFlowStateManager::FUN_004e43fc,_ZN5mercs17cFlowStateManager12FUN_004e43fcEPKPK5MtDTIj
+004ea6b0,mercs::cCharaListener::vf1C,_ZN5mercs14cCharaListener4vf1CEv
 004ebe68,mercs::rItemParam::vf10,_ZN5mercs10rItemParam4vf10EP14MtPropertyList
 004ec5e0,mercs::rItemParam::ItemParam::vf10,_ZN5mercs10rItemParam9ItemParam4vf10EP14MtPropertyList
 004ec8cc,mercs::rItemParam::ItemParam::Dti::~Dti,_ZN5mercs10rItemParam9ItemParam3DtiD1Ev
