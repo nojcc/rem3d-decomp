@@ -28,6 +28,7 @@ vaddr,name,unit
 00815de4,.constdata,src/game/rCollisionAdjust
 008396d8,.constdata,src/engine/cUnit
 0083c1b8,.constdata,src/engine/sMain
+0083cf74,.constdata,src/engine/uColorCorrectFilter
 0083e214,.constdata,src/engine/uModel
 0083e3d4,.constdata,src/engine/uModelMotion
 0083fc50,.constdata,src/engine/cWind
@@ -72,6 +73,8 @@ vaddr,name,unit
 00860d38,_ZTVN11uConstraint5Unk30E,
 00861c94,_ZTVN15MtCollisionUtil6MtListE,
 00862568,_ZTVN16rAIWayPointGraph4LinkE,
+00862b8c,_ZTVN19uColorCorrectFilter9Corrector3DtiE,
+00862ba0,_ZTVN19uColorCorrectFilter9CorrectorE,
 008677c0,_ZTVN3app11uActionIcon10cIconParamE,
 0086cb88,_ZTVN3app11rEnemyParam6cParam3DtiE,
 0086cb9c,_ZTVN3app11rEnemyParam6cParamE,
@@ -151,6 +154,7 @@ vaddr,name,unit
 0090fd00,_ZN8sLtSound14CategoryFilter3DTIE,
 0090fd48,_ZN5sMain3DTIE,
 00910084,_ZN7uCamera3DTIE,
+00910234,_ZN19uColorCorrectFilter9Corrector3DTIE,
 00910258,_ZN11uConstraint3DTIE,
 00910570,_ZN12uCuboidLight3DTIE,
 00910850,_ZN6uModel5Joint3DTIE,

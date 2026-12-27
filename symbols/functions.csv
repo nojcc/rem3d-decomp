@@ -51,6 +51,19 @@ vaddr,name,mangled
 0020cedc,uCnsTinyChain::cChainNode::getLen,_ZNK13uCnsTinyChain10cChainNode6getLenEv
 002234b8,MtPropertyList::FUN_002234b8,_ZN14MtPropertyList12FUN_002234b8ERK10MtProperty
 0023f57c,MtCollisionUtil::MtDtiObject::setDtiID,_ZN15MtCollisionUtil11MtDtiObject8setDtiIDEj
+002f7340,uColorCorrectFilter::vf10,_ZN19uColorCorrectFilter4vf10EP14MtPropertyList
+002f9498,uColorCorrectFilter::Corrector::getFactor2,_ZN19uColorCorrectFilter9Corrector10getFactor2Ev
+002f94c0,uColorCorrectFilter::Corrector::setFactor2,_ZN19uColorCorrectFilter9Corrector10setFactor2ERK9MtVector3
+002f9520,uColorCorrectFilter::Corrector::vf10,_ZN19uColorCorrectFilter9Corrector4vf10EP14MtPropertyList
+002f96e4,uColorCorrectFilter::Corrector::Dti::~Dti,_ZN19uColorCorrectFilter9Corrector3DtiD1Ev
+002f96e8,uColorCorrectFilter::Corrector::getType,_ZN19uColorCorrectFilter9Corrector7getTypeEv
+002f96f0,uColorCorrectFilter::Corrector::setType,_ZN19uColorCorrectFilter9Corrector7setTypeEj
+002f9708,uColorCorrectFilter::Corrector::getFactor,_ZN19uColorCorrectFilter9Corrector9getFactorEv
+002f9730,uColorCorrectFilter::Corrector::setEnable,_ZN19uColorCorrectFilter9Corrector9setEnableEb
+002f9748,uColorCorrectFilter::Corrector::setFactor,_ZN19uColorCorrectFilter9Corrector9setFactorERK9MtVector3
+002f97a8,uColorCorrectFilter::Corrector::Corrector,_ZN19uColorCorrectFilter9CorrectorC1Ev
+002f981c,uColorCorrectFilter::Corrector::~Corrector,_ZN19uColorCorrectFilter9CorrectorD0Ev
+002f9844,uColorCorrectFilter::Corrector::~Corrector,_ZN19uColorCorrectFilter9CorrectorD1Ev
 002fe074,MtPerformanceCounter::~MtPerformanceCounter,_ZN20MtPerformanceCounterD0Ev
 002fe20c,cAICopiableParameter::~cAICopiableParameter,_ZN20cAICopiableParameterD0Ev
 003baa98,app::uActionIcon::cIconParam::cIconParam,_ZN3app11uActionIcon10cIconParamC1Ev
@@ -276,6 +289,7 @@ vaddr,name,mangled
 00644310,uModel::Motion::Motion,_ZN6uModel6MotionC1Ev
 00644428,uModel::Motion::~Motion,_ZN6uModel6MotionD0Ev
 00644474,uModel::Motion::~Motion,_ZN6uModel6MotionD1Ev
+00668650,uFilter::vf10,_ZN7uFilter4vf10EP14MtPropertyList
 0066c6dc,app::cCameraBase::vf4C,_ZN3app11cCameraBase4vf4CEP8MtMatrix
 0066db9c,MtObject::vf10,_ZN8MtObject4vf10EP14MtPropertyList
 0066dc38,MtObject::Dti::~Dti,_ZN8MtObject3DtiD1Ev
@@ -317,6 +331,8 @@ vaddr,name,mangled
 006c20a4,cParticleNode::Dti::newInstance,_ZNK13cParticleNode3Dti11newInstanceEv
 006c6a74,MtCollisionUtil::MtList::Dti::newInstance,_ZNK15MtCollisionUtil6MtList3Dti11newInstanceEv
 006ca344,rAIWayPointGraph::Link::Dti::newInstance,_ZNK16rAIWayPointGraph4Link3Dti11newInstanceEv
+006cef14,uColorCorrectFilter::Corrector::getDTI,_ZNK19uColorCorrectFilter9Corrector6getDTIEv
+006cef20,uColorCorrectFilter::Corrector::isEnable,_ZNK19uColorCorrectFilter9Corrector8isEnableEv
 006d33f8,uGrassWindDirection::Dti::newInstance,_ZNK19uGrassWindDirection3Dti11newInstanceEv
 006d3600,MtPerformanceCounter::getDTI,_ZNK20MtPerformanceCounter6getDTIEv
 006d3670,cAICopiableParameter::Dti::newInstance,_ZNK20cAICopiableParameter3Dti11newInstanceEv

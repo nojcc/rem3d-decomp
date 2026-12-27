@@ -78,6 +78,9 @@ struct __attribute__((aligned(8))) MtVector3 {
         result *= 1.0f / length;
         return result;
     }
+    bool operator!=(const MtVector3& v) const {
+        return x != v.x || y != v.y || z != v.z;
+    }
 };
 
 // An axis-aligned box.
