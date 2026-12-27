@@ -4,7 +4,7 @@
 #include "types.h"
 
 // Two floats, after the name of the property type.
-struct MtFloat2 {
+struct __attribute__((aligned(8))) MtFloat2 {
     f32 x, y;
 
     MtFloat2() {

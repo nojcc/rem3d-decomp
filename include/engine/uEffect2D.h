@@ -25,6 +25,26 @@ struct Unk006ae6a8 {
     Info unk170;
 };
 
+// What vf74 and vf78 work on. The names are ours.
+struct Unk006ae7f0 { // probably a particle's parameters
+    char unk00[0x60];
+    MtFloat2 mPos;
+};
+
+struct Unk006ae860 { // probably a particle
+    char unk00[0xc];
+    u32 unk0C_0 : 17;
+    u32 mPosNo : 1; // which of mPos vf78 writes
+    u32 unk0C_18 : 14;
+    char unk10[0x20];
+    MtFloat2 mPos[2];
+};
+
+struct Unk006ae7f0_Offset {
+    MtFloat2 unk00;
+    MtFloat2 unk08;
+};
+
 // A unit that plays a flat effect. The members' names are the engine's where it declares them as properties.
 class uEffect2D : public uCoord {
     MT_CLASS(uEffect2D)
@@ -77,8 +97,10 @@ class uEffect2D : public uCoord {
     virtual void vf6C(); // lets the generators go
     virtual void vf70() {
     }
-    virtual void vf74();                     // arguments not known
-    virtual void vf78();                     // arguments not known
+    // Probably places a particle where it is born, and moves it with that place.
+    virtual void vf74(const Unk006ae7f0* param, Unk006ae860* particle, Unk006ae7f0_Offset* offset, const MtFloat2& pos,
+                      const MtFloat2& arg4);
+    virtual bool vf78(const Unk006ae7f0* param, Unk006ae860* particle, const Unk006ae7f0_Offset* offset);
     virtual bool vf7C(cDraw* context) const; // probably whether it is drawn the other way
 
     rEffect2D* FUN_006abf48();

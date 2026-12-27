@@ -654,3 +654,26 @@ s32 uEffect2D::FUN_00720874(cDraw* context) const {
     }
     return static_cast<s32>(rate * 256.0f);
 }
+
+#ifdef NON_MATCHING
+// 10 of 28 words differ: the stack frame is 4 bytes larger than the original's, and the two copies of the
+// position are stored in the other order.
+void uEffect2D::vf74(const Unk006ae7f0* param, Unk006ae860* particle, Unk006ae7f0_Offset* offset, const MtFloat2& pos,
+                     const MtFloat2& arg4) {
+    MtFloat2 result;
+    MtFloat2 base = param->mPos;
+    result = MtFloat2(base.x + pos.x, base.y + pos.y);
+    particle->mPos[0] = particle->mPos[1] = result;
+    offset->unk08 = pos;
+    offset->unk00 = arg4;
+}
+#endif
+
+bool uEffect2D::vf78(const Unk006ae7f0* param, Unk006ae860* particle, const Unk006ae7f0_Offset* offset) {
+    MtFloat2 result;
+    MtFloat2 base = param->mPos;
+    MtFloat2 pos = offset->unk08;
+    result = MtFloat2(base.x + pos.x, base.y + pos.y);
+    particle->mPos[particle->mPosNo] = result;
+    return true;
+}

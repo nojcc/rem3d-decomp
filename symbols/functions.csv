@@ -1753,8 +1753,8 @@ vaddr,name,mangled
 006ae7a0,uEffect2D::FUN_006ae7a0,_ZN9uEffect2D12FUN_006ae7a0Ej
 006ae7d4,uEffect2D::FUN_006ae7d4,_ZN9uEffect2D12FUN_006ae7d4Eb
 006ae7ec,uEffect2D::vf70,_ZN9uEffect2D4vf70Ev
-006ae7f0,uEffect2D::vf74,_ZN9uEffect2D4vf74Ev
-006ae860,uEffect2D::vf78,_ZN9uEffect2D4vf78Ev
+006ae7f0,uEffect2D::vf74,_ZN9uEffect2D4vf74EPK11Unk006ae7f0P11Unk006ae860P18Unk006ae7f0_OffsetRK8MtFloat2S9_
+006ae860,uEffect2D::vf78,_ZN9uEffect2D4vf78EPK11Unk006ae7f0P11Unk006ae860PK18Unk006ae7f0_Offset
 006ae8c0,uEffect2D::vf2C,_ZN9uEffect2D4vf2CEPv
 006ae9ec,uEffect2D::vf20,_ZN9uEffect2D4vf20Ev
 006aeb04,uEffect2D::Dti::~Dti,_ZN9uEffect2D3DtiD1Ev

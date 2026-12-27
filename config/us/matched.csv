@@ -1449,6 +1449,7 @@ address,name,unit
 006ae7a0,_ZN9uEffect2D12FUN_006ae7a0Ej,src/engine/uEffect2D
 006ae7d4,_ZN9uEffect2D12FUN_006ae7d4Eb,src/engine/uEffect2D
 006ae7ec,_ZN9uEffect2D4vf70Ev,src/engine/uEffect2D
+006ae860,_ZN9uEffect2D4vf78EPK11Unk006ae7f0P11Unk006ae860PK18Unk006ae7f0_Offset,src/engine/uEffect2D
 006ae8c0,_ZN9uEffect2D4vf2CEPv,src/engine/uEffect2D
 006ae9ec,_ZN9uEffect2D4vf20Ev,src/engine/uEffect2D
 006aeb04,_ZN9uEffect2D3DtiD1Ev,src/engine/uEffect2D
