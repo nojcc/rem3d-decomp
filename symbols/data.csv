@@ -141,6 +141,7 @@ vaddr,name,unit
 0083b4dc,.constdata,src/engine/sLtPrimitive
 0083bb4c,.constdata,src/engine/sLtRender
 0083c1b8,.constdata,src/engine/sMain
+0083c354,.constdata,src/engine/sPad
 0083c5b4,.constdata,src/engine/sScene
 0083c844,.constdata,src/engine/sUnit
 0083c95c,.constdata,src/engine/uBaseModel
@@ -282,6 +283,7 @@ vaddr,name,unit
 0085d6ac,_ZTV21cPrimTexHandleManager,
 0085dac8,_ZTV26cGUIFontFilterTextureBlend,
 0085db90,_ZTV30cGUIFontFilterGradationOverlay,
+0085dd9c,_ZTV4sPad,
 0085ddcc,_ZTV4uFog,
 0085de18,_ZTV4uGUI,
 0085df18,_ZTV5MtDTI,
@@ -450,6 +452,7 @@ vaddr,name,unit
 00878d08,_ZTVN4nHID17StereoCameraParamE,
 00878f20,_ZTVN4sPad3Pad5MyDTIE,
 00878f34,_ZTVN4sPad3PadE,
+00878f54,_ZTVN4sPad5MyDTIE,
 00878f68,_ZTVN4uFog5MyDTIE,
 00878f7c,_ZTVN4uGUI5MyDTIE,
 00879754,_ZTVN5cArea5MyDTIE,
@@ -657,6 +660,7 @@ vaddr,name,unit
 008be82c,_ZN5sUnit10mpInstanceE,
 008be830,_ZN5sUnit9mLineNameE,
 008be930,_ZN5sUnit10mGroupNameE,
+008bfd00,DAT_008bfd00,
 008bfd08,DAT_008bfd08,
 008bfd2c,DAT_008bfd2c,
 008bfe40,DAT_008bfe40,
@@ -836,6 +840,7 @@ vaddr,name,unit
 0090fd00,_ZN8sLtSound14CategoryFilter3DTIE,
 0090fd24,_ZN8sLtSound6Reverb3DTIE,
 0090fd48,_ZN5sMain3DTIE,
+0090fdd8,_ZN4sPad3DTIE,
 0090fdfc,_ZN4sPad3Pad3DTIE,
 0090fe8c,_ZN9sResource10RemoteInfo3DTIE,
 0090feb0,_ZN6sScene3DTIE,

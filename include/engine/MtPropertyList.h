@@ -61,6 +61,7 @@ class MtProperty {
         TYPE_CYLINDER = 0x31,
         TYPE_RANGEF = 0x37,
         TYPE_HERMITE_CURVE = 0x39,
+        TYPE_VECTOR2 = 0x40,
         TYPE_SEPARATOR = 0x46, // past the end of the table; a guess
         TYPE_RESOURCE = 0x80   // plus the kind of resource; a guess
     };
@@ -168,6 +169,10 @@ class MtProperty {
     }
     MtProperty(MtObject* owner, const char* name, MtFloat2* data, u16 attr = 0, u32 count = 0)
         : mName(name), mType(TYPE_FLOAT2), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
+          mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
+    }
+    MtProperty(MtObject* owner, const char* name, MtVector2* data, u16 attr = 0, u32 count = 0)
+        : mName(name), mType(TYPE_VECTOR2), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
           mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
     }
     // An event: a function to call, with no value.

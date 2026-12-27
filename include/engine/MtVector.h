@@ -19,6 +19,10 @@ struct MtFloat3 {
     MtFloat3(const MtVector3& v);
 };
 
+struct MtVector2 {
+    f32 x, y;
+};
+
 // A least value and how far above it to go.
 struct MtRange {
     f32 low, width;

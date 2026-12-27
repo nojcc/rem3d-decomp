@@ -860,6 +860,9 @@ address,name,unit
 0046c7e4,_ZN4nHID17StereoCameraParam4vf10EP14MtPropertyList,src/engine/nHIDCameraParam
 0046ce04,_ZN4nHID17StereoCameraParam5MyDTID1Ev,src/engine/nHIDCameraParam
 0046ce08,_ZN4nHID17StereoCameraParamD0Ev,src/engine/nHIDCameraParam
+00472890,_ZN4sPad12FUN_00472890Eb,src/engine/sPad
+004728fc,_ZN4sPad12FUN_004728fcEb,src/engine/sPad
+0047296c,_ZN4sPad4vf10EP14MtPropertyList,src/engine/sPad
 00472ebc,_ZN4sPad3Pad12FUN_00472ebcEt,src/engine/sPad
 00473938,_ZN4sPad3Pad12FUN_00473938Et,src/engine/sPad
 00473960,_ZN4sPad3Pad12FUN_00473960Eb,src/engine/sPad
@@ -867,9 +870,14 @@ address,name,unit
 004739a8,_ZN4sPad3Pad12FUN_004739a8Es,src/engine/sPad
 004739c0,_ZN4sPad3Pad12FUN_004739c0Et,src/engine/sPad
 004739d8,_ZN4sPad3Pad5MyDTID1Ev,src/engine/sPad
+004739dc,_ZN4sPad3Pad12FUN_004739dcEv,src/engine/sPad
 004739f8,_ZN4sPad3PadC1Ev,src/engine/sPad
 00473a8c,_ZN4sPad3PadD0Ev,src/engine/sPad
 00473aec,_ZN4sPad3PadD1Ev,src/engine/sPad
+00473dd0,_ZN4sPad5MyDTID1Ev,src/engine/sPad
+0047405c,_ZN4sPad12FUN_0047405cEijj,src/engine/sPad
+004741a0,_ZN4sPadD0Ev,src/engine/sPad
+00474244,_ZN4sPadD1Ev,src/engine/sPad
 004742c4,_ZN4uFog5MyDTID1Ev,src/engine/uFog
 004742c8,_ZN4uFog4vf40EP5cDraw,src/engine/uFog
 004742cc,_ZN4uFogD0Ev,src/engine/uFog
@@ -2234,6 +2242,7 @@ address,name,unit
 006eff68,_ZNK4nHID11CameraParam6getDTIEv,src/engine/nHIDCameraParam
 006effe8,_ZNK4nHID17StereoCameraParam5MyDTI11newInstanceEv,src/engine/nHIDCameraParam
 006f0070,_ZNK4nHID17StereoCameraParam6getDTIEv,src/engine/nHIDCameraParam
+006f0788,_ZNK4sPad12FUN_006f0788Ev,src/engine/sPad
 006f0798,_ZNK4sPad3Pad12FUN_006f0798Ev,src/engine/sPad
 006f07ac,_ZNK4sPad3Pad12FUN_006f07acEv,src/engine/sPad
 006f07b4,_ZNK4sPad3Pad12FUN_006f07b4Ev,src/engine/sPad
@@ -2241,6 +2250,9 @@ address,name,unit
 006f07cc,_ZNK4sPad3Pad12FUN_006f07ccEv,src/engine/sPad
 006f07d8,_ZNK4sPad3Pad5MyDTI11newInstanceEv,src/engine/sPad
 006f0898,_ZNK4sPad3Pad6getDTIEv,src/engine/sPad
+006f08a4,_ZNK4sPad5MyDTI11newInstanceEv,src/engine/sPad
+006f08e4,_ZNK4sPad6getDTIEv,src/engine/sPad
+006f08f0,_ZNK4sPad12FUN_006f08f0Ev,src/engine/sPad
 006f0900,_ZNK4uFog5MyDTI11newInstanceEv,src/engine/uFog
 006f0908,_ZNK4uFog6getDTIEv,src/engine/uFog
 006f0930,_ZNK4uGUI12FUN_006f0930Ev,src/engine/uGUI
