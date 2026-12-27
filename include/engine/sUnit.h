@@ -103,6 +103,8 @@ class sUnit : public cSystem {
     void FUN_00609808(cUnit* unit, const u32* group);
     // Takes unit out of every group.
     void FUN_00609a6c(cUnit* unit);
+    // Probably links a unit into a move line, as addBottom does.
+    void FUN_0060abd4(u32 line, cUnit* unit, const u32* group);
     // Links unit at the end of a move line.
     bool addBottom(u32 line, cUnit* unit, const u32* group) { // the name is ours
         if (unit == 0) {

@@ -844,6 +844,7 @@ vaddr,name,unit
 0089c8a0,_ZTVN9uEffect2D5MyDTIE,
 008a4bd2,DAT_008a4bd2,
 008ab6d0,DAT_008ab6d0,
+008ab6e8,_ZN5mercs12DAT_008ab6e8E,
 008aba60,.data,src/game/uCameraManage
 008aba70,.data,src/game/cCharaStateBase
 008abad8,.data,src/game/cNeckControl
@@ -890,6 +891,8 @@ vaddr,name,unit
 008be7e8,_ZN5sMain10mpInstanceE,
 008be7ec,_ZN6sMouse10mpInstanceE,
 008be7f0,DAT_008be7f0,
+008be800,_ZN4sPad10mpInstanceE,
+008be820,_ZN9sResource10mpInstanceE,
 008be824,_ZN6sScene10mpInstanceE,
 008be82c,_ZN5sUnit10mpInstanceE,
 008be830,_ZN5sUnit9mLineNameE,
@@ -1185,10 +1188,12 @@ vaddr,name,unit
 0090f0c8,_ZN6rAIFSM3DTIE,
 0090f0ec,_ZN10rAIFSMList3DTIE,
 0090f110,_ZN10rAIFSMList4Info3DTIE,
+0090f134,_ZN8rArchive3DTIE,
 0090f1e8,_ZN11rCameraList3DTIE,
 0090f254,_ZN13rCnsTinyChain3DTIE,
 0090f29c,_ZN11rConstraint3DTIE,
 0090f548,_ZN6rModel3DTIE,
+0090f5d8,_ZN10rScheduler3DTIE,
 0090f764,_ZN5sArea3DTIE,
 0090f788,_ZN5sArea8AreaInfo3DTIE,
 0090f888,DAT_0090f888,

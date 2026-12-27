@@ -2,6 +2,11 @@
 // registrations are not here yet: the initialiser's calls of an empty function are not reproduced yet.
 #include "game/cMerceTitleState.h"
 
+#include "engine/rArchive.h"
+#include "engine/sPad.h"
+#include "engine/sResource.h"
+#include "engine/sUnit.h"
+#include "game/Unk008ab6e8.h"
 #include "engine/nDrawResource.h"
 #include "game/Unk004e9718.h"
 #include "game/Unk005ab960.h"
@@ -202,5 +207,87 @@ void cMerceTitleOptionMainState::vf24(cFlowStateManager* manager) {
         unk0C = 0;
     }
 }
+
+void cMerceTitleCapcomLogoState::vf18(cFlowStateManager* manager) {
+    unk08 = sResource::mpInstance->vf30(rArchive::DTI, "archive\\gui\\capcomlogo", 1);
+    unk10 = static_cast<rScheduler*>(sResource::mpInstance->vf30(rScheduler::DTI, "id_merce\\20_title\\CAPCOMlogo", 1));
+    unk18 = static_cast<rScheduler*>(sResource::mpInstance->vf30(rScheduler::DTI, "id_merce\\20_title\\warning", 1));
+}
+
+// As above: the renderer's flag takes two steps.
+#ifdef NON_MATCHING
+void cMerceTitleCapcomLogoState::vf1C(cFlowStateManager* manager) {
+    cFlowStateBase::vf1C(manager);
+    unk0C = new (16) uScheduler;
+    unk0C->FUN_0018b2bc(unk10);
+    unk0C->unk3C = 2.0f;
+    unk0C->FUN_0018b35c(0);
+    unk0C->unk41 = 0;
+    sUnit::mpInstance->FUN_0060abd4(0, unk0C, 0);
+    sLtRender::getInstance()->mEditSettings.mULCDEnable = true;
+    unk14 = new (16) uScheduler;
+    unk1C = 0;
+    unk20 = 0.0f;
+    Unk004e9718::getInstance()->FUN_004e9718(2, 0.0f);
+}
+#endif
+
+// The original reaches the renderer's flag in one load; through the renderer's settings ours takes two steps.
+#ifdef NON_MATCHING
+void cMerceTitleDemoState::vf1C(cFlowStateManager* manager) {
+    cFlowStateBase::vf1C(manager);
+    unk08 = 0;
+    DAT_008ab6e8->unk5C.FUN_005a8438();
+    sLtRender::getInstance()->mEditSettings.mULCDEnable = true;
+}
+#endif
+
+void cMerceTitleDemoState::vf20(cFlowStateManager* manager) {
+    cFlowStateBase::vf20(manager);
+    switch (unk08) {
+        case 0:
+            if (DAT_008ab6e8->unk5C.FUN_00711108()) {
+                unk08++;
+                Unk004e9718::getInstance()->FUN_004e9718(2, 0.5f);
+                DAT_008ab6e8->unk5C.FUN_005a82c0("movie\\m0d_us");
+            }
+            break;
+        case 1: {
+            DAT_008ab6e8->unk5C.FUN_005a8274();
+            sPad* pad = sPad::mpInstance;
+            u32 trg = pad->mPad[0].mState.Trg;
+            if ((trg & (pad->mDecideButton | pad->mCancelButton | 0x1000000 | 8)) ||
+                DAT_008ab6e8->unk5C.FUN_00711108()) {
+                unk08++;
+                Unk004e9718::getInstance()->FUN_004e9770(2, 0.5f);
+            }
+            break;
+        }
+        case 2:
+            if (Unk004e9718::getInstance()->FUN_006fc168(2)) {
+                unk08++;
+            }
+            break;
+        case 3:
+            manager->FUN_004e422c(6);
+            break;
+    }
+}
+
+// The original compares the fade pointer with a zero it keeps in a register.
+#ifdef NON_MATCHING
+void cMerceTitleDemoState::vf24(cFlowStateManager* manager) {
+    cFlowStateBase::vf24(manager);
+    if (sLtRender::getInstance()) {
+        sLtRender::getInstance()->mEditSettings.mULCDEnable = false;
+    }
+    if (DAT_008ab6e8) {
+        DAT_008ab6e8->unk5C.FUN_005a8438();
+    }
+    if (Unk004e9718::getInstance()) {
+        Unk004e9718::getInstance()->FUN_004e9770(2, 0.0f);
+    }
+}
+#endif
 
 } // namespace mercs

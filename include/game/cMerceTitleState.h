@@ -3,6 +3,8 @@
 
 #include "engine/cResource.h"
 #include "engine/cUnit.h"
+#include "engine/rScheduler.h"
+#include "engine/uScheduler.h"
 #include "game/cInitFlowStateBase.h"
 
 namespace mercs {
@@ -54,10 +56,10 @@ class cMerceTitleCapcomLogoState : public cFlowStateBase {
     virtual void vf28(cFlowStateManager* manager);
 
     cResource* unk08;
-    cUnit* unk0C;
-    cResource* unk10;
-    cUnit* unk14;
-    cResource* unk18;
+    uScheduler* unk0C;
+    rScheduler* unk10;
+    uScheduler* unk14;
+    rScheduler* unk18;
     u32 unk1C;
     f32 unk20;
 };

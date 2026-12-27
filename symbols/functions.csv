@@ -170,6 +170,10 @@ vaddr,name,mangled
 00186b2c,uCnsMatrix::~uCnsMatrix,_ZN10uCnsMatrixD0Ev
 00189d38,Unk00189d38::Unk00189d38,_ZN11Unk00189d38C1Ev
 00189f88,uGrassWind::uGrassWind,_ZN10uGrassWindC1Ejfff
+0018b2bc,uScheduler::FUN_0018b2bc,_ZN10uScheduler12FUN_0018b2bcEP10rScheduler
+0018b35c,uScheduler::FUN_0018b35c,_ZN10uScheduler12FUN_0018b35cEa
+0018b464,uScheduler::uScheduler,_ZN10uSchedulerC1Ev
+0018b5f0,uScheduler::operator new,_ZN10uSchedulernwEjj
 0018cd68,MtAllocator::FUN_0018cd68,_ZN11MtAllocator12FUN_0018cd68Ev
 0018cd70,MtAllocator::FUN_0018cd70,_ZN11MtAllocator12FUN_0018cd70Ev
 0018cd80,MtAllocator::FUN_0018cd80,_ZN11MtAllocator12FUN_0018cd80Ev
@@ -1651,7 +1655,6 @@ vaddr,name,mangled
 004ba620,mercs::cOptionMerceParameter::FUN_004ba620,_ZN5mercs21cOptionMerceParameter12FUN_004ba620Eb
 004df9b8,mercs::cMerceTitleDemoState::vf20,_ZN5mercs20cMerceTitleDemoState4vf20EPNS_17cFlowStateManagerE
 004dfb10,mercs::cMerceTitleDemoState::MyDTI::~MyDTI,_ZN5mercs20cMerceTitleDemoState5MyDTID1Ev
-004dfb14,mercs::cMerceTitleDemoState::vf1C,_ZN5mercs20cMerceTitleDemoState4vf1CEPNS_17cFlowStateManagerE
 004dfb5c,mercs::cMerceTitleDemoState::vf24,_ZN5mercs20cMerceTitleDemoState4vf24EPNS_17cFlowStateManagerE
 004dfbd4,mercs::cMerceTitleDemoState::~cMerceTitleDemoState,_ZN5mercs20cMerceTitleDemoStateD0Ev
 004dfc00,mercs::cMerceTitleInitState::vf20,_ZN5mercs20cMerceTitleInitState4vf20EPNS_17cFlowStateManagerE
@@ -1679,9 +1682,12 @@ vaddr,name,mangled
 004dfe74,mercs::cMerceTitleMainMenuState::vf1C,_ZN5mercs24cMerceTitleMainMenuState4vf1CEPNS_17cFlowStateManagerE
 004dfe98,mercs::cMerceTitleMainMenuState::vf24,_ZN5mercs24cMerceTitleMainMenuState4vf24EPNS_17cFlowStateManagerE
 004dfe9c,mercs::cMerceTitleMainMenuState::~cMerceTitleMainMenuState,_ZN5mercs24cMerceTitleMainMenuStateD0Ev
+004dfec8,mercs::cMerceTitleCapcomLogoState::vf18,_ZN5mercs26cMerceTitleCapcomLogoState4vf18EPNS_17cFlowStateManagerE
+004dff98,mercs::cMerceTitleCapcomLogoState::vf20,_ZN5mercs26cMerceTitleCapcomLogoState4vf20EPNS_17cFlowStateManagerE
 004e08a4,mercs::cMerceTitleCapcomLogoState::MyDTI::~MyDTI,_ZN5mercs26cMerceTitleCapcomLogoState5MyDTID1Ev
 004e0978,mercs::cMerceTitleCapcomLogoState::vf28,_ZN5mercs26cMerceTitleCapcomLogoState4vf28EPNS_17cFlowStateManagerE
 004e09c4,mercs::cMerceTitleCapcomLogoState::vf24,_ZN5mercs26cMerceTitleCapcomLogoState4vf24EPNS_17cFlowStateManagerE
+004e0a70,mercs::cMerceTitleCapcomLogoState::~cMerceTitleCapcomLogoState,_ZN5mercs26cMerceTitleCapcomLogoStateD0Ev
 004e0a9c,mercs::cMerceTitleOptionMainState::vf20,_ZN5mercs26cMerceTitleOptionMainState4vf20EPNS_17cFlowStateManagerE
 004e0bb8,mercs::cMerceTitleOptionMainState::MyDTI::~MyDTI,_ZN5mercs26cMerceTitleOptionMainState5MyDTID1Ev
 004e0bbc,mercs::cMerceTitleOptionMainState::vf1C,_ZN5mercs26cMerceTitleOptionMainState4vf1CEPNS_17cFlowStateManagerE
@@ -1735,6 +1741,7 @@ vaddr,name,mangled
 004e61c0,mercs::FUN_004e61c0,_ZN5mercs12FUN_004e61c0Ef
 004e6230,mercs::FUN_004e6230,_ZN5mercs12FUN_004e6230Ef
 004e6390,mercs::FUN_004e6390,_ZN5mercs12FUN_004e6390ERK9MtVector3S2_f
+004e9770,mercs::Unk004e9718::FUN_004e9770,_ZN5mercs11Unk004e971812FUN_004e9770Eif
 004ea6b0,mercs::cCharaListener::vf1C,_ZN5mercs14cCharaListener4vf1CEv
 004ebc30,mercs::UnkD14::FUN_004ebc30,_ZN5mercs6UnkD1412FUN_004ebc30Ev
 004ebe68,mercs::rItemParam::vf10,_ZN5mercs10rItemParam4vf10EP14MtPropertyList
@@ -2553,6 +2560,9 @@ vaddr,name,mangled
 005a7ff4,mercs::uCnsScale::vf5C,_ZN5mercs9uCnsScale4vf5CEv
 005a7ff8,mercs::uCnsScale::vf58,_ZN5mercs9uCnsScale4vf58Ev
 005a8024,mercs::uCnsScale::~uCnsScale,_ZN5mercs9uCnsScaleD0Ev
+005a8274,mercs::Unk005a8438::FUN_005a8274,_ZN5mercs11Unk005a843812FUN_005a8274Ev
+005a82c0,mercs::Unk005a8438::FUN_005a82c0,_ZN5mercs11Unk005a843812FUN_005a82c0EPKc
+005a8438,mercs::Unk005a8438::FUN_005a8438,_ZN5mercs11Unk005a843812FUN_005a8438Ev
 005a87cc,mercs::Unk008d5950::FUN_005a87cc,_ZN5mercs11Unk008d595012FUN_005a87ccERK9MtVector3b
 005a8b5c,mercs::cSkillPack::vf10,_ZN5mercs10cSkillPack4vf10EP14MtPropertyList
 005a8bb0,mercs::cSkillPack::FUN_005a8bb0,_ZN5mercs10cSkillPack12FUN_005a8bb0Ev
@@ -3028,6 +3038,7 @@ vaddr,name,mangled
 0060a9e0,sUnit::UnitGroup::UnitGroup,_ZN5sUnit9UnitGroupC2Ev
 0060aa10,sUnit::UnitGroup::~UnitGroup,_ZN5sUnit9UnitGroupD0Ev
 0060ab00,sUnit::UnitGroup::~UnitGroup,_ZN5sUnit9UnitGroupD1Ev
+0060abd4,sUnit::FUN_0060abd4,_ZN5sUnit12FUN_0060abd4EjP5cUnitPKj
 0060ac74,sUnit::vf3C,_ZN5sUnit4vf3CEh
 0060ae30,sUnit::vf28,_ZN5sUnit4vf28Ev
 0060af84,sUnit::~sUnit,_ZN5sUnitD0Ev
@@ -4311,6 +4322,7 @@ vaddr,name,mangled
 006fa838,mercs::cMerceTitleMainMenuState::MyDTI::newInstance,_ZNK5mercs24cMerceTitleMainMenuState5MyDTI11newInstanceEv
 006fa888,mercs::cMerceTitleMainMenuState::getDTI,_ZNK5mercs24cMerceTitleMainMenuState6getDTIEv
 006fa894,mercs::cMerceTitleCapcomLogoState::MyDTI::newInstance,_ZNK5mercs26cMerceTitleCapcomLogoState5MyDTI11newInstanceEv
+006fa904,mercs::cMerceTitleCapcomLogoState::getDTI,_ZNK5mercs26cMerceTitleCapcomLogoState6getDTIEv
 006fa910,mercs::cMerceTitleOptionMainState::MyDTI::newInstance,_ZNK5mercs26cMerceTitleOptionMainState5MyDTI11newInstanceEv
 006fa968,mercs::cMerceTitleOptionMainState::getDTI,_ZNK5mercs26cMerceTitleOptionMainState6getDTIEv
 006fa974,mercs::cMerceTitlePressStartState::MyDTI::newInstance,_ZNK5mercs26cMerceTitlePressStartState5MyDTI11newInstanceEv
@@ -4321,6 +4333,7 @@ vaddr,name,mangled
 006faa64,mercs::cMerceTitleSystemCheckState::getDTI,_ZNK5mercs27cMerceTitleSystemCheckState6getDTIEv
 006fac98,mercs::cFlowStateManager::MyDTI::newInstance,_ZNK5mercs17cFlowStateManager5MyDTI11newInstanceEv
 006fad14,mercs::cFlowStateManager::getDTI,_ZNK5mercs17cFlowStateManager6getDTIEv
+006fc168,mercs::Unk004e9718::FUN_006fc168,_ZNK5mercs11Unk004e971812FUN_006fc168Ei
 006fc738,mercs::rItemParam::ItemParam::getDTI,_ZNK5mercs10rItemParam9ItemParam6getDTIEv
 006fc83c,mercs::uCharaBase::FUN_006fc83c,_ZNK5mercs10uCharaBase12FUN_006fc83cEv
 006fc884,mercs::uCharaBase::FUN_006fc884,_ZNK5mercs10uCharaBase12FUN_006fc884Ev
@@ -4516,6 +4529,7 @@ vaddr,name,mangled
 00710a34,mercs::rLodParam::cParam::getDTI,_ZNK5mercs9rLodParam6cParam6getDTIEv
 00710a58,mercs::uCnsScale::MyDTI::newInstance,_ZNK5mercs9uCnsScale5MyDTI11newInstanceEv
 00710ad8,mercs::uCnsScale::getDTI,_ZNK5mercs9uCnsScale6getDTIEv
+00711108,mercs::Unk005a8438::FUN_00711108,_ZNK5mercs11Unk005a843812FUN_00711108Ev
 007111e0,mercs::cSkillPack::FUN_007111e0,_ZNK5mercs10cSkillPack12FUN_007111e0Ej
 00711300,mercs::cSkillPack::FUN_00711300,_ZNK5mercs10cSkillPack12FUN_00711300Ej
 00711334,mercs::cSkillPack::MyDTI::newInstance,_ZNK5mercs10cSkillPack5MyDTI11newInstanceEv
