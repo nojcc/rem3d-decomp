@@ -63,12 +63,17 @@ class Project:
             return {int(r["address"], 16): r["unit"] for r in csv.DictReader(f)}
 
     def functions(self):
-        """address -> {size, code, thumb} for every function of the table (its data rows are left out)."""
+        """address -> {size, code, thumb, group} for every function of the table (its data rows are left out)."""
         if not self.table_path.exists():
             raise BuildError("no function table %s" % self.table_path)
         with open(self.table_path) as f:
             return {
-                int(r["address"], 16): {"size": int(r["size"]), "code": int(r["code"]), "thumb": r["thumb"] == "1"}
+                int(r["address"], 16): {
+                    "size": int(r["size"]),
+                    "code": int(r["code"]),
+                    "thumb": r["thumb"] == "1",
+                    "group": r.get("group") or "",
+                }
                 for r in csv.DictReader(f)
                 if r["kind"] == "func"
             }

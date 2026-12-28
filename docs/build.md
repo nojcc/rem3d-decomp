@@ -107,7 +107,8 @@ no range holds it.
 
 The README's badges read `badges/code.json` and `badges/functions.json` on the project's GitHub Pages. On every push to
 `main`, `.github/workflows/pages.yml` writes them with `python3 tools/badges.py` from the function table and
-`config/us/matched.csv`, and publishes them.
+`config/us/matched.csv`, and publishes them. They count the table's groups `main`, `uncertain` and `startup` only
+([executable.md](executable.md#groups)); `tools/progress.py` also prints every group.
 
 ## Checks
 

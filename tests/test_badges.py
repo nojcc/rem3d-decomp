@@ -6,11 +6,11 @@ import badges
 import pytest
 from project import BuildError
 
-TABLE = """address,size,code,thumb,kind
-00100000,16,12,0,func
-00100010,3000,3000,0,func
-00100bc8,8,0,0,data
-00100bd0,4,0,0,pad
+TABLE = """address,size,code,thumb,kind,group
+00100000,16,12,0,func,main
+00100010,3000,3000,0,func,uncertain
+00100bc8,8,0,0,data,
+00100bd0,4,0,0,pad,
 """
 
 
@@ -44,6 +44,16 @@ def test_numbers(tmp_path):
 )
 def test_percentages(value, text):
     assert badges.pct(value) == text
+
+
+def test_only_the_project_s_groups_count(tmp_path):
+    args = project(tmp_path, matched=("00100000", "00100c00", "00100c10"))
+    with (tmp_path / "config" / "us" / "functions.csv").open("a") as table:
+        for address, group in (("00100c00", "startup"), ("00100c10", "demo"), ("00100c20", "sdk")):
+            table.write("%s,16,16,0,func,%s\n" % (address, group))
+    assert badges.main(args) == 0
+    # the demo's match and the SDK's function count in neither number
+    assert messages(tmp_path) == ["0.92%", "2 / 3"]
 
 
 def test_unknown_function_refused(tmp_path):

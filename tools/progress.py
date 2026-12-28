@@ -31,6 +31,21 @@ def summarize(report, functions, libraries):
     return sum(r[1] for r in rows), sum(f["code"] for f in functions.values()), rows
 
 
+def by_group(report, functions):
+    """[(group, matched, total, matched functions, functions)], by the table's group column."""
+    totals, matched = {}, {}
+    for f in functions.values():
+        totals.setdefault(f["group"] or "-", []).append(f["code"])
+    for f in report["functions"]:
+        row = functions.get(int(f["address"], 16))
+        if row:
+            matched.setdefault(row["group"] or "-", []).append(f["code"])
+    return [
+        (group, sum(matched.get(group, [])), sum(codes), len(matched.get(group, [])), len(codes))
+        for group, codes in sorted(totals.items())
+    ]
+
+
 def part(matched, total):
     if total is None:
         return "%d bytes" % matched
@@ -46,10 +61,14 @@ def main(argv=None):
     path = project.build / "report.json"
     if not path.exists():
         raise BuildError("no build/us/report.json: run python3 compile.py first")
-    matched, total, rows = summarize(json.loads(path.read_text()), project.functions(), project.config["libraries"])
+    report, functions = json.loads(path.read_text()), project.functions()
+    matched, total, rows = summarize(report, functions, project.config["libraries"])
     print("matched code: %s" % part(matched, total))
     for name, m, t, count in rows:
         print("  %-10s %s, %d functions" % (name, part(m, t), count))
+    print("by group:")
+    for name, m, t, count, of in by_group(report, functions):
+        print("  %-10s %s, %d of %d functions" % (name, part(m, t), count, of))
     return 0
 
 

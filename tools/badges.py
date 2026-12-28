@@ -4,11 +4,11 @@
     python3 tools/badges.py              # writes build/badges/badges/code.json and functions.json
     python3 tools/badges.py --out _site  # what .github/workflows/pages.yml publishes
 
-The numbers come from committed files only. The totals cover all the code of the executable that
-config/us/functions.csv lists: both programs, the engine and the libraries. A function is a row of kind "func"; the
-rows of kind "data" and "pad" are no functions. Code is the table's "code" column, a function without its literal
-pool, as in tools/progress.py. The matched functions are those of config/us/matched.csv: a build fails unless each of
-them has the original's size and bytes.
+The numbers come from committed files only. They cover the functions of config/us/functions.csv in the groups of
+COUNTED, the main game and the engine: the Revelations demo and the third-party libraries count neither as matched
+nor in the totals. A function is a row of kind "func"; the rows of kind "data" and "pad" are no functions. Code is the
+table's "code" column, a function without its literal pool, as in tools/progress.py. The matched functions are those of
+config/us/matched.csv: a build fails unless each of them has the original's size and bytes.
 """
 
 import argparse
@@ -21,6 +21,8 @@ for folder in (HERE, HERE / "checks"):
     sys.path.insert(0, str(folder))
 from matched_kept import read_list  # noqa: E402
 from project import VERSION, BuildError, Project  # noqa: E402
+
+COUNTED = ("main", "uncertain", "startup")  # the groups of docs/executable.md that the project covers
 
 
 def pct(value):
@@ -52,11 +54,13 @@ def badges(project):
     unknown = [address for address in matched if address not in functions]
     if unknown:
         raise BuildError("config/%s/matched.csv lists %08x, which is no function" % (VERSION, unknown[0]))
-    code = sum(functions[address]["code"] for address in matched)
-    total = sum(f["code"] for f in functions.values())
+    counted = {address: f for address, f in functions.items() if f["group"] in COUNTED}
+    matched = [address for address in matched if address in counted]
+    code = sum(counted[address]["code"] for address in matched)
+    total = sum(f["code"] for f in counted.values())
     files = {
         "badges/code.json": badge("Code", pct(100.0 * code / total if total else 0)),
-        "badges/functions.json": badge("Functions", "{:,} / {:,}".format(len(matched), len(functions))),
+        "badges/functions.json": badge("Functions", "{:,} / {:,}".format(len(matched), len(counted))),
     }
     return {path: json.dumps(value, indent=1) + "\n" for path, value in files.items()}
 

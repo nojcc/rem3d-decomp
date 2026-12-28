@@ -5,6 +5,7 @@
 
 A WIP matching decompilation of *Resident Evil: The Mercenaries 3D* for the Nintendo 3DS. The goal
 is source code that compiles to the same bytes as the original game.
+The Revelations demo and third-party libraries in the same executable are excluded from the progress numbers.
 
 **Supported version:** USA, 1.0 (`CTR-P-ABME`)
 
