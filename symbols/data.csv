@@ -218,6 +218,7 @@ vaddr,name,unit
 00840c44,.constdata,src/engine/rConvexHull
 00840dfc,.constdata,src/engine/rNavigationMesh
 00841054,.constdata,src/engine/sVibration
+00841124,.constdata,src/engine/uCnsGroup
 00841768,.constdata,src/engine/uFog
 00841aa0,configuration_table,src/zlib/1.2.1/deflate
 00841b18,lenfix,src/zlib/1.2.1/inflate
@@ -404,6 +405,7 @@ vaddr,name,unit
 0085f354,_ZTV9cAIPacket,
 0085f374,_ZTV9cGUIObj2D,
 0085f564,_ZTV9sLtRender,
+0085f680,_ZTV9uCnsGroup,
 0085f718,_ZTV9uColorFog,
 0085f764,_ZTV9uEffect2D,
 0085f8ac,_ZTVN10cAIFSMData4CoreE,
@@ -1057,6 +1059,13 @@ vaddr,name,unit
 0089c518,_ZTVN8uSoundSe5MyDTIE,
 0089c590,_ZTVN9cResource5MyDTIE,
 0089c644,_ZTVN9sResource10RemoteInfoE,
+0089c748,_ZTVN9uCnsGroup5MyDTIE,
+0089c75c,_ZTVN9uCnsGroup5cNode5MyDTIE,
+0089c770,_ZTVN9uCnsGroup5cNodeE,
+0089c790,_ZTVN9uCnsGroup6cGroup5MyDTIE,
+0089c7a4,_ZTVN9uCnsGroup6cGroupE,
+0089c7f4,_ZTVN9uCnsGroup9cCnsChild5MyDTIE,
+0089c808,_ZTVN9uCnsGroup9cCnsChildE,
 0089c88c,_ZTVN9uColorFog5MyDTIE,
 0089c8a0,_ZTVN9uEffect2D5MyDTIE,
 008a4bd2,DAT_008a4bd2,
@@ -1635,6 +1644,10 @@ vaddr,name,unit
 00918308,_ZN10sCollision21ScrColInfoPreTraverse3DTIE,
 0091832c,_ZN10sCollision15ScrColInfoFind43DTIE,
 00918350,_ZN10sVibration3DTIE,
+00918374,_ZN9uCnsGroup3DTIE,
+00918398,_ZN9uCnsGroup5cNode3DTIE,
+009183bc,_ZN9uCnsGroup6cGroup3DTIE,
+009183e0,_ZN9uCnsGroup9cCnsChild3DTIE,
 00918428,_ZN9uEffect2D3DTIE,
 0091844c,_ZN14uEffectEmitter3DTIE,
 009184b8,_ZN12uGrassEffect3DTIE,
