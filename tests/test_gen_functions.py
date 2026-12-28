@@ -78,6 +78,12 @@ def test_a_pointer_splits_what_a_tail_branch_would_swallow():
     assert table(words, [BASE + 4]) == [(0, 4, 4, "func"), (4, 4, 4, "func"), (8, 4, 4, "func")]
 
 
+def test_a_number_that_looks_like_an_address_does_not_cut_a_tail_call_off():
+    # push {r4, lr}; pop {r4, lr}; bx r2, where a word of the data holds the address of the bx
+    words = [PUSH, POP_LR, 0xE12FFF12]
+    assert table(words, [BASE + 8]) == [(0, 12, 12, "func")]
+
+
 def test_an_early_return_before_the_frame_is_one_function():
     words = [CMP, branch(BASE + 4, BASE + 16, cond=NE), MOV, RET, PUSH, POP]
     assert table(words) == [(0, 24, 24, "func")]

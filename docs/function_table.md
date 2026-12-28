@@ -26,6 +26,8 @@ function starts after the last instruction and the pool.
   or `.data` point at. Calls and unconditional branches that leave a function add more, until nothing changes.
 - **Flow** covers conditional branches, both forms of switch (a table of addresses, a run of branch slots),
   calls through a register, and a `push` scheduled after the first instructions or after an early return.
+- **A `pop` that restores `lr`** returns nowhere, so the function goes on. An address right after it that the data
+  or a pool only holds does not start a function: GPU register numbers look like that. A call or branch there does.
 - **Pools and strings** are whatever a PC-relative load or an `ADR` in the function reaches.
 - **Each path carries its state:** whether `lr` is saved on the stack, how many bytes it has there, and which
   condition holds since the flags were last set. So `popne {..., lr}; bne` is one exit, and nothing runs past a

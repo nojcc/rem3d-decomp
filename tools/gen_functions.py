@@ -256,7 +256,7 @@ def explore(image, entry, limit, entries, pointers):
             following = addr + 4
             if following < limit:
                 if following in pointers or following in entries:
-                    if starts_function(following) or arm_scan.is_pop_lr(w):
+                    if starts_function(following) or (arm_scan.is_pop_lr(w) and following in entries):
                         break
             work.extend((following, other) for other in after[1:])
             addr, state = following, after[0]
