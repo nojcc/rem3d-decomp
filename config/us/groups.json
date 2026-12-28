@@ -1,0 +1,201 @@
+{
+  "libraries": {
+    "ranges": [
+      ["0x3200ac", "0x320124", "mobiclip", "likely", "mw C++ destructors: call the Mobiclip C code; vtables 863168-8631bc are built by the movie code that reports mw::mo create failures (6483ec)"],
+      ["0x320124", "0x329ff8", "sdk", "proven", "nn band: service names ac:u dsp::DSP ndm:u with inline TLS and svc IPC wrappers"],
+      ["0x329ff8", "0x3a18e0", "nex", "proven", "nn::nex band: NEX protocol strings and NEX-only call graph; name order after nn::ndm"],
+      ["0x3a18e0", "0x3b6138", "sdk", "proven", "nn after nex: callers are SDK only; nwm::UDS soc:U frd:u cam:u"],
+      ["0x3ae24c", "0x3ae390", "unknown", "guess", "calls lookup tables that engine code also uses and takes a parameter struct from engine callers; may be Capcom code with an nn name"],
+      ["0x3b64f8", "0x3b65d8", "nex", "likely", "constructor of the NEX class with vtable 866c2c: NEX allocator 339a6c; called only by NEX"],
+      ["0x3b7134", "0x3b713c", "sdk", "guess", "slot 0 and destructor of the object that 0x737450 builds at 0x913cac, which the runtime's start uses; below them is engine code, above them the demo's"],
+      ["0x468e7c", "0x4694b8", "runtime", "likely", "C++ standard library (__rw): RWSTDERR and Exception: %s. strings; called by the library code at 720b2c-721bb0"],
+      ["0x60bd2c", "0x60e678", "mobiclip", "likely", "moflex demuxer: stream/sync log strings; entered from the Mobiclip C API; its errors are mw::mo::moflex::Demuxer"],
+      ["0x6d5bfc", "0x6d5f50", "sdk", "likely", "const members used by the nn band (nn::fs calls); no Mobiclip referrer found"],
+      ["0x6d5f50", "0x6dabfc", "nex", "likely", "const members referenced by NEX code and NEX vtables up to 866af4"],
+      ["0x6dabfc", "0x6dadd4", "sdk", "likely", "const members of nn after nex (call 3a1924; vtables 867178-8671ec)"],
+      ["0x720b1c", "0x721bb0", "runtime", "likely", "C++ standard library: POSIX/locale/exception code and vtables"],
+      ["0x72224c", "0x722298", "engine", "likely", "operator delete[] that calls the engine allocator 314fa4 (replaced operator)"],
+      ["0x722298", "0x7222a8", "sdk", "likely", "vtable slot in an SDK table; calls 320a0c"],
+      ["0x7222a8", "0x7222f4", "engine", "likely", "operator delete calling the engine allocator 314fa4"],
+      ["0x7222f4", "0x722300", "unknown", "guess", "operator new or delete forwarder to the C heap"],
+      ["0x72235c", "0x72239c", "unknown", "guess", "operator new over the C heap; replaced or library not decided"],
+      ["0x7223f8", "0x7224f8", "runtime", "guess", "helpers that call only the C runtime"],
+      ["0x722524", "0x7225f0", "sdk", "guess", "small struct clear and copy helpers whose callers are SDK (and NEX)"],
+      ["0x72260c", "0x724be4", "runtime", "likely", "__hardfp math library (names in symbols/functions.csv) and its helpers"],
+      ["0x724be4", "0x724c0c", "runtime", "proven", "__aeabi_atexit"],
+      ["0x724be8", "0x724c0c", "runtime", "guess", "called by the C++ library only"],
+      ["0x72500c", "0x725010", "runtime", "proven", "__cxa_guard_release"],
+      ["0x725010", "0x725048", "runtime", "guess", "atexit/guard support that calls 7223f8"],
+      ["0x725048", "0x7258c4", "sdk", "likely", "graphics driver: GPU state at 8be9dc and command buffer; called only by C graphics functions"],
+      ["0x725954", "0x725bbc", "runtime", "likely", "floorf and trigonometry argument reduction"],
+      ["0x725bbc", "0x725bd8", "sdk", "likely", "graphics driver helper"],
+      ["0x725be8", "0x72e99c", "sdk", "likely", "graphics driver: large GPU command generators called only by C graphics functions"]
+    ],
+    "c_ranges": [
+      ["0x10004c", "0x10006c", "sdk", "guess", "hand-written 3x4 matrix copy (VFP register blocks, assembly section); 3 of 5 callers are SDK"],
+      ["0x10006c", "0x100188", "sdk", "likely", "hand-written 3x4 matrix inverse in assembly; only caller is SDK code"],
+      ["0x100188", "0x1001c4", "sdk", "likely", "hand-written matrix-vector assembly; only callers are SDK code"],
+      ["0x1001c4", "0x100590", "unknown", "guess", "hand-written VFP vertex loop saving FPSCR; only caller is engine 6911c4; neither SDK nor Capcom provable"],
+      ["0x100590", "0x1005bc", "sdk", "guess", "stack-buffer call thunk in assembly; only caller is SDK 3230b0 (could be a C library alloca helper)"],
+      ["0x1005bc", "0x100ce0", "runtime", "likely", "alignment-dispatch memcpy/memmove of the ARM C library"],
+      ["0x100ce0", "0x100d4c", "sdk", "likely", "one-instruction supervisor call stubs (nn::svc): r0 out-parameter store after svc"],
+      ["0x100d4c", "0x100d50", "runtime", "guess", "4-byte entry, not an svc stub"],
+      ["0x100d50", "0x100d88", "sdk", "likely", "one-instruction supervisor call stubs (nn::svc): r0 out-parameter store after svc"],
+      ["0x100d88", "0x103ef0", "runtime", "likely", "ARM C library: 64-bit shifts, snprintf family, string, rand, qsort, stdio, heap helpers"],
+      ["0x103ef0", "0x123dc0", "mobiclip", "likely", "SIMD media instructions, computed jumps, no compiler frames; entered from the Mobiclip C layer (7a14a8 -> 10f758)"],
+      ["0x123dc0", "0x123dd0", "sdk", "likely", "stack switch (mov sp,r0; bx r1): only caller is SDK thread code 3237c4"],
+      ["0x78f46c", "0x790880", "sdk", "likely", "OpenGL ES driver (nngx/GLES): state globals 8be9e0/8bff20/8c0240, PICA command words; names sort before _tr_align"],
+      ["0x790880", "0x796790", "zlib", "likely", "zlib 1.2.1 deflate: exported names known, static helpers between them"],
+      ["0x796790", "0x796ba0", "sdk", "likely", "GL state setter writing PICA command words and GL globals"],
+      ["0x796ba0", "0x796bc8", "runtime", "likely", "fabs (clears the sign bit of a double); sorts between deflate_stored and fill_window"],
+      ["0x796bc8", "0x797250", "zlib", "likely", "fill_window and flush_pending of both zlib copies"],
+      ["0x79727c", "0x797290", "zlib", "likely", "zcfree of the second copy, falls into free"],
+      ["0x7972dc", "0x79efe4", "sdk", "likely", "OpenGL ES driver: GL enums, GL state globals, PICA words; called by nDraw; names between free and inflate"],
+      ["0x79efe4", "0x7a12a0", "zlib", "likely", "zlib 1.2.1 inflate, inflate_fast, inflate_table (error strings; inflateEnd matches)"],
+      ["0x7a12a0", "0x7a12a8", "zlib", "likely", "zcalloc of the second copy"],
+      ["0x7a1304", "0x7a25cc", "mobiclip", "likely", "Mobiclip C layer: five modules with own allocator globals 8be9b4..8be9d4, one per version tag; called by uMovie and mw"],
+      ["0x7a25cc", "0x7a5338", "sdk", "likely", "OpenGL ES / nngx: globals 910ae8, 8bff20, PICA words; called by nDraw; names between Mobiclip's and zlib prefix"],
+      ["0x7a5338", "0x7a53ec", "sdk", "likely", "C wrappers called only by SDK code"],
+      ["0x7a53ec", "0x7a5468", "nex", "guess", "time-scaled sleep wrapper; only caller is NEX 39d044 (could be SDK)"],
+      ["0x7a5468", "0x7aad2c", "zlib", "likely", "second zlib 1.2.3 copy (NEX) with its static helpers"],
+      ["0x7aad2c", "0x7adcf0", "sdk", "likely", "OpenGL ES driver: GL error codes 501/502, GL globals, callbacks registered by 7a3720"],
+      ["0x7adcf0", "0x7adf48", "zlib", "likely", "updatewindow of both copies"],
+      ["0x7adf48", "0x7ae758", "sdk", "likely", "OpenGL ES driver: GL enums/error code 500, state globals"],
+      ["0x7ae758", "0x7ae774", "zlib", "likely", "zcalloc and zcfree"],
+      ["0x7fd930", "0x7fdfa0", "runtime", "likely", "Rogue Wave C++ library: used by the RWSTDERR exception printer 468fdc and its callers 720c84..72197c"],
+      ["0x7fe1dc", "0x7fe7bc", "nex", "likely", "templates called only by NEX"],
+      ["0x7fe8dc", "0x7ff6b0", "nex", "likely", "templates called only by NEX"],
+      ["0x7ff6b0", "0x7ffb28", "mobiclip", "likely", "MoLiveAllocator templates (their error string) used by the moflex demuxer"],
+      ["0x7fffb0", "0x8000c8", "nex", "likely", "template called only by NEX"],
+      ["0x8000c8", "0x800178", "mobiclip", "likely", "template called only by the moflex demuxer"],
+      ["0x800178", "0x800460", "nex", "likely", "template called only by NEX"],
+      ["0x800460", "0x8007b0", "mobiclip", "likely", "MoLiveAllocator template (its error string)"],
+      ["0x8007b0", "0x800bc0", "nex", "likely", "templates called only by NEX"],
+      ["0x800bc0", "0x800be8", "runtime", "guess", "part of the Rogue Wave exception code (calls 720d44)"],
+      ["0x800be8", "0x80115c", "runtime", "likely", "integer/float conversion and math error helpers (__aeabi_*)"],
+      ["0x80115c", "0x801168", "sdk", "guess", "svc 3 ExitProcess and the nop before it"],
+      ["0x8011cc", "0x80124c", "runtime", "likely", "C library start: constructor list and locale set-up"],
+      ["0x80124c", "0x801298", "sdk", "likely", "nninit start-up: heap sizing through svc and ControlMemory"],
+      ["0x801298", "0x8012a4", "runtime", "guess", "FPSCR initialisation"],
+      ["0x8012a4", "0x8012b8", "sdk", "likely", "calls SDK start-up 801900"],
+      ["0x8012b8", "0x801318", "unknown", "guess", "allocation set-up with no known caller"],
+      ["0x8013a8", "0x8013ac", "runtime", "guess", "4-byte entry hook"],
+      ["0x8013ac", "0x801578", "sdk", "likely", "SDK start-up and svc wrappers"],
+      ["0x801900", "0x801954", "sdk", "likely", "SDK start-up and svc wrappers"],
+      ["0x803804", "0x803f84", "sdk", "likely", "nn::fs / nn::os initialisation and thin wrappers (string fs:USER, svc)"],
+      ["0x804508", "0x8045ac", "unknown", "guess", "atomic increment/decrement/exchange helpers: inline library code and Capcom code look alike"],
+      ["0x8045ac", "0x8045dc", "sdk", "likely", "svc 0x21 and 0x17 wrappers"],
+      ["0x8045dc", "0x804620", "runtime", "likely", "snprintf form calling the printf core"],
+      ["0x8049ec", "0x8060b8", "sdk", "likely", "nn::fs, nn::os, srv, cfg: svc and IPC wrappers, service names"],
+      ["0x8066c8", "0x806828", "unknown", "guess", "wait with timeout (svc, atomics) used by engine file code; SDK lock or Capcom wrapper"],
+      ["0x807058", "0x80709c", "unknown", "guess", "8-byte copy helper used by SDK and engine"],
+      ["0x807144", "0x807204", "sdk", "likely", "SDK heap object set-up and pointer getters"],
+      ["0x807204", "0x807208", "runtime", "guess", "branch of the printf core"],
+      ["0x807208", "0x807268", "sdk", "likely", "svc stubs"],
+      ["0x807268", "0x8074d0", "runtime", "likely", "snprintf, strcpy, strlen, memclr (ARM C library)"],
+      ["0x8074d0", "0x807548", "unknown", "guess", "list-clear template; its table is referenced by demo code only"],
+      ["0x807548", "0x807598", "runtime", "likely", "snprintf, strcpy, strlen, memclr (ARM C library)"],
+      ["0x8075bc", "0x807d50", "runtime", "likely", "memset, strcmp, printf core"],
+      ["0x807d50", "0x807d98", "unknown", "guess", "table-driven case-insensitive compare; C library or engine"],
+      ["0x807f18", "0x809074", "sdk", "likely", "nn::fs / nn::os: IPC, svc, TLS, result codes"],
+      ["0x809608", "0x8097b4", "sdk", "likely", "date and time conversion used by SDK code"],
+      ["0x8097b4", "0x809840", "runtime", "likely", "__aeabi vector constructor and C math wrapper"],
+      ["0x809840", "0x809904", "sdk", "likely", "debug panic, break, svc and heap thunks"],
+      ["0x809904", "0x80a4e4", "runtime", "likely", "__aeabi_ldivmod and printf core"],
+      ["0x80a9f0", "0x80aacc", "sdk", "likely", "critical section enter/leave (thread register, ldrex), the SDK header form"],
+      ["0x80aacc", "0x80c8c0", "sdk", "likely", "SDK os/fs/IPC layer (thread register, svc)"],
+      ["0x80c8c0", "0x80c8d0", "sdk", "guess", "reads an SDK global"],
+      ["0x80cb54", "0x80cc1c", "runtime", "likely", "locale lookup for the C library"],
+      ["0x80cc1c", "0x80cd90", "sdk", "likely", "SDK lock and svc stubs"],
+      ["0x80cd90", "0x80d02c", "runtime", "likely", "C library per-thread data and printf core"],
+      ["0x80d02c", "0x80d04c", "sdk", "guess", "tiny helper used almost only by SDK and NEX"],
+      ["0x80d04c", "0x80d058", "mobiclip", "guess", "entry of a moflex demuxer table"],
+      ["0x80d058", "0x80d43c", "runtime", "likely", "__aeabi_memcpy, printf core"],
+      ["0x80d43c", "0x80dac4", "sdk", "likely", "IPC wrappers, svc, locks and result handling"],
+      ["0x80dac4", "0x80dae0", "runtime", "likely", "__cxa_guard_acquire and its helper"],
+      ["0x80dae0", "0x80dbb0", "sdk", "likely", "time conversion used by SDK code"],
+      ["0x80dbb0", "0x80dc44", "runtime", "likely", "__cxa_guard_acquire and its helper"],
+      ["0x80dc44", "0x80dc68", "sdk", "guess", "static destructor registration for an SDK object"],
+      ["0x80dc68", "0x80dc80", "runtime", "likely", "C library printf entry points"],
+      ["0x80dc80", "0x80df70", "runtime", "likely", "__aeabi_uldivmod"],
+      ["0x80df70", "0x80df7c", "sdk", "guess", "called only by SDK"],
+      ["0x80df7c", "0x80ef48", "runtime", "likely", "memcpy4 and floating point printf"],
+      ["0x80ef48", "0x80f180", "sdk", "likely", "svc 0x32 wrappers and calendar conversion (146097 days)"],
+      ["0x80f180", "0x80f1e4", "unknown", "guess", "destructor of a list-owning object used by SDK and engine"],
+      ["0x80f1e4", "0x80f21c", "sdk", "likely", "IPC wrapper"],
+      ["0x80f224", "0x8101c8", "runtime", "likely", "signal/raise, math, scanf, start of static constructors"]
+    ],
+    "by_referrers": [
+      ["0x720b1c", "0x72e99c", "thunks, operators and the C++ library"],
+      ["0x7d0574", "0x7d5fe8", "templates"],
+      ["0x7d9c58", "0x7f5480", "templates"],
+      ["0x7fa050", "0x7fcd84", "templates"]
+    ],
+    "thunks": {
+      "range": ["0x721bb0", "0x72223c"],
+      "reason": "one-branch forwarders between the C++ library and the operators"
+    },
+    "replaced_operators": {
+      "range": ["0x72223c", "0x722400"],
+      "reason": "operator new and delete over the engine's allocator: they are the engine's whoever calls them"
+    }
+  },
+  "programs": {
+    "demo_app": {
+      "registration": "0x8e4988",
+      "reason": "sBHRSkeletonMain, registered as the engine's: only the restart callback makes it, when the demo is chosen"
+    },
+    "initialisers": [
+      {
+        "address": "0x749834",
+        "program": "demo",
+        "reason": "registers nothing; builds a static object with the constructor 0x3f1344, which otherwise only demo code calls"
+      },
+      {
+        "address": "0x763cb0",
+        "program": "demo",
+        "reason": "registers nothing; its one job is to register the destructor 0x42b3d8, which nothing else names"
+      },
+      {
+        "address": "0x77a0ac",
+        "program": "demo",
+        "reason": "registers sBHRSkeletonMain (as the engine's), the class the demo is started with"
+      }
+    ],
+    "cuts": [
+      {
+        "from": "0x803adc",
+        "to": "0x91d960",
+        "reason": "not cActionCommand's registration: the end of the main thread's stack, which lies right before it"
+      },
+      {
+        "from": "0x801318",
+        "to": "0x8e4988",
+        "reason": "the launch of the demo: 0x801318 makes sBHRSkeletonMain for program 2, else sLtSkeletonMain"
+      }
+    ],
+    "numbers": [
+      {
+        "function": "0x7a3720",
+        "from": "0x400000",
+        "to": "0x403000",
+        "reason": "GPU register offsets in its pool, not addresses"
+      }
+    ],
+    "numeric_tables": [["0x818e9c", "0x83814c", "character-set conversion tables: u16 codes, read from 0x6942cc on"]]
+  },
+  "doubtful": [
+    {
+      "address": "0x466318",
+      "reason": "a 4-byte function at the lower edge of the engine's nAI range that only the initialiser 0x72f220 and an engine vtable name; which file it is from is not shown"
+    },
+    {
+      "address": "0x466350",
+      "reason": "a 4-byte function at the lower edge of the engine's nAI range that only the initialiser 0x72f220 and an engine vtable name; which file it is from is not shown"
+    },
+    {
+      "address": "0x466c18",
+      "reason": "a 4-byte function at the lower edge of the engine's nAI range that only the initialiser 0x72f220 and an engine vtable name; which file it is from is not shown"
+    }
+  ]
+}

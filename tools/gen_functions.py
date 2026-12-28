@@ -3,8 +3,9 @@
 
 One row per piece, covering .text exactly: its address, its size up to the next piece, its code size (without
 the literal pool and strings after its last instruction, but with any constant a VLDR reads there), whether
-it is Thumb, and its kind (func, pad or data). The inputs are orig/us/code.bin and config/versions.json only;
-the same game always gives the same table. The method is described in docs/function_table.md.
+it is Thumb, its kind (func, pad or data) and, for a function, its group (tools/groups.py). The inputs are
+orig/us/code.bin and the files under config/; the same game always gives the same table. The method is described
+in docs/function_table.md.
 
 Usage:
   python3 tools/gen_functions.py           write the table
@@ -24,13 +25,15 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import arm_scan  # noqa: E402
+import groups  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 VERSIONS = ROOT / "config" / "versions.json"
 CODE = ROOT / "orig" / "us" / "code.bin"
 TABLE = ROOT / "config" / "us" / "functions.csv"
+LIBRARIES = ROOT / "config" / "us" / "libraries.json"
 OVERRIDES = ROOT / "config" / "us" / "function_overrides.csv"
-FIELDS = ("address", "size", "code", "thumb", "kind")
+FIELDS = ("address", "size", "code", "thumb", "kind", "group")
 INT, FLOAT, BYTES = 1, 2, 3  # a word of the pool: integer, VLDR constant, what an ADR points at
 
 
@@ -499,11 +502,12 @@ def read_overrides(path):
         return [(int(r["address"], 16), r["action"], r["reason"]) for r in csv.DictReader(f)]
 
 
-def render(rows):
+def render(rows, group_of=()):
     out = io.StringIO()
     writer = csv.writer(out, lineterminator="\n")
     writer.writerow(FIELDS)
-    writer.writerows(["%08x" % a, size, code, thumb, kind] for a, size, code, thumb, kind in rows)
+    group_of = dict(group_of)
+    writer.writerows(["%08x" % a, size, code, thumb, kind, group_of.get(a, "")] for a, size, code, thumb, kind in rows)
     return out.getvalue()
 
 
@@ -522,7 +526,8 @@ def main(argv=None):
     segments = {name: [int(v, 16) for v in bounds] for name, bounds in config["segments"].items()}
     image = Image(code, segments)
     rows = apply_overrides(analyze(image), read_overrides(OVERRIDES), image.text_end)
-    text = render(rows)
+    libraries = json.loads(LIBRARIES.read_text())["libraries"]
+    text = render(rows, groups.classify(code, segments, rows, libraries, groups.load_config()))
     funcs = [r for r in rows if r[4] == "func"]
     summary = "%d rows: %d func (%d bytes of code), %d pad, %d data" % (
         len(rows),

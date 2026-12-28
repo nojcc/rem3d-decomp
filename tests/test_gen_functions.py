@@ -204,5 +204,6 @@ def test_overrides_split_merge_and_retype():
 
 
 def test_the_table_is_written_as_text():
-    text = gen.render([[BASE, 8, 4, 0, "func"]])
-    assert text == "address,size,code,thumb,kind\n00100000,8,4,0,func\n"
+    rows = [[BASE, 8, 4, 0, "func"], [BASE + 8, 4, 0, 0, "pad"]]
+    text = gen.render(rows, {BASE: "main"})
+    assert text == "address,size,code,thumb,kind,group\n00100000,8,4,0,func,main\n00100008,4,0,0,pad,\n"

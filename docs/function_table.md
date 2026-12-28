@@ -1,15 +1,18 @@
 # The function table
 
 `config/us/functions.csv` cuts USA 1.0's `.text` (`0x100000`-`0x8111AC`) into pieces, one row each:
-`address` (hex), `size` (up to the next row, so the rows cover `.text` exactly), `code`, `thumb` and `kind`
-(`func`, `pad` or `data`). It holds addresses and sizes only.
+`address` (hex), `size` (up to the next row, so the rows cover `.text` exactly), `code`, `thumb`, `kind`
+(`func`, `pad` or `data`) and `group`, empty unless the row is a function. It holds no names.
+
+`group` is one of `main`, `uncertain`, `startup`, `demo_init`, `demo`, `sdk`, `nex`, `mobiclip`, `runtime` and
+`zlib`; [executable.md](executable.md#groups) says what they are and how far to trust them.
 
 ```bash
 python3 tools/gen_functions.py           # rewrite the table
 python3 tools/gen_functions.py --check   # exit 1 if it differs (77 without orig/us/code.bin)
 ```
 
-Only the generator writes the table. It reads `code.bin` and `config/versions.json` with the standard
+Only the generator writes the table. It reads `code.bin` and files under `config/` with the standard
 library alone and takes under a minute. Corrections it cannot work out go in
 `config/us/function_overrides.csv` (`address,action,reason`; the action is `func`, `data`, `pad` or
 `merge`), never into the table. There are three, all in library code: two

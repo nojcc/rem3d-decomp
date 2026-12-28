@@ -144,6 +144,64 @@ Within the C functions:
 
 About 4% of `.text` is left without an owner.
 
+## Groups
+
+The last column of the function table, `group`, says what each function is: the project's own code, the demo's, or a
+third party's. [tools/groups.py](../tools/groups.py) works it out from the executable, the ranges above and
+`config/us/groups.json`, which holds every library range and exception with its reason.
+`python3 tools/groups.py --why <address>` shows how the two programs reach a function.
+
+| group | holds | functions | code bytes |
+|---|---|---|---|
+| `main` | the main game and the engine | 23,306 | 5,123,992 |
+| `uncertain` | neither shown to be the demo's nor a library's | 205 | 25,776 |
+| `startup` | demo code that runs while the main game starts | 83 | 9,404 |
+| `demo_init` | static initialisers of the demo's files | 232 | 102,140 |
+| `demo` | code only the demo reaches | 6,296 | 782,104 |
+| `sdk` | Nintendo's SDK and the graphics driver | 1,381 | 258,192 |
+| `nex` | NEX | 3,266 | 604,776 |
+| `mobiclip` | Mobiclip | 917 | 144,328 |
+| `runtime` | the C and C++ runtime | 331 | 50,152 |
+| `zlib` | zlib, both copies | 60 | 57,684 |
+
+A function of a library is in that library's group, unless the evidence is only a guess; then it is judged by who
+reaches it, and is `uncertain` unless only the demo does.
+
+### Libraries
+
+| evidence | used for | confidence |
+|---|---|---|
+| link order, service names, system calls, protocol and error strings | the `nn`, `nn::nex` and C++ library bands | high |
+| callers, strings, globals and hardware use, read range by range | the assembly and C areas, the Moflex demuxer | medium |
+| who refers to the function, where no range says | thunks, templates, static initialisers, strays in engine bands | medium |
+| the public sources build to the same bytes | most of zlib | proven |
+
+- The weakest large block is the graphics driver (`725BE8`-`72E99C` and parts of the C functions): that it is
+  Nintendo's and not Capcom's rests on its callers, on its globals and on Capcom's code being C++.
+- A template that only Capcom code refers to stays with the engine or a program, even if its body comes from a
+  library's header: without names the two cannot be told apart. So the libraries are, if anything, too small.
+- The engine bands were not searched through for further libraries.
+- The entry and the `.bss` clear (`100000`-`10004C`), which `libraries.json` gives the runtime, are `main`: no range
+  of `groups.json` covers them.
+
+### The demo
+
+A graph holds the branches and literals of every function, the pointers in the data and the class registrations.
+The game is followed from the program's entry and its initialisers, the demo from its initialisers and from
+`sBHRSkeletonMain`, which only the restart callback makes. The callback itself is cut. A lookup by name or id
+returns only classes of tag 0 or of the running program, so each program also reaches every class it could look up.
+
+- `demo`: the demo reaches it and the game does not. Every way found from a name, an id or a file extension to a
+  class tests the tag, and no branch leads from one program into the other. Not examined: a walk of the class tree
+  of a shape the search does not know, and a demo callback left in an engine object when the demo restarts the game.
+- `startup`: the constructor of `sResource` (`0x6A5E60`) calls the factory of every resource class, whatever its
+  tag, and the demo's initialisers construct static objects. The factories run for certain; which virtual functions
+  run on the objects is read from the code (medium).
+- `demo_init`: an initialiser is the demo's if it registers a class tagged 2, or if `groups.json` lists it with a
+  reason. A range alone never makes it one.
+- `uncertain` also holds what neither program reaches, and engine classes' functions that only demo code refers to,
+  as the game could make those classes by name.
+
 ## Libraries' compiler
 
 | code | evidence | compiler |
