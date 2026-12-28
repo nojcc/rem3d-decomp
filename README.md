@@ -5,11 +5,18 @@
 
 A WIP matching decompilation of *Resident Evil: The Mercenaries 3D* for the Nintendo 3DS. The goal
 is source code that compiles to the same bytes as the original game.
-The Revelations demo and third-party libraries in the same executable are excluded from the progress numbers.
 
 **Supported version:** USA, 1.0 (`CTR-P-ABME`)
 
 This repository contains no game files. You need your own decrypted copy of the game.
+
+## Scope
+
+- **Matching:** the main game and Capcom's engine.
+- **Excluded:** the *Resident Evil: Revelations* demo and third-party libraries (Nintendo's SDK, NEX, Mobiclip, zlib
+  and the compiler runtime), which are in the same executable.
+
+The progress numbers count only what is in scope.
 
 ## Extracting the code
 
