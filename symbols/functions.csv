@@ -16,6 +16,7 @@ vaddr,name,mangled
 00126d10,MtGeometry::vf10,_ZN10MtGeometry4vf10EP14MtPropertyList
 00126dcc,MtGeomConvex::vf30,_ZN12MtGeomConvex4vf30ERK10MtGeometry
 00126dd4,MtGeomRay::vf2C,_ZN9MtGeomRay4vf2CERK10MtGeometryRK8MtMatrix
+00127f44,MtProperty::FUN_00127f44,_ZN10MtProperty12FUN_00127f44ERKS_
 0012dd2c,MtProperty::MtProperty,_ZN10MtPropertyC1EP8MtObjectPKcNS_4TypeEt
 0012de44,MtProperty::MtProperty,_ZN10MtPropertyC1EP8MtObjectPKcPbtj
 0012dea4,MtProperty::MtProperty,_ZN10MtPropertyC1EP8MtObjectPKcPftj
@@ -94,6 +95,7 @@ vaddr,name,mangled
 001338dc,nCollision::cGeometryJoint::vf3C,_ZN10nCollision14cGeometryJoint4vf3CEv
 00133948,nCollision::cGeometryJoint::vf40,_ZN10nCollision14cGeometryJoint4vf40Ej
 00134e14,nCollision::cGeometryJoint::FUN_00134e14,_ZN10nCollision14cGeometryJoint12FUN_00134e14Ev
+00137ecc,nCollision::cGeometryJoint::vf2C,_ZN10nCollision14cGeometryJoint4vf2CEPK8MtObject
 00138178,nCollision::cGeometryJoint::vf20,_ZN10nCollision14cGeometryJoint4vf20Ev
 001381c0,nCollision::cGeometryJoint::MyDTI::~MyDTI,_ZN10nCollision14cGeometryJoint5MyDTID1Ev
 001381c4,nCollision::cGeometryJoint::vf44,_ZN10nCollision14cGeometryJoint4vf44EPKS0_bb

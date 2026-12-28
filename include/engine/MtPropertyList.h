@@ -314,7 +314,8 @@ class MtProperty {
           mpPrev(0) {
     }
 
-    MtObject* FUN_006b3da4() const; // Probably the value of an object
+    MtObject* FUN_006b3da4() const;              // Probably the value of an object
+    void FUN_00127f44(const MtProperty& source); // Probably takes source's value
 
     const char* mName;
     u16 mType;

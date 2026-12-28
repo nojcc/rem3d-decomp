@@ -226,6 +226,58 @@ void cGeometryJoint::vf34(bool active) {
     mbActive = active;
 }
 
+static inline bool isGeometryJoint(const MtObject* object) {
+    return object->getDTI()->isKindOf(cGeometryJoint::DTI);
+}
+
+void cGeometryJoint::vf2C(const MtObject* source) {
+    bool other = !isGeometryJoint(source);
+    if (other) {
+        return;
+    }
+    const cGeometryJoint* joint = static_cast<const cGeometryJoint*>(source);
+    cGeometry::vf2C(source);
+    if (joint->mpGeometry) {
+        if (!mpAttachGeometry || mpAttachGeometry->getDTI()->mID != joint->mpGeometry->getDTI()->mID) {
+            if (mpAttachGeometry) {
+                delete mpAttachGeometry;
+                mpAttachGeometry = 0;
+            }
+            mpAttachGeometry = static_cast<MtGeometry*>(joint->mpGeometry->getDTI()->newInstance());
+        }
+        mpAttachGeometry->vf30(joint->mpAttachGeometry ? *joint->mpAttachGeometry : *joint->mpGeometry);
+    } else if (mpAttachGeometry) {
+        delete mpAttachGeometry;
+        mpAttachGeometry = 0;
+    }
+    mAttachMode = joint->mAttachMode;
+    mJointNo[0] = joint->mJointNo[0];
+    mJointNo[1] = joint->mJointNo[1];
+    unk40 = joint->unk40;
+    if (mpFreeObject && joint->mpFreeObject && mpFreeObject->getDTI()->mID == joint->mpFreeObject->getDTI()->mID) {
+        MtPropertyList list;
+        MtPropertyList sourceList;
+        mpFreeObject->vf10(&list);
+        joint->mpFreeObject->vf10(&sourceList);
+        MtProperty* property = list.FUN_006c353c();
+        MtProperty* sourceProperty = sourceList.FUN_006c353c();
+        while (property && sourceProperty) {
+            property->FUN_00127f44(*sourceProperty);
+            property = property->mpNext;
+            sourceProperty = sourceProperty->mpNext;
+        }
+    } else {
+        if (mpFreeObject) {
+            delete mpFreeObject;
+            mpFreeObject = 0;
+        }
+        if (joint->mpFreeObject) {
+            mpFreeObject = FUN_00138aac(joint->mpFreeObject, 0);
+        }
+    }
+    unk68 = joint->unk68;
+}
+
 u8 cGeometryJoint::getAttachMode() const {
     return mAttachMode;
 }
@@ -265,8 +317,6 @@ u32 cGeometryExpansion::FUN_00138e18() {
 }
 #endif
 
-// The original calls cGeometry::vf2C, which is inline here until the file has its other caller.
-#ifdef NON_MATCHING
 static inline bool isGeometryExpansion(const MtObject* object) {
     return object->getDTI()->isKindOf(cGeometryExpansion::DTI);
 }
@@ -282,7 +332,6 @@ void cGeometryExpansion::vf2C(const MtObject* source) {
     mUserID = geometry->mUserID;
     mpUserPtr = geometry->mpUserPtr;
 }
-#endif
 
 // The array's members and the result of the class check are stored and tested in another order.
 #ifdef NON_MATCHING
