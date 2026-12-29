@@ -3,6 +3,7 @@
 
 #include "game/UnkCallback.h"
 #include "engine/MtVector.h"
+#include "game/cMerceChainSawStateNet.h"
 #include "game/cMerceState.h"
 #include "game/cNeckControl.h"
 #include "game/uMerceChainSaw.h"
@@ -15,20 +16,6 @@ extern u32 DAT_008145a8;   // how many of them there are
 // What the states of the chainsaw Majini derive from.
 class cMerceChainSawState : public cMerceState {
     MT_CLASS(cMerceChainSawState)
-
-    // What a state is entered with; the names are ours.
-    struct Param {
-        u32 unk00[2];
-        MtVector3 unk08; // probably where the target is
-        f32 unk18;       // probably the direction to face
-        bool unk1C;
-        bool unk1D;
-    };
-    // What a damage state is entered with; the name is ours.
-    struct DmgParam {
-        u32 unk00;
-        bool unk04;
-    };
 
     cMerceChainSawState(u8 unk0C) : cMerceState(unk0C), unk0D(false) {
     }

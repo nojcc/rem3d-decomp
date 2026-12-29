@@ -156,7 +156,7 @@ cMerceChainSawStateRun::~cMerceChainSawStateRun() {
 void cMerceChainSawStateRun::vf18(uCharaBase* chara, u32 arg, const void* param) {
     cMerceState::vf18(chara, arg, param);
     uMerceEnemy* enemy = static_cast<uMerceEnemy*>(chara);
-    const Param* entry = static_cast<const Param*>(param);
+    const cMerceChainSawStateBaseNet* entry = static_cast<const cMerceChainSawStateBaseNet*>(param);
     MtVector3 pos = entry->unk08;
     enemy->unk1128 = pos;
     enemy->setUnk1124(entry->unk18);
@@ -195,7 +195,7 @@ cMerceChainSawStateAtkCut::~cMerceChainSawStateAtkCut() {
 void cMerceChainSawStateAtkCut::vf18(uCharaBase* chara, u32 arg, const void* param) {
     cMerceState::vf18(chara, arg, param);
     uMerceChainSaw* enemy = static_cast<uMerceChainSaw*>(chara);
-    const Param* entry = static_cast<const Param*>(param);
+    const cMerceChainSawStateAttackNet* entry = static_cast<const cMerceChainSawStateAttackNet*>(param);
     MtVector3 pos = entry->unk08;
     enemy->unk1128 = pos;
     enemy->setUnk1124(entry->unk18);
@@ -239,7 +239,7 @@ cMerceChainSawStateAtkTurnCut::~cMerceChainSawStateAtkTurnCut() {
 void cMerceChainSawStateAtkTurnCut::vf18(uCharaBase* chara, u32 arg, const void* param) {
     cMerceState::vf18(chara, arg, param);
     uMerceChainSaw* enemy = static_cast<uMerceChainSaw*>(chara);
-    const Param* entry = static_cast<const Param*>(param);
+    const cMerceChainSawStateAttackNet* entry = static_cast<const cMerceChainSawStateAttackNet*>(param);
     enemy->FUN_004f7dd8(0, 1, 30.0f, 0.0f, 1.0f, 1);
     unk20 = enemy->getUnk110C().f;
     enemy->unk1394 = entry->unk1D;
@@ -279,7 +279,7 @@ cMerceChainSawStateAtkCritical::~cMerceChainSawStateAtkCritical() {
 void cMerceChainSawStateAtkCritical::vf18(uCharaBase* chara, u32 arg, const void* param) {
     cMerceState::vf18(chara, arg, param);
     uMerceChainSaw* enemy = static_cast<uMerceChainSaw*>(chara);
-    const Param* entry = static_cast<const Param*>(param);
+    const cMerceChainSawStateAttackNet* entry = static_cast<const cMerceChainSawStateAttackNet*>(param);
     MtVector3 pos = entry->unk08;
     enemy->unk1128 = pos;
     enemy->setUnk1124(entry->unk18);
@@ -333,7 +333,7 @@ cMerceChainSawStateDmgStagger::~cMerceChainSawStateDmgStagger() {
 void cMerceChainSawStateDmgStagger::vf18(uCharaBase* chara, u32 arg, const void* param) {
     cMerceState::vf18(chara, arg, param);
     uMerceChainSaw* enemy = static_cast<uMerceChainSaw*>(chara);
-    const DmgParam* entry = static_cast<const DmgParam*>(param);
+    const cMerceChainSawStateDamageNet* entry = static_cast<const cMerceChainSawStateDamageNet*>(param);
     enemy->FUN_004f7e14(0, enemy->mStateManager->unk3C == 24 ? 100 : 105, 10.0f, 0.0f, 1.0f, 0);
     enemy->unk1194 |= 0x201;
     if (enemy->mStateManager->unk3C == 24) {
@@ -565,7 +565,7 @@ cMerceChainSawStateDmgActBtn::~cMerceChainSawStateDmgActBtn() {
 void cMerceChainSawStateDmgActBtn::vf18(uCharaBase* chara, u32 arg, const void* param) {
     cMerceState::vf18(chara, arg, param);
     uMerceChainSaw* enemy = static_cast<uMerceChainSaw*>(chara);
-    const DmgParam* entry = static_cast<const DmgParam*>(param);
+    const cMerceChainSawStateDamageNet* entry = static_cast<const cMerceChainSawStateDamageNet*>(param);
     enemy->vf64(112, 4, 10.0f, 0.0f, 1.0f);
     enemy->unk1194 |= 0x2001;
     uCharaBase* other = enemy->FUN_004f9f58();
@@ -602,7 +602,7 @@ cMerceChainSawStateAtkRanbu::~cMerceChainSawStateAtkRanbu() {
 void cMerceChainSawStateAtkRanbu::vf18(uCharaBase* chara, u32 arg, const void* param) {
     cMerceState::vf18(chara, arg, param);
     uMerceChainSaw* enemy = static_cast<uMerceChainSaw*>(chara);
-    const Param* entry = static_cast<const Param*>(param);
+    const cMerceChainSawStateBaseNet* entry = static_cast<const cMerceChainSawStateBaseNet*>(param);
     MtVector3 pos = entry->unk08;
     enemy->unk1128 = pos;
     enemy->setUnk1124(entry->unk18);
@@ -820,7 +820,7 @@ void cMerceChainSawStateJump::vf30(uCharaBase* chara) {
 void cMerceChainSawStateJump::vf18(uCharaBase* chara, u32 arg, const void* param) {
     cMerceState::vf18(chara, arg, param);
     uMerceEnemy* enemy = static_cast<uMerceEnemy*>(chara);
-    const Param* entry = static_cast<const Param*>(param);
+    const cMerceChainSawStateBaseNet* entry = static_cast<const cMerceChainSawStateBaseNet*>(param);
     MtVector3 pos = entry->unk08;
     enemy->unk1128 = pos;
     enemy->setUnk1124(entry->unk18);
@@ -855,7 +855,7 @@ void cMerceChainSawStateSideJump::vf30(uCharaBase* chara) {
 void cMerceChainSawStateSideJump::vf18(uCharaBase* chara, u32 arg, const void* param) {
     cMerceState::vf18(chara, arg, param);
     uMerceEnemy* enemy = static_cast<uMerceEnemy*>(chara);
-    const Param* entry = static_cast<const Param*>(param);
+    const cMerceChainSawStateBaseNet* entry = static_cast<const cMerceChainSawStateBaseNet*>(param);
     MtVector3 pos = entry->unk08;
     enemy->unk1128 = pos;
     enemy->setUnk1124(entry->unk18);
@@ -884,7 +884,7 @@ void cMerceChainSawStateJumpDown::vf30(uCharaBase* chara) {
 void cMerceChainSawStateJumpDown::vf18(uCharaBase* chara, u32 arg, const void* param) {
     cMerceState::vf18(chara, arg, param);
     uMerceEnemy* enemy = static_cast<uMerceEnemy*>(chara);
-    const Param* entry = static_cast<const Param*>(param);
+    const cMerceChainSawStateBaseNet* entry = static_cast<const cMerceChainSawStateBaseNet*>(param);
     MtVector3 pos = entry->unk08;
     enemy->unk1128 = pos;
     enemy->setUnk1124(entry->unk18);
@@ -908,7 +908,7 @@ void cMerceChainSawStateOver1m::vf30(uCharaBase* chara) {
 void cMerceChainSawStateOver1m::vf18(uCharaBase* chara, u32 arg, const void* param) {
     cMerceState::vf18(chara, arg, param);
     uMerceEnemy* enemy = static_cast<uMerceEnemy*>(chara);
-    const Param* entry = static_cast<const Param*>(param);
+    const cMerceChainSawStateBaseNet* entry = static_cast<const cMerceChainSawStateBaseNet*>(param);
     MtVector3 pos = entry->unk08;
     enemy->unk1128 = pos;
     enemy->setUnk1124(entry->unk18);
@@ -935,7 +935,7 @@ void cMerceChainSawStateOverFence::vf30(uCharaBase* chara) {
 void cMerceChainSawStateOverFence::vf18(uCharaBase* chara, u32 arg, const void* param) {
     cMerceState::vf18(chara, arg, param);
     uMerceEnemy* enemy = static_cast<uMerceEnemy*>(chara);
-    const Param* entry = static_cast<const Param*>(param);
+    const cMerceChainSawStateBaseNet* entry = static_cast<const cMerceChainSawStateBaseNet*>(param);
     MtVector3 pos = entry->unk08;
     enemy->unk1128 = pos;
     enemy->setUnk1124(entry->unk18);
