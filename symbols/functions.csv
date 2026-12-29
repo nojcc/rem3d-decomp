@@ -4266,6 +4266,7 @@ vaddr,name,mangled
 00683544,sLtSound::FUN_00683544,_ZN8sLtSound12FUN_00683544Ev
 0068354c,sLtSound::FUN_0068354c,_ZN8sLtSound12FUN_0068354cEv
 00683554,sLtSound::FUN_00683554,_ZN8sLtSound12FUN_00683554Eb
+00683558,sLtSound::FUN_00683558,_ZN8sLtSound12FUN_00683558EP9cResourcejPKvS3_jjjjj
 0068364c,sLtSound::FUN_0068364c,_ZN8sLtSound12FUN_0068364cEb
 0068617c,sLtSound::FUN_0068617c,_ZN8sLtSound12FUN_0068617cEP9cResourcejP8MtObjectij
 00686738,sLtSound::CategoryFilter::MyDTI::~MyDTI,_ZN8sLtSound14CategoryFilter5MyDTID1Ev
@@ -4331,6 +4332,8 @@ vaddr,name,mangled
 0068f56c,sLtSound::Reverb::~Reverb,_ZN8sLtSound6ReverbD0Ev
 0068f5a8,sLtSound::Reverb::~Reverb,_ZN8sLtSound6ReverbD1Ev
 0068f5c0,sLtSound::FUN_0068f5c0,_ZN8sLtSound12FUN_0068f5c0EP9cResourcejP8MtObjectj
+0068f62c,sLtSound::Request::clear,_ZN8sLtSound7Request5clearEv
+0068f69c,sLtSound::Request::Request,_ZN8sLtSound7RequestC1Ev
 00690f18,sLtSound::FUN_00690f18,_ZN8sLtSound12FUN_00690f18EiPN14uSoundSequence7ChannelE
 006911f8,Unk006911c4::FUN_006911f8,_ZN11Unk006911c412FUN_006911f8ERKNS_5ParamE
 00691690,sLtSound::FUN_00691690,_ZN8sLtSound12FUN_00691690EP12rLtSoundBankjjijPN14uSoundSequence7ChannelEjjjff

@@ -199,6 +199,11 @@ class sLtSound : public cSystem {
     MtMatrix FUN_0071d684(u32 no) const;
     void FUN_006894bc(const MtMatrix& value, u32 no); // not written
     void FUN_0068c738(const MtMatrix& value);         // sets that of the listener mListenerNo
+    // Takes the next free slot of the ring, or returns 0 if it is full. The name is ours.
+    Request* takeRequest();
+    // Adds a request to the ring, unless it is full.
+    void FUN_00683558(cResource* se, u32 id, const void* owner, const void* param, u32 unk0, u32 type, u32 command,
+                      u32 unk1, u32 unk2);
     // Probably removes a task that runs on the object.
     void FUN_0068d00c(MtObject* object, void (MtObject::*task)()); // not written
     void FUN_006893a4(f32 value, bool arg);                        // not written
@@ -214,15 +219,14 @@ class sLtSound : public cSystem {
                       uSoundSequence::Channel* channel, u32 velocity, u32 note, u32 category, f32 volume, f32 pitch);
 
     // Sound number id of se, for an owner: its pitch and its volume, stopping it, and three ways of starting it.
-    void FUN_0068617c(cResource* se, u32 id, MtObject* owner, s32 pitch, u32 unk);  // not written
-    void FUN_006880a8(cResource* se, u32 id, MtObject* owner, u32 unk, f32 volume); // not written
-    void FUN_0068f5c0(cResource* se, u32 id, MtObject* owner, u32 unk);             // not written
-    void FUN_006917b8(cResource* se, u32 id, MtObject* owner, u32 unk0, u32 unk1);  // not written
+    void FUN_0068617c(cResource* se, u32 id, MtObject* owner, s32 pitch, u32 unk);
+    void FUN_006880a8(cResource* se, u32 id, MtObject* owner, u32 unk, f32 volume);
+    void FUN_0068f5c0(cResource* se, u32 id, MtObject* owner, u32 unk);
+    void FUN_006917b8(cResource* se, u32 id, MtObject* owner, u32 unk0, u32 unk1);
     // Attached to a joint of a model.
-    void FUN_00691824(cResource* se, u32 id, MtObject* owner, uModel* model, s32 joint, u32 unk0,
-                      u32 unk1); // not written
+    void FUN_00691824(cResource* se, u32 id, MtObject* owner, uModel* model, s32 joint, u32 unk0, u32 unk1);
     // At a position.
-    void FUN_006918d8(cResource* se, u32 id, MtObject* owner, const MtVector3* pos, u32 unk0, u32 unk1); // not written
+    void FUN_006918d8(cResource* se, u32 id, MtObject* owner, const MtVector3* pos, u32 unk0, u32 unk1);
 
     char unk14[0x7bc4];
     Request mRequest[REQUEST_COUNT];

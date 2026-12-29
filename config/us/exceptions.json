@@ -267,7 +267,12 @@
     {"file": "src/engine/uSoundSequence.cpp", "symbol": "uSoundSequence::FUN_0023c6e4 context", "kind": "param", "reason": "The caller's own structure, handed back to its function for each region."},
     {"file": "src/engine/uSoundSequence.cpp", "symbol": "uSoundSequence::FUN_0023c6e4 context", "kind": "void-cast", "reason": "The caller's own structure, handed back to its function for each region."},
     {"file": "include/engine/rLtSoundBank.h", "symbol": "rLtSoundBank::FUN_006c0920 func#1", "kind": "param", "reason": "The caller's own structure, handed back to its function for each region."},
-    {"file": "include/engine/sLtSound.h", "symbol": "sLtSound::Request mpOwner", "kind": "field", "reason": "A sound belongs to a game object or to a channel of a sequence, two types with nothing in common; the queue only keeps and compares the address."}
+    {"file": "include/engine/sLtSound.h", "symbol": "sLtSound::Request mpOwner", "kind": "field", "reason": "A sound belongs to a game object or to a channel of a sequence, two types with nothing in common; the queue only keeps and compares the address."},
+    {"file": "include/engine/sLtSound.h", "symbol": "sLtSound::FUN_00683558 owner", "kind": "param", "reason": "A sound belongs to a game object or to a channel of a sequence, two types with nothing in common; the queue only keeps and compares the address."},
+    {"file": "src/engine/sLtSound.cpp", "symbol": "sLtSound::FUN_00683558 owner", "kind": "param", "reason": "A sound belongs to a game object or to a channel of a sequence, two types with nothing in common; the queue only keeps and compares the address."},
+    {"file": "include/engine/sLtSound.h", "symbol": "sLtSound::FUN_00683558 param", "kind": "param", "reason": "What the block holds depends on the command: a place to play at, or the single value of a change; the queue copies it as it stands."},
+    {"file": "src/engine/sLtSound.cpp", "symbol": "sLtSound::FUN_00683558 param", "kind": "param", "reason": "What the block holds depends on the command: a place to play at, or the single value of a change; the queue copies it as it stands."},
+    {"file": "src/engine/sLtSound.cpp", "symbol": "sLtSound::FUN_00683558 param", "kind": "void-cast", "reason": "What the block holds depends on the command: a place to play at, or the single value of a change; the queue copies it as it stands."}
   ],
   "helpers": [
     {"file": "include/engine/MtBitArray.h", "symbol": "MtBitArray::test", "kind": "helper", "reason": "The same bit test over arrays in three classes; no function or registered type shows them to be one array class."},

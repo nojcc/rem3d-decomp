@@ -1,4 +1,5 @@
 #include "engine/sLtSound.h"
+#include "engine/rLtSoundBank.h"
 #include "engine/uModel.h"
 
 sLtSound::CategoryFilter::~CategoryFilter() {
@@ -466,3 +467,154 @@ void sLtSound::FUN_0068a704(const MtMatrix& value) {
 void sLtSound::FUN_0068c738(const MtMatrix& value) {
     FUN_006894bc(value, mListenerNo);
 }
+
+#ifdef NON_MATCHING
+inline sLtSound::Request* sLtSound::takeRequest() {
+    mRequestLock.FUN_0080a9f0();
+    Request* request = mpRequestWrite;
+    Request* next = request + 1;
+    if (next - mRequest == REQUEST_COUNT) {
+        next = mRequest;
+    }
+    if (mpRequestRead == next) {
+        request = 0;
+    } else {
+        mpRequestWrite = next;
+    }
+    mRequestLock.FUN_0080aa64();
+    return request;
+}
+
+// The original unlocks on each path of the ring, and has a nop between loading r0 and the call of Request::clear,
+// without loading r0 again. Here the two paths share one unlock and clear is inlined.
+void sLtSound::FUN_00683558(cResource* se, u32 id, const void* owner, const void* param, u32 unk0, u32 type,
+                            u32 command, u32 unk1, u32 unk2) {
+    Request* request = takeRequest();
+    if (!request) {
+        return;
+    }
+    request->clear();
+    setResource(request->mpSeRef, se);
+    request->mpSe = se;
+    request->mId = id;
+    request->mpOwner = owner;
+    request->mType = type;
+    request->mCommand = command;
+    request->mParam = *static_cast<const RequestParam*>(param);
+    request->unk28 = unk1;
+    request->unk2C = unk2;
+    request->unk30 = unk0;
+}
+#endif
+
+// A caller with a single value passes only its address, while the queue always copies the 0x14 bytes of a
+// RequestParam, as the original does.
+void sLtSound::FUN_0068617c(cResource* se, u32 id, MtObject* owner, s32 pitch, u32 unk) {
+    FUN_00683558(se, id, owner, &pitch, unk, 6, 10, 0, 0);
+}
+
+void sLtSound::FUN_006880a8(cResource* se, u32 id, MtObject* owner, u32 unk, f32 volume) {
+    FUN_00683558(se, id, owner, &volume, unk, 6, 3, 0, 0);
+}
+
+void sLtSound::FUN_0068f5c0(cResource* se, u32 id, MtObject* owner, u32 unk) {
+    RequestParam param = RequestParam();
+    FUN_00683558(se, id, owner, &param, unk, 3, 0, 0, 0);
+}
+
+void sLtSound::FUN_006917b8(cResource* se, u32 id, MtObject* owner, u32 unk0, u32 unk1) {
+    RequestParam param = RequestParam();
+    FUN_00683558(se, id, owner, &param, 0, 1, 0, unk0, unk1);
+}
+
+void sLtSound::FUN_00691824(cResource* se, u32 id, MtObject* owner, uModel* model, s32 joint, u32 unk0, u32 unk1) {
+    RequestParam param = RequestParam();
+    if (model) {
+        const MtMatrix& matrix = model->vf4C(joint);
+        const MtVector4& position = matrix.v[3];
+        param.mPos = MtFloat3(position.x, position.y, position.z);
+        param.mpModel = model;
+    }
+    param.mJoint = joint;
+    FUN_00683558(se, id, owner, &param, 0, 1, 2, unk0, unk1);
+}
+
+void sLtSound::FUN_006918d8(cResource* se, u32 id, MtObject* owner, const MtVector3* pos, u32 unk0, u32 unk1) {
+    FUN_00683558(se, id, owner, pos, 0, 1, 1, unk0, unk1);
+}
+
+void sLtSound::FUN_0068aedc(uSoundSequence::Channel* channel, f32 volume) {
+    FUN_00683558(0, -1, channel, &volume, 0, 6, 1, 0, 0);
+}
+
+void sLtSound::FUN_0068c6a0(uSoundSequence::Channel* channel, f32 brightness) {
+    FUN_00683558(0, -1, channel, &brightness, 0, 6, 22, 0, 0);
+}
+
+void sLtSound::FUN_0068cf38(uSoundSequence::Channel* channel, f32 reverb) {
+    FUN_00683558(0, -1, channel, &reverb, 0, 6, 21, 0, 0);
+}
+
+void sLtSound::FUN_00690f18(s32 note, uSoundSequence::Channel* channel) {
+    RequestParam param = RequestParam();
+    FUN_00683558(0, note, channel, &param, 0, 3, 1, 0, 0);
+}
+
+#ifdef NON_MATCHING
+// The original calls clear; here it is inlined.
+sLtSound::Request::Request() {
+    mpSe = 0;
+    mId = 0;
+    mpOwner = 0;
+    mType = 0;
+    mCommand = 0;
+    unk30 = 0;
+    mParam.reset();
+    mpSeRef = 0;
+    mpBankRef = 0;
+    clear();
+}
+#endif
+
+void sLtSound::Request::clear() {
+    mpSe = 0;
+    mId = 0;
+    mpOwner = 0;
+    mType = 0;
+    mCommand = 0;
+    unk30 = 0;
+    mParam.reset();
+    releaseResource(mpSeRef);
+    releaseResource(mpBankRef);
+    unk3C = 0;
+}
+
+#ifdef NON_MATCHING
+// The original unlocks on each path of the ring, and has a nop between loading r0 and the call of Request::clear,
+// without loading r0 again. Here the two paths share one unlock and clear is inlined.
+void sLtSound::FUN_00691690(rLtSoundBank* bank, u32 program, u32 region, s32 pan, u32 priority,
+                            uSoundSequence::Channel* channel, u32 velocity, u32 note, u32 category, f32 volume,
+                            f32 pitch) {
+    NoteParam param;
+    memset(&param, 0, sizeof(param));
+    if (!bank) {
+        return;
+    }
+    param.mVolume = volume;
+    param.mPitch = pitch;
+    param.mProgram = program | (region << 16);
+    param.mVelocity = velocity | (pan << 16) | (category << 24);
+    Request* request = takeRequest();
+    if (!request) {
+        return;
+    }
+    request->clear();
+    setResource(request->mpBankRef, bank);
+    request->mPriority = priority;
+    request->mId = note;
+    request->mpOwner = channel;
+    memcpy(&request->mParam, &param, sizeof(param));
+    request->mType = 2;
+    request->mCommand = 0;
+}
+#endif
