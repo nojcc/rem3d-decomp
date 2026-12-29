@@ -1,5 +1,6 @@
 #include "engine/cGUIObj2D.h"
 
+#include "engine/MtMath.h"
 #include "engine/MtPropertyList.h"
 
 // Not placed: the constant table of the original is one with those of other files, so the offsets into it differ.
@@ -58,22 +59,22 @@ void cGUIObj2D::FUN_00696d08(f32 z) {
 }
 
 void cGUIObj2D::setRotationX(f32 degrees) {
-    if (mRotation.x != degrees * (3.141593f / 180.0f)) {
-        mRotation.x = degrees * (3.141593f / 180.0f);
+    if (mRotation.x != degrees * MT_DEG_TO_RAD) {
+        mRotation.x = degrees * MT_DEG_TO_RAD;
         mFlag |= FLAG_MATRIX_CHANGED;
     }
 }
 
 void cGUIObj2D::setRotationY(f32 degrees) {
-    if (mRotation.y != degrees * (3.141593f / 180.0f)) {
-        mRotation.y = degrees * (3.141593f / 180.0f);
+    if (mRotation.y != degrees * MT_DEG_TO_RAD) {
+        mRotation.y = degrees * MT_DEG_TO_RAD;
         mFlag |= FLAG_MATRIX_CHANGED;
     }
 }
 
 void cGUIObj2D::setRotationZ(f32 degrees) {
-    if (mRotation.z != degrees * (3.141593f / 180.0f)) {
-        mRotation.z = degrees * (3.141593f / 180.0f);
+    if (mRotation.z != degrees * MT_DEG_TO_RAD) {
+        mRotation.z = degrees * MT_DEG_TO_RAD;
         mFlag |= FLAG_MATRIX_CHANGED;
     }
 }
@@ -109,15 +110,15 @@ f32 cGUIObj2D::FUN_0071f570() const {
 }
 
 f32 cGUIObj2D::getRotationX() const {
-    return mRotation.x * (180.0f / 3.14159265f);
+    return mRotation.x * MT_RAD_TO_DEG;
 }
 
 f32 cGUIObj2D::getRotationY() const {
-    return mRotation.y * (180.0f / 3.14159265f);
+    return mRotation.y * MT_RAD_TO_DEG;
 }
 
 f32 cGUIObj2D::getRotationZ() const {
-    return mRotation.z * (180.0f / 3.14159265f);
+    return mRotation.z * MT_RAD_TO_DEG;
 }
 
 u32 cGUIObj2D::getControlPoint() const {

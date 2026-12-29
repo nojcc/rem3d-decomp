@@ -1,3 +1,4 @@
+#include "engine/MtMath.h"
 #include "engine/MtMatrix.h"
 #include "engine/MtPropertyList.h"
 #include "engine/nDrawRasterizerState.h"
@@ -314,7 +315,7 @@ void uSpotShadow::FUN_001dbefc(void* context, u32 arg1) {
             up.z = 0.0f;
         }
         view.FUN_0066c6f8(eye, target, up);
-        proj.FUN_0066d114(16.0f, mShadowViewDistance, mLightCone * (3.141593f / 180.0f), 1.0f);
+        proj.FUN_0066d114(16.0f, mShadowViewDistance, mLightCone * MT_DEG_TO_RAD, 1.0f);
         FUN_0066b12c(context, view, proj, MtRect(0, 0, mMapSize, mMapSize), 0);
     }
 }
@@ -327,7 +328,7 @@ void uPointShadow::FUN_001fa9a8(void* context, u32 arg1) {
         const MtVector3& offset = static_cast<cDraw*>(context)->unkE0;
         MtVector3 eye(mLightPos.x + offset.x, mLightPos.y + offset.y, mLightPos.z + offset.z);
         MtMatrix proj;
-        proj.FUN_0066d114(16.0f, mShadowViewDistance, 1.5707964f, 1.0f);
+        proj.FUN_0066d114(16.0f, mShadowViewDistance, MT_PI * 0.5f, 1.0f);
         for (u32 i = 0; i < 6; i++) {
             MtMatrix view;
             view.FUN_0066c6f8(

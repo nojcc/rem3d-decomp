@@ -1,3 +1,4 @@
+#include "engine/MtMath.h"
 #include "engine/sLtGpuParticle.h"
 #include "engine/sMain.h"
 #include "engine/uGsParticle.h"
@@ -323,13 +324,13 @@ template <u32 N> void uGsParticle::FUN_007b114c(f32 alpha) {
 }
 
 template <u32 N> f32 uGsParticle::FUN_007fc084() const {
-    return unk30->mNode[N].y * (180.0f / 3.14159265f);
+    return unk30->mNode[N].y * MT_RAD_TO_DEG;
 }
 
 template <u32 N> void uGsParticle::FUN_007b129c(f32 angle) {
     MtVector4 node = unk30->getNode(N);
     angle -= floorf(angle * (1.0f / 360.0f)) * 360.0f;
-    node.y = angle * (1.0f / 180.0f) * 3.14159265f;
+    node.y = angle * (1.0f / 180.0f) * MT_PI;
     unk30->setNode(N, node);
 }
 

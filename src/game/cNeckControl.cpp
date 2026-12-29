@@ -1,9 +1,8 @@
 #include "game/cNeckControl.h"
+#include "engine/MtMath.h"
 #include "nex/Unk0039b810.h"
 
 namespace mercs {
-
-static const f32 RAD_TO_DEG = 180.0f / 3.14159265f;
 
 MT_NEW_INSTANCE(cNeckControl::NeckControlInfo)
 MT_NEW_INSTANCE(cNeckControl)
@@ -188,7 +187,7 @@ void cNeckControl::FUN_005001a8() {
 
 f32 cNeckControl::FUN_00500110() {
     FUN_005001a8();
-    return mTotalUp * RAD_TO_DEG;
+    return mTotalUp * MT_RAD_TO_DEG;
 }
 
 void cNeckControl::FUN_00500138(f32 degrees) {
@@ -197,7 +196,7 @@ void cNeckControl::FUN_00500138(f32 degrees) {
 
 f32 cNeckControl::FUN_005000b0() {
     FUN_005001a8();
-    return mTotalDown * RAD_TO_DEG;
+    return mTotalDown * MT_RAD_TO_DEG;
 }
 
 void cNeckControl::FUN_005001a4(f32 degrees) {
@@ -206,7 +205,7 @@ void cNeckControl::FUN_005001a4(f32 degrees) {
 
 f32 cNeckControl::FUN_005000d0() {
     FUN_005001a8();
-    return mTotalLeft * RAD_TO_DEG;
+    return mTotalLeft * MT_RAD_TO_DEG;
 }
 
 void cNeckControl::FUN_00500130(f32 degrees) {
@@ -215,7 +214,7 @@ void cNeckControl::FUN_00500130(f32 degrees) {
 
 f32 cNeckControl::FUN_005000f0() {
     FUN_005001a8();
-    return mTotalRight * RAD_TO_DEG;
+    return mTotalRight * MT_RAD_TO_DEG;
 }
 
 void cNeckControl::FUN_00500134(f32 degrees) {

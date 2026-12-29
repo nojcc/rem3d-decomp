@@ -1,5 +1,6 @@
 #include "game/cCameraBase.h"
 
+#include "engine/MtMath.h"
 #include "engine/MtPropertyList.h"
 #include "game/rCameraBase.h"
 #include "game/uCameraManage.h"
@@ -25,8 +26,7 @@ MtObject* cCameraBase::MyDTI::newInstance() const {
 }
 
 void cCameraBase::vf50(MtMatrix* out) {
-    out->FUN_0066d114(unk48->getNearPlane(), unk48->getFarPlane(), unk48->getFov() * (3.141593f / 180.0f),
-                      unk48->getAspect());
+    out->FUN_0066d114(unk48->getNearPlane(), unk48->getFarPlane(), unk48->getFov() * MT_DEG_TO_RAD, unk48->getAspect());
 }
 
 void cCameraBase::vf4C(MtMatrix* out) {

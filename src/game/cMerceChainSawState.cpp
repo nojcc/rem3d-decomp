@@ -1,4 +1,5 @@
 #include "game/cMerceChainSawState.h"
+#include "engine/MtMath.h"
 #include "engine/Unk008be7f0.h"
 #include "game/FrameTime.h"
 #include "game/getPosition.h"
@@ -311,7 +312,7 @@ void cMerceChainSawStateDmg::vf18(uCharaBase* chara, u32 arg, const void* param)
     if (other) {
         if (enemy->mStateManager->unk3C == 28) {
             MtVector3 angle = other->getAngle();
-            angle.y += 3.1415927f;
+            angle.y += MT_PI;
             enemy->FUN_00639878(angle);
         } else if (enemy->mStateManager->unk3C == 29) {
             enemy->FUN_00639878(other->getAngle());
@@ -492,7 +493,7 @@ void cMerceChainSawStateDieLie::vf2C(uCharaBase* chara) {
                 unk20 = static_cast<uMerceChainSaw*>(enemy)->unk1384;
                 enemy->FUN_004f7dd8(0, 115, 10.0f, 0.0f, 1.0f, 0);
                 MtVector3 angle = enemy->getAngle();
-                angle.y = FUN_004e61c0(angle.y + 3.1415927f);
+                angle.y = FUN_004e61c0(angle.y + MT_PI);
                 enemy->FUN_00639878(angle);
             }
             break;
@@ -570,7 +571,7 @@ void cMerceChainSawStateDmgActBtn::vf18(uCharaBase* chara, u32 arg, const void* 
     uCharaBase* other = enemy->FUN_004f9f58();
     if (other) {
         MtVector3 angle = other->getAngle();
-        angle.y += 3.1415927f;
+        angle.y += MT_PI;
         enemy->FUN_00639878(angle);
     }
     if (entry->unk04) {

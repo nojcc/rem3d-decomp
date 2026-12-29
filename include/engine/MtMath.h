@@ -1,0 +1,12 @@
+#ifndef ENGINE_MT_MATH_H
+#define ENGINE_MT_MATH_H
+
+#include "types.h"
+
+// The image holds two values of pi one unit apart, and conversions made from each. The names are ours.
+static const f32 MT_PI = 3.14159265f;
+static const f32 MT_PI_3141593 = 3.141593f;
+static const f32 MT_DEG_TO_RAD = MT_PI_3141593 / 180.0f;
+static const f32 MT_RAD_TO_DEG = 180.0f / MT_PI;
+
+#endif

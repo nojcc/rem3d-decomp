@@ -1,3 +1,4 @@
+#include "engine/MtMath.h"
 #include "engine/cGUIInstAnimControl.h"
 #include "engine/cGUIInstAnimVariable.h"
 #include "engine/cGUIInstAnimation.h"
@@ -468,7 +469,7 @@ void cGUIInstNull::FUN_001ed4c4(f32 z) {
 
 void cGUIInstNull::setRotationX(f32 degrees) {
     f32 old = mRotation.x;
-    f32 x = degrees * 0.017453294f;
+    f32 x = degrees * MT_DEG_TO_RAD;
     if (old != x) {
         mRotation.x = x;
         mFlag |= FLAG_DIRTY;
@@ -477,7 +478,7 @@ void cGUIInstNull::setRotationX(f32 degrees) {
 
 void cGUIInstNull::setRotationY(f32 degrees) {
     f32 old = mRotation.y;
-    f32 y = degrees * 0.017453294f;
+    f32 y = degrees * MT_DEG_TO_RAD;
     if (old != y) {
         mRotation.y = y;
         mFlag |= FLAG_DIRTY;
@@ -486,7 +487,7 @@ void cGUIInstNull::setRotationY(f32 degrees) {
 
 void cGUIInstNull::setRotationZ(f32 degrees) {
     f32 old = mRotation.z;
-    f32 z = degrees * 0.017453294f;
+    f32 z = degrees * MT_DEG_TO_RAD;
     if (old != z) {
         mRotation.z = z;
         mFlag |= FLAG_DIRTY;
@@ -596,15 +597,15 @@ f32 cGUIInstNull::FUN_006bfa54() const {
 }
 
 f32 cGUIInstNull::getRotationX() const {
-    return mRotation.x * 57.295776f;
+    return mRotation.x * MT_RAD_TO_DEG;
 }
 
 f32 cGUIInstNull::getRotationY() const {
-    return mRotation.y * 57.295776f;
+    return mRotation.y * MT_RAD_TO_DEG;
 }
 
 f32 cGUIInstNull::getRotationZ() const {
-    return mRotation.z * 57.295776f;
+    return mRotation.z * MT_RAD_TO_DEG;
 }
 
 MtVector4 cGUIInstNull::getColorScale() const {
