@@ -43,11 +43,21 @@ class rEffectList : public cResource {
         u32 unk04_24 : 8;
         u32 unk08_0 : 16;
         u32 unk08_16 : 16; // the offset of an Unk48 from the header, or 0
+
+        const Unk48* getUnk48() const {
+            return unk08_16 ? reinterpret_cast<const Unk48*>(reinterpret_cast<const u8*>(this) + unk08_16) : 0;
+        }
     };
 
     const Header* getHeader() const {
         u32 offset = mDataOffset;
         return offset ? reinterpret_cast<const Header*>(mpBuffer + offset) : 0;
+    }
+
+    // The words of flags named by record number no of those that start the data, or null.
+    const u32* getFlags(u32 no) const {
+        const Unk64& entry = reinterpret_cast<const Unk64*>(mpBuffer)[no];
+        return entry.unk00_8 ? reinterpret_cast<const u32*>(mpBuffer + entry.unk00_8) : 0;
     }
 
     f32 mBaseFps; // probably

@@ -426,9 +426,7 @@ bool uEffect::vf94(u32 no) {
     if ((sEffect::mpInstance->mExclusionTrait | mExclusionTrait) & record.unk04) {
         return false;
     }
-    u8* buffer = mpEffectList->mpBuffer;
-    const rEffectList::Unk64& entry = reinterpret_cast<const rEffectList::Unk64*>(buffer)[no];
-    const u32* flags = entry.unk00_8 ? reinterpret_cast<const u32*>(buffer + entry.unk00_8) : 0;
+    const u32* flags = mpEffectList->getFlags(no);
     if (flags && (mGroupFlag & flags[0]) && (mMaterialFlag & flags[1])) {
         return true;
     }
@@ -572,10 +570,7 @@ void uEffect::FUN_00661d9c() {
             if (header->unk00_3) {
                 mFlag |= 0x4000;
             }
-            const rEffectList::Unk48* data = header->unk08_16
-                                                 ? reinterpret_cast<const rEffectList::Unk48*>(
-                                                       reinterpret_cast<const u8*>(header) + header->unk08_16)
-                                                 : 0;
+            const rEffectList::Unk48* data = header->getUnk48();
             if (data && mpEffectList->unk7C) {
                 unk204_0 = data->unk48_8;
                 unk204_16 = data->unk48_16;
