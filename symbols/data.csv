@@ -141,6 +141,7 @@ vaddr,name,unit
 00817474,.constdata,src/game/rStartPosition
 008177e0,.constdata,src/game/rScrollVisibility
 0081798c,DAT_0081798c,
+00817c28,.constdata,src/game/uFade
 008181cc,.constdata,src/engine/MtAllocator
 0081829c,DAT_0081829c,
 008385ac,.constdata,src/engine/MtGeomCapsule
@@ -625,6 +626,8 @@ vaddr,name,unit
 0087f960,_ZTVN5mercs27cMerceTitleSystemCheckStateE,
 0087fb30,_ZTVN5mercs15cFlowManageArea5MyDTIE,
 0087fbc4,_ZTVN5mercs17cFlowStateManagerE,
+00880dc8,_ZTVN5mercs5uFade5MyDTIE,
+00880ddc,_ZTVN5mercs5uFadeE,
 00880fec,_ZTVN5mercs10rItemParam9ItemParamE,
 008822d8,_ZTVN5mercs11cMerceState5MyDTIE,
 008822ec,_ZTVN5mercs11rEnemyParam5MyDTIE,
@@ -1215,6 +1218,7 @@ vaddr,name,unit
 008e0fe8,_ZN5mercs11rSkillParam3DTIE,
 008e100c,_ZN5mercs11rSkillParam10SkillParam3DTIE,
 008e1030,_ZN5mercs12cSkillEffect3DTIE,
+008e1150,_ZN5mercs5uFade3DTIE,
 008e4b5c,_ZN11MtAllocator3DTIE,
 008e4b80,_ZN18MtDefaultAllocator3DTIE,
 008e4ba4,_ZN15MtHeapAllocator3DTIE,
@@ -1317,6 +1321,7 @@ vaddr,name,unit
 0090f29c,_ZN11rConstraint3DTIE,
 0090f548,_ZN6rModel3DTIE,
 0090f5d8,_ZN10rScheduler3DTIE,
+0090f668,_ZN8rTexture3DTIE,
 0090f764,_ZN5sArea3DTIE,
 0090f788,_ZN5sArea8AreaInfo3DTIE,
 0090f888,DAT_0090f888,

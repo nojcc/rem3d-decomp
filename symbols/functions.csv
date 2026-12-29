@@ -1105,7 +1105,13 @@ vaddr,name,mangled
 00269528,cGUIInstAnimation::vf2C,_ZN17cGUIInstAnimation4vf2CEP4Draw
 002695e0,cGUIInstAnimation::~cGUIInstAnimation,_ZN17cGUIInstAnimationD0Ev
 0026a528,Unk0026a528::FUN_0026a528,_ZN11Unk0026a52812FUN_0026a528Eif
+0026b318,uImagePlaneFilter::FUN_0026b318,_ZN17uImagePlaneFilter12FUN_0026b318EP8rTexture
+0026b3e0,uImagePlaneFilter::vf10,_ZN17uImagePlaneFilter4vf10EP14MtPropertyList
+0026b840,uImagePlaneFilter::vf2C,_ZN17uImagePlaneFilter4vf2CEP5cDraw
+0026c208,uImagePlaneFilter::vf20,_ZN17uImagePlaneFilter4vf20Ev
 0026d858,uImagePlaneFilter::FUN_0026d858,_ZN17uImagePlaneFilter12FUN_0026d858ERK9MtVector4
+0026d8f8,uImagePlaneFilter::uImagePlaneFilter,_ZN17uImagePlaneFilterC2Ev
+0026da00,uImagePlaneFilter::~uImagePlaneFilter,_ZN17uImagePlaneFilterD2Ev
 00271308,MtDefaultAllocator::MyDTI::~MyDTI,_ZN18MtDefaultAllocator5MyDTID1Ev
 0027130c,MtDefaultAllocator::memFree,_ZN18MtDefaultAllocator7memFreeEPv
 00271354,MtDefaultAllocator::vf30,_ZN18MtDefaultAllocator4vf30EPv
@@ -1892,6 +1898,16 @@ vaddr,name,mangled
 004e6230,mercs::FUN_004e6230,_ZN5mercs12FUN_004e6230Ef
 004e6390,mercs::FUN_004e6390,_ZN5mercs12FUN_004e6390ERK9MtVector3S2_f
 004e9770,mercs::Unk004e9718::FUN_004e9770,_ZN5mercs11Unk004e971812FUN_004e9770Eif
+004e9ba4,mercs::uFade::vf10,_ZN5mercs5uFade4vf10EP14MtPropertyList
+004e9f44,mercs::uFade::FUN_004e9f44,_ZN5mercs5uFade12FUN_004e9f44Ev
+004e9f58,mercs::uFade::vf2C,_ZN5mercs5uFade4vf2CEP5cDraw
+004e9f6c,mercs::uFade::vf3C,_ZN5mercs5uFade4vf3CEv
+004e9f98,mercs::uFade::vf20,_ZN5mercs5uFade4vf20Ev
+004ea0ec,mercs::uFade::vf28,_ZN5mercs5uFade4vf28Ev
+004ea0f0,mercs::uFade::MyDTI::~MyDTI,_ZN5mercs5uFade5MyDTID1Ev
+004ea0f4,mercs::uFade::vf18,_ZN5mercs5uFade4vf18Ev
+004ea1cc,mercs::uFade::uFade,_ZN5mercs5uFadeC2Ev
+004ea228,mercs::uFade::~uFade,_ZN5mercs5uFadeD0Ev
 004ea6b0,mercs::cCharaListener::vf1C,_ZN5mercs14cCharaListener4vf1CEv
 004ebc30,mercs::cSkipModel::FUN_004ebc30,_ZN5mercs10cSkipModel12FUN_004ebc30Ev
 004ebe68,mercs::rItemParam::vf10,_ZN5mercs10rItemParam4vf10EP14MtPropertyList
@@ -2986,6 +3002,7 @@ vaddr,name,mangled
 005e4834,mercs::Unk005e4824::Unk005e4824,_ZN5mercs11Unk005e4824C1Ett
 005e49d4,mercs::cPosInterpolate::cPosInterpolate,_ZN5mercs15cPosInterpolateC1Ev
 005e4a78,mercs::cPosInterpolate::~cPosInterpolate,_ZN5mercs15cPosInterpolateD1Ev
+005e5334,mercs::Unk005e535c::FUN_005e5334,_ZN5mercs11Unk005e535c12FUN_005e5334Ev
 005e535c,mercs::Unk005e535c::Unk005e535c,_ZN5mercs11Unk005e535cC1Ev
 005e9270,mercs::cObjectAdjust::FUN_005e9270,_ZN5mercs13cObjectAdjust12FUN_005e9270Ebf
 005e9fa8,mercs::cEventCollision::FUN_005e9fa8,_ZN5mercs15cEventCollision12FUN_005e9fa8Eii
@@ -4595,6 +4612,8 @@ vaddr,name,mangled
 006fac98,mercs::cFlowStateManager::MyDTI::newInstance,_ZNK5mercs17cFlowStateManager5MyDTI11newInstanceEv
 006fad14,mercs::cFlowStateManager::getDTI,_ZNK5mercs17cFlowStateManager6getDTIEv
 006fc168,mercs::Unk004e9718::FUN_006fc168,_ZNK5mercs11Unk004e971812FUN_006fc168Ei
+006fc1ac,mercs::uFade::MyDTI::newInstance,_ZNK5mercs5uFade5MyDTI11newInstanceEv
+006fc234,mercs::uFade::getDTI,_ZNK5mercs5uFade6getDTIEv
 006fc738,mercs::rItemParam::ItemParam::getDTI,_ZNK5mercs10rItemParam9ItemParam6getDTIEv
 006fc83c,mercs::uCharaBase::FUN_006fc83c,_ZNK5mercs10uCharaBase12FUN_006fc83cEv
 006fc884,mercs::uCharaBase::FUN_006fc884,_ZNK5mercs10uCharaBase12FUN_006fc884Ev
@@ -4901,6 +4920,7 @@ vaddr,name,mangled
 00715a98,mercs::rCollisionAdjust::CollisionList::MyDTI::newInstance,_ZNK5mercs16rCollisionAdjust13CollisionList5MyDTI11newInstanceEv
 00715ad8,mercs::rCollisionAdjust::CollisionList::getDTI,_ZNK5mercs16rCollisionAdjust13CollisionList6getDTIEv
 00715d6c,mercs::Unk005f22e0::FUN_00715d6c,_ZNK5mercs11Unk005f22e012FUN_00715d6cEv
+00715d7c,mercs::Unk005f22e0::FUN_00715d7c,_ZNK5mercs11Unk005f22e012FUN_00715d7cEv
 00716560,nDraw::DepthStencilView::MyDTI::newInstance,_ZNK5nDraw16DepthStencilView5MyDTI11newInstanceEv
 007165a8,nDraw::DepthStencilView::getDTI,_ZNK5nDraw16DepthStencilView6getDTIEv
 00716724,nDraw::RenderTargetView::MyDTI::newInstance,_ZNK5nDraw16RenderTargetView5MyDTI11newInstanceEv
@@ -5334,6 +5354,7 @@ vaddr,name,mangled
 00724be4,__aeabi_atexit,
 0072500c,__cxa_guard_release,__cxa_guard_release
 00725954,floorf,__hardfp_floorf
+007355e8,__sti___9_uFade_cpp,__sti___9_uFade_cpp
 00737d48,__sti___10_rModel_cpp,__sti___10_rModel_cpp
 0073849c,__sti___10_uCnsIK_cpp,__sti___10_uCnsIK_cpp
 00738b74,__sti___8_uFog_cpp,__sti___8_uFog_cpp

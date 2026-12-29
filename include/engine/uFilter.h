@@ -9,7 +9,9 @@ class uFilter : public cUnit {
     virtual void vf10(MtPropertyList* list);
 
     bool unk30; // probably whether it has anything to draw
-    char unk31[0x7];
+    u8 unk31;
+    u16 unk32;
+    u32 unk34;
 };
 
 #endif

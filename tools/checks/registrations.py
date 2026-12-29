@@ -56,6 +56,10 @@ OTHER_BASES = {
         "mercs::rCameraBase",
         "its factory and destructor call rCameraBase's constructor and destructor",
     ),
+    "mercs::uFade": (
+        "uImagePlaneFilter",
+        "its factory and destructor call uImagePlaneFilter's constructor and destructor",
+    ),
 }
 
 # The template between a system with one instance and its registered parent.

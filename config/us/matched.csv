@@ -1414,6 +1414,15 @@ address,name,unit
 004e42f4,_ZN5mercs17cFlowStateManagerD0Ev,src/game/cFlowStateManager
 004e4384,_ZN5mercs17cFlowStateManagerD1Ev,src/game/cFlowStateManager
 004e43fc,_ZN5mercs17cFlowStateManager12FUN_004e43fcEPKPK5MtDTIj,src/game/cFlowStateManager
+004e9ba4,_ZN5mercs5uFade4vf10EP14MtPropertyList,src/game/uFade
+004e9f44,_ZN5mercs5uFade12FUN_004e9f44Ev,src/game/uFade
+004e9f58,_ZN5mercs5uFade4vf2CEP5cDraw,src/game/uFade
+004e9f6c,_ZN5mercs5uFade4vf3CEv,src/game/uFade
+004ea0ec,_ZN5mercs5uFade4vf28Ev,src/game/uFade
+004ea0f0,_ZN5mercs5uFade5MyDTID1Ev,src/game/uFade
+004ea0f4,_ZN5mercs5uFade4vf18Ev,src/game/uFade
+004ea1cc,_ZN5mercs5uFadeC1Ev,src/game/uFade
+004ea228,_ZN5mercs5uFadeD0Ev,src/game/uFade
 004ea6b0,_ZN5mercs14cCharaListener4vf1CEv,src/game/cCharaListener
 004ebe68,_ZN5mercs10rItemParam4vf10EP14MtPropertyList,src/game/rItemParam
 004ec5e0,_ZN5mercs10rItemParam9ItemParam4vf10EP14MtPropertyList,src/game/rItemParam
@@ -3574,6 +3583,7 @@ address,name,unit
 006fac98,_ZNK5mercs17cFlowStateManager5MyDTI11newInstanceEv,src/game/cFlowStateManager
 006fad14,_ZNK5mercs17cFlowStateManager6getDTIEv,src/game/cFlowStateManager
 006fadd4,_ZN5mercs5aS00012FUN_006fadd4Ev,src/game/aS000
+006fc234,_ZNK5mercs5uFade6getDTIEv,src/game/uFade
 006fc738,_ZNK5mercs10rItemParam9ItemParam6getDTIEv,src/game/rItemParam
 006fd344,_ZNK5mercs11cMerceState5MyDTI11newInstanceEv,src/game/cMerceState
 006fd3c8,_ZNK5mercs11rEnemyParam6cParam5MyDTI11newInstanceEv,src/game/rEnemyParam
@@ -4248,6 +4258,7 @@ address,name,unit
 00734ba8,__sti___9_sArea_cpp,src/engine/sArea
 007351fc,__sti___9_sMain_cpp,src/engine/sMain
 007352d0,__sti___9_sUnit_cpp,src/engine/sUnit
+007355e8,__sti___9_uFade_cpp,src/game/uFade
 00737afc,__sti___10_rCnsIK_cpp,src/engine/rCnsIK
 00737d48,__sti___10_rModel_cpp,src/engine/rModel
 0073849c,__sti___10_uCnsIK_cpp,src/engine/uCnsIK

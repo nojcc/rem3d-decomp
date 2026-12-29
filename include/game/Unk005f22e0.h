@@ -19,11 +19,14 @@ class Unk005f22e0 {
 
     void FUN_005f22a8(bool arg, f32 time); // probably starts it
     bool FUN_00715d6c() const;             // probably whether it has run out
+    f32 FUN_00715d7c() const;              // probably how much of the time has passed, from 0 to 1
 };
 
 class Unk005e535c : public Unk005f22e0 {
   public:
     Unk005e535c();
+
+    bool FUN_005e5334(); // probably lets the frame's time pass and says whether it has run out
 };
 
 } // namespace mercs
