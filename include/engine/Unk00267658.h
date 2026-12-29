@@ -3,6 +3,14 @@
 
 #include "types.h"
 
+// The thread register (CP15 c13, c0, 3): the address of the running thread's local storage, so it tells threads apart.
+// It is only read. The names are ours.
+register u32 threadRegister __asm("cp15:0:c13:c0:3");
+
+inline u32 getThreadRegister() {
+    return threadRegister;
+}
+
 extern u32 DAT_008b6414; // probably the address arbiter's handle: the first argument of FUN_0080cd2c
 // Probably the address arbitration system call: the function is supervisor call 0x22 and a return.
 s32 FUN_0080cd2c(u32 arbiter, s32* address, s32 type, s32 value);
