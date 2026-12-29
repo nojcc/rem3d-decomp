@@ -41,6 +41,17 @@ class MtArray : public MtObject {
         unk08 = 0;
         mLength = 0;
     }
+    // The element at index, or null past the end. It has no address: the name is ours.
+    MtObject* get(u32 index) const {
+        if (index >= mLength) {
+            return 0;
+        }
+        MtObject* element = mpArray[index];
+        if (!element) {
+            return 0;
+        }
+        return element;
+    }
     // Adds element at the end, making room for 16 more when the list is full.
     void push(MtObject* element) {
         if (mLength < unk08) {
