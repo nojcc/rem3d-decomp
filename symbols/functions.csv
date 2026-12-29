@@ -2025,6 +2025,7 @@ vaddr,name,mangled
 004d8750,mercs::aStageBase::FUN_004d8750,_ZN5mercs10aStageBase12FUN_004d8750Ev
 004d8cd8,mercs::aStageBase::aStageBase,_ZN5mercs10aStageBaseC1Ev
 004d8dc0,mercs::aStageBase::~aStageBase,_ZN5mercs10aStageBaseD0Ev
+004d8e48,mercs::aMercenaries::~aMercenaries,_ZN5mercs12aMercenariesD1Ev
 004d8e4c,mercs::aStageBase::~aStageBase,_ZN5mercs10aStageBaseD1Ev
 004df9b8,mercs::cMerceTitleDemoState::vf20,_ZN5mercs20cMerceTitleDemoState4vf20EPNS_17cFlowStateManagerE
 004dfb10,mercs::cMerceTitleDemoState::MyDTI::~MyDTI,_ZN5mercs20cMerceTitleDemoState5MyDTID1Ev
@@ -2078,6 +2079,13 @@ vaddr,name,mangled
 004e0e58,mercs::cMerceTitleSystemCheckState::vf1C,_ZN5mercs27cMerceTitleSystemCheckState4vf1CEPNS_17cFlowStateManagerE
 004e0e74,mercs::cMerceTitleSystemCheckState::vf24,_ZN5mercs27cMerceTitleSystemCheckState4vf24EPNS_17cFlowStateManagerE
 004e0e78,mercs::cMerceTitleSystemCheckState::~cMerceTitleSystemCheckState,_ZN5mercs27cMerceTitleSystemCheckStateD0Ev
+004e1f90,mercs::aMercenaries::MyDTI::~MyDTI,_ZN5mercs12aMercenaries5MyDTID1Ev
+004e1f94,mercs::aMercenaries::vf34,_ZN5mercs12aMercenaries4vf34Ev
+004e1fcc,mercs::aMercenaries::vf30,_ZN5mercs12aMercenaries4vf30Ev
+004e2084,mercs::aMercenaries::vf38,_ZN5mercs12aMercenaries4vf38Ev
+004e208c,mercs::aMercenaries::vf3C,_ZN5mercs12aMercenaries4vf3CEv
+004e21e8,mercs::aMercenaries::aMercenaries,_ZN5mercs12aMercenariesC1Ev
+004e2238,mercs::aMercenaries::~aMercenaries,_ZN5mercs12aMercenariesD0Ev
 004e2c40,mercs::cFlowStateBase::vf18,_ZN5mercs14cFlowStateBase4vf18EPNS_17cFlowStateManagerE
 004e2c48,mercs::cFlowStateBase::vf20,_ZN5mercs14cFlowStateBase4vf20EPNS_17cFlowStateManagerE
 004e2c54,mercs::cFlowStateBase::vf1C,_ZN5mercs14cFlowStateBase4vf1CEPNS_17cFlowStateManagerE
@@ -3183,6 +3191,7 @@ vaddr,name,mangled
 005aae30,mercs::cSkillManager::~cSkillManager,_ZN5mercs13cSkillManagerD0Ev
 005aaefc,mercs::sSkill::FUN_005aaefc,_ZN5mercs6sSkill12FUN_005aaefcEij
 005ab140,mercs::sSkill::FUN_005ab140,_ZN5mercs6sSkill12FUN_005ab140Ei
+005ab2fc,mercs::sSoundManager::FUN_005ab2fc,_ZN5mercs13sSoundManager12FUN_005ab2fcEiii
 005ab7fc,mercs::sSoundManager::FUN_005ab7fc,_ZN5mercs13sSoundManager12FUN_005ab7fcEi
 005ab960,mercs::sSoundManager::FUN_005ab960,_ZN5mercs13sSoundManager12FUN_005ab960Eff
 005ac7f8,mercs::uBioSoundMotionSe::FUN_005ac7f8,_ZN5mercs17uBioSoundMotionSe12FUN_005ac7f8Ej
@@ -3369,6 +3378,7 @@ vaddr,name,mangled
 005da0dc,mercs::rStartPosition::PointData::vf10,_ZN5mercs14rStartPosition9PointData4vf10EP14MtPropertyList
 005da398,mercs::rStartPosition::PointData::MyDTI::~MyDTI,_ZN5mercs14rStartPosition9PointData5MyDTID1Ev
 005da39c,mercs::rStartPosition::PointData::~PointData,_ZN5mercs14rStartPosition9PointDataD0Ev
+005df3e4,mercs::sMission::FUN_005df3e4,_ZN5mercs8sMission12FUN_005df3e4Ev
 005e0604,mercs::sDuoManager::FUN_005e0604,_ZN5mercs11sDuoManager12FUN_005e0604Ev
 005e07e0,mercs::sDuoManager::FUN_005e07e0,_ZN5mercs11sDuoManager12FUN_005e07e0Ev
 005e07f0,mercs::sDuoManager::FUN_005e07f0,_ZN5mercs11sDuoManager12FUN_005e07f0Ev
@@ -5249,6 +5259,8 @@ vaddr,name,mangled
 006faa10,mercs::cMerceTitleGoreWarningState::getDTI,_ZNK5mercs27cMerceTitleGoreWarningState6getDTIEv
 006faa1c,mercs::cMerceTitleSystemCheckState::MyDTI::newInstance,_ZNK5mercs27cMerceTitleSystemCheckState5MyDTI11newInstanceEv
 006faa64,mercs::cMerceTitleSystemCheckState::getDTI,_ZNK5mercs27cMerceTitleSystemCheckState6getDTIEv
+006faaec,mercs::aMercenaries::MyDTI::newInstance,_ZNK5mercs12aMercenaries5MyDTI11newInstanceEv
+006faaf4,mercs::aMercenaries::getDTI,_ZNK5mercs12aMercenaries6getDTIEv
 006fac40,mercs::cFlowManageArea::getDTI,_ZNK5mercs15cFlowManageArea6getDTIEv
 006fac98,mercs::cFlowStateManager::MyDTI::newInstance,_ZNK5mercs17cFlowStateManager5MyDTI11newInstanceEv
 006fad14,mercs::cFlowStateManager::getDTI,_ZNK5mercs17cFlowStateManager6getDTIEv

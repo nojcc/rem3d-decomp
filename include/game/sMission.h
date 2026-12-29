@@ -11,6 +11,7 @@ class sMission : public MtSingleton<sMission> {
 
     // Takes a start position of the stage and returns its number; a set mark keeps others from taking it.
     u32 FUN_005deadc(u32 mark);
+    void FUN_005df3e4();
 
     s16 mMissionID;
     u32 mCharaID[2]; // the registrations' IDs of the players' classes
