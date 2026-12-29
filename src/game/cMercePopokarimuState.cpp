@@ -1,7 +1,7 @@
 #include "game/cMercePopokarimuState.h"
 #include "game/FrameTime.h"
 #include "engine/Unk008be7f0.h"
-#include "game/Unk008d5938.h"
+#include "game/sCharaBase.h"
 #include "game/getPosition.h"
 #include "game/uPlayer.h"
 

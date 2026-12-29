@@ -1,16 +1,18 @@
-#ifndef GAME_UNK008D5948_H
-#define GAME_UNK008D5948_H
+#ifndef GAME_S_ENEMY_H
+#define GAME_S_ENEMY_H
 
 #include "engine/MtSingleton.h"
 #include "engine/uCoord.h"
 
 namespace mercs {
 
-// The single instance whose pointer is at 0x8D5948. It keeps a list of objects.
-class Unk008d5948 {
-    MT_SINGLETON(Unk008d5948)
+// It keeps a list of objects. Only the members used are declared. Its constructor stores itself in the instance's
+// pointer, a second vtable at 0x14 and the pointer's index at 0x18, so MtSingleton is not its base.
+class sEnemy : public cSystem {
+    MT_CLASS(sEnemy)
+    MT_SINGLETON(sEnemy)
 
-  public:
+    // The names Node and Iterator are ours.
     struct Node {
         char unk00[8];
         Node* unk08;
@@ -18,7 +20,6 @@ class Unk008d5948 {
         uCoord* unk10;
     };
 
-    // The names Node and Iterator are ours.
     class Iterator {
       public:
         Iterator(Node* node) : mpNode(node) {
@@ -43,9 +44,10 @@ class Unk008d5948 {
         return unk2C;
     }
 
-    char unk00[0x28];
+    char unk14[0x14];
     Node* unk28; // the first node
     Node* unk2C; // the end of the list
+    char unk30[0xe4];
 };
 
 } // namespace mercs

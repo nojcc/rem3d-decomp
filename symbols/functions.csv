@@ -1899,7 +1899,7 @@ vaddr,name,mangled
 004ec8cc,mercs::rItemParam::ItemParam::MyDTI::~MyDTI,_ZN5mercs10rItemParam9ItemParam5MyDTID1Ev
 004ec8d0,mercs::rItemParam::ItemParam::ItemParam,_ZN5mercs10rItemParam9ItemParamC1Ev
 004ec974,mercs::rItemParam::ItemParam::~ItemParam,_ZN5mercs10rItemParam9ItemParamD0Ev
-004ecb48,mercs::Unk008d5938::FUN_004ecb48,_ZN5mercs11Unk008d593812FUN_004ecb48Ej
+004ecb48,mercs::sCharaBase::FUN_004ecb48,_ZN5mercs10sCharaBase12FUN_004ecb48Ej
 004ed208,mercs::uMerceEnemy::FUN_004ed208,_ZN5mercs11uMerceEnemy12FUN_004ed208Ef
 004f1ea0,mercs::uMerceEnemy::FUN_004f1ea0,_ZN5mercs11uMerceEnemy12FUN_004f1ea0ERK9MtVector3S3_
 004f3bbc,mercs::uMerceEnemy::FUN_004f3bbc,_ZN5mercs11uMerceEnemy12FUN_004f3bbcEPv
@@ -2739,7 +2739,7 @@ vaddr,name,mangled
 005a8274,mercs::Unk005a8438::FUN_005a8274,_ZN5mercs11Unk005a843812FUN_005a8274Ev
 005a82c0,mercs::Unk005a8438::FUN_005a82c0,_ZN5mercs11Unk005a843812FUN_005a82c0EPKc
 005a8438,mercs::Unk005a8438::FUN_005a8438,_ZN5mercs11Unk005a843812FUN_005a8438Ev
-005a87cc,mercs::Unk008d5950::FUN_005a87cc,_ZN5mercs11Unk008d595012FUN_005a87ccERK9MtVector3b
+005a87cc,mercs::sMakeNoiseManager::FUN_005a87cc,_ZN5mercs17sMakeNoiseManager12FUN_005a87ccERK9MtVector3b
 005a8b5c,mercs::cSkillPack::vf10,_ZN5mercs10cSkillPack4vf10EP14MtPropertyList
 005a8bb0,mercs::cSkillPack::FUN_005a8bb0,_ZN5mercs10cSkillPack12FUN_005a8bb0Ev
 005a8bd4,mercs::cSkillPack::MyDTI::~MyDTI,_ZN5mercs10cSkillPack5MyDTID1Ev

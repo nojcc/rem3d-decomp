@@ -1,6 +1,6 @@
 #include "game/PlayerStates.h"
 #include "engine/Unk008be7f0.h"
-#include "game/Unk008d5950.h"
+#include "game/sMakeNoiseManager.h"
 #include "game/cCharaStateManager.h"
 #include "game/cEventCollision.h"
 #include "game/sGameCamera.h"
@@ -395,7 +395,7 @@ void PlayerClimbLadder::vf18(uCharaBase* chara, u32 arg, const void* param) {
     unk1C = arg & 0xff;
     unk20 = arg & 0xff00;
     unk28 = MtVector3(0.0f, 0.0f, 0.0f);
-    Unk008d5950::getInstance()->FUN_005a87cc(chara->mPos, true);
+    sMakeNoiseManager::getInstance()->FUN_005a87cc(chara->mPos, true);
 }
 #endif
 
