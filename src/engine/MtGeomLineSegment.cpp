@@ -7,19 +7,6 @@
 
 #include <float.h>
 
-// The names of these three are ours.
-static inline MtVector3 scaled(const MtVector3& v, f32 s) {
-    return MtVector3(v.x * s, v.y * s, v.z * s);
-}
-static inline MtVector3 sum(const MtVector3& a, const MtVector3& b) {
-    return MtVector3(a.x + b.x, a.y + b.y, a.z + b.z);
-}
-static inline void set(MtFloat3& out, const MtVector3& v) {
-    out.x = v.x;
-    out.y = v.y;
-    out.z = v.z;
-}
-
 // Records in hit, if there is one, whether the shapes met and where along the segment; the position and normal are
 // left zero. The name is ours.
 static inline void fill(MtRayHit* hit, bool met, const f32& t) {
@@ -56,7 +43,7 @@ void MtGeomLineSegment::vf20(MtAABB* box) const {
 
 void MtGeomLineSegment::vf24(MtSphere* sphere) const {
     MtVector3 d = mLineSegment.p1 - mLineSegment.p0;
-    set(sphere->pos, sum(mLineSegment.p0, scaled(d, 0.5f)));
+    sphere->pos = mLineSegment.p0 + d * 0.5f;
     sphere->r = d.length() * 0.5f;
 }
 
@@ -250,7 +237,7 @@ MtSphere MtGeomLineSegment::vfC8(const MtVector3& dir) const {
     const MtVector3& end = MtDot(dir, s.p0) > MtDot(dir, s.p1) ? s.p0 : s.p1;
     MtSphere point;
     point.r = 0.0f;
-    set(point.pos, end);
+    point.pos = end;
     return point;
 }
 #endif

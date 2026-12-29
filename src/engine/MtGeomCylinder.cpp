@@ -6,19 +6,6 @@
 
 #include <math.h>
 
-// The names of these three are ours.
-static inline MtVector3 scaled(const MtVector3& v, f32 s) {
-    return MtVector3(v.x * s, v.y * s, v.z * s);
-}
-static inline MtVector3 sum(const MtVector3& a, const MtVector3& b) {
-    return MtVector3(a.x + b.x, a.y + b.y, a.z + b.z);
-}
-static inline void set(MtFloat3& out, const MtVector3& v) {
-    out.x = v.x;
-    out.y = v.y;
-    out.z = v.z;
-}
-
 MT_NEW_INSTANCE(MtGeomCylinder)
 
 MtGeomCylinder::~MtGeomCylinder() {
@@ -45,7 +32,7 @@ void MtGeomCylinder::vf24(MtSphere* sphere) const {
     MtVector3 p0 = mCylinder.p0;
     MtVector3 p1 = mCylinder.p1;
     MtVector3 d = p1 - p0;
-    set(sphere->pos, sum(p0, scaled(d, 0.5f)));
+    sphere->pos = p0 + d * 0.5f;
     sphere->r = mCylinder.r + d.length() * 0.5f;
 }
 

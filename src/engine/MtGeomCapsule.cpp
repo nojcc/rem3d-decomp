@@ -6,19 +6,6 @@
 
 #include <math.h>
 
-// The names of these three are ours.
-static inline MtVector3 scaled(const MtVector3& v, f32 s) {
-    return MtVector3(v.x * s, v.y * s, v.z * s);
-}
-static inline MtVector3 sum(const MtVector3& a, const MtVector3& b) {
-    return MtVector3(a.x + b.x, a.y + b.y, a.z + b.z);
-}
-static inline void set(MtFloat3& out, const MtVector3& v) {
-    out.x = v.x;
-    out.y = v.y;
-    out.z = v.z;
-}
-
 // Take the same amount from every component, and add it. Ours: MtVector3 itself is not known to have these.
 static inline MtVector3& operator-=(MtVector3& v, f32 amount) {
     v.x -= amount;
@@ -62,7 +49,7 @@ void MtGeomCapsule::vf20(MtAABB* box) const {
 
 void MtGeomCapsule::vf24(MtSphere* sphere) const {
     MtVector3 d = mCapsule.p1 - mCapsule.p0;
-    set(sphere->pos, sum(mCapsule.p0, scaled(d, 0.5f)));
+    sphere->pos = mCapsule.p0 + d * 0.5f;
     sphere->r = mCapsule.r + d.length() * 0.5f;
 }
 
@@ -226,7 +213,7 @@ bool MtGeomCapsule::vfBC(const MtCapsule& capsule, const MtVector3& move, const 
 MtSphere MtGeomCapsule::vfC8(const MtVector3& dir) const {
     MtVector3 end = MtDot(dir, mCapsule.p0) > MtDot(dir, mCapsule.p1) ? mCapsule.p0 : mCapsule.p1;
     MtSphere point;
-    set(point.pos, sum(end, scaled(dir, mCapsule.r)));
+    point.pos = end + dir * mCapsule.r;
     point.r = 0.0f;
     return point;
 }

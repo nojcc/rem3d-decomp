@@ -5,13 +5,7 @@
 
 #include <math.h>
 
-// The product of two matrices, a row at a time. The names are ours.
-static inline MtVector4 rowTimes(const MtVector4& a, const MtMatrix& b) {
-    return MtVector4(a.x * b.v[0].x + a.y * b.v[1].x + a.z * b.v[2].x + a.w * b.v[3].x,
-                     a.x * b.v[0].y + a.y * b.v[1].y + a.z * b.v[2].y + a.w * b.v[3].y,
-                     a.x * b.v[0].z + a.y * b.v[1].z + a.z * b.v[2].z + a.w * b.v[3].z,
-                     a.x * b.v[0].w + a.y * b.v[1].w + a.z * b.v[2].w + a.w * b.v[3].w);
-}
+// The product of two matrices, a row at a time. The name is ours.
 static inline MtMatrix product(const MtMatrix& a, const MtMatrix& b) {
     MtMatrix out;
     out.v[0] = rowTimes(a.v[0], b);

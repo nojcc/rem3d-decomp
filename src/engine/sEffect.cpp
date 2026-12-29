@@ -9,11 +9,6 @@ extern const Unk008be7a0Item DAT_0083ae00[];
 
 MT_NEW_INSTANCE(sEffect)
 
-// The names of these two are ours.
-static inline MtVector3 scaled(const MtVector3& v, f32 s) {
-    return MtVector3(v.x * s, v.y * s, v.z * s);
-}
-
 // MtNormalize() for a caller that has the length already.
 static inline MtVector3 normalized(const MtVector3& v, f32 length) {
     if (length < FLT_EPSILON) {
@@ -44,7 +39,7 @@ void sEffect::FUN_0065e3b8(u32 num) {
 
 void sEffect::setForceDir(const MtVector3& dir) {
     mForceDir = dir;
-    mForceVec = scaled(dir, mForcePower);
+    mForceVec = dir * mForcePower;
 }
 
 void sEffect::setForceVec(const MtVector3& vec) {
@@ -83,7 +78,7 @@ void sEffect::setKillNoMin(u32 no) {
 }
 
 void sEffect::setForcePower(f32 power) {
-    mForceVec = scaled(mForceDir, power);
+    mForceVec = mForceDir * power;
     mForcePower = power;
 }
 

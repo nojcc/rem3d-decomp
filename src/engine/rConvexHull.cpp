@@ -92,13 +92,6 @@ void rConvexHull::vf3C() {
     mSphere.r = 0.0f;
 }
 
-// The name is ours.
-static inline void set(MtFloat3& out, const MtVector3& v) {
-    out.x = v.x;
-    out.y = v.y;
-    out.z = v.z;
-}
-
 // The point through the matrix and divided by its fourth number, or 0 where that is 0. The name is ours.
 static inline MtVector3 project(const MtMatrix& m, const MtVector3& p) {
     f32 w = m.v[0].w * p.x + m.v[3].w + (m.v[1].w * p.y + m.v[2].w * p.z);
@@ -142,14 +135,6 @@ void cGeomConvexHull::vf30(const MtGeometry& other) {
 
 // Differs from the original in how the product is scheduled: there all sixteen sums are built in registers first.
 #ifdef NON_MATCHING
-// A row of a matrix taken through another one. The name is ours.
-static inline MtVector4 rowTimes(const MtVector4& a, const MtMatrix& b) {
-    return MtVector4(a.x * b.v[0].x + a.y * b.v[1].x + a.z * b.v[2].x + a.w * b.v[3].x,
-                     a.x * b.v[0].y + a.y * b.v[1].y + a.z * b.v[2].y + a.w * b.v[3].y,
-                     a.x * b.v[0].z + a.y * b.v[1].z + a.z * b.v[2].z + a.w * b.v[3].z,
-                     a.x * b.v[0].w + a.y * b.v[1].w + a.z * b.v[2].w + a.w * b.v[3].w);
-}
-
 void cGeomConvexHull::vf2C(const MtGeometry& other, const MtMatrix& matrix) {
     const MtMatrix& a = static_cast<const cGeomConvexHull&>(other).mTransform;
     MtMatrix placed;
@@ -187,7 +172,7 @@ void cGeomConvexHull::vf24(MtSphere* sphere) const {
     f32 a = lengthSq(m.v[0]), b = lengthSq(m.v[1]), c = lengthSq(m.v[2]);
     f32 scale = sqrtf(a > b ? maxOf(a, c) : maxOf(b, c));
     MtSphere moved;
-    set(moved.pos, transform(m, MtVector3(sphere->pos.x, sphere->pos.y, sphere->pos.z)));
+    moved.pos = transform(m, MtVector3(sphere->pos.x, sphere->pos.y, sphere->pos.z));
     moved.r = sphere->r * scale;
     *sphere = moved;
 }
@@ -231,7 +216,7 @@ MtSphere cGeomConvexHull::vfC8(const MtVector3& dir) const {
     MtSphere point;
     point.r = 0.0f;
     if (!mpResource || !mpResource->unk68) {
-        set(point.pos, DAT_008edab0);
+        point.pos = DAT_008edab0;
         return point;
     }
     MtMatrix inverse = unk60;
@@ -255,7 +240,7 @@ MtSphere cGeomConvexHull::vfC8(const MtVector3& dir) const {
         }
     }
     const MtVector3& v = mpResource->unk6C[vertex];
-    set(point.pos, project(mTransform, MtVector3(v.x + unk10.x, v.y + unk10.y, v.z + unk10.z)));
+    point.pos = project(mTransform, MtVector3(v.x + unk10.x, v.y + unk10.y, v.z + unk10.z));
     return point;
 }
 #endif

@@ -3,12 +3,6 @@
 #include "engine/MtMatrix.h"
 #include "engine/MtPropertyList.h"
 
-static inline void setPoint(MtFloat3& out, const MtVector3& v) {
-    out.x = v.x;
-    out.y = v.y;
-    out.z = v.z;
-}
-
 MT_NEW_INSTANCE(MtGeomTriangle)
 
 MtGeomTriangle::~MtGeomTriangle() {
@@ -93,7 +87,7 @@ bool MtGeomTriangle::vf88(const MtTriangle& triangle, MtRayHit* hit) const {
 #ifdef NON_MATCHING
 MtSphere MtGeomTriangle::vfC8(const MtVector3& dir) const {
     MtFloat3 d;
-    setPoint(d, dir);
+    d = dir;
     if (d.x * d.x + d.y * d.y + d.z * d.z == 0.0f) {
         d.x = d.y = d.z = 1.0f;
     }
@@ -103,13 +97,13 @@ MtSphere MtGeomTriangle::vfC8(const MtVector3& dir) const {
     MtSphere sphere;
     sphere.r = 0.0f;
     if (best > dot1) {
-        setPoint(sphere.pos, mTriangle.p0);
+        sphere.pos = mTriangle.p0;
     } else {
-        setPoint(sphere.pos, mTriangle.p1);
+        sphere.pos = mTriangle.p1;
         best = dot1;
     }
     if (dot2 > best) {
-        setPoint(sphere.pos, mTriangle.p2);
+        sphere.pos = mTriangle.p2;
     }
     return sphere;
 }

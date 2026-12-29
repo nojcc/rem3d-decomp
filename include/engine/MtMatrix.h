@@ -46,6 +46,14 @@ inline const MtMatrix& MtMatrix::identity() {
     return DAT_008edb80;
 }
 
+// A row of a matrix taken through another one. The name is ours.
+inline MtVector4 rowTimes(const MtVector4& a, const MtMatrix& b) {
+    return MtVector4(a.x * b.v[0].x + a.y * b.v[1].x + a.z * b.v[2].x + a.w * b.v[3].x,
+                     a.x * b.v[0].y + a.y * b.v[1].y + a.z * b.v[2].y + a.w * b.v[3].y,
+                     a.x * b.v[0].z + a.y * b.v[1].z + a.z * b.v[2].z + a.w * b.v[3].z,
+                     a.x * b.v[0].w + a.y * b.v[1].w + a.z * b.v[2].w + a.w * b.v[3].w);
+}
+
 // The point moved by the matrix. The name is ours.
 inline MtVector3 transform(const MtMatrix& m, const MtVector3& p) {
     f32 x = p.x, y = p.y, z = p.z;

@@ -17,6 +17,7 @@ struct MtFloat3 {
     MtFloat3(f32 x, f32 y, f32 z) : x(x), y(y), z(z) {
     }
     MtFloat3(const MtVector3& v);
+    MtFloat3& operator=(const MtVector3& v);
 };
 
 struct MtVector2 {
@@ -180,6 +181,13 @@ inline MtFloat3::MtFloat3(const MtVector3& v) {
     x = v.x;
     y = v.y;
     z = v.z;
+}
+
+inline MtFloat3& MtFloat3::operator=(const MtVector3& v) {
+    x = v.x;
+    y = v.y;
+    z = v.z;
+    return *this;
 }
 
 extern const MtVector3 DAT_008edab0; // zero
