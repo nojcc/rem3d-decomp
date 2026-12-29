@@ -10,6 +10,8 @@ class cDraw;
 namespace mercs {
 
 class cCameraBase;
+class cCameraProc;
+class cMotionCamera;
 
 extern MtVector2 DAT_008be5b0; // probably the survey angles a camera starts with
 
@@ -68,14 +70,18 @@ class uCameraManage : public uCamera {
     }
     // The camera at an index of mCamera, or null.
     cCameraBase* FUN_005becf0(u32 no);
-    // The camera mCameraIdx names, or null. It has no address: the name is ours.
-    cCameraBase* getCamera() {
-        cCameraBase* camera = 0;
-        if (mCameraIdx != -1) {
-            camera = FUN_005becf0(mCameraIdx);
-        }
-        return camera;
-    }
+    // The cameras unk150 and unk154 name, and the entries of mProc unk184 and unk188 name, or null.
+    cCameraBase* FUN_005bdae0();
+    cMotionCamera* FUN_005bdb10();
+    cCameraProc* FUN_005bdb80();
+    cCameraProc* FUN_005bd318();
+    // The camera at an index of mCamera, or null, and the one mCameraIdx names. They have no address: the names
+    // are ours.
+    cCameraBase* findCamera(u32 no);
+    cCameraBase* getCamera();
+
+    // The entry of mProc at an index, or null. It has no address: the name is ours.
+    cCameraProc* getProc(u32 no);
 
     s32 unkD0; // the argument of the constructor that takes one
     uCoord* mpParent;
@@ -83,11 +89,14 @@ class uCameraManage : public uCamera {
     uCoord* mpTarget;
     s32 mTargetNo;
     s32 mPadNo;
-    f32 unkE8;
-    MtVector3 unkF0;
-    MtVector3 unk100;
-    MtVector3 unk110;
-    char unk120[0xc];
+    // unkE8 to unk128 keep the last results of the current camera, which the unit takes its own from.
+    f32 unkE8;        // the field of view
+    MtVector3 unkF0;  // the position
+    MtVector3 unk100; // the up direction
+    MtVector3 unk110; // the target
+    f32 unk120;       // unk120 to unk128: the depth of field
+    f32 unk124;
+    f32 unk128;
     s32 mCameraIdx;
     s32 unk130;      // the index before mCameraIdx, probably
     MtArray mCamera; // of cCameraBase

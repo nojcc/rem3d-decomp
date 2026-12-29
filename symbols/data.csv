@@ -988,6 +988,7 @@ vaddr,name,unit
 008ab6d0,DAT_008ab6d0,
 008ab6e8,_ZN5mercs11aMerceTitle10mpInstanceE,
 008ab860,DAT_008ab860,
+008aba40,DAT_008aba40,
 008aba60,.data,src/game/uCameraManage
 008aba70,.data,src/game/cCharaStateBase
 008abad8,.data,src/game/cNeckControl

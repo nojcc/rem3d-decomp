@@ -2989,8 +2989,12 @@ vaddr,name,mangled
 005bd1e0,mercs::uCameraManage::FUN_005bd1e0,_ZN5mercs13uCameraManage12FUN_005bd1e0Ev
 005bd1e8,mercs::uCameraManage::FUN_005bd1e8,_ZN5mercs13uCameraManage12FUN_005bd1e8Ej
 005bd228,mercs::uCameraManage::FUN_005bd228,_ZN5mercs13uCameraManage12FUN_005bd228Eii
+005bd318,mercs::uCameraManage::FUN_005bd318,_ZN5mercs13uCameraManage12FUN_005bd318Ev
 005bd348,mercs::uCameraManage::vf10,_ZN5mercs13uCameraManage4vf10EP14MtPropertyList
+005bdae0,mercs::uCameraManage::FUN_005bdae0,_ZN5mercs13uCameraManage12FUN_005bdae0Ev
+005bdb10,mercs::uCameraManage::FUN_005bdb10,_ZN5mercs13uCameraManage12FUN_005bdb10Ev
 005bdb40,mercs::uCameraManage::FUN_005bdb40,_ZN5mercs13uCameraManage12FUN_005bdb40Ei
+005bdb80,mercs::uCameraManage::FUN_005bdb80,_ZN5mercs13uCameraManage12FUN_005bdb80Ev
 005bdbb0,mercs::uCameraManage::FUN_005bdbb0,_ZN5mercs13uCameraManage12FUN_005bdbb0Ev
 005bddc0,mercs::uCameraManage::vf2C,_ZN5mercs13uCameraManage4vf2CEP5cDraw
 005bddc4,mercs::uCameraManage::vf48,_ZN5mercs13uCameraManage4vf48Ev
@@ -5072,6 +5076,7 @@ vaddr,name,mangled
 007123f4,mercs::rScopeCamera::getExt,_ZNK5mercs12rScopeCamera6getExtEv
 00712400,mercs::rScopeCamera::cElement::MyDTI::newInstance,_ZNK5mercs12rScopeCamera8cElement5MyDTI11newInstanceEv
 007124ac,mercs::rScopeCamera::cElement::getDTI,_ZNK5mercs12rScopeCamera8cElement6getDTIEv
+0071259c,mercs::cMotionCamera::FUN_0071259c,_ZNK5mercs13cMotionCamera12FUN_0071259cEv
 007125e8,mercs::uCameraManage::MyDTI::newInstance,_ZNK5mercs13uCameraManage5MyDTI11newInstanceEv
 0071268c,mercs::uCameraManage::getDTI,_ZNK5mercs13uCameraManage6getDTIEv
 00712754,mercs::cCameraControlInfo::MyDTI::newInstance,_ZNK5mercs18cCameraControlInfo5MyDTI11newInstanceEv
