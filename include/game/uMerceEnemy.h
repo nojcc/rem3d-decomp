@@ -1,6 +1,7 @@
 #ifndef GAME_U_MERCE_ENEMY_H
 #define GAME_U_MERCE_ENEMY_H
 
+#include "game/classId.h"
 #include "game/uEnemyBase.h"
 #include "game/uMerceThink.h"
 
@@ -44,8 +45,20 @@ class uMerceEnemy : public uEnemyBase {
     virtual void vf10C();
     virtual void vf110();
 
-    void FUN_004f7e14(s8 layer, u16 no, f32 interp, f32 speed, f32 frame, u32 attr); // probably sets a motion
-    void FUN_004f8efc();
+    // These set the motion of a layer, unless the last argument is set and it already plays.
+    void FUN_004f7d8c(u32 layer, u16 no, u32 attr, f32 interp, f32 frame, f32 speed, u32 keep);
+    void FUN_004f7dd8(u32 layer, u16 no, f32 interp, f32 frame, f32 speed, u32 keep);
+    void FUN_004f7e14(u32 layer, u16 no, f32 interp, f32 frame, f32 speed, u32 keep);
+    // The target, if it is a player. The name is ours.
+    uCharaBase* getTargetPlayer() const {
+        uCharaBase* target = static_cast<uCharaBase*>(mpTarget);
+        uCharaBase* player = 0;
+        if (target && isPlayerId(target->FUN_006fc83c())) {
+            player = static_cast<uCharaBase*>(mpTarget);
+        }
+        return player;
+    }
+    void FUN_004f8efc(); // probably lets go of the player it targets
     void FUN_004f9dac();
     void FUN_004f9dc0(u32 arg);
     void FUN_004fabac();
@@ -54,7 +67,6 @@ class uMerceEnemy : public uEnemyBase {
     void FUN_004fb998();
     void FUN_004f9c58();
     void FUN_004f9cec(u32 arg1, u32 arg2, bool flag);
-    void FUN_004f7dd8(s8 layer, u16 no, f32 interp, f32 speed, f32 frame, u32 attr); // probably sets a motion
     void setUnk1194(u32 value) {
         u32 old = unk1194;
         unk1198 = old;
@@ -93,6 +105,10 @@ class uMerceEnemy : public uEnemyBase {
     void FUN_004f9de0();
     void FUN_004f8160();
     void FUN_004ed208(f32 value);
+    bool FUN_004f8124(u32 shift); // probably a random check
+    u32 FUN_004fcd9c(u32 no);     // entry no of unk119C, or zero
+    void FUN_004fcc18(u32 arg, const MtVector3& pos, f32 value1, f32 value2);
+    bool FUN_004fc3f4();
 
     char unk1110[0x14];
     f32 unk1124;
@@ -110,8 +126,10 @@ class uMerceEnemy : public uEnemyBase {
     u32 unk1188; // probably flags of the last damage
     char unk118C[8];
     u32 unk1194;
-    u32 unk1198; // the value unk1194 had before
-    char unk119C[0x84];
+    u32 unk1198;  // the value unk1194 had before
+    u32* unk119C; // probably the parts of its motions
+    u32 unk11A0;  // how many there are
+    char unk11A4[0x7c];
     uMerceThink* unk1220; // what thinks for it
     u32 unk1224;          // probably a level
     char unk1228[0x1c];
@@ -122,7 +140,22 @@ class uMerceEnemy : public uEnemyBase {
     char unk1270[4];
     u32 unk1274;
     cCharaEffect::Handle unk1278;
-    char unk1280[0x104];
+    char unk1280[0x1c];
+    u32 unk129C;
+    MtVector3 unk12A0;
+    f32 unk12B0;
+    f32 unk12B4;
+    f32 unk12B8;
+    char unk12BC[5];
+    u8 unk12C1;
+    char unk12C2[0xaa];
+    s32 unk136C;
+    char unk1370[4];
+    s32 unk1374;
+    char unk1378[4];
+    u32 unk137C;
+    bool unk1380;
+    char unk1381[3];
     // The members end here, at 0x1384: the first member of a derived class fills the padding up to sizeof.
 };
 

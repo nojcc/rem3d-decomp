@@ -37,6 +37,7 @@ class sEnemy : public cSystem {
         Node* mpNode;
     };
 
+    void FUN_00570360(u32 player, u32 enemy); // probably makes an enemy let go of a player, by their serial IDs
     Iterator getUnk28() const {
         return unk28;
     }
