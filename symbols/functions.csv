@@ -140,6 +140,10 @@ vaddr,name,mangled
 00139aac,nCollision::cGeometryJointGroup::vf70,_ZN10nCollision19cGeometryJointGroup4vf70EPKS0_bbb
 00139dfc,nCollision::cGeometryJointGroup::cGeometryJointGroup,_ZN10nCollision19cGeometryJointGroupC1EPK5MtDTI
 0013b3ac,Unk0013b3ac::FUN_0013b3ac,_ZN11Unk0013b3ac12FUN_0013b3acEv
+0013be1c,nCollision::cScrCollisionMoveMatrix::vf10,_ZN10nCollision23cScrCollisionMoveMatrix4vf10EP14MtPropertyList
+0013cba8,nCollision::cScrCollisionMoveMatrix::cScrCollisionMoveMatrix,_ZN10nCollision23cScrCollisionMoveMatrixC1Ev
+0013cc9c,sCollision::cSbcMoveMatrix::~cSbcMoveMatrix,_ZN10sCollision14cSbcMoveMatrixD1Ev
+0013cca0,nCollision::cScrCollisionMoveMatrix::~cScrCollisionMoveMatrix,_ZN10nCollision23cScrCollisionMoveMatrixD1Ev
 0013cd2c,nCollision::cGeometry::vf10,_ZN10nCollision9cGeometry4vf10EP14MtPropertyList
 0013cf64,nCollision::cGeometry::FUN_0013cf64,_ZN10nCollision9cGeometry12FUN_0013cf64EP10MtGeometryb
 0013d08c,nCollision::cGeometry::FUN_0013d08c,_ZN10nCollision9cGeometry12FUN_0013d08cEv
@@ -195,6 +199,10 @@ vaddr,name,mangled
 0014d2d8,sCollision::SbcInfoBase::vf10,_ZN10sCollision11SbcInfoBase4vf10EP14MtPropertyList
 0014d34c,sCollision::SbcInfoBase::~SbcInfoBase,_ZN10sCollision11SbcInfoBaseD0Ev
 0014d3cc,sCollision::SbcLockInfo::~SbcLockInfo,_ZN10sCollision11SbcLockInfoD0Ev
+0014d444,sCollision::cSbcArrayBP::cDBVTMaster::vf10,_ZN10sCollision11cSbcArrayBP11cDBVTMaster4vf10EP14MtPropertyList
+0014d594,sCollision::cSbcArrayBP::cDBVTMaster::~cDBVTMaster,_ZN10sCollision11cSbcArrayBP11cDBVTMasterD0Ev
+0014d674,sCollision::cSbcArrayBP::vf10,_ZN10sCollision11cSbcArrayBP4vf10EP14MtPropertyList
+0014e6f8,sCollision::cSbcArrayBP::vf18,_ZN10sCollision11cSbcArrayBP4vf18EP8MtObjectj
 0014eec8,sCollision::TriangleInfo::TriangleInfo,_ZN10sCollision12TriangleInfoC1Ev
 0014ef2c,sCollision::TriangleInfo::~TriangleInfo,_ZN10sCollision12TriangleInfoD0Ev
 0014efa4,sCollision::TriangleInfo::~TriangleInfo,_ZN10sCollision12TriangleInfoD1Ev
@@ -205,6 +213,8 @@ vaddr,name,mangled
 0015039c,sCollision::ActiveNodeInfo::~ActiveNodeInfo,_ZN10sCollision14ActiveNodeInfoD0Ev
 00150418,sCollision::ScrColInfoFind::~ScrColInfoFind,_ZN10sCollision14ScrColInfoFindD0Ev
 00150450,sCollision::ScrColInfoFind::~ScrColInfoFind,_ZN10sCollision14ScrColInfoFindD1Ev
+001505d8,sCollision::cSbcMoveMatrix::cSbcMoveMatrix,_ZN10sCollision14cSbcMoveMatrixC1Ev
+001505f0,sCollision::cSbcMoveMatrix::~cSbcMoveMatrix,_ZN10sCollision14cSbcMoveMatrixD0Ev
 001530cc,sCollision::ScrColInfoBasic::ScrColInfoBasic,_ZN10sCollision15ScrColInfoBasicC1Ev
 00153130,sCollision::ScrColInfoBasic::~ScrColInfoBasic,_ZN10sCollision15ScrColInfoBasicD0Ev
 00153168,sCollision::ScrColInfoBasic::~ScrColInfoBasic,_ZN10sCollision15ScrColInfoBasicD1Ev
@@ -234,6 +244,10 @@ vaddr,name,mangled
 00168010,sCollision::ScrColInfoAdjustPosition::~ScrColInfoAdjustPosition,_ZN10sCollision24ScrColInfoAdjustPositionD1Ev
 00168058,sCollision::cSbcMoveResetReserveInfo::~cSbcMoveResetReserveInfo,_ZN10sCollision24cSbcMoveResetReserveInfoD0Ev
 0016e160,sCollision::cSbcMoveResetReserveInfoAll::~cSbcMoveResetReserveInfoAll,_ZN10sCollision27cSbcMoveResetReserveInfoAllD0Ev
+00178110,sCollision::Sbc::vf10,_ZN10sCollision3Sbc4vf10EP14MtPropertyList
+00178ab4,sCollision::Sbc::Parts::vf10,_ZN10sCollision3Sbc5Parts4vf10EP14MtPropertyList
+00178f18,sCollision::Sbc::Parts::~Parts,_ZN10sCollision3Sbc5PartsD0Ev
+00178f70,sCollision::Sbc::Sbc,_ZN10sCollision3SbcC1Ev
 0017b300,Unk0017b300::Unk0017b300,_ZN11Unk0017b300C1EjjM8MtObjectFvvEjjjjjjb
 0017b420,Unk0017b300::operator=,_ZN11Unk0017b300aSERKS_
 0017b5cc,sCollision::vf18,_ZN10sCollision4vf18Ev
@@ -246,6 +260,7 @@ vaddr,name,mangled
 0017d4b4,sCollision::vf28,_ZN10sCollision4vf28Ev
 0017d8ec,sCollision::NodeList::vf10,_ZN10sCollision8NodeList4vf10EP14MtPropertyList
 0017f444,sCollision::NodeList::NodeList,_ZN10sCollision8NodeListC1Ev
+00180228,sCollision::cColArray::cColArray,_ZN10sCollision9cColArrayC1Ev
 00180258,sCollision::cColArray::~cColArray,_ZN10sCollision9cColArrayD0Ev
 0018180c,sVibration::VibrateSlot::VibrateSlot,_ZN10sVibration11VibrateSlotC1Ev
 0018185c,sVibration::VibrateSlot::~VibrateSlot,_ZN10sVibration11VibrateSlotD1Ev
@@ -4163,6 +4178,9 @@ vaddr,name,mangled
 006b79d8,sCollision::SbcInfoBase::getDTI,_ZNK10sCollision11SbcInfoBase6getDTIEv
 006b79e4,sCollision::SbcLockInfo::MyDTI::newInstance,_ZNK10sCollision11SbcLockInfo5MyDTI11newInstanceEv
 006b7a80,sCollision::SbcLockInfo::getDTI,_ZNK10sCollision11SbcLockInfo6getDTIEv
+006b7a8c,sCollision::cSbcArrayBP::cDBVTMaster::MyDTI::newInstance,_ZNK10sCollision11cSbcArrayBP11cDBVTMaster5MyDTI11newInstanceEv
+006b7b00,sCollision::cSbcArrayBP::cDBVTMaster::getDTI,_ZNK10sCollision11cSbcArrayBP11cDBVTMaster6getDTIEv
+006b7b0c,sCollision::cSbcArrayBP::MyDTI::newInstance,_ZNK10sCollision11cSbcArrayBP5MyDTI11newInstanceEv
 006b7bd8,sCollision::TriangleInfo::MyDTI::newInstance,_ZNK10sCollision12TriangleInfo5MyDTI11newInstanceEv
 006b7c70,sCollision::TriangleInfo::getDTI,_ZNK10sCollision12TriangleInfo6getDTIEv
 006b7c7c,sCollision::cSbcSkinMesh::MyDTI::newInstance,_ZNK10sCollision12cSbcSkinMesh5MyDTI11newInstanceEv
@@ -4170,6 +4188,8 @@ vaddr,name,mangled
 006b7db0,sCollision::ActiveNodeInfo::getDTI,_ZNK10sCollision14ActiveNodeInfo6getDTIEv
 006b7dbc,sCollision::ScrColInfoFind::MyDTI::newInstance,_ZNK10sCollision14ScrColInfoFind5MyDTI11newInstanceEv
 006b7e14,sCollision::ScrColInfoFind::getDTI,_ZNK10sCollision14ScrColInfoFind6getDTIEv
+006b7e20,sCollision::cSbcMoveMatrix::MyDTI::newInstance,_ZNK10sCollision14cSbcMoveMatrix5MyDTI11newInstanceEv
+006b7e68,sCollision::cSbcMoveMatrix::getDTI,_ZNK10sCollision14cSbcMoveMatrix6getDTIEv
 006b7e74,sCollision::ScrColInfoBasic::MyDTI::newInstance,_ZNK10sCollision15ScrColInfoBasic5MyDTI11newInstanceEv
 006b7eb4,sCollision::ScrColInfoBasic::getDTI,_ZNK10sCollision15ScrColInfoBasic6getDTIEv
 006b7f08,sCollision::ScrColInfoFind4::getDTI,_ZNK10sCollision15ScrColInfoFind46getDTIEv
@@ -4201,6 +4221,9 @@ vaddr,name,mangled
 006b850c,sCollision::cSbcMoveResetReserveInfo::getDTI,_ZNK10sCollision24cSbcMoveResetReserveInfo6getDTIEv
 006b8518,sCollision::cSbcMoveResetReserveInfoAll::MyDTI::newInstance,_ZNK10sCollision27cSbcMoveResetReserveInfoAll5MyDTI11newInstanceEv
 006b8558,sCollision::cSbcMoveResetReserveInfoAll::getDTI,_ZNK10sCollision27cSbcMoveResetReserveInfoAll6getDTIEv
+006b9780,sCollision::Sbc::MyDTI::newInstance,_ZNK10sCollision3Sbc5MyDTI11newInstanceEv
+006ba9f0,sCollision::Sbc::Parts::MyDTI::newInstance,_ZNK10sCollision3Sbc5Parts5MyDTI11newInstanceEv
+006baa5c,sCollision::Sbc::Parts::getDTI,_ZNK10sCollision3Sbc5Parts6getDTIEv
 006bb9d0,sCollision::SbcInfo::MyDTI::newInstance,_ZNK10sCollision7SbcInfo5MyDTI11newInstanceEv
 006bba58,sCollision::SbcInfo::getDTI,_ZNK10sCollision7SbcInfo6getDTIEv
 006bbb58,sCollision::Collider::cNodeListArray::MyDTI::newInstance,_ZNK10sCollision8Collider14cNodeListArray5MyDTI11newInstanceEv

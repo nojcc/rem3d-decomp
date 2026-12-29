@@ -14,6 +14,7 @@
 #include "engine/cResource.h"
 #include "engine/cScrCommonFilter.h"
 #include "engine/cDynamicBVHCollision.h"
+#include "engine/cScrCollisionMoveMatrix.h"
 #include "engine/cSystem.h"
 #include <float.h>
 
@@ -33,9 +34,7 @@ class sCollision : public cSystem {
     class cColArray : public MtCollisionUtil::MtArrayCustom {
         MT_CLASS(cColArray)
 
-        cColArray() {
-            mAutoDelete = true;
-        }
+        cColArray();
         virtual ~cColArray();
     };
 
@@ -43,12 +42,44 @@ class sCollision : public cSystem {
     class cSbcArrayBP : public cColArray {
         MT_CLASS(cSbcArrayBP)
 
+        // Layout from the factory.
+        class cDBVTMaster : public MtObject {
+            MT_CLASS(cDBVTMaster)
+
+            cDBVTMaster() {
+            }
+            virtual ~cDBVTMaster();
+            virtual void vf10(MtPropertyList* list);
+
+            nCollision::cScrCommonFilter unk04;
+            char unk14[0x4];
+            cDynamicBVHCollision unk18;
+            cDynamicBVHCollision unk68;
+            cDynamicBVHCollision unkB8;
+            cDynamicBVHCollision unk108;
+            cDynamicBVHCollision unk158;
+        };
+
+        cSbcArrayBP() {
+            mAutoDelete = true;
+        }
+        virtual ~cSbcArrayBP();
+        virtual void vf10(MtPropertyList* list);
+        virtual void vf18(MtObject* element, u32 index);
+
         u32 unk1C;
         cDynamicBVHCollision mDBVTStopSbc[32];
         cDynamicBVHCollision unkA20[32];
         cDynamicBVHCollision unk1420[32];
         cDynamicBVHCollision mDBVTStopSbcParts[32];
         cDynamicBVHCollision mDBVTMoveSbcParts[32];
+    };
+
+    class cSbcMoveMatrix : public nCollision::cScrCollisionMoveMatrix {
+        MT_CLASS(cSbcMoveMatrix)
+
+        cSbcMoveMatrix();
+        virtual ~cSbcMoveMatrix();
     };
 
     // A registered mesh.
@@ -59,16 +90,32 @@ class sCollision : public cSystem {
         class Parts : public MtObject {
             MT_CLASS(Parts)
 
+            Parts() {
+                unk10 = 0;
+                unk14 = 0xffffffff;
+                unk0C = true;
+                unk04 = 0;
+                unk08 = 0;
+            }
+            virtual ~Parts();
+            virtual void vf10(MtPropertyList* list);
+
             u32 unk04;
             u32 unk08;
             bool unk0C; // probably whether the part takes part in tests
-            char unk0D[0x33];
+            u32 unk10;
+            u32 unk14;
+            cSbcMoveMatrix unk18;
         };
 
         // The part at index, else null. The name is ours.
         Parts* getParts(u32 index) {
             return index < unk58.mLength ? static_cast<Parts*>(unk58.mpArray[index]) : 0;
         }
+
+        Sbc();
+        virtual ~Sbc();
+        virtual void vf10(MtPropertyList* list);
 
         void FUN_001780d4(u32 unused);
 

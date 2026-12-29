@@ -6,6 +6,18 @@
 
 MT_NEW_INSTANCE(sCollision::cColArray)
 
+MT_NEW_INSTANCE(sCollision::cSbcMoveMatrix)
+
+sCollision::cSbcMoveMatrix::cSbcMoveMatrix() {
+}
+
+sCollision::cSbcMoveMatrix::~cSbcMoveMatrix() {
+}
+
+sCollision::cColArray::cColArray() {
+    mAutoDelete = true;
+}
+
 sCollision::cColArray::~cColArray() {
 }
 
