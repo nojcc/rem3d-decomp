@@ -54,7 +54,7 @@ void StandState::vf18(uCharaBase* chara, u32 arg, const void* param) {
     FUN_005a69d8(player);
     player->unkDBC = 5;
     player->unkDC4 = 0;
-    cSkipModel* d14 = chara->unkD14;
+    cSkipModel* d14 = chara->mSkipModel;
     d14->unk04 = 2;
     d14->FUN_004ebc30();
     d14->unk10 = false;
@@ -191,7 +191,7 @@ void DownState::vf18(uCharaBase* chara, u32 arg, const void* param) {
     FUN_005a69d8(player);
     player->unkDBC = 5;
     player->unkDC4 = 0;
-    cSkipModel* d14 = player->unkD14;
+    cSkipModel* d14 = player->mSkipModel;
     d14->unk04 = 2;
     d14->FUN_004ebc30();
     d14->unk10 = false;
@@ -280,7 +280,7 @@ void FallState::vf24(uCharaBase* chara) {
 // The image puts the null third argument in a register before it tests the motion.
 void FallState::vf28(uCharaBase* chara) {
     uPlayer* player = static_cast<uPlayer*>(chara);
-    cFightCollision* cfc = player->unkCFC;
+    cFightCollision* cfc = player->mAttackCollision;
     switch (unk10) {
         case 0:
             if (player->unkD90.FUN_00715d6c()) {
@@ -312,7 +312,7 @@ void PlayerStandLadder::vf18(uCharaBase* chara, u32 arg, const void* param) {
     EventStateBase::vf18(chara, arg, param);
     uPlayer* player = static_cast<uPlayer*>(chara);
     player->vf64(0xe04, 4, 10.0f, 0.0f, 1.0f);
-    player->unkCF4->FUN_005e9270(false, 0.0f);
+    player->mObjectAdj->FUN_005e9270(false, 0.0f);
     FUN_0050c860(0);
 }
 
@@ -347,7 +347,7 @@ void PlayerStandLadder::vf28(uCharaBase* chara) {
 
 void PlayerStandLadder::vf30(uCharaBase* chara) {
     EventStateBase::vf30(chara);
-    chara->unkCF4->FUN_005e9270(true, 0.0f);
+    chara->mObjectAdj->FUN_005e9270(true, 0.0f);
 }
 
 PlayerFallLadder::~PlayerFallLadder() {
@@ -362,7 +362,7 @@ void PlayerFallLadder::vf18(uCharaBase* chara, u32 arg, const void* param) {
         player->vf64(0xe03, 4, 10.0f, 0.0f, 1.0f);
     }
     FUN_0050c860(0);
-    player->unkCF4->FUN_005e9270(false, 0.0f);
+    player->mObjectAdj->FUN_005e9270(false, 0.0f);
 }
 
 #ifdef NON_MATCHING
@@ -375,7 +375,7 @@ void PlayerFallLadder::vf28(uCharaBase* chara) {
 
 void PlayerFallLadder::vf30(uCharaBase* chara) {
     EventStateBase::vf30(chara);
-    chara->unkCF4->FUN_005e9270(true, 0.0f);
+    chara->mObjectAdj->FUN_005e9270(true, 0.0f);
 }
 
 PlayerClimbLadder::~PlayerClimbLadder() {
@@ -386,10 +386,10 @@ PlayerClimbLadder::~PlayerClimbLadder() {
 void PlayerClimbLadder::vf18(uCharaBase* chara, u32 arg, const void* param) {
     EventStateBase::vf18(chara, arg, param);
     uPlayer* player = static_cast<uPlayer*>(chara);
-    chara->unkCF8->setUnk04(false);
-    chara->unkCF4->FUN_005e9270(false, 0.0f);
+    chara->mStageAdj->setUnk04(false);
+    chara->mObjectAdj->FUN_005e9270(false, 0.0f);
     chara->vf64(0xe06, 4, 10.0f, 0.0f, 1.0f);
-    chara->unkCFC->FUN_005ed954(true);
+    chara->mAttackCollision->FUN_005ed954(true);
     player->FUN_00588f94(11);
     FUN_0050c860(1);
     unk1C = arg & 0xff;
@@ -468,13 +468,13 @@ void PlayerClimbLadder::vf28(uCharaBase* chara) {
 // One instruction long.
 void PlayerClimbLadder::vf30(uCharaBase* chara) {
     EventStateBase::vf30(chara);
-    if (!chara->unkCF8->unk04) {
-        chara->unkCF8->setUnk130(true);
+    if (!chara->mStageAdj->unk04) {
+        chara->mStageAdj->setUnk130(true);
     }
-    chara->unkCF8->setUnk04(true);
-    chara->unkCF8->setUnk130(true);
-    chara->unkCF4->FUN_005e9270(true, 0.0f);
-    chara->unkCFC->FUN_005ed954(false);
+    chara->mStageAdj->setUnk04(true);
+    chara->mStageAdj->setUnk130(true);
+    chara->mObjectAdj->FUN_005e9270(true, 0.0f);
+    chara->mAttackCollision->FUN_005ed954(false);
     MtVector3 pos(0.0f, 0.0f, 0.0f);
     f32 x = chara->mPos.x;
     f32 z = chara->mPos.z;
@@ -493,11 +493,11 @@ cMajiniStateLadderClimb::~cMajiniStateLadderClimb() {
 void cMajiniStateLadderClimb::vf18(uCharaBase* chara, u32 arg, const void* param) {
     uMajini* majini = static_cast<uMajini*>(chara);
     majini->vf64(0xe06, 4, 10.0f, 0.0f, 1.0f);
-    chara->unkCF8->putUnk71(true);
-    chara->unkCF8->putUnk70(false);
-    chara->unkCF8->setUnk04(false);
-    chara->unkCF8->unk130 = true;
-    chara->unkCF4->FUN_005e9270(false, 0.0f);
+    chara->mStageAdj->putUnk71(true);
+    chara->mStageAdj->putUnk70(false);
+    chara->mStageAdj->setUnk04(false);
+    chara->mStageAdj->unk130 = true;
+    chara->mObjectAdj->FUN_005e9270(false, 0.0f);
     majini->unk1410 |= 0x8000;
     unk10 = majini->mScale;
     majini->mScale = MtVector3(1.0f, 1.0f, 1.0f);
@@ -525,10 +525,10 @@ void cMajiniStateLadderClimb::vf28(uCharaBase* chara) {
 
 void cMajiniStateLadderClimb::vf30(uCharaBase* chara) {
     uMajini* majini = static_cast<uMajini*>(chara);
-    chara->unkCF8->putUnk71(false);
-    chara->unkCF8->putUnk70(true);
-    chara->unkCF8->setUnk04(true);
-    chara->unkCF4->FUN_005e9270(true, 0.0f);
+    chara->mStageAdj->putUnk71(false);
+    chara->mStageAdj->putUnk70(true);
+    chara->mStageAdj->setUnk04(true);
+    chara->mObjectAdj->FUN_005e9270(true, 0.0f);
     majini->unk1410 &= ~0x8000;
     chara->mScale = unk10;
     majini->unk1274 = 0xffffffff;
@@ -543,11 +543,11 @@ void cMajiniStateLadderStand::vf18(uCharaBase* chara, u32 arg, const void* param
     uMajini* majini = static_cast<uMajini*>(chara);
     chara->unkCB0 |= 2;
     majini->vf64(0xe05, 4, 10.0f, 0.0f, 1.0f);
-    chara->unkCF8->putUnk71(true);
-    chara->unkCF8->putUnk70(false);
-    chara->unkCF8->setUnk04(false);
-    chara->unkCF8->unk130 = true;
-    chara->unkCF4->FUN_005e9270(false, 0.0f);
+    chara->mStageAdj->putUnk71(true);
+    chara->mStageAdj->putUnk70(false);
+    chara->mStageAdj->setUnk04(false);
+    chara->mStageAdj->unk130 = true;
+    chara->mObjectAdj->FUN_005e9270(false, 0.0f);
     majini->unk1410 |= 0x4000;
     unk10 = majini->mScale;
     majini->mScale = MtVector3(1.0f, 1.0f, 1.0f);
@@ -578,10 +578,10 @@ void cMajiniStateLadderStand::vf2C(uCharaBase* chara) {
 // The flags are held in another register.
 void cMajiniStateLadderStand::vf30(uCharaBase* chara) {
     uMajini* majini = static_cast<uMajini*>(chara);
-    chara->unkCF8->putUnk71(false);
-    chara->unkCF8->putUnk70(true);
-    chara->unkCF8->setUnk04(true);
-    chara->unkCF4->FUN_005e9270(true, 0.0f);
+    chara->mStageAdj->putUnk71(false);
+    chara->mStageAdj->putUnk70(true);
+    chara->mStageAdj->setUnk04(true);
+    chara->mObjectAdj->FUN_005e9270(true, 0.0f);
     majini->unk1410 &= ~0x4000;
     chara->mScale = unk10;
     chara->unkCB0 &= ~2;

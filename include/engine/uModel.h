@@ -7,9 +7,12 @@
 #include "engine/MtQuaternion.h"
 #include "engine/uBaseModel.h"
 
+class cDraw;
+class cResource;
 class rMotionList;
 
-// A model in the world. Of its own members only the joints are declared so far.
+// A model in the world, with joints that motions move. Members declared as properties have the engine's names; the
+// others are named after their offsets.
 class uModel : public uBaseModel {
     MT_CLASS(uModel)
 
@@ -165,6 +168,12 @@ class uModel : public uBaseModel {
         uModel* unk9C; // probably the model the joint belongs to
     };
 
+    // What is worked out for one of the joints while the model is drawn or moved; only the size is known.
+    struct Unk0063d290 {
+        s32 unk00; // a joint's number, -1 for none
+        char unk04[0x34];
+    };
+
     uModel();
     virtual ~uModel();
     virtual void vf10(MtPropertyList* list);
@@ -176,12 +185,14 @@ class uModel : public uBaseModel {
     virtual const MtMatrix& vf4C(s32 no) const;
     virtual void vf50(rModel* model);
     virtual void vf54();
-    virtual void vf58();
-    virtual void vf5C();
-    virtual void vf60();
-    // Probably starts a motion.
-    virtual void vf64(u32 no, u32 mode, f32 interp, f32 frame, f32 speed);
-    virtual void vf68();
+    virtual void vf58(cDraw* context);
+    virtual void vf5C(cDraw* context, rModel* model, nDraw::Resource** materials, const MtVector3& offset, u32 unk1,
+                      u32 unk2);
+    virtual void vf60(u32 flags); // probably moves the joints
+    // Probably starts motion no on the first layer; false if there is no such motion.
+    virtual bool vf64(u32 no, u32 attr, f32 interp, f32 frame, f32 speed);
+    // The same on a layer, an index in mMotion.
+    virtual bool vf68(u32 layer, u32 no, u32 attr, f32 interp, f32 frame, f32 speed);
     virtual void vf6C() {
     } // removed from every vtable in the image
 
@@ -203,18 +214,35 @@ class uModel : public uBaseModel {
         return joint;
     }
 
-    char unk238[0x258 - 0x238];
-    u32 unk258;    // how many joints there are
-    Joint* unk25C; // the joints
-    u8* unk260;    // the index in unk25C of each joint number, 255 for none
-    char unk264[0x278 - 0x264];
+    MtVector4 unk238[2]; // probably; only its empty constructor is called
+    u32 unk258;          // how many joints there are
+    Joint* unk25C;       // the joints
+    u8* unk260;          // the index in unk25C of each joint number, 255 for none
+    u8* unk264;          // one byte for each joint
+    u32 mModelStatus;
+    u32 mBlendNum; // how many of mMotion are played
+    u32 mMotionCalcFlag;
+    char unk274[4];
     Motion mMotion[8];
-    char unkBF8[0xc10 - 0xbf8];
-    MtVector3 unkC10; // probably the scale of the movement
-    char unkC20[0xc44 - 0xc20];
-    rMotionList* unkC44[3];     // probably the motion lists by bank
-    char unkC50[0xc9c - 0xc50]; // derived classes' members start at 0xc9c
+    u32 unkBF8;
+    f32 mMotionBlurDist;
+    f32 mMotionBlurLimite;
+    s32* unkC04; // handles, released when the model changes
+    u32 unkC08;  // how many
+    uModel* unkC0C;
+    MtVector3 mNullTransScale;
+    MtVector3 mDeltaPos;
+    MtQuaternion mDeltaQuat;
+    Unk0063d290* unkC40; // one for each joint
+    rMotionList* mpMotionList[16];
+    u32 unkC84;
+    bool mShowJointNo;
+    bool unkC89; // set by "Update Joint Dependency"
+    bool mUpdateNormal;
+    bool mParentJoint;
+    f32 mMorphWeight[4]; // derived classes' members start at 0xc9c
 
+    void FUN_0063b1fc(u32 num);                     // sets mBlendNum
     void FUN_0063ceb4(rMotionList* list, u32 bank); // probably sets the motion list of a bank
 };
 

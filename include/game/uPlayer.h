@@ -26,7 +26,7 @@ class uPlayer : public uCharaBase {
     bool FUN_0058322c();
     bool FUN_0059f15c(s32 id); // probably whether the ID is not one of a certain kind
 
-    char unkD38[0x10];
+    char unkD34[0x14];
     u8 unkD48;
     char unkD49[0x1f];
     cEventCollision* unkD68;

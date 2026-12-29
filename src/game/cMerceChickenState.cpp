@@ -119,7 +119,7 @@ cMerceChickenStateJump::~cMerceChickenStateJump() {
 void cMerceChickenStateJump::vf30(uCharaBase* chara) {
     uMerceChicken* chicken = static_cast<uMerceChicken*>(chara);
     chicken->FUN_00505410(false);
-    Unk005ed758* part = chicken->unkCFC->FUN_005ed758(0);
+    Unk005ed758* part = chicken->mAttackCollision->FUN_005ed758(0);
     if (part) {
         part->unkEA = 0;
         part->unkE9 = 0;
@@ -133,7 +133,7 @@ void cMerceChickenStateJump::vf18(uCharaBase* chara, u32 arg, const void* param)
         chicken->FUN_004f7e14(0, 13, 15.0f, 0.0f, 0.65f, 0);
     }
     if (chicken->mStateManager->unk3C == 6) {
-        Unk005ed758* part = chicken->unkCFC->FUN_005ed758(0);
+        Unk005ed758* part = chicken->mAttackCollision->FUN_005ed758(0);
         if (part) {
             part->unkEA = 1;
             part->unkE9 = 1;
@@ -160,7 +160,7 @@ void cMerceChickenStateJump::vf2C(uCharaBase* chara) {
             break;
         case 1: {
             chicken->FUN_0050524c();
-            if (isFalling(chicken->unk14c0) && (chicken->unkCF8->unk74 & 1)) {
+            if (isFalling(chicken->unk14c0) && (chicken->mStageAdj->unk74 & 1)) {
                 chicken->FUN_004f7e14(0, 15, 15.0f, 0.0f, 1.0f, 0);
                 chicken->FUN_00505410(false);
                 FUN_0050c860(2);
@@ -174,9 +174,9 @@ void cMerceChickenStateJump::vf2C(uCharaBase* chara) {
             break;
     }
     if (chicken->mStateManager->unk3C == 6) {
-        Unk005ed758* part = chicken->unkCFC->FUN_005ed758(0);
+        Unk005ed758* part = chicken->mAttackCollision->FUN_005ed758(0);
         if (part && part->unk331) {
-            chicken->unkD1C->FUN_005ac7f8(300);
+            chicken->mMotionSe->FUN_005ac7f8(300);
         }
     }
 }
@@ -191,9 +191,9 @@ void cMerceChickenStateDie::vf18(uCharaBase* chara, u32 arg, const void* param) 
     cMerceChickenState::vf18(chara, arg, param);
     uMerceChicken* chicken = static_cast<uMerceChicken*>(chara);
     chicken->FUN_004f7e14(0, 21, 4.0f, 0.0f, 1.0f, 0);
-    chicken->unkD18->FUN_005c4e58(17, -1, 0);
+    chicken->mCharaEffect->FUN_005c4e58(17, -1, 0);
     chicken->unk1194 |= 2;
-    chicken->unkCF4->FUN_005e9270(false, 0.0f);
+    chicken->mObjectAdj->FUN_005e9270(false, 0.0f);
     chicken->unkCB0 |= 2;
     unk14 = 1.0f;
     unk18 = chicken->mScale;
@@ -243,9 +243,9 @@ void cMerceChickenStateDieAir::vf18(uCharaBase* chara, u32 arg, const void* para
     cMerceChickenState::vf18(chara, arg, param);
     uMerceChicken* chicken = static_cast<uMerceChicken*>(chara);
     chicken->FUN_004f7e14(0, 23, 4.0f, 0.0f, 1.0f, 0);
-    chicken->unkD18->FUN_005c4e58(17, -1, 0);
+    chicken->mCharaEffect->FUN_005c4e58(17, -1, 0);
     chicken->unk1194 |= 2;
-    chicken->unkCF4->FUN_005e9270(false, 0.0f);
+    chicken->mObjectAdj->FUN_005e9270(false, 0.0f);
     chicken->unkCB0 |= 2;
     unk14 = 1.0f;
     unk18 = chicken->mScale;
@@ -268,7 +268,7 @@ void cMerceChickenStateDieAir::vf2C(uCharaBase* chara) {
             break;
         case 1:
             chicken->FUN_0050524c();
-            if ((chicken->unkCF8->unk74 & 1) || (unk10 += toSeconds(chicken->mDeltaTime)) > 300.0f) {
+            if ((chicken->mStageAdj->unk74 & 1) || (unk10 += toSeconds(chicken->mDeltaTime)) > 300.0f) {
                 chicken->FUN_004f7e14(0, 24, 0.0f, 0.0f, 1.0f, 0);
                 chicken->FUN_00505410(false);
                 FUN_0050c860(2);

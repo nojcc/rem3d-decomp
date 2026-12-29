@@ -291,7 +291,7 @@ class cMerceChainSawStateDieLie : public cMerceChainSawState {
     }
     virtual void vf2C(uCharaBase* chara);
     virtual void vf30(uCharaBase* chara) {
-        chara->unkD00->FUN_005ed954(true);
+        chara->mDamageCollision->FUN_005ed954(true);
     }
 
     f32 unk20; // probably the time left

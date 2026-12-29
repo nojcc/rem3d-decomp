@@ -1,6 +1,7 @@
 #ifndef GAME_U_CHARA_BASE_H
 #define GAME_U_CHARA_BASE_H
 
+#include "game/Unk00899590.h"
 #include "game/cCharaEffect.h"
 #include "game/cCharaStateManager.h"
 #include "game/cFightCollision.h"
@@ -10,7 +11,23 @@
 #include "game/uBioSoundMotionSe.h"
 #include "game/uGameModel.h"
 
+class uSoundStream;
+
 namespace mercs {
+
+class cAttackParam;
+class cCameraCumberControl;
+class cHitInfoPool;
+class cNetInterpMove;
+class cSwitchParts;
+class cZoneUser;
+
+// What cHitInfoPool holds: a hit on a character. Only the members used are declared; the name is ours.
+struct Unk00498bf0 {
+    char unk00[0x48];
+    f32 unk48;
+    char unk4C[0x3c];
+};
 
 // A word read as an integer or as a number. The names are ours.
 union UnkValue {
@@ -34,10 +51,23 @@ struct __attribute__((aligned(8))) UnkAngle {
     }
 };
 
-// The base of the characters.
+// The base of the characters. Members declared as properties have the engine's names; the others are named after
+// their offsets.
 class uCharaBase : public uGameModel {
     MT_CLASS(uCharaBase)
 
+    virtual ~uCharaBase();
+    virtual void vf10(MtPropertyList* list);
+    virtual void vf20();
+    virtual void vf24();
+    virtual void vf28();
+    virtual void vf2C(cDraw* context);
+    virtual const char* getName();
+    virtual void vf3C();
+    virtual bool vf68(u32 layer, u32 no, u32 attr, f32 interp, f32 frame, f32 speed);
+    virtual bool vf74(cResource* resource, u32 no);
+    virtual void vf78();
+    virtual void vf7C();
     virtual void vf80() {
     } // removed from every vtable in the image
     virtual void vf84() {
@@ -45,18 +75,18 @@ class uCharaBase : public uGameModel {
     virtual void vf88();
     virtual void vf8C();
     virtual void vf90();
-    virtual void vf94();
-    virtual void vf98();
+    virtual u32 vf94(const Unk00498bf0& hit); // probably how it takes a hit; vfA8 returns it
+    virtual f32 vf98(const Unk00498bf0& hit); // probably the damage of a hit
     virtual void vf9C() {
     } // removed from every vtable in the image
-    virtual void vfA0();
-    virtual void vfA4();
-    virtual void vfA8();
-    virtual void vfAC();
-    virtual void vfB0();
-    virtual void vfB4();
-    virtual void vfB8();
-    virtual void vfBC();
+    virtual MtVector3 vfA0() const; // probably the place it is aimed at
+    virtual bool vfA4() const;      // bit 1 of unkCB0
+    virtual u32 vfA8(const Unk00498bf0& hit);
+    virtual void vfAC(u32 no); // sets unkCC0
+    virtual u32 vfB0() const;
+    virtual void vfB4(const Unk00498bf0& hit, cCharaEffect::Handle& effect);
+    virtual void vfB8(const Unk00498bf0& hit, uCharaBase* target); // on the character that hit
+    virtual void vfBC(const Unk00498bf0& hit);                     // on the character that was hit
 
     void FUN_004fafc8(const MtVector3& pos);
     void FUN_004fb548(u32 arg1, u32 arg2);
@@ -87,28 +117,39 @@ class uCharaBase : public uGameModel {
         return isFlag(1);
     }
 
-    char unkC9C[0x14];
+    Unk00899590<uCharaBase> unkC9C;
     u32 unkCB0; // probably flags
-    char unkCB4[8];
-    u32 unkCBC;
+    u32 unkCB4;
+    u32 unkCB8;
+    u32 unkCBC; // property mSerialID
     u8 unkCC0;
     u8 mArmor;
-    char unkCC2[2];
     f32 mVitality;
-    u32 unkCC8;
+    f32 unkCC8;
     f32 mMaxVitality;
-    char unkCD0[0x20];
+    MtVector3 unkCD0;
+    s32 mFirstStateNo;
+    s32 mArrangeParamNo;
+    u8 unkCE8;
+    s32 mNetOriginalHostPlayerSerialID;
+    // The constructor makes what these point at and the destructor deletes it.
     cCharaStateManager* mStateManager;
-    cObjectAdjust* unkCF4;
-    cStageAdjust* unkCF8;
-    cFightCollision* unkCFC;
-    cFightCollision* unkD00;
-    cFightCollision* unkD04;
-    char unkD08[0xc];
-    cSkipModel* unkD14;
-    cCharaEffect* unkD18;
-    uBioSoundMotionSe* unkD1C;
-    char unkD20[0x18];
+    cObjectAdjust* mObjectAdj;
+    cStageAdjust* mStageAdj;
+    cFightCollision* mAttackCollision;
+    cFightCollision* mDamageCollision;
+    cFightCollision* mBoundingDamageCollision;
+    cHitInfoPool* mHitInfoPool;
+    cAttackParam* mAttackParam;
+    cSwitchParts* mSwitchParts;
+    cSkipModel* mSkipModel;
+    cCharaEffect* mCharaEffect;
+    uBioSoundMotionSe* mMotionSe;
+    uSoundStream* mStream;
+    cZoneUser* mZoneUser;
+    MtObject* unkD28;
+    cNetInterpMove* mNetInterpMove;
+    cCameraCumberControl* mCameraCumberControl; // derived classes' members start at 0xd34
 };
 
 f32 FUN_004e6230(f32 angle); // probably brings an angle into -pi to pi

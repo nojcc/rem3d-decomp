@@ -25,8 +25,9 @@ class uBaseModel : public uCoord {
     virtual void vf48();
     virtual void vf50(rModel* model); // sets mpModel
     virtual void vf54();
-    virtual void vf58();
-    virtual void vf5C();
+    virtual void vf58(cDraw* context);
+    virtual void vf5C(cDraw* context, rModel* model, nDraw::Resource** materials, const MtVector3& offset, u32 unk1,
+                      u32 unk2);
 
     // The accessors of the properties.
     u32 FUN_00182e44();                                   // the number of parts

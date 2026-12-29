@@ -395,17 +395,17 @@ void cMerceChainSawStateDie::vf18(uCharaBase* chara, u32 arg, const void* param)
     cMerceState::vf18(chara, arg, param);
     uMerceChainSaw* enemy = static_cast<uMerceChainSaw*>(chara);
     enemy->FUN_004f7e14(0, 111, 30.0f, 0.0f, 1.0f, 0);
-    if (!enemy->unkCF4->unk58) {
-        enemy->unkCF4->FUN_005e9270(true, 0.0f);
+    if (!enemy->mObjectAdj->unk58) {
+        enemy->mObjectAdj->FUN_005e9270(true, 0.0f);
     }
-    if (!enemy->unkCFC->unk18) {
-        enemy->unkCFC->FUN_005ed954(true);
+    if (!enemy->mAttackCollision->unk18) {
+        enemy->mAttackCollision->FUN_005ed954(true);
     }
-    if (!enemy->unkD00->unk18) {
-        enemy->unkD00->FUN_005ed954(true);
+    if (!enemy->mDamageCollision->unk18) {
+        enemy->mDamageCollision->FUN_005ed954(true);
     }
     enemy->unk1194 |= 0x800000;
-    enemy->unkD1C->FUN_005ac85c(40, enemy->mPos);
+    enemy->mMotionSe->FUN_005ac85c(40, enemy->mPos);
     enemy->unk13B0 = 0;
     unk20 = 3.0f;
 }
@@ -428,12 +428,12 @@ void cMerceChainSawStateDie::vf2C(uCharaBase* chara) {
             if (motion.mState & 4) {
                 FUN_0050c860(1);
                 enemy->FUN_004fb868(0x1007, pos);
-                enemy->unkD18->FUN_005c4e58(8, -1, 0);
-                enemy->unkD1C->FUN_005ac85c(44, pos);
+                enemy->mCharaEffect->FUN_005c4e58(8, -1, 0);
+                enemy->mMotionSe->FUN_005ac85c(44, pos);
                 enemy->FUN_004f9de0();
                 enemy->unk1278.FUN_005c6668();
                 enemy->unk13B0 = 0;
-                enemy->unkD00->FUN_005ed954(false);
+                enemy->mDamageCollision->FUN_005ed954(false);
             }
             break;
         }
@@ -441,8 +441,8 @@ void cMerceChainSawStateDie::vf2C(uCharaBase* chara) {
             FUN_0050c860(2);
             break;
         case 2:
-            enemy->unkCFC->FUN_005ed954(false);
-            enemy->unkCF4->FUN_005e9270(false, 0.0f);
+            enemy->mAttackCollision->FUN_005ed954(false);
+            enemy->mObjectAdj->FUN_005e9270(false, 0.0f);
             enemy->unk04_10 &= ~2;
             if (enemy->unk13B1) {
                 enemy->unk13B1 = 0;
@@ -474,7 +474,7 @@ void cMerceChainSawStateDieLie::vf18(uCharaBase* chara, u32 arg, const void* par
     enemy->FUN_004ed208(enemy->unk1388);
     enemy->unk138E = 0;
     for (u32 i = 0; i < DAT_008145a8; i++) {
-        Unk005ed758* part = enemy->unkD00->FUN_005ed758(DAT_00814594[i]);
+        Unk005ed758* part = enemy->mDamageCollision->FUN_005ed758(DAT_00814594[i]);
         if (part) {
             part->unkEA = 0;
             part->unkE9 = 0;
@@ -485,7 +485,7 @@ void cMerceChainSawStateDieLie::vf18(uCharaBase* chara, u32 arg, const void* par
 
 void cMerceChainSawStateDieLie::vf2C(uCharaBase* chara) {
     uMerceChainSaw* enemy = static_cast<uMerceChainSaw*>(chara);
-    enemy->unkD00->FUN_005ed954(false);
+    enemy->mDamageCollision->FUN_005ed954(false);
     switch (FUN_006ffb90()) {
         case 0:
             if (enemy->mMotion[0].mState & 4) {
@@ -521,15 +521,15 @@ void cMerceChainSawStateDieBomb::vf18(uCharaBase* chara, u32 arg, const void* pa
     const MtVector3& pos = enemy->mPos;
     enemy->mMotion[0].mSpeed = 0.0f;
     enemy->FUN_004fb868(0x1007, pos);
-    enemy->unkD18->FUN_005c4e58(8, -1, 0);
-    enemy->unkD1C->FUN_005ac85c(44, pos);
+    enemy->mCharaEffect->FUN_005c4e58(8, -1, 0);
+    enemy->mMotionSe->FUN_005ac85c(44, pos);
     enemy->FUN_004f9de0();
     enemy->unk1278.FUN_005c6668();
     enemy->unk13B0 = 0;
     unk20 = 3.0f;
     enemy->unk04_10 &= ~2;
-    enemy->unkCF4->FUN_005e9270(false, 0.0f);
-    enemy->unkD00->FUN_005ed954(false);
+    enemy->mObjectAdj->FUN_005e9270(false, 0.0f);
+    enemy->mDamageCollision->FUN_005ed954(false);
     if (enemy->unk13B1) {
         enemy->unk13B1 = 0;
         enemy->FUN_004f8160();
@@ -644,19 +644,19 @@ void cMerceChainSawStateAtkCutDown::vf18(uCharaBase* chara, u32 arg, const void*
     uCharaBase* other = enemy->FUN_004f9f58();
     if (other) {
         u32 bank = !other->FUN_0070dd3c() ? 1 : 2;
-        other->FUN_0063ceb4(enemy->unkC44[bank], 14);
+        other->FUN_0063ceb4(enemy->mpMotionList[bank], 14);
         other->vf64(0xe02, 6, 0.0f, 0.0f, 1.0f);
         other->FUN_0058789c();
         UnkAngle angle = enemy->getAngle();
         other->turnAbout(angle);
         const MtVector3& pos = enemy->mPos;
         other->mPos = pos;
-        enemy->unkCF8->setUnk04(false);
-        enemy->unkCF8->setUnk130(true);
-        enemy->unkCF4->FUN_005e9270(false, 0.0f);
+        enemy->mStageAdj->setUnk04(false);
+        enemy->mStageAdj->setUnk130(true);
+        enemy->mObjectAdj->FUN_005e9270(false, 0.0f);
         other->mStateManager->FUN_005175e0(&DAT_008d9bac, 0, 0);
         setScale(enemy, MtVector3(1.0f, 1.0f, 1.0f));
-        enemy->unkD1C->FUN_005ac85c(0x12d, pos);
+        enemy->mMotionSe->FUN_005ac85c(0x12d, pos);
         enemy->FUN_004f9c58();
         enemy->FUN_004fb7c0(4);
         enemy->unkCB0 |= 2;
@@ -677,7 +677,7 @@ void cMerceChainSawStateAtkCutDown::vf2C(uCharaBase* chara) {
                 if (other->mStateManager->FUN_00700f08() == DAT_008d9bac.mID) {
                     FUN_0050c860(1);
                     u32 bank = !other->FUN_0070dd3c() ? 1 : 2;
-                    other->FUN_0063ceb4(enemy->unkC44[bank], 14);
+                    other->FUN_0063ceb4(enemy->mpMotionList[bank], 14);
                     other->vf64(0xe02, 6, 0.0f, 0.0f, 1.0f);
                     other->FUN_0058789c();
                 }
@@ -700,8 +700,8 @@ void cMerceChainSawStateAtkCutDown::vf2C(uCharaBase* chara) {
             case 2:
                 if (enemy->mMotion[0].mState & 4) {
                     enemy->unk1150 = 1;
-                    enemy->unkCF8->setUnk04(true);
-                    enemy->unkCF4->FUN_005e9270(true, 0.0f);
+                    enemy->mStageAdj->setUnk04(true);
+                    enemy->mObjectAdj->FUN_005e9270(true, 0.0f);
                 }
                 break;
         }
@@ -732,19 +732,19 @@ void cMerceChainSawStateAtkCutting::vf18(uCharaBase* chara, u32 arg, const void*
     uCharaBase* other = enemy->FUN_004f9f58();
     if (other) {
         u32 bank = !other->FUN_0070dd3c() ? 1 : 2;
-        other->FUN_0063ceb4(enemy->unkC44[bank], 14);
+        other->FUN_0063ceb4(enemy->mpMotionList[bank], 14);
         other->vf64(0xe01, 6, 0.0f, 0.0f, 0.0f);
         other->FUN_0058789c();
         UnkAngle angle = enemy->getAngle();
         other->turnAbout(angle);
         const MtVector3& pos = enemy->mPos;
         other->mPos = pos;
-        enemy->unkCF8->setUnk04(false);
-        enemy->unkCF8->setUnk130(true);
-        enemy->unkCF4->FUN_005e9270(false, 0.0f);
+        enemy->mStageAdj->setUnk04(false);
+        enemy->mStageAdj->setUnk130(true);
+        enemy->mObjectAdj->FUN_005e9270(false, 0.0f);
         other->mStateManager->FUN_005175e0(&DAT_008d9b88, 0, 0);
         setScale(enemy, MtVector3(1.0f, 1.0f, 1.0f));
-        enemy->unkD1C->FUN_005ac85c(0x12d, pos);
+        enemy->mMotionSe->FUN_005ac85c(0x12d, pos);
         enemy->FUN_004f9c58();
         enemy->FUN_004fb7c0(4);
         enemy->unkCB0 |= 2;
@@ -767,7 +767,7 @@ void cMerceChainSawStateAtkCutting::vf2C(uCharaBase* chara) {
                 if (other->mStateManager->FUN_00700f08() == DAT_008d9b88.mID) {
                     FUN_0050c860(1);
                     u32 bank = !other->FUN_0070dd3c() ? 1 : 2;
-                    other->FUN_0063ceb4(enemy->unkC44[bank], 14);
+                    other->FUN_0063ceb4(enemy->mpMotionList[bank], 14);
                     other->vf64(0xe01, 6, 0.0f, 0.0f, 1.0f);
                     other->FUN_0058789c();
                 }
@@ -790,8 +790,8 @@ void cMerceChainSawStateAtkCutting::vf2C(uCharaBase* chara) {
             case 3:
                 if (enemy->mMotion[0].mState & 4) {
                     enemy->unk1150 = 1;
-                    enemy->unkCF8->setUnk04(true);
-                    enemy->unkCF4->FUN_005e9270(true, 0.0f);
+                    enemy->mStageAdj->setUnk04(true);
+                    enemy->mObjectAdj->FUN_005e9270(true, 0.0f);
                 }
                 break;
         }
@@ -805,12 +805,12 @@ cMerceChainSawStateJump::~cMerceChainSawStateJump() {
 #ifdef NON_MATCHING
 // After the first store, only the registers of the address and the value differ.
 void cMerceChainSawStateJump::vf30(uCharaBase* chara) {
-    chara->unkCF4->FUN_005e9270(true, 0.0f);
-    chara->unkCF8->setUnk04(true);
-    chara->unkCF8->unk70 = true;
-    chara->unkD14->unk04 = true;
+    chara->mObjectAdj->FUN_005e9270(true, 0.0f);
+    chara->mStageAdj->setUnk04(true);
+    chara->mStageAdj->unk70 = true;
+    chara->mSkipModel->unk04 = true;
     if (chara->FUN_006fc83c() == 0x80030270) {
-        chara->unkC10 = DAT_008edac0;
+        chara->mNullTransScale = DAT_008edac0;
     }
 }
 #endif
@@ -826,13 +826,13 @@ void cMerceChainSawStateJump::vf18(uCharaBase* chara, u32 arg, const void* param
     enemy->setUnk1124(entry->unk18);
     enemy->FUN_004f7e14(0, 11, 30.0f, 0.0f, 1.0f, 0);
     enemy->mMotion[0].mAttr |= 0x1009;
-    enemy->unkCF8->setUnk04(false);
-    enemy->unkCF8->unk70 = false;
-    enemy->unkCF8->setUnk130(true);
+    enemy->mStageAdj->setUnk04(false);
+    enemy->mStageAdj->unk70 = false;
+    enemy->mStageAdj->setUnk130(true);
     unk64 = enemy->mPos.y;
-    enemy->unkD14->reset();
+    enemy->mSkipModel->reset();
     if (enemy->FUN_006fc83c() == 0x80030270) {
-        setEach(enemy->unkC10, 0.8307693f);
+        setEach(enemy->mNullTransScale, 0.8307693f);
     }
 }
 #endif
@@ -843,10 +843,10 @@ cMerceChainSawStateSideJump::~cMerceChainSawStateSideJump() {
 #ifdef NON_MATCHING
 // After the first store, only the registers of the address and the value differ.
 void cMerceChainSawStateSideJump::vf30(uCharaBase* chara) {
-    chara->unkCF4->FUN_005e9270(true, 0.0f);
-    chara->unkCF8->setUnk04(true);
-    chara->unkCF8->unk70 = true;
-    chara->unkD14->unk04 = true;
+    chara->mObjectAdj->FUN_005e9270(true, 0.0f);
+    chara->mStageAdj->setUnk04(true);
+    chara->mStageAdj->unk70 = true;
+    chara->mSkipModel->unk04 = true;
 }
 #endif
 
@@ -862,7 +862,7 @@ void cMerceChainSawStateSideJump::vf18(uCharaBase* chara, u32 arg, const void* p
     enemy->FUN_004f7e14(0, 10, 10.0f, 0.0f, 1.0f, 0);
     enemy->mMotion[0].mAttr |= 0x1009;
     unk20 = enemy->mPos.y;
-    enemy->unkD14->reset();
+    enemy->mSkipModel->reset();
 }
 #endif
 
@@ -872,10 +872,10 @@ cMerceChainSawStateJumpDown::~cMerceChainSawStateJumpDown() {
 #ifdef NON_MATCHING
 // After the first store, only the registers of the address and the value differ.
 void cMerceChainSawStateJumpDown::vf30(uCharaBase* chara) {
-    chara->unkCF4->FUN_005e9270(true, 0.0f);
-    chara->unkCF8->setUnk04(true);
-    chara->unkCF8->unk70 = true;
-    chara->unkD14->unk04 = true;
+    chara->mObjectAdj->FUN_005e9270(true, 0.0f);
+    chara->mStageAdj->setUnk04(true);
+    chara->mStageAdj->unk70 = true;
+    chara->mSkipModel->unk04 = true;
 }
 #endif
 
@@ -890,8 +890,8 @@ void cMerceChainSawStateJumpDown::vf18(uCharaBase* chara, u32 arg, const void* p
     enemy->setUnk1124(entry->unk18);
     enemy->FUN_004f7e14(0, 11, 30.0f, 0.0f, 1.0f, 0);
     enemy->mMotion[0].mAttr |= 0x1009;
-    enemy->unkCF8->unk44 = 0x3fffffe7;
-    enemy->unkD14->reset();
+    enemy->mStageAdj->unk44 = 0x3fffffe7;
+    enemy->mSkipModel->reset();
 }
 #endif
 
@@ -899,8 +899,8 @@ cMerceChainSawStateOver1m::~cMerceChainSawStateOver1m() {
 }
 
 void cMerceChainSawStateOver1m::vf30(uCharaBase* chara) {
-    chara->unkD14->setUnk04(true);
-    chara->unkC10 = DAT_008edac0;
+    chara->mSkipModel->setUnk04(true);
+    chara->mNullTransScale = DAT_008edac0;
 }
 
 #ifdef NON_MATCHING
@@ -914,12 +914,12 @@ void cMerceChainSawStateOver1m::vf18(uCharaBase* chara, u32 arg, const void* par
     enemy->setUnk1124(entry->unk18);
     enemy->FUN_004f7e14(0, 11, 30.0f, 0.0f, 1.0f, 0);
     enemy->mMotion[0].mAttr |= 0x1009;
-    enemy->unkD14->reset();
+    enemy->mSkipModel->reset();
     f32 scale = 0.9259259f;
     if (enemy->FUN_006fc83c() == 0x80030270) {
         scale = 0.7692308f;
     }
-    setEach(enemy->unkC10, scale);
+    setEach(enemy->mNullTransScale, scale);
 }
 #endif
 
@@ -927,9 +927,9 @@ cMerceChainSawStateOverFence::~cMerceChainSawStateOverFence() {
 }
 
 void cMerceChainSawStateOverFence::vf30(uCharaBase* chara) {
-    chara->unkCF8->setUnk04(true);
-    chara->unkCF4->FUN_005e9270(true, 0.0f);
-    chara->unkD14->setUnk04(true);
+    chara->mStageAdj->setUnk04(true);
+    chara->mObjectAdj->FUN_005e9270(true, 0.0f);
+    chara->mSkipModel->setUnk04(true);
 }
 
 void cMerceChainSawStateOverFence::vf18(uCharaBase* chara, u32 arg, const void* param) {
@@ -940,7 +940,7 @@ void cMerceChainSawStateOverFence::vf18(uCharaBase* chara, u32 arg, const void* 
     enemy->unk1128 = pos;
     enemy->setUnk1124(entry->unk18);
     enemy->FUN_004f7e14(0, 11, 30.0f, 0.0f, 1.0f, 0);
-    enemy->unkD14->reset();
+    enemy->mSkipModel->reset();
 }
 
 #ifdef NON_MATCHING

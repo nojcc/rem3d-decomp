@@ -226,7 +226,7 @@ vaddr,name,mangled
 001830a4,uBaseModel::FUN_001830a4,_ZN10uBaseModel12FUN_001830a4Ej
 001830c0,uBaseModel::vf10,_ZN10uBaseModel4vf10EP14MtPropertyList
 00183ae0,uBaseModel::FUN_00183ae0,_ZN10uBaseModel12FUN_00183ae0Ev
-00183af0,uBaseModel::vf58,_ZN10uBaseModel4vf58Ev
+00183af0,uBaseModel::vf58,_ZN10uBaseModel4vf58EP5cDraw
 00183d6c,uBaseModel::FUN_00183d6c,_ZN10uBaseModel12FUN_00183d6cEj
 00183d70,uBaseModel::FUN_00183d70,_ZN10uBaseModel12FUN_00183d70Ei
 00183d8c,uBaseModel::FUN_00183d8c,_ZN10uBaseModel12FUN_00183d8cEi
@@ -242,7 +242,7 @@ vaddr,name,mangled
 00184914,uBaseModel::vf28,_ZN10uBaseModel4vf28Ev
 0018491c,uBaseModel::getName,_ZN10uBaseModel7getNameEv
 00184960,uBaseModel::vf50,_ZN10uBaseModel4vf50EP6rModel
-00184b08,uBaseModel::vf5C,_ZN10uBaseModel4vf5CEv
+00184b08,uBaseModel::vf5C,_ZN10uBaseModel4vf5CEP5cDrawP6rModelPPN5nDraw8ResourceERK9MtVector3jj
 001851e0,uBaseModel::vf24,_ZN10uBaseModel4vf24Ev
 00185404,uBaseModel::uBaseModel,_ZN10uBaseModelC1Ev
 001856b8,uBaseModel::~uBaseModel,_ZN10uBaseModelD0Ev
@@ -3346,15 +3346,15 @@ vaddr,name,mangled
 0063aff0,uModel::Constraint::vf20,_ZN6uModel10Constraint4vf20Ej
 0063aff8,uModel::Constraint::vf1C,_ZN6uModel10Constraint4vf1CEv
 0063b004,uModel::FUN_0063b004,_ZN6uModel12FUN_0063b004Ev
-0063b2f8,uModel::vf68,_ZN6uModel4vf68Ev
+0063b2f8,uModel::vf68,_ZN6uModel4vf68Ejjjfff
 0063ceb4,uModel::FUN_0063ceb4,_ZN6uModel12FUN_0063ceb4EP11rMotionListj
 0063cf84,uModel::vf50,_ZN6uModel4vf50EP6rModel
 0063d910,uModel::vf10,_ZN6uModel4vf10EP14MtPropertyList
-0063e2b4,uModel::vf58,_ZN6uModel4vf58Ev
+0063e2b4,uModel::vf58,_ZN6uModel4vf58EP5cDraw
 0063eca4,uModel::vf54,_ZN6uModel4vf54Ev
 0063ff90,uModel::vf44,_ZN6uModel4vf44Ev
 006401c0,uModel::vf48,_ZN6uModel4vf48Ev
-00640cec,uModel::vf60,_ZN6uModel4vf60Ev
+00640cec,uModel::vf60,_ZN6uModel4vf60Ej
 006432c4,uModel::vf28,_ZN6uModel4vf28Ev
 006432f4,uModel::Joint::FUN_006432f4,_ZN6uModel5Joint12FUN_006432f4EPNS_10ConstraintE
 00643338,uModel::Joint::vf10,_ZN6uModel5Joint4vf10EP14MtPropertyList
@@ -3378,7 +3378,7 @@ vaddr,name,mangled
 00644428,uModel::Motion::~Motion,_ZN6uModel6MotionD0Ev
 00644474,uModel::Motion::~Motion,_ZN6uModel6MotionD1Ev
 006444ac,uModel::getName,_ZN6uModel7getNameEv
-006447b0,uModel::vf5C,_ZN6uModel4vf5CEv
+006447b0,uModel::vf5C,_ZN6uModel4vf5CEP5cDrawP6rModelPPN5nDraw8ResourceERK9MtVector3jj
 00644efc,uModel::vf64,_ZN6uModel4vf64Ejjfff
 00644f14,uModel::uModel,_ZN6uModelC2Ev
 006450f0,uModel::~uModel,_ZN6uModelD2Ev

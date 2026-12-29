@@ -27,7 +27,7 @@ void WaitState::vf18(uCharaBase* chara, u32 arg, const void* param) {
     player->unkD68->putActive(true);
     FUN_005a69d8(player);
     player->vf64(0, 0, 10.0f, 0.0f, 1.0f);
-    cSkipModel* d14 = player->unkD14;
+    cSkipModel* d14 = player->mSkipModel;
     d14->unk04 = 2;
     d14->FUN_004ebc30();
     d14->unk10 = false;
@@ -100,10 +100,10 @@ PlayerPulleyMove::~PlayerPulleyMove() {
 void PlayerPulleyMove::vf18(uCharaBase* chara, u32 arg, const void* param) {
     EventStateBase::vf18(chara, arg, param);
     uPlayer* player = static_cast<uPlayer*>(chara);
-    player->unkCF8->setUnk04(false);
-    player->unkCF4->FUN_005e9270(false, 0.0f);
+    player->mStageAdj->setUnk04(false);
+    player->mObjectAdj->FUN_005e9270(false, 0.0f);
     player->vf64(0xe00, 4, 10.0f, 1.0f, 1.0f);
-    player->unkCFC->FUN_005ed954(true);
+    player->mAttackCollision->FUN_005ed954(true);
     player->FUN_00588f94(11);
     player->unkDDC->FUN_004fed24(0);
     FUN_0050c860(0);
@@ -114,8 +114,8 @@ void PlayerPulleyMove::vf28(uCharaBase* chara) {
     switch (FUN_006ffb90()) {
         case 0:
             if (chara->getMotion(0)->getPrevFrame() > 140.0f) {
-                chara->unkCF8->setUnk04(true);
-                chara->unkCF8->putUnk130(true);
+                chara->mStageAdj->setUnk04(true);
+                chara->mStageAdj->putUnk130(true);
                 FUN_0050c860(1);
             }
             break;
@@ -134,11 +134,11 @@ void PlayerPulleyMove::vf28(uCharaBase* chara) {
 
 void PlayerPulleyMove::vf30(uCharaBase* chara) {
     EventStateBase::vf30(chara);
-    chara->unkCF4->FUN_005e9270(true, 0.0f);
-    if (!chara->unkCF8->unk04) {
-        chara->unkCF8->putUnk130(true);
+    chara->mObjectAdj->FUN_005e9270(true, 0.0f);
+    if (!chara->mStageAdj->unk04) {
+        chara->mStageAdj->putUnk130(true);
     }
-    chara->unkCFC->FUN_005ed954(false);
+    chara->mAttackCollision->FUN_005ed954(false);
     static_cast<uPlayer*>(chara)->unkDDC->FUN_004fed24(1);
 }
 

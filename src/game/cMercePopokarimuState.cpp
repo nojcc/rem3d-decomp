@@ -542,7 +542,7 @@ void cMercePopokarimuStateAtckArm::vf2C(uCharaBase* chara) {
     uMercePopokarimu* enemy = static_cast<uMercePopokarimu*>(chara);
     cMerceState::vf2C(chara);
     if (!unk20 && enemy->FUN_004fc878(static_cast<uCharaBase*>(enemy->mpTarget), 0, 1)) {
-        enemy->unkD1C->FUN_005ac85c(300, enemy->mPos);
+        enemy->mMotionSe->FUN_005ac85c(300, enemy->mPos);
         unk20 = true;
     }
     if (enemy->mMotion[0].mState & 4) {
@@ -556,9 +556,9 @@ cMercePopokarimuStateAtckJump::~cMercePopokarimuStateAtckJump() {
 #ifdef NON_MATCHING
 // Only the registers of the stores differ.
 void cMercePopokarimuStateAtckJump::vf30(uCharaBase* chara) {
-    chara->unkCF8->unk07 = 1;
-    chara->unkCF8->unk70 = true;
-    chara->unkCF8->unk71 = 0;
+    chara->mStageAdj->unk07 = 1;
+    chara->mStageAdj->unk70 = true;
+    chara->mStageAdj->unk71 = 0;
     chara->FUN_005ed948();
 }
 #endif
@@ -572,9 +572,9 @@ void cMercePopokarimuStateAtckJump::vf18(uCharaBase* chara, u32 arg, const void*
     enemy->vf64(27, 4, 10.0f, 0.0f, 1.0f);
     enemy->FUN_004fb548(1, 1);
     enemy->FUN_004fb04c(2, 1);
-    enemy->unkCF8->unk07 = 0;
-    enemy->unkCF8->unk70 = false;
-    enemy->unkCF8->unk71 = 1;
+    enemy->mStageAdj->unk07 = 0;
+    enemy->mStageAdj->unk70 = false;
+    enemy->mStageAdj->unk71 = 1;
     unk20 = enemy->mPos.y;
 }
 #endif
@@ -591,11 +591,11 @@ void cMercePopokarimuStateAtckJump::vf2C(uCharaBase* chara) {
             unk20 = enemy->mPos.y;
         }
     } else if (FUN_006ffb90() == 1) {
-        if (enemy->unkCF8->unk74 & 1) {
+        if (enemy->mStageAdj->unk74 & 1) {
             enemy->vf64(29, 4, 0.0f, 0.0f, 1.0f);
-            enemy->unkCF8->unk07 = 1;
-            enemy->unkCF8->unk70 = true;
-            enemy->unkCF8->unk71 = 0;
+            enemy->mStageAdj->unk07 = 1;
+            enemy->mStageAdj->unk70 = true;
+            enemy->mStageAdj->unk71 = 0;
             FUN_0050c860(2);
         }
     } else if (FUN_006ffb90() == 2) {
@@ -791,7 +791,7 @@ cMercePopokarimuStateAtckDive::~cMercePopokarimuStateAtckDive() {
 
 void cMercePopokarimuStateAtckDive::vf30(uCharaBase* chara) {
     chara->FUN_005ed948();
-    chara->unkCF8->setUnk71(false);
+    chara->mStageAdj->setUnk71(false);
     static_cast<uMercePopokarimu*>(chara)->FUN_004faac8();
 }
 
@@ -804,7 +804,7 @@ void cMercePopokarimuStateAtckDive::vf18(uCharaBase* chara, u32 arg, const void*
     enemy->unk1384 = 1;
     enemy->vf64(42, 4, 10.0f, 0.0f, 1.0f);
     enemy->FUN_004fb548(6, 1);
-    enemy->unkCF8->unk71 = 1;
+    enemy->mStageAdj->unk71 = 1;
     FUN_0050c948(0);
 }
 #endif
@@ -926,7 +926,7 @@ void cMercePopokarimuStateDmgFall::vf2C(uCharaBase* chara) {
     if (FUN_006ffb90() == 0) {
         FUN_0050c860(1);
     } else if (FUN_006ffb90() == 1) {
-        if (enemy->unkCF8->unk74 & 1) {
+        if (enemy->mStageAdj->unk74 & 1) {
             enemy->unk1154 &= ~8;
             enemy->unk1384 = 0;
             enemy->vf64(45, 4, 30.0f, 0.0f, 1.0f);
@@ -954,10 +954,10 @@ void cMercePopokarimuStateDie::vf18(uCharaBase* chara, u32 arg, const void* para
         no = 36;
     }
     enemy->vf64(no, 4, 15.0f, 0.0f, 1.0f);
-    enemy->unkD1C->FUN_005ac85c(40, enemy->mPos);
-    enemy->unkCF8->unk05 = 0;
-    enemy->unkCFC->FUN_005ed954(false);
-    enemy->unkD00->FUN_005ed954(false);
+    enemy->mMotionSe->FUN_005ac85c(40, enemy->mPos);
+    enemy->mStageAdj->unk05 = 0;
+    enemy->mAttackCollision->FUN_005ed954(false);
+    enemy->mDamageCollision->FUN_005ed954(false);
 }
 #endif
 
@@ -987,10 +987,10 @@ void cMercePopokarimuStateWarpIn::vf18(uCharaBase* chara, u32 arg, const void* p
     enemy->vf64(4, 0, 10.0f, 0.0f, 1.0f);
     {
         cCharaEffect::Handle effect;
-        enemy->unkD18->FUN_005c4e58(19, -1, &effect);
+        enemy->mCharaEffect->FUN_005c4e58(19, -1, &effect);
         MtMatrix matrix = enemy->getJoint(0)->unk08;
         effect.FUN_005c6694(matrix);
-        enemy->unkD1C->FUN_005ac85c(301, enemy->mPos);
+        enemy->mMotionSe->FUN_005ac85c(301, enemy->mPos);
         unk30 = DAT_008ac6fc * 30.0f;
         unk28 = enemy->mScale.x;
         unk24 = DAT_008149e0;
@@ -1038,7 +1038,7 @@ void cMercePopokarimuStateWarpIn::vf2C(uCharaBase* chara) {
 
 void cMercePopokarimuStateWarpIn::vf30(uCharaBase* chara) {
     chara->unk04_10 |= 2;
-    chara->unkCF8->setUnk04(true);
+    chara->mStageAdj->setUnk04(true);
     MtVector3 scale = static_cast<uMercePopokarimu*>(chara)->unk13A8;
     chara->mScale = scale;
 }
@@ -1054,8 +1054,8 @@ void cMercePopokarimuStateWarpOut::vf18(uCharaBase* chara, u32 arg, const void* 
     enemy->unk1154 = 2;
     enemy->vf64(4, 0, 10.0f, 0.0f, 1.0f);
     enemy->unk04_10 &= ~2;
-    enemy->unkCF8->setUnk04(false);
-    enemy->unkCF8->setUnk130(true);
+    enemy->mStageAdj->setUnk04(false);
+    enemy->mStageAdj->setUnk130(true);
     enemy->FUN_005133b4(enemy->unk1394);
     enemy->FUN_00513190();
     unk28 = enemy->unk13A8.x;
@@ -1074,10 +1074,10 @@ void cMercePopokarimuStateWarpOut::vf2C(uCharaBase* chara) {
             unk20 -= toSeconds(enemy->mDeltaTime);
             if (unk20 < 0.0f) {
                 cCharaEffect::Handle effect;
-                enemy->unkD18->FUN_005c4e58(20, -1, &effect);
+                enemy->mCharaEffect->FUN_005c4e58(20, -1, &effect);
                 MtMatrix matrix = enemy->getJoint(0)->unk08;
                 effect.FUN_005c6694(matrix);
-                enemy->unkD1C->FUN_005ac85c(302, enemy->mPos);
+                enemy->mMotionSe->FUN_005ac85c(302, enemy->mPos);
                 enemy->FUN_004fb868(0x1000, enemy->mPos);
                 unk20 = DAT_008ac704;
                 FUN_0050c860(1);
@@ -1088,7 +1088,7 @@ void cMercePopokarimuStateWarpOut::vf2C(uCharaBase* chara) {
             if (unk20 < 0.0f) {
                 enemy->vf64(4, 0, 10.0f, 0.0f, 1.0f);
                 enemy->unk04_10 |= 2;
-                enemy->unkCF8->setUnk04(true);
+                enemy->mStageAdj->setUnk04(true);
                 uCharaBase* target = enemy->FUN_004fab58();
                 if (target) {
                     UnkAngle angle = enemy->getAngle();
@@ -1127,7 +1127,7 @@ void cMercePopokarimuStateWarpOut::vf2C(uCharaBase* chara) {
 
 void cMercePopokarimuStateWarpOut::vf30(uCharaBase* chara) {
     chara->unk04_10 |= 2;
-    chara->unkCF8->setUnk04(true);
+    chara->mStageAdj->setUnk04(true);
     MtVector3 scale = static_cast<uMercePopokarimu*>(chara)->unk13A8;
     chara->mScale = scale;
 }
