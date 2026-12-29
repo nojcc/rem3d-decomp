@@ -69,8 +69,8 @@ void cAITask::FUN_0064e938() {
     unk1C = true;
 }
 
-// 0064e944. Not matched: the registers of the constants and of the type are exchanged, and two multiplications take
-// their operands in the other order.
+// 0064e944. Not matched: the registers of the constants 0 and 1 and of the type are exchanged, and two
+// multiplications take their operands in the other order.
 #ifdef NON_MATCHING
 bool cAITask::FUN_0064e944() {
     mTaskStatus = 1;
@@ -99,8 +99,9 @@ bool cAITask::FUN_0064e944() {
         if (!mpPerformanceInfo) {
             mpPerformanceInfo = sAI::getInstance()->FUN_004680d0(getDTI());
         }
-        f32 indicator = sAI::getInstance()->mPerformanceIndicator * mpPerformanceInfo->mPerformanceIndicator *
-                        mPerformanceIndicator;
+        f32 indicator = sAI::getInstance()->mPerformanceIndicator;
+        indicator *= mpPerformanceInfo->mPerformanceIndicator;
+        indicator *= mPerformanceIndicator;
         mTaskAllowTime = mpPerformanceInfo->mAllowTime * indicator;
         u32 type = mOverloadManageType;
         if (!type) {
