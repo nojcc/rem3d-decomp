@@ -16,6 +16,7 @@ class sNetworkManage : public sNetwork {
 
     u32 FUN_005e2e24();  // probably which of two sides or modes is in force
     bool FUN_005e37fc(); // probably whether a session is on
+    bool FUN_005e35cc();
 
     void setError(const MtNetObject::Fatal* error) {
         mpError = error;
