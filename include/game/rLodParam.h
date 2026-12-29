@@ -6,7 +6,7 @@
 
 namespace mercs {
 
-// The member names that are words are the property labels.
+// The member names that are words are the property labels with m in front.
 class rLodParam : public cResource {
     MT_CLASS(rLodParam)
 

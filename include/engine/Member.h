@@ -6,11 +6,12 @@
 
 namespace nNetwork {
 
-// Probably one of the players of a network session. The members' names are the property labels'.
+// Probably one of the players of a network session. mMemberIndex, mName, mPID, mRTT and mLossRate are property labels
+// with m in front; the names of mInfo and mFlags are ours.
 class Member : public MtObject {
     MT_CLASS(Member)
 
-    // The last word, which FUN_00678a08 clears as a whole. Its names but mGroup's label are ours.
+    // The last word, which FUN_00678a08 clears as a whole. Its names are ours; the property GROUP reads mGroup.
     struct Flags {
         u32 mAttr : 16; // the ATTR bits
         u32 mGroup : 16;

@@ -7,8 +7,8 @@
 
 namespace nAI {
 
-// How much time the tasks of one class may take, and what they do when it is not enough. The names of the members
-// are the property names.
+// How much time the tasks of one class may take, and what they do when it is not enough. Members that are
+// properties have the property names, mpLODList with mp in front of its label; the other names are ours.
 class TaskPerformanceInfo : public MtObject {
     MT_CLASS(TaskPerformanceInfo)
 

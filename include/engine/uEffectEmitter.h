@@ -9,7 +9,7 @@ class rEffectList;
 class uEffect;
 
 // A unit that starts the effects of a list, again and again if set to. The members' names are the
-// property labels.
+// property labels; mGroup and mMaterial put m in front of theirs.
 class uEffectEmitter : public cUnit {
     MT_CLASS(uEffectEmitter)
 

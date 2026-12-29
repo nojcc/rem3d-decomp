@@ -3,7 +3,7 @@
 
 #include "engine/MtVector.h"
 
-// The names follow the executable's type names, plane and plane_xz; the members' names are ours.
+// The names follow the executable's type names, Plane and plane_xz; the members' names are ours.
 struct MtPlane {
     MtFloat3 normal; // probably
     f32 dist;        // probably the distance from the origin

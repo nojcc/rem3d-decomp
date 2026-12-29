@@ -3,7 +3,8 @@
 
 #include "types.h"
 
-// The names are the engine's for the property types 0x10 to 0x12. The members' names are ours.
+// The names follow the executable's names for the property types 0x10 to 0x12: point, size and rect. The members' names
+// are ours.
 
 // Probably aligned to 8, as a point or a size: the classes holding them have such an alignment.
 struct __attribute__((aligned(8))) MtPoint {

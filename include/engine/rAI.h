@@ -7,7 +7,8 @@
 
 #include <float.h>
 
-// The settings of the tasks, loaded from a file. The names of the members are the property names.
+// The settings of the tasks, loaded from a file. The names of the members are the property names, but
+// for mTaskPerformanceInfoNum, which is ours.
 class rAI : public cResource {
     MT_CLASS(rAI)
 

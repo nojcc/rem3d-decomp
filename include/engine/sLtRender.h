@@ -10,7 +10,8 @@ namespace nDraw {
 class Resource;
 }
 
-// The renderer's system. The members' names are the engine's where it declares them as properties.
+// The renderer's system. The members' names are the engine's where it declares them as properties;
+// the others are ours.
 class sLtRender : public cSystem {
     MT_CLASS(sLtRender)
     MT_PLAIN_SINGLETON(sLtRender)

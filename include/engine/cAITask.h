@@ -7,8 +7,8 @@ namespace nAI {
 class TaskPerformanceInfo;
 }
 
-// Work done as a list of jobs, spread over frames if it takes too long. The names of the members are the property
-// names, and unk for those that have none.
+// Work done as a list of jobs, spread over frames if it takes too long. Members that are properties have the property
+// names; the other names are ours, or unk.
 class cAITask : public cAIObject {
     MT_CLASS(cAITask)
 

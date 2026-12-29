@@ -47,7 +47,8 @@ struct Unk006ae7f0_Offset {
     MtFloat2 unk08;
 };
 
-// A unit that plays a flat effect. The members' names are the engine's where it declares them as properties.
+// A unit that plays a flat effect. The members' names are the engine's where it declares them as properties;
+// the others are ours.
 class uEffect2D : public uCoord {
     MT_CLASS(uEffect2D)
 

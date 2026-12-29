@@ -6,8 +6,8 @@
 
 namespace mercs {
 
-// The base of the enemies. Members declared as properties have the engine's names; the others are named after
-// their offsets.
+// The base of the enemies. Members named mXxx have their property's name; the others are named after their
+// offsets.
 class uEnemyBase : public uCharaBase {
     MT_CLASS(uEnemyBase)
 
@@ -32,7 +32,7 @@ class uEnemyBase : public uCharaBase {
     char unkD38[0x10];
     s32 unkD48;
     u32 mParamNo;
-    f32 unkD50;    // property "special HP"
+    f32 unkD50;    // property 特殊HP (special HP)
     f32 unkD54[8]; // properties PartsHp01 to PartsHp07
     f32 unkD74[8]; // properties PartsMaxHp01 to PartsMaxHp07
     f32 unkD94[8]; // properties ParasResist01 to ParasResist07

@@ -14,7 +14,7 @@ class cResource;
 class rMotionList;
 
 // A model in the world, with joints that motions move. Members declared as properties have the engine's names; the
-// others are named after their offsets.
+// others are named after their offsets or have names of ours.
 class uModel : public uBaseModel {
     MT_CLASS(uModel)
 

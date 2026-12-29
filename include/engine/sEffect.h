@@ -9,7 +9,8 @@
 #include "engine/cWind.h"
 #include "engine/uMultiBlurFilter.h"
 
-// The system of the effects. The members' names are the engine's where it declares them as properties.
+// The system of the effects. The members' names are the engine's where it declares them as
+// properties; the others are ours.
 class sEffect : public cSystem {
     MT_CLASS(sEffect)
     MT_PLAIN_SINGLETON(sEffect)

@@ -8,7 +8,7 @@
 class rEffectList;
 
 // The base of the effects. The members that uEffect declares as properties have the engine's names; the others are
-// named after their offsets.
+// named after their offsets or have names of ours.
 class uBaseEffect : public uCoord {
     MT_CLASS(uBaseEffect)
 

@@ -15,7 +15,7 @@ class Texture;
 } // namespace nDraw
 
 // The system that keeps the units of a scene. The members' names are the engine's where it declares them as
-// properties.
+// properties; the others are ours.
 class sScene : public cSystem {
     MT_CLASS(sScene)
     MT_PLAIN_SINGLETON(sScene)
