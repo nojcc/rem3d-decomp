@@ -53,7 +53,7 @@ void MtGeomSphere::vf2C(const MtGeometry& other, const MtMatrix& m) {
     MtSphere& out = mSphere;
     const MtSphere& s = static_cast<const MtGeomSphere&>(other).mSphere;
     f32 a = lengthSq(m.v[0]), b = lengthSq(m.v[1]), c = lengthSq(m.v[2]);
-    f32 scale = sqrtf(a > b ? maxOf(a, c) : maxOf(b, c));
+    f32 scale = sqrtf(a > b ? MtMax(a, c) : MtMax(b, c));
     MtSphere moved;
     moved.pos = MtFloat3(m.v[0].x * s.pos.x + m.v[3].x + (m.v[1].x * s.pos.y + m.v[2].x * s.pos.z),
                          m.v[0].y * s.pos.x + m.v[3].y + (m.v[1].y * s.pos.y + m.v[2].y * s.pos.z),

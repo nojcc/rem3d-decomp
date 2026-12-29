@@ -1,6 +1,7 @@
 #ifndef ENGINE_MT_VECTOR_H
 #define ENGINE_MT_VECTOR_H
 
+#include "engine/MtMath.h"
 #include "types.h"
 
 #include <float.h>
@@ -207,11 +208,6 @@ inline MtVector3 minOf(const MtVector3& a, const MtVector3& b) {
 
 inline MtVector3 maxOf(const MtVector3& a, const MtVector3& b) {
     return MtVector3(a.x > b.x ? a.x : b.x, a.y > b.y ? a.y : b.y, a.z > b.z ? a.z : b.z);
-}
-
-// The greater of two numbers. The name is ours.
-inline f32 maxOf(f32 a, f32 b) {
-    return a > b ? a : b;
 }
 
 // The squared length of a row, all four numbers of it. The name is ours.

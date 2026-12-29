@@ -110,7 +110,8 @@ void uColorFog::setColor(const MtVector3& color) {
 
 namespace {
 
-inline u32 MtMin(u32 a, u32 b) {
+// MtMin() with the comparison the other way round, which changes the code. The name is ours.
+inline u32 atMost(u32 a, u32 b) {
     return a > b ? b : a;
 }
 
@@ -125,9 +126,9 @@ inline f32 MtSaturate(f32 v) {
 }
 
 inline void setRgb(MtColor& color, const MtVector3& c) {
-    color.c.r = MtMin(c.x, 255u);
-    color.c.g = MtMin(c.y, 255u);
-    color.c.b = MtMin(c.z, 255u);
+    color.c.r = atMost(c.x, 255u);
+    color.c.g = atMost(c.y, 255u);
+    color.c.b = atMost(c.z, 255u);
 }
 
 } // namespace

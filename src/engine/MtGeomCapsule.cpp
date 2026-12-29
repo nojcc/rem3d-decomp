@@ -60,7 +60,7 @@ void MtGeomCapsule::vf2C(const MtGeometry& other, const MtMatrix& m) {
     MtVector3 p0 = transform(m, c.p0);
     MtVector3 p1 = transform(m, c.p1);
     f32 a = lengthSq(m.v[0]), b = lengthSq(m.v[1]), d = lengthSq(m.v[2]);
-    f32 scale = sqrtf(a > b ? maxOf(a, d) : maxOf(b, d));
+    f32 scale = sqrtf(a > b ? MtMax(a, d) : MtMax(b, d));
     mCapsule = MtCapsule(p0, p1, c.r * scale);
 }
 #endif

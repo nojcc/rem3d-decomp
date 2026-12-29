@@ -4,10 +4,6 @@
 #include "engine/nDrawTexture.h"
 #include "engine/sLtRender.h"
 
-template <class T> inline T Max(T a, T b) {
-    return a > b ? a : b;
-}
-
 namespace nDraw {
 
 RenderTargetView::MyDTI RenderTargetView::DTI("nDraw::RenderTargetView", dtiOf<Resource>(), sizeof(RenderTargetView));
@@ -29,8 +25,8 @@ DepthStencilView::DepthStencilView(Texture* texture, u32 arg1) {
     unk14 = 0;
     u32 width = texture->getWidth();
     u32 level = arg1 % count;
-    mWidth = Max<u32>(width >> level, 1);
-    mHeight = Max<u32>(texture->getHeight() >> level, 1);
+    mWidth = MtMax<u32>(width >> level, 1);
+    mHeight = MtMax<u32>(texture->getHeight() >> level, 1);
     unk1C8 = texture->getMiscFlags();
     unk1C0 = arg1;
     unk10 = texture;
@@ -248,7 +244,7 @@ void Texture::FUN_005ff4ac(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32
     memset(unk4C, 0, sizeof(unk4C));
     mCRC = (mMisc >> 12) & 0xff;
     if (unk2008 == 0) {
-        u32 size = Max<u32>(Max<u32>(unk1C0, unk1C16), unk2016);
+        u32 size = MtMax<u32>(MtMax<u32>(unk1C0, unk1C16), unk2016);
         u32 count = 0;
         while ((1u << count) <= size) {
             count++;
@@ -347,17 +343,17 @@ void Texture::setEncodeMode(u32 mode) {
 // Not matching: the original calls FUN_005fdc68, which armcc inlines here.
 #ifdef NON_MATCHING
 Texture::Unk005fdd54 Texture::FUN_005fdd54(u32 width, u32 height, u32 level, u32 format) {
-    width = Max<u32>(width >> level, 1);
-    height = Max<u32>(height >> level, 1);
+    width = MtMax<u32>(width >> level, 1);
+    height = MtMax<u32>(height >> level, 1);
     Unk005fdd54 size;
     switch (format) {
         case 12:
-            size.unk0 = Max<s32>((s32)(width + 3) / 4, 1) << 4;
-            size.unk4 = Max<s32>((s32)(height + 3) / 4, 1);
+            size.unk0 = MtMax<s32>((s32)(width + 3) / 4, 1) << 4;
+            size.unk4 = MtMax<s32>((s32)(height + 3) / 4, 1);
             break;
         case 11:
-            size.unk0 = Max<s32>((s32)(width + 3) / 4, 1) << 3;
-            size.unk4 = Max<s32>((s32)(height + 3) / 4, 1);
+            size.unk0 = MtMax<s32>((s32)(width + 3) / 4, 1) << 3;
+            size.unk4 = MtMax<s32>((s32)(height + 3) / 4, 1);
             break;
         default:
             size.unk0 = ((FUN_005fdc68(format) * width >> 3) + 3) & ~3;

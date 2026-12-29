@@ -21,24 +21,18 @@ struct MtAABB4 {
     }
 
   private:
-    static f32 min2(f32 a, f32 b) {
-        return a < b ? a : b;
-    }
-    static f32 max2(f32 a, f32 b) {
-        return a > b ? a : b;
-    }
     // The least and the greatest of a register's four values.
     static f32 minOf(const MtLane4& lanes) {
         const f32* v = &lanes.x;
-        f32 a = min2(v[0], v[1]);
-        f32 b = min2(v[2], v[3]);
-        return min2(a, b);
+        f32 a = MtMin(v[0], v[1]);
+        f32 b = MtMin(v[2], v[3]);
+        return MtMin(a, b);
     }
     static f32 maxOf(const MtLane4& lanes) {
         const f32* v = &lanes.x;
-        f32 a = max2(v[0], v[1]);
-        f32 b = max2(v[2], v[3]);
-        return max2(a, b);
+        f32 a = MtMax(v[0], v[1]);
+        f32 b = MtMax(v[2], v[3]);
+        return MtMax(a, b);
     }
 };
 

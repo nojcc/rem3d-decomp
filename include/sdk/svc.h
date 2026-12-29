@@ -16,6 +16,10 @@ void FUN_008088d8(s32 result);
 __svc(0x23) void svcCloseHandle(u32 handle);
 // Probably sleeps for the given number of nanoseconds.
 void FUN_008085f4(s64 nanoSeconds);
+// Milliseconds in the sleep's unit. The name is ours.
+inline s64 milliSeconds(s64 ms) {
+    return ms * 1000000;
+}
 
 // The names of this constant and this helper are ours.
 static const Handle CURRENT_THREAD = { 0xffff8000 };

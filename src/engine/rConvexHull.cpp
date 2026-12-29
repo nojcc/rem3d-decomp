@@ -170,7 +170,7 @@ void cGeomConvexHull::vf24(MtSphere* sphere) const {
     sphere->pos.z += unk10.z;
     const MtMatrix& m = mTransform;
     f32 a = lengthSq(m.v[0]), b = lengthSq(m.v[1]), c = lengthSq(m.v[2]);
-    f32 scale = sqrtf(a > b ? maxOf(a, c) : maxOf(b, c));
+    f32 scale = sqrtf(a > b ? MtMax(a, c) : MtMax(b, c));
     MtSphere moved;
     moved.pos = transform(m, MtVector3(sphere->pos.x, sphere->pos.y, sphere->pos.z));
     moved.r = sphere->r * scale;

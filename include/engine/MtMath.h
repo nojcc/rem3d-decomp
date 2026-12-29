@@ -9,4 +9,13 @@ static const f32 MT_PI_3141593 = 3.141593f;
 static const f32 MT_DEG_TO_RAD = MT_PI_3141593 / 180.0f;
 static const f32 MT_RAD_TO_DEG = 180.0f / MT_PI;
 
+// The lesser and the greater of two values. The names are ours.
+template <class T> inline T MtMin(T a, T b) {
+    return a < b ? a : b;
+}
+
+template <class T> inline T MtMax(T a, T b) {
+    return a > b ? a : b;
+}
+
 #endif

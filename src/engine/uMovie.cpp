@@ -4,10 +4,6 @@
 #include "engine/MtNew.h"
 #include "engine/MtPropertyList.h"
 
-static inline s64 milliSeconds(s64 ms) {
-    return ms * 1000000;
-}
-
 // 00649200. Not matched: the registers of this, of the two halves of the sleep's argument and of its factor come out
 // in another order. Its constant is the first of the file's table, which the property list reads past.
 #ifdef NON_MATCHING

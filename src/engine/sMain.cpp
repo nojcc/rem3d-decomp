@@ -191,10 +191,6 @@ void sMain::vf10(MtPropertyList* list) {
 #endif
 
 #ifdef NON_MATCHING
-static inline s64 milliSeconds(s64 ms) {
-    return 1000000 * ms;
-}
-
 void sMain::vf1C() {
     unk80 = mJobThreadNum;
     if (mPause && unk50) {

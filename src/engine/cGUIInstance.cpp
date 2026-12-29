@@ -36,11 +36,6 @@ static inline f32 limitScale(f32 scale, u32 limited) {
     return scale;
 }
 
-// The name is ours: the smaller of two values.
-static inline f32 smaller(f32 a, f32 b) {
-    return a < b ? a : b;
-}
-
 MtObject* cGUIInstance::MyDTI::newInstance() const {
     return 0;
 }
@@ -495,10 +490,10 @@ void cGUIInstNull::setRotationZ(f32 degrees) {
 }
 
 void cGUIInstNull::setColorScale(const MtVector4& scale) {
-    mColorScale.x = smaller(scale.x, 2.0f);
-    mColorScale.y = smaller(scale.y, 2.0f);
-    mColorScale.z = smaller(scale.z, 2.0f);
-    mColorScale.w = smaller(scale.w, 2.0f);
+    mColorScale.x = MtMin(scale.x, 2.0f);
+    mColorScale.y = MtMin(scale.y, 2.0f);
+    mColorScale.z = MtMin(scale.z, 2.0f);
+    mColorScale.w = MtMin(scale.w, 2.0f);
 }
 
 void cGUIInstNull::setDepthState(u32 state) {

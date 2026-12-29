@@ -50,7 +50,7 @@ void MtGeomOBB::vf24(MtSphere* sphere) const {
     f32 a = lengthSq(mOBB.coord.v[0]);
     f32 b = lengthSq(mOBB.coord.v[1]);
     f32 c = lengthSq(mOBB.coord.v[2]);
-    f32 scale = sqrtf(maxOf(maxOf(a, b), c));
+    f32 scale = sqrtf(MtMax(MtMax(a, b), c));
     sphere->pos.x = mOBB.coord.v[3].x;
     sphere->pos.y = mOBB.coord.v[3].y;
     sphere->pos.z = mOBB.coord.v[3].z;
