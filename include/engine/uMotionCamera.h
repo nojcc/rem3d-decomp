@@ -14,7 +14,7 @@ class uMotionCamera : public uCamera {
     virtual void vf20();
     virtual void vf28() {
     }
-    virtual void vf40();
+    virtual MtMatrix vf40();
     virtual MtMatrix vf44(); // probably the projection matrix
 
     rCameraList* FUN_002183a0() {

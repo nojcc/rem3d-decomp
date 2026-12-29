@@ -13,7 +13,7 @@ class uCamera : public cUnit {
     }
     virtual void vf10(MtPropertyList* list);
     virtual void vf20();
-    virtual void vf40();     // uMotionCamera overrides these two
+    virtual MtMatrix vf40(); // probably the view matrix; uMotionCamera overrides these two
     virtual MtMatrix vf44(); // probably the projection matrix
 
     // These getters have no address in the executable; their names are ours.
