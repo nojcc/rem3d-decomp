@@ -60,4 +60,10 @@ class MtAllocator : public MtObject {
 // The allocators by the index a registration holds.
 extern MtAllocator* DAT_008ee120[];
 
+// Memory for num elements from the allocator the registration names; the name is ours.
+template <class T> inline T* allocArray(const MtDTI& dti, u32 num) {
+    u32 size = num * sizeof(T);
+    return static_cast<T*>(dti.getAllocator()->memAlloc(size, 16));
+}
+
 #endif

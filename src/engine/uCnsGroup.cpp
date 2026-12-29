@@ -37,6 +37,7 @@ cResource* uCnsGroup::vf64() {
     return 0;
 }
 
+// The memory is not taken with allocArray, which makes this a word longer.
 void uCnsGroup::FUN_006a9e20(u32 num) {
     if (mGroupNum == num) {
         return;
@@ -116,6 +117,7 @@ u32 uCnsGroup::cGroup::FUN_006aa33c() {
     return mNodeNum;
 }
 
+// The memory is not taken with allocArray, which makes this a word longer.
 void uCnsGroup::cGroup::FUN_006aa344(u32 num) {
     if (mNodeNum == num) {
         return;
