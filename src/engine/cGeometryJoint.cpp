@@ -335,12 +335,8 @@ void cGeometryJoint::vf34(bool active) {
     mbActive = active;
 }
 
-static inline bool isGeometryJoint(const MtObject* object) {
-    return object->getDTI()->isKindOf(cGeometryJoint::DTI);
-}
-
 void cGeometryJoint::vf2C(const MtObject* source) {
-    bool other = !isGeometryJoint(source);
+    bool other = !isA<cGeometryJoint>(source);
     if (other) {
         return;
     }
@@ -426,12 +422,8 @@ u32 cGeometryExpansion::FUN_00138e18() {
 }
 #endif
 
-static inline bool isGeometryExpansion(const MtObject* object) {
-    return object->getDTI()->isKindOf(cGeometryExpansion::DTI);
-}
-
 void cGeometryExpansion::vf2C(const MtObject* source) {
-    bool other = !isGeometryExpansion(source);
+    bool other = !isA<cGeometryExpansion>(source);
     if (other) {
         return;
     }
@@ -455,10 +447,6 @@ cCollisionNode::cCollisionNode(const MtDTI* geometryDTI) {
 
 // The array's members and the shapes' class check are compiled with other registers and one word less.
 #ifdef NON_MATCHING
-static inline bool isCollisionNode(const MtObject* object) {
-    return object->getDTI()->isKindOf(cCollisionNode::DTI);
-}
-
 // to, if there is one and from is of the class dti; else a new shape of that class.
 static inline cGeometry* matchShape(cGeometry* to, const cGeometry* from, const MtDTI* dti) {
     if (to) {
@@ -476,7 +464,7 @@ static inline cGeometry* matchShape(cGeometry* to, const cGeometry* from, const 
 }
 
 void cCollisionNode::vf38(const cCollisionNode* source, bool keepDTI, bool copyShapes) {
-    bool other = !isCollisionNode(source);
+    bool other = !isA<cCollisionNode>(source);
     if (other || source == this) {
         return;
     }
@@ -700,12 +688,8 @@ void cGeometryJointGroup::vf10(MtPropertyList* list) {
 }
 #endif
 
-static inline bool isGeometryJointGroup(const MtObject* object) {
-    return object->getDTI()->isKindOf(cGeometryJointGroup::DTI);
-}
-
 void cGeometryJointGroup::vf70(const cGeometryJointGroup* source, bool copyShapes, bool copyFree, bool copyFreeObject) {
-    bool other = !isGeometryJointGroup(source);
+    bool other = !isA<cGeometryJointGroup>(source);
     if (other) {
         return;
     }

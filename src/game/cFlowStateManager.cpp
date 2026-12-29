@@ -6,13 +6,9 @@ namespace mercs {
 
 MT_NEW_INSTANCE(cFlowStateManager)
 
-static inline bool isState(const MtObject* object) {
-    return object->getDTI()->isKindOf(cFlowStateBase::DTI);
-}
-
 // The object as a state, or null.
 static inline cFlowStateBase* toState(MtObject* object) {
-    return object ? (isState(object) ? static_cast<cFlowStateBase*>(object) : 0) : 0;
+    return object ? (isA<cFlowStateBase>(object) ? static_cast<cFlowStateBase*>(object) : 0) : 0;
 }
 
 void cFlowStateManager::FUN_004e3a48(const MtDTI* const* dtis, u32 num) {

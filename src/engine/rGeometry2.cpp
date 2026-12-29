@@ -6,15 +6,6 @@
 #include "engine/Unk001e6d3c.h"
 #include "engine/rGeometry2Group.h"
 
-// Whether object is a shape, and whether it is an array of them. The names are ours.
-static inline bool isShape(const MtObject* object) {
-    return object->getDTI()->isKindOf(rGeometry2::cGeometry::DTI);
-}
-
-static inline bool isShapeArray(const MtObject* object) {
-    return object->getDTI()->isKindOf(rGeometry2::cGeometryArray::DTI);
-}
-
 void rGeometry2::cGeometry::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "WorldGeometry", MtProperty::TYPE_PAGE_BEGIN, MtProperty::ATTR_4));
     if (getGeometry()) {
@@ -133,7 +124,7 @@ void rGeometry2::cGeometryArray::vf2C(const MtObject* source) {
 }
 
 void rGeometry2::cGeometryArray::vf38(const nCollision::cCollisionNode* source, bool keepDTI, bool copyShapes) {
-    bool other = !isShapeArray(source);
+    bool other = !isA<rGeometry2::cGeometryArray>(source);
     if (other) {
         return;
     }
@@ -207,7 +198,7 @@ void rGeometry2::cGeometry::vf20() {
 }
 
 void rGeometry2::cGeometry::vf2C(const MtObject* source) {
-    bool other = !isShape(source);
+    bool other = !isA<rGeometry2::cGeometry>(source);
     if (other) {
         return;
     }

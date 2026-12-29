@@ -31,18 +31,6 @@ uSpotShadow::uSpotShadow() {
     mLightSpread = 15.0f;
 }
 
-// Whether the object is of the type, and the object as that type if it is; the names are ours.
-template <class T> inline bool isA(const MtObject* object) {
-    return object->getDTI()->isKindOf(T::DTI);
-}
-
-template <class T> inline T* toClass(MtObject* object) {
-    if (isA<T>(object)) {
-        return static_cast<T*>(object);
-    }
-    return 0;
-}
-
 inline void uShadow::checkTargetLight() {
     cUnit* light = static_cast<cUnit*>(mpTargetLight);
     if (light && !(light->mBeFlag == 2 || light->mBeFlag == 1)) {
