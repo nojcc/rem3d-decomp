@@ -13,17 +13,15 @@ class Unk003de218;
 class uCharaBase : public uGameModel {
     MT_CLASS(uCharaBase)
 
-    virtual void vf80() {
-    } // removed from every vtable in the image
-    virtual void vf84() {
-    } // removed from every vtable in the image
+    // The original has zero in the slots of vf80, vf84 and vf9C: nothing is known of their bodies.
+    virtual void vf80();
+    virtual void vf84();
     virtual void vf88();
     virtual void vf8C();
     virtual void vf90();
     virtual void vf94();
     virtual void vf98();
-    virtual void vf9C() {
-    } // removed from every vtable in the image
+    virtual void vf9C();
     virtual void vfA0();
     virtual void vfA4();
     virtual void vfA8();

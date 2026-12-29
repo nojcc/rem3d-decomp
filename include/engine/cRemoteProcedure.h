@@ -12,8 +12,8 @@ class cRemoteProcedure : public MtObject {
     virtual ~cRemoteProcedure();
     virtual void vf10(MtPropertyList* list);
     virtual void vf18();
-    virtual void vf1C() {
-    } // removed from every vtable in the image
+    // The original has zero in the slot of vf1C: nothing is known of its body.
+    virtual void vf1C();
     virtual bool vf20();
     virtual bool vf24(u32 arg1, u32 arg2);
     // Takes a call from another player; returns whether it was one of the class's.

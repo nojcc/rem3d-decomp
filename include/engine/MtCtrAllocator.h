@@ -9,9 +9,8 @@ class MtCtrAllocator : public MtAllocator {
 
     virtual void* memAlloc(u32 size, u32 align);
     virtual void* memAlloc(u32 size, u32 align, u32 id);
-    virtual void* vf28(u32, u32, u32, u32) {
-        return 0;
-    } // removed from the vtable in the image
+    // The original has zero in the slot of vf28: nothing is known of its body.
+    virtual void* vf28(u32, u32, u32, u32);
     virtual void memFree(void* p);
     virtual u32 vf30(void* p);
 
