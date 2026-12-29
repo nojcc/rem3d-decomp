@@ -1,10 +1,10 @@
 #include "game/PlayerStates.h"
-#include "game/Unk005bd1e8.h"
 #include "engine/Unk008be7a8.h"
 #include "engine/Unk008be7f0.h"
 #include "game/Unk008d5950.h"
 #include "game/cCharaStateManager.h"
 #include "game/cEventCollision.h"
+#include "game/uCameraManage.h"
 #include "game/uMajini.h"
 #include "game/uPlayer.h"
 #include "nex/Unk0039b810.h"
@@ -148,7 +148,7 @@ void StandingState::vf20(uCharaBase* chara) {
 // The image puts the null third argument in a register before it tests the motion.
 void StandingState::vf24(uCharaBase* chara) {
     if (unk50) {
-        Unk005bd1e8* object = DAT_008be7a8->unkD8C;
+        uCameraManage* object = DAT_008be7a8->unkD8C;
         if (object) {
             object->FUN_005bd1e8(object->unk154);
         }
@@ -170,7 +170,7 @@ void StandingState::vf30(uCharaBase* chara) {
         player->unkD6C->FUN_0049bebc();
     }
     if (unk50) {
-        Unk005bd1e8* object = DAT_008be7a8->unkD8C;
+        uCameraManage* object = DAT_008be7a8->unkD8C;
         if (object && player->unkCC0 == 2) {
             object->FUN_005bd1e8(object->unk148);
         }
@@ -269,9 +269,9 @@ void FallState::vf20(uCharaBase* chara) {
 }
 
 void FallState::vf24(uCharaBase* chara) {
-    Unk005bd1e8* object = DAT_008be7a8->unkD8C;
+    uCameraManage* object = DAT_008be7a8->unkD8C;
     if (object && object->FUN_005bdbb0() != 1 && object->FUN_005bdbb0() != 2) {
-        object->FUN_005be9a4(0, 0);
+        object->FUN_005be9a4(0, false);
         object->FUN_005bd1e8(object->unk154);
     }
 }

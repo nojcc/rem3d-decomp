@@ -1,5 +1,6 @@
 #include "game/OpeningState.h"
 #include "game/sPlayer.h"
+#include "game/uCameraManage.h"
 #include "game/uPlayer.h"
 
 extern template class MtSingleton<mercs::sPlayer>;
@@ -12,10 +13,10 @@ void OpeningState::vf30(uCharaBase* chara) {
     }
     if (unk18) {
         if (unk14) {
-            unk18->unkD4 = unk14;
+            unk18->mpParent = unk14;
         }
         unk18->FUN_005bd1e8(unk18->unk148);
-        unk18->FUN_005be9a4(0, 1);
+        unk18->FUN_005be9a4(0, true);
     }
     for (sPlayer::Iterator it = sPlayer::getInstance()->unk18.begin(); it != sPlayer::getInstance()->unk18.end();
          it.mpNode = it.mpNode->mpNext) {

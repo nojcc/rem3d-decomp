@@ -2841,12 +2841,12 @@ vaddr,name,mangled
 005b9680,mercs::rCameraBase::cInterp::MyDTI::~MyDTI,_ZN5mercs11rCameraBase7cInterp5MyDTID1Ev
 005b9684,mercs::rCameraBase::cInterp::cInterp,_ZN5mercs11rCameraBase7cInterpC2Ev
 005b96ec,mercs::rCameraBase::cInterp::~cInterp,_ZN5mercs11rCameraBase7cInterpD0Ev
-005bd1e8,mercs::Unk005bd1e8::FUN_005bd1e8,_ZN5mercs11Unk005bd1e812FUN_005bd1e8Ej
-005bdbb0,mercs::Unk005bd1e8::FUN_005bdbb0,_ZN5mercs11Unk005bd1e812FUN_005bdbb0Ev
+005bd1e8,mercs::uCameraManage::FUN_005bd1e8,_ZN5mercs13uCameraManage12FUN_005bd1e8Ej
+005bdbb0,mercs::uCameraManage::FUN_005bdbb0,_ZN5mercs13uCameraManage12FUN_005bdbb0Ev
 005bddc4,mercs::uCameraManage::vf48,_ZN5mercs13uCameraManage4vf48Ev
 005be3c0,mercs::uCameraManage::vf20,_ZN5mercs13uCameraManage4vf20Ev
 005be488,mercs::uCameraManage::MyDTI::~MyDTI,_ZN5mercs13uCameraManage5MyDTID1Ev
-005be9a4,mercs::Unk005bd1e8::FUN_005be9a4,_ZN5mercs11Unk005bd1e812FUN_005be9a4Eii
+005be9a4,mercs::uCameraManage::FUN_005be9a4,_ZN5mercs13uCameraManage12FUN_005be9a4Ejb
 005c1298,mercs::cCameraControlInfo::vf10,_ZN5mercs18cCameraControlInfo4vf10EP14MtPropertyList
 005c1594,mercs::cCameraControlInfo::MyDTI::~MyDTI,_ZN5mercs18cCameraControlInfo5MyDTID1Ev
 005c1598,mercs::cCameraControlInfo::cCameraControlInfo,_ZN5mercs18cCameraControlInfoC1ERKS0_

@@ -15,6 +15,9 @@ class uCameraManage : public uCamera {
     virtual void vf20();
     virtual void vf48();
 
+    void FUN_005bd1e8(u32 arg);
+    s32 FUN_005bdbb0(); // probably its state
+
     // Sets or clears a bit of mFlag.
     void FUN_005be9a4(u32 no, bool on);
     // These two have no address: the names are ours.
@@ -35,7 +38,8 @@ class uCameraManage : public uCamera {
     s32 mCameraIdx;
     char unk130[4];
     MtArray mCamera;
-    char unk148[0xc];
+    u32 unk148;
+    char unk14C[8];
     s32 unk154;
     char unk158[0x34];
     u32 mFlag[1];
