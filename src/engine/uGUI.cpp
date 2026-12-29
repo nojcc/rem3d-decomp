@@ -234,8 +234,9 @@ void uGUI::FUN_0047591c(f32 delta) {
             unkF4->FUN_001ef4a4(DAT_008edb80, rect);
         } else {
             if (mpResource && (mFlag & 0x4)) {
-                rect.r = mpResource->unk70.w;
-                rect.b = mpResource->unk70.h;
+                const MtSize size = mpResource->unk70;
+                rect.r = size.w;
+                rect.b = size.h;
             } else {
                 rect.r = sLtRender::mpInstance->unk6c28;
                 rect.b = sLtRender::mpInstance->unk6c2c;
