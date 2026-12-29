@@ -61,6 +61,11 @@ struct FontFilterTexture {
     nDraw::Texture* mpTexture;
     f32 unkD0; // probably the two sizes of a texel
     f32 unkD4;
+
+    // The resource a filter holds, seen as its texture.
+    static const FontFilterTexture* from(const cResource* resource) {
+        return reinterpret_cast<const FontFilterTexture*>(resource);
+    }
 };
 
 // An entry of a table of drawing states, indexed by two settings of the context. The names are ours.

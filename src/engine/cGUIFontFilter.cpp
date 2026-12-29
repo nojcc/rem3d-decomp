@@ -250,7 +250,7 @@ void cGUIFontFilterGradationOverlay::vf20(Draw& draw) {
         cDraw* buffer = draw.mpDraw;
         u32 state = (draw.unk08_0 ? 2 : 0) + draw.unk0C_0;
         buffer->FUN_0048df98(0xd73762ab, DAT_008bfe40[state].unk08[0]);
-        buffer->setTexture(reinterpret_cast<const FontFilterTexture*>(mTexture.mp)->mpTexture);
+        buffer->setTexture(FontFilterTexture::from(mTexture.mp)->mpTexture);
     }
 }
 
@@ -259,14 +259,14 @@ void cGUIFontFilterTextureBlend::vf20(Draw& draw) {
         cDraw* buffer = draw.mpDraw;
         u32 state = (draw.unk08_0 ? 2 : 0) + draw.unk0C_0;
         buffer->FUN_0048df98(0xd73762ab, DAT_008bfe40[state].unk08[0]);
-        const FontFilterTexture* texture = reinterpret_cast<const FontFilterTexture*>(mTexture.mp);
+        const FontFilterTexture* texture = FontFilterTexture::from(mTexture.mp);
         buffer->setTexture(texture->mpTexture);
         buffer->mFlag |= 2;
         f32* constants = buffer->allocConstants();
         if (constants) {
             f32 values[4] = { 1.0f, 1.0f, 0.0f, 0.0f };
-            values[2] = reinterpret_cast<const FontFilterTexture*>(mTexture.mp)->unkD0;
-            f32 height = reinterpret_cast<const FontFilterTexture*>(mTexture.mp)->unkD4;
+            values[2] = FontFilterTexture::from(mTexture.mp)->unkD0;
+            f32 height = FontFilterTexture::from(mTexture.mp)->unkD4;
             values[3] = draw.unk0C_0 ? -height : height;
             copy4(constants, values);
             buffer->mFlag &= ~2;
@@ -303,8 +303,8 @@ void cGUIFontFilterTextureBlend::vf1C(Draw& draw, const cGUITextState& state) {
         f32* constants = buffer->allocConstants();
         if (constants) {
             f32 values[4] = { 2.0f, 2.0f, 0.0f, 0.0f };
-            values[2] = reinterpret_cast<const FontFilterTexture*>(mTexture.mp)->unkD0;
-            f32 height = reinterpret_cast<const FontFilterTexture*>(mTexture.mp)->unkD4;
+            values[2] = FontFilterTexture::from(mTexture.mp)->unkD0;
+            f32 height = FontFilterTexture::from(mTexture.mp)->unkD4;
             values[3] = draw.unk0C_0 ? -height : height;
             copy4(constants, values);
             values[0] = 0.0f;
