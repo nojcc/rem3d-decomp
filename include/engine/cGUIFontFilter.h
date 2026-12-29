@@ -7,9 +7,8 @@
 #include "engine/ResourceHolder.h"
 #include "engine/cDraw.h"
 #include "engine/nDrawResource.h"
+#include "engine/MtMath.h"
 #include "engine/rGUIFont.h"
-
-extern const f32 DAT_008e5990[]; // the sine of a full turn in 4096 steps
 
 class cGUIFontFilter;
 

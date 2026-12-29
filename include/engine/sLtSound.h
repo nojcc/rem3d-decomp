@@ -2,6 +2,7 @@
 #define ENGINE_S_LT_SOUND_H
 
 #include "engine/cSystem.h"
+#include "engine/uSoundSequence.h"
 #include "engine/MtMatrix.h"
 #include "engine/MtPropertyList.h"
 #include "engine/MtSingleton.h"
@@ -58,13 +59,6 @@ class sLtSound : public cSystem {
         u32 getInitialDelay() const;
         s8 isEnable() const;
 
-        // The levels are kept as gains and read and written in decibels. The names of the three helpers are ours.
-        static f32 toGain(f32 db) {
-            return db <= -60.0f ? 0.0f : powf(10.0f, db * 0.05f);
-        }
-        static f32 toDecibels(f32 gain) {
-            return gain <= 0.001f ? -60.0f : log10f(gain) * 20.0f;
-        }
         // Hands changed parameters to the effect.
         void applyParam() {
             mDirty = true;
@@ -83,6 +77,14 @@ class sLtSound : public cSystem {
     };
 
     virtual void vf10(MtPropertyList* list);
+
+    // The levels are kept as gains and read and written in decibels. The names of the two helpers are ours.
+    static f32 toGain(f32 db) {
+        return db <= -60.0f ? 0.0f : powf(10.0f, db * 0.05f);
+    }
+    static f32 toDecibels(f32 gain) {
+        return gain <= 0.001f ? -60.0f : log10f(gain) * 20.0f;
+    }
 
     // The property functions.
     MtMatrix FUN_0068a610() const;
@@ -134,6 +136,16 @@ class sLtSound : public cSystem {
     // Probably removes a task that runs on the object.
     void FUN_0068d00c(MtObject* object, void (MtObject::*task)()); // not written
     void FUN_006893a4(f32 value, bool arg);                        // not written
+
+    // What the sound sequence calls; none of them is written. The owner of a sequence's sounds is a channel.
+    static void FUN_0068a710(uSoundSequence* sequence, u32 time); // moves the sequence
+    void FUN_0068aedc(uSoundSequence::Channel* channel, f32 volume);
+    void FUN_0068c6a0(uSoundSequence::Channel* channel, f32 brightness);
+    void FUN_0068cbd0(MtObject* object, void (MtObject::*task)()); // probably adds a task
+    void FUN_0068cf38(uSoundSequence::Channel* channel, f32 reverb);
+    void FUN_00690f18(s32 note, uSoundSequence::Channel* channel); // stops a note, every one for -1
+    void FUN_00691690(rLtSoundBank* bank, u32 program, u32 region, s32 pan, u32 priority,
+                      uSoundSequence::Channel* channel, u32 velocity, u32 note, u32 category, f32 volume, f32 pitch);
 
     // Sound number id of se, for an owner: its pitch and its volume, stopping it, and three ways of starting it.
     void FUN_0068617c(cResource* se, u32 id, MtObject* owner, s32 pitch, u32 unk);  // not written

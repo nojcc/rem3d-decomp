@@ -978,6 +978,13 @@ vaddr,name,mangled
 00238628,uEffectEmitter::setKillNo,_ZN14uEffectEmitter9setKillNoEj
 00238630,uEffectEmitter::uEffectEmitter,_ZN14uEffectEmitterC1Ev
 00238808,uEffectEmitter::~uEffectEmitter,_ZN14uEffectEmitterD0Ev
+0023b18c,uSoundSequence::FUN_0023b18c,_ZN14uSoundSequence12FUN_0023b18cEv
+0023b4c8,uSoundSequence::FUN_0023b4c8,_ZN14uSoundSequence12FUN_0023b4c8Ej
+0023b9dc,uSoundSequence::FUN_0023b9dc,_ZN14uSoundSequence12FUN_0023b9dcEj
+0023ce44,uSoundSequence::FUN_0023ce44,_ZN14uSoundSequence12FUN_0023ce44ERPKh
+0023cea0,uSoundSequence::FUN_0023cea0,_ZN14uSoundSequence12FUN_0023cea0Ev
+0023d0a4,uSoundSequence::MyDTI::~MyDTI,_ZN14uSoundSequence5MyDTID1Ev
+0023d260,uSoundSequence::uSoundSequence,_ZN14uSoundSequenceC1Ev
 0023e3d8,"uUniformShadow::FUN_0023e3d8(cDraw*, MtMatrix*, MtMatrix*)",_ZN14uUniformShadow12FUN_0023e3d8EP5cDrawP8MtMatrixS3_
 0023e760,uUniformShadow::vf40,_ZN14uUniformShadow4vf40EP5cDraw
 0023ed1c,uUniformShadow::vf10,_ZN14uUniformShadow4vf10EP14MtPropertyList
@@ -3733,6 +3740,10 @@ vaddr,name,mangled
 00686778,sLtSound::CategoryFilter::~CategoryFilter,_ZN8sLtSound14CategoryFilterD0Ev
 006880a8,sLtSound::FUN_006880a8,_ZN8sLtSound12FUN_006880a8EP9cResourcejP8MtObjectjf
 006893a4,sLtSound::FUN_006893a4,_ZN8sLtSound12FUN_006893a4Efb
+0068a710,sLtSound::FUN_0068a710,_ZN8sLtSound12FUN_0068a710EP14uSoundSequencej
+0068aedc,sLtSound::FUN_0068aedc,_ZN8sLtSound12FUN_0068aedcEPN14uSoundSequence7ChannelEf
+0068c6a0,sLtSound::FUN_0068c6a0,_ZN8sLtSound12FUN_0068c6a0EPN14uSoundSequence7ChannelEf
+0068cf38,sLtSound::FUN_0068cf38,_ZN8sLtSound12FUN_0068cf38EPN14uSoundSequence7ChannelEf
 0068d00c,sLtSound::FUN_0068d00c,_ZN8sLtSound12FUN_0068d00cEP8MtObjectMS0_FvvE
 0068da88,sLtSound::MyDTI::~MyDTI,_ZN8sLtSound5MyDTID1Ev
 0068eb94,sLtSound::Reverb::setDensity,_ZN8sLtSound6Reverb10setDensityEf
@@ -3751,7 +3762,9 @@ vaddr,name,mangled
 0068f56c,sLtSound::Reverb::~Reverb,_ZN8sLtSound6ReverbD0Ev
 0068f5a8,sLtSound::Reverb::~Reverb,_ZN8sLtSound6ReverbD1Ev
 0068f5c0,sLtSound::FUN_0068f5c0,_ZN8sLtSound12FUN_0068f5c0EP9cResourcejP8MtObjectj
+00690f18,sLtSound::FUN_00690f18,_ZN8sLtSound12FUN_00690f18EiPN14uSoundSequence7ChannelE
 006911f8,Unk006911c4::FUN_006911f8,_ZN11Unk006911c412FUN_006911f8ERKNS_5ParamE
+00691690,sLtSound::FUN_00691690,_ZN8sLtSound12FUN_00691690EP12rLtSoundBankjjijPN14uSoundSequence7ChannelEjjjff
 006917b8,sLtSound::FUN_006917b8,_ZN8sLtSound12FUN_006917b8EP9cResourcejP8MtObjectjj
 00691824,sLtSound::FUN_00691824,_ZN8sLtSound12FUN_00691824EP9cResourcejP8MtObjectP6uModelijj
 006918d8,sLtSound::FUN_006918d8,_ZN8sLtSound12FUN_006918d8EP9cResourcejP8MtObjectPK9MtVector3jj
@@ -4201,6 +4214,8 @@ vaddr,name,mangled
 006c06c4,cGUIVariable::MyDTI::newInstance,_ZNK12cGUIVariable5MyDTI11newInstanceEv
 006c06cc,cPrimTagList::MyDTI::newInstance,_ZNK12cPrimTagList5MyDTI11newInstanceEv
 006c0734,cPrimTagList::getDTI,_ZNK12cPrimTagList6getDTIEv
+006c0900,rLtSoundBank::FUN_006c0900,_ZNK12rLtSoundBank12FUN_006c0900EPKNS_6RegionE
+006c0920,rLtSoundBank::FUN_006c0920,_ZNK12rLtSoundBank12FUN_006c0920EPFbPKNS_6RegionEPvES3_jjj
 006c0d68,sLtPrimitive::MyDTI::newInstance,_ZNK12sLtPrimitive5MyDTI11newInstanceEv
 006c0dbc,sLtPrimitive::getDTI,_ZNK12sLtPrimitive6getDTIEv
 006c0e14,uCuboidLight::MyDTI::newInstance,_ZNK12uCuboidLight5MyDTI11newInstanceEv
@@ -4296,6 +4311,7 @@ vaddr,name,mangled
 006c5604,rLtSoundSource::vf68,_ZNK14rLtSoundSource4vf68Ev
 006c560c,rLtSoundSource::MyDTI::newInstance,_ZNK14rLtSoundSource5MyDTI11newInstanceEv
 006c564c,rLtSoundSource::getDTI,_ZNK14rLtSoundSource6getDTIEv
+006c5a60,rSoundSequence::FUN_006c5a60,_ZNK14rSoundSequence12FUN_006c5a60Ej
 006c5b04,uEffectEmitter::getEndType,_ZNK14uEffectEmitter10getEndTypeEv
 006c5b10,uEffectEmitter::getAxisType,_ZNK14uEffectEmitter11getAxisTypeEv
 006c5b20,uEffectEmitter::getLifeFrame,_ZNK14uEffectEmitter12getLifeFrameEv
@@ -4317,6 +4333,19 @@ vaddr,name,mangled
 006c5c34,uEffectEmitter::getAngle,_ZNK14uEffectEmitter8getAngleEv
 006c5dc0,uEffectEmitter::getOrder,_ZNK14uEffectEmitter8getOrderEv
 006c5dcc,uEffectEmitter::getKillNo,_ZNK14uEffectEmitter9getKillNoEv
+006c62d0,uSoundSequence::FUN_006c62d0,_ZNK14uSoundSequence12FUN_006c62d0Ev
+006c62d8,uSoundSequence::FUN_006c62d8,_ZNK14uSoundSequence12FUN_006c62d8Ev
+006c62e0,uSoundSequence::FUN_006c62e0,_ZNK14uSoundSequence12FUN_006c62e0Ej
+006c62f4,uSoundSequence::FUN_006c62f4,_ZNK14uSoundSequence12FUN_006c62f4Ev
+006c62fc,uSoundSequence::FUN_006c62fc,_ZNK14uSoundSequence12FUN_006c62fcEv
+006c6340,uSoundSequence::FUN_006c6340,_ZNK14uSoundSequence12FUN_006c6340Ej
+006c6418,uSoundSequence::FUN_006c6418,_ZNK14uSoundSequence12FUN_006c6418Ej
+006c6460,uSoundSequence::MyDTI::newInstance,_ZNK14uSoundSequence5MyDTI11newInstanceEv
+006c64a4,uSoundSequence::getDTI,_ZNK14uSoundSequence6getDTIEv
+006c64b0,uSoundSequence::FUN_006c64b0,_ZNK14uSoundSequence12FUN_006c64b0Ej
+006c64bc,uSoundSequence::FUN_006c64bc,_ZNK14uSoundSequence12FUN_006c64bcEj
+006c64d0,uSoundSequence::FUN_006c64d0,_ZNK14uSoundSequence12FUN_006c64d0Ev
+006c64e0,uSoundSequence::FUN_006c64e0,_ZNK14uSoundSequence12FUN_006c64e0Ej
 006c6544,uUniformShadow::MyDTI::newInstance,_ZNK14uUniformShadow5MyDTI11newInstanceEv
 006c65e8,uUniformShadow::getDTI,_ZNK14uUniformShadow6getDTIEv
 006c6a74,MtCollisionUtil::MtList::MyDTI::newInstance,_ZNK15MtCollisionUtil6MtList5MyDTI11newInstanceEv
@@ -5443,6 +5472,7 @@ vaddr,name,mangled
 00758790,__sti___16_rScopeCamera_cpp,__sti___16_rScopeCamera_cpp
 0075e5e0,__sti___17_nDrawResource_cpp,__sti___17_nDrawResource_cpp
 007642b0,__sti___18_rLtSoundSource_cpp,__sti___18_rLtSoundSource_cpp
+00766528,__sti___18_uSoundSequence_cpp,__sti___18_uSoundSequence_cpp
 00790880,_tr_align,
 00790b60,_tr_flush_block,
 0079120c,_tr_init,
