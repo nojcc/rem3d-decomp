@@ -3347,7 +3347,7 @@ vaddr,name,mangled
 0063aff8,uModel::Constraint::vf1C,_ZN6uModel10Constraint4vf1CEv
 0063b004,uModel::FUN_0063b004,_ZN6uModel12FUN_0063b004Ev
 0063b2f8,uModel::vf68,_ZN6uModel4vf68Ev
-0063ceb4,uModel::FUN_0063ceb4,_ZN6uModel12FUN_0063ceb4EPvj
+0063ceb4,uModel::FUN_0063ceb4,_ZN6uModel12FUN_0063ceb4EP11rMotionListj
 0063cf84,uModel::vf50,_ZN6uModel4vf50EP6rModel
 0063d910,uModel::vf10,_ZN6uModel4vf10EP14MtPropertyList
 0063e2b4,uModel::vf58,_ZN6uModel4vf58Ev

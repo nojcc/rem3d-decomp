@@ -7,6 +7,8 @@
 #include "engine/MtQuaternion.h"
 #include "engine/uBaseModel.h"
 
+class rMotionList;
+
 // A model in the world. Of its own members only the joints are declared so far.
 class uModel : public uBaseModel {
     MT_CLASS(uModel)
@@ -36,6 +38,12 @@ class uModel : public uBaseModel {
     // Probably one motion being played on the model.
     class Motion : public MtObject {
         MT_CLASS(Motion)
+
+        // What the motion keeps for each joint; only what is read is declared. The name is ours.
+        struct Unk128 {
+            char unk00[0x30];
+            u32 unk30;
+        };
 
         // Probably what a sequence says for a number of frames.
         struct SequenceKey {
@@ -98,7 +106,7 @@ class uModel : public uBaseModel {
         const Sequence* mpSequence[4];
         u32 mSequence[4];
         u32 mPrevSequence[4];
-        void* unk128;
+        Unk128* unk128; // one for each joint
     };
 
     class Joint : public MtObject {
@@ -204,10 +212,10 @@ class uModel : public uBaseModel {
     char unkBF8[0xc10 - 0xbf8];
     MtVector3 unkC10; // probably the scale of the movement
     char unkC20[0xc44 - 0xc20];
-    void* unkC44[3];            // probably the motion lists by bank
+    rMotionList* unkC44[3];     // probably the motion lists by bank
     char unkC50[0xc9c - 0xc50]; // derived classes' members start at 0xc9c
 
-    void FUN_0063ceb4(void* list, u32 bank); // probably sets the motion list of a bank
+    void FUN_0063ceb4(rMotionList* list, u32 bank); // probably sets the motion list of a bank
 };
 
 #endif
