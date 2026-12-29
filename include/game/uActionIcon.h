@@ -23,7 +23,13 @@ class uActionIcon : public cUnit {
         s32 mParentNo;
     };
 
-    char unk30[0x1d8];
+    void FUN_0049ad10(u32 id, bool flag); // probably plays a sound or an effect
+
+    char unk30[0x1ad];
+    u8 unk1DD;
+    char unk1DE[0x22];
+    s8 unk200; // the id FUN_0049ad10 was last given
+    char unk201[7];
 };
 
 } // namespace mercs

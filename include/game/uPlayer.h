@@ -2,14 +2,11 @@
 #define GAME_U_PLAYER_H
 
 #include "game/Unk005f22e0.h"
+#include "game/cActionCommand.h"
+#include "game/cBioItemPack.h"
 #include "game/uCharaBase.h"
 
 namespace mercs {
-
-class Unk004fed24 {
-  public:
-    void FUN_004fed24(s32 arg);
-};
 
 class cEventCollision;
 
@@ -18,25 +15,6 @@ class Unk0070d894 {
   public:
     bool FUN_0070d894(u32 no) const;
     bool FUN_0070d968() const;
-};
-
-// What the player points at to play a sound or an effect; its class is unknown.
-class Unk0049ad10 {
-  public:
-    void FUN_0049ad10(u32 id, bool flag);
-};
-
-struct Unk0049bebc {
-    void FUN_0049bebc();
-
-    char unk00[0xc];
-    u16 unk0C;
-    char unk0E[0x7e];
-    Unk0049ad10* unk8C;
-
-    void setUnk0C(u16 value) { // the name is ours
-        unk0C = value;
-    }
 };
 
 class uPlayer : public uCharaBase {
@@ -50,7 +28,7 @@ class uPlayer : public uCharaBase {
     u8 unkD48;
     char unkD49[0x1f];
     cEventCollision* unkD68;
-    Unk0049bebc* unkD6C;
+    cActionCommand* unkD6C;
     u8 unkD70; // probably who moves the player; 2 is this console
     char unkD71[0xf];
     Unk005f22e0 unkD80;
@@ -67,7 +45,7 @@ class uPlayer : public uCharaBase {
     u32 unkDC4;
     Unk005f22e0 unkDC8;
     char unkDD8[4];
-    Unk004fed24* unkDDC;
+    cBioItemPack* unkDDC;
     char unkDE0[0x230];
 };
 

@@ -1795,8 +1795,8 @@ vaddr,name,mangled
 0049a914,mercs::uActionIcon::cIconParam::vf10,_ZN5mercs11uActionIcon10cIconParam4vf10EP14MtPropertyList
 0049ac24,mercs::uActionIcon::cIconParam::cIconParam,_ZN5mercs11uActionIcon10cIconParamC1Ev
 0049ac98,mercs::uActionIcon::cIconParam::~cIconParam,_ZN5mercs11uActionIcon10cIconParamD0Ev
-0049ad10,mercs::Unk0049ad10::FUN_0049ad10,_ZN5mercs11Unk0049ad1012FUN_0049ad10Ejb
-0049bebc,mercs::Unk0049bebc::FUN_0049bebc,_ZN5mercs11Unk0049bebc12FUN_0049bebcEv
+0049ad10,mercs::uActionIcon::FUN_0049ad10,_ZN5mercs11uActionIcon12FUN_0049ad10Ejb
+0049bebc,mercs::cActionCommand::FUN_0049bebc,_ZN5mercs14cActionCommand12FUN_0049bebcEv
 004ab018,mercs::cArrangeListParam::cArrangeList::vf10,_ZN5mercs17cArrangeListParam12cArrangeList4vf10EP14MtPropertyList
 004ab1a4,mercs::cArrangeListParam::cArrangeList::MyDTI::~MyDTI,_ZN5mercs17cArrangeListParam12cArrangeList5MyDTID1Ev
 004ab1a8,mercs::cArrangeListParam::cArrangeList::~cArrangeList,_ZN5mercs17cArrangeListParam12cArrangeListD0Ev
@@ -1953,7 +1953,7 @@ vaddr,name,mangled
 004fde94,mercs::uMerceThink::vf60,_ZN5mercs11uMerceThink4vf60Ev
 004fdf04,mercs::uMerceThink::uMerceThink,_ZN5mercs11uMerceThinkC2Ev
 004fdf8c,mercs::uMerceThink::~uMerceThink,_ZN5mercs11uMerceThinkD2Ev
-004fed24,mercs::Unk004fed24::FUN_004fed24,_ZN5mercs11Unk004fed2412FUN_004fed24Ei
+004fed24,mercs::cBioItemPack::FUN_004fed24,_ZN5mercs12cBioItemPack12FUN_004fed24Ei
 00500eb0,mercs::cNeckControl::NeckControlInfo::MyDTI::~MyDTI,_ZN5mercs12cNeckControl15NeckControlInfo5MyDTID1Ev
 00500eb4,mercs::cNeckControl::NeckControlInfo::NeckControlInfo,_ZN5mercs12cNeckControl15NeckControlInfoC1Ebjfffff
 00500f08,mercs::cNeckControl::NeckControlInfo::~NeckControlInfo,_ZN5mercs12cNeckControl15NeckControlInfoD1Ev
