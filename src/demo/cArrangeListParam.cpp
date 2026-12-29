@@ -1,5 +1,6 @@
 #include "demo/cArrangeListParam.h"
 #include "engine/MtPropertyList.h"
+#include "engine/sResource.h"
 
 namespace app {
 
@@ -18,7 +19,7 @@ void cArrangeListParam::FUN_003cd3a8(cResource* res) {
     mResourcePath = "";
     if (res) {
         if (res->mAttr & 8) {
-            mpResource = FUN_006a3634(DAT_008be820, res, 1);
+            mpResource = FUN_006a3634(sResource::mpInstance, res, 1);
         } else {
             mpResource = res;
             mpResource->FUN_00697924();

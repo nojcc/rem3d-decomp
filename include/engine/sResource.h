@@ -47,4 +47,7 @@ class sResource : public cSystem {
     char unk14[0x25104];
 };
 
+// Probably the resource system's copy of a resource whose attributes have bit 3.
+cResource* FUN_006a3634(sResource* resources, cResource* res, u32 mode);
+
 #endif
