@@ -107,6 +107,7 @@ class sUnit : public cSystem {
     void FUN_00609a6c(cUnit* unit);
     // Probably links a unit into a move line, as addBottom does.
     void FUN_0060abd4(u32 line, cUnit* unit, const u32* group);
+    void FUN_004ea2a0(cUnit* unit); // probably moves a unit that is in no move line out of line 22
     // Links unit at the end of a move line.
     bool addBottom(u32 line, cUnit* unit, const u32* group) { // the name is ours
         if (unit == 0) {
