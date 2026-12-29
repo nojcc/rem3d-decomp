@@ -1880,6 +1880,7 @@ address,name,unit
 004ec8d0,_ZN5mercs10rItemParam9ItemParamC1Ev,src/game/rItemParam
 004ec974,_ZN5mercs10rItemParam9ItemParamD0Ev,src/game/rItemParam
 004ef9b4,_ZN5mercs10uCharaBase12FUN_004ef9b4Ei,src/game/uCharaBase
+004f1d80,_ZN5mercs10uCharaBasedlEPv,src/game/uCharaBase
 004f4354,_ZN5mercs11cMerceState4vf30EPNS_10uCharaBaseE,src/game/cMerceState
 004f4358,_ZN5mercs11cMerceState5MyDTID1Ev,src/game/cMerceState
 004f4438,_ZN5mercs11cMerceState4vf2CEPNS_10uCharaBaseE,src/game/cMerceState

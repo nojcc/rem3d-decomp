@@ -70,8 +70,11 @@ struct __attribute__((aligned(8))) UnkAngle {
 
 // The base of the characters. Members declared as properties have the engine's names; the others are named after
 // their offsets.
+// Not MT_CLASS: operator delete is not inline here.
 class uCharaBase : public uGameModel {
-    MT_CLASS(uCharaBase)
+    MT_CLASS_COMMON;
+    static MyDTI DTI;
+    static void operator delete(void* p);
 
     virtual ~uCharaBase();
     virtual void vf10(MtPropertyList* list);

@@ -8,6 +8,16 @@ namespace mercs {
 // A link in a list, such as the one sCharaBase keeps of the characters.
 class Unk00899450 {
   public:
+    ~Unk00899450() { // takes the link out of its list
+        if (mpPrev) {
+            mpPrev->mpNext = mpNext;
+        }
+        if (mpNext) {
+            mpNext->mpPrev = mpPrev;
+        }
+        mpNext = 0;
+        mpPrev = 0;
+    }
     virtual void vf00() {
     } // removed from the vtable in the image
 
@@ -18,6 +28,8 @@ class Unk00899450 {
 // What a link is in its list for.
 class Unk00899554 {
   public:
+    ~Unk00899554() {
+    }
     virtual void vf00() {
     } // removed from the vtable in the image
 

@@ -22,6 +22,7 @@ struct Unk004e8b24List {
 class uGameModel : public uModel {
     MT_CLASS(uGameModel)
 
+    virtual ~uGameModel();
     virtual void vf18();
     virtual Unk004e8b24List vf70(); // none here
     // Gives the model resource no of the list; false if it has no use for it.

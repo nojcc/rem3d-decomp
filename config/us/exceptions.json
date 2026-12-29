@@ -305,6 +305,7 @@
     {"file": "src/engine/uBaseEffect.cpp", "symbol": "uBaseEffect::setSleepMode", "kind": "helper", "reason": "A set-or-clear of one bit of a different word in an unrelated class."},
     {"file": "src/engine/uCnsIK.cpp", "symbol": "uCnsIK::FUN_0062ea28", "kind": "helper", "reason": "Element access into two unrelated arrays with different element types."},
     {"file": "src/engine/uGUI.cpp", "symbol": "uGUI::vf78", "kind": "helper", "reason": "Two classes each free with their own class's allocator."},
-    {"file": "src/engine/uModel.cpp", "symbol": "uModel::FUN_006428b8", "kind": "helper", "reason": "The executable's own accessor of this class's joints; the others index other element types in unrelated classes."}
+    {"file": "src/engine/uModel.cpp", "symbol": "uModel::FUN_006428b8", "kind": "helper", "reason": "The executable's own accessor of this class's joints; the others index other element types in unrelated classes."},
+    {"file": "src/game/uCharaBase.cpp", "symbol": "mercs::uCharaBase::operatordelete", "kind": "helper", "reason": "A class's delete that is not inline frees with that class's own allocator, as cSystem's does."}
   ]
 }

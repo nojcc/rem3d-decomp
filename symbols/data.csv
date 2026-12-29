@@ -1355,6 +1355,7 @@ vaddr,name,unit
 008d7420,_ZN5mercs12rScopeCamera8cElement3DTIE,
 008d74b0,_ZN5mercs10rTPSCamera8cElement3DTIE,
 008d74d4,_ZN5mercs13uCameraManage3DTIE,
+008d7540,_ZN5mercs10uCharaBase3DTIE,
 008d75ac,_ZN5mercs15cCharaStateBase3DTIE,
 008d76a8,_ZN5mercs12cNeckControl3DTIE,
 008d76d0,_ZN5mercs12cNeckControl12DAT_008d76d0E,
