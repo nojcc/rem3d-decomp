@@ -1,0 +1,20 @@
+#ifndef GAME_S_GAME_CAMERA_H
+#define GAME_S_GAME_CAMERA_H
+
+#include "engine/sCamera.h"
+
+namespace mercs {
+
+class uCameraManage;
+
+class sGameCamera : public sCamera {
+    MT_CLASS(sGameCamera)
+
+    // The two cameras: uPlayer::FUN_005861c4 picks one by the player.
+    uCameraManage* unkD8C;
+    uCameraManage* unkD90;
+};
+
+} // namespace mercs
+
+#endif

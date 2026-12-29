@@ -2,7 +2,7 @@
 #include "engine/MtPropertyList.h"
 #include "engine/nDrawTexture.h"
 #ifdef NON_MATCHING
-#include "engine/Unk008be7a8.h"
+#include "engine/sCamera.h"
 #include "engine/uCamera.h"
 
 #include <math.h>
@@ -134,7 +134,7 @@ inline void setRgb(MtColor& color, const MtVector3& c) {
 } // namespace
 
 void uColorFog::vf24() {
-    uCamera* camera = DAT_008be7a8->mpCamera;
+    uCamera* camera = DAT_008be7a8->mViewport[0].mpCamera;
     if (!camera) {
         return;
     }
