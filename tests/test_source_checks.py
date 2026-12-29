@@ -4,6 +4,7 @@ import json
 import subprocess
 
 import cxx
+import duplicate_helpers
 import duplicate_layouts
 import pytest
 import raw_offsets
@@ -199,6 +200,51 @@ def test_duplicate_layouts_registered_classes():
 def test_duplicate_layouts_unknown_type():
     code = "struct S {\n    Missing m;\n};\n"
     assert kinds(duplicate_layouts, {"include/engine/a.h": code}) == ["unknown-layout"]
+
+
+LESSER = "static inline f32 lesser(f32 a, f32 b) {\n    return a < b ? a : b;\n}\n"
+HELPERS = {
+    "macro": {"a.h": "#define LIMIT 10\n", "b.cpp": "#define LIMIT 10\n"},
+    "constant": {"a.h": "const u32 kMax = 100;\n", "b.cpp": "static const u32 kMax = 100;\n"},
+    "enumerator": {"a.h": "enum E { A, B };\n", "b.h": "enum F { B = 4, C };\n"},
+    "enum": {"a.h": "enum E { A, B };\n", "b.h": "enum F { A, B };\n"},
+    "helper": {"a.cpp": LESSER, "b.cpp": "MT_NEW_INSTANCE(A)\n" + LESSER.replace("lesser", "smaller")},
+    "name": {
+        "a.cpp": "static inline s32 f(s32 a) {\n    return a + 1;\n}\n",
+        "b.cpp": "static inline s32 f(s32 a) {\n    return a * 2;\n}\n",
+    },
+    "pattern": {
+        "a.cpp": "static inline bool a(const O* o) {\n    return o->getDTI()->isKindOf(A::DTI);\n}\n",
+        "b.cpp": "static inline bool b(const O* o) {\n    return o->getDTI()->isKindOf(B::DTI);\n}\n",
+    },
+    "magic": {"a.cpp": "f32 f(f32 d) {\n    return d * 0.017453292f;\n}\n"},
+    "propcode": {"a.cpp": 'void f() {\n    add(MtProperty(this, "x", &x, 0x2000));\n}\n'},
+}
+
+
+@pytest.mark.parametrize("kind", HELPERS)
+def test_duplicate_helpers(kind):
+    assert kind in kinds(duplicate_helpers, HELPERS[kind])
+
+
+def test_duplicate_helpers_leaves_alone():
+    files = {
+        "a.h": "#ifndef A_H\n#define A_H\nstatic const f32 PI = 3.14159265f;\nenum E { A, B };\n" + LESSER + "#endif\n",
+        "b.cpp": "enum F { C, D, G };\nstatic inline f32 cube(f32 x) {\n    return x * x * x;\n}\n",
+        # each class's own constructor and destructor
+        "c.h": "struct V {\n    V() : x(0.0f), y(0.0f) {\n    }\n    ~V() {\n        release(x, y);\n    }\n};\n"
+        "struct W {\n    W() : x(0.0f), y(0.0f) {\n    }\n    ~W() {\n        release(x, y);\n    }\n};\n"
+        "struct __attribute__((aligned(8))) P {\n};\nstruct __attribute__((aligned(8))) Q {\n};\n",
+    }
+    assert duplicate_helpers.find_in(files) == []
+
+
+def test_duplicate_helpers_with_addresses():
+    code = (
+        "s32 X::get() {\n    return unk04 + unk08 + unk0C;\n}\ns32 Y::get() {\n    return unk04 + unk08 + unk0C;\n}\n"
+    )
+    assert duplicate_helpers.find_in({"a.cpp": code}, {"X::get", "Y::get"}) == []
+    assert kinds(duplicate_helpers, {"a.cpp": code}) == ["helper", "helper"]
 
 
 def write_exceptions(root, data):

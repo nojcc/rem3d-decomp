@@ -141,6 +141,7 @@ CHECKS = {
     "offsets": source_check("raw_offsets"),
     "void-pointers": source_check("void_pointers"),
     "layouts": source_check("duplicate_layouts"),
+    "helpers": source_check("duplicate_helpers"),
     "tables": tables,
     "game-data": game_data,
     "tests": tests,
