@@ -29,8 +29,7 @@ extern Unk00267658 DAT_008ee014;
 extern MtAllocator* DAT_008ee020[];
 extern u32 DAT_008be5e0; // how many the list holds
 
-// The originals of these three call FUN_0080aa64 and return; here the last call is a tail call. In FUN_0066d3b4 the
-// two calls of free also stay apart in the original.
+// The originals of these three call FUN_0080aa64 and return; here the last call is a tail call.
 void MtAllocator::FUN_0080c8d0() {
     DAT_008ee014.FUN_0080a9f0();
     unk48 = DAT_008be5e0;
@@ -51,11 +50,13 @@ void MtAllocator::FUN_0066d354() {
 
 void MtAllocator::FUN_0066d3b4(u32 type, void* p) {
     DAT_008ee014.FUN_0080a9f0();
-    char* first = Unk008edcc0::getInstance()->unk000;
+    Unk008edcc0* first = Unk008edcc0::getInstance();
     if (type == 8 || type == 10) {
-        reinterpret_cast<MtAllocator*>(first)->memFree(p);
+        MtAllocator* heap = &first->unk000;
+        heap->memFree(p);
     } else {
-        reinterpret_cast<MtAllocator*>(first + 0xa4)->memFree(p);
+        MtAllocator* device = &first->unkA4;
+        device->memFree(p);
     }
     DAT_008ee014.FUN_0080aa64();
 }
