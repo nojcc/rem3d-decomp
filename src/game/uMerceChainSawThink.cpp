@@ -234,8 +234,9 @@ u32 uMerceChainSawThink::vf70() {
 }
 
 void uMerceChainSawThink::vf74() {
-    unk68 = static_cast<uMerceChainSaw*>(unk38);
-    unk6C = unk68->mStateManager->unk3C;
+    uMerceChainSaw* enemy = static_cast<uMerceChainSaw*>(unk38);
+    unk68 = enemy;
+    unk6C = enemy->mStateManager->unk3C;
     FUN_0051f17c();
     if (FUN_0051d86c()) {
         unk3D = true;

@@ -25,6 +25,9 @@ template <class T> class OwnedPtr {
     T* get() const {
         return mp;
     }
+    T* operator->() const {
+        return mp;
+    }
     // Lets go of what it points at without deleting it.
     void release() {
         mp = 0;

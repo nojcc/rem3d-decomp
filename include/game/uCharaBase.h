@@ -1,6 +1,7 @@
 #ifndef GAME_U_CHARA_BASE_H
 #define GAME_U_CHARA_BASE_H
 
+#include "game/Owned.h"
 #include "game/Unk00899590.h"
 #include "game/cCharaEffect.h"
 #include "game/cCharaStateManager.h"
@@ -151,23 +152,23 @@ class uCharaBase : public uGameModel {
     u8 unkCE8;
     s32 mNetOriginalHostPlayerSerialID;
     // The constructor makes what these point at and the destructor deletes it.
-    cCharaStateManager* mStateManager;
-    cObjectAdjust* mObjectAdj;
-    cStageAdjust* mStageAdj;
-    cFightCollision* mAttackCollision;
-    cFightCollision* mDamageCollision;
-    cFightCollision* mBoundingDamageCollision;
-    cHitInfoPool* mHitInfoPool;
-    cAttackParam* mAttackParam;
-    cSwitchParts* mSwitchParts;
-    cSkipModel* mSkipModel;
-    cCharaEffect* mCharaEffect;
-    uBioSoundMotionSe* mMotionSe;
-    uSoundStream* mStream;
-    cZoneUser* mZoneUser;
-    MtObject* unkD28;
-    cNetInterpMove* mNetInterpMove;
-    cCameraCumberControl* mCameraCumberControl; // derived classes' members start at 0xd34
+    OwnedPtr<cCharaStateManager> mStateManager;
+    OwnedPtr<cObjectAdjust> mObjectAdj;
+    OwnedPtr<cStageAdjust> mStageAdj;
+    OwnedPtr<cFightCollision> mAttackCollision;
+    OwnedPtr<cFightCollision> mDamageCollision;
+    OwnedPtr<cFightCollision> mBoundingDamageCollision;
+    OwnedPtr<cHitInfoPool> mHitInfoPool;
+    OwnedPtr<cAttackParam> mAttackParam;
+    OwnedPtr<cSwitchParts> mSwitchParts;
+    OwnedPtr<cSkipModel> mSkipModel;
+    OwnedPtr<cCharaEffect> mCharaEffect;
+    OwnedPtr<uBioSoundMotionSe> mMotionSe;
+    OwnedPtr<uSoundStream> mStream;
+    OwnedPtr<cZoneUser> mZoneUser;
+    OwnedPtr<MtObject> unkD28;
+    OwnedPtr<cNetInterpMove> mNetInterpMove;
+    OwnedPtr<cCameraCumberControl> mCameraCumberControl; // derived classes' members start at 0xd34
 };
 
 f32 FUN_004e6230(f32 angle); // probably brings an angle into -pi to pi

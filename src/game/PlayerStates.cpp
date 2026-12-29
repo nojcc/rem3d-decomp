@@ -54,7 +54,7 @@ void StandState::vf18(uCharaBase* chara, u32 arg, const void* param) {
     FUN_005a69d8(player);
     player->unkDBC = 5;
     player->unkDC4 = 0;
-    cSkipModel* d14 = chara->mSkipModel;
+    cSkipModel* d14 = chara->mSkipModel.get();
     d14->unk04 = 2;
     d14->FUN_004ebc30();
     d14->unk10 = false;
@@ -191,7 +191,7 @@ void DownState::vf18(uCharaBase* chara, u32 arg, const void* param) {
     FUN_005a69d8(player);
     player->unkDBC = 5;
     player->unkDC4 = 0;
-    cSkipModel* d14 = player->mSkipModel;
+    cSkipModel* d14 = player->mSkipModel.get();
     d14->unk04 = 2;
     d14->FUN_004ebc30();
     d14->unk10 = false;
@@ -280,7 +280,7 @@ void FallState::vf24(uCharaBase* chara) {
 // The image puts the null third argument in a register before it tests the motion.
 void FallState::vf28(uCharaBase* chara) {
     uPlayer* player = static_cast<uPlayer*>(chara);
-    cFightCollision* cfc = player->mAttackCollision;
+    cFightCollision* cfc = player->mAttackCollision.get();
     switch (unk10) {
         case 0:
             if (player->unkD90.FUN_00715d6c()) {
@@ -496,7 +496,7 @@ void cMajiniStateLadderClimb::vf18(uCharaBase* chara, u32 arg, const void* param
     chara->mStageAdj->putUnk71(true);
     chara->mStageAdj->putUnk70(false);
     chara->mStageAdj->setUnk04(false);
-    chara->mStageAdj->unk130 = true;
+    chara->mStageAdj->putUnk130(true);
     chara->mObjectAdj->FUN_005e9270(false, 0.0f);
     majini->unk1410 |= 0x8000;
     unk10 = majini->mScale;

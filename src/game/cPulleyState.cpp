@@ -27,7 +27,7 @@ void WaitState::vf18(uCharaBase* chara, u32 arg, const void* param) {
     player->unkD68->putActive(true);
     FUN_005a69d8(player);
     player->vf64(0, 0, 10.0f, 0.0f, 1.0f);
-    cSkipModel* d14 = player->mSkipModel;
+    cSkipModel* d14 = player->mSkipModel.get();
     d14->unk04 = 2;
     d14->FUN_004ebc30();
     d14->unk10 = false;
