@@ -2092,6 +2092,14 @@ address,name,unit
 005b1354,_ZN5mercs10cPcsCamera4vf1CEv,src/game/cPcsCamera
 005b1380,_ZN5mercs10cPcsCameraC1EPNS_13uCameraManageE,src/game/cPcsCamera
 005b141c,_ZN5mercs10cPcsCameraD0Ev,src/game/cPcsCamera
+005b27c0,_ZN5mercs10rFPSCamera4vf44EP14MtPropertyList,src/game/rFPSCamera
+005b2904,_ZN5mercs10rFPSCamera4vf2CER8MtStream,src/game/rFPSCamera
+005b2ac4,_ZN5mercs10rFPSCamera5MyDTID1Ev,src/game/rFPSCamera
+005b2ac8,_ZN5mercs10rFPSCamera8cElement4vf10EP14MtPropertyList,src/game/rFPSCamera
+005b2d40,_ZN5mercs10rFPSCamera8cElement4vf18ER11Unk001de250,src/game/rFPSCamera
+005b2dc0,_ZN5mercs10rFPSCamera8cElement5MyDTID1Ev,src/game/rFPSCamera
+005b2dc4,_ZN5mercs10rFPSCamera8cElementD0Ev,src/game/rFPSCamera
+005b2e04,_ZN5mercs10rFPSCameraD0Ev,src/game/rFPSCamera
 005b3794,_ZN5mercs10rTPSCamera8cElement4vf18ER11Unk001de250,src/game/rTPSCamera
 005b389c,_ZN5mercs10rTPSCamera8cElement5MyDTID1Ev,src/game/rTPSCamera
 005b53c0,_ZN5mercs11cCameraBase4vf50EP8MtMatrix,src/game/cCameraBase
@@ -3781,6 +3789,11 @@ address,name,unit
 00711b44,_ZNK5mercs10cPcsCamera16cCameraBaseParam6getDTIEv,src/game/cPcsCamera
 00711b50,_ZNK5mercs10cPcsCamera5MyDTI11newInstanceEv,src/game/cPcsCamera
 00711c10,_ZNK5mercs10cPcsCamera6getDTIEv,src/game/cPcsCamera
+00711cd8,_ZNK5mercs10rFPSCamera5MyDTI11newInstanceEv,src/game/rFPSCamera
+00711d28,_ZNK5mercs10rFPSCamera6getDTIEv,src/game/rFPSCamera
+00711d34,_ZNK5mercs10rFPSCamera6getExtEv,src/game/rFPSCamera
+00711d40,_ZNK5mercs10rFPSCamera8cElement5MyDTI11newInstanceEv,src/game/rFPSCamera
+00711dac,_ZNK5mercs10rFPSCamera8cElement6getDTIEv,src/game/rFPSCamera
 00711e20,_ZNK5mercs10rTPSCamera8cElement5MyDTI11newInstanceEv,src/game/rTPSCamera
 00711f1c,_ZNK5mercs11cCameraBase4vf40Ev,src/game/cCameraBase
 00711f30,_ZNK5mercs11cCameraBase5MyDTI11newInstanceEv,src/game/cCameraBase
@@ -4254,6 +4267,7 @@ address,name,unit
 0074716c,__sti___14_cKillCount_cpp,src/demo/cKillCount
 00747600,__sti___14_cSkillPack_cpp,src/game/cSkillPack
 00747f3c,__sti___14_rCnsMatrix_cpp,src/engine/rCnsMatrix
+00748014,__sti___14_rFPSCamera_cpp,src/game/rFPSCamera
 007481c4,__sti___14_rGeometry2_cpp,src/engine/rGeometry2
 00748368,__sti___14_rGrassWind_cpp,src/engine/rGrassWind
 007498e0,__sti___14_uCnsMatrix_cpp,src/engine/uCnsMatrix

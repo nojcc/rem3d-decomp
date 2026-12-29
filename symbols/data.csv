@@ -106,6 +106,7 @@ vaddr,name,unit
 007ade1c,updatewindow,src/zlib/1.2.3/inflate
 00812a70,.constdata,src/game/rAttackParam
 00812ba8,.constdata,src/game/cCameraControlInfo
+00812bfc,.constdata,src/game/rFPSCamera
 00812c3c,.constdata,src/game/cFreeCamera
 00812d4c,.constdata,src/game/rCameraBase
 00812de4,.constdata,src/game/rScopeCamera
@@ -781,6 +782,10 @@ vaddr,name,unit
 008967ec,_ZTVN5mercs10cPcsCamera15cPcsCameraParamE,
 00896820,_ZTVN5mercs10cPcsCamera16cCameraBaseParamE,
 00896854,_ZTVN5mercs10cPcsCameraE,
+00896994,_ZTVN5mercs10rFPSCamera5MyDTIE,
+008969a8,_ZTVN5mercs10rFPSCamera8cElement5MyDTIE,
+008969bc,_ZTVN5mercs10rFPSCamera8cElementE,
+008969e4,_ZTVN5mercs10rFPSCameraE,
 00896a64,_ZTVN5mercs10rTPSCamera8cElementE,
 00896b58,_ZTVN5mercs11cCameraBase5MyDTIE,
 00896b6c,_ZTVN5mercs11cCameraBaseE,
@@ -1048,6 +1053,8 @@ vaddr,name,unit
 008d70a0,_ZN5mercs12rAttackParam11AttackParam3DTIE,
 008d710c,_ZN5mercs11cCameraBase3DTIE,
 008d7130,_ZN5mercs18cCameraControlInfo3DTIE,
+008d719c,_ZN5mercs10rFPSCamera3DTIE,
+008d71c0,_ZN5mercs10rFPSCamera8cElement3DTIE,
 008d71e4,_ZN5mercs11cFreeCamera3DTIE,
 008d72dc,_ZN5mercs10cPcsCamera3DTIE,
 008d7300,_ZN5mercs10cPcsCamera16cCameraBaseParam3DTIE,

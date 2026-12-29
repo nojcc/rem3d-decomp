@@ -2809,6 +2809,14 @@ vaddr,name,mangled
 005b1354,mercs::cPcsCamera::vf1C,_ZN5mercs10cPcsCamera4vf1CEv
 005b1380,mercs::cPcsCamera::cPcsCamera,_ZN5mercs10cPcsCameraC1EPNS_13uCameraManageE
 005b141c,mercs::cPcsCamera::~cPcsCamera,_ZN5mercs10cPcsCameraD0Ev
+005b27c0,mercs::rFPSCamera::vf44,_ZN5mercs10rFPSCamera4vf44EP14MtPropertyList
+005b2904,mercs::rFPSCamera::vf2C,_ZN5mercs10rFPSCamera4vf2CER8MtStream
+005b2ac4,mercs::rFPSCamera::MyDTI::~MyDTI,_ZN5mercs10rFPSCamera5MyDTID1Ev
+005b2ac8,mercs::rFPSCamera::cElement::vf10,_ZN5mercs10rFPSCamera8cElement4vf10EP14MtPropertyList
+005b2d40,mercs::rFPSCamera::cElement::vf18,_ZN5mercs10rFPSCamera8cElement4vf18ER11Unk001de250
+005b2dc0,mercs::rFPSCamera::cElement::MyDTI::~MyDTI,_ZN5mercs10rFPSCamera8cElement5MyDTID1Ev
+005b2dc4,mercs::rFPSCamera::cElement::~cElement,_ZN5mercs10rFPSCamera8cElementD0Ev
+005b2e04,mercs::rFPSCamera::~rFPSCamera,_ZN5mercs10rFPSCameraD0Ev
 005b3794,mercs::rTPSCamera::cElement::vf18,_ZN5mercs10rTPSCamera8cElement4vf18ER11Unk001de250
 005b389c,mercs::rTPSCamera::cElement::MyDTI::~MyDTI,_ZN5mercs10rTPSCamera8cElement5MyDTID1Ev
 005b38a0,mercs::rTPSCamera::cElement::~cElement,_ZN5mercs10rTPSCamera8cElementD0Ev
@@ -4821,6 +4829,11 @@ vaddr,name,mangled
 00711b44,mercs::cPcsCamera::cCameraBaseParam::getDTI,_ZNK5mercs10cPcsCamera16cCameraBaseParam6getDTIEv
 00711b50,mercs::cPcsCamera::MyDTI::newInstance,_ZNK5mercs10cPcsCamera5MyDTI11newInstanceEv
 00711c10,mercs::cPcsCamera::getDTI,_ZNK5mercs10cPcsCamera6getDTIEv
+00711cd8,mercs::rFPSCamera::MyDTI::newInstance,_ZNK5mercs10rFPSCamera5MyDTI11newInstanceEv
+00711d28,mercs::rFPSCamera::getDTI,_ZNK5mercs10rFPSCamera6getDTIEv
+00711d34,mercs::rFPSCamera::getExt,_ZNK5mercs10rFPSCamera6getExtEv
+00711d40,mercs::rFPSCamera::cElement::MyDTI::newInstance,_ZNK5mercs10rFPSCamera8cElement5MyDTI11newInstanceEv
+00711dac,mercs::rFPSCamera::cElement::getDTI,_ZNK5mercs10rFPSCamera8cElement6getDTIEv
 00711e20,mercs::rTPSCamera::cElement::MyDTI::newInstance,_ZNK5mercs10rTPSCamera8cElement5MyDTI11newInstanceEv
 00711ea0,mercs::rTPSCamera::cElement::getDTI,_ZNK5mercs10rTPSCamera8cElement6getDTIEv
 00711f1c,mercs::cCameraBase::vf40,_ZNK5mercs11cCameraBase4vf40Ev
@@ -5326,6 +5339,7 @@ vaddr,name,mangled
 00738b74,__sti___8_uFog_cpp,__sti___8_uFog_cpp
 0073e30c,__sti___12_MtObject_cpp,__sti___12_MtObject_cpp
 00740434,__sti___15_uActorModel_cpp,__sti___15_uActorModel_cpp
+00748014,__sti___14_rFPSCamera_cpp,__sti___14_rFPSCamera_cpp
 0074c518,__sti___15_nDrawBuffer_cpp,__sti___15_nDrawBuffer_cpp
 0074c8f4,__sti___15_rCameraBase_cpp,__sti___15_rCameraBase_cpp
 00757ed0,__sti___16_nDrawTexture_cpp,__sti___16_nDrawTexture_cpp
