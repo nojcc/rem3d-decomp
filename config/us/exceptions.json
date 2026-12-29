@@ -1,5 +1,6 @@
 {
   "layouts": [
+    {"file": "include/engine/rCollision.h", "symbol": "rCollision::Material", "kind": "layout", "reason": "A material of a collision file: the attribute word the loader changes and seven words nothing here names. Only its shape is shared with the other types."},
     {"file": "include/engine/Unk0066def8.h", "symbol": "Unk0066def8", "kind": "layout", "reason": "The executable constructs these with an empty constructor of their own at 0x66def8, so they are not the vector types, whose constructors are inline."},
     {"file": "include/engine/rGUI.h", "symbol": "rGUI::Font", "kind": "layout", "reason": "A record of a layout's loaded table of fonts: a number, the font and a third word. sLtPrimitive's list is what it hands to its draw function."},
     {"file": "include/engine/rGUIIconInfo.h", "symbol": "rGUIIconInfo::Entry", "kind": "layout", "reason": "A name and the number it stands for, the entries of the icon lists; only its shape is shared with the others."},

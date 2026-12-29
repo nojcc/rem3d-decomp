@@ -136,6 +136,11 @@ address,name,unit
 0013e958,_ZN10rCnsMatrix4vf2CER8MtStream,src/engine/rCnsMatrix
 0013e9c0,_ZN10rCnsMatrix5MyDTID1Ev,src/engine/rCnsMatrix
 0013e9c4,_ZN10rCnsMatrixD0Ev,src/engine/rCnsMatrix
+0013f128,_ZN10rCollision12FUN_0013f128Ej,src/engine/rCollision
+0013f2d4,_ZN10rCollision12FUN_0013f2d4Ej,src/engine/rCollision
+00143cf8,_ZN10rCollision5MyDTID1Ev,src/engine/rCollision
+00143e40,_ZN10rCollision12FUN_00143e40ERKS_jRK8MtMatrix,src/engine/rCollision
+00144aa0,_ZN10rCollisionD0Ev,src/engine/rCollision
 00144ed4,_ZN10rGeometry214cGeometryArray12FUN_00144ed4EP8MtObject,src/engine/rGeometry2
 00145020,_ZN10rGeometry214cGeometryArray4vf2CEPK8MtObject,src/engine/rGeometry2
 00145170,_ZN10rGeometry214cGeometryArray5MyDTID1Ev,src/engine/rGeometry2
@@ -3660,6 +3665,9 @@ address,name,unit
 006b72f0,_ZNK10rCnsMatrix5MyDTI11newInstanceEv,src/engine/rCnsMatrix
 006b73d8,_ZNK10rCnsMatrix6getDTIEv,src/engine/rCnsMatrix
 006b73e4,_ZNK10rCnsMatrix4vf1CEv,src/engine/rCnsMatrix
+006b73f0,_ZNK10rCollision5MyDTI11newInstanceEv,src/engine/rCollision
+006b748c,_ZNK10rCollision6getDTIEv,src/engine/rCollision
+006b7498,_ZNK10rCollision4vf1CEv,src/engine/rCollision
 006b7544,_ZNK10rGeometry214cGeometryArray5MyDTI11newInstanceEv,src/engine/rGeometry2
 006b75c0,_ZNK10rGeometry214cGeometryArray6getDTIEv,src/engine/rGeometry2
 006b75dc,_ZNK10rGeometry25MyDTI11newInstanceEv,src/engine/rGeometry2
@@ -5241,6 +5249,7 @@ address,name,unit
 0074716c,__sti___14_cKillCount_cpp,src/demo/cKillCount
 00747600,__sti___14_cSkillPack_cpp,src/game/cSkillPack
 00747f3c,__sti___14_rCnsMatrix_cpp,src/engine/rCnsMatrix
+00747fa8,__sti___14_rCollision_cpp,src/engine/rCollision
 00748014,__sti___14_rFPSCamera_cpp,src/game/rFPSCamera
 007481c4,__sti___14_rGeometry2_cpp,src/engine/rGeometry2
 00748368,__sti___14_rGrassWind_cpp,src/engine/rGrassWind

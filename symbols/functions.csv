@@ -172,6 +172,17 @@ vaddr,name,mangled
 0013e958,rCnsMatrix::vf2C,_ZN10rCnsMatrix4vf2CER8MtStream
 0013e9c0,rCnsMatrix::MyDTI::~MyDTI,_ZN10rCnsMatrix5MyDTID1Ev
 0013e9c4,rCnsMatrix::~rCnsMatrix,_ZN10rCnsMatrixD0Ev
+0013e9f0,rCollision::FUN_0013e9f0,_ZN10rCollision12FUN_0013e9f0ERKS_jRK8MtMatrix
+0013ea84,rCollision::FUN_0013ea84,_ZN10rCollision12FUN_0013ea84ERKS_jRK8MtMatrix
+0013ec5c,rCollision::vf10,_ZN10rCollision4vf10EP14MtPropertyList
+0013f128,rCollision::FUN_0013f128,_ZN10rCollision12FUN_0013f128Ej
+0013f270,rCollision::FUN_0013f270,_ZN10rCollision12FUN_0013f270ERKNS_3JobE
+0013f2d4,rCollision::FUN_0013f2d4,_ZN10rCollision12FUN_0013f2d4Ej
+001436d4,rCollision::vf2C,_ZN10rCollision4vf2CER8MtStream
+00143cf8,rCollision::MyDTI::~MyDTI,_ZN10rCollision5MyDTID1Ev
+00143cfc,rCollision::vf3C,_ZN10rCollision4vf3CEv
+00143e40,rCollision::FUN_00143e40,_ZN10rCollision12FUN_00143e40ERKS_jRK8MtMatrix
+00144aa0,rCollision::~rCollision,_ZN10rCollisionD0Ev
 00144ed4,rGeometry2::cGeometryArray::FUN_00144ed4,_ZN10rGeometry214cGeometryArray12FUN_00144ed4EP8MtObject
 00145020,rGeometry2::cGeometryArray::vf2C,_ZN10rGeometry214cGeometryArray4vf2CEPK8MtObject
 00145070,rGeometry2::cGeometryArray::vf20,_ZN10rGeometry214cGeometryArray4vf20Ev
@@ -951,6 +962,9 @@ vaddr,name,mangled
 00201df8,cAIFSMCluster::~cAIFSMCluster,_ZN13cAIFSMClusterD0Ev
 00201e3c,cAIPacketList::vf10,_ZN13cAIPacketList4vf10EP14MtPropertyList
 00201f24,cAIPacketList::~cAIPacketList,_ZN13cAIPacketListD0Ev
+002054d8,cBVHCollision::FUN_002054d8,_ZN13cBVHCollision12FUN_002054d8ER11Unk001de250
+00205614,cBVHCollision::cBVHCollision,_ZN13cBVHCollisionC1Ev
+0020571c,cBVHCollision::operator new,_ZN13cBVHCollisionnwEjj
 00208aac,cParticleNode::MyDTI::~MyDTI,_ZN13cParticleNode5MyDTID1Ev
 00208ff8,cParticleNode::cParticleNode,_ZN13cParticleNodeC1Ej
 00209624,rCnsTinyChain::vf2C,_ZN13rCnsTinyChain4vf2CER8MtStream
@@ -1024,6 +1038,9 @@ vaddr,name,mangled
 002261dc,cGUIFontFilter::vf1C,_ZN14cGUIFontFilter4vf1CER4DrawRK13cGUITextState
 002261e4,cGUIFontFilter::vf28,_ZN14cGUIFontFilter4vf28ER4Draw
 002261e8,cGUIFontFilter::vf20,_ZN14cGUIFontFilter4vf20ER4Draw
+0022e738,cGridCollision::FUN_0022e738,_ZN14cGridCollision12FUN_0022e738ER11Unk001de250
+0022ebf4,cGridCollision::cGridCollision,_ZN14cGridCollisionC1Ev
+0022ed14,cGridCollision::operator new,_ZN14cGridCollisionnwEjj
 0022f5b8,cPrimTexHandle::MyDTI::~MyDTI,_ZN14cPrimTexHandle5MyDTID1Ev
 0022f5bc,cPrimTexHandle::cPrimTexHandle,_ZN14cPrimTexHandleC1Ev
 0022f5ec,cPrimTexHandle::~cPrimTexHandle,_ZN14cPrimTexHandleD0Ev
@@ -1348,6 +1365,9 @@ vaddr,name,mangled
 0031a58c,cAIUserProcessReference::vf10,_ZN23cAIUserProcessReference4vf10EP14MtPropertyList
 0031a670,cAIUserProcessReference::FUN_0031a670,_ZN23cAIUserProcessReference12FUN_0031a670Ev
 0031a730,cAIUserProcessReference::MyDTI::~MyDTI,_ZN23cAIUserProcessReference5MyDTID1Ev
+0031b96c,Unk0031b96c::FUN_0031b96c,_ZN11Unk0031b96c12FUN_0031b96cER11Unk001de250
+0031b9c0,Unk0031b96c::Unk0031b96c,_ZN11Unk0031b96cC1Ev
+0031b9cc,Unk0031b96c::~Unk0031b96c,_ZN11Unk0031b96cD1Ev
 0031f004,cGUIFontFilterTextureBlend::vf1C,_ZN26cGUIFontFilterTextureBlend4vf1CER4DrawRK13cGUITextState
 0031f174,cGUIFontFilterTextureBlend::getTexture,_ZN26cGUIFontFilterTextureBlend10getTextureEv
 0031f17c,cGUIFontFilterTextureBlend::setTexture,_ZN26cGUIFontFilterTextureBlend10setTextureEP9cResource
@@ -4674,6 +4694,9 @@ vaddr,name,mangled
 006b72f0,rCnsMatrix::MyDTI::newInstance,_ZNK10rCnsMatrix5MyDTI11newInstanceEv
 006b73d8,rCnsMatrix::getDTI,_ZNK10rCnsMatrix6getDTIEv
 006b73e4,rCnsMatrix::vf1C,_ZNK10rCnsMatrix4vf1CEv
+006b73f0,rCollision::MyDTI::newInstance,_ZNK10rCollision5MyDTI11newInstanceEv
+006b748c,rCollision::getDTI,_ZNK10rCollision6getDTIEv
+006b7498,rCollision::vf1C,_ZNK10rCollision4vf1CEv
 006b7544,rGeometry2::cGeometryArray::MyDTI::newInstance,_ZNK10rGeometry214cGeometryArray5MyDTI11newInstanceEv
 006b75c0,rGeometry2::cGeometryArray::getDTI,_ZNK10rGeometry214cGeometryArray6getDTIEv
 006b75dc,rGeometry2::MyDTI::newInstance,_ZNK10rGeometry25MyDTI11newInstanceEv

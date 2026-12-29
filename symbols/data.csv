@@ -27,6 +27,7 @@ vaddr,name,unit
 0074716c,__sti___14_cKillCount_cpp,src/demo/cKillCount
 00747600,__sti___14_cSkillPack_cpp,src/game/cSkillPack
 00747f3c,__sti___14_rCnsMatrix_cpp,src/engine/rCnsMatrix
+00747fa8,__sti___14_rCollision_cpp,src/engine/rCollision
 007481c4,__sti___14_rGeometry2_cpp,src/engine/rGeometry2
 00748368,__sti___14_rGrassWind_cpp,src/engine/rGrassWind
 007498e0,__sti___14_uCnsMatrix_cpp,src/engine/uCnsMatrix
@@ -287,6 +288,7 @@ vaddr,name,unit
 008587c8,_ZTV10cGUIVarInt,
 00858814,_ZTV10rAIFSMList,
 00858860,_ZTV10rCnsMatrix,
+008588ac,_ZTV10rCollision,
 008588f4,_ZTV10rGeometry2,
 00858aa8,_ZTV10sVibration,
 00858b40,_ZTV10uBaseModel,
@@ -438,6 +440,7 @@ vaddr,name,unit
 0085fe48,_ZTVN10nCollision9cGeometryE,
 0085fea8,_ZTVN10rAIFSMList4InfoE,
 0085fedc,_ZTVN10rCnsMatrix5MyDTIE,
+0085fef0,_ZTVN10rCollision5MyDTIE,
 0085ff04,_ZTVN10rGeometry214cGeometryArray5MyDTIE,
 0085ff18,_ZTVN10rGeometry214cGeometryArrayE,
 0085ff90,_ZTVN10rGeometry25MyDTIE,
@@ -1618,6 +1621,7 @@ vaddr,name,unit
 0090f134,_ZN8rArchive3DTIE,
 0090f1e8,_ZN11rCameraList3DTIE,
 0090f254,_ZN13rCnsTinyChain3DTIE,
+0090f278,_ZN10rCollision3DTIE,
 0090f29c,_ZN11rConstraint3DTIE,
 0090f4b8,_ZN14rLtSoundSource3DTIE,
 0090f4dc,_ZN19rLtSoundSourceADPCM3DTIE,
