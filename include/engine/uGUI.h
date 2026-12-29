@@ -11,12 +11,19 @@ class Draw;
 class cDraw;
 class cGUIInstance;
 
+struct Unk00475634;
+
 // A step of a flow, as a uGUI follows it; what slot 0x84 returns.
 struct Unk006f0994 {
     u32 unk0; // probably its number
     u32 unk4; // its type, which picks the slot that runs it
     u32 unk8;
-    void* unkC; // the next step, a number or a table, by the type
+    // What the step leads to, by its type.
+    union {
+        Unk006f0994* next; // type 0
+        u32 entry;         // type 2: the number of its entry in uGUI::unk114
+        Unk00475634* call; // type 5
+    };
 };
 
 // An action of a step: what slot 0x98 takes. Only its size is known from uGUI's own code.
@@ -156,9 +163,9 @@ class uGUI : public uCoord {
     }
 
     rGUI* mpResource;
-    cGUIInstance* unkF4; // probably the root of the layout's instances
-    void* unkF8;         // freed with vf78
-    MtArray unkFC;       // the property Variable
+    cGUIInstance* unkF4;  // probably the root of the layout's instances
+    cGUIInstance** unkF8; // the instances of the layout, made with vf74 and freed with vf78
+    MtArray unkFC;        // the property Variable
     u32 unk110;
     Unk00474320* unk114;
     cGUIObject::Unk64* unk118;

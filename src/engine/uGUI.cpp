@@ -27,7 +27,7 @@ void uGUI::vf9C(const Unk00474320* entry, bool first) {
 
 bool uGUI::vf8C(Unk006f0994*) {
     if (unk134) {
-        Unk00475634* call = static_cast<Unk00475634*>(unk138[unk134 - 1]->unkC);
+        Unk00475634* call = unk138[unk134 - 1]->call;
         unk134--;
         vf80(call->unk4, true);
     } else {
@@ -52,7 +52,7 @@ void uGUI::vf90(cGUIInstance* instance) {
 }
 
 bool uGUI::vf88(Unk006f0994* step) {
-    vf80(static_cast<Unk006f0994*>(step->unkC), true);
+    vf80(step->next, true);
     return true;
 }
 
@@ -113,7 +113,7 @@ void uGUI::vf80(Unk006f0994* step, bool tell) {
 }
 
 bool uGUI::vf94(Unk006f0994* step) {
-    Unk00474320* entry = &unk114[reinterpret_cast<u32>(step->unkC)];
+    Unk00474320* entry = &unk114[step->entry];
     Unk004751c8* state = entry->unk8;
     if (!(mFlag & 0x200)) {
         const Unk00476374* action = state->unk20;
@@ -137,7 +137,7 @@ bool uGUI::vf94(Unk006f0994* step) {
 }
 
 bool uGUI::vfAC(Unk006f0994* step) {
-    Unk00475634* call = static_cast<Unk00475634*>(step->unkC);
+    Unk00475634* call = step->call;
     if (unk134 >= 8) {
         vf80(call->unk4, true);
         return true;
