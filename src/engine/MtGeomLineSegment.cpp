@@ -179,22 +179,6 @@ bool MtGeomLineSegment::vf88(const MtTriangle& triangle, MtRayHit* hit) const {
 }
 #endif
 
-bool MtGeomLineSegment::vf8C(const MtSphere& sphere, MtRayHit* hit) const {
-    return false;
-}
-
-bool MtGeomLineSegment::vf90(const MtCapsule& capsule, MtRayHit* hit) const {
-    return false;
-}
-
-bool MtGeomLineSegment::vf94(const MtAABB& box, MtRayHit* hit) const {
-    return false;
-}
-
-bool MtGeomLineSegment::vf98(const MtOBB& box, MtRayHit* hit) const {
-    return false;
-}
-
 bool MtGeomLineSegment::vf9C(const MtSphere& sphere, const MtVector3& move, MtRayHit* hit) const {
     return Unk001a0bcc::FUN_0019b244(mLineSegment, sphere, 0, hit, 0);
 }
@@ -217,16 +201,6 @@ bool MtGeomLineSegment::vfB0(const MtPlaneXZ& plane, const MtVector3& move, MtRa
 
 bool MtGeomLineSegment::vfB4(const MtTriangle& triangle, const MtVector3& move, MtRayHit* hit) const {
     return Unk001a0bcc::FUN_001998b8(mLineSegment, triangle, 0, hit, 0);
-}
-
-bool MtGeomLineSegment::vfB8(const MtSphere& sphere, const MtVector3& move, const MtVector3& sphereMove, MtRayHit* hit,
-                             MtRayHit* sphereHit) const {
-    return false;
-}
-
-bool MtGeomLineSegment::vfBC(const MtCapsule& capsule, const MtVector3& move, const MtVector3& capsuleMove,
-                             MtRayHit* hit, MtRayHit* capsuleHit) const {
-    return false;
 }
 
 // The end of the segment furthest along dir.

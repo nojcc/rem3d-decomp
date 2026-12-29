@@ -39,10 +39,6 @@ class MtGeomLineSegment : public MtGeomConvex {
     virtual bool vf80(const MtPlane& plane, MtRayHit* hit) const;
     virtual bool vf84(const MtPlaneXZ& plane, MtRayHit* hit) const;
     virtual bool vf88(const MtTriangle& triangle, MtRayHit* hit) const;
-    virtual bool vf8C(const MtSphere& sphere, MtRayHit* hit) const;
-    virtual bool vf90(const MtCapsule& capsule, MtRayHit* hit) const;
-    virtual bool vf94(const MtAABB& box, MtRayHit* hit) const;
-    virtual bool vf98(const MtOBB& box, MtRayHit* hit) const;
     virtual bool vf9C(const MtSphere& sphere, const MtVector3& move, MtRayHit* hit) const;
     virtual bool vfA0(const MtCapsule& capsule, const MtVector3& move, MtRayHit* hit) const;
     virtual bool vfA4(const MtAABB& box, const MtVector3& move, MtRayHit* hit) const;
@@ -50,10 +46,6 @@ class MtGeomLineSegment : public MtGeomConvex {
     virtual bool vfAC(const MtPlane& plane, const MtVector3& move, MtRayHit* hit) const;
     virtual bool vfB0(const MtPlaneXZ& plane, const MtVector3& move, MtRayHit* hit) const;
     virtual bool vfB4(const MtTriangle& triangle, const MtVector3& move, MtRayHit* hit) const;
-    virtual bool vfB8(const MtSphere& sphere, const MtVector3& move, const MtVector3& sphereMove, MtRayHit* hit,
-                      MtRayHit* sphereHit) const;
-    virtual bool vfBC(const MtCapsule& capsule, const MtVector3& move, const MtVector3& capsuleMove, MtRayHit* hit,
-                      MtRayHit* capsuleHit) const;
     virtual MtSphere vfC8(const MtVector3& dir) const;
 
     MtLineSegment mLineSegment;

@@ -14,9 +14,6 @@ class MtGeomRay : public MtGeometry {
     }
     virtual ~MtGeomRay();
     virtual void vf10(MtPropertyList* list);
-    virtual void vf20(MtAABB* out) const;
-    virtual void vf24(MtSphere* out) const;
-    virtual void vf2C(const MtGeometry& other, const MtMatrix& matrix);
     virtual void vf30(const MtGeometry& other);
     // See MtGeometry for the tests; the functions of some are only declared.
     virtual bool vf34(const MtVector3& point) const;
