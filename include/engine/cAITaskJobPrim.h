@@ -9,7 +9,7 @@ class cAITaskJobPrim : public cAIObject {
 
     virtual ~cAITaskJobPrim();
 
-    cAITaskJobPrim(MtObject* owner, void (MtObject::*function)()) {
+    explicit cAITaskJobPrim(MtObject* owner = 0, void (MtObject::*function)() = 0) {
         unk04 = 0;
         unk08 = 0;
         mpOwner = owner;

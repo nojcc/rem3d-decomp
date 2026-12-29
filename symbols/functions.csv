@@ -917,6 +917,8 @@ vaddr,name,mangled
 00223444,MtPropertyList::~MtPropertyList,_ZN14MtPropertyListD1Ev
 002234b8,MtPropertyList::FUN_002234b8,_ZN14MtPropertyList12FUN_002234b8ERK10MtProperty
 00223510,cAIPacketQueue::~cAIPacketQueue,_ZN14cAIPacketQueueD0Ev
+00225e24,cAITaskJobPrim::MyDTI::~MyDTI,_ZN14cAITaskJobPrim5MyDTID1Ev
+00225e28,cAITaskJobPrim::~cAITaskJobPrim,_ZN14cAITaskJobPrimD0Ev
 00225e54,cAITaskJobPrim::operator new,_ZN14cAITaskJobPrimnwEjj
 00225e8c,cAIUserProcess::vf10,_ZN14cAIUserProcess4vf10EP14MtPropertyList
 00225f40,cAIUserProcess::FUN_00225f40,_ZN14cAIUserProcess12FUN_00225f40EP8MtObjectS1_PN6cAIFSM4CoreE
@@ -1152,6 +1154,8 @@ vaddr,name,mangled
 00271e10,MtVirtualAllocator::memAlloc,_ZN18MtVirtualAllocator8memAllocEjjj
 00271e1c,MtVirtualAllocator::~MtVirtualAllocator,_ZN18MtVirtualAllocatorD0Ev
 00273e18,cAITaskJobPrimList::FUN_00273e18,_ZN18cAITaskJobPrimList12FUN_00273e18EP14cAITaskJobPrim
+00273e50,cAITaskJobPrimList::MyDTI::~MyDTI,_ZN18cAITaskJobPrimList5MyDTID1Ev
+00273e54,cAITaskJobPrimList::~cAITaskJobPrimList,_ZN18cAITaskJobPrimListD0Ev
 0028b260,cParticleGenerator::FUN_0028b260,_ZN18cParticleGenerator12FUN_0028b260EPNS_11Unk0029262cEPKNS_11Unk0028b260Ej
 0029262c,cParticleGenerator::FUN_0029262c,_ZN18cParticleGenerator12FUN_0029262cEPNS_11Unk0029262cEPKNS_11Unk0028b260E
 002b4990,cParticleGenerator::FUN_002b4990,_ZN18cParticleGenerator12FUN_002b4990EPNS_11Unk0029262cEPKNS_11Unk0028b260Ej
@@ -1648,6 +1652,7 @@ vaddr,name,mangled
 004667e8,nAI::TaskPerformanceInfo::MyDTI::~MyDTI,_ZN3nAI19TaskPerformanceInfo5MyDTID1Ev
 0046680c,nAI::TaskPerformanceInfo::getName,_ZN3nAI19TaskPerformanceInfo7getNameEv
 00466818,nAI::TaskPerformanceInfo::setName,_ZN3nAI19TaskPerformanceInfo7setNameEPKc
+00466828,nAI::TaskPerformanceInfo::TaskPerformanceInfo,_ZN3nAI19TaskPerformanceInfoC1Ev
 00466864,nAI::TaskPerformanceInfo::~TaskPerformanceInfo,_ZN3nAI19TaskPerformanceInfoD0Ev
 004668dc,nAI::TaskPerformanceInfo::~TaskPerformanceInfo,_ZN3nAI19TaskPerformanceInfoD1Ev
 0046693c,nAI::TaskPerformanceInfo::operator delete[],_ZN3nAI19TaskPerformanceInfodaEPv
@@ -1666,6 +1671,13 @@ vaddr,name,mangled
 00467420,rAI::vf2C,_ZN3rAI4vf2CER8MtStream
 00467488,rAI::MyDTI::~MyDTI,_ZN3rAI5MyDTID1Ev
 0046748c,rAI::~rAI,_ZN3rAID0Ev
+00467a3c,sAI::vf10,_ZN3sAI4vf10EP14MtPropertyList
+004682c8,sAI::vf1C,_ZN3sAI4vf1CEv
+00468380,sAI::MyDTI::~MyDTI,_ZN3sAI5MyDTID1Ev
+00468384,sAI::vf18,_ZN3sAI4vf18Ev
+00468434,sAI::sAI,_ZN3sAIC1Ev
+0046852c,sAI::~sAI,_ZN3sAID0Ev
+00468614,sAI::operator new,_ZN3sAInwEjj
 00469b00,cGUIObject::Unk64::FUN_00469b00,_ZN10cGUIObject5Unk6412FUN_00469b00Ebff
 0046aac0,Draw::FUN_0046aac0,_ZN4Draw12FUN_0046aac0Ev
 0046acc4,Draw::FUN_0046acc4,_ZN4Draw12FUN_0046acc4Ev
@@ -3578,8 +3590,11 @@ vaddr,name,mangled
 0064b19c,uMovie::uMovie,_ZN6uMovieC1Ev
 0064b1e8,uMovie::~uMovie,_ZN6uMovieD0Ev
 0064d7a4,MtArray::FUN_0064d7a4,_ZN7MtArray12FUN_0064d7a4EP8MtObject
+0064e3cc,cAITask::vf18,_ZN7cAITask4vf18EP18cAITaskJobPrimList
 0064e3d4,cAITask::vf10,_ZN7cAITask4vf10EP14MtPropertyList
+0064e8b8,cAITask::MyDTI::~MyDTI,_ZN7cAITask5MyDTID1Ev
 0064ec90,cAITask::cAITask,_ZN7cAITaskC2Ev
+0064ed24,cAITask::~cAITask,_ZN7cAITaskD0Ev
 0064edc4,cAITask::~cAITask,_ZN7cAITaskD2Ev
 0064eee0,cSystem::vf10,_ZN7cSystem4vf10EP14MtPropertyList
 0064eee4,cSystem::FUN_0064eee4,_ZN7cSystem12FUN_0064eee4Ev
@@ -4357,6 +4372,8 @@ vaddr,name,mangled
 006c353c,MtPropertyList::FUN_006c353c,_ZNK14MtPropertyList12FUN_006c353cEv
 006c3568,cAIPacketQueue::MyDTI::newInstance,_ZNK14cAIPacketQueue5MyDTI11newInstanceEv
 006c35c0,cAIPacketQueue::getDTI,_ZNK14cAIPacketQueue6getDTIEv
+006c3680,cAITaskJobPrim::MyDTI::newInstance,_ZNK14cAITaskJobPrim5MyDTI11newInstanceEv
+006c36f0,cAITaskJobPrim::getDTI,_ZNK14cAITaskJobPrim6getDTIEv
 006c36fc,cAIUserProcess::MyDTI::newInstance,_ZNK14cAIUserProcess5MyDTI11newInstanceEv
 006c375c,cAIUserProcess::getDTI,_ZNK14cAIUserProcess6getDTIEv
 006c3768,cGUIFontFilter::vf2C,_ZNK14cGUIFontFilter4vf2CEv
@@ -4487,6 +4504,8 @@ vaddr,name,mangled
 006cd290,MtDefaultAllocator::getDTI,_ZNK18MtDefaultAllocator6getDTIEv
 006cd9e8,MtVirtualAllocator::MyDTI::newInstance,_ZNK18MtVirtualAllocator5MyDTI11newInstanceEv
 006cda70,MtVirtualAllocator::getDTI,_ZNK18MtVirtualAllocator6getDTIEv
+006cdc9c,cAITaskJobPrimList::MyDTI::newInstance,_ZNK18cAITaskJobPrimList5MyDTI11newInstanceEv
+006cdcf0,cAITaskJobPrimList::getDTI,_ZNK18cAITaskJobPrimList6getDTIEv
 006ce1e8,cPrimBufferManager::MyDTI::newInstance,_ZNK18cPrimBufferManager5MyDTI11newInstanceEv
 006ce228,cPrimBufferManager::getDTI,_ZNK18cPrimBufferManager6getDTIEv
 006ceaa4,cGUIInstAnimControl::FUN_006cb3cc,_ZNK19cGUIInstAnimControl12FUN_006cb3ccEv
@@ -4687,6 +4706,8 @@ vaddr,name,mangled
 006ef9ac,rAI::MyDTI::newInstance,_ZNK3rAI5MyDTI11newInstanceEv
 006efa08,rAI::getDTI,_ZNK3rAI6getDTIEv
 006efa14,rAI::getExt,_ZNK3rAI6getExtEv
+006efa20,sAI::MyDTI::newInstance,_ZNK3sAI5MyDTI11newInstanceEv
+006efa60,sAI::getDTI,_ZNK3sAI6getDTIEv
 006eff00,nHID::CameraParam::MyDTI::newInstance,_ZNK4nHID11CameraParam5MyDTI11newInstanceEv
 006eff68,nHID::CameraParam::getDTI,_ZNK4nHID11CameraParam6getDTIEv
 006effe8,nHID::StereoCameraParam::MyDTI::newInstance,_ZNK4nHID17StereoCameraParam5MyDTI11newInstanceEv
@@ -5283,6 +5304,8 @@ vaddr,name,mangled
 0071a084,uMovie::Player::Decoder::MyDTI::newInstance,_ZNK6uMovie6Player7Decoder5MyDTI11newInstanceEv
 0071a0c4,uMovie::Player::Decoder::getDTI,_ZNK6uMovie6Player7Decoder6getDTIEv
 0071a0d0,uMovie::getDTI,_ZNK6uMovie6getDTIEv
+0071a1f0,cAITask::MyDTI::newInstance,_ZNK7cAITask5MyDTI11newInstanceEv
+0071a2b4,cAITask::getDTI,_ZNK7cAITask6getDTIEv
 0071a2c0,cSystem::MyDTI::newInstance,_ZNK7cSystem5MyDTI11newInstanceEv
 0071a2c8,cSystem::getDTI,_ZNK7cSystem6getDTIEv
 0071a878,sEffect::getForceDir,_ZNK7sEffect11getForceDirEv

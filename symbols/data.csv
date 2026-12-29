@@ -2,6 +2,7 @@ vaddr,name,unit
 00100000,__dso_handle,
 0072f220,__sti___7_nAI_cpp,src/engine/nAI
 0072f414,__sti___7_rAI_cpp,src/engine/rAI
+0072f548,__sti___7_sAI_cpp,src/engine/sAI
 007301a0,__sti___8_uGUI_cpp,src/engine/uGUI
 00733ef4,__sti___9_cArea_cpp,src/engine/cArea
 00734114,__sti___9_cPrim_cpp,src/engine/cPrim
@@ -12,6 +13,7 @@ vaddr,name,unit
 007352d0,__sti___9_sUnit_cpp,src/engine/sUnit
 00737afc,__sti___10_rCnsIK_cpp,src/engine/rCnsIK
 007385c8,__sti___10_uCoord_cpp,src/engine/uCoord
+0073af68,__sti___11_cAITask_cpp,src/engine/cAITask
 0073b15c,__sti___11_cSystem_cpp,src/engine/cSystem
 0073b9bc,__sti___11_sRecord_cpp,src/game/sRecord
 0073bb78,__sti___11_sRecord_cpp,src/demo/sRecord
@@ -163,6 +165,7 @@ vaddr,name,unit
 00839c10,.constdata,src/engine/rAIFSM
 00839ef0,.constdata,src/engine/rConstraint
 0083a0cc,.constdata,src/engine/rLtSoundSource
+0083a1a8,.constdata,src/engine/sAI
 0083ae00,DAT_0083ae00,
 0083ae20,DAT_0083ae20,
 0083b4dc,.constdata,src/engine/sLtPrimitive
@@ -194,6 +197,7 @@ vaddr,name,unit
 0083f468,.constdata,src/engine/MtGeomTriangle
 0083f714,.constdata,src/engine/MtNetObject
 0083f748,.constdata,src/engine/cAIPacket
+0083f8dc,.constdata,src/engine/cAITask
 0083fa38,.constdata,src/engine/cGUIFontFilter
 0083fc40,.constdata,src/engine/cPrimTexHandleManager
 0083fc50,.constdata,src/engine/cWind
@@ -340,6 +344,7 @@ vaddr,name,unit
 0085c65c,_ZTV17cGUIInstAnimation,
 0085c8dc,_ZTV18MtDefaultAllocator,
 0085ca00,_ZTV18MtVirtualAllocator,
+0085cb08,_ZTV18cAITaskJobPrimList,
 0085cbf4,_ZTV18cPrimBufferManager,
 0085ce38,_ZTV19cGUIInstAnimControl,
 0085cec8,_ZTV19rLtSoundSourceADPCM,
@@ -357,6 +362,7 @@ vaddr,name,unit
 0085dac8,_ZTV26cGUIFontFilterTextureBlend,
 0085db90,_ZTV30cGUIFontFilterGradationOverlay,
 0085dc10,_ZTV3rAI,
+0085dc58,_ZTV3sAI,
 0085dd9c,_ZTV4sPad,
 0085ddcc,_ZTV4uFog,
 0085de18,_ZTV4uGUI,
@@ -377,6 +383,7 @@ vaddr,name,unit
 0085e6b8,_ZTV6uCoord,
 0085e7e0,_ZTV6uMovie,
 0085e870,_ZTV7MtArray,
+0085e8c8,_ZTV7cAITask,
 0085e8ec,_ZTV7cSystem,
 0085ea78,_ZTV7sEffect,
 0085eae4,_ZTV7uCamera,
@@ -456,6 +463,7 @@ vaddr,name,unit
 00861384,_ZTVN13uGUISubtitles5MyDTIE,
 00861398,_ZTVN13uGUISubtitles9Subtitles5MyDTIE,
 008613ac,_ZTVN13uGUISubtitles9SubtitlesE,
+008614cc,_ZTVN14cAITaskJobPrim5MyDTIE,
 00861558,_ZTVN14cPrimTexHandle5MyDTIE,
 00861704,_ZTVN14rLtSoundSource5MyDTIE,
 00861718,_ZTVN14rLtSoundSource11Unk00861720E,
@@ -475,6 +483,7 @@ vaddr,name,unit
 00862568,_ZTVN16rAIWayPointGraph4LinkE,
 00862880,_ZTVN18MtDefaultAllocator5MyDTIE,
 008628bc,_ZTVN18MtVirtualAllocator5MyDTIE,
+00862954,_ZTVN18cAITaskJobPrimList5MyDTIE,
 008629a4,_ZTVN18cPrimBufferManager5MyDTIE,
 00862b64,_ZTVN19rLtSoundSourceADPCM5MyDTIE,
 00862b78,_ZTVN19uColorCorrectFilter5MyDTIE,
@@ -609,6 +618,7 @@ vaddr,name,unit
 00878a70,_ZTVN3rAI19TaskPerformanceInfo5MyDTIE,
 00878a84,_ZTVN3rAI19TaskPerformanceInfoE,
 00878aa4,_ZTVN3rAI5MyDTIE,
+00878ab8,_ZTVN3sAI5MyDTIE,
 00878ca0,_ZTVN4nHID11CameraParamE,
 00878d08,_ZTVN4nHID17StereoCameraParamE,
 00878dd8,_ZTVN4nYuv11EncodeParamE,
@@ -936,6 +946,7 @@ vaddr,name,unit
 0089b06c,_ZTV11Unk0089b074,
 0089b10c,_ZTVN6uMovie6Player7DecoderE,
 0089b12c,_ZTVN6uMovie6PlayerE,
+0089b188,_ZTVN7cAITask5MyDTIE,
 0089b19c,_ZTVN7cSystem5MyDTIE,
 0089b354,_ZTVN7uFilter5MyDTIE,
 0089b390,_ZTVN8MtObject5MyDTIE,
@@ -1012,6 +1023,7 @@ vaddr,name,unit
 008be744,DAT_008be744,
 008be748,_ZN11Unk008be74810mpInstanceE,
 008be760,DAT_008be760,
+008be79c,_ZN3sAI10mpInstanceE,
 008be7a0,_ZN4sApp10mpInstanceE,
 008be7a4,_ZN5sArea10mpInstanceE,
 008be7a8,DAT_008be7a8,
@@ -1368,6 +1380,7 @@ vaddr,name,unit
 0090f548,_ZN6rModel3DTIE,
 0090f5d8,_ZN10rScheduler3DTIE,
 0090f668,_ZN8rTexture3DTIE,
+0090f6f8,_ZN3sAI3DTIE,
 0090f764,_ZN5sArea3DTIE,
 0090f788,_ZN5sArea8AreaInfo3DTIE,
 0090f888,DAT_0090f888,
@@ -1457,6 +1470,10 @@ vaddr,name,unit
 009169d8,_ZN11cAITreeBase3DTIE,
 009169fc,_ZN11cAITreeBase4Node3DTIE,
 00916a20,_ZN11cAIQuadTree3DTIE,
+00916b1c,_ZN10cAIService3DTIE,
+00916cf0,_ZN14cAITaskJobPrim3DTIE,
+00916d14,_ZN18cAITaskJobPrimList3DTIE,
+00916d38,_ZN7cAITask3DTIE,
 00916da4,_ZN11cBlendState3DTIE,
 00916e58,_ZN14cGUIFontFilter3DTIE,
 00916e7c,_ZN20cGUIFontFilterShadow3DTIE,
