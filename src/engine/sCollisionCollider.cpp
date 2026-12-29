@@ -5,8 +5,8 @@
 // The original copies the three null functions with other registers.
 #ifdef NON_MATCHING
 MT_NEW_INSTANCE(sCollision::ActiveNodeInfo)
-MT_NEW_INSTANCE(sCollision::ColliderActiveNodeInfo)
 #endif
+MT_NEW_INSTANCE(sCollision::ColliderActiveNodeInfo)
 MT_NEW_INSTANCE(sCollision::ColliderPassiveNodeInfo)
 MT_NEW_INSTANCE(sCollision::NodeList)
 MT_NEW_INSTANCE(sCollision::Collider::cNodeListArray)
