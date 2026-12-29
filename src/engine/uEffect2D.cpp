@@ -639,7 +639,7 @@ s32 uEffect2D::FUN_00720874(cDraw* context) const {
     const rEffect2D::Header* data = mpEffect2D->mpData;
     f32 rate = mAlphaRate;
     if (data->flags & 0x10000) {
-        const MtVector4& camera = static_cast<const MtMatrix*>(context->FUN_0048f538())->v[3];
+        const MtVector4& camera = context->FUN_0048f538()->v[3];
         f32 dist = (MtVector3(camera.x, camera.y, camera.z) - mPos).length();
         if (data->unk30 >= dist || !(data->unk3C > dist)) {
             rate = 0.0f;

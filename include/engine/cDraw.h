@@ -1,6 +1,7 @@
 #ifndef ENGINE_C_DRAW_H
 #define ENGINE_C_DRAW_H
 
+#include "engine/MtMatrix.h"
 #include "engine/MtObject.h"
 #include "engine/MtVector.h"
 #include "engine/nDrawResource.h"
@@ -70,8 +71,8 @@ class cDraw : public MtObject {
     enum {
         STATE_06A = 0x6a,
         STATE_06B = 0x6b,
-        STATE_VECTORS = 0x6c,        // the address of a block, with flags in the low four bits
-        STATE_MATRICES = 0x6d,       // the address of another
+        STATE_VECTORS = 0x6c,        // the address of a Vectors block, with flags in the low four bits
+        STATE_MATRICES = 0x6d,       // the same of a Matrices block
         STATE_SHADOW_SAMPLER = 0xfb, // probably the sampler of the shadow map
         STATE_0FC = 0xfc,
         STATE_13F = 0x13f,       // memory for constants, taken as allocConstants takes it
@@ -117,14 +118,31 @@ class cDraw : public MtObject {
         u32 unk108[STATE_NUM];
     };
 
-    // What the table holds pointers to.
+    // What the blocks of the frame's memory that two states point to hold, as far as it is read; the names are ours.
+    struct Vectors {
+        MtVector3 unk00; // probably where the view is; FUN_0048f528 reads a number in its padding
+        MtVector3 unk10; // probably the direction the view looks in
+    };
+    struct Matrices {
+        MtMatrix unk00; // probably the view matrix
+        MtMatrix unk40; // probably the camera's own matrix: the last row is where it is
+        MtMatrix unk80; // probably the projection matrix
+    };
+
+    // The blocks, and what else the table holds pointers to.
+    Vectors* getVectors() const {
+        return reinterpret_cast<Vectors*>(mState.unk108[STATE_VECTORS] & ~15);
+    }
+    Matrices* getMatrices() const {
+        return reinterpret_cast<Matrices*>(mState.unk108[STATE_MATRICES] & ~15);
+    }
     void setShadowSampler(nDraw::SamplerState* sampler) {
         mState.unk108[STATE_SHADOW_SAMPLER] = reinterpret_cast<u32>(sampler);
     }
 
     // Non-const, as the order of their names in the image asks.
-    const void* FUN_00489920();
-    const void* FUN_00489930();
+    const MtMatrix* FUN_00489920();
+    const MtMatrix* FUN_00489930();
     void FUN_0048993c();                    // takes a new piece of the frame's memory
     void FUN_0048d374(u32 blend);           // probably sets the blend state
     const MtVector3& FUN_0048dd54();        // probably the direction the view looks in
@@ -134,7 +152,7 @@ class cDraw : public MtObject {
     void FUN_0048f51c();                    // keeps the number of commands
     void* FUN_0048fb9c(s32 num, u32 size);  // probably gives memory for a number of items
     f32 FUN_0048f528();
-    const void* FUN_0048f538();
+    const MtMatrix* FUN_0048f538();
     void FUN_0048fdf4(); // probably finishes what is pending
 
     void setTexture(TextureHandle* texture) {

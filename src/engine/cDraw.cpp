@@ -5,12 +5,12 @@
 
 extern const char DAT_00840084[]; // probably what a state without its own uses, like DAT_00840058
 
-const void* cDraw::FUN_00489920() {
-    return reinterpret_cast<const char*>(mState.unk108[STATE_MATRICES] & ~15) + 0x80;
+const MtMatrix* cDraw::FUN_00489920() {
+    return &getMatrices()->unk80;
 }
 
-const void* cDraw::FUN_00489930() {
-    return reinterpret_cast<const void*>(mState.unk108[STATE_MATRICES] & ~15);
+const MtMatrix* cDraw::FUN_00489930() {
+    return &getMatrices()->unk00;
 }
 
 void cDraw::FUN_0048993c() {
@@ -21,11 +21,11 @@ void cDraw::FUN_0048993c() {
 }
 
 const MtVector3& cDraw::FUN_0048dd54() {
-    return *reinterpret_cast<const MtVector3*>((mState.unk108[STATE_VECTORS] & ~15) + 16);
+    return getVectors()->unk10;
 }
 
 const MtVector3& cDraw::FUN_0048dd64() {
-    return *reinterpret_cast<const MtVector3*>(mState.unk108[STATE_VECTORS] & ~15);
+    return getVectors()->unk00;
 }
 
 void cDraw::FUN_0048df98(u32 hash, u32 value) {
@@ -64,11 +64,11 @@ void cDraw::FUN_0048f51c() {
 }
 
 f32 cDraw::FUN_0048f528() {
-    return reinterpret_cast<const f32*>(mState.unk108[STATE_VECTORS] & ~15)[3];
+    return getVectors()->unk00[3];
 }
 
-const void* cDraw::FUN_0048f538() {
-    return reinterpret_cast<const char*>(mState.unk108[STATE_MATRICES] & ~15) + 0x40;
+const MtMatrix* cDraw::FUN_0048f538() {
+    return &getMatrices()->unk40;
 }
 
 void cDraw::FUN_0048fdf4() {
