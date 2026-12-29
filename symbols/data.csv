@@ -191,6 +191,7 @@ vaddr,name,unit
 0083d660,.constdata,src/engine/uGUI
 0083d9e4,.constdata,src/engine/uGsParticle
 0083dfa4,.constdata,src/engine/uShadow
+0083e0c8,.constdata,src/engine/uModelProperty
 0083e1bc,.constdata,src/engine/uActorModel
 0083e214,.constdata,src/engine/uModel
 0083e2d4,DAT_0083e2d4,

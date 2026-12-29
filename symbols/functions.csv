@@ -1007,6 +1007,7 @@ vaddr,name,mangled
 00222cb0,MtMemoryStream::~MtMemoryStream,_ZN14MtMemoryStreamD1Ev
 00222d34,nNetwork::FUN_00222d34,_ZN8nNetwork12FUN_00222d34Et
 00222d68,nNetwork::FUN_00222d68,_ZN8nNetwork12FUN_00222d68Et
+002231ec,MtPropertyList::FUN_002231ec,_ZN14MtPropertyList12FUN_002231ecERKS_P10MtProperty
 002233f0,MtPropertyList::MtPropertyList,_ZN14MtPropertyListC1Ev
 00223444,MtPropertyList::~MtPropertyList,_ZN14MtPropertyListD1Ev
 002234b8,MtPropertyList::FUN_002234b8,_ZN14MtPropertyList12FUN_002234b8ERK10MtProperty
@@ -3970,7 +3971,7 @@ vaddr,name,mangled
 0063aff8,uModel::Constraint::vf1C,_ZN6uModel10Constraint4vf1CEv
 0063b004,uModel::FUN_0063b004,_ZN6uModel12FUN_0063b004Ev
 0063b1fc,uModel::FUN_0063b1fc,_ZN6uModel12FUN_0063b1fcEj
-0063b2f4,uModel::FUN_0063b2f4,_ZN6uModel12FUN_0063b2f4EPNS_5JointEj
+0063b2f4,uModel::FUN_0063b2f4,_ZN6uModel12FUN_0063b2f4Ej
 0063b2f8,uModel::vf68,_ZN6uModel4vf68Ejjjfff
 0063c708,uModel::FUN_0063c708,_ZN6uModel12FUN_0063c708EPNS_5JointEj
 0063ceb4,uModel::FUN_0063ceb4,_ZN6uModel12FUN_0063ceb4EP11rMotionListj
@@ -3980,7 +3981,7 @@ vaddr,name,mangled
 0063e2b4,uModel::vf58,_ZN6uModel4vf58EP5cDraw
 0063eca4,uModel::vf54,_ZN6uModel4vf54Ev
 0063f6cc,uModel::FUN_0063f6cc,_ZN6uModel12FUN_0063f6ccEv
-0063f6d4,uModel::FUN_0063f6d4,_ZN6uModel12FUN_0063f6d4EP11rMotionListj
+0063f6d4,uModel::FUN_0063f6d4,_ZN6uModel12FUN_0063f6d4Ej
 0063febc,uModel::FUN_0063febc,_ZN6uModel12FUN_0063febcEv
 0063ff84,uModel::FUN_0063ff84,_ZN6uModel12FUN_0063ff84Ej
 0063ff90,uModel::vf44,_ZN6uModel4vf44Ev
@@ -4016,6 +4017,7 @@ vaddr,name,mangled
 00644474,uModel::Motion::~Motion,_ZN6uModel6MotionD1Ev
 006444ac,uModel::getName,_ZN6uModel7getNameEv
 006444f0,uModel::FUN_006444f0,_ZN6uModel12FUN_006444f0EPNS_5JointE
+006447ac,uModel::FUN_006447ac,_ZN6uModel12FUN_006447acEPNS_5JointEj
 006447b0,uModel::vf5C,_ZN6uModel4vf5CEP5cDrawP6rModelPPN5nDraw8ResourceERK9MtVector3jj
 00644efc,uModel::vf64,_ZN6uModel4vf64Ejjfff
 00644f14,uModel::uModel,_ZN6uModelC2Ev
@@ -5007,6 +5009,7 @@ vaddr,name,mangled
 006c3324,MtGeomTriangle::MyDTI::newInstance,_ZNK14MtGeomTriangle5MyDTI11newInstanceEv
 006c33a0,MtGeomTriangle::getDTI,_ZNK14MtGeomTriangle6getDTIEv
 006c3440,MtMemoryStream::getDTI,_ZNK14MtMemoryStream6getDTIEv
+006c344c,MtPropertyList::FUN_006c344c,_ZNK14MtPropertyList12FUN_006c344cEjPKc
 006c34a8,MtPropertyList::FUN_006c34a8,_ZNK14MtPropertyList12FUN_006c34a8EPKc
 006c353c,MtPropertyList::FUN_006c353c,_ZNK14MtPropertyList12FUN_006c353cEv
 006c3568,cAIPacketQueue::MyDTI::newInstance,_ZNK14cAIPacketQueue5MyDTI11newInstanceEv

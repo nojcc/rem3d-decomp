@@ -212,7 +212,7 @@ void uModel::FUN_0063b1fc(u32 num) {
     }
 }
 
-void uModel::FUN_0063b2f4(Joint* joint, u32 no) {
+void uModel::FUN_0063b2f4(u32 num) {
 }
 
 // NON_MATCHING: the original calls FUN_0063febc, which is inlined here.
@@ -247,7 +247,7 @@ u32 uModel::FUN_0063f6cc() {
     return sizeof(mpMotionList) / sizeof(mpMotionList[0]);
 }
 
-void uModel::FUN_0063f6d4(rMotionList* list, u32 bank) {
+void uModel::FUN_0063f6d4(u32 num) {
 }
 
 void uModel::FUN_0063febc() {
@@ -461,6 +461,9 @@ uModel::~uModel() {
     DTI.FUN_008048e0()->memFree(unkC40);
 }
 #endif
+
+void uModel::FUN_006447ac(Joint* joint, u32 no) {
+}
 
 const MtMatrix& uModel::vf4C(s32 no) const {
     if (no < 0) {

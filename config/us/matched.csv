@@ -3067,9 +3067,10 @@ address,name,unit
 0063aff0,_ZN6uModel10Constraint4vf20Ej,src/engine/uActorModel
 0063aff8,_ZN6uModel10Constraint4vf1CEv,src/engine/uActorModel
 0063b1fc,_ZN6uModel12FUN_0063b1fcEj,src/engine/uModel
-0063b2f4,_ZN6uModel12FUN_0063b2f4EPNS_5JointEj,src/engine/uModel
+0063b2f4,_ZN6uModel12FUN_0063b2f4Ej,src/engine/uModel
+0063d910,_ZN6uModel4vf10EP14MtPropertyList,src/engine/uModelProperty
 0063f6cc,_ZN6uModel12FUN_0063f6ccEv,src/engine/uModel
-0063f6d4,_ZN6uModel12FUN_0063f6d4EP11rMotionListj,src/engine/uModel
+0063f6d4,_ZN6uModel12FUN_0063f6d4Ej,src/engine/uModel
 0063febc,_ZN6uModel12FUN_0063febcEv,src/engine/uModel
 0063ff84,_ZN6uModel12FUN_0063ff84Ej,src/engine/uModel
 0063ff90,_ZN6uModel4vf44Ev,src/engine/uModel
@@ -3100,6 +3101,7 @@ address,name,unit
 00644428,_ZN6uModel6MotionD0Ev,src/engine/uModel
 00644474,_ZN6uModel6MotionD1Ev,src/engine/uModel
 006444ac,_ZN6uModel7getNameEv,src/engine/uModel
+006447ac,_ZN6uModel12FUN_006447acEPNS_5JointEj,src/engine/uModel
 00644efc,_ZN6uModel4vf64Ejjfff,src/engine/uModel
 00644f14,_ZN6uModelC1Ev,src/engine/uModel
 0064523c,_ZN6uMovie4vf10EP14MtPropertyList,src/engine/uMovie
@@ -4959,7 +4961,10 @@ address,name,unit
 00719998,_ZNK6uCoord4vf4CEi,src/engine/uCoord
 007199a0,_ZNK6uCoord5MyDTI11newInstanceEv,src/engine/uCoord
 00719ba0,_ZNK6uModel10Constraint5MyDTI11newInstanceEv,src/engine/uModel
+00719ba8,_ZNK6uModel12FUN_00719ba8Ev,src/engine/uModelProperty
+00719bb0,_ZNK6uModel12FUN_00719bb0Ev,src/engine/uModelProperty
 00719c68,_ZNK6uModel4vf4CEi,src/engine/uModel
+00719ca4,_ZNK6uModel12FUN_00719ca4Ev,src/engine/uModelProperty
 00719cac,_ZNK6uModel5Joint11getChildNumEv,src/engine/uModel
 00719d9c,_ZNK6uModel5Joint12FUN_00719d9cEv,src/engine/uModel
 00719dac,_ZNK6uModel5Joint11getSymmetryEv,src/engine/uModel

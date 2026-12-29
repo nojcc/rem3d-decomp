@@ -364,6 +364,10 @@ class MtPropertyList : public MtObject {
 
     MtProperty* FUN_00222d9c();                       // takes a property from the pool
     MtProperty* FUN_006c34a8(const char* name) const; // finds one by name
+    // Finds the newest entry of that type and name.
+    MtProperty* FUN_006c344c(u32 type, const char* name) const;
+    // Puts copies of the entries of other, in their order, before the entry given; at the end without one.
+    void FUN_002231ec(const MtPropertyList& other, MtProperty* before);
     // Puts a copy of prop before the entry given, and takes an entry out.
     void FUN_00223160(const MtProperty& prop, MtProperty* before);
     void FUN_002232e4(MtProperty* prop);
