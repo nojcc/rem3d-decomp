@@ -1,13 +1,120 @@
 #ifndef ENGINE_S_COLLISION_H
 #define ENGINE_S_COLLISION_H
 
+#include "engine/MtArrayCustom.h"
+#include "engine/MtGeomCapsule.h"
+#include "engine/MtGeomLineSegment.h"
+#include "engine/MtGeomOBB.h"
+#include "engine/MtGeomSphere.h"
+#include "engine/MtGeomTriangle.h"
 #include "engine/MtMatrix.h"
+#include "engine/MtSingleton.h"
 #include "engine/MtVector.h"
+#include "engine/Unk00267658.h"
+#include "engine/cDynamicBVHCollision.h"
 #include "engine/cSystem.h"
 
-// Collision between the objects of the game. Only the classes that others keep are declared.
+extern const u32 DAT_0083f974;
+extern const u32 DAT_0083fc30;
+extern const u32 DAT_00840c18;
+
+// Collision between the objects of the game. The translated names of members are those of the property labels.
 class sCollision : public cSystem {
     MT_CLASS(sCollision)
+    MT_SINGLETON(sCollision)
+
+    // The parts of the attribute word that vf2C tests. The names are ours.
+    enum { ATTRIBUTE_BITS = 0x3fffffff, ATTRIBUTE_INVERT = 0x40000000 };
+
+    // An array of the things the system tests.
+    class cColArray : public MtCollisionUtil::MtArrayCustom {
+        MT_CLASS(cColArray)
+    };
+
+    // The registered static and moving meshes, with a tree of boxes over them for each thread.
+    class cSbcArrayBP : public cColArray {
+        MT_CLASS(cSbcArrayBP)
+
+        u32 unk1C;
+        cDynamicBVHCollision mDBVTStopSbc[32];
+        cDynamicBVHCollision unkA20[32];
+        cDynamicBVHCollision unk1420[32];
+        cDynamicBVHCollision mDBVTStopSbcParts[32];
+        cDynamicBVHCollision mDBVTMoveSbcParts[32];
+    };
+
+    // A registered mesh.
+    class Sbc : public MtObject {
+        MT_CLASS(Sbc)
+
+        // A part of a mesh that moves by itself. Layout from the factory.
+        class Parts : public MtObject {
+            MT_CLASS(Parts)
+
+            u32 unk04;
+            u32 unk08;
+            bool unk0C; // probably whether the part takes part in tests
+            char unk0D[0x33];
+        };
+
+        // The part at index, else null. The name is ours.
+        Parts* getParts(u32 index) {
+            return index < unk58.mLength ? static_cast<Parts*>(unk58.mpArray[index]) : 0;
+        }
+
+        void FUN_001780d4(u32 unused);
+
+        bool unk04;
+        bool unk05;
+        char unk06[0xa];
+        u32 unk10;
+        u32 unk14;
+        char unk18[0x40];
+        MtArray unk58; // the parts
+        char unk6C[0x18];
+    };
+
+    // Only the size is known.
+    class SbcObject : public MtObject {
+        MT_CLASS(SbcObject)
+
+        void FUN_00180004();
+
+        char unk04[0x142c];
+    };
+
+    // Layout from the factory.
+    class cSbcSkinMesh : public MtObject {
+        MT_CLASS(cSbcSkinMesh)
+
+        void FUN_0014f534();
+
+        char unk04[0x6c];
+    };
+
+    class cSbcHeightField : public MtObject {
+        MT_CLASS(cSbcHeightField)
+
+        char unk04[0x14];
+    };
+
+    // Probably collides the nodes of one user with the others. Layout from the factory.
+    class Collider : public MtObject {
+        MT_CLASS(Collider)
+
+        class cNodeListArray : public MtArray {
+            MT_CLASS(cNodeListArray)
+        };
+
+        void FUN_0017c674(u32 a, u32 b, u32 c);
+        void FUN_0017d4d4();
+        void FUN_0017d54c();
+        void FUN_0017d578();
+
+        cNodeListArray unk04; // the node lists
+        u32 unk18;            // counts the calls of FUN_0017d54c
+        char unk1C[0x14];
+    };
 
     class SbcInfoBase : public MtObject {
         MT_CLASS(SbcInfoBase)
@@ -45,7 +152,105 @@ class sCollision : public cSystem {
         char unk90[0x8];
     };
 
-    char unk14[0x502c]; // members not known yet
+    virtual ~sCollision();
+    virtual void vf10(MtPropertyList* list);
+    virtual void vf18();
+    virtual void vf1C();
+    virtual void vf28();
+    // Probably whether an attribute passes a mask; with bit 30 of attr the bits of mask are inverted.
+    virtual bool vf2C(u32 mask, const u32& attr);
+
+    u32 FUN_0014cdc8();  // the number of sbcs
+    void FUN_0014cdd0(); // probably enters the critical section
+    u32 FUN_0014fddc();
+    f32 FUN_0014fdec(); // the wall angle
+    void FUN_0014fdf4(const MtRange& range);
+    void FUN_0014fdfc(f32 angle); // sets the wall angle
+    u32 FUN_00152230();
+    f32 FUN_00152240(); // the slope angle
+    void FUN_001523a4();
+    void FUN_001523e8(u32 index, u32 parts, bool value);
+    void FUN_0015242c();
+    void FUN_00152430(f32 angle); // sets the slope angle
+    void FUN_001540c0();
+    f32 FUN_00156104(); // the ceiling angle
+    void FUN_00156634();
+    void FUN_00156678(f32 angle); // sets the ceiling angle
+    void FUN_0015a01c();
+    u32 FUN_0015c554();
+    void FUN_0015e7f4();
+    // The ranges of the angles taken for ground, slope, wall (from either side) and ceiling, and their setters.
+    MtRange FUN_0016404c();
+    void FUN_00164074(const MtRange& range);
+    MtRange FUN_00165884();
+    void FUN_00165b54(const MtRange& range);
+    MtRange FUN_0016a850();
+    void FUN_0016a87c(const MtRange& range);
+    MtRange FUN_0016b948();
+    u32 FUN_0016d784(u32 index);
+    MtRange FUN_0016d7ac();
+    void FUN_0016d8cc(u32 value, u32 index);
+    void FUN_0016d8f8(const MtRange& range);
+    void FUN_001617f8();
+    f32 FUN_001730ec(); // the length
+    void FUN_00173294(f32 length);
+    u32 FUN_00174298();
+    Sbc* FUN_0017b5f4(u32 index);
+    void FUN_0017c65c();
+
+    // The sbc at index, else null. The name is ours.
+    Sbc* getSbc(u32 index) {
+        return index < mSbcArray.mLength ? static_cast<Sbc*>(mSbcArray.mpArray[index]) : 0;
+    }
+    // The same, null for the index -1. The name is ours.
+    Sbc* findSbc(u32 index) {
+        return index != 0xffffffff ? getSbc(index) : 0;
+    }
+
+    u32 unk14;
+    u32 mDefaultMaterial;
+    bool unk1C;
+    bool unk1D;
+    bool unk1E;
+    bool mUpdateLock;
+    f32 mSlopeAngle; // degrees, as the two below
+    f32 mWallAngle;
+    f32 mCeilingAngle;
+    f32 unk2C; // the sine of 90 degrees less the slope angle
+    f32 unk30; // the same of the wall angle
+    f32 unk34; // the sine of the ceiling angle
+    u32 mForceAttrGround;
+    u32 mForceAttrSlope;
+    u32 mForceAttrWall;
+    f32 unk44;
+    f32 unk48;
+    f32 mAdjPosMvSkipEpsilon;
+    u32 unk50;
+    u32 unk54;
+    u32 unk58;
+    f32 unk5C;
+    f32 unk60;
+    f32 unk64;
+    f32 unk68;
+    u32 unk6C;
+    cSbcArrayBP mSbcArray;
+    SbcObject unk3290;
+    cSbcSkinMesh unk46C0;
+    cSbcHeightField unk4730;
+    Collider unk4748;
+    bool unk4778;
+    // Work shapes, probably one for each thread.
+    MtGeomOBB unk4780[6];
+    MtGeomSphere unk49C0[6];
+    MtGeomCapsule unk4A80[6];
+    MtGeomTriangle unk4BD0[6];
+    MtGeomLineSegment unk4D50[6];
+    MtGeomAABB unk4E70[6];
+    char unk4F90[0x78]; // six arrays, each followed by a number
+    f32 unk5008;        // a length, kept squared
+    Unk00267658 unk500C;
+    char unk5018[0x18];
+    MtVector3 unk5030;
 };
 
 #endif

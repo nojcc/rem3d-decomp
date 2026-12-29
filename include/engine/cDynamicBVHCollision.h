@@ -1,0 +1,13 @@
+#ifndef ENGINE_C_DYNAMIC_BVH_COLLISION_H
+#define ENGINE_C_DYNAMIC_BVH_COLLISION_H
+
+#include "engine/MtObject.h"
+
+// Probably a tree of boxes that changes as its shapes move. Only the size is known.
+class cDynamicBVHCollision : public MtObject {
+    MT_CLASS(cDynamicBVHCollision)
+
+    char unk04[0x4c];
+};
+
+#endif

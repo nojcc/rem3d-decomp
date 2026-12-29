@@ -196,6 +196,8 @@ vaddr,name,mangled
 0014efa4,sCollision::TriangleInfo::~TriangleInfo,_ZN10sCollision12TriangleInfoD1Ev
 0017b300,Unk0017b300::Unk0017b300,_ZN11Unk0017b300C1EjjM8MtObjectFvvEjjjjjjb
 0017b420,Unk0017b300::operator=,_ZN11Unk0017b300aSERKS_
+0017b5cc,sCollision::vf18,_ZN10sCollision4vf18Ev
+0017d4b4,sCollision::vf28,_ZN10sCollision4vf28Ev
 0018180c,sVibration::VibrateSlot::VibrateSlot,_ZN10sVibration11VibrateSlotC1Ev
 0018185c,sVibration::VibrateSlot::~VibrateSlot,_ZN10sVibration11VibrateSlotD1Ev
 00181890,sVibration::FUN_00181890,_ZN10sVibration12FUN_00181890Ev
