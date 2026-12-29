@@ -2785,8 +2785,8 @@ vaddr,name,mangled
 005aae30,mercs::cSkillManager::~cSkillManager,_ZN5mercs13cSkillManagerD0Ev
 005aaefc,mercs::sSkill::FUN_005aaefc,_ZN5mercs6sSkill12FUN_005aaefcEij
 005ab140,mercs::sSkill::FUN_005ab140,_ZN5mercs6sSkill12FUN_005ab140Ei
-005ab7fc,mercs::Unk005ab960::FUN_005ab7fc,_ZN5mercs11Unk005ab96012FUN_005ab7fcEi
-005ab960,mercs::Unk005ab960::FUN_005ab960,_ZN5mercs11Unk005ab96012FUN_005ab960Eff
+005ab7fc,mercs::sSoundManager::FUN_005ab7fc,_ZN5mercs13sSoundManager12FUN_005ab7fcEi
+005ab960,mercs::sSoundManager::FUN_005ab960,_ZN5mercs13sSoundManager12FUN_005ab960Eff
 005ac7f8,mercs::uBioSoundMotionSe::FUN_005ac7f8,_ZN5mercs17uBioSoundMotionSe12FUN_005ac7f8Ej
 005ac85c,mercs::uBioSoundMotionSe::FUN_005ac85c,_ZN5mercs17uBioSoundMotionSe12FUN_005ac85cEjRK9MtVector3
 005ad5b0,mercs::rAttackParam::AttackParam::vf10,_ZN5mercs12rAttackParam11AttackParam4vf10EP14MtPropertyList

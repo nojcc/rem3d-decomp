@@ -1,10 +1,10 @@
 #include "game/cOptionMerceParameter.h"
 #include "engine/sLtSound.h"
-#include "game/Unk005ab960.h"
 #include "game/sGameConfig.h"
+#include "game/sSoundManager.h"
 
 extern template class MtSingleton<mercs::sGameConfig>;
-extern template class MtSingleton<mercs::Unk005ab960>;
+extern template class MtSingleton<mercs::sSoundManager>;
 
 namespace mercs {
 
@@ -16,7 +16,7 @@ void cOptionMerceParameter::FUN_004ba620(bool slow) {
     } else {
         sLtSound::mpInstance->FUN_006893a4(getUnk0C(), false);
     }
-    Unk005ab960::getInstance()->FUN_005ab960(unk10 * 0.05f, 0.0f);
+    sSoundManager::getInstance()->FUN_005ab960(unk10 * 0.05f, 0.0f);
 }
 
 } // namespace mercs

@@ -9,14 +9,14 @@
 #include "game/Unk008ab6e8.h"
 #include "engine/nDrawResource.h"
 #include "game/Unk004e9718.h"
-#include "game/Unk005ab960.h"
 #include "engine/sArea.h"
 #include "game/aMerceMain.h"
 #include "game/aReboot.h"
 #include "game/cFlowStateManager.h"
+#include "game/sSoundManager.h"
 
 extern template class MtSingleton<mercs::Unk004e9718>;
-extern template class MtSingleton<mercs::Unk005ab960>;
+extern template class MtSingleton<mercs::sSoundManager>;
 
 namespace mercs {
 
@@ -128,7 +128,7 @@ void cMerceTitlePressStartState::vf20(cFlowStateManager* manager) {
 
 void cMerceTitleFinalState::vf1C(cFlowStateManager* manager) {
     cFlowStateBase::vf1C(manager);
-    Unk005ab960::getInstance()->FUN_005ab7fc(2);
+    sSoundManager::getInstance()->FUN_005ab7fc(2);
 }
 
 void cMerceTitleFinalState::vf20(cFlowStateManager* manager) {
