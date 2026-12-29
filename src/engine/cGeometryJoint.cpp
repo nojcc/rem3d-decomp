@@ -520,6 +520,7 @@ u32 cCollisionNode::FUN_006b648c() const {
     return mGeometryArray.mLength;
 }
 
+// This and FUN_00131a04 write MtArray::get out: with the call each is one word longer than the original.
 const cGeometry* cCollisionNode::FUN_006b6494(u32 index) const {
     u32 num = mGeometryArray.mLength;
     if (index >= num) {
