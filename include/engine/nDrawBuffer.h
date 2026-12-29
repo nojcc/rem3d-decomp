@@ -41,6 +41,19 @@ class Buffer : public Resource {
     void* unk18; // probably the memory
 };
 
+// Only what is used is declared.
+class VertexBuffer : public Buffer {
+    MT_CLASS(VertexBuffer)
+
+    VertexBuffer(u32 size, u32 usageType, u32 allocTarget);
+    virtual ~VertexBuffer();
+
+    u8* FUN_005f9690(s32 mode);  // probably locks it
+    void FUN_005f96fc(s32 mode); // probably unlocks it
+
+    u8 unk1C[0x28 - 0x1c];
+};
+
 // A buffer with memory of its own.
 class DMABuffer : public Buffer {
     MT_CLASS(DMABuffer)
