@@ -6,11 +6,10 @@
 // of the calls, and the lock, the list and the table lie back to back: probably another file defined them. The file's
 // name is ours.
 #ifdef NON_MATCHING
-extern u8 DAT_008b6444; // probably whether there is more than one thread yet
-
-// The original has the critical section's entry in place, which reads the thread register.
+// The original has the critical section's entry in place of the call: it reads the thread register, takes the lock with
+// exclusive accesses and keeps whether it got it in a register, which it tests after the loop.
 void MtAllocator::FUN_0018d13c() {
-    if ((mAttr & 2) || ((mAttr & 4) && DAT_008b6444)) {
+    if (usesLock()) {
         mCriticalSection.FUN_0080a9f0();
     }
 }
@@ -18,7 +17,7 @@ void MtAllocator::FUN_0018d13c() {
 // The original copies the lock's address into another register before the exclusive load, and its other registers
 // follow from that.
 void MtAllocator::FUN_0018d1dc() {
-    if ((mAttr & 2) || ((mAttr & 4) && DAT_008b6444)) {
+    if (usesLock()) {
         mCriticalSection.leave();
     }
 }

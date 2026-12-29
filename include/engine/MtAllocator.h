@@ -7,6 +7,8 @@
 
 #include "engine/Unk00267658.h"
 
+extern u8 DAT_008b6444; // probably whether there is more than one thread yet
+
 // A source of memory. vf10 names mName, mType, mAttr, mTotalSize, mUsedSize and mMaxUsedSize; the other names are ours.
 // By the link order the function that frees comes after the registration class and before the two that allocate; ours
 // fit that.
@@ -27,6 +29,10 @@ class MtAllocator : public MtObject {
     // Enter and leave the critical section, if mAttr asks for it.
     void FUN_0018d13c();
     void FUN_0018d1dc();
+    // Whether those two use the critical section. The name is ours.
+    bool usesLock() {
+        return (mAttr & 2) || ((mAttr & 4) && DAT_008b6444);
+    }
     u32 FUN_0018cd68(); // the size in use
     u32 FUN_0018cd70(); // the size left
     u32 FUN_0018cd80(); // the whole size

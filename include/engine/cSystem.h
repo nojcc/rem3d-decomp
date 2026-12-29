@@ -23,6 +23,10 @@ class cSystem : public MtObject {
     // Probably enter and leave the critical section, if this system or every system is shared between threads.
     void FUN_0064eee4();
     void FUN_0064ef7c();
+    // Whether those two use the critical section. The name is ours.
+    bool isShared() {
+        return unk10 | DAT_008be744;
+    }
 
     Unk00267658 mCriticalSection;
     s8 unk10; // probably set for a system that several threads use

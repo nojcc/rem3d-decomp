@@ -25,10 +25,10 @@ void cSystem::vf1C() {
 }
 
 #ifdef NON_MATCHING
-// The original has the critical section's entry in place, which reads the thread's storage pointer from the
-// coprocessor.
+// The original has the critical section's entry in place of the call: it reads the thread register, takes the lock with
+// exclusive accesses and keeps whether it got it in a register, which it tests after the loop.
 void cSystem::FUN_0064eee4() {
-    if (unk10 | DAT_008be744) {
+    if (isShared()) {
         mCriticalSection.FUN_0080a9f0();
     }
 }
@@ -37,7 +37,7 @@ void cSystem::FUN_0064eee4() {
 #ifdef NON_MATCHING
 // One word short: the original keeps a second copy of the lock's address while it releases it.
 void cSystem::FUN_0064ef7c() {
-    if (unk10 | DAT_008be744) {
+    if (isShared()) {
         mCriticalSection.leave();
     }
 }
