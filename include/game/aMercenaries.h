@@ -5,26 +5,26 @@
 
 class cResource;
 
-// The states that a stage of The Mercenaries runs.
+// The states that the stages aS0000 to aS00c0 run.
 extern const MtDTI* DAT_008ab7f0[];
-// For each of aS0000 to aS00c0, what vf4C returns (its number, as text) and the path of its archive.
-extern const char* DAT_008ab6f8[];
-extern const char* DAT_008ab708[];
-extern const char* DAT_008ab718[];
-extern const char* DAT_008ab728[];
-extern const char* DAT_008ab738[];
-extern const char* DAT_008ab748[];
-extern const char* DAT_008ab758[];
-extern const char* DAT_008ab768[];
-extern const char* DAT_008ab778[];
-extern const char* DAT_008ab788[];
-extern const char* DAT_008ab798[];
-extern const char* DAT_008ab7a8[];
-extern const char* DAT_008ab7b8[];
+// For each of aS0000 to aS00c0: its number as text, which vf4C returns, and its archive's path, which vf40 returns.
+extern const char* DAT_008ab6f8[2];
+extern const char* DAT_008ab708[2];
+extern const char* DAT_008ab718[2];
+extern const char* DAT_008ab728[2];
+extern const char* DAT_008ab738[2];
+extern const char* DAT_008ab748[2];
+extern const char* DAT_008ab758[2];
+extern const char* DAT_008ab768[2];
+extern const char* DAT_008ab778[2];
+extern const char* DAT_008ab788[2];
+extern const char* DAT_008ab798[2];
+extern const char* DAT_008ab7a8[2];
+extern const char* DAT_008ab7b8[2];
 
 namespace mercs {
 
-// The base of the stages of The Mercenaries.
+// The base of the stages aS0000 to aS00c0.
 class aMercenaries : public aStageBase {
     MT_CLASS(aMercenaries)
 
