@@ -1,6 +1,7 @@
 #ifndef ENGINE_S_CAMERA_H
 #define ENGINE_S_CAMERA_H
 
+#include "engine/MtColor.h"
 #include "engine/MtVector.h"
 #include "engine/cSystem.h"
 
@@ -19,7 +20,9 @@ class sCamera : public cSystem {
 
     char unk14[0x14];
     Viewport mViewport[8];
-    char unkCE8[0x30];
+    char unkCE8[0x24];
+    MtColor unkD0C;
+    char unkD10[8];
     MtVector3 unkD18;
     char unkD28[0x64];
     // The members end here, at 0xd8c: the first member of a derived class fills the padding up to sizeof.

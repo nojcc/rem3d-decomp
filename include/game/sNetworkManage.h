@@ -14,7 +14,8 @@ class sNetworkManage : public sNetwork {
         return static_cast<sNetworkManage*>(sNetwork::getInstance());
     }
 
-    u32 FUN_005e2e24(); // probably which of two sides or modes is in force
+    u32 FUN_005e2e24();  // probably which of two sides or modes is in force
+    bool FUN_005e37fc(); // probably whether a session is on
 
     void setError(const MtNetObject::Fatal* error) {
         mpError = error;

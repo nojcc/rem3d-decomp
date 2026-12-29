@@ -25,6 +25,10 @@ template <class T> class OwnedPtr {
     T* get() const {
         return mp;
     }
+    // Lets go of what it points at without deleting it.
+    void release() {
+        mp = 0;
+    }
     // Returns null when out of memory, so that new[] constructs nothing then.
     static void* operator new[](size_t size) throw() {
         return ::operator new[](size, Unk00722300());

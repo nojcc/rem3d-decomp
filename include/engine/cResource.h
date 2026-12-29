@@ -29,6 +29,14 @@ class cResource : public MtObject {
     // Probably adds a reference to a loaded resource.
     void FUN_00697924();
 
+    // The names are ours.
+    bool getState(u32 no) const {
+        return (mState & (1 << no)) >> no;
+    }
+    bool isLoaded() const {
+        return getState(0) || getState(4);
+    }
+
     char mPath[0x40];
     s32 mRefCount;
     u32 mAttr;

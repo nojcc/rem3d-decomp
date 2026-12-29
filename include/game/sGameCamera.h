@@ -10,6 +10,8 @@ class uCameraManage;
 class sGameCamera : public sCamera {
     MT_CLASS(sGameCamera)
 
+    void FUN_005b9a1c();
+
     // The two cameras: uPlayer::FUN_005861c4 picks one by the player.
     uCameraManage* unkD8C;
     uCameraManage* unkD90;
