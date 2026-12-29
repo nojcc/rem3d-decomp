@@ -277,7 +277,7 @@ bool cBioItemPack::FUN_004fed24(bool draw) {
     if (unk2C != NO_ITEM_SLOT) {
         uItem* item = vf18(unk2C);
         if (item) {
-            bool drawn = item->mBeFlag == 2 && (item->unk04_10 & 0x12) == 0x12;
+            bool drawn = item->isDrawOn();
             if (drawn != draw) {
                 item->putMove(draw);
                 item->putDraw(draw);

@@ -53,6 +53,7 @@ inline void unkNumber(uWeapon* weapon) {
 }
 
 // Gives a weapon the player its owner belongs to on the network. The name is ours.
+// uCharaBase's setter, FUN_004ef9b4, is not used: it is out of line, and the original stores the member in place.
 inline void unkTakeHost(uWeapon* weapon, const uCharaBase* owner) {
     weapon->mNetOriginalHostPlayerSerialID = owner->mNetOriginalHostPlayerSerialID;
 }
