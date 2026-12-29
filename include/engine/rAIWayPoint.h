@@ -112,7 +112,7 @@ class rAIWayPoint : public cResource {
     MtString unk70;
     u32 unk74; // the number of nodes
     Node** unk78;
-    void* unk7C;
+    u32* unk7C; // the attributes and the additional data of all nodes and links, which point into it
     u32 unk80;
     u32 unk84;
     u32 unk88;
