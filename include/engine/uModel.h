@@ -206,12 +206,11 @@ class uModel : public uBaseModel {
     }
 
     Joint* getJoint(u32 no) const { // the name is ours
-        Joint* joint = 0;
-        u8 index = unk260[no & 0xff];
-        if (index != 255) {
-            joint = &unk25C[index];
+        u8 index = getJointIndex(no);
+        if (index == 255) {
+            return 0;
         }
-        return joint;
+        return &unk25C[index];
     }
 
     MtVector4 unk238[2]; // probably; only its empty constructor is called
