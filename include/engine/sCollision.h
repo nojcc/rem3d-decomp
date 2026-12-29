@@ -119,6 +119,10 @@ class sCollision : public cSystem {
     class SbcInfoBase : public MtObject {
         MT_CLASS(SbcInfoBase)
 
+        virtual void vf10(MtPropertyList* list);
+        virtual void vf18() {
+        } // removed from the vtable in the image
+
         u32 unk04;
         char unk08[0x10];
         u32 unk18;
@@ -129,6 +133,12 @@ class sCollision : public cSystem {
 
     class SbcInfo : public SbcInfoBase {
         MT_CLASS(SbcInfo)
+
+        SbcInfo() {
+            vf18();
+        }
+        virtual ~SbcInfo();
+        virtual void vf18(); // back to the values of a new one
 
         u32 unk34;
         char unk38[0x8];
@@ -150,6 +160,17 @@ class sCollision : public cSystem {
         MtVector3 unk70;
         MtVector3 unk80;
         char unk90[0x8];
+    };
+
+    // Layout from the factory.
+    class SbcLockInfo : public SbcInfo {
+        MT_CLASS(SbcLockInfo)
+
+        char unk5C[0xc];
+        MtVector3 unk68;
+        MtVector3 unk78;
+        MtVector3 unk88;
+        char unk98[0x30];
     };
 
     virtual ~sCollision();

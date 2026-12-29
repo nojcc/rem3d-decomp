@@ -158,6 +158,12 @@ address,name,unit
 0014b930,_ZN10rGrassWind5MyDTID1Ev,src/engine/rGrassWind
 0014bd00,_ZN10rGrassWind9cParamSet5MyDTID1Ev,src/engine/rGrassWind
 0014cdc8,_ZN10sCollision12FUN_0014cdc8Ev,src/engine/sCollision
+0014d2d8,_ZN10sCollision11SbcInfoBase4vf10EP14MtPropertyList,src/engine/sCollisionSbcInfo
+0014d34c,_ZN10sCollision11SbcInfoBaseD0Ev,src/engine/sCollisionSbcInfo
+0014d3cc,_ZN10sCollision11SbcLockInfoD0Ev,src/engine/sCollisionSbcInfo
+0014eec8,_ZN10sCollision12TriangleInfoC1Ev,src/engine/sCollisionSbcInfo
+0014ef2c,_ZN10sCollision12TriangleInfoD0Ev,src/engine/sCollisionSbcInfo
+0014efa4,_ZN10sCollision12TriangleInfoD1Ev,src/engine/sCollisionSbcInfo
 0014fddc,_ZN10sCollision12FUN_0014fddcEv,src/engine/sCollision
 0014fdec,_ZN10sCollision12FUN_0014fdecEv,src/engine/sCollision
 0014fdf4,_ZN10sCollision12FUN_0014fdf4ERK7MtRange,src/engine/sCollision
@@ -186,6 +192,9 @@ address,name,unit
 00174298,_ZN10sCollision12FUN_00174298Ev,src/engine/sCollision
 0017b5cc,_ZN10sCollision4vf18Ev,src/engine/sCollision
 0017b5f4,_ZN10sCollision12FUN_0017b5f4Ej,src/engine/sCollision
+0017b61c,_ZN10sCollision7SbcInfo4vf18Ev,src/engine/sCollisionSbcInfo
+0017b974,_ZN10sCollision7SbcInfoD0Ev,src/engine/sCollisionSbcInfo
+0017b9ec,_ZN10sCollision7SbcInfoD1Ev,src/engine/sCollisionSbcInfo
 0017c65c,_ZN10sCollision12FUN_0017c65cEv,src/engine/sCollision
 0017d4b4,_ZN10sCollision4vf28Ev,src/engine/sCollision
 0018185c,_ZN10sVibration11VibrateSlotD1Ev,src/engine/sVibration
@@ -3164,6 +3173,10 @@ address,name,unit
 006b76f0,_ZNK10rGeometry29cGeometry6getDTIEv,src/engine/rGeometry2
 006b76fc,_ZNK10rGeometry29cGeometry4vf30Ev,src/engine/rGeometry2
 006b7848,_ZNK10rGrassWind9cParamSet5MyDTI11newInstanceEv,src/engine/rGrassWind
+006b7998,_ZNK10sCollision11SbcInfoBase5MyDTI11newInstanceEv,src/engine/sCollisionSbcInfo
+006b79e4,_ZNK10sCollision11SbcLockInfo5MyDTI11newInstanceEv,src/engine/sCollisionSbcInfo
+006b7bd8,_ZNK10sCollision12TriangleInfo5MyDTI11newInstanceEv,src/engine/sCollisionSbcInfo
+006bb9d0,_ZNK10sCollision7SbcInfo5MyDTI11newInstanceEv,src/engine/sCollisionSbcInfo
 006bbde8,_ZNK10sVibration4vf2CEv,src/engine/sVibration
 006bbdf0,_ZNK10sVibration12FUN_006bbdf0Ej,src/engine/sVibration
 006bbdfc,_ZNK10sVibration12FUN_006bbdfcEv,src/engine/sVibration
