@@ -13,6 +13,8 @@ class uCameraManage : public uCamera {
     MT_CLASS(uCameraManage)
 
     virtual void vf20();
+    virtual MtMatrix vf40();
+    virtual MtMatrix vf44();
     virtual void vf48();
 
     // Sets or clears a bit of mFlag.

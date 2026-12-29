@@ -3177,7 +3177,7 @@ address,name,unit
 0065f97c,_ZN7sEffect12FUN_0065f97cEv,src/engine/sEffect
 0065fcb8,_ZN7sEffectD0Ev,src/engine/sEffect
 006616e8,_ZN7uCamera5MyDTID1Ev,src/engine/uCamera
-006616ec,_ZN7uCameraC1Ev,src/engine/uCamera
+006616ec,_ZN7uCameraC2Ev,src/engine/uCamera
 006617c4,_ZN7uEffect4vf84Ev,src/engine/uEffect
 0066182c,_ZN7uEffect12setLifeFrameEj,src/engine/uEffect
 0066184c,_ZN7uEffect12setWaitFrameEj,src/engine/uEffect

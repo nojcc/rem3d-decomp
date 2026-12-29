@@ -13,8 +13,8 @@ class uCamera : public cUnit {
     }
     virtual void vf10(MtPropertyList* list);
     virtual void vf20();
-    virtual MtMatrix vf40(); // probably the view matrix; uMotionCamera overrides these two
-    virtual MtMatrix vf44(); // probably the projection matrix
+    virtual MtMatrix vf40() = 0; // probably the view matrix; uMotionCamera overrides these two
+    virtual MtMatrix vf44() = 0; // probably the projection matrix
 
     // These getters have no address in the executable; their names are ours.
     f32 getFarPlane() const {
@@ -55,6 +55,8 @@ class uOrthoCamera : public uCamera {
     virtual ~uOrthoCamera();
     virtual void vf10(MtPropertyList* list);
     virtual void vf20();
+    virtual MtMatrix vf40();
+    virtual MtMatrix vf44();
 
     char unkD0[8];
 };
