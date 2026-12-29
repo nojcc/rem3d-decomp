@@ -3,6 +3,7 @@
 
 #include "engine/MtPerformanceCounter.h"
 #include "engine/MtSingleton.h"
+#include "engine/cDrawCommand.h"
 #include "engine/cSystem.h"
 
 namespace nDraw {
@@ -137,7 +138,7 @@ class sLtRender : public cSystem {
     u32 mSize6bac;
     Settings mSettings; // the names of the two are ours
     Settings mEditSettings;
-    void* unk6bb8;
+    cDrawCommand* unk6bb8; // the memory of the commands, handed to the draw context
     u32 unk6bbc;
     u32 unk6bc0;
     char unk6bc4[0x14];

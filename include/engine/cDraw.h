@@ -4,6 +4,7 @@
 #include "engine/MtMatrix.h"
 #include "engine/MtObject.h"
 #include "engine/MtVector.h"
+#include "engine/cDrawCommand.h"
 #include "engine/nDrawResource.h"
 #include "engine/nDrawTexture.h"
 #include "engine/sLtShader.h"
@@ -19,25 +20,11 @@ class SamplerState;
 class cDraw : public MtObject {
     MT_CLASS(cDraw)
 
-    // The head of a command's block.
-    struct Block {
-        u32 unk0_0 : 24;
-        u32 unk0_24 : 4; // the kind of command
-        u32 unk0_28 : 4;
-        u32 unk4;
-        u32 unk8;
-        char unkC[0x84];
-    };
-
     // What FUN_0048d374 looks a blend state up in; probably.
     struct Unk1FC;
 
-    // A command of the view: what it is sorted by, and its block.
-    struct Command {
-        u32 unk0_0 : 27;
-        u32 unk0_27 : 5; // probably the layer
-        Block* unk4;
-    };
+    typedef cDrawBlock Block;
+    typedef cDrawCommand Command;
 
     // The numbers of the states whose values are read or written here.
     enum {
