@@ -54,7 +54,7 @@ class cAIAStar : public cAIGraph {
 
     virtual ~cAIAStar();
     virtual void vf10(MtPropertyList* list);
-    virtual void vf18(Unk00273e18* list);
+    virtual void vf18(cAITaskJobPrimList* list);
 
     void FUN_0066fe40(); // not written; the job
 

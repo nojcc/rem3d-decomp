@@ -2782,7 +2782,7 @@ address,name,unit
 0066dc3c,_ZN8MtObjectD0Ev,src/engine/MtObject
 0066dcb4,_ZN7sEffect12FUN_0066dcb4Ej,src/engine/sEffect
 0066ee38,_ZN11Unk0066ee18D1Ev,src/engine/cAIPacket
-0066ef98,_ZN8cAIAStar4vf18EP11Unk00273e18,src/engine/cAIPacket
+0066ef98,_ZN8cAIAStar4vf18EP18cAITaskJobPrimList,src/engine/cAIPacket
 0066f278,_ZN8cAIAStar4vf10EP14MtPropertyList,src/engine/cAIPacket
 0066fe68,_ZN8cAIAStarC1Ev,src/engine/cAIPacket
 0066ff3c,_ZN8cAIAStarD0Ev,src/engine/cAIPacket

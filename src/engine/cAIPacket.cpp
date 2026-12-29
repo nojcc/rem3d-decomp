@@ -1,5 +1,5 @@
 #include "engine/cAIPacket.h"
-#include "engine/Unk00273e18.h"
+#include "engine/cAITaskJobPrimList.h"
 #include "engine/cAIAStar.h"
 #include "engine/cAIGraph.h"
 #include "engine/cAIQuadTree.h"
@@ -100,7 +100,7 @@ cAIAStar::cAIAStar() {
     unkEC = 0;
 }
 
-void cAIAStar::vf18(Unk00273e18* list) {
+void cAIAStar::vf18(cAITaskJobPrimList* list) {
     list->FUN_00273e18(new (16) cAITaskJobPrim(this, static_cast<void (MtObject::*)()>(&cAIAStar::FUN_0066fe40)));
 }
 

@@ -3,14 +3,14 @@
 
 #include "engine/cAIObject.h"
 
-class Unk00273e18;
+class cAITaskJobPrimList;
 
 class cAITask : public cAIObject {
     MT_CLASS(cAITask)
 
     virtual ~cAITask();
     virtual void vf10(MtPropertyList* list);
-    virtual void vf18(Unk00273e18* list); // probably adds the task's jobs
+    virtual void vf18(cAITaskJobPrimList* list); // probably adds the task's jobs
 
     cAITask();
 
