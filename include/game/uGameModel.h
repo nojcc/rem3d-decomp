@@ -9,8 +9,8 @@ namespace mercs {
 
 // A resource a model loads: its class and its path. The names are ours.
 struct Unk004e8b24Entry {
-    const MtDTI* dti;
     const char* path;
+    const MtDTI* dti;
 };
 
 // The resources a model loads. The names are ours.
