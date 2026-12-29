@@ -10,7 +10,7 @@ namespace mercs {
 
 // The member names that are words are our translations of the property labels. The names of the nested helper types
 // and of the inline helpers are ours too.
-class cNeckControl : public MtObject {
+class cNeckControl : public uModel::Constraint {
     MT_CLASS(cNeckControl)
 
     // Probably the place to look at when there is no target.
@@ -87,14 +87,7 @@ class cNeckControl : public MtObject {
     cNeckControl();
     virtual ~cNeckControl();
     virtual void vf10(MtPropertyList* list);
-    virtual void vf18(uModel::Joint* joint); // probably turns one joint of the neck
-    // The original's slots 0x1C and 0x20 hold the functions of uModel::Constraint::vf1C and vf20.
-    virtual bool vf1C();
-    virtual bool vf20();
-    // Slots the vtable has; nothing is known of these functions.
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
+    virtual void vf18(uModel::Joint* joint, uModel* model); // probably turns one joint of the neck
 
     // Probably aims the neck at a model, blending over time.
     void FUN_00500140(uModel* model, f32 time);

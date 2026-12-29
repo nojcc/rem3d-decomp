@@ -39,6 +39,8 @@ NAMES = {0: "the engine", 1: "the game", 2: "the demo"}
 
 # The classes whose C++ base is not the registered parent: full C++ name -> (the base, why).
 OTHER_BASES = {
+    "mercs::cNeckControl": ("uModel::Constraint", "its vtable holds uModel::Constraint's functions in two slots"),
+    "app::cNeckControl": ("uModel::Constraint", "its vtable holds uModel::Constraint's functions in two slots"),
     "rAI::TaskPerformanceInfo": ("cAIResource", "its factory calls cAIResource's constructor"),
     "rAI::TaskPerformanceInfo::LOD": ("cAIResource", "its factory calls cAIResource's constructor"),
     "uActorModel::Constraint": (
