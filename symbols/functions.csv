@@ -2493,6 +2493,9 @@ vaddr,name,mangled
 005078dc,mercs::uMerceChainSaw::vfD0,_ZN5mercs14uMerceChainSaw4vfD0ERKNS_11Unk00498bf0E
 005085e4,mercs::uMerceChainSaw::uMerceChainSaw,_ZN5mercs14uMerceChainSawC1Ev
 005086f0,mercs::uMerceChainSaw::~uMerceChainSaw,_ZN5mercs14uMerceChainSawD0Ev
+0050874c,mercs::uMerceGarrador::vfD4,_ZN5mercs14uMerceGarrador4vfD4ERKNS_11Unk00498bf0E
+00508888,mercs::uMerceGarrador::vfD8,_ZN5mercs14uMerceGarrador4vfD8ERKNS_11Unk00498bf0Ef
+005089ac,mercs::uMerceGarrador::vfD0,_ZN5mercs14uMerceGarrador4vfD0ERKNS_11Unk00498bf0E
 0050c860,mercs::cCharaStateBase::FUN_0050c860,_ZN5mercs15cCharaStateBase12FUN_0050c860Ej
 0050c880,mercs::cCharaStateBase::FUN_0050c880,_ZN5mercs15cCharaStateBase12FUN_0050c880Ev
 0050c894,mercs::cCharaStateBase::vf10,_ZN5mercs15cCharaStateBase4vf10EP14MtPropertyList
@@ -2536,6 +2539,9 @@ vaddr,name,mangled
 00511a2c,mercs::uCnsWaistControl::uCnsWaistControl,_ZN5mercs16uCnsWaistControlC1Ev
 00511aac,mercs::uCnsWaistControl::~uCnsWaistControl,_ZN5mercs16uCnsWaistControlD0Ev
 00511ad8,mercs::uCnsWaistControl::~uCnsWaistControl,_ZN5mercs16uCnsWaistControlD1Ev
+00511c18,mercs::uMerceGatlinggun::vfD4,_ZN5mercs16uMerceGatlinggun4vfD4ERKNS_11Unk00498bf0E
+00511d48,mercs::uMerceGatlinggun::vfD8,_ZN5mercs16uMerceGatlinggun4vfD8ERKNS_11Unk00498bf0Ef
+00511ec4,mercs::uMerceGatlinggun::vfD0,_ZN5mercs16uMerceGatlinggun4vfD0ERKNS_11Unk00498bf0E
 005130a0,mercs::uMercePopokarimu::FUN_005130a0,_ZN5mercs16uMercePopokarimu12FUN_005130a0Ev
 00513190,mercs::uMercePopokarimu::FUN_00513190,_ZN5mercs16uMercePopokarimu12FUN_00513190Ev
 005131a0,mercs::uMercePopokarimu::FUN_005131a0,_ZN5mercs16uMercePopokarimu12FUN_005131a0Ev

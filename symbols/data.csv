@@ -1484,6 +1484,7 @@ vaddr,name,unit
 008dd664,_ZN5mercs22BlowActionCommandState3DTIE,
 008dd688,_ZN5mercs25GrappleActionCommandState3DTIE,
 008dd958,_ZN5mercs14EventStateBase3DTIE,
+008ddf28,_ZN5mercs7uPlayer3DTIE,
 008ddfdc,_ZN5mercs15cEventCollision3DTIE,
 008de000,_ZN5mercs15rEventCollision3DTIE,
 008de024,_ZN5mercs15rEventCollision13CollisionList3DTIE,

@@ -10,6 +10,7 @@ class sAchievement : public MtSingleton<sAchievement> {
 
     void FUN_004975e0(u32 no); // probably counts towards achievement no
     void FUN_00497900(u32 arg);
+    void FUN_00497998(u32 id);
 
     char unk18[3];
     u8 unk1B;

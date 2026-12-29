@@ -2,6 +2,7 @@
 #define GAME_U_MERCE_ENEMY_H
 
 #include "game/classId.h"
+#include "game/getPosition.h"
 #include "game/uEnemyBase.h"
 #include "game/uMerceThink.h"
 
@@ -13,6 +14,9 @@ struct UnkWallHit {
     u32 unk30[4];
     u32 unk40; // probably its attributes
 };
+
+// Probably the damage of a hit by how close it came from, and by that of no one.
+extern const f32 DAT_00814304[4];
 
 class uMerceEnemy : public uEnemyBase {
     MT_CLASS(uMerceEnemy)
@@ -72,7 +76,37 @@ class uMerceEnemy : public uEnemyBase {
     void FUN_004fb998();
     void FUN_004f9c58();
     void FUN_004f9cec(u32 arg1, u32 arg2, bool flag);
-    void FUN_004ef214(f32 value);                       // sets mMaxVitality to the value without its fraction
+    void FUN_004ef214(f32 value); // sets mMaxVitality to the value without its fraction
+    // Probably the damage of a hit from the attacker: ranges holds three squared distances. The name is ours.
+    f32 getRangeDamage(const uCharaBase* attacker, const f32* ranges) const {
+        u32 i = 0;
+        if (attacker) {
+            MtVector3 offset = getPosition(attacker) - getPosition(this);
+            for (; i < 3; i++) {
+                if (offset.lengthSq() < ranges[i]) {
+                    break;
+                }
+            }
+        }
+        return DAT_00814304[i];
+    }
+    // Starts the time in which damage adds up, probably. The name is ours.
+    void startDamageCount() {
+        unk1160 = 0.2f;
+    }
+    // Adds to the damage counted; at 100 the count starts over and the enemy flinches. The name is ours.
+    bool countDamage(f32 damage) {
+        unk115C += damage;
+        if (unk115C >= 100.0f) {
+            unk1186 = true;
+            unk115C = 0.0f;
+            return true;
+        }
+        return false;
+    }
+    f32 getParasResist(u32 no) const { // the name is ours
+        return unkD94[no];
+    }
     void FUN_004f8f6c(const Unk00498bf0& hit, u32 arg); // probably keeps what kind of damage the hit does
     void FUN_004faa68();
     void setUnk1194(u32 value) {
@@ -126,7 +160,10 @@ class uMerceEnemy : public uEnemyBase {
     u8 unk1150;
     char unk1151[3];
     u32 unk1154; // probably the kind of action
-    char unk1158[0x2c];
+    char unk1158[4];
+    f32 unk115C; // probably the damage counted so far
+    f32 unk1160; // probably a time
+    char unk1164[0x20];
     u8 unk1184;
     u8 unk1185;
     bool unk1186;
