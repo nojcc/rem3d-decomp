@@ -96,15 +96,19 @@ void aStageBase::vf20() {
     }
 }
 
+// Ends a scheduler, if there is one, and clears the pointer to it. The name is ours.
+static inline void unkEnd(uScheduler*& unit) {
+    if (unit) {
+        unit->unk04_10 &= ~8;
+        unit->vf3C();
+        unit = 0;
+    }
+}
+
 void aStageBase::FUN_004d7f4c() {
     for (u32 i = 0; i < 8; i++) {
         if (unk64[i]) {
-            uScheduler*& unit = unk84[i];
-            if (unit) {
-                unit->unk04_10 &= ~8;
-                unit->vf3C();
-                unit = 0;
-            }
+            unkEnd(unk84[i]);
             unk84[i] = new (16) uScheduler;
             if (unk84[i]) {
                 unk84[i]->unk04_10 |= 8;
