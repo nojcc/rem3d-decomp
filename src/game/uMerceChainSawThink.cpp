@@ -15,25 +15,16 @@ namespace mercs {
 MT_NEW_INSTANCE(uMerceChainSawThink)
 
 void uMerceChainSawThink::vf58() {
-    unk28.unk28_0 = 1;
-    unk28.unk28_8 = 0;
-    unk28.unk28_16 = 0;
-    unk28.unk28_24 = 0;
+    setStep(0);
 }
 
 void uMerceChainSawThink::vf5C() {
     switch (unk28.unk28_8) {
         case 0:
-            unk28.unk28_0 = 1;
-            unk28.unk28_8 = 1;
-            unk28.unk28_16 = 0;
-            unk28.unk28_24 = 0;
+            setStep(1);
             break;
         case 1:
-            unk28.unk28_0 = 1;
-            unk28.unk28_8 = 2;
-            unk28.unk28_16 = 0;
-            unk28.unk28_24 = 0;
+            setStep(2);
             break;
         case 2:
             vf68();

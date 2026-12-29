@@ -55,6 +55,13 @@ class uMerceThink : public uEnemyThink {
     void FUN_004fda2c(u32 level, const UnkLevelValue* table, f32* value);
     bool FUN_004fda6c(uCharaBase* chara);
 
+    // Enters a step of the action and clears what counts within it. The name is ours.
+    void setStep(u32 step) {
+        unk28.unk28_0 = 1;
+        unk28.unk28_8 = step;
+        unk28.unk28_16 = 0;
+        unk28.unk28_24 = 0;
+    }
     // Probably whether a player is at least a range away. The name is ours.
     bool isPlayerBeyond(u32 player, f32 range) {
         f32 limit = range * range;
