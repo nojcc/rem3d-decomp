@@ -1,6 +1,6 @@
 #include "engine/MtPropertyList.h"
 #include "engine/cGUIInstText.h"
-#include "engine/Unk0046b3d0.h"
+#include "engine/Draw.h"
 
 cGUIInstMessage::MyDTI cGUIInstMessage::DTI("cGUIInstMessage", dtiOf<cGUIInstNull>(), sizeof(cGUIInstMessage));
 cGUIInstText::MyDTI cGUIInstText::DTI("cGUIInstText", dtiOf<cGUIInstMessage>(), sizeof(cGUIInstText));
@@ -97,7 +97,7 @@ void cGUIInstMessage::vf50(const char* text, u32 arg) {
     }
 }
 
-void cGUIInstMessage::vf54(Unk0046b3d0* context, cGUITextState* state) {
+void cGUIInstMessage::vf54(Draw* context, cGUITextState* state) {
     for (const cGUITextNode* node = mpText; node; node = node->mpNext) {
         switch (node->mType) {
             case 0:
@@ -133,17 +133,17 @@ void cGUIInstMessage::vf54(Unk0046b3d0* context, cGUITextState* state) {
     }
 }
 
-void cGUIInstMessage::vf58(Unk0046b3d0* context, cGUITextState* state, const u32* color) {
+void cGUIInstMessage::vf58(Draw* context, cGUITextState* state, const u32* color) {
     if (state->mColor != *color) {
         state->mColor = *color;
     }
 }
 
-void cGUIInstMessage::vf5C(Unk0046b3d0* context, cGUITextState* state, const cGUITextNode* node) {
+void cGUIInstMessage::vf5C(Draw* context, cGUITextState* state, const cGUITextNode* node) {
     state->unk14 = (node->mFlag & 1) ? mColor.rgba : node->u.mColor;
 }
 
-void cGUIInstMessage::vf60(Unk0046b3d0* context, cGUITextState* state, const cGUITextNode* node) {
+void cGUIInstMessage::vf60(Draw* context, cGUITextState* state, const cGUITextNode* node) {
     state->unk10 = node->unk08;
     state->unk0C = node->u.mWidth;
     if (state->unk04) {
@@ -410,7 +410,7 @@ void cGUIInstText::FUN_001eedb8() {
 void cGUIInstText::vf6C(u32 value) {
 }
 
-void cGUIInstText::vf70(Unk0046b3d0* context, cGUITextState* state, u32 value) {
+void cGUIInstText::vf70(Draw* context, cGUITextState* state, u32 value) {
 }
 
 void cGUIInstText::FUN_001ee948() {
@@ -559,7 +559,7 @@ void cGUIInstText::vf28(f32 delta) {
 }
 #endif
 
-void cGUIInstText::vf54(Unk0046b3d0* context, cGUITextState* state) {
+void cGUIInstText::vf54(Draw* context, cGUITextState* state) {
     for (const cGUITextNode* node = unk110; node != unk114; node = node->mpNext) {
         switch (node->mType) {
             case 0:

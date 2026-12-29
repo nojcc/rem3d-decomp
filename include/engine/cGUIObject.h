@@ -4,6 +4,8 @@
 #include "engine/MtMatrix.h"
 #include "engine/MtObject.h"
 
+class Draw;
+
 // An element of a GUI layout, with children and animations.
 class cGUIObject : public MtObject {
     MT_CLASS(cGUIObject)
@@ -58,9 +60,9 @@ class cGUIObject : public MtObject {
     virtual cGUIObject* vf18(u32 id); // the object with the id, among this one and its descendants
     virtual void vf1C();              // starts again from frame 0
     virtual void vf20(f32 delta);     // advances the animation
-    virtual void vf24(void* context);
-    virtual void vf28(void* context);
-    virtual void vf2C(void* context);
+    virtual void vf24(Draw* context);
+    virtual void vf28(Draw* context);
+    virtual void vf2C(Draw* context);
     virtual void vf30(const MtMatrix& matrix); // sets the matrix
     virtual bool vf34(s32 x, s32 y) const;     // probably whether the point is on the object
     virtual void* vf38(u32 size);              // allocates for the object
@@ -88,7 +90,7 @@ class cGUIObject : public MtObject {
     void FUN_0012fdf4(u32 num);               // allocates the tracks
     void FUN_0012fe74(bool force, f32 frame); // moves to a frame
     void FUN_001302f4();                      // sorts the children
-    void FUN_001303dc(void* context);         // draws
+    void FUN_001303dc(Draw* context);         // draws
     void FUN_001305f0();                      // vf1C on this object and its descendants
     void FUN_0013062c(f32 delta);             // vf20 likewise
     void FUN_00130748(cGUIObject* next);

@@ -7,7 +7,7 @@
 #include "engine/rGUI.h"
 #include "engine/uCoord.h"
 
-class Unk0046b3d0;
+class Draw;
 class cDraw;
 class cGUIInstance;
 
@@ -66,9 +66,9 @@ class uGUI : public uCoord {
     // The virtual functions this class adds.
     virtual void vf50() {
     } // removed from every vtable in the image
-    virtual void vf54(Unk0046b3d0* context); // draws
-    virtual void vf58(Unk0046b3d0* context); // draws
-    virtual void vf5C(cResource* resource);  // sets mpResource
+    virtual void vf54(Draw* context);       // draws
+    virtual void vf58(Draw* context);       // draws
+    virtual void vf5C(cResource* resource); // sets mpResource
     virtual void vf60() {
     } // removed from every vtable in the image
     virtual void vf64(bool play); // sets the property Play

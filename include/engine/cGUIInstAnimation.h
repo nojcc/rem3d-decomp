@@ -18,9 +18,9 @@ class cGUIInstAnimation : public cGUIInstNull {
     virtual void vf1C(MtPropertyList* list);
     virtual void vf20();
     virtual void vf28(f32 delta);
-    virtual void vf2C(Unk0046b3d0* context);
-    virtual void vf30(Unk0046b3d0* context);
-    virtual void vf34(Unk0046b3d0* context);
+    virtual void vf2C(Draw* context);
+    virtual void vf30(Draw* context);
+    virtual void vf34(Draw* context);
     virtual void vf38(const MtMatrix& matrix, const s32* rect);
     virtual void FUN_00269060();       // moves to frame 0
     virtual bool FUN_006cb3cc() const; // probably whether the animation has ended

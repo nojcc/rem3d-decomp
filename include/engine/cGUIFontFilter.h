@@ -1,6 +1,7 @@
 #ifndef ENGINE_C_GUI_FONT_FILTER_H
 #define ENGINE_C_GUI_FONT_FILTER_H
 
+#include "engine/Draw.h"
 #include "engine/MtColor.h"
 #include "engine/MtObject.h"
 #include "engine/ResourceHolder.h"
@@ -34,26 +35,16 @@ class cGUIFontFilter : public MtObject {
         u32 mColor[4];
         u32 unk20[5];
     };
-    struct Context {
-        u32 unk00;
-        cDraw* mpBuffer;
-        u32 unk08_0 : 8;
-        u32 unk08_8 : 12;
-        u32 unk08_20 : 4;
-        u32 unk08_24 : 8;
-        u32 unk0C_0 : 1;
-        u32 unk0C_1 : 31;
-    };
 
     virtual void vf18(MtPropertyList* list) { // adds the filter's properties
     }
-    virtual void vf1C(Context& context, const DrawInfo& info) {
+    virtual void vf1C(Draw& draw, const DrawInfo& info) {
     }
-    virtual void vf20(Context& context) {
+    virtual void vf20(Draw& draw) {
     }
-    virtual void vf24(const Context& context, const DrawInfo& info, const Vertex& letter) { // draws under a letter
+    virtual void vf24(const Draw& draw, const DrawInfo& info, const Vertex& letter) { // draws under a letter
     }
-    virtual void vf28(Context& context) {
+    virtual void vf28(Draw& draw) {
     }
     virtual bool vf2C() const {
         return true;
@@ -84,7 +75,7 @@ class cGUIFontFilterBorder : public cGUIFontFilter {
 
     virtual void vf10(MtPropertyList* list);
     virtual void vf18(MtPropertyList* list);
-    virtual void vf24(const Context& context, const DrawInfo& info, const Vertex& letter);
+    virtual void vf24(const Draw& draw, const DrawInfo& info, const Vertex& letter);
 
     u32 getType() const;
     void setType(u32 type);
@@ -105,7 +96,7 @@ class cGUIFontFilterShading : public cGUIFontFilter {
 
     virtual void vf10(MtPropertyList* list);
     virtual void vf18(MtPropertyList* list);
-    virtual void vf24(const Context& context, const DrawInfo& info, const Vertex& letter);
+    virtual void vf24(const Draw& draw, const DrawInfo& info, const Vertex& letter);
 
     MtColor getColor() const;
     void setColor(const MtColor& color);
@@ -125,10 +116,10 @@ class cGUIFontFilterGradationOverlay : public cGUIFontFilter {
     }
     virtual void vf10(MtPropertyList* list);
     virtual void vf18(MtPropertyList* list);
-    virtual void vf24(const Context& context, const DrawInfo& info, const Vertex& letter);
-    virtual void vf1C(Context& context, const DrawInfo& info); // sets the gradation over a line
-    virtual void vf20(Context& context);                       // sets the state and the texture
-    virtual void vf28(Context& context);
+    virtual void vf24(const Draw& draw, const DrawInfo& info, const Vertex& letter);
+    virtual void vf1C(Draw& draw, const DrawInfo& info); // sets the gradation over a line
+    virtual void vf20(Draw& draw);                       // sets the state and the texture
+    virtual void vf28(Draw& draw);
     virtual bool vf2C() const;
 
     cResource* getTexture(); // probably a texture, as the property is named; not const, by the link order
@@ -150,10 +141,10 @@ class cGUIFontFilterTextureBlend : public cGUIFontFilter {
     }
     virtual void vf10(MtPropertyList* list);
     virtual void vf18(MtPropertyList* list);
-    virtual void vf24(const Context& context, const DrawInfo& info, const Vertex& letter);
-    virtual void vf1C(Context& context, const DrawInfo& info);
-    virtual void vf20(Context& context); // sets the state and the texture
-    virtual void vf28(Context& context);
+    virtual void vf24(const Draw& draw, const DrawInfo& info, const Vertex& letter);
+    virtual void vf1C(Draw& draw, const DrawInfo& info);
+    virtual void vf20(Draw& draw); // sets the state and the texture
+    virtual void vf28(Draw& draw);
     virtual bool vf2C() const;
 
     u32 getType() const;
@@ -174,7 +165,7 @@ class cGUIFontFilterShadow : public cGUIFontFilter {
     }
     virtual void vf10(MtPropertyList* list);
     virtual void vf18(MtPropertyList* list);
-    virtual void vf24(const Context& context, const DrawInfo& info, const Vertex& letter);
+    virtual void vf24(const Draw& draw, const DrawInfo& info, const Vertex& letter);
 
     u32 getDistance() const;
     void setDistance(u32 distance);

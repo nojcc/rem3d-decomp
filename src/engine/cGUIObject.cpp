@@ -240,7 +240,7 @@ void cGUIObject::setLoopStartFrame(u16 frame) {
     mLoopStartFrame = frame;
 }
 
-void cGUIObject::vf28(void* context) {
+void cGUIObject::vf28(Draw* context) {
 }
 
 void cGUIObject::vf1C() {
@@ -329,12 +329,12 @@ void cGUIObject::FUN_001302f4() {
 }
 #endif
 
-void cGUIObject::vf2C(void* context) {
+void cGUIObject::vf2C(Draw* context) {
 }
 
 // The original has the sort inline.
 #ifdef NON_MATCHING
-void cGUIObject::FUN_001303dc(void* context) {
+void cGUIObject::FUN_001303dc(Draw* context) {
     cGUIObject* object = mpChild;
     if (!object) {
         return;
@@ -447,7 +447,7 @@ void cGUIObject::FUN_00130788(cGUIObject* child) {
     }
 }
 
-void cGUIObject::vf24(void* context) {
+void cGUIObject::vf24(Draw* context) {
 }
 
 bool cGUIObject::isFixFrame() const {

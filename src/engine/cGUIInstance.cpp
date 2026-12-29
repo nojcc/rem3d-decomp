@@ -8,7 +8,7 @@
 #include "engine/cGUIVariable.h"
 #include "engine/MtPropertyList.h"
 #include "engine/Unk006f0944.h"
-#include "engine/Unk0046b3d0.h"
+#include "engine/Draw.h"
 
 // The original pushes lr alone: it knows the stack needs of cGUIInstance's constructor, which does not match yet.
 #ifdef NON_MATCHING
@@ -26,7 +26,7 @@ void cGUIInstRoot::vf38(const MtMatrix& matrix, const s32* rect) {
 void cGUIInstRoot::vf28(f32 delta) {
 }
 
-void cGUIInstRoot::vf30(Unk0046b3d0* context) {
+void cGUIInstRoot::vf30(Draw* context) {
 }
 
 // The name is ours: the scale a member takes, at least FLT_EPSILON while flag 20 is set.
@@ -57,10 +57,10 @@ void cGUIInstance::vf18() {
 void cGUIInstance::vf1C(MtPropertyList* list) {
 }
 
-void cGUIInstance::vf2C(Unk0046b3d0* context) {
+void cGUIInstance::vf2C(Draw* context) {
 }
 
-void cGUIInstance::vf34(Unk0046b3d0* context) {
+void cGUIInstance::vf34(Draw* context) {
 }
 
 void cGUIInstance::vf48(const void* data) {
@@ -399,26 +399,26 @@ void cGUIInstNull::setAlignment(u32 alignment) {
     }
 }
 
-void cGUIInstNull::vf30(Unk0046b3d0* context) {
+void cGUIInstNull::vf30(Draw* context) {
     FUN_001ed338(context);
 }
 
 #ifdef NON_MATCHING
-void cGUIInstNull::FUN_001ed338(Unk0046b3d0* context) {
+void cGUIInstNull::FUN_001ed338(Draw* context) {
     u32 pass = mDrawPass;
     if (pass != context->mDrawPass) {
         switch (pass) {
             case 1:
                 context->unk2C = 2;
-                context->unk04->FUN_0048d374(context->unk2C);
+                context->mpDraw->FUN_0048d374(context->unk2C);
                 break;
             case 2:
                 context->unk2C = 12;
-                context->unk04->FUN_0048d374(context->unk2C);
+                context->mpDraw->FUN_0048d374(context->unk2C);
                 break;
             case 3:
                 context->unk2C = 6;
-                context->unk04->FUN_0048d374(context->unk2C);
+                context->mpDraw->FUN_0048d374(context->unk2C);
                 break;
         }
         context->mDrawPass = pass;
@@ -431,7 +431,7 @@ void cGUIInstNull::FUN_001ed338(Unk0046b3d0* context) {
         return;
     }
     context->mDepthState = depth;
-    cDraw* device = context->unk04;
+    cDraw* device = context->mpDraw;
     u32 state = device->mState.unk108[DAT_008bfddc[context->mDepthState][context->unk08_16] & 0xfff];
     u8 ref = context->unk18_18 + context->unk18_2;
     if (device->mState.unk5C != state || device->mState.unk54_0 != ref) {
@@ -518,7 +518,7 @@ u32 cGUIInstNull::getColorControl() const {
     return mColorControl;
 }
 
-void cGUIInstNull::vf34(Unk0046b3d0* context) {
+void cGUIInstNull::vf34(Draw* context) {
     switch (mColorControl) {
         case 0:
             context->FUN_0046b3d0();
@@ -526,7 +526,7 @@ void cGUIInstNull::vf34(Unk0046b3d0* context) {
     }
 }
 
-void cGUIInstNull::vf2C(Unk0046b3d0* context) {
+void cGUIInstNull::vf2C(Draw* context) {
     switch (mColorControl) {
         case 0: {
             MtColor color = mAmbientColor;
@@ -764,7 +764,7 @@ void cGUIInstAnimation::vf28(f32 delta) {
     }
 }
 
-void cGUIInstAnimation::vf34(Unk0046b3d0* context) {
+void cGUIInstAnimation::vf34(Draw* context) {
     switch (mMask) {
         case 1:
         case 2:
@@ -774,7 +774,7 @@ void cGUIInstAnimation::vf34(Unk0046b3d0* context) {
     cGUIInstNull::vf34(context);
 }
 
-void cGUIInstAnimation::vf2C(Unk0046b3d0* context) {
+void cGUIInstAnimation::vf2C(Draw* context) {
     switch (mMask) {
         case 1:
         case 2:

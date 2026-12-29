@@ -34,7 +34,7 @@ struct cGUITextState {
         virtual void vf10();
         virtual void vf14();
         virtual void vf18();
-        virtual void vf1C(Unk0046b3d0* context, void* state); // probably what the step changes
+        virtual void vf1C(Draw* context, void* state); // probably what the step changes
     };
 
     u32 mColor;
@@ -101,14 +101,14 @@ class cGUIInstMessage : public cGUIInstNull {
     virtual ~cGUIInstMessage();
     virtual void vf10(MtPropertyList* list);
     virtual void vf28(f32 delta);
-    virtual void vf30(Unk0046b3d0* context);
+    virtual void vf30(Draw* context);
     virtual void vf3C() const;
     virtual void vf50(const char* text, u32 arg); // lays the text out
-    virtual void vf54(Unk0046b3d0* context, cGUITextState* state);
-    virtual void vf58(Unk0046b3d0* context, cGUITextState* state, const u32* color);
-    virtual void vf5C(Unk0046b3d0* context, cGUITextState* state, const cGUITextNode* node);
-    virtual void vf60(Unk0046b3d0* context, cGUITextState* state, const cGUITextNode* node);
-    virtual void vf64(Unk0046b3d0* context, cGUITextState* state, const cGUITextNode* node);
+    virtual void vf54(Draw* context, cGUITextState* state);
+    virtual void vf58(Draw* context, cGUITextState* state, const u32* color);
+    virtual void vf5C(Draw* context, cGUITextState* state, const cGUITextNode* node);
+    virtual void vf60(Draw* context, cGUITextState* state, const cGUITextNode* node);
+    virtual void vf64(Draw* context, cGUITextState* state, const cGUITextNode* node);
 
     // Behind the properties, from Billboard to FontSize and the pair after it.
     u32 FUN_006c6e24() const;

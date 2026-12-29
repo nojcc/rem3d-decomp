@@ -12,9 +12,9 @@ class cGUIInstNull : public cGUIInstance {
     virtual ~cGUIInstNull();
     virtual void vf10(MtPropertyList* list);
     virtual void vf28(f32 delta);
-    virtual void vf2C(Unk0046b3d0* context);
-    virtual void vf30(Unk0046b3d0* context);
-    virtual void vf34(Unk0046b3d0* context);
+    virtual void vf2C(Draw* context);
+    virtual void vf30(Draw* context);
+    virtual void vf34(Draw* context);
     virtual void vf38(const MtMatrix& matrix, const s32* rect);
 
     u32 getDrawPass() const;
@@ -48,7 +48,7 @@ class cGUIInstNull : public cGUIInstance {
     void setRotationX(f32 degrees);
     void setRotationY(f32 degrees);
     void setRotationZ(f32 degrees);
-    void FUN_001ed338(Unk0046b3d0* context); // probably applies the draw state
+    void FUN_001ed338(Draw* context); // probably applies the draw state
 
     u32 mDrawPass : 4;
     u32 mDepthState : 4;

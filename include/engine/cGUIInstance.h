@@ -6,7 +6,7 @@
 
 class Unk006f0944;
 class Unk006f0334;
-class Unk0046b3d0;
+class Draw;
 
 // Probably an object a GUI shows: it has a parent, a list of children and a matrix.
 class cGUIInstance : public MtObject {
@@ -28,9 +28,9 @@ class cGUIInstance : public MtObject {
     virtual void vf24() {
     } // removed from every vtable in the image
     virtual void vf28(f32 delta) = 0;
-    virtual void vf2C(Unk0046b3d0* context);
-    virtual void vf30(Unk0046b3d0* context) = 0;
-    virtual void vf34(Unk0046b3d0* context);
+    virtual void vf2C(Draw* context);
+    virtual void vf30(Draw* context) = 0;
+    virtual void vf34(Draw* context);
     virtual void vf38(const MtMatrix& matrix, const s32* rect) = 0;
     virtual void vf3C() const;              // const, as the link order of cGUIInstMessage's shows
     virtual void* vf40(u32 size);           // allocates
