@@ -122,7 +122,7 @@ class uBaseEffect : public uCoord {
     u32 unk118_26 : 1;
     u32 unk118_27 : 1;
     u32 unk118_28 : 4;
-    void* unk11C; // uEffectEmitter stores itself here
+    cUnit* unk11C; // uEffectEmitter stores itself here
     MtMatrix unk120;
     MtVector3 mOfs;
     MtVector3 mDir;

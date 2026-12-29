@@ -223,8 +223,7 @@ bool uEffect::vf90() {
         result = false;
         mpParent = 0;
     }
-    cUnit* unit = static_cast<cUnit*>(unk11C);
-    if (unit && unit->getBeFlag() != 2 && unit->getBeFlag() != 1) {
+    if (unk11C && unk11C->getBeFlag() != 2 && unk11C->getBeFlag() != 1) {
         result = false;
         unk11C = 0;
     }
