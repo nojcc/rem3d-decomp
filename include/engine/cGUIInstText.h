@@ -16,9 +16,9 @@ class cGUIInstText : public cGUIInstMessage {
     virtual void vf28(f32 delta);
     virtual void vf50(const char* text, u32 arg);
     virtual void vf54(Draw* context, cGUITextState* state);
-    virtual void vf68(f32 speed); // of the property TypingSpeed
-    virtual void vf6C(u32 value); // probably for a derived class, at a step of type 17
-    virtual void vf70(Draw* context, cGUITextState* state, u32 value); // likewise, to draw one
+    virtual void vf68(f32 speed);          // of the property TypingSpeed
+    virtual void vf6C(cGUITextData* data); // probably for a derived class, at a step of type 17
+    virtual void vf70(Draw* context, cGUITextState* state, cGUITextData* data); // likewise, to draw one
 
     // The names are ours.
     enum { FLAG_STAY_CANCEL = 1, FLAG_NEXT_PAGE = 2, FLAG_SKIP = 4 };

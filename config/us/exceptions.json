@@ -2,6 +2,7 @@
   "layouts": [
     {"file": "include/engine/Unk0066def8.h", "symbol": "Unk0066def8", "kind": "layout", "reason": "The executable constructs these with an empty constructor of their own at 0x66def8, so they are not the vector types, whose constructors are inline."},
     {"file": "include/engine/rGUI.h", "symbol": "rGUI::Font", "kind": "layout", "reason": "A record of a layout's loaded table of fonts: a number, the font and a third word. sLtPrimitive's list is what it hands to its draw function."},
+    {"file": "include/engine/rGUIIconInfo.h", "symbol": "rGUIIconInfo::Entry", "kind": "layout", "reason": "A name and the number it stands for, the entries of the icon lists; only its shape is shared with the others."},
     {"file": "include/engine/sLtPrimitive.h", "symbol": "sLtPrimitive::DrawList", "kind": "layout", "reason": "The argument of the draw function: a word, a pointer to sort entries and their number. rGUI's record is a font of a loaded layout."},
     {"file": "include/engine/uGUI.h", "symbol": "Unk00475634", "kind": "layout", "reason": "Two GUI steps, called and returned to; uGameModel's two-pointer types are a resource's class and path and the ends of a list of them."},
     {"file": "include/game/uGameModel.h", "symbol": "mercs::Unk004e8b24Entry", "kind": "layout", "reason": "A class and a path, as slot 0x70 of a game model lists them; no other two-pointer type holds these."},
@@ -198,6 +199,7 @@
     {"file": "include/engine/rNavigationMesh.h", "symbol": "rNavigationMesh::nodeData unk3C", "kind": "field", "reason": "A stream-loaded array with its count beside it, freed by the destructor; its elements are not identified."},
     {"file": "include/engine/sEffect.h", "symbol": "sEffect mpTempBuff", "kind": "field", "reason": "Raw temporary buffer memory, sliced by number; the generators' draw code is not written."},
     {"file": "include/engine/sEffect.h", "symbol": "sEffect::FUN_0065e38c FUN_0065e38c", "kind": "return", "reason": "Raw temporary buffer memory, sliced by number; the generators' draw code is not written."},
+    {"file": "include/engine/sGUI.h", "symbol": "sGUI::vf50 p", "kind": "param", "reason": "Frees raw memory: it releases the system's arrays of different types."},
     {"file": "include/engine/sLtPrimitive.h", "symbol": "sLtPrimitive::FUN_001f7714 owner", "kind": "param", "reason": "The owner is only used as a number (address shifted right by 8); callers pass their this (0x3bac14) or a pointer from their draw parameters (0x28c090)."},
     {"file": "include/engine/sLtPrimitive.h", "symbol": "sLtPrimitive::FUN_001f774c owner", "kind": "param", "reason": "The owner is only used as a number (address shifted right by 8); callers pass their this (0x3bac14) or a pointer from their draw parameters (0x28c090)."},
     {"file": "include/engine/sLtRender.h", "symbol": "sLtRender unk6c30", "kind": "field", "reason": "Loads show an object with pointers at 0x48 and 0xd4 (0x187ed0, 0x2667e8, 0x682d58); no store is found and the class is not identified."},
@@ -229,6 +231,7 @@
     {"file": "src/engine/nNetworkProtocol.cpp", "symbol": "ProtocolBroadcast::vf34 data", "kind": "local", "reason": "Raw data of a received packet, whose layout depends on the packet's type."},
     {"file": "src/engine/nNetworkProtocol.cpp", "symbol": "ProtocolUnrel::vf34 data", "kind": "local", "count": 2, "reason": "Raw data of a received packet, whose layout depends on the packet's type."},
     {"file": "src/engine/sEffect.cpp", "symbol": "sEffect::FUN_0065e38c sEffect::FUN_0065e38c", "kind": "return", "reason": "Raw temporary buffer memory, sliced by number; the generators' draw code is not written."},
+    {"file": "src/engine/sGUI.cpp", "symbol": "sGUI::vf50 p", "kind": "param", "reason": "Frees raw memory: it releases the system's arrays of different types."},
     {"file": "src/engine/sLtPrimitive.cpp", "symbol": "sLtPrimitive::FUN_001f7714 owner", "kind": "param", "reason": "The owner is only used as a number (address shifted right by 8); callers pass their this (0x3bac14) or a pointer from their draw parameters (0x28c090)."},
     {"file": "src/engine/sLtPrimitive.cpp", "symbol": "sLtPrimitive::FUN_001f774c owner", "kind": "param", "reason": "The owner is only used as a number (address shifted right by 8); callers pass their this (0x3bac14) or a pointer from their draw parameters (0x28c090)."},
     {"file": "src/engine/sScene.cpp", "symbol": "sScene::FUN_00621404 a", "kind": "param", "reason": "The comparison function of qsort: its signature takes untyped element pointers."},

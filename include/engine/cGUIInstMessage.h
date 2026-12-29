@@ -13,9 +13,14 @@ struct cGUITextState;
 
 // One step of a laid out text. The steps make a list.
 struct cGUITextNode {
+    // Values of mType.
+    static const u32 TYPE_POLYGON_A = 4; // holds a polygon of the system
+    static const u32 TYPE_POLYGON_B = 5; // likewise
+    static const u32 TYPE_DATA = 17;     // holds what sGUI::vf3C frees
+
     u32 mType : 8; // 0, 1, 2, 4, 5 and 16 are drawn, 3 and 9 to 17 time a text that is typed out
     u32 mFlag : 8;
-    u32 : 16;
+    u32 mPolygon : 16; // of TYPE_POLYGON_A and TYPE_POLYGON_B
     u32 unk04;
     f32 unk08; // of type 16, probably the height of a line
     cGUITextNode* mpNext;
@@ -27,7 +32,8 @@ struct cGUITextNode {
         f32 mInterval;    // of type 3
         f32 mSize[2];     // of type 1
     } u;
-    u32 unk18; // of type 17
+    cGUITextData* unk18; // of TYPE_DATA; what a subclass of sGUI puts there is not known
+    u32 unk1C[2];
 };
 
 // Lays a text out; lives on the stack while it does.

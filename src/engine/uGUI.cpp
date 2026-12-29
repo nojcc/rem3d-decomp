@@ -1,11 +1,9 @@
 #include "engine/uGUI.h"
 #include "engine/MtPropertyList.h"
 #include "engine/cGUIInstance.h"
+#include "engine/sGUI.h"
 #include "engine/sLtRender.h"
 #include "engine/sMain.h"
-
-// Probably what turns the layout over for a screen that is drawn the other way up.
-extern const MtMatrix DAT_00917548;
 
 uGUI::MyDTI uGUI::DTI("uGUI", dtiOf<uCoord>(), sizeof(uGUI), 0, 0, 0, 0);
 uGUIScheduler::MyDTI uGUIScheduler::DTI("uGUIScheduler", dtiOf<uGUI>(), sizeof(uGUIScheduler), 0, 0, 0, 0);
@@ -254,10 +252,7 @@ void uGUI::FUN_0047591c(f32 delta) {
 
 void uGUISubtitles::vf70() {
     unk858[0] = '\0';
-    if (unk16C) {
-        unk16C->FUN_00697960();
-        unk16C = 0;
-    }
+    releaseResource(unk16C);
     uGUI::vf70();
 }
 
@@ -288,10 +283,7 @@ void uGUI::vf70() {
             vf78(unk118);
             unk118 = 0;
         }
-        if (mpResource) {
-            mpResource->FUN_00697960();
-            mpResource = 0;
-        }
+        releaseResource(mpResource);
     }
 }
 

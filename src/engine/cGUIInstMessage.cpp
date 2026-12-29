@@ -120,8 +120,8 @@ void cGUIInstMessage::vf54(Draw* context, cGUITextState* state) {
             case 14:
             case 15:
                 break;
-            case 4:
-            case 5:
+            case cGUITextNode::TYPE_POLYGON_A:
+            case cGUITextNode::TYPE_POLYGON_B:
                 vf64(context, state, node);
                 break;
             case 16:
@@ -290,8 +290,8 @@ void cGUIInstMessage::FUN_0024d3ac(const MtColor& color) {
         mColor.rgba = rgba;
         for (cGUITextNode* node = mpText; node; node = node->mpNext) {
             switch (node->mType) {
-                case 4:
-                case 5:
+                case cGUITextNode::TYPE_POLYGON_A:
+                case cGUITextNode::TYPE_POLYGON_B:
                     node->mFlag |= 0x10;
                     node->mFlag |= 0x20;
                     break;
@@ -409,10 +409,10 @@ void cGUIInstText::FUN_001eedb8() {
     unkF8 |= FLAG_STAY_CANCEL;
 }
 
-void cGUIInstText::vf6C(u32 value) {
+void cGUIInstText::vf6C(cGUITextData* data) {
 }
 
-void cGUIInstText::vf70(Draw* context, cGUITextState* state, u32 value) {
+void cGUIInstText::vf70(Draw* context, cGUITextState* state, cGUITextData* data) {
 }
 
 void cGUIInstText::FUN_001ee948() {
@@ -432,8 +432,8 @@ void cGUIInstText::FUN_001ee948() {
             case 3:
                 unk108 = unk114->u.mInterval;
                 break;
-            case 4:
-            case 5:
+            case cGUITextNode::TYPE_POLYGON_A:
+            case cGUITextNode::TYPE_POLYGON_B:
             case 6:
                 if (!waiting) {
                     if (unk104 >= unk108) {
@@ -467,7 +467,7 @@ void cGUIInstText::FUN_001ee948() {
                     waiting = true;
                 }
                 break;
-            case 17:
+            case cGUITextNode::TYPE_DATA:
                 vf6C(unk114->unk18);
                 break;
         }
@@ -582,8 +582,8 @@ void cGUIInstText::vf54(Draw* context, cGUITextState* state) {
             case 14:
             case 15:
                 break;
-            case 4:
-            case 5:
+            case cGUITextNode::TYPE_POLYGON_A:
+            case cGUITextNode::TYPE_POLYGON_B:
                 vf64(context, state, node);
                 break;
             case 16:
@@ -593,7 +593,7 @@ void cGUIInstText::vf54(Draw* context, cGUITextState* state) {
                 state->mSize[0] = node->u.mSize[0];
                 state->mSize[1] = node->u.mSize[1];
                 break;
-            case 17:
+            case cGUITextNode::TYPE_DATA:
                 vf70(context, state, node->unk18);
                 break;
         }

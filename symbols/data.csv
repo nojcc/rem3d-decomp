@@ -170,6 +170,7 @@ vaddr,name,unit
 0083ab30,.constdata,src/engine/sCollisionCollider
 0083ae00,DAT_0083ae00,
 0083ae20,DAT_0083ae20,
+0083ae68,.constdata,src/engine/sGUI
 0083b4dc,.constdata,src/engine/sLtPrimitive
 0083bb4c,.constdata,src/engine/sLtRender
 0083c1b8,.constdata,src/engine/sMain
@@ -370,6 +371,7 @@ vaddr,name,unit
 0085db90,_ZTV30cGUIFontFilterGradationOverlay,
 0085dc10,_ZTV3rAI,
 0085dc58,_ZTV3sAI,
+0085dd40,_ZTV4sGUI,
 0085dd9c,_ZTV4sPad,
 0085ddcc,_ZTV4uFog,
 0085de18,_ZTV4uGUI,
@@ -701,6 +703,7 @@ vaddr,name,unit
 00878dd8,_ZTVN4nYuv11EncodeParamE,
 00878e0c,_ZTVN4nYuv9RgbBufferE,
 00878e40,_ZTVN4nYuv9YuvBufferE,
+00878f0c,_ZTVN4sGUI5MyDTIE,
 00878f20,_ZTVN4sPad3Pad5MyDTIE,
 00878f34,_ZTVN4sPad3PadE,
 00878f54,_ZTVN4sPad5MyDTIE,
@@ -1494,6 +1497,7 @@ vaddr,name,unit
 0090fb74,_ZN10sCollision12TriangleInfo3DTIE,
 0090fb98,_ZN10sCollision11SbcLockInfo3DTIE,
 0090fbbc,_ZN7sEffect3DTIE,
+0090fbe0,_ZN4sGUI3DTIE,
 0090fc70,_ZN12sLtPrimitive3DTIE,
 0090fc94,_ZN9sLtRender3DTIE,
 0090fcdc,_ZN8sLtSound3DTIE,
