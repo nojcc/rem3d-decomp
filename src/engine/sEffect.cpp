@@ -1,11 +1,11 @@
-#include "engine/Unk008be7a0.h"
+#include "engine/sApp.h"
 #include "engine/sEffect.h"
 #include "engine/sMain.h"
 
 // The level of detail to use below, inside and beyond each range.
 extern const u32 DAT_0083ae20[][3];
 // The choices of the effect volume.
-extern const Unk008be7a0Item DAT_0083ae00[];
+extern const sApp::Choice DAT_0083ae00[];
 
 MT_NEW_INSTANCE(sEffect)
 
@@ -328,11 +328,11 @@ sEffect::sEffect() {
     FUN_0065f640(5, 3000.0f);
     FUN_0065f640(6, 2000.0f);
     FUN_0065f640(7, 1000.0f);
-    if (DAT_008be7a0) {
-        DAT_008be7a0->FUN_00470b34(2,
-                                   MtProperty(this, "EffectVolume", MtProperty::TYPE_U32, &sEffect::getEffectVolume,
-                                              &sEffect::setEffectVolume),
-                                   DAT_0083ae00, 0, 0, 1);
+    if (sApp::mpInstance) {
+        sApp::mpInstance->FUN_00470b34(2,
+                                       MtProperty(this, "EffectVolume", MtProperty::TYPE_U32, &sEffect::getEffectVolume,
+                                                  &sEffect::setEffectVolume),
+                                       DAT_0083ae00, 0, 0, 1);
     }
     vf18();
 }

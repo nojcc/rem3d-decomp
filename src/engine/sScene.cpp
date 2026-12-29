@@ -1,5 +1,5 @@
 #include "engine/MtPropertyList.h"
-#include "engine/Unk008be7a0.h"
+#include "engine/sApp.h"
 #include "engine/cResource.h"
 #include "engine/nDrawTexture.h"
 #include "engine/sLtShader.h"
@@ -16,10 +16,10 @@
 
 extern const MtVector4 DAT_008eda10;
 // The choices of the texture detail and of the number of the mip levels a texture may lose.
-const Unk008be7a0Item sDetailItems[] = { { "HIGHEST", 0 }, { "HIGH", 1 },   { "MEDIUM", 2 },
-                                         { "LOW", 3 },     { "LOWEST", 4 }, { 0, 0 } };
-const Unk008be7a0Item sMipLimitItems[] = { { "1", 0 },  { "2", 1 },  { "4", 2 },   { "8", 3 },   { "16", 4 },
-                                           { "32", 5 }, { "64", 6 }, { "128", 7 }, { "256", 8 }, { 0, 0 } };
+const sApp::Choice sDetailItems[] = { { "HIGHEST", 0 }, { "HIGH", 1 },   { "MEDIUM", 2 },
+                                      { "LOW", 3 },     { "LOWEST", 4 }, { 0, 0 } };
+const sApp::Choice sMipLimitItems[] = { { "1", 0 },  { "2", 1 },  { "4", 2 },   { "8", 3 },   { "16", 4 },
+                                        { "32", 5 }, { "64", 6 }, { "128", 7 }, { "256", 8 }, { 0, 0 } };
 
 MT_NEW_INSTANCE_ARGS(sScene, (0x800, 0x800))
 
@@ -69,8 +69,8 @@ sScene::sScene(u32 unitNum, u32 entityNum) {
     memset(unk568, 0, sizeof(unk568));
     unk568[0] = FUN_0061dc44(2, sLtShader::getInstance()->unk2C[9].unk0);
     unk568[3] = FUN_0061ce78(3, sLtShader::getInstance()->unk2C[9].unk0);
-    DAT_008be7a0->FUN_00470b34(2, MtProperty(this, "TextureDetail", &mTextureDetail), sDetailItems, 0, 0, 1);
-    DAT_008be7a0->FUN_00470b34(2, MtProperty(this, "TextureMipLimite", &mTextureMipLimit), sMipLimitItems, 0, 0, 1);
+    sApp::mpInstance->FUN_00470b34(2, MtProperty(this, "TextureDetail", &mTextureDetail), sDetailItems, 0, 0, 1);
+    sApp::mpInstance->FUN_00470b34(2, MtProperty(this, "TextureMipLimite", &mTextureMipLimit), sMipLimitItems, 0, 0, 1);
 }
 #endif
 

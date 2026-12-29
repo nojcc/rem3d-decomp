@@ -1,6 +1,6 @@
 #include "engine/sMain.h"
 #include "engine/MtPropertyList.h"
-#include "engine/Unk008be7a0.h"
+#include "engine/sApp.h"
 #include "sdk/svc.h"
 
 #include <string.h>
@@ -130,8 +130,8 @@ sMain::sMain() {
     memset(unkBC, 0, sizeof(unkBC));
     memset(unkD4, 0, sizeof(unkD4));
     unkF0.reset();
-    if (Unk008be7a0* unk = DAT_008be7a0) {
-        unk->FUN_00470ae8(
+    if (sApp* app = sApp::mpInstance) {
+        app->FUN_00470ae8(
             0x40, MtProperty(this, "JobThread", MtProperty::TYPE_U32, &sMain::FUN_00608cd0, &sMain::setJobThreadNum), 1,
             mCPULogicalProcessorNum, 0, 0);
     }
