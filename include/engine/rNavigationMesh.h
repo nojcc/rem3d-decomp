@@ -34,6 +34,16 @@ class rNavigationMesh : public rAIPathBase {
         u8 unk44; // set when the arrays belong to another
     };
 
+    class nodeInfo : public MtObject {
+        MT_CLASS(nodeInfo)
+
+        virtual ~nodeInfo();
+        virtual void vf10(MtPropertyList* list);
+
+        u32 mNodeOffset;
+        MtAABB mAABB;
+    };
+
     // The three words the properties name mCoreHeader. The type's name is ours.
     struct CoreHeader {
         u32 magic;
@@ -56,7 +66,7 @@ class rNavigationMesh : public rAIPathBase {
     char unk78[0x18];
     nodeData* mpNode;
     u32 mNumberOfNode;
-    void* mpNodeInfo; // records of 40 bytes
+    nodeInfo* mpNodeInfo;
     u32 mNumberOfNodeInfo;
     char unkA0[0x10];
 };
