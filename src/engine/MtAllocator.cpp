@@ -113,9 +113,10 @@ void* MtDefaultAllocator::vf28(u32 size, u32 align, u32, u32) {
         FUN_0018d1dc();
         return 0;
     }
-    u32* p = reinterpret_cast<u32*>(reinterpret_cast<u32>(raw + align + 8) & ~(align - 1));
-    p[-2] = reinterpret_cast<u32>(raw);
-    p[-1] = size;
+    u8* p = reinterpret_cast<u8*>(reinterpret_cast<u32>(raw + align + sizeof(Header)) & ~(align - 1));
+    Header* header = Header::of(p);
+    header->mpRaw = raw;
+    header->mSize = size;
     mUsedSize += size;
     mTotalSize += size;
     FUN_0018d1dc();
@@ -128,9 +129,9 @@ void MtDefaultAllocator::memFree(void* p) {
     if (!p) {
         return;
     }
-    u32* header = static_cast<u32*>(p);
-    u32 size = *--header;
-    void* raw = reinterpret_cast<void*>(header[-1]);
+    Header* header = Header::of(p);
+    u32 size = header->mSize;
+    u8* raw = header->mpRaw;
     FUN_0018d13c();
     mUsedSize -= size;
     mTotalSize -= size;
@@ -140,7 +141,7 @@ void MtDefaultAllocator::memFree(void* p) {
 #endif
 
 u32 MtDefaultAllocator::vf30(void* p) {
-    return p ? static_cast<u32*>(p)[-1] : 0;
+    return p ? Header::of(p)->mSize : 0;
 }
 
 // Which list of free blocks holds those of this size. The names of these helpers are ours.
@@ -339,7 +340,7 @@ u32 MtVirtualAllocator::vf30(void* p) {
         return 0;
     }
     FUN_0018d13c();
-    u32 size = (static_cast<u32*>(p)[-4] << 4) - 32;
+    u32 size = (Block::of(p)->mUnits << 4) - sizeof(Block);
     FUN_0018d1dc();
     return size;
 }

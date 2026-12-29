@@ -8,6 +8,16 @@
 class MtDefaultAllocator : public MtAllocator {
     MT_CLASS(MtDefaultAllocator)
 
+    // What precedes a block. The names are ours.
+    struct Header {
+        static Header* of(void* p) {
+            return static_cast<Header*>(p) - 1;
+        }
+
+        u8* mpRaw; // what malloc returned
+        u32 mSize;
+    };
+
     virtual void* memAlloc(u32 size, u32 align);
     virtual void* memAlloc(u32 size, u32 align, u32 id);
     virtual void* vf28(u32 size, u32 align, u32 id, u32 flags);
@@ -81,6 +91,17 @@ class MtBlockAllocator : public MtAllocator {
 // Another heap in an area of its own.
 class MtVirtualAllocator : public MtAllocator {
     MT_CLASS(MtVirtualAllocator)
+
+    // What precedes a block. The names are ours.
+    struct Block {
+        static Block* of(void* p) {
+            return static_cast<Block*>(p) - 1;
+        }
+
+        char unk00[0x10];
+        u32 mUnits; // of 16 bytes, with this header
+        char unk14[0xc];
+    };
 
     virtual ~MtVirtualAllocator();
     virtual void vf10(MtPropertyList* list);
