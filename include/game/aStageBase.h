@@ -67,7 +67,7 @@ class aStageBase : public cFlowManageArea {
         aStageBase* mpStage; // the name is ours
     };
 
-    // Probably what one entry of a stage's set of resources holds.
+    // Probably what one entry of a stage's set of resources holds. The name is ours.
     struct Resources {
         Resources() : unk0(0), unk4(0), unk8(0) {
         }
@@ -89,10 +89,12 @@ class aStageBase : public cFlowManageArea {
     virtual void vf38();
     virtual void vf3C();
     virtual const char* vf40() const; // probably the path of the stage's archive
+    // The slots of vf44 and vf48 are zero in every vtable in the image, their functions removed by the linker: that
+    // their bodies are empty is assumed.
     virtual void vf44() {
-    } // removed from every vtable in the image
+    }
     virtual void vf48() {
-    } // removed from every vtable in the image
+    }
 
     bool FUN_004d6b40();                  // loads the characters' archives
     bool FUN_004d7334();                  // loads the weapons' archives
