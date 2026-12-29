@@ -2761,6 +2761,20 @@ address,name,unit
 0063a118,_ZN6uCoordD1Ev,src/engine/uCoord
 0063aff0,_ZN6uModel10Constraint4vf20Ej,src/engine/uActorModel
 0063aff8,_ZN6uModel10Constraint4vf1CEv,src/engine/uActorModel
+0063b1fc,_ZN6uModel12FUN_0063b1fcEj,src/engine/uModel
+0063b2f4,_ZN6uModel12FUN_0063b2f4EPNS_5JointEj,src/engine/uModel
+0063f6cc,_ZN6uModel12FUN_0063f6ccEv,src/engine/uModel
+0063f6d4,_ZN6uModel12FUN_0063f6d4EP11rMotionListj,src/engine/uModel
+0063febc,_ZN6uModel12FUN_0063febcEv,src/engine/uModel
+0063ff84,_ZN6uModel12FUN_0063ff84Ej,src/engine/uModel
+0063ff90,_ZN6uModel4vf44Ev,src/engine/uModel
+006401c0,_ZN6uModel4vf48Ev,src/engine/uModel
+00640cec,_ZN6uModel4vf60Ej,src/engine/uModel
+00640ea0,_ZN6uModel12FUN_00640ea0EPNS_12JointDAGNodeE,src/engine/uModel
+00640f40,_ZN6uModel12FUN_00640f40Ev,src/engine/uModel
+006428b8,_ZN6uModel12FUN_006428b8Ej,src/engine/uModel
+00643294,_ZN6uModel4vf20Ev,src/engine/uModel
+006432c4,_ZN6uModel4vf28Ev,src/engine/uModel
 00643338,_ZN6uModel5Joint4vf10EP14MtPropertyList,src/engine/uModel
 00643918,_ZN6uModel5Joint12FUN_00643918Ev,src/engine/uModel
 00643948,_ZN6uModel5Joint12FUN_00643948Ej,src/engine/uModel
@@ -2780,6 +2794,8 @@ address,name,unit
 00644310,_ZN6uModel6MotionC1Ev,src/engine/uModel
 00644428,_ZN6uModel6MotionD0Ev,src/engine/uModel
 00644474,_ZN6uModel6MotionD1Ev,src/engine/uModel
+006444ac,_ZN6uModel7getNameEv,src/engine/uModel
+00644efc,_ZN6uModel4vf64Ejjfff,src/engine/uModel
 0064523c,_ZN6uMovie4vf10EP14MtPropertyList,src/engine/uMovie
 00645fa4,_ZN6uMovie4vf3CEv,src/engine/uMovie
 00645fe0,_ZN6uMovie5MyDTID1Ev,src/engine/uMovie
@@ -4389,6 +4405,7 @@ address,name,unit
 00719998,_ZNK6uCoord4vf4CEi,src/engine/uCoord
 007199a0,_ZNK6uCoord5MyDTI11newInstanceEv,src/engine/uCoord
 00719ba0,_ZNK6uModel10Constraint5MyDTI11newInstanceEv,src/engine/uModel
+00719c68,_ZNK6uModel4vf4CEi,src/engine/uModel
 00719cac,_ZNK6uModel5Joint11getChildNumEv,src/engine/uModel
 00719d9c,_ZNK6uModel5Joint12FUN_00719d9cEv,src/engine/uModel
 00719dac,_ZNK6uModel5Joint11getSymmetryEv,src/engine/uModel

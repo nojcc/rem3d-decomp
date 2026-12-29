@@ -1,4 +1,6 @@
 #include "engine/uModel.h"
+#include "engine/rMotionList.h"
+#include "engine/sScene.h"
 
 #include <string.h>
 
@@ -106,6 +108,8 @@ void uModel::Motion::setMotionNo(u32 no) {
     mInterCount = mInterFrame;
 }
 
+// NON_MATCHING: the original reads a key's value whether or not it is used, returns 0 by an exit of its own and ends
+// the loop with branches. This is 24 words against 28, and 40 words off.
 #ifdef NON_MATCHING
 u32 uModel::Motion::FUN_00643aac(u32 no, s32 from, s32 to) {
     const Sequence* sequence = mpSequence[no];
@@ -176,3 +180,262 @@ bool uModel::Motion::FUN_00719ea0() const {
 }
 
 MT_NEW_INSTANCE(uModel::Motion)
+
+void uModel::FUN_0063b1fc(u32 num) {
+    if (mBlendNum == num) {
+        return;
+    }
+    if (mpModel == 0 || unk258 == 0) {
+        mBlendNum = num;
+        return;
+    }
+    u32 jointNum = unk258;
+    for (u32 i = 0; i < mBlendNum; i++) {
+        DTI.getAllocator()->memFree(mMotion[i].unk128);
+        mMotion[i].unk128 = 0;
+    }
+    mBlendNum = num;
+    if (jointNum) {
+        for (u32 i = 0; i < mBlendNum; i++) {
+            u32 size = jointNum * sizeof(Motion::Unk128);
+            Motion::Unk128* work = static_cast<Motion::Unk128*>(DTI.getAllocator()->memAlloc(size, 16));
+            mMotion[i].unk128 = work;
+            if (work) {
+                memset(work, 0, size);
+            }
+            mMotion[i].mState |= 2;
+        }
+    }
+}
+
+void uModel::FUN_0063b2f4(Joint* joint, u32 no) {
+}
+
+// NON_MATCHING: the original calls FUN_0063febc, which is inlined here.
+#ifdef NON_MATCHING
+void uModel::FUN_0063d7a0() {
+    Joint work;
+    u32 num = unk258;
+    for (u32 i = 0; i < num; i++) {
+        u32 depth = 0;
+        for (Joint* joint = &unk25C[i]; joint->FUN_00719d9c() != 255; joint = &unk25C[joint->FUN_00719d9c()]) {
+            depth++;
+        }
+        unk25C[i].mDepth = depth;
+        unk25C[i].unk98_16 = 0;
+    }
+    for (u32 i = 0; i < num; i++) {
+        if (unk25C[i].mpConstraint && unk25C[i].unk9C == this) {
+            Joint* joint = &unk25C[i];
+            joint->unk98_16 = 1;
+            while (joint->FUN_00719d9c() != 255) {
+                joint = &unk25C[joint->FUN_00719d9c()];
+                joint->unk98_16 = 1;
+            }
+        }
+    }
+    unkEmpty();
+    FUN_0063febc();
+}
+#endif
+
+u32 uModel::FUN_0063f6cc() {
+    return sizeof(mpMotionList) / sizeof(mpMotionList[0]);
+}
+
+void uModel::FUN_0063f6d4(rMotionList* list, u32 bank) {
+}
+
+void uModel::FUN_0063febc() {
+    u32 num = unk258;
+    if (num == 0) {
+        return;
+    }
+    for (u32 i = 0; i < num; i++) {
+        unk264[i] = i;
+    }
+    if (num >= 2) {
+        for (u32 i = 0; i < num - 1; i++) {
+            for (u32 j = i + 1; j < num; j++) {
+                const Joint& first = unk25C[unk264[i]];
+                const Joint& second = unk25C[unk264[j]];
+                if (first.mDepth > second.mDepth) {
+                    u8 index = unk264[j];
+                    unk264[j] = unk264[i];
+                    unk264[i] = index;
+                }
+            }
+        }
+    }
+}
+
+rMotionList* uModel::FUN_0063ff84(u32 bank) {
+    return mpMotionList[bank];
+}
+
+void uModel::vf44() {
+    uBaseModel::vf44();
+    FUN_0063ffa8();
+}
+
+void uModel::vf48() {
+    if (mMotionCalcFlag & 0x82004140) {
+        vf60(0);
+        return;
+    }
+    uBaseModel::vf48();
+    u32 num = unk258;
+    if (mMotionCalcFlag & 0x1000000) {
+        if (unkC89) {
+            FUN_00640304();
+            unkC89 = false;
+        }
+        for (u32 i = 0; i < num; i++) {
+            Joint* joint = &unk25C[unk264[i]];
+            if (!(joint->getAttr() & 0x20)) {
+                FUN_006444f0(joint);
+                if (joint->mpConstraint) {
+                    joint->mpConstraint->vf18(joint, this);
+                }
+            }
+        }
+    } else {
+        for (u32 i = 0; i < num; i++) {
+            Joint* joint = &unk25C[i];
+            if (!(joint->getAttr() & 0x20)) {
+                FUN_006444f0(joint);
+            }
+        }
+    }
+    putJointsMoved();
+}
+
+void uModel::vf60(u32 flags) {
+    if (flags & 4) {
+        uBaseModel::vf48();
+        return;
+    }
+    if (unkC89) {
+        FUN_00640304();
+        unkC89 = false;
+    }
+    uBaseModel::vf48();
+    u32 calc = mMotionCalcFlag;
+    u32 num = unk258;
+    bool constrain = !((calc & 0x1000000) && (flags & 2));
+    u32 only = flags & 1;
+    if (calc & 0x4040) {
+        for (u32 i = 0; i < num; i++) {
+            Joint* joint = &unk25C[unk264[i]];
+            if (!(joint->getAttr() & 0x20) && (!only || joint->unk98_16)) {
+                FUN_0063c708(joint, calc);
+                if (constrain && joint->mpConstraint) {
+                    joint->mpConstraint->vf18(joint, this);
+                }
+            }
+        }
+        unk104_6 |= 1;
+    } else {
+        for (u32 i = 0; i < num; i++) {
+            Joint* joint = &unk25C[unk264[i]];
+            if (!(joint->getAttr() & 0x20) && (!only || joint->unk98_16)) {
+                FUN_006444f0(joint);
+                if (constrain && joint->mpConstraint) {
+                    joint->mpConstraint->vf18(joint, this);
+                }
+            }
+        }
+    }
+    putJointsMoved();
+}
+
+u32 uModel::FUN_00640ea0(JointDAGNode* node) {
+    u32 num = node->mChildren.mLength;
+    node->mVisited = true;
+    if (num == 0) {
+        node->mDepth = 0;
+    } else if (num >= 2) {
+        u32 depth = 0;
+        for (u32 i = 0; i < num; i++) {
+            JointDAGNode* child = static_cast<JointDAGNode*>(node->mChildren.mpArray[i]);
+            if (!child->mVisited) {
+                u32 childDepth = FUN_00640ea0(child) + 1;
+                if (depth < childDepth) {
+                    depth = childDepth;
+                }
+            }
+        }
+        node->mDepth = depth;
+    } else {
+        node->mDepth = FUN_00640ea0(static_cast<JointDAGNode*>(node->mChildren.mpArray[0])) + 1;
+    }
+    node->mVisited = false;
+    return node->mDepth;
+}
+
+void uModel::FUN_00640f40() {
+    unkC89 = true;
+}
+
+uModel::Joint* uModel::FUN_006428b8(u32 index) {
+    return &unk25C[index];
+}
+
+void uModel::vf20() {
+    FUN_0063b004();
+    vf44();
+    vf48();
+}
+
+void uModel::vf28() {
+}
+
+const char* uModel::getName() {
+    if (mpModel == 0) {
+        return cUnit::getName();
+    }
+    const char* path = mpModel->mPath;
+    u32 i = 0;
+    u32 pos = 0;
+    for (; path[i]; i++) {
+        if (path[i] == '\\') {
+            pos = i + 1;
+        }
+    }
+    return path + pos;
+}
+
+bool uModel::vf64(u32 no, u32 attr, f32 interp, f32 frame, f32 speed) {
+    return vf68(0, no, attr, interp, frame, speed);
+}
+
+// NON_MATCHING: the original calls Joint's operator delete[], which is inlined here, and keeps the address of each
+// motion list's slot in another way.
+#ifdef NON_MATCHING
+uModel::~uModel() {
+    delete[] unk25C;
+    unk25C = 0;
+    DTI.getAllocator()->memFree(unk264);
+    if (unkC04) {
+        for (u32 i = 0; i < unkC08; i++) {
+            sScene::getInstance()->FUN_00620258(unkC04[i]);
+        }
+        DTI.getAllocator()->memFree(unkC04);
+    }
+    for (u32 i = 0; i < 16; i++) {
+        releaseResource(mpMotionList[i]);
+    }
+    DTI.getAllocator()->memFree(unkC40);
+}
+#endif
+
+const MtMatrix& uModel::vf4C(s32 no) const {
+    if (no < 0) {
+        return unkB0;
+    }
+    u8 index = getJointIndex(no);
+    if (index == 255) {
+        return unkB0;
+    }
+    return unk25C[index].unk08;
+}

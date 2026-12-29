@@ -1,6 +1,7 @@
 #ifndef ENGINE_U_MODEL_H
 #define ENGINE_U_MODEL_H
 
+#include "engine/MtArray.h"
 #include "engine/MtEaseCurve.h"
 #include "engine/MtPropertyList.h"
 #include "engine/MtMatrix.h"
@@ -114,6 +115,7 @@ class uModel : public uBaseModel {
 
     class Joint : public MtObject {
         MT_CLASS(Joint)
+        MT_ARRAY_DELETE
 
         Joint();
         virtual ~Joint() {
@@ -174,6 +176,16 @@ class uModel : public uBaseModel {
         char unk04[0x34];
     };
 
+    // A node of a graph of joints, each as deep as the nodes it leads to make it.
+    class JointDAGNode : public MtObject {
+        MT_CLASS(JointDAGNode)
+
+        MtArray mChildren; // the nodes it leads to
+        u32 unk18;
+        u32 mDepth;
+        bool mVisited;
+    };
+
     uModel();
     virtual ~uModel();
     virtual void vf10(MtPropertyList* list);
@@ -196,10 +208,32 @@ class uModel : public uBaseModel {
     virtual void vf6C() {
     } // removed from every vtable in the image
 
-    void FUN_0063b004(); // probably moves the motions
+    void FUN_0063b004();                       // probably moves the motions
+    void FUN_0063ffa8();                       // the last thing vf44 does
+    void FUN_00640304();                       // works out again which joints depend on which
+    void FUN_0063c708(Joint* joint, u32 calc); // moves a joint as mMotionCalcFlag asks
+    void FUN_006444f0(Joint* joint);           // works out a joint's matrix
+    // What vf48 and vf60 end with. The name is ours.
+    void putJointsMoved() {
+        if (!isDrawOn()) {
+            unkBF8 = 2;
+        }
+        if (mpModel) {
+            mModelStatus |= 1;
+        }
+    }
     // The index in unk25C of the joint numbered no, 255 if the model has none.
     u8 getJointIndex(u32 no) const {
         return unk260[(u8)no];
+    }
+    u32 FUN_00719ba8() const { // mBlendNum
+        return mBlendNum;
+    }
+    u32 FUN_00719bb0() const { // unk258
+        return unk258;
+    }
+    u32 FUN_00719ca4() const { // mMotionCalcFlag
+        return mMotionCalcFlag;
     }
     Motion* getMotion(s8 no) {
         return &mMotion[no];
@@ -217,7 +251,7 @@ class uModel : public uBaseModel {
     u32 unk258;          // how many joints there are
     Joint* unk25C;       // the joints
     u8* unk260;          // the index in unk25C of each joint number, 255 for none
-    u8* unk264;          // one byte for each joint
+    u8* unk264;          // the joints' indices in the order in which they are worked out
     u32 mModelStatus;
     u32 mBlendNum; // how many of mMotion are played
     u32 mMotionCalcFlag;
@@ -226,7 +260,7 @@ class uModel : public uBaseModel {
     u32 unkBF8;
     f32 mMotionBlurDist;
     f32 mMotionBlurLimite;
-    s32* unkC04; // handles, released when the model changes
+    u32* unkC04; // handles of the scene's, released when the model changes
     u32 unkC08;  // how many
     uModel* unkC0C;
     MtVector3 mNullTransScale;
@@ -241,7 +275,17 @@ class uModel : public uBaseModel {
     bool mParentJoint;
     f32 mMorphWeight[4]; // derived classes' members start at 0xc9c
 
-    void FUN_0063b1fc(u32 num);                     // sets mBlendNum
+    void FUN_0063b1fc(u32 num);              // sets mBlendNum
+    void FUN_0063b2f4(Joint* joint, u32 no); // does nothing
+    void FUN_0063d7a0();                     // works out the joints' depths and order
+    void unkEmpty();     // empty; out of line, so that calling it leaves the image's nop; the name is ours
+    void FUN_0063febc(); // sorts unk264 by the joints' depths
+    u32 FUN_0063f6cc();  // how many motion lists there are
+    void FUN_0063f6d4(rMotionList* list, u32 bank); // does nothing
+    rMotionList* FUN_0063ff84(u32 bank);            // the motion list of a bank
+    u32 FUN_00640ea0(JointDAGNode* node);           // the node's depth, working out those below it
+    void FUN_00640f40();                            // "Update Joint Dependency"
+    Joint* FUN_006428b8(u32 index);                 // one of unk25C
     void FUN_0063ceb4(rMotionList* list, u32 bank); // probably sets the motion list of a bank
 };
 

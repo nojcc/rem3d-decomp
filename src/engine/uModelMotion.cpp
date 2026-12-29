@@ -30,3 +30,7 @@ void uModel::Motion::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mBaseTrans", &mBaseTrans, MtProperty::ATTR_READ_ONLY));
     list->FUN_002234b8(MtProperty(this, "mBaseQuat", &mBaseQuat, MtProperty::ATTR_READ_ONLY));
 }
+
+// Here and not in uModel.cpp, where its callers are: there it would be inlined and leave no nop.
+void uModel::unkEmpty() {
+}
