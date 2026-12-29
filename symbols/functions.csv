@@ -4116,9 +4116,13 @@ vaddr,name,mangled
 006b76fc,rGeometry2::cGeometry::vf30,_ZNK10rGeometry29cGeometry4vf30Ev
 006b7848,rGrassWind::cParamSet::MyDTI::newInstance,_ZNK10rGrassWind9cParamSet5MyDTI11newInstanceEv
 006b7998,sCollision::SbcInfoBase::MyDTI::newInstance,_ZNK10sCollision11SbcInfoBase5MyDTI11newInstanceEv
+006b79d8,sCollision::SbcInfoBase::getDTI,_ZNK10sCollision11SbcInfoBase6getDTIEv
 006b79e4,sCollision::SbcLockInfo::MyDTI::newInstance,_ZNK10sCollision11SbcLockInfo5MyDTI11newInstanceEv
+006b7a80,sCollision::SbcLockInfo::getDTI,_ZNK10sCollision11SbcLockInfo6getDTIEv
 006b7bd8,sCollision::TriangleInfo::MyDTI::newInstance,_ZNK10sCollision12TriangleInfo5MyDTI11newInstanceEv
+006b7c70,sCollision::TriangleInfo::getDTI,_ZNK10sCollision12TriangleInfo6getDTIEv
 006bb9d0,sCollision::SbcInfo::MyDTI::newInstance,_ZNK10sCollision7SbcInfo5MyDTI11newInstanceEv
+006bba58,sCollision::SbcInfo::getDTI,_ZNK10sCollision7SbcInfo6getDTIEv
 006bbde8,sVibration::vf2C,_ZNK10sVibration4vf2CEv
 006bbdf0,sVibration::FUN_006bbdf0,_ZNK10sVibration12FUN_006bbdf0Ej
 006bbdfc,sVibration::FUN_006bbdfc,_ZNK10sVibration12FUN_006bbdfcEv
