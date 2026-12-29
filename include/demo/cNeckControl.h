@@ -92,12 +92,9 @@ class cNeckControl : public MtObject {
     virtual ~cNeckControl();
     virtual void vf10(MtPropertyList* list);
     virtual void vf18(void* joint); // probably turns one joint of the neck
-    virtual bool vf1C() {
-        return false;
-    }
-    virtual bool vf20() {
-        return false;
-    }
+    // The original's slots 0x1C and 0x20 hold the functions of uModel::Constraint::vf1C and vf20.
+    virtual bool vf1C();
+    virtual bool vf20();
     // Slots the vtable has; nothing is known of these functions.
     virtual void vf24();
     virtual void vf28();
