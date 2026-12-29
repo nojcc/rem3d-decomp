@@ -1635,7 +1635,27 @@ vaddr,name,mangled
 00461768,app::Unk008be7b0::FUN_00461768,_ZN3app11Unk008be7b012FUN_00461768EPNS_7uPlayerEj
 004662dc,app::Unk004662dc::Unk004662dc,_ZN3app11Unk004662dcC1Ev
 00466304,app::Unk004662dc::~Unk004662dc,_ZN3app11Unk004662dcD1Ev
+00466318,nAI::EnumObject::MyDTI::~MyDTI,_ZN3nAI10EnumObject5MyDTID1Ev
+0046631c,nAI::EnumObject::vf18,_ZN3nAI10EnumObject4vf18EPi
+00466328,nAI::EnumObject::~EnumObject,_ZN3nAI10EnumObjectD0Ev
+00466350,nAI::LocalPropertyList::MyDTI::~MyDTI,_ZN3nAI17LocalPropertyList5MyDTID1Ev
+00466354,nAI::LocalPropertyList::~LocalPropertyList,_ZN3nAI17LocalPropertyListD0Ev
+004663a4,nAI::TaskPerformanceInfo::vf10,_ZN3nAI19TaskPerformanceInfo4vf10EP14MtPropertyList
+00466658,nAI::TaskPerformanceInfo::LOD::vf10,_ZN3nAI19TaskPerformanceInfo3LOD4vf10EP14MtPropertyList
+004667b8,nAI::TaskPerformanceInfo::LOD::MyDTI::~MyDTI,_ZN3nAI19TaskPerformanceInfo3LOD5MyDTID1Ev
+004667bc,nAI::TaskPerformanceInfo::LOD::~LOD,_ZN3nAI19TaskPerformanceInfo3LODD0Ev
+004667e4,nAI::TaskPerformanceInfo::LOD::~LOD,_ZN3nAI19TaskPerformanceInfo3LODD1Ev
+004667e8,nAI::TaskPerformanceInfo::MyDTI::~MyDTI,_ZN3nAI19TaskPerformanceInfo5MyDTID1Ev
+0046680c,nAI::TaskPerformanceInfo::getName,_ZN3nAI19TaskPerformanceInfo7getNameEv
+00466818,nAI::TaskPerformanceInfo::setName,_ZN3nAI19TaskPerformanceInfo7setNameEPKc
+00466864,nAI::TaskPerformanceInfo::~TaskPerformanceInfo,_ZN3nAI19TaskPerformanceInfoD0Ev
+004668dc,nAI::TaskPerformanceInfo::~TaskPerformanceInfo,_ZN3nAI19TaskPerformanceInfoD1Ev
+0046693c,nAI::TaskPerformanceInfo::operator delete[],_ZN3nAI19TaskPerformanceInfodaEPv
+00466964,nAI::TaskPerformanceInfo::operator new[],_ZN3nAI19TaskPerformanceInfonaEjj
+0046699c,nAI::EnumProp::vf10,_ZN3nAI8EnumProp4vf10EP14MtPropertyList
 00466ad0,nAI::EnumProp::FUN_00466ad0,_ZN3nAI8EnumProp12FUN_00466ad0Ev
+00466c18,nAI::EnumProp::MyDTI::~MyDTI,_ZN3nAI8EnumProp5MyDTID1Ev
+00466c1c,nAI::EnumProp::~EnumProp,_ZN3nAI8EnumPropD0Ev
 00469b00,cGUIObject::Unk64::FUN_00469b00,_ZN10cGUIObject5Unk6412FUN_00469b00Ebff
 0046aac0,Draw::FUN_0046aac0,_ZN4Draw12FUN_0046aac0Ev
 0046acc4,Draw::FUN_0046acc4,_ZN4Draw12FUN_0046acc4Ev
@@ -4640,6 +4660,16 @@ vaddr,name,mangled
 006eec7c,app::rEventCollision::CollisionList::getDTI,_ZNK3app15rEventCollision13CollisionList6getDTIEv
 006eedd0,app::rCollisionAdjust::CollisionList::MyDTI::newInstance,_ZNK3app16rCollisionAdjust13CollisionList5MyDTI11newInstanceEv
 006eee10,app::rCollisionAdjust::CollisionList::getDTI,_ZNK3app16rCollisionAdjust13CollisionList6getDTIEv
+006ef610,nAI::EnumObject::MyDTI::newInstance,_ZNK3nAI10EnumObject5MyDTI11newInstanceEv
+006ef650,nAI::EnumObject::getDTI,_ZNK3nAI10EnumObject6getDTIEv
+006ef65c,nAI::LocalPropertyList::MyDTI::newInstance,_ZNK3nAI17LocalPropertyList5MyDTI11newInstanceEv
+006ef6ac,nAI::LocalPropertyList::getDTI,_ZNK3nAI17LocalPropertyList6getDTIEv
+006ef6b8,nAI::TaskPerformanceInfo::LOD::MyDTI::newInstance,_ZNK3nAI19TaskPerformanceInfo3LOD5MyDTI11newInstanceEv
+006ef718,nAI::TaskPerformanceInfo::LOD::getDTI,_ZNK3nAI19TaskPerformanceInfo3LOD6getDTIEv
+006ef724,nAI::TaskPerformanceInfo::MyDTI::newInstance,_ZNK3nAI19TaskPerformanceInfo5MyDTI11newInstanceEv
+006ef794,nAI::TaskPerformanceInfo::getDTI,_ZNK3nAI19TaskPerformanceInfo6getDTIEv
+006ef7a0,nAI::EnumProp::MyDTI::newInstance,_ZNK3nAI8EnumProp5MyDTI11newInstanceEv
+006ef8a8,nAI::EnumProp::getDTI,_ZNK3nAI8EnumProp6getDTIEv
 006eff00,nHID::CameraParam::MyDTI::newInstance,_ZNK4nHID11CameraParam5MyDTI11newInstanceEv
 006eff68,nHID::CameraParam::getDTI,_ZNK4nHID11CameraParam6getDTIEv
 006effe8,nHID::StereoCameraParam::MyDTI::newInstance,_ZNK4nHID17StereoCameraParam5MyDTI11newInstanceEv

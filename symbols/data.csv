@@ -1,5 +1,6 @@
 vaddr,name,unit
 00100000,__dso_handle,
+0072f220,__sti___7_nAI_cpp,src/engine/nAI
 007301a0,__sti___8_uGUI_cpp,src/engine/uGUI
 00733ef4,__sti___9_cArea_cpp,src/engine/cArea
 00734114,__sti___9_cPrim_cpp,src/engine/cPrim
@@ -590,6 +591,16 @@ vaddr,name,unit
 00878140,_ZTVN3app16rCollisionAdjust13CollisionList5MyDTIE,
 00878154,_ZTVN3app16rCollisionAdjust13CollisionListE,
 00878174,_ZTVN3app16rCollisionAdjust5MyDTIE,
+00878934,_ZTVN3nAI10EnumObject5MyDTIE,
+00878948,_ZTVN3nAI10EnumObjectE,
+0087896c,_ZTVN3nAI17LocalPropertyList5MyDTIE,
+00878980,_ZTVN3nAI17LocalPropertyListE,
+008789a0,_ZTVN3nAI19TaskPerformanceInfo3LOD5MyDTIE,
+008789b4,_ZTVN3nAI19TaskPerformanceInfo3LODE,
+008789d4,_ZTVN3nAI19TaskPerformanceInfo5MyDTIE,
+008789e8,_ZTVN3nAI19TaskPerformanceInfoE,
+00878a08,_ZTVN3nAI8EnumProp5MyDTIE,
+00878a1c,_ZTVN3nAI8EnumPropE,
 00878ca0,_ZTVN4nHID11CameraParamE,
 00878d08,_ZTVN4nHID17StereoCameraParamE,
 00878dd8,_ZTVN4nYuv11EncodeParamE,
@@ -1451,6 +1462,10 @@ vaddr,name,unit
 00917050,_ZN15cPrimTagManager3DTIE,
 00917074,_ZN21cPrimTexHandleManager3DTIE,
 00917098,_ZN5cWind3DTIE,
+009170bc,_ZN3nAI19TaskPerformanceInfo3DTIE,
+009170e0,_ZN3nAI19TaskPerformanceInfo3LOD3DTIE,
+00917104,_ZN3nAI17LocalPropertyList3DTIE,
+00917128,_ZN3nAI10EnumObject3DTIE,
 0091714c,_ZN3nAI8EnumProp3DTIE,
 009171a4,_ZN10nCollision16cScrCommonFilter3DTIE,
 009173bc,_ZN5nDraw8Resource3DTIE,

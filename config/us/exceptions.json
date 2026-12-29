@@ -51,6 +51,7 @@
     {"file": "include/engine/cPrimTagList.h", "symbol": "cPrimTagList::SortEntry", "kind": "layout", "reason": "A tag pointer and its sort key in the tag list."},
     {"file": "include/engine/cPrimTexHandleManager.h", "symbol": "cPrimTexHandleManager::Entry", "kind": "layout", "reason": "The manager's 8 bytes per texture; no function takes it as another pair."},
     {"file": "include/engine/cWind.h", "symbol": "cWind::Spread", "kind": "layout", "reason": "A middle and a half width, which cWind computes from an MtRange (least value and width)."},
+    {"file": "include/engine/nAIEnumObject.h", "symbol": "nAI::EnumObject::Item", "kind": "layout", "reason": "A name and value of an enumeration that EnumObject::vf18 returns; the other pairs of the same shape belong to unrelated systems."},
     {"file": "include/engine/nDrawTexture.h", "symbol": "Unk00840040", "kind": "layout", "reason": "Three words of a global at 0x840040 whose meaning is unknown."},
     {"file": "include/engine/nDrawTexture.h", "symbol": "Unk008bfd08", "kind": "layout", "reason": "A global width and height at 0x8bfd08; no function takes it as another pair."},
     {"file": "include/engine/nDrawTexture.h", "symbol": "nDraw::Texture::Unk005fdd54", "kind": "layout", "reason": "The bytes of a row and the number of rows, returned by the function at 0x5fdd54."},
