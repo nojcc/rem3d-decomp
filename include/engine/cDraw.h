@@ -5,6 +5,7 @@
 #include "engine/MtObject.h"
 #include "engine/MtVector.h"
 #include "engine/nDrawResource.h"
+#include "engine/sLtShader.h"
 
 namespace nDraw {
 class SamplerState;
@@ -18,25 +19,8 @@ struct TextureHandle {
     u32 mUsed; // probably the last frame that drew with it
 };
 
-// What the context reads of the shader that is set; the names are ours.
-struct ShaderInfo {
-    char unk00[0x14];
-    u32 mConstantNum; // the low half is the number of words of the constants, probably
-};
-struct ShaderState {
-    char unk00[0x508];
-    const ShaderInfo* mpInfo;
-};
-
 class cDraw : public MtObject {
     MT_CLASS(cDraw)
-
-    // An entry of the table of states, which the hash of a state's name indexes; probably. The scene reads the
-    // value of entry 0xfc.
-    struct Entry {
-        u32 unk0;
-        u32 unk4;
-    };
 
     // What a state's entry leads to; probably.
     struct Unk1B8 {
@@ -176,11 +160,11 @@ class cDraw : public MtObject {
     f32* allocConstants();
 
     char unk4[4];
-    const ShaderState* mpShader;
+    sLtShader::Unk18** mpShader; // the shader system's objects, by the number of a state
     char unkC[4];
-    Entry* unk10;
-    u8* mpTop; // where the next block of the frame's memory goes
-    u8* mpEnd; // the end of the piece of memory
+    sLtShader::Entry* unk10; // the shader system's table; the values the states start with
+    u8* mpTop;               // where the next block of the frame's memory goes
+    u8* mpEnd;               // the end of the piece of memory
     char unk1C[0x18];
     Command* unk34;
     u32 unk38; // the number of commands
@@ -199,7 +183,7 @@ class cDraw : public MtObject {
 };
 
 inline f32* cDraw::allocConstants() {
-    u32 size = ((mpShader->mpInfo->mConstantNum & 0xffff) * 4 + 15) & ~15;
+    u32 size = ((mpShader[STATE_CONSTANTS]->unk14 & 0xffff) * 4 + 15) & ~15;
     if (mpTop + size > mpEnd) {
         FUN_0048993c();
     }

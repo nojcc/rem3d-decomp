@@ -1,8 +1,8 @@
 #include "engine/MtPropertyList.h"
 #include "engine/Unk008be7a0.h"
-#include "engine/Unk008be7dc.h"
 #include "engine/cResource.h"
 #include "engine/nDrawTexture.h"
+#include "engine/sLtShader.h"
 #include "engine/sScene.h"
 #include "engine/uFilter.h"
 #include "engine/uFog.h"
@@ -67,8 +67,8 @@ sScene::sScene(u32 unitNum, u32 entityNum) {
     memset(unk118, 0, sizeof(unk118));
     FUN_0061f974();
     memset(unk568, 0, sizeof(unk568));
-    unk568[0] = FUN_0061dc44(2, DAT_008be7dc->unk74);
-    unk568[3] = FUN_0061ce78(3, DAT_008be7dc->unk74);
+    unk568[0] = FUN_0061dc44(2, sLtShader::getInstance()->unk2C[9].unk0);
+    unk568[3] = FUN_0061ce78(3, sLtShader::getInstance()->unk2C[9].unk0);
     DAT_008be7a0->FUN_00470b34(2, MtProperty(this, "TextureDetail", &mTextureDetail), sDetailItems, 0, 0, 1);
     DAT_008be7a0->FUN_00470b34(2, MtProperty(this, "TextureMipLimite", &mTextureMipLimit), sMipLimitItems, 0, 0, 1);
 }
