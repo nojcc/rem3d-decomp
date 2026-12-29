@@ -27,7 +27,8 @@ void uCnsGlobalOffset::vf18() {
     vf58();
 }
 
-// The order in which the four products are loaded and added differs.
+// The original loads mOffset.x into the register that holds mBlendWeight, so it has to load mBlendWeight again before
+// comparing it with 1: one instruction more than here. It also loads the matrix in another order.
 #ifdef NON_MATCHING
 void uCnsGlobalOffset::vf54(uModel::Joint* joint, uModel* model) {
     if (!mEnable || mBlendWeight <= 0.0f) {
@@ -40,15 +41,9 @@ void uCnsGlobalOffset::vf54(uModel::Joint* joint, uModel* model) {
     offset.z = m.v[0].z * mOffset.x + m.v[1].z * mOffset.y + m.v[2].z * mOffset.z;
     offset.w = m.v[0].w * mOffset.x + m.v[1].w * mOffset.y + m.v[2].w * mOffset.z;
     if (mBlendWeight < 1.0f) {
-        offset.x *= mBlendWeight;
-        offset.y *= mBlendWeight;
-        offset.z *= mBlendWeight;
-        offset.w *= mBlendWeight;
+        offset *= mBlendWeight;
     }
-    joint->unk08.v[3].x += offset.x;
-    joint->unk08.v[3].y += offset.y;
-    joint->unk08.v[3].z += offset.z;
-    joint->unk08.v[3].w += offset.w;
+    joint->unk08.v[3] += offset;
 }
 #endif
 
