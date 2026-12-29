@@ -9,8 +9,7 @@
 #include "engine/nDrawResource.h"
 #include "engine/rGUIFont.h"
 
-extern const f32 DAT_008e5990[];   // the sine of a full turn in 4096 steps
-extern const MtColor DAT_008b6494; // probably opaque black
+extern const f32 DAT_008e5990[]; // the sine of a full turn in 4096 steps
 
 class cGUIFontFilter;
 

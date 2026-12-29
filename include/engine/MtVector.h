@@ -23,6 +23,11 @@ struct MtFloat3 {
 
 struct MtVector2 {
     f32 x, y;
+
+    MtVector2() {
+    }
+    MtVector2(f32 x, f32 y) : x(x), y(y) {
+    }
 };
 
 // A least value and how far above it to go.
