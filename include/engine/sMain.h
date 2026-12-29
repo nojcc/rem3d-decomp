@@ -14,6 +14,10 @@ class sMain : public cSystem {
     MT_CLASS(sMain)
     MT_SINGLETON(sMain)
 
+    bool isPaused() const { // the name is ours
+        bool paused = !unk50 && mPause;
+        return paused;
+    }
     f32 getFps() const { // the name is ours
         return mFps;
     }

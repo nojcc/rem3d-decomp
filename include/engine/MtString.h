@@ -59,9 +59,18 @@ class MtString {
         return mpData ? mpData->mStr : "";
     }
 
-    // Assigns, and takes a null pointer too. The original keeps it out of line where a file assigns often: it is
-    // probably the assignment above, whose inline form here does not check for null.
+    // Assigns, and takes a null pointer too: the body of FUN_0066e958, for a file that has it inline. Defining that
+    // function here inlines it in the constructors of cAIFSMNode and rAIFSM, which call it. The name is ours.
+    void set(const char* str) {
+        release();
+        assign(str);
+    }
+    // Assigns, and takes a null pointer too. The original keeps it out of line where a file assigns often.
     void FUN_0066e958(const char* str);
+    // The name is ours.
+    bool equals(const char* str) const {
+        return (mpData ? strcmp(str, mpData->mStr) : strcmp(str, "")) == 0;
+    }
 
     Data* mpData;
 
