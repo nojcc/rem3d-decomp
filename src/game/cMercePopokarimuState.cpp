@@ -2,7 +2,6 @@
 #include "game/FrameTime.h"
 #include "engine/Unk008be7f0.h"
 #include "game/Unk008d5938.h"
-#include "game/Unk005c68e4.h"
 #include "game/getPosition.h"
 #include "game/uPlayer.h"
 
@@ -987,7 +986,7 @@ void cMercePopokarimuStateWarpIn::vf18(uCharaBase* chara, u32 arg, const void* p
     enemy->unk1394 = arg;
     enemy->vf64(4, 0, 10.0f, 0.0f, 1.0f);
     {
-        Unk005c68e4 effect;
+        cCharaEffect::Handle effect;
         enemy->unkD18->FUN_005c4e58(19, -1, &effect);
         MtMatrix matrix = enemy->getJoint(0)->unk08;
         effect.FUN_005c6694(matrix);
@@ -1074,7 +1073,7 @@ void cMercePopokarimuStateWarpOut::vf2C(uCharaBase* chara) {
         case 0:
             unk20 -= toSeconds(enemy->mDeltaTime);
             if (unk20 < 0.0f) {
-                Unk005c68e4 effect;
+                cCharaEffect::Handle effect;
                 enemy->unkD18->FUN_005c4e58(20, -1, &effect);
                 MtMatrix matrix = enemy->getJoint(0)->unk08;
                 effect.FUN_005c6694(matrix);

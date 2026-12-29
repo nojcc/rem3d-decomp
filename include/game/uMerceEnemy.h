@@ -6,12 +6,6 @@
 
 namespace mercs {
 
-// A part of an enemy whose class is unknown.
-class Unk005c6668 {
-  public:
-    void FUN_005c6668();
-};
-
 class uMerceEnemy : public uEnemyBase {
     MT_CLASS(uMerceEnemy)
 
@@ -107,8 +101,8 @@ class uMerceEnemy : public uEnemyBase {
     MtVector3 unk1260;
     char unk1270[4];
     u32 unk1274;
-    Unk005c6668 unk1278;
-    char unk1279[0x10b];
+    cCharaEffect::Handle unk1278;
+    char unk1280[0x104];
     // The members end here, at 0x1384: the first member of a derived class fills the padding up to sizeof.
 };
 

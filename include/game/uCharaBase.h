@@ -1,11 +1,13 @@
 #ifndef GAME_U_CHARA_BASE_H
 #define GAME_U_CHARA_BASE_H
 
+#include "game/cCharaEffect.h"
 #include "game/cCharaStateManager.h"
 #include "game/cFightCollision.h"
 #include "game/cObjectAdjust.h"
 #include "game/cSkipModel.h"
 #include "game/cStageAdjust.h"
+#include "game/uBioSoundMotionSe.h"
 #include "game/uGameModel.h"
 
 namespace mercs {
@@ -30,18 +32,6 @@ struct __attribute__((aligned(8))) UnkAngle {
     operator MtVector3() const {
         return MtVector3(x, y, z);
     }
-};
-
-// Objects a character points at whose classes are unknown.
-class Unk005c4e58 {
-  public:
-    void FUN_005c4e58(u32 arg1, s32 arg2, void* arg3);
-};
-
-class Unk005ac85c {
-  public:
-    void FUN_005ac85c(u32 request, const MtVector3& pos);
-    void FUN_005ac7f8(u32 arg);
 };
 
 // The base of the characters.
@@ -108,8 +98,8 @@ class uCharaBase : public uGameModel {
     cFightCollision* unkD04;
     char unkD08[0xc];
     cSkipModel* unkD14;
-    Unk005c4e58* unkD18;
-    Unk005ac85c* unkD1C;
+    cCharaEffect* unkD18;
+    uBioSoundMotionSe* unkD1C;
     char unkD20[0x18];
 };
 

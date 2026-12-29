@@ -2787,8 +2787,8 @@ vaddr,name,mangled
 005ab140,mercs::sSkill::FUN_005ab140,_ZN5mercs6sSkill12FUN_005ab140Ei
 005ab7fc,mercs::Unk005ab960::FUN_005ab7fc,_ZN5mercs11Unk005ab96012FUN_005ab7fcEi
 005ab960,mercs::Unk005ab960::FUN_005ab960,_ZN5mercs11Unk005ab96012FUN_005ab960Eff
-005ac7f8,mercs::Unk005ac85c::FUN_005ac7f8,_ZN5mercs11Unk005ac85c12FUN_005ac7f8Ej
-005ac85c,mercs::Unk005ac85c::FUN_005ac85c,_ZN5mercs11Unk005ac85c12FUN_005ac85cEjRK9MtVector3
+005ac7f8,mercs::uBioSoundMotionSe::FUN_005ac7f8,_ZN5mercs17uBioSoundMotionSe12FUN_005ac7f8Ej
+005ac85c,mercs::uBioSoundMotionSe::FUN_005ac85c,_ZN5mercs17uBioSoundMotionSe12FUN_005ac85cEjRK9MtVector3
 005ad5b0,mercs::rAttackParam::AttackParam::vf10,_ZN5mercs12rAttackParam11AttackParam4vf10EP14MtPropertyList
 005adb30,mercs::rAttackParam::AttackParam::MyDTI::~MyDTI,_ZN5mercs12rAttackParam11AttackParam5MyDTID1Ev
 005adb34,mercs::rAttackParam::AttackParam::AttackParam,_ZN5mercs12rAttackParam11AttackParamC1Ev
@@ -2854,10 +2854,10 @@ vaddr,name,mangled
 005c1644,mercs::cCameraControlInfo::cCameraControlInfo,_ZN5mercs18cCameraControlInfoC1Ev
 005c1688,mercs::cCameraControlInfo::~cCameraControlInfo,_ZN5mercs18cCameraControlInfoD0Ev
 005c16b0,mercs::cCameraControlInfo::~cCameraControlInfo,_ZN5mercs18cCameraControlInfoD1Ev
-005c4d64,mercs::Unk005c68e4::~Unk005c68e4,_ZN5mercs11Unk005c68e4D1Ev
-005c4e58,mercs::Unk005c4e58::FUN_005c4e58,_ZN5mercs11Unk005c4e5812FUN_005c4e58Ejij
-005c6668,mercs::Unk005c6668::FUN_005c6668,_ZN5mercs11Unk005c666812FUN_005c6668Ev
-005c68e4,mercs::Unk005c68e4::Unk005c68e4,_ZN5mercs11Unk005c68e4C1Ev
+005c4d64,mercs::cCharaEffect::Handle::~Handle,_ZN5mercs12cCharaEffect6HandleD1Ev
+005c4e58,mercs::cCharaEffect::FUN_005c4e58,_ZN5mercs12cCharaEffect12FUN_005c4e58EjiPNS0_6HandleE
+005c6668,mercs::cCharaEffect::Handle::FUN_005c6668,_ZN5mercs12cCharaEffect6Handle12FUN_005c6668Ev
+005c68e4,mercs::cCharaEffect::Handle::Handle,_ZN5mercs12cCharaEffect6HandleC1Ev
 005c76c8,mercs::rEffectParamList::EffectParam::vf10,_ZN5mercs16rEffectParamList11EffectParam4vf10EP14MtPropertyList
 005c7ae4,mercs::rEffectParamList::EffectParam::FUN_005c7ae4,_ZN5mercs16rEffectParamList11EffectParam12FUN_005c7ae4Ev
 005c7ae8,mercs::rEffectParamList::EffectParam::FUN_005c7ae8,_ZN5mercs16rEffectParamList11EffectParam12FUN_005c7ae8EPKc

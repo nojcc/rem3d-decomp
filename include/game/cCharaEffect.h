@@ -1,0 +1,31 @@
+#ifndef GAME_C_CHARA_EFFECT_H
+#define GAME_C_CHARA_EFFECT_H
+
+#include "engine/MtMatrix.h"
+#include "game/uGameEffect.h"
+
+namespace mercs {
+
+// The effects of a character. Its members are unknown.
+class cCharaEffect : public MtObject {
+    MT_CLASS(cCharaEffect)
+
+    // What is handed to an effect to keep hold of it.
+    class Handle : public uGameEffect::Handle {
+        MT_CLASS(Handle)
+
+        Handle();
+        virtual ~Handle();
+
+        void FUN_005c6668(); // probably ends its effects
+        void FUN_005c6694(const MtMatrix& matrix);
+    };
+
+    void FUN_005c4e58(u32 arg1, s32 arg2, Handle* handle);
+
+    char unk04[0x70];
+};
+
+} // namespace mercs
+
+#endif
