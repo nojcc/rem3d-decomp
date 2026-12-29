@@ -115,6 +115,7 @@ bool sScene::FUN_00620178(cDraw* view, u32 group) {
     const Range* range = &mRange[KIND_SHADOW];
     for (u32 i = 0; i < range->mNum; i++) {
         uShadow* shadow = static_cast<uShadow*>(mpUnit[range->mStart + i]);
+        // cUnit::isDrawOn() written out: calling it gives other code here.
         if (shadow->mBeFlag == 2 && (shadow->unk04_10 & 0x12) == 0x12 && (bit & shadow->mDrawView) &&
             shadow->mShadowGroup == group) {
             shadow->vf40(view);
@@ -138,7 +139,7 @@ bool sScene::FUN_00621020(cDraw* view) {
     const Range* range = &mRange[KIND_FILTER];
     for (u32 i = 0; i < range->mNum; i++) {
         uFilter* filter = static_cast<uFilter*>(mpUnit[range->mStart + i]);
-        if (filter->mBeFlag == 2 && (filter->unk04_10 & 0x12) == 0x12 && (bit & filter->mDrawView) && filter->unk30) {
+        if (filter->isDrawOn() && (bit & filter->mDrawView) && filter->unk30) {
             return true;
         }
     }
@@ -151,6 +152,7 @@ nDraw::RasterizerState* sScene::FUN_006210b0(cDraw* view, bool second) {
     const Range* range = &mRange[KIND_GAS];
     for (u32 i = 0; i < range->mNum; i++) {
         uGas* gas = static_cast<uGas*>(mpUnit[range->mStart + i]);
+        // cUnit::isDrawOn() written out: calling it gives other code here.
         if (gas->mBeFlag == 2 && (gas->unk04_10 & 0x12) == 0x12 && (gas->mDrawMode & view->mState.unkB4_16) &&
             (bit & gas->mDrawView)) {
             return second ? gas->unk1AC : gas->unk1B0;

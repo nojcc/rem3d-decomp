@@ -45,6 +45,12 @@ class cUnit : public MtObject {
         return mBeFlag == 2 && (unk04_10 & 1);
     }
     void setMove(bool move);
+    bool isDrawOn() const { // alive and moving, with Draw and bit 4 of unk04_10 set; the name is ours
+        if (mBeFlag == 2 && (unk04_10 & 0x12) == 0x12) {
+            return true;
+        }
+        return false;
+    }
     // What setMove and setDraw do, for code that has it in place. The names are ours.
     void putMove(bool move) {
         if (move) {
