@@ -8,10 +8,10 @@ MT_NEW_INSTANCE(sAI)
 
 MT_ALIGNED_NEW(sAI)
 
-// 00468434. Not matched: a register, and the addresses of the strings after the file's constant table, which is one
-// word short here.
+// 00468434. Not matched: the registers of the zero and of the string's length are exchanged.
 #ifdef NON_MATCHING
 sAI::sAI() {
+    mpInstance = this;
     unk20 = 0;
     mpFirstService = 0;
     mpLastService = 0;
@@ -20,7 +20,6 @@ sAI::sAI() {
     mPerformanceIndicator = 1.0f;
     mTaskPerformanceInfoNum = 0;
     mpTaskPerformanceInfoList = 0;
-    mpInstance = this;
     unk40 = "newfile";
     FUN_00468184();
     unk18 = 0;
@@ -52,8 +51,7 @@ void sAI::FUN_004677b0(const char* className, const char* name) {
     if (!object) {
         return;
     }
-    bool kind = object->getDTI()->isKindOf(cAIService::DTI);
-    cAIService* service = kind ? static_cast<cAIService*>(object) : 0;
+    cAIService* service = toClass<cAIService>(object);
     if (service) {
         FUN_00467524(service, name);
     } else {
@@ -122,8 +120,8 @@ u32 sAI::FUN_00467a14() {
 void sAI::FUN_00467a38(u32) {
 }
 
-// 004682c8. Not matched: the address of sMain::mpInstance is loaded after the first test and not before it.
-#ifdef NON_MATCHING
+// 004682c8. Not matched: the address of sMain::mpInstance is loaded after the first test and not before it. It is
+// built all the same, and has no row: the file's table of constants starts with what it reads.
 void sAI::vf1C() {
     for (cAIService* service = mpFirstService; service; service = service->mpNext) {
         if (!(service->unk08 & 1) && !(sMain::getInstance()->isPaused() && (service->unk08 & 2))) {
@@ -136,11 +134,7 @@ void sAI::vf1C() {
         current->call(&cAITask::FUN_0064e7d4);
     }
 }
-#endif
 
-// 00467a3c. Matches only in a file where sAI::vf1C is built: the constant of its member function comes first in the
-// file's table.
-#ifdef NON_MATCHING
 void sAI::vf10(MtPropertyList* list) {
     cSystem::vf10(list);
     list->FUN_002234b8(MtProperty(this, "Service", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
@@ -155,7 +149,6 @@ void sAI::vf10(MtPropertyList* list) {
                                   &sAI::FUN_004680c4, MtProperty::ATTR_GROUP, &sAI::FUN_004680c8, &sAI::FUN_00468118));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }
-#endif
 
 cAIService* sAI::FUN_00467db4(u32 index) {
     u32 i = 0;
