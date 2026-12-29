@@ -33,7 +33,7 @@ void FUN_0079d418(u32 target, u32 format, u32 width, u32 height); // probably gi
 void FUN_0079a514(u32 target, u32 parameter, u32* value);         // probably asks about it
 u32 FUN_003aa3cc(u32 address);                                    // probably the physical address
 
-// Probably what the graphics hardware is told of a buffer of depth.
+// Probably what the graphics hardware is told of a buffer of depth. The names of the members are ours.
 struct Unk0084004c {
     u32 mWidth : 11;
     u32 : 1;
@@ -113,6 +113,7 @@ class DepthStencilView : public Resource {
     u8 unk30; // whether it lies in the memory of the texture's owner
 };
 
+// Where a property's label lacks the m, the member's name adds it; the names that no property gives are ours.
 class Texture : public Buffer {
     MT_CLASS(Texture)
 

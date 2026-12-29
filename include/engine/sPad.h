@@ -10,6 +10,7 @@
 
 #include <string.h>
 
+// The names of the members that no property gives are ours.
 class sPad : public cSystem {
     MT_CLASS(sPad)
     MT_PLAIN_SINGLETON(sPad)
@@ -23,6 +24,7 @@ class sPad : public cSystem {
         bool newTouch;
     };
 
+    // The members' names are the property labels with m in front.
     class Pad : public MtObject {
         MT_CLASS(Pad)
 

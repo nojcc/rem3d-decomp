@@ -10,7 +10,8 @@ extern bool DAT_008b6550; // set once the registration tree is sorted
 // The running program: 1 in The Mercenaries, 2 in the Revelations demo.
 extern u32 DAT_008b6554;
 
-// A class registration. Each registered class has one, in a tree that follows inheritance.
+// A class registration. Each registered class has one, in a tree that follows inheritance. The names of the members are
+// ours.
 class MtDTI {
   public:
     MtDTI(const char* name, const MtDTI* parent, u32 size, u32 id, u32 attr, u32 allocator, u32 program);

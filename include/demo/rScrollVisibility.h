@@ -8,7 +8,8 @@ namespace app {
 
 class cPlaneVisibility;
 
-// Probably which units are visible from where: a list of planes, loaded from a file.
+// Probably which units are visible from where: a list of planes, loaded from a file. The members' names are the
+// property labels with m in front.
 class rScrollVisibility : public cResource {
     MT_CLASS(rScrollVisibility)
 

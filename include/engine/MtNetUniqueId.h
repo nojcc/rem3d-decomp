@@ -3,7 +3,8 @@
 
 #include "engine/MtNetObject.h"
 
-// Probably what tells one console or player of a network from another: a block of up to 64 bytes.
+// Probably what tells one console or player of a network from another: a block of up to 64 bytes. The names of the
+// members are ours.
 class MtNetUniqueId : public MtNetObject {
     MT_CLASS(MtNetUniqueId)
 

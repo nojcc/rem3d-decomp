@@ -6,7 +6,8 @@
 struct MtSphere;
 class cDraw;
 
-// The base of the objects that are updated and drawn every frame.
+// The base of the objects that are updated and drawn every frame. The names of the members that no property gives are
+// ours.
 class cUnit : public MtObject {
     MT_CLASS(cUnit)
 

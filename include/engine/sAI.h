@@ -7,7 +7,8 @@
 #include "engine/cSystem.h"
 #include "engine/nAITaskPerformanceInfo.h"
 
-// The system that keeps the services and shares the time among the tasks.
+// The system that keeps the services and shares the time among the tasks. Where a property's label lacks the m, the
+// member's name adds it; the names that no property gives are ours.
 class sAI : public cSystem {
     MT_CLASS(sAI)
 

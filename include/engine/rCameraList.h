@@ -4,7 +4,7 @@
 #include "engine/MtStream.h"
 #include "engine/cResource.h"
 
-// The camera motions of a file.
+// The camera motions of a file. The names of the members are ours.
 class rCameraList : public cResource {
     MT_CLASS(rCameraList)
 
@@ -15,6 +15,7 @@ class rCameraList : public cResource {
         char unk14[8];
         u8* mpData[4]; // offsets from the header in the file
     };
+    // The names of the members are ours.
     struct Header {
         u32 mMagic; // "LCM"
         u16 mVersion;

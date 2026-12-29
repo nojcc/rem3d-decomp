@@ -13,11 +13,12 @@ struct Unk68 {
     f32 unk60, unk64, unk68;
 };
 
-// A collision shape that follows joints.
+// A collision shape that follows joints. Where a property's label lacks the m, the member's name adds it; the names
+// that no property gives are ours.
 class cGeometryJoint : public cGeometry {
     MT_CLASS(cGeometryJoint)
 
-    // The four words registered as "Free0" to "Free3".
+    // The four words registered as "Free0" to "Free3". The members' names put m in front of them.
     struct Free {
         u32 mFree0, mFree1, mFree2, mFree3;
     };

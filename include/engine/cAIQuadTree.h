@@ -3,6 +3,7 @@
 
 #include "engine/cAITask.h"
 
+// The names of the members are ours.
 class cAITreeBase : public cAITask {
     MT_CLASS(cAITreeBase)
 

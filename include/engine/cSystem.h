@@ -6,7 +6,8 @@
 
 extern s8 DAT_008be744; // probably set when every system is shared between threads
 
-// Not MT_CLASS: operator delete is not inline here. The systems that declare none of their own call it.
+// Not MT_CLASS: operator delete is not inline here. The systems that declare none of their own call it. The names of
+// the members are ours.
 class cSystem : public MtObject {
     MT_CLASS_COMMON;
     static MyDTI DTI;

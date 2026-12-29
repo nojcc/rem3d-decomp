@@ -6,7 +6,8 @@
 
 class Draw;
 
-// An element of a GUI layout, with children and animations.
+// An element of a GUI layout, with children and animations. Where a property's label lacks the m, the member's name
+// adds it; the names that no property gives are ours.
 class cGUIObject : public MtObject {
     MT_CLASS(cGUIObject)
 
@@ -23,6 +24,7 @@ class cGUIObject : public MtObject {
         u32 unk00_24 : 8;
         u32 unk04;
     };
+    // The names of the members are ours.
     struct TrackData {
         u32 type : 8;
         u32 keyNum : 16;

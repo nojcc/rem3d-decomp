@@ -5,7 +5,8 @@
 
 class cGUIVariable;
 
-// A GUI instance whose animation follows a variable of the GUI.
+// A GUI instance whose animation follows a variable of the GUI. Where a property's label lacks the m, the member's name
+// adds it; the names that no property gives are ours.
 class cGUIInstAnimVariable : public cGUIInstAnimation {
     MT_CLASS(cGUIInstAnimVariable)
 

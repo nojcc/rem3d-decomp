@@ -23,6 +23,7 @@ inline void cGUIVariable::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "Id", &mId, MtProperty::ATTR_READ_ONLY));
 }
 
+// The members' names are the property labels with m in front.
 class cGUIVarInt : public cGUIVariable {
     MT_CLASS(cGUIVarInt)
 
@@ -46,6 +47,7 @@ class cGUIVarInt : public cGUIVariable {
     s32 mInitValue;
 };
 
+// The members' names are the property labels with m in front.
 class cGUIVarFloat : public cGUIVariable {
     MT_CLASS(cGUIVarFloat)
 

@@ -18,6 +18,7 @@ inline Unk00916178& Unk00916178::get() {
 
 namespace nDraw {
 
+// The members' names are the property labels with m in front.
 class Buffer : public Resource {
     MT_CLASS(Buffer)
 

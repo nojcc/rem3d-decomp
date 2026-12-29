@@ -5,6 +5,7 @@
 
 namespace nCollision {
 
+// mbActive is the property Active with mb in front.
 class cObjectBase : public MtObject {
     MT_CLASS(cObjectBase)
 

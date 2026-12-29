@@ -43,7 +43,7 @@ class sPlayer : public MtSingleton<sPlayer> {
         Node* mpNode;
     };
 
-    // Probably a list of the players.
+    // Probably a list of the players. The names of the members are ours.
     struct List {
         Iterator begin() const {
             return mpHead;

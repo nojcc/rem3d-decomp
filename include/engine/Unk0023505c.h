@@ -8,7 +8,7 @@
 class cDraw;
 class cResource;
 
-// How a particle system is drawn: the value of DAT_008be760 until it is changed.
+// How a particle system is drawn: the value of DAT_008be760 until it is changed. The names of the members are ours.
 struct Unk008be760 {
     u32 unk0_0 : 5;
     u32 mBlendState : 11;

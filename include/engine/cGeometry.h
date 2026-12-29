@@ -9,7 +9,8 @@ MtGeometry* FUN_002441dc(u32 type);
 
 namespace nCollision {
 
-// A collision shape in the world, with the box around it.
+// A collision shape in the world, with the box around it. The members' names are the property labels with m, mp or mb
+// in front.
 class cGeometry : public cObjectBase {
     MT_CLASS(cGeometry)
 

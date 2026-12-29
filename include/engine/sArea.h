@@ -12,7 +12,7 @@ class sArea : public cSystem {
 
     MT_PLAIN_SINGLETON(sArea)
 
-    // What is known of one area class, and its place in the tree of them.
+    // What is known of one area class, and its place in the tree of them. The names of the members are ours.
     class AreaInfo : public MtObject {
         MT_CLASS(AreaInfo)
 

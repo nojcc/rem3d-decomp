@@ -58,7 +58,7 @@ class uMovie : public cUnit {
     class Player : public MtObject {
         MT_CLASS(Player)
 
-        // A file read ahead of its use, into a ring, by a thread.
+        // A file read ahead of its use, into a ring, by a thread. The names of the members are ours.
         class AsyncReader : public MtStream {
             MT_CLASS(AsyncReader)
 

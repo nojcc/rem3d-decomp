@@ -7,9 +7,11 @@
 
 namespace mercs {
 
+// The members' names are the property labels with m in front.
 class rEventCollision : public cResource {
     MT_CLASS(rEventCollision)
 
+    // Where a property's label lacks the m, the member's name adds it; the names that no property gives are ours.
     class CollisionList : public MtObject {
         MT_CLASS(CollisionList)
 

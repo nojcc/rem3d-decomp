@@ -3,7 +3,7 @@
 
 #include "engine/cAIObject.h"
 
-// A job: a function of an object, to be run from a list.
+// A job: a function of an object, to be run from a list. The names of the members are ours.
 class cAITaskJobPrim : public cAIObject {
     MT_CLASS(cAITaskJobPrim)
 

@@ -6,7 +6,7 @@
 
 namespace mercs {
 
-// 120 bytes. The sets of parts that a cSwitchParts turns on and off.
+// 120 bytes. The sets of parts that a cSwitchParts turns on and off. The names of the members are ours.
 class rSwitchParts : public cResource {
     MT_CLASS(rSwitchParts)
 

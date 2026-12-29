@@ -29,7 +29,8 @@ struct MtLineSegment;
 struct MtOBB;
 struct MtMatrix;
 
-// One property of an object: either a member at mpData, or functions that read and write the value.
+// One property of an object: either a member at mpData, or functions that read and write the value. The names of the
+// members, the unions' among them, are ours.
 class MtProperty {
   public:
     // Named after the table of type names at 0x8be5e8, which these numbers index.
@@ -354,7 +355,7 @@ class Unk0012c920 {
 // The entry for a property type of 0x80 or more, else null.
 Unk0012c920* FUN_0012c920(u32 type);
 
-// The properties a class declares.
+// The properties a class declares. The names of the members are ours.
 class MtPropertyList : public MtObject {
     MT_CLASS(MtPropertyList)
 

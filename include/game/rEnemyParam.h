@@ -12,6 +12,7 @@ namespace mercs {
 class rEnemyParam : public cResource {
     MT_CLASS(rEnemyParam)
 
+    // The names of the members are ours.
     class cParam : public MtObject {
         MT_CLASS(cParam)
 

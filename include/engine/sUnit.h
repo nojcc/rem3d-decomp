@@ -7,10 +7,12 @@
 
 class cDraw;
 
-// Probably updates and draws every unit: they are linked into its move lines.
+// Probably updates and draws every unit: they are linked into its move lines. The names of the members that no property
+// gives are ours.
 class sUnit : public cSystem {
     MT_CLASS(sUnit)
 
+    // The names of the members that no property gives are ours.
     class MoveLine : public MtObject {
         MT_CLASS(MoveLine)
 
@@ -46,6 +48,7 @@ class sUnit : public cSystem {
         f32 mDeltaTime;
     };
 
+    // The names of the members are ours.
     class UnitGroup : public MtObject {
         MT_CLASS(UnitGroup)
 

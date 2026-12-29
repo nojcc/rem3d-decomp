@@ -74,7 +74,8 @@ struct FontFilterState {
 };
 extern const FontFilterState DAT_008bfe40[];
 
-// The letter drawn around in one colour. Its draw function and factory are not written yet.
+// The letter drawn around in one colour. Its draw function and factory are not written yet. The names of the members
+// are ours.
 class cGUIFontFilterBorder : public cGUIFontFilter {
     MT_CLASS(cGUIFontFilterBorder)
 
@@ -109,7 +110,7 @@ class cGUIFontFilterShading : public cGUIFontFilter {
     MtColor mColor;
 };
 
-// Its other functions are not written yet.
+// Its other functions are not written yet. The names of the members are ours.
 class cGUIFontFilterGradationOverlay : public cGUIFontFilter {
     MT_CLASS(cGUIFontFilterGradationOverlay)
 
@@ -133,7 +134,7 @@ class cGUIFontFilterGradationOverlay : public cGUIFontFilter {
     ResourceHolder mTexture;
 };
 
-// Its other functions are not written yet.
+// Its other functions are not written yet. The names of the members are ours.
 class cGUIFontFilterTextureBlend : public cGUIFontFilter {
     MT_CLASS(cGUIFontFilterTextureBlend)
 
@@ -162,7 +163,7 @@ class cGUIFontFilterTextureBlend : public cGUIFontFilter {
     ResourceHolder mTexture;
 };
 
-// The letter again, moved by a distance in a direction.
+// The letter again, moved by a distance in a direction. The names of the members are ours.
 class cGUIFontFilterShadow : public cGUIFontFilter {
     MT_CLASS(cGUIFontFilterShadow)
 

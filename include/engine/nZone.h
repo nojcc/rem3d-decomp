@@ -278,6 +278,7 @@ class cZoneShape : public MtObject {
 class Grid : public MtObject {
     MT_CLASS(Grid)
 
+    // The names of the members are ours.
     class Cell : public MtObject {
         MT_CLASS(Cell)
 

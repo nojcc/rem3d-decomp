@@ -11,6 +11,7 @@ class cAIUserProcess;
 class cAIFSM : public cAIObject {
     MT_CLASS(cAIFSM)
 
+    // The names of the members that no property gives are ours.
     class Core : public MtObject {
         MT_CLASS(Core)
 

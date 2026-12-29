@@ -7,7 +7,8 @@
 class cResource;
 class rConvexHull;
 
-// The shape of a loaded hull, placed by a transform.
+// The shape of a loaded hull, placed by a transform. Where a property's label lacks the m, the member's name adds it;
+// the names that no property gives are ours.
 class cGeomConvexHull : public MtGeomConvex {
     MT_CLASS(cGeomConvexHull)
 

@@ -4,7 +4,8 @@
 #include "engine/MtColor.h"
 #include "engine/cGUIInstance.h"
 
-// Probably a GUI instance with a position, scale, rotation and colours.
+// Probably a GUI instance with a position, scale, rotation and colours. Where a property's label lacks the m, the
+// member's name adds it; the names that no property gives are ours.
 class cGUIInstNull : public cGUIInstance {
     MT_CLASS(cGUIInstNull)
 

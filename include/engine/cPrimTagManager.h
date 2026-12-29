@@ -5,7 +5,7 @@
 
 class cPrim;
 
-// Probably owns the memory of the tag lists and shares it out among them.
+// Probably owns the memory of the tag lists and shares it out among them. The names of the members are ours.
 class cPrimTagManager : public cPrimObj {
     MT_CLASS(cPrimTagManager)
 

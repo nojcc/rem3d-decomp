@@ -8,7 +8,8 @@
 
 class cDraw;
 
-// A unit that owns one particle system and its textures, and shows its settings as properties.
+// A unit that owns one particle system and its textures, and shows its settings as properties. Where a property's label
+// lacks the m, the member's name adds it; the names that no property gives are ours.
 class uGsParticle : public cUnit {
     MT_CLASS(uGsParticle)
 

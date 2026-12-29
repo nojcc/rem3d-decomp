@@ -8,7 +8,7 @@
 
 namespace app {
 
-// Probably the table of the items' parameters.
+// Probably the table of the items' parameters. The members' names are the property labels with m in front.
 class rItemParam : public cResource {
     MT_CLASS(rItemParam)
 

@@ -15,6 +15,7 @@
 
 class uModel;
 
+// Where a property's label lacks the m, the member's name adds it; the names that no property gives are ours.
 class sLtSound : public cSystem {
     MT_CLASS(sLtSound)
     MT_PLAIN_SINGLETON(sLtSound)
@@ -34,6 +35,7 @@ class sLtSound : public cSystem {
         f32 mQ;
     };
 
+    // The names of the members that no property gives are ours.
     class Reverb : public MtObject {
         MT_CLASS(Reverb)
 
@@ -90,7 +92,7 @@ class sLtSound : public cSystem {
         }
     };
 
-    // The same block for a sequence's note.
+    // The same block for a sequence's note. The names of the members are ours.
     struct NoteParam {
         f32 mVolume;
         f32 mPitch;
@@ -124,6 +126,7 @@ class sLtSound : public cSystem {
 
     static const s32 REQUEST_COUNT = 64; // the size of the ring
 
+    // The names of the members are ours.
     struct Listener {
         char unk00[0x10];
         MtMatrix mMatrix; // the listening matrix

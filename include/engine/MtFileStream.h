@@ -5,7 +5,7 @@
 
 class MtFile;
 
-// A stream over a file. Its functions call the file's, and do nothing without one.
+// A stream over a file. Its functions call the file's, and do nothing without one. The names of the members are ours.
 class MtFileStream : public MtStream {
     MT_CLASS(MtFileStream)
 

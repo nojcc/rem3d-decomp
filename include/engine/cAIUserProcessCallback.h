@@ -3,6 +3,7 @@
 
 #include "engine/cAIUserProcess.h"
 
+// The names of the members are ours.
 class cAIUserProcessCallback : public cAIUserProcess {
     MT_CLASS(cAIUserProcessCallback)
 

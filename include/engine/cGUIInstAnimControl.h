@@ -3,7 +3,8 @@
 
 #include "engine/cGUIInstAnimVariable.h"
 
-// A GUI instance that plays the part of its animation which the value of its variable chooses.
+// A GUI instance that plays the part of its animation which the value of its variable chooses. The names of the members
+// are ours.
 class cGUIInstAnimControl : public cGUIInstAnimVariable {
     MT_CLASS(cGUIInstAnimControl)
 

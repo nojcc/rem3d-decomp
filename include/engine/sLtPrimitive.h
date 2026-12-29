@@ -12,6 +12,7 @@
 
 class cDraw;
 
+// The names of the members that no property gives are ours.
 class sLtPrimitive : public cSystem {
     MT_CLASS(sLtPrimitive)
 
@@ -21,7 +22,7 @@ class sLtPrimitive : public cSystem {
         PRIM_NUM = 1, // the name is ours
     };
 
-    // What vf40 draws.
+    // What vf40 draws. The names of the members are ours.
     struct DrawList {
         u32 unk0;
         cPrimTagList::SortEntry* mpEntries;

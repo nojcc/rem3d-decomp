@@ -4,7 +4,8 @@
 #include "engine/MtVector.h"
 #include "engine/cGUIObject.h"
 
-// Probably an element placed in two dimensions.
+// Probably an element placed in two dimensions. Where a property's label lacks the m, the member's name adds it; the
+// names that no property gives are ours.
 class cGUIObj2D : public cGUIObject {
     MT_CLASS(cGUIObj2D)
 

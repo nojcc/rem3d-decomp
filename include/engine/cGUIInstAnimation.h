@@ -4,7 +4,8 @@
 #include "engine/cGUIInstNull.h"
 #include "engine/cGUIObject.h"
 
-// A GUI instance that plays an animation of a layout resource.
+// A GUI instance that plays an animation of a layout resource. Where a property's label lacks the m, the member's name
+// adds it; the names that no property gives are ours.
 class cGUIInstAnimation : public cGUIInstNull {
     MT_CLASS(cGUIInstAnimation)
 

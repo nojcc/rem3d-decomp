@@ -25,7 +25,7 @@ class MtDefaultAllocator : public MtAllocator {
     virtual u32 vf30(void* p);
 };
 
-// A heap in an area of its own.
+// A heap in an area of its own. The names of the members that no property gives are ours.
 class MtHeapAllocator : public MtAllocator {
     MT_CLASS(MtHeapAllocator)
 
@@ -39,7 +39,7 @@ class MtHeapAllocator : public MtAllocator {
     virtual void memFree(void* p);
     virtual u32 vf30(void* p);
 
-    // The heap's own record, at the start of its area.
+    // The heap's own record, at the start of its area. The names of the members are ours.
     struct Area {
         char unk00[0x1c];
         u32 mCalledNo;
@@ -66,7 +66,7 @@ class MtHeapAllocator : public MtAllocator {
     u32 mBreakNo;
 };
 
-// Hands out blocks of one size.
+// Hands out blocks of one size. The names of the members that no property gives are ours.
 class MtBlockAllocator : public MtAllocator {
     MT_CLASS(MtBlockAllocator)
 

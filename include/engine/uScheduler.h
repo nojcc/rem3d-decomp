@@ -5,7 +5,8 @@
 #include "engine/cUnit.h"
 #include "engine/rScheduler.h"
 
-// Probably plays what a rScheduler holds.
+// Probably plays what a rScheduler holds. Where a property's label lacks the m, the member's name adds it; the names
+// that no property gives are ours.
 class uScheduler : public cUnit {
     MT_CLASS(uScheduler)
 

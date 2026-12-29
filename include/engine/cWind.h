@@ -4,6 +4,7 @@
 #include "engine/MtPropertyList.h"
 #include "engine/Unk00271648.h"
 
+// The names of the members that no property gives are ours.
 class cWind : public MtObject {
     MT_CLASS(cWind)
 

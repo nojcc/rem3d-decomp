@@ -11,7 +11,8 @@ struct MtCylinder;
 class rGeometry2 : public cResource {
     MT_CLASS(rGeometry2)
 
-    // A shape of the file, which can follow joints.
+    // A shape of the file, which can follow joints. Where a property's label lacks the m, the member's name adds it;
+    // the names that no property gives are ours.
     class cGeometry : public nCollision::cGeometry {
         MT_CLASS(cGeometry)
 

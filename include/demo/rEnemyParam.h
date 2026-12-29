@@ -12,6 +12,7 @@ namespace app {
 class rEnemyParam : public cResource {
     MT_CLASS(rEnemyParam)
 
+    // Where a property's label lacks the m, the member's name adds it; the names that no property gives are ours.
     class cParam : public MtObject {
         MT_CLASS(cParam)
 

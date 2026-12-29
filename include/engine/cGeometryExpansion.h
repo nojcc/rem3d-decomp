@@ -5,7 +5,8 @@
 
 namespace nCollision {
 
-// A collision shape that carries an attribute and data of its user.
+// A collision shape that carries an attribute and data of its user. Where a property's label lacks the m, the member's
+// name adds it; the names that no property gives are ours.
 class cGeometryExpansion : public cGeometry {
     MT_CLASS(cGeometryExpansion)
 

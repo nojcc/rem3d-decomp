@@ -9,7 +9,8 @@ class rSoundSequence;
 
 u32 FUN_00271744(); // probably the time in microseconds, from the system tick
 
-// A unit that plays a sequence of notes with up to sixteen banks of sounds.
+// A unit that plays a sequence of notes with up to sixteen banks of sounds. Where a property's label lacks the m, the
+// member's name adds it; the names that no property gives are ours.
 class uSoundSequence : public cUnit {
     MT_CLASS(uSoundSequence)
 
@@ -109,7 +110,7 @@ class uSoundSequence : public cUnit {
     void FUN_0023c5a4(); // the task of a playing sequence
     void FUN_0023c5e0(f32 volume);
     void FUN_0023c664(f32 volume, u32 channel);
-    // What the bank calls to play a note.
+    // What the bank calls to play a note. The names of the members are ours.
     struct NoteArgs {
         uSoundSequence* mpSequence;
         rLtSoundBank* mpBank;

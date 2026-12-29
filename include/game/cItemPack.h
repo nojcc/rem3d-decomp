@@ -11,7 +11,7 @@ class uItem;
 // How many slots there are, and the number that stands for none of them. The names are ours.
 enum { ITEM_SLOT_NUM = 9, NO_ITEM_SLOT = 9 };
 
-// The items in their slots.
+// The items in their slots. The names of the members are ours.
 class cItemPack : public MtObject {
     MT_CLASS(cItemPack)
 

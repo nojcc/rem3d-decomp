@@ -11,6 +11,7 @@ class rScheduler : public cResource {
         u32 mFrame : 24;
         u32 unk00_24 : 8;
     };
+    // The names of the members are ours.
     struct Track {
         static const u32 TYPE_UNIT = 2; // the track works on a unit; the name is ours
 
@@ -23,6 +24,7 @@ class rScheduler : public cResource {
         Key* mpKey;
         u32 unk14;
     };
+    // The names of the members are ours.
     struct Header {
         u32 unk00;
         u16 unk04;

@@ -8,6 +8,7 @@
 
 class cAIFSMCluster;
 
+// The names of the members that no property gives are ours.
 class cAIFSMNode : public cAIResource {
     MT_CLASS(cAIFSMNode)
 

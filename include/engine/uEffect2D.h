@@ -33,6 +33,7 @@ struct Unk006ae7f0 { // probably a particle's parameters
     MtFloat2 mPos;
 };
 
+// The names of the members are ours.
 struct Unk006ae860 { // probably a particle
     char unk00[0xc];
     u32 unk0C_0 : 17;

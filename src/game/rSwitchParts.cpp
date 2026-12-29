@@ -82,7 +82,7 @@ void cSwitchParam::vf10(MtPropertyList* list) {
 void rSwitchParts::FUN_005023d8() {
     struct DefaultSet {
         const char* mName;
-        u32 mBits;
+        u32 mBits; // the names are ours
     };
 
     mSetList.deleteAll();

@@ -10,7 +10,8 @@
 
 #include <string.h>
 
-// A sound's samples. They are read from the file as they are asked for, or held in memory.
+// A sound's samples. They are read from the file as they are asked for, or held in memory. The names of the members are
+// ours.
 class rLtSoundSource : public cResource {
     MT_CLASS(rLtSoundSource)
 
@@ -57,7 +58,7 @@ class rLtSoundSource : public cResource {
         AdpcmContext mLoop[2];
         AdpcmContext* mpContext; // the one of these for the buffer being filled, or 0
     };
-    // A buffer to fill from the samples.
+    // A buffer to fill from the samples. The names of the members are ours.
     struct Request {
         u8* mpDst;
         u32 mDstSize;
@@ -122,7 +123,8 @@ class rLtSoundSource : public cResource {
     bool mOwnsData;
 };
 
-// Samples in the DSP's ADPCM format: eight bytes hold 14 samples. A file holds the channels in turns of 256 bytes.
+// Samples in the DSP's ADPCM format: eight bytes hold 14 samples. A file holds the channels in turns of 256 bytes. The
+// names of the members are ours.
 class rLtSoundSourceADPCM : public rLtSoundSource {
     MT_CLASS(rLtSoundSourceADPCM)
 
@@ -134,6 +136,7 @@ class rLtSoundSourceADPCM : public rLtSoundSource {
         AdpcmContext mLoop;
         u16 unk2E;
     };
+    // The names of the members are ours.
     struct Header {
         u32 mMagic; // "MADP"
         u32 mVersion;

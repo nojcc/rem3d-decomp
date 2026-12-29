@@ -11,7 +11,7 @@ struct cGUITextState;
 
 // The names of this file's helper types and of their members are ours.
 
-// One step of a laid out text. The steps make a list.
+// One step of a laid out text. The steps make a list. The names of the members, the union's among them, are ours.
 struct cGUITextNode {
     // Values of mType.
     static const u32 TYPE_POLYGON_A = 4; // holds a polygon of the system
@@ -52,7 +52,8 @@ class Unk002f6840 {
     char unk18[0x54];
 };
 
-// Probably a GUI instance that shows a text.
+// Probably a GUI instance that shows a text. Where a property's label lacks the m, the member's name adds it; the names
+// that no property gives are ours.
 class cGUIInstMessage : public cGUIInstNull {
     MT_CLASS(cGUIInstMessage)
 

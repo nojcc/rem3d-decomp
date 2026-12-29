@@ -5,7 +5,7 @@
 #include "engine/MtStream.h"
 #include "engine/cResource.h"
 
-// A convex hull loaded from a file.
+// A convex hull loaded from a file. The names of the members are ours.
 class rConvexHull : public cResource {
     MT_CLASS(rConvexHull)
 

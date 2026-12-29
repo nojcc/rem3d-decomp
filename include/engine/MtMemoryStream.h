@@ -3,7 +3,7 @@
 
 #include "engine/MtStream.h"
 
-// A stream over a block of memory, its own or one it is given.
+// A stream over a block of memory, its own or one it is given. The names of the members are ours.
 class MtMemoryStream : public MtStream {
     MT_CLASS(MtMemoryStream)
 

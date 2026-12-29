@@ -3,7 +3,7 @@
 
 #include "engine/cResource.h"
 
-// A sequence of notes: the tracks of a standard MIDI file.
+// A sequence of notes: the tracks of a standard MIDI file. The names of the members are ours.
 class rSoundSequence : public cResource {
     MT_CLASS(rSoundSequence)
 

@@ -9,7 +9,7 @@ namespace mercs {
 
 class cUnitVisibility;
 
-// Probably the visibility of each unit from one plane.
+// Probably the visibility of each unit from one plane. The members' names are the property labels with m in front.
 class cPlaneVisibility : public MtObject {
     MT_CLASS(cPlaneVisibility)
 

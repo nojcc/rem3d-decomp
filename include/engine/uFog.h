@@ -47,7 +47,7 @@ struct Unk006ab59c {
 
 extern const Unk006ab59c DAT_00840058; // what is given for no fog
 
-// A fog of one color, denser with the distance.
+// A fog of one color, denser with the distance. The names of the members that no property gives are ours.
 class uColorFog : public uFog {
     MT_CLASS(uColorFog)
 

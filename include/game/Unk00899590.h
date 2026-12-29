@@ -5,7 +5,7 @@
 
 namespace mercs {
 
-// A link in a list, such as the one sCharaBase keeps of the characters.
+// A link in a list, such as the one sCharaBase keeps of the characters. The names of the members are ours.
 class Unk00899450 {
   public:
     ~Unk00899450() { // takes the link out of its list

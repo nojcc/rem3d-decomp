@@ -13,7 +13,8 @@ class Unk0013b3ac : public MtObject {
 
 namespace nCollision {
 
-// An array of shapes of one class, with the box around them.
+// An array of shapes of one class, with the box around them. The members' names are the property labels with m or mp in
+// front.
 class cCollisionNode : public cObjectBase {
     MT_CLASS(cCollisionNode)
 
@@ -64,7 +65,8 @@ class cCollisionNode : public cObjectBase {
     u8 unk4C;
 };
 
-// Shapes that follow joints, with an ID for each.
+// Shapes that follow joints, with an ID for each. Where a property's label lacks the m, the member's name adds it; the
+// names that no property gives are ours.
 class cGeometryJointGroup : public cCollisionNode {
     MT_CLASS(cGeometryJointGroup)
 

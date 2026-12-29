@@ -5,7 +5,8 @@
 #include "engine/Unk00267658.h"
 #include "engine/cAIObject.h"
 
-// What sAI keeps and updates for the tasks. The name of mName is the property name.
+// What sAI keeps and updates for the tasks. The name of mName is the property name. The names of the members that no
+// property gives are ours.
 class cAIService : public cAIObject {
     MT_CLASS(cAIService)
 

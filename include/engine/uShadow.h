@@ -15,7 +15,8 @@ class SamplerState;
 class Texture;
 } // namespace nDraw
 
-// The base of the units that make a shadow map. The names of the accessors are made from the property names.
+// The base of the units that make a shadow map. The names of the accessors are made from the property names. The names
+// of the members that no property gives are ours.
 class uShadow : public cUnit {
     MT_CLASS(uShadow)
 

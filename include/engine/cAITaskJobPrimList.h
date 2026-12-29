@@ -3,7 +3,7 @@
 
 #include "engine/cAITaskJobPrim.h"
 
-// A list of jobs, chained through the jobs. It owns them.
+// A list of jobs, chained through the jobs. It owns them. The names of the members are ours.
 class cAITaskJobPrimList : public cAIObject {
     MT_CLASS(cAITaskJobPrimList)
 

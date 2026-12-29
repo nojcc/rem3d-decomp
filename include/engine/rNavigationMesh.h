@@ -4,6 +4,7 @@
 #include "engine/MtVector.h"
 #include "engine/rAIPathBase.h"
 
+// The names of the members that no property gives are ours.
 class rNavigationMesh : public rAIPathBase {
     MT_CLASS(rNavigationMesh)
 

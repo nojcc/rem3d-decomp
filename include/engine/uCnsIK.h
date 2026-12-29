@@ -16,7 +16,8 @@ class uCnsIK : public uConstraint {
 
     class JointInfo;
 
-    // The constraint a joint of the chain keeps for its effector.
+    // The constraint a joint of the chain keeps for its effector. The names of the members that no property gives are
+    // ours.
     class uCnsJoint : public uConstraint {
         MT_CLASS(uCnsJoint)
 

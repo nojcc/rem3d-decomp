@@ -3,7 +3,8 @@
 
 #include "engine/uConstraint.h"
 
-// Constraints that work on several joints: each group holds a list of joints and one constraint for each.
+// Constraints that work on several joints: each group holds a list of joints and one constraint for each. The members'
+// names are the property labels with m or mp in front.
 class uCnsGroup : public uConstraint {
     MT_CLASS(uCnsGroup)
 
@@ -20,6 +21,7 @@ class uCnsGroup : public uConstraint {
         u32 mJointNo;
     };
 
+    // Where a property's label lacks the m, the member's name adds it; the names that no property gives are ours.
     class cGroup : public MtObject {
         MT_CLASS(cGroup)
 
@@ -53,7 +55,7 @@ class uCnsGroup : public uConstraint {
         s8 unk18; // set while the children are on their joints
     };
 
-    // The constraint on one node's joint; it asks its group for the work.
+    // The constraint on one node's joint; it asks its group for the work. The names of the members are ours.
     class cCnsChild : public uConstraint {
         MT_CLASS(cCnsChild)
 

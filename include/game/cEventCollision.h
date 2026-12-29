@@ -14,7 +14,7 @@ struct Unk007f838c {
     ~Unk007f838c();
 };
 
-// Probably runs the hit volumes of an rEventCollision.
+// Probably runs the hit volumes of an rEventCollision. The names of the members that no property gives are ours.
 class cEventCollision : public MtObject {
     MT_CLASS(cEventCollision)
 

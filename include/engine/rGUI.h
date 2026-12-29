@@ -32,7 +32,7 @@ class rGUI : public cResource {
     char unk7C[0x4];
 };
 
-// The tables of a GUI layout, as loaded. Only what is read is declared.
+// The tables of a GUI layout, as loaded. Only what is read is declared. The names of the members are ours.
 struct Unk00475c18 {
     // An entry of the table at unkCC; 0x46f844 releases its resource.
     struct UnkCC {

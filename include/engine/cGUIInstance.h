@@ -10,7 +10,8 @@ class Unk006f0944;
 class rGUI;
 class Draw;
 
-// Probably an object a GUI shows: it has a parent, a list of children and a matrix.
+// Probably an object a GUI shows: it has a parent, a list of children and a matrix. Where a property's label lacks the
+// m, the member's name adds it; the names that no property gives are ours.
 class cGUIInstance : public MtObject {
     MT_CLASS(cGUIInstance)
 
