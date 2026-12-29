@@ -10,7 +10,8 @@ class sGameEffect : public MtSingleton<sGameEffect> {
     MT_CLASS(sGameEffect)
 
     char unk18[0xf0];
-    s32 unk108; // probably the stage's number
+    // aS0000 to aS00c0 set it in vf34: 0 to 11 in the order of their names, but aS00c0 gives 11 like aS00b0.
+    s32 unk108;
     char unk10C[0x14];
 };
 
