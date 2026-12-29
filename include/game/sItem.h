@@ -1,0 +1,77 @@
+#ifndef GAME_S_ITEM_H
+#define GAME_S_ITEM_H
+
+#include "engine/MtArray.h"
+#include "engine/MtSingleton.h"
+#include "game/rItemParam.h"
+#include "game/uWeapon.h"
+
+namespace mercs {
+
+// The base of sItem after cSystem: probably keeps the one instance, as MtSingleton does. Its name is not known.
+class Unk00899730 {
+  public:
+    virtual ~Unk00899730();
+
+    u32 unk04;
+};
+
+// An object that sItem owns. Its class is not known.
+class Unk0025ebe8 : public MtObject {
+  public:
+    void FUN_0025ebe8(); // probably takes it out of the effects
+};
+
+// The game's items. Only the members used are declared.
+class sItem : public cSystem, public Unk00899730 {
+    MT_CLASS(sItem)
+
+    // Weapons made ahead of their use, a set of each class for each of two sides. The name is ours.
+    class UnkE4 {
+      public:
+        virtual ~UnkE4();
+
+        void FUN_0055f8d8();                 // ends the weapons that are out
+        s32 FUN_0055fa24(uCharaBase* owner); // the number of uWpMine not put out
+        bool FUN_0055fd70(uWeapon* weapon);  // takes back a weapon of the sets
+        void FUN_00560108(uWeapon* weapon);  // prepares a new weapon
+        void FUN_005601d0();                 // deletes the weapons
+
+        bool unk04;            // set once the weapons are made
+        uWeapon* unk08[2][10]; // ID_WP_MINE
+        uWeapon* unk58[2][5];  // ID_WP_GND_HAND
+        uWeapon* unk80[2][5];  // ID_WP_GND_FLASH
+        uWeapon* unkA8[2][5];  // ID_WP_GND_HAND_EM
+        uWeapon* unkD0[2][5];  // ID_WP_GND_HAND_EM_GG
+        uWeapon* unkF8[2][5];  // ID_WP_GND_FLASH_EM
+    };
+
+    MT_PLAIN_SINGLETON(sItem)
+
+    virtual ~sItem();
+    virtual void vf10(MtPropertyList* list);
+    virtual bool vf28(u32 no, uWeapon* weapon); // sets one of unk40
+    virtual uWeapon* vf2C(u32 no);              // one of unk40
+
+    rItemParam::ItemParam* FUN_0055e408(u32 id); // the parameters of a kind of item
+    // Makes a weapon of a kind; the last argument is not used.
+    uWeapon* FUN_0055e994(u32 id, uCoord* parent, s32 joint, u32 unused);
+    uWeapon* FUN_00560708(uCharaBase* owner, const MtVector3* pos, const MtVector3* dir, u32 arg);
+    uWeapon* FUN_005607b0(uCharaBase* owner, uWeapon* weapon, const MtVector3* pos, const MtVector3* dir);
+    void FUN_005608a4(); // deletes the items
+    uWeapon* FUN_005609fc(uCharaBase* owner, const MtVector3* pos, const MtVector3* dir, u32 arg);
+    uWeapon* FUN_00560aa4(uCharaBase* owner, uWeapon* weapon, const MtVector3* pos, const MtVector3* dir);
+
+    char unk1C[0x20];
+    rItemParam* unk3C;
+    uWeapon* unk40[30];
+    uItem* unkB8[10];
+    char unkE0[4];
+    UnkE4 unkE4;
+    Unk0025ebe8* unk204;
+    MtArray unk208;
+};
+
+} // namespace mercs
+
+#endif

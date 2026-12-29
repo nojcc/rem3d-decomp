@@ -2794,6 +2794,9 @@ vaddr,name,mangled
 0055cca0,mercs::cItem::MyDTI::~MyDTI,_ZN5mercs5cItem5MyDTID1Ev
 0055cca4,mercs::cItem::cItem,_ZN5mercs5cItemC1Ev
 0055ccc0,mercs::cItem::~cItem,_ZN5mercs5cItemD0Ev
+0055e580,mercs::sItem::vf10,_ZN5mercs5sItem4vf10EP14MtPropertyList
+00560b28,mercs::sItem::vf2C,_ZN5mercs5sItem4vf2CEj
+00560b34,mercs::sItem::vf28,_ZN5mercs5sItem4vf28EjPNS_7uWeaponE
 00562d80,mercs::ClimbWallLow::MyDTI::~MyDTI,_ZN5mercs12ClimbWallLow5MyDTID1Ev
 00562e9c,mercs::ClimbWallLow::vf2C,_ZN5mercs12ClimbWallLow4vf2CEPNS_10uCharaBaseE
 00562fcc,mercs::ClimbWallHigh::MyDTI::~MyDTI,_ZN5mercs13ClimbWallHigh5MyDTID1Ev
