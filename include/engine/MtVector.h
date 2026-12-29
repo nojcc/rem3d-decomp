@@ -75,6 +75,9 @@ struct __attribute__((aligned(8))) MtVector3 {
     f32& operator[](u32 i) {
         return (&x)[i];
     }
+    const f32& operator[](u32 i) const {
+        return const_cast<MtVector3&>(*this)[i];
+    }
     MtVector3 operator-(const MtVector3& v) const {
         return MtVector3(x - v.x, y - v.y, z - v.z);
     }

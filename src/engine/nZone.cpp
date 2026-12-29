@@ -163,8 +163,8 @@ bool ShapeInfoAABB::vf18(const ShapeInfoBase& other) {
 }
 
 #ifdef NON_MATCHING
-// Not matching: the game keeps the addresses of the two sides' values apart in each branch. The first
-// function falls through into the second, so it is here with it.
+// Not matching: the game loads the position inside each branch, after the other side's address, and compares it the
+// other way round. The first function falls through into the second, so it is here with it.
 void ShapeInfoAABB::FUN_00603cec(const MtVector3& pos) {
     FUN_00603cf4(pos, MIN_X | MIN_Y | MIN_Z);
 }
@@ -174,17 +174,17 @@ void ShapeInfoAABB::FUN_00603cf4(const MtVector3& pos, u32 corner) {
     const u32 minBits[3] = { MIN_X, MIN_Y, MIN_Z };
     for (u32 i = 0; i < 3; ++i) {
         if (minBits[i] & corner) {
-            f32 value = (&pos.x)[i];
-            if (value > (&mAABB.max.x)[i]) {
-                value = (&mAABB.max.x)[i] - 0.001f;
+            f32 value = pos[i];
+            if (value > mAABB.max[i]) {
+                value = mAABB.max[i] - 0.001f;
             }
-            (&mAABB.min.x)[i] = value;
+            mAABB.min[i] = value;
         } else {
-            f32 value = (&pos.x)[i];
-            if (value < (&mAABB.min.x)[i]) {
-                value = (&mAABB.min.x)[i] + 0.001f;
+            f32 value = pos[i];
+            if (value < mAABB.min[i]) {
+                value = mAABB.min[i] + 0.001f;
             }
-            (&mAABB.max.x)[i] = value;
+            mAABB.max[i] = value;
         }
     }
 }
