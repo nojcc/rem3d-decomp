@@ -24,6 +24,16 @@ class Unk0066fd64 : public MtObject {
         unk0C = 0;
         unk08 = 0;
     }
+    // A node of the search. The name is ours.
+    struct Record {
+        Record* unk00; // the one it was reached from
+        u32* unk04;    // unk0C of the link taken
+        cAIGraph::Node* unk08;
+        f32 unk0C; // the cost
+        f32 unk10; // the estimate
+        u32 unk14; // the key the records are sorted by
+    };
+
     virtual ~Unk0066fd64() {
         if (unk04) {
             cAIGraph::DTI.getAllocator()->memFree(unk04);
@@ -33,9 +43,9 @@ class Unk0066fd64 : public MtObject {
         unk08 = 0;
     }
 
-    void* unk04;
-    u32 unk08;
-    u32 unk0C;
+    Record** unk04;
+    u32 unk08; // how many it has room for
+    u32 unk0C; // how many it holds
 };
 
 // A path search over a graph.
@@ -67,8 +77,8 @@ class cAIAStar : public cAIGraph {
     u32 (MtObject::*unkB8)();
     u32 unkC0;
     char unkC4[0x20];
-    void* unkE4;
-    void* unkE8;
+    Unk0066fd64::Record* unkE4; // unk60 records
+    u16* unkE8;                 // as many
     u16 unkEC;
     char unkEE[6];
     Unk0066fd64 unkF4;
