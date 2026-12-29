@@ -138,6 +138,7 @@ vaddr,name,unit
 008149b4,_ZN5mercs12DAT_008149b4E,
 00814b2c,.constdata,src/game/rEnemyParam
 00814b7c,.constdata,src/game/rLodParam
+00814c88,.constdata,src/game/cItem
 00814cac,.constdata,src/game/rItemParam
 00815c9c,.constdata,src/game/rEventCollision
 00815de4,.constdata,src/game/rCollisionAdjust
@@ -742,6 +743,8 @@ vaddr,name,unit
 008822ec,_ZTVN5mercs11rEnemyParam5MyDTIE,
 00882300,_ZTVN5mercs11rEnemyParam6cParam5MyDTIE,
 00882314,_ZTVN5mercs11rEnemyParam6cParamE,
+00882ddc,_ZTVN5mercs12cBioItemPack5MyDTIE,
+00882df0,_ZTVN5mercs12cBioItemPackE,
 00882e34,_ZTVN5mercs12cNeckControl15NeckControlInfo5MyDTIE,
 00882e48,_ZTVN5mercs12cNeckControl15NeckControlInfoE,
 00882e68,_ZTVN5mercs12cNeckControl5MyDTIE,
@@ -821,6 +824,8 @@ vaddr,name,unit
 0088e9b4,_ZTVN5mercs31cMerceStateArrangeMove_PatternCE,
 0088ea08,_ZTVN5mercs31cMerceStateArrangeMove_PatternD5MyDTIE,
 0088ea1c,_ZTVN5mercs31cMerceStateArrangeMove_PatternDE,
+00890004,_ZTVN5mercs5cItem5MyDTIE,
+00890018,_ZTVN5mercs5cItemE,
 0089041c,_ZTVN5mercs12ClimbWallLow5MyDTIE,
 00890430,_ZTVN5mercs12ClimbWallLowE,
 0089046c,_ZTVN5mercs13ClimbWallHigh5MyDTIE,
@@ -845,6 +850,8 @@ vaddr,name,unit
 0089185c,_ZTVN5mercs6FlyOutE,
 00891898,_ZTVN5mercs9ClimbOver5MyDTIE,
 008918ac,_ZTVN5mercs9ClimbOverE,
+00892c50,_ZTVN5mercs9cItemPack5MyDTIE,
+00892c64,_ZTVN5mercs9cItemPackE,
 00893f34,_ZTVN5mercs10StandState5MyDTIE,
 00893f48,_ZTVN5mercs10StandStateE,
 0089414c,_ZTVN5mercs13StandingState5MyDTIE,
@@ -1071,6 +1078,7 @@ vaddr,name,unit
 008ac6c0,DAT_008ac6c0,
 008ac6cc,DAT_008ac6cc,
 008ac874,DAT_008ac874,
+008aca90,_ZN5mercs12DAT_008aca90E,
 008b4018,.data,src/game/PlayerStates
 008b4598,.data,src/game/cPulleyState
 008b4780,_ZN5mercs12DAT_008b4780E,
@@ -1281,6 +1289,9 @@ vaddr,name,unit
 008db0c8,_ZN5mercs11rEnemyParam6cParam3DTIE,
 008db0ec,_ZN5mercs9rLodParam3DTIE,
 008db110,_ZN5mercs9rLodParam6cParam3DTIE,
+008db1a0,_ZN5mercs5cItem3DTIE,
+008db1c8,_ZN5mercs9cItemPack3DTIE,
+008db220,_ZN5mercs12cBioItemPack3DTIE,
 008db268,_ZN5mercs10rItemParam9ItemParam3DTIE,
 008dc3c0,_ZN5mercs9StateBase3DTIE,
 008dc408,_ZN5mercs11OM_NetParam3DTIE,

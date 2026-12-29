@@ -1,0 +1,77 @@
+#ifndef GAME_CLASS_ID_H
+#define GAME_CLASS_ID_H
+
+#include "types.h"
+
+namespace mercs {
+
+// IDs of the game's classes, as an object's registration gives them. The values are the registered IDs; the
+// enumerators' names are ours, made from the class names. ID_NONE is no registration's: it stands for no item.
+enum ClassId {
+    ID_NONE = 0x80000000,
+    ID_IT_GREEN_PLANT = 0x80040100,
+    ID_IT_GREEN_HERB = 0x80040101,
+    ID_IT_BULLET_HDG = 0x80040200,
+    ID_IT_BULLET_SHG = 0x80040201,
+    ID_IT_BULLET_MHG = 0x80040202,
+    ID_IT_BULLET_RLF = 0x80040203,
+    ID_IT_BULLET_MGN = 0x80040204,
+    ID_IT_BULLET_EXP = 0x80040205,
+    ID_IT_BULLET_FLH = 0x80040206,
+    ID_IT_BULLET_ELE = 0x80040207,
+    ID_WP_HDG_M92F = 0x80050000,
+    ID_WP_MGN_M29 = 0x80050100,
+    ID_WP_MHG_MP5 = 0x80050200,
+    ID_WP_SHG_M37 = 0x80050300,
+    ID_WP_RLF_S75 = 0x80050400,
+    ID_WP_GND_LAUNCHER_EXP = 0x80050500,
+    ID_WP_GND_LAUNCHER_EXP_SHELL = 0x80050501,
+    ID_WP_GND_LAUNCHER_FLH = 0x80050510,
+    ID_WP_GND_LAUNCHER_FLH_SHELL = 0x80050511,
+    ID_WP_GND_LAUNCHER_ELE = 0x80050520,
+    ID_WP_GND_LAUNCHER_ELE_SHELL = 0x80050521,
+    ID_WP_GND_LAUNCHER_2WAY = 0x80050530,
+    ID_WP_RKT_LAUNCHER = 0x80050600,
+    ID_WP_RKT_LAUNCHER_SHELL = 0x80050601,
+    ID_WP_KNF_JILL = 0x80050800,
+    ID_WP_GND_HAND = 0x80050900,
+    ID_WP_GND_FLASH = 0x80050920,
+    ID_WP_MINE = 0x80050930,
+    ID_LASER_SIGHT = 0x80050a00,
+    ID_WP_AXE = 0x80050b00,
+    ID_WP_ARROW = 0x80050b06,
+    ID_WP_GND_HAND_EM = 0x80050b12,
+    ID_WP_GND_FLASH_EM = 0x80050b13,
+    ID_WP_ARROW2 = 0x80050b25,
+    ID_WP_GND_HAND_EM_GG = 0x80050c31
+};
+
+// A category of classes is what an ID has under one mask, and a kind, a group of them, what it has under another.
+// A kind is compared with the ID of its first class. The names of these are ours.
+enum {
+    ID_CATEGORY_MASK = 0xf00f0000,
+    ID_KIND_MASK = 0xf00fff00,
+    ID_CATEGORY_PLAYER = 0x80010000,
+    ID_CATEGORY_WEAPON = 0x80050000,
+    ID_KIND_GND_HAND_EM_GG = 0x80050c00 // no class has this as its ID
+};
+
+inline u32 getIdCategory(u32 id) {
+    return id & ID_CATEGORY_MASK;
+}
+
+inline u32 getIdKind(u32 id) {
+    return id & ID_KIND_MASK;
+}
+
+inline bool isPlayerId(u32 id) {
+    return getIdCategory(id) == ID_CATEGORY_PLAYER;
+}
+
+inline bool isWeaponId(u32 id) {
+    return getIdCategory(id) == ID_CATEGORY_WEAPON;
+}
+
+} // namespace mercs
+
+#endif

@@ -672,7 +672,7 @@ void cMercePopokarimuStateAtckDash::vf2C(uCharaBase* chara) {
             if (enemy->FUN_004fb9c4()) {
                 if (target->mStateManager->unk3C != 15 && target->mStateManager->unk3C != 14) {
                     target->mStateManager->FUN_00518514(right ? 15 : 14, 0, 0);
-                    static_cast<uPlayer*>(target)->unkDDC->FUN_004fed24(1);
+                    static_cast<uPlayer*>(target)->unkDDC->FUN_004fed24(true);
                 }
                 enemy->FUN_004faac8();
                 FUN_0050c948(2);
@@ -764,7 +764,7 @@ void cMercePopokarimuStateAtckDive::vf2C(uCharaBase* chara) {
             if (enemy->FUN_004fb9c4()) {
                 if (target->mStateManager->unk3C != 15 && target->mStateManager->unk3C != 14) {
                     target->mStateManager->FUN_00518514(right ? 15 : 14, 0, 0);
-                    static_cast<uPlayer*>(target)->unkDDC->FUN_004fed24(1);
+                    static_cast<uPlayer*>(target)->unkDDC->FUN_004fed24(true);
                 }
                 enemy->FUN_004faac8();
                 FUN_0050c948(2);

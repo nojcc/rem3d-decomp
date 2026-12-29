@@ -1,4 +1,5 @@
 #include "game/cSkillManager.h"
+#include "game/classId.h"
 
 #include "game/sSkill.h"
 
@@ -43,10 +44,10 @@ static inline f32 limit(f32 value, s32 type) {
 
 f32 cSkillManager::FUN_005aa2bc(u32 flags) {
     f32 sum = 0.0f;
-    if ((flags & 0xf00fff00) == 0x80050000) {
+    if (getIdKind(flags) == ID_WP_HDG_M92F) {
         sum += FUN_005aa7a8(22, 1);
     }
-    if ((flags & 0xf00f0000) == 0x80050000) {
+    if (isWeaponId(flags)) {
         sum += FUN_005aa7a8(23, 1);
     }
     sum *= FUN_005aa4b0();
@@ -161,19 +162,19 @@ bool cSkillManager::FUN_005aa944() {
 
 f32 cSkillManager::FUN_005aaaf8(u32 flags) {
     f32 sum = 0.0f;
-    u32 kind = flags & 0xf00fff00;
-    if (kind == 0x80050000) {
+    u32 kind = getIdKind(flags);
+    if (kind == ID_WP_HDG_M92F) {
         sum += FUN_005aa7a8(10, 1);
-    } else if (kind == 0x80050300) {
+    } else if (kind == ID_WP_SHG_M37) {
         sum += FUN_005aa7a8(11, 1);
-    } else if (kind == 0x80050200) {
+    } else if (kind == ID_WP_MHG_MP5) {
         sum += FUN_005aa7a8(12, 1);
-    } else if (kind == 0x80050400) {
+    } else if (kind == ID_WP_RLF_S75) {
         sum += FUN_005aa7a8(13, 1);
-    } else if (kind == 0x80050100) {
+    } else if (kind == ID_WP_MGN_M29) {
         sum += FUN_005aa7a8(14, 1);
     }
-    if ((flags & 0xf00f0000) == 0x80050000) {
+    if (isWeaponId(flags)) {
         sum += FUN_005aa7a8(15, 1);
     }
     sum *= FUN_005aa4b0();

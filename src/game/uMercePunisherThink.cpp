@@ -1,4 +1,5 @@
 #include "game/uMercePunisherThink.h"
+#include "game/classId.h"
 #include "game/FrameTime.h"
 #include "game/uMerceEnemy.h"
 #include "game/uPlayer.h"
@@ -8,7 +9,7 @@ namespace mercs {
 #ifdef NON_MATCHING
 void uMercePunisherThink::FUN_00524e68() {
     unk48 += toSeconds(unk68->mDeltaTime);
-    if (unk68->mpTarget && (unk68->mpTarget->getDTI()->mID & 0xf00f0000) == 0x80010000) {
+    if (unk68->mpTarget && isPlayerId(unk68->mpTarget->getDTI()->mID)) {
         if (uPlayer* target = static_cast<uPlayer*>(unk68->mpTarget)) {
             if (target->unkD48 != 2) {
                 unk94 = 0.0f;

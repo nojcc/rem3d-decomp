@@ -1,6 +1,7 @@
 #include "game/rItemParam.h"
 
 #include "engine/MtNew.h"
+#include "game/classId.h"
 
 #include <string.h>
 
@@ -49,7 +50,7 @@ void rItemParam::ItemParam::vf10(MtPropertyList* list) {
 }
 
 rItemParam::ItemParam::ItemParam()
-    : mId(0x80040101), mType(1), mValueNum(1), mpValue(new((Unk00722300())) f32[mValueNum]) {
+    : mId(ID_IT_GREEN_HERB), mType(1), mValueNum(1), mpValue(new((Unk00722300())) f32[mValueNum]) {
     for (u32 i = 0; i < mValueNum; i++) {
         mpValue[i] = 0.0f;
     }

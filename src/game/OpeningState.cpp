@@ -1,4 +1,5 @@
 #include "game/OpeningState.h"
+#include "game/classId.h"
 #include "game/sPlayer.h"
 #include "game/uCameraManage.h"
 #include "game/uPlayer.h"
@@ -20,10 +21,10 @@ void OpeningState::vf30(uCharaBase* chara) {
     }
     for (sPlayer::Iterator it = sPlayer::getInstance()->unk18.begin(); it != sPlayer::getInstance()->unk18.end();
          it.mpNode = it.mpNode->mpNext) {
-        if ((it.mpNode->mpObject->getDTI()->mID & 0xf00f0000) == 0x80010000) {
+        if (isPlayerId(it.mpNode->mpObject->getDTI()->mID)) {
             uPlayer* player = it.mpNode->mpObject;
             player->unk04_10 |= 2; // Draw
-            player->unkDDC->FUN_004fed24(1);
+            player->unkDDC->FUN_004fed24(true);
         }
     }
 }
