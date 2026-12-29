@@ -11,10 +11,7 @@ MT_NEW_INSTANCE(cArrangeListParam)
 MT_NEW_INSTANCE(cArrangeListParam::cArrangeList)
 
 void cArrangeListParam::FUN_004aaf1c(cResource* res) {
-    if (mpResource) {
-        mpResource->FUN_00697960();
-        mpResource = 0;
-    }
+    releaseResource(mpResource);
     mResourcePath = "";
     if (res) {
         if (res->mAttr & 8) {

@@ -119,8 +119,6 @@ class uEffectEmitter : public cUnit {
     // Ends the running effect's unit and lets go of it. The inline functions here have no address: their
     // names are ours.
     void killEffect();
-    void releaseEffectList();
-
     bool mEmitFlag;
     bool mEventMode;
     bool mSyncUpdateMode;

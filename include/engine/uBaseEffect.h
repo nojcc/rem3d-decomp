@@ -97,8 +97,6 @@ class uBaseEffect : public uCoord {
     u32 getTimer() const;
     u32 getKillNo() const;
 
-    void releaseEffectList(); // the name is ours
-
     u32 mFlag; // bits 1 to 9 are the modes above; the others are not named
     rEffectList* mpEffectList;
     f32 mBaseFps;

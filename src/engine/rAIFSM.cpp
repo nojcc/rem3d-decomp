@@ -188,10 +188,7 @@ rAIFSM::~rAIFSM() {
         delete mpRootCluster;
     }
     mpRootCluster = 0;
-    if (mpConditionTree) {
-        mpConditionTree->FUN_00697960();
-        mpConditionTree = 0;
-    }
+    releaseResource(mpConditionTree);
 }
 
 const char* rAIFSM::getExt() const {

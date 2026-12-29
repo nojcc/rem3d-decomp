@@ -73,10 +73,7 @@ void uEffect2D::FUN_006abf54(rEffect2D* effect) {
     vf6C();
     unk138_28 = false;
     unk138_29 = false;
-    if (mpEffect2D) {
-        mpEffect2D->FUN_00697960();
-        mpEffect2D = 0;
-    }
+    releaseResource(mpEffect2D);
     mpEffect2D = effect;
     if (effect) {
         effect->FUN_00697924();

@@ -206,17 +206,11 @@ cAIFSM::Core::~Core() {
     }
     unk10 = 0;
     mpClusterInfo = 0;
-    if (mpResource) {
-        mpResource->FUN_00697960();
-        mpResource = 0;
-    }
+    releaseResource(mpResource);
 }
 
 void cAIFSM::Core::FUN_00612840(rAIFSM* resource) {
-    if (mpResource) {
-        mpResource->FUN_00697960();
-        mpResource = 0;
-    }
+    releaseResource(mpResource);
     if (resource) {
         resource->FUN_00697924();
     }

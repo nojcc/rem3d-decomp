@@ -80,10 +80,7 @@ class uCnsIK : public uConstraint {
 
     uCnsIK();
     virtual ~uCnsIK() {
-        if (mpCnsIKRes) {
-            mpCnsIKRes->FUN_00697960();
-            mpCnsIKRes = 0;
-        }
+        releaseResource(mpCnsIKRes);
     }
 
     virtual void vf10(MtPropertyList* list);

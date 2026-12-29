@@ -12,10 +12,7 @@ class uCnsJointOffset : public uConstraint {
 
     uCnsJointOffset();
     virtual ~uCnsJointOffset() {
-        if (mpCnsJointOffsetRes) {
-            mpCnsJointOffsetRes->FUN_00697960();
-            mpCnsJointOffsetRes = 0;
-        }
+        releaseResource(mpCnsJointOffsetRes);
     }
     virtual void vf10(MtPropertyList* list);
     virtual void vf2C(cDraw* context);

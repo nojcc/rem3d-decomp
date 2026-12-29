@@ -80,19 +80,11 @@ rEffectList* uBaseEffect::getEffectList() {
     return mpEffectList;
 }
 
-// The name is ours; the functions below have it inline.
-inline void uBaseEffect::releaseEffectList() {
-    if (mpEffectList) {
-        mpEffectList->FUN_00697960();
-        mpEffectList = 0;
-    }
-}
-
 #ifdef NON_MATCHING
 // Not matching: the compiler here reads the unit's word before the header's for the draw view, and loads the
 // address of sMain's pointer before it stores the flags (9 words).
 void uBaseEffect::setEffectList(rEffectList* list) {
-    releaseEffectList();
+    releaseResource(mpEffectList);
     mpEffectList = list;
     unk118_27 = 0;
     if (mpEffectList) {
@@ -222,7 +214,7 @@ void uBaseEffect::setOfs(const MtVector3& ofs) {
 }
 
 void uBaseEffect::vf70() {
-    releaseEffectList();
+    releaseResource(mpEffectList);
     mTimer = 0;
     unk110_0 = 0;
     unk118_25 = 0;
@@ -320,7 +312,7 @@ uBaseEffect::uBaseEffect() {
 #endif
 
 uBaseEffect::~uBaseEffect() {
-    releaseEffectList();
+    releaseResource(mpEffectList);
 }
 
 bool uBaseEffect::getSleepMode() const {

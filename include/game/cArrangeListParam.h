@@ -35,10 +35,7 @@ class cArrangeListParam : public MtObject {
         mResourcePath = "";
     }
     virtual ~cArrangeListParam() {
-        if (mpResource) {
-            mpResource->FUN_00697960();
-            mpResource = 0;
-        }
+        releaseResource(mpResource);
         mResourcePath = "";
         mArrangeList.deleteAll();
     }

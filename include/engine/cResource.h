@@ -39,6 +39,14 @@ class cResource : public MtObject {
     u64 mID;
 };
 
+// Releases the resource a pointer holds, if it holds one, and clears the pointer. The name is ours.
+template <class T> inline void releaseResource(T*& resource) {
+    if (resource) {
+        resource->FUN_00697960();
+        resource = 0;
+    }
+}
+
 extern void* DAT_008be820; // probably the resource system
 
 // Probably the resource system's copy of a resource whose attributes have bit 3.

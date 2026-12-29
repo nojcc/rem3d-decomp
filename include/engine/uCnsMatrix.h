@@ -12,10 +12,7 @@ class uCnsMatrix : public uConstraint {
 
     uCnsMatrix();
     virtual ~uCnsMatrix() {
-        if (mpCnsMatrixRes) {
-            mpCnsMatrixRes->FUN_00697960();
-            mpCnsMatrixRes = 0;
-        }
+        releaseResource(mpCnsMatrixRes);
     }
     virtual void vf10(MtPropertyList* list);
     virtual void vf2C(cDraw* context);

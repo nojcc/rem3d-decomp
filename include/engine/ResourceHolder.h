@@ -17,10 +17,7 @@ struct ResourceHolder {
         }
     }
     void release() {
-        if (mp) {
-            mp->FUN_00697960();
-            mp = 0;
-        }
+        releaseResource(mp);
     }
 
     cResource* mp;

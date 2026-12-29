@@ -15,13 +15,6 @@ inline void uEffectEmitter::killEffect() {
     }
 }
 
-inline void uEffectEmitter::releaseEffectList() {
-    if (mpEffectList) {
-        mpEffectList->FUN_00697960();
-        mpEffectList = 0;
-    }
-}
-
 void uEffectEmitter::setRelationType(u32 type) {
     mRelationType = type;
 }
@@ -89,7 +82,7 @@ void uEffectEmitter::setEffectList(rEffectList* list) {
     if (mpEffectList != list) {
         FUN_002383b4();
     }
-    releaseEffectList();
+    releaseResource(mpEffectList);
     mpEffectList = list;
     if (mpEffectList) {
         mpEffectList->FUN_00697924();
@@ -140,7 +133,7 @@ uEffectEmitter::uEffectEmitter() {
 
 uEffectEmitter::~uEffectEmitter() {
     killEffect();
-    releaseEffectList();
+    releaseResource(mpEffectList);
 }
 
 void uEffectEmitter::vf18() {
@@ -153,7 +146,7 @@ void uEffectEmitter::vf3C() {
         mBeFlag = 3;
     }
     killEffect();
-    releaseEffectList();
+    releaseResource(mpEffectList);
 }
 
 void uEffectEmitter::FUN_002383b4() {

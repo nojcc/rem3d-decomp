@@ -152,18 +152,9 @@ void cMerceTitlePressStartState::vf24(cFlowStateManager* manager) {
 #endif
 
 void cMerceTitleCapcomLogoState::vf28(cFlowStateManager* manager) {
-    if (unk10) {
-        unk10->FUN_00697960();
-        unk10 = 0;
-    }
-    if (unk18) {
-        unk18->FUN_00697960();
-        unk18 = 0;
-    }
-    if (unk08) {
-        unk08->FUN_00697960();
-        unk08 = 0;
-    }
+    releaseResource(unk10);
+    releaseResource(unk18);
+    releaseResource(unk08);
 }
 
 // As above: the original tests a copy of the pointer.
@@ -180,10 +171,7 @@ void cMerceTitleCapcomLogoState::vf24(cFlowStateManager* manager) {
         unk14->vf3C();
         unk14 = 0;
     }
-    if (unk08) {
-        unk08->FUN_00697960();
-        unk08 = 0;
-    }
+    releaseResource(unk08);
     if (Unk004e9718::getInstance()) {
         Unk004e9718::getInstance()->FUN_004e9770(2, 0.0f);
     }

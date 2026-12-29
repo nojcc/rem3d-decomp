@@ -51,10 +51,7 @@ uBaseModel::~uBaseModel() {
         }
     }
     DTI.getAllocator()->memFree(mpMaterials);
-    if (mpModel) {
-        mpModel->FUN_00697960();
-        mpModel = 0;
-    }
+    releaseResource(mpModel);
     releaseUnk1D0();
 }
 
@@ -198,10 +195,7 @@ void uBaseModel::vf50(rModel* model) {
     if (mpModel == model) {
         return;
     }
-    if (mpModel) {
-        mpModel->FUN_00697960();
-        mpModel = 0;
-    }
+    releaseResource(mpModel);
     releaseUnk1D0();
     if (model) {
         model->FUN_00697924();

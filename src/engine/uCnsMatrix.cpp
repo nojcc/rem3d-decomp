@@ -26,10 +26,7 @@ void uCnsMatrix::vf60(cResource* res) {
     }
     if (ok) {
         if (mpCnsMatrixRes != res) {
-            if (mpCnsMatrixRes) {
-                mpCnsMatrixRes->FUN_00697960();
-                mpCnsMatrixRes = 0;
-            }
+            releaseResource(mpCnsMatrixRes);
             if (res) {
                 res->FUN_00697924();
                 mpCnsMatrixRes = static_cast<rCnsMatrix*>(res);

@@ -105,10 +105,7 @@ cResource* cGeomConvexHull::getResource() {
 }
 
 void cGeomConvexHull::setResource(cResource* res) {
-    if (mpResource) {
-        mpResource->FUN_00697960();
-        mpResource = 0;
-    }
+    releaseResource(mpResource);
     mpResource = static_cast<rConvexHull*>(res);
     if (mpResource) {
         mpResource->FUN_00697924();
@@ -154,10 +151,7 @@ cGeomConvexHull::cGeomConvexHull() : MtGeomConvex(0) {
 }
 
 cGeomConvexHull::~cGeomConvexHull() {
-    if (mpResource) {
-        mpResource->FUN_00697960();
-        mpResource = 0;
-    }
+    releaseResource(mpResource);
 }
 
 // The resource's sphere, moved and transformed. Differs from the original in the registers: there every element of the

@@ -165,10 +165,7 @@ class uEffect2D : public uCoord {
     }
     // Lets the effect's file and drawing resources go. The name is ours.
     void release() {
-        if (mpEffect2D) {
-            mpEffect2D->FUN_00697960();
-            mpEffect2D = 0;
-        }
+        releaseResource(mpEffect2D);
         if (unk150) {
             unk150->FUN_006024dc();
             unk150 = 0;

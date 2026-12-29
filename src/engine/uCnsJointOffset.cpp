@@ -29,10 +29,7 @@ void uCnsJointOffset::vf60(cResource* res) {
     }
     if (ok) {
         if (mpCnsJointOffsetRes != res) {
-            if (mpCnsJointOffsetRes) {
-                mpCnsJointOffsetRes->FUN_00697960();
-                mpCnsJointOffsetRes = 0;
-            }
+            releaseResource(mpCnsJointOffsetRes);
             if (res) {
                 res->FUN_00697924();
                 mpCnsJointOffsetRes = static_cast<rCnsJointOffset*>(res);

@@ -16,10 +16,7 @@ template <class T> class cScopedResource : public MtObject {
     cScopedResource() : mp(0) {
     }
     virtual ~cScopedResource() {
-        if (mp) {
-            mp->FUN_00697960();
-            mp = 0;
-        }
+        releaseResource(mp);
     }
     // True while a resource is held.
     operator Bool() const {

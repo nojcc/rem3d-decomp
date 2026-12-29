@@ -69,10 +69,7 @@ cEventCollision::cEventCollision() {
 }
 
 cEventCollision::~cEventCollision() {
-    if (mpResource) {
-        mpResource->FUN_00697960();
-        mpResource = 0;
-    }
+    releaseResource(mpResource);
     mHit.clear();
     s32 num = unk18.mNum;
     for (s32 i = 0; i < num; i++) {
