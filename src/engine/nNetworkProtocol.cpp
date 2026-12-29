@@ -4,7 +4,7 @@
 #include "engine/ProtocolHybrid.h"
 #include "engine/ProtocolBroadcast.h"
 #include "engine/Unk0066de50.h"
-#include "engine/Unk008be7f0.h"
+#include "engine/sNetwork.h"
 #include "engine/Unk0071f298.h"
 
 #include <string.h>
@@ -136,8 +136,8 @@ u32 ProtocolUnrel::vf28(s32 index, Unk00672d34* packet) {
 }
 
 #ifdef NON_MATCHING
-// 140 bytes against 144: the original loads the pointer to what takes the packet before the call's other
-// arguments, and gives the size and the type each other's registers.
+// The original's length, but it keeps the size, the type and arg0 in other registers and reads the packet's front in
+// another order.
 void ProtocolUnrel::vf34(u32 arg0, Unk00678b94* packet) {
     const PacketHead* head = static_cast<const PacketHead*>(packet->FUN_00678b94(sizeof(PacketHead)));
     s32 size = FUN_00222d68(head->mSize) - 4;
@@ -145,12 +145,12 @@ void ProtocolUnrel::vf34(u32 arg0, Unk00678b94* packet) {
     if (head->unk3 & 1) {
         const void* data = packet->FUN_00678dbc(size);
         if (data) {
-            DAT_008be7f0->FUN_00693194(type, arg0, data, size);
+            sNetwork::getInstance()->FUN_00693194(type, arg0, data, size);
         }
     } else {
         const void* data = packet->FUN_00678b94(size);
         if (data) {
-            DAT_008be7f0->FUN_00693194(type, arg0, data, size);
+            sNetwork::getInstance()->FUN_00693194(type, arg0, data, size);
         }
     }
 }
@@ -268,8 +268,7 @@ u32 ProtocolBroadcast::vf28(s32 index, Unk00672d34* packet) {
 #endif
 
 #ifdef NON_MATCHING
-// 104 bytes against 108: as ProtocolUnrel::vf34, the original loads the manager's pointer into ip before the call's
-// other arguments.
+// The original's length, but it keeps the packet, the type and the byte at 3 in other registers.
 void ProtocolBroadcast::vf34(u32 arg0, Unk00678b94* packet) {
     const PacketHead* head = static_cast<const PacketHead*>(packet->FUN_00678b94(sizeof(PacketHead)));
     s32 size = FUN_00222d68(head->mSize) - 4;
@@ -277,7 +276,7 @@ void ProtocolBroadcast::vf34(u32 arg0, Unk00678b94* packet) {
     u32 from = head->unk3;
     const void* data = packet->FUN_00678b94(size);
     if (data) {
-        DAT_008be7f0->FUN_00693194(type, from, data, size);
+        sNetwork::getInstance()->FUN_00693194(type, from, data, size);
     }
 }
 #endif

@@ -968,7 +968,7 @@ vaddr,name,unit
 008be7e4,_ZN5sMain13mBuildVersionE,
 008be7e8,_ZN5sMain10mpInstanceE,
 008be7ec,_ZN6sMouse10mpInstanceE,
-008be7f0,DAT_008be7f0,
+008be7f0,_ZN8sNetwork10mpInstanceE,
 008be800,_ZN4sPad10mpInstanceE,
 008be820,_ZN9sResource10mpInstanceE,
 008be824,_ZN6sScene10mpInstanceE,

@@ -1,9 +1,9 @@
 #include "game/cMerceChainSawState.h"
 #include "engine/MtMath.h"
-#include "engine/Unk008be7f0.h"
 #include "game/FrameTime.h"
 #include "game/getPosition.h"
 #include "game/Unk004fca88.h"
+#include "game/sNetworkManage.h"
 #include "game/uPlayer.h"
 #include "game/uCameraManage.h"
 #include "game/uMerceChainSaw.h"
@@ -579,8 +579,8 @@ void cMerceChainSawStateDmgActBtn::vf18(uCharaBase* chara, u32 arg, const void* 
     } else {
         enemy->unk1154 = (enemy->unk1154 & ~4) | 2;
     }
-    if ((DAT_008be7f0->FUN_005e2e24() == 0 && (enemy->unk1154 & 4)) ||
-        (DAT_008be7f0->FUN_005e2e24() == 1 && (enemy->unk1154 & 2))) {
+    if ((sNetworkManage::getInstance()->FUN_005e2e24() == 0 && (enemy->unk1154 & 4)) ||
+        (sNetworkManage::getInstance()->FUN_005e2e24() == 1 && (enemy->unk1154 & 2))) {
         enemy->FUN_004fbee4(enemy->vf118(), 0);
     }
     enemy->unk1150 = 0;

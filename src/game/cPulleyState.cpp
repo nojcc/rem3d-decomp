@@ -1,7 +1,7 @@
 #include "game/cPulleyState.h"
-#include "engine/Unk008be7f0.h"
 #include "game/cCharaStateManager.h"
 #include "game/cEventCollision.h"
+#include "game/sNetworkManage.h"
 #include "game/uPlayer.h"
 #include "nex/Unk0039b810.h"
 
@@ -37,7 +37,7 @@ void WaitState::vf24(uCharaBase* chara) {
     uPlayer* player = static_cast<uPlayer*>(chara);
     if (player->unkD70 == 2) {
         if (FUN_005a5bf4()->FUN_0070d968()) {
-            u32 no = DAT_008be7f0->FUN_005e2e24();
+            u32 no = sNetworkManage::getInstance()->FUN_005e2e24();
             PulleyMove_NetParam param(no);
             player->mStateManager->FUN_00518514(1, 0, &param);
         } else {

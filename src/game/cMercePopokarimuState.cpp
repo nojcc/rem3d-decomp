@@ -1,8 +1,8 @@
 #include "game/cMercePopokarimuState.h"
 #include "game/FrameTime.h"
-#include "engine/Unk008be7f0.h"
 #include "game/sCharaBase.h"
 #include "game/getPosition.h"
+#include "game/sNetworkManage.h"
 #include "game/uPlayer.h"
 
 namespace mercs {
@@ -635,7 +635,7 @@ void cMercePopokarimuStateAtckDash::vf2C(uCharaBase* chara) {
         }
     }
 
-    uCharaBase* target = DAT_008d5938->FUN_004ecb48(DAT_008be7f0->FUN_005e2e24());
+    uCharaBase* target = DAT_008d5938->FUN_004ecb48(sNetworkManage::getInstance()->FUN_005e2e24());
     if (target) {
         f32 forward = 0.0f;
         f32 side = 0.0f;
@@ -677,7 +677,7 @@ void cMercePopokarimuStateAtckDash::vf2C(uCharaBase* chara) {
                 enemy->FUN_004faac8();
                 FUN_0050c948(2);
             } else {
-                uCharaBase* player = enemy->FUN_004fcd1c(DAT_008be7f0->FUN_005e2e24());
+                uCharaBase* player = enemy->FUN_004fcd1c(sNetworkManage::getInstance()->FUN_005e2e24());
                 if (player && (player->unkCB0 & 0x200)) {
                     enemy->FUN_004faac8();
                     FUN_0050c948(2);
@@ -727,7 +727,7 @@ void cMercePopokarimuStateAtckDive::vf2C(uCharaBase* chara) {
         enemy->unk1150 = 1;
     }
 
-    uCharaBase* target = DAT_008d5938->FUN_004ecb48(DAT_008be7f0->FUN_005e2e24());
+    uCharaBase* target = DAT_008d5938->FUN_004ecb48(sNetworkManage::getInstance()->FUN_005e2e24());
     if (target) {
         f32 forward = 0.0f;
         f32 side = 0.0f;
@@ -769,7 +769,7 @@ void cMercePopokarimuStateAtckDive::vf2C(uCharaBase* chara) {
                 enemy->FUN_004faac8();
                 FUN_0050c948(2);
             } else {
-                uCharaBase* player = enemy->FUN_004fcd1c(DAT_008be7f0->FUN_005e2e24());
+                uCharaBase* player = enemy->FUN_004fcd1c(sNetworkManage::getInstance()->FUN_005e2e24());
                 if (player && (player->unkCB0 & 0x200)) {
                     enemy->FUN_004faac8();
                     FUN_0050c948(2);

@@ -2934,7 +2934,7 @@ vaddr,name,mangled
 005e1f40,mercs::Unk008d58d8::FUN_005e1f40,_ZN5mercs11Unk008d58d812FUN_005e1f40EbPKN11MtNetObject5FatalE
 005e2914,mercs::Unk008d58d8::FUN_005e2914,_ZN5mercs11Unk008d58d812FUN_005e2914Ev
 005e2948,mercs::Unk008d58d8::FUN_005e2948,_ZN5mercs11Unk008d58d812FUN_005e2948Ev
-005e2e24,Unk008be7f0::FUN_005e2e24,_ZN11Unk008be7f012FUN_005e2e24Ev
+005e2e24,mercs::sNetworkManage::FUN_005e2e24,_ZN5mercs14sNetworkManage12FUN_005e2e24Ev
 005e3a20,mercs::cSessionListener::vf18,_ZN5mercs16cSessionListener4vf18Ev
 005e3a54,mercs::cSessionListener::vf4C,_ZN5mercs16cSessionListener4vf4CEv
 005e3a74,mercs::cSessionListener::vf48,_ZN5mercs16cSessionListener4vf48Ev
@@ -3672,7 +3672,7 @@ vaddr,name,mangled
 00692c18,Unk00692c00::vf34,_ZN11Unk00692c004vf34EbPKN11MtNetObject5FatalE
 00692c24,Unk00692c00::vf38,_ZN11Unk00692c004vf38EbPKN11MtNetObject5FatalE
 00692c30,Unk00692c00::vf1C,_ZN11Unk00692c004vf1CEPKN11MtNetObject5FatalE
-00693194,Unk008be7f0::FUN_00693194,_ZN11Unk008be7f012FUN_00693194EjjPKvj
+00693194,sNetwork::FUN_00693194,_ZN8sNetwork12FUN_00693194EjjPKvj
 00693464,Unk00692c00::vf3C,_ZN11Unk00692c004vf3CEbPKN11MtNetObject5FatalE
 00693470,Unk00693470::FUN_00693470,_ZN11Unk0069347012FUN_00693470EPKN11MtNetObject5FatalE
 00694e00,MtRayHit::FUN_00694e00,_ZN8MtRayHit12FUN_00694e00ERK9MtVector3S2_bff
@@ -5164,7 +5164,7 @@ vaddr,name,mangled
 0071d864,sLtSound::Reverb::MyDTI::newInstance,_ZNK8sLtSound6Reverb5MyDTI11newInstanceEv
 0071d8d0,sLtSound::Reverb::getDTI,_ZNK8sLtSound6Reverb6getDTIEv
 0071d8dc,sLtSound::Reverb::isEnable,_ZNK8sLtSound6Reverb8isEnableEv
-0071d9a0,Unk008be7f0::FUN_0071d9a0,_ZNK11Unk008be7f012FUN_0071d9a0Ev
+0071d9a0,sNetwork::FUN_0071d9a0,_ZNK8sNetwork12FUN_0071d9a0Ev
 0071db4c,MtGeomOBB::vf88,_ZNK9MtGeomOBB4vf88ERK10MtTriangleP8MtRayHit
 0071db64,MtGeomOBB::vf78,_ZNK9MtGeomOBB4vf78ERK6MtAABBP8MtRayHit
 0071db7c,MtGeomOBB::vf70,_ZNK9MtGeomOBB4vf70ERK8MtSphereP8MtRayHit

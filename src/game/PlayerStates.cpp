@@ -1,9 +1,9 @@
 #include "game/PlayerStates.h"
-#include "engine/Unk008be7f0.h"
 #include "game/sMakeNoiseManager.h"
 #include "game/cCharaStateManager.h"
 #include "game/cEventCollision.h"
 #include "game/sGameCamera.h"
+#include "game/sNetworkManage.h"
 #include "game/uCameraManage.h"
 #include "game/uMajini.h"
 #include "game/uPlayer.h"
@@ -216,7 +216,7 @@ void DownState::vf24(uCharaBase* chara) {
     Unk0070d894* sequence = FUN_005a5bf4();
     if (player->unkD70 == 2) {
         if (player->unkDBC == 0 && sequence->FUN_0070d894(0)) {
-            u32 no = DAT_008be7f0->FUN_005e2e24();
+            u32 no = sNetworkManage::getInstance()->FUN_005e2e24();
             LadderMove_NetParam param(no);
             player->mStateManager->FUN_00518514(1, 0, &param);
         } else {
