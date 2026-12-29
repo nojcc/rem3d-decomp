@@ -36,18 +36,9 @@ void uCnsScale::vf54(uModel::Joint* joint, uModel* model) {
         return;
     }
     f32 scale = lerp(1.0f, mScale, mBlendWeight);
-    joint->unk08.v[0].x *= scale;
-    joint->unk08.v[0].y *= scale;
-    joint->unk08.v[0].z *= scale;
-    joint->unk08.v[0].w *= scale;
-    joint->unk08.v[1].x *= scale;
-    joint->unk08.v[1].y *= scale;
-    joint->unk08.v[1].z *= scale;
-    joint->unk08.v[1].w *= scale;
-    joint->unk08.v[2].x *= scale;
-    joint->unk08.v[2].y *= scale;
-    joint->unk08.v[2].z *= scale;
-    joint->unk08.v[2].w *= scale;
+    joint->unk08.v[0] *= scale;
+    joint->unk08.v[1] *= scale;
+    joint->unk08.v[2] *= scale;
 }
 
 void uCnsScale::vf5C() {

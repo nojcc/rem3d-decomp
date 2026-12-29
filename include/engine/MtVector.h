@@ -188,6 +188,13 @@ struct __attribute__((aligned(8))) MtVector4 {
     f32& operator[](u32 i) {
         return (&x)[i];
     }
+    MtVector4& operator*=(f32 s) {
+        x *= s;
+        y *= s;
+        z *= s;
+        w *= s;
+        return *this;
+    }
     MtVector4 operator+(const MtVector4& v) const {
         return MtVector4(x + v.x, y + v.y, z + v.z, w + v.w);
     }
