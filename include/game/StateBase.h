@@ -6,7 +6,7 @@
 namespace mercs {
 
 class Unk0070d894;
-class uPlayer;
+class uObjModel;
 
 class StateBase : public cCharaStateBase {
     MT_CLASS(StateBase)
@@ -15,9 +15,9 @@ class StateBase : public cCharaStateBase {
     }
 
     static Unk0070d894* FUN_005a5bf4();
-    static void FUN_005a6980(uPlayer* player, bool on);
-    static void FUN_005a69d8(uPlayer* player);
-    static void FUN_005a6fcc(uPlayer* player, bool on);
+    static void FUN_005a6980(uObjModel* gimmick, bool on);
+    static void FUN_005a69d8(uObjModel* gimmick);
+    static void FUN_005a6fcc(uObjModel* gimmick, bool on);
 };
 
 } // namespace mercs

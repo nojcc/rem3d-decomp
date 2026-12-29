@@ -3211,8 +3211,8 @@ vaddr,name,mangled
 00597df8,mercs::cItemPack::~cItemPack,_ZN5mercs9cItemPackD0Ev
 00598a58,mercs::OM_NetParam::OM_NetParam,_ZN5mercs11OM_NetParamC1Ev
 00598b34,mercs::OpeningState::vf30,_ZN5mercs12OpeningState4vf30EPNS_10uCharaBaseE
-0059c674,mercs::StandState::FUN_0059c674,_ZN5mercs10StandState12FUN_0059c674EPNS_7uPlayerE
-0059c898,mercs::StandState::FUN_0059c898,_ZN5mercs10StandState12FUN_0059c898EPNS_7uPlayerE
+0059c674,mercs::StandState::FUN_0059c674,_ZN5mercs10StandState12FUN_0059c674EPNS_7uLadderE
+0059c898,mercs::StandState::FUN_0059c898,_ZN5mercs10StandState12FUN_0059c898EPNS_7uLadderE
 0059cb90,mercs::StandState::vf30,_ZN5mercs10StandState4vf30EPNS_10uCharaBaseE
 0059cba8,mercs::StandState::MyDTI::~MyDTI,_ZN5mercs10StandState5MyDTID1Ev
 0059cbac,mercs::StandState::vf18,_ZN5mercs10StandState4vf18EPNS_10uCharaBaseEjPKv
@@ -3264,7 +3264,7 @@ vaddr,name,mangled
 0059e98c,mercs::cMajiniStateLadderStand::vf24,_ZN5mercs23cMajiniStateLadderStand4vf24EPNS_10uCharaBaseE
 0059e9e4,mercs::cMajiniStateLadderStand::vf28,_ZN5mercs23cMajiniStateLadderStand4vf28EPNS_10uCharaBaseE
 0059ea1c,mercs::cMajiniStateLadderStand::~cMajiniStateLadderStand,_ZN5mercs23cMajiniStateLadderStandD0Ev
-0059f15c,mercs::uPlayer::FUN_0059f15c,_ZN5mercs7uPlayer12FUN_0059f15cEi
+0059f15c,mercs::uLadder::FUN_0059f15c,_ZN5mercs7uLadder12FUN_0059f15cEi
 0059f680,mercs::DownState::vf30,_ZN5mercs9DownState4vf30EPNS_10uCharaBaseE
 0059f698,mercs::DownState::MyDTI::~MyDTI,_ZN5mercs9DownState5MyDTID1Ev
 0059f69c,mercs::DownState::vf18,_ZN5mercs9DownState4vf18EPNS_10uCharaBaseEjPKv
@@ -3306,9 +3306,9 @@ vaddr,name,mangled
 005a0868,mercs::WaitState::vf28,_ZN5mercs9WaitState4vf28EPNS_10uCharaBaseE
 005a086c,mercs::WaitState::~WaitState,_ZN5mercs9WaitStateD0Ev
 005a5bf4,mercs::StateBase::FUN_005a5bf4,_ZN5mercs9StateBase12FUN_005a5bf4Ev
-005a6980,mercs::StateBase::FUN_005a6980,_ZN5mercs9StateBase12FUN_005a6980EPNS_7uPlayerEb
-005a69d8,mercs::StateBase::FUN_005a69d8,_ZN5mercs9StateBase12FUN_005a69d8EPNS_7uPlayerE
-005a6fcc,mercs::StateBase::FUN_005a6fcc,_ZN5mercs9StateBase12FUN_005a6fccEPNS_7uPlayerEb
+005a6980,mercs::StateBase::FUN_005a6980,_ZN5mercs9StateBase12FUN_005a6980EPNS_9uObjModelEb
+005a69d8,mercs::StateBase::FUN_005a69d8,_ZN5mercs9StateBase12FUN_005a69d8EPNS_9uObjModelE
+005a6fcc,mercs::StateBase::FUN_005a6fcc,_ZN5mercs9StateBase12FUN_005a6fccEPNS_9uObjModelEb
 005a775c,mercs::rLodParam::vf10,_ZN5mercs9rLodParam4vf10EP14MtPropertyList
 005a79cc,mercs::rLodParam::cParam::vf10,_ZN5mercs9rLodParam6cParam4vf10EP14MtPropertyList
 005a7c4c,mercs::rLodParam::cParam::~cParam,_ZN5mercs9rLodParam6cParamD0Ev

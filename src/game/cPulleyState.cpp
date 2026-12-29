@@ -1,7 +1,9 @@
 #include "game/cPulleyState.h"
+#include "game/cActionCommand.h"
 #include "game/cCharaStateManager.h"
 #include "game/cEventCollision.h"
 #include "game/sNetworkManage.h"
+#include "game/uObjModel.h"
 #include "game/uPlayer.h"
 #include "nex/Unk0039b810.h"
 
@@ -23,26 +25,26 @@ WaitState::~WaitState() {
 }
 
 void WaitState::vf18(uCharaBase* chara, u32 arg, const void* param) {
-    uPlayer* player = static_cast<uPlayer*>(chara);
-    player->unkD68->putActive(true);
-    FUN_005a69d8(player);
-    player->vf64(0, 0, 10.0f, 0.0f, 1.0f);
-    cSkipModel* d14 = player->mSkipModel.get();
+    uObjModel* pulley = static_cast<uObjModel*>(chara);
+    pulley->unkD68->putActive(true);
+    FUN_005a69d8(pulley);
+    pulley->vf64(0, 0, 10.0f, 0.0f, 1.0f);
+    cSkipModel* d14 = pulley->mSkipModel.get();
     d14->unk04 = 2;
     d14->FUN_004ebc30();
     d14->unk10 = false;
 }
 
 void WaitState::vf24(uCharaBase* chara) {
-    uPlayer* player = static_cast<uPlayer*>(chara);
-    if (player->unkD70 == 2) {
+    uObjModel* pulley = static_cast<uObjModel*>(chara);
+    if (pulley->unkD70 == 2) {
         if (FUN_005a5bf4()->FUN_0070d968()) {
             u32 no = sNetworkManage::getInstance()->FUN_005e2e24();
             PulleyMove_NetParam param(no);
-            player->mStateManager->FUN_00518514(1, 0, &param);
+            pulley->mStateManager->FUN_00518514(1, 0, &param);
         } else {
-            player->unkD6C->FUN_0049bebc();
-            player->mStateManager->FUN_00518514(0, 0, 0);
+            pulley->unkD6C->FUN_0049bebc();
+            pulley->mStateManager->FUN_00518514(0, 0, 0);
         }
     }
 }
@@ -51,19 +53,19 @@ void WaitState::vf28(uCharaBase* chara) {
 }
 
 void WaitState::vf2C(uCharaBase* chara) {
-    uPlayer* player = static_cast<uPlayer*>(chara);
-    if (player->unkD68->FUN_005eb714(-1) && FUN_005a5bf4()->FUN_0070d894(0)) {
-        FUN_005a6fcc(player, true);
+    uObjModel* pulley = static_cast<uObjModel*>(chara);
+    if (pulley->unkD68->FUN_005eb714(-1) && FUN_005a5bf4()->FUN_0070d894(0)) {
+        FUN_005a6fcc(pulley, true);
     } else {
-        FUN_005a6fcc(player, false);
+        FUN_005a6fcc(pulley, false);
     }
 }
 
 void WaitState::vf30(uCharaBase* chara) {
-    uPlayer* player = static_cast<uPlayer*>(chara);
-    player->unkD68->putActive(false);
-    if (player->unkD70 != 2) {
-        FUN_005a69d8(player);
+    uObjModel* pulley = static_cast<uObjModel*>(chara);
+    pulley->unkD68->putActive(false);
+    if (pulley->unkD70 != 2) {
+        FUN_005a69d8(pulley);
     }
 }
 
@@ -83,9 +85,9 @@ void MoveState::vf28(uCharaBase* chara) {
 }
 
 void MoveState::vf30(uCharaBase* chara) {
-    uPlayer* player = static_cast<uPlayer*>(chara);
-    if (player->unkD70 == 2) {
-        player->unkD6C->FUN_0049bebc();
+    uObjModel* pulley = static_cast<uObjModel*>(chara);
+    if (pulley->unkD70 == 2) {
+        pulley->unkD6C->FUN_0049bebc();
     }
 }
 

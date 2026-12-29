@@ -1,11 +1,13 @@
 #include "game/PlayerStates.h"
 #include "game/sMakeNoiseManager.h"
+#include "game/cActionCommand.h"
 #include "game/cCharaStateManager.h"
 #include "game/cEventCollision.h"
 #include "game/sGameCamera.h"
 #include "game/sNetworkManage.h"
 #include "game/uCameraManage.h"
 #include "game/uMajini.h"
+#include "game/uLadder.h"
 #include "game/uPlayer.h"
 #include "nex/Unk0039b810.h"
 
@@ -45,25 +47,25 @@ StandState::~StandState() {
 #ifdef NON_MATCHING
 // The constants are held in other registers.
 void StandState::vf18(uCharaBase* chara, u32 arg, const void* param) {
-    uPlayer* player = static_cast<uPlayer*>(chara);
+    uLadder* ladder = static_cast<uLadder*>(chara);
     chara->vf64(0, 0, 0.0f, 0.0f, 1.0f);
-    FUN_005a6980(player, true);
-    player->unkDB4 = 2;
-    player->unkDA0 = 0;
-    player->unkDA4 = 0;
-    FUN_005a69d8(player);
-    player->unkDBC = 5;
-    player->unkDC4 = 0;
+    FUN_005a6980(ladder, true);
+    ladder->unkDB4 = 2;
+    ladder->unkDA0 = 0;
+    ladder->unkDA4 = 0;
+    FUN_005a69d8(ladder);
+    ladder->unkDBC = 5;
+    ladder->unkDC4 = 0;
     cSkipModel* d14 = chara->mSkipModel.get();
     d14->unk04 = 2;
     d14->FUN_004ebc30();
     d14->unk10 = false;
-    player->unkD68->FUN_005eb6c4(0, false);
-    player->unkD68->FUN_005eb6c4(1, true);
-    player->unkD68->FUN_005eb6c4(2, true);
-    player->unkD68->FUN_005eb6c4(3, false);
-    player->unkD68->FUN_005eb6c4(4, true);
-    player->unkD6C->unk8C->FUN_0049ad10(75, true);
+    ladder->unkD68->FUN_005eb6c4(0, false);
+    ladder->unkD68->FUN_005eb6c4(1, true);
+    ladder->unkD68->FUN_005eb6c4(2, true);
+    ladder->unkD68->FUN_005eb6c4(3, false);
+    ladder->unkD68->FUN_005eb6c4(4, true);
+    ladder->unkD6C->unk8C->FUN_0049ad10(75, true);
     unk50 = true;
 }
 #endif
@@ -79,11 +81,11 @@ void StandState::vf28(uCharaBase* chara) {
 
 #ifdef NON_MATCHING
 // Probably gives the first of the four things hit that will take it the number of the character. The name is ours.
-static inline void notifyHit(uPlayer* player, s32 no) {
+static inline void notifyHit(uLadder* ladder, s32 no) {
     for (s32 i = 0; i < 4; i++) {
-        uCharaBase* hit = static_cast<uCharaBase*>(player->unkD68->FUN_005e9fa8(no, i));
-        if (hit && player->FUN_0059f15c(hit->FUN_006fc83c())) {
-            static_cast<uMerceEnemy*>(hit)->unk1274 = player->unkCBC;
+        uCharaBase* hit = static_cast<uCharaBase*>(ladder->unkD68->FUN_005e9fa8(no, i));
+        if (hit && ladder->FUN_0059f15c(hit->FUN_006fc83c())) {
+            static_cast<uMerceEnemy*>(hit)->unk1274 = ladder->unkCBC;
             break;
         }
     }
@@ -91,47 +93,47 @@ static inline void notifyHit(uPlayer* player, s32 no) {
 
 // The image keeps the address of unkD68 in a register through the loop of notifyHit.
 void StandState::vf2C(uCharaBase* chara) {
-    uPlayer* player = static_cast<uPlayer*>(chara);
+    uLadder* ladder = static_cast<uLadder*>(chara);
     Unk0070d894* sequence = FUN_005a5bf4();
-    FUN_0059c898(player);
-    FUN_0059c674(player);
-    player->unkDBC = 5;
-    player->unkD68->FUN_005eb6e4();
-    if (player->unkD68->FUN_005eb714(4)) {
-        notifyHit(player, 4);
+    FUN_0059c898(ladder);
+    FUN_0059c674(ladder);
+    ladder->unkDBC = 5;
+    ladder->unkD68->FUN_005eb6e4();
+    if (ladder->unkD68->FUN_005eb714(4)) {
+        notifyHit(ladder, 4);
     }
-    if (player->unkDB8) {
+    if (ladder->unkDB8) {
         return;
     }
-    if (player->unkD68->FUN_005eb714(1) && sequence->FUN_0070d894(0)) {
+    if (ladder->unkD68->FUN_005eb714(1) && sequence->FUN_0070d894(0)) {
         if (unk50) {
-            player->unkD6C->unk8C->FUN_0049ad10(85, true);
-            player->unkD6C->setUnk0C(265);
+            ladder->unkD6C->unk8C->FUN_0049ad10(85, true);
+            ladder->unkD6C->setUnk0C(265);
             unk50 = false;
         }
-        FUN_005a6fcc(player, true);
-        player->unkDBC = 1;
+        FUN_005a6fcc(ladder, true);
+        ladder->unkDBC = 1;
         return;
     }
-    FUN_005a6fcc(player, false);
-    if (player->unkD68->FUN_005eb714(2) && sequence->FUN_0070d894(0)) {
+    FUN_005a6fcc(ladder, false);
+    if (ladder->unkD68->FUN_005eb714(2) && sequence->FUN_0070d894(0)) {
         if (!unk50) {
-            player->unkD6C->setUnk0C(263);
-            player->unkD6C->unk8C->FUN_0049ad10(75, true);
+            ladder->unkD6C->setUnk0C(263);
+            ladder->unkD6C->unk8C->FUN_0049ad10(75, true);
             unk50 = true;
         }
-        FUN_005a6fcc(player, true);
-        player->unkDBC = 2;
+        FUN_005a6fcc(ladder, true);
+        ladder->unkDBC = 2;
         return;
     }
-    FUN_005a6fcc(player, false);
+    FUN_005a6fcc(ladder, false);
 }
 #endif
 
 void StandState::vf30(uCharaBase* chara) {
-    uPlayer* player = static_cast<uPlayer*>(chara);
-    if (player->unkD70 != 2) {
-        FUN_005a69d8(player);
+    uLadder* ladder = static_cast<uLadder*>(chara);
+    if (ladder->unkD70 != 2) {
+        FUN_005a69d8(ladder);
     }
 }
 
@@ -163,15 +165,15 @@ void StandingState::vf28(uCharaBase* chara) {
 }
 
 void StandingState::vf30(uCharaBase* chara) {
-    uPlayer* player = static_cast<uPlayer*>(chara);
-    player->unkDC0 = -1;
-    player->unkDC4 = 0;
-    if (player->unkD70 == 2) {
-        player->unkD6C->FUN_0049bebc();
+    uLadder* ladder = static_cast<uLadder*>(chara);
+    ladder->unkDC0 = -1;
+    ladder->unkDC4 = 0;
+    if (ladder->unkD70 == 2) {
+        ladder->unkD6C->FUN_0049bebc();
     }
     if (unk50) {
         uCameraManage* object = static_cast<sGameCamera*>(DAT_008be7a8)->unkD8C;
-        if (object && player->unkCC0 == 2) {
+        if (object && ladder->unkCC0 == 2) {
             object->FUN_005bd1e8(object->unk148);
         }
     }
@@ -183,25 +185,25 @@ DownState::~DownState() {
 #ifdef NON_MATCHING
 // The mode is set one instruction later.
 void DownState::vf18(uCharaBase* chara, u32 arg, const void* param) {
-    uPlayer* player = static_cast<uPlayer*>(chara);
-    player->vf64(1, 0, 0.0f, 0.0f, 1.0f);
-    FUN_005a6980(player, false);
-    player->unkDB4 = 0;
-    player->unkDA0 = 0;
-    FUN_005a69d8(player);
-    player->unkDBC = 5;
-    player->unkDC4 = 0;
-    cSkipModel* d14 = player->mSkipModel.get();
+    uLadder* ladder = static_cast<uLadder*>(chara);
+    ladder->vf64(1, 0, 0.0f, 0.0f, 1.0f);
+    FUN_005a6980(ladder, false);
+    ladder->unkDB4 = 0;
+    ladder->unkDA0 = 0;
+    FUN_005a69d8(ladder);
+    ladder->unkDBC = 5;
+    ladder->unkDC4 = 0;
+    cSkipModel* d14 = ladder->mSkipModel.get();
     d14->unk04 = 2;
     d14->FUN_004ebc30();
     d14->unk10 = false;
-    player->unkDC0 = -1;
-    player->unkD68->FUN_005eb6c4(0, true);
-    player->unkD68->FUN_005eb6c4(1, false);
-    player->unkD68->FUN_005eb6c4(2, false);
-    player->unkD68->FUN_005eb6c4(3, true);
-    player->unkD68->FUN_005eb6c4(4, false);
-    player->unkD6C->unk8C->FUN_0049ad10(84, true);
+    ladder->unkDC0 = -1;
+    ladder->unkD68->FUN_005eb6c4(0, true);
+    ladder->unkD68->FUN_005eb6c4(1, false);
+    ladder->unkD68->FUN_005eb6c4(2, false);
+    ladder->unkD68->FUN_005eb6c4(3, true);
+    ladder->unkD68->FUN_005eb6c4(4, false);
+    ladder->unkD6C->unk8C->FUN_0049ad10(84, true);
 }
 #endif
 
@@ -212,21 +214,21 @@ void DownState::vf20(uCharaBase* chara) {
 }
 
 void DownState::vf24(uCharaBase* chara) {
-    uPlayer* player = static_cast<uPlayer*>(chara);
+    uLadder* ladder = static_cast<uLadder*>(chara);
     Unk0070d894* sequence = FUN_005a5bf4();
-    if (player->unkD70 == 2) {
-        if (player->unkDBC == 0 && sequence->FUN_0070d894(0)) {
+    if (ladder->unkD70 == 2) {
+        if (ladder->unkDBC == 0 && sequence->FUN_0070d894(0)) {
             u32 no = sNetworkManage::getInstance()->FUN_005e2e24();
             LadderMove_NetParam param(no);
-            player->mStateManager->FUN_00518514(1, 0, &param);
+            ladder->mStateManager->FUN_00518514(1, 0, &param);
         } else {
-            player->unkD6C->FUN_0049bebc();
-            FUN_005a69d8(player);
+            ladder->unkD6C->FUN_0049bebc();
+            FUN_005a69d8(ladder);
         }
     }
-    if (player->unkDC4) {
+    if (ladder->unkDC4) {
         LadderMove_NetParam param(-1, 1);
-        player->mStateManager->FUN_00518514(1, 0, &param);
+        ladder->mStateManager->FUN_00518514(1, 0, &param);
     }
 }
 
@@ -236,26 +238,26 @@ void DownState::vf28(uCharaBase* chara) {
 #ifdef NON_MATCHING
 // The image keeps the address of unkD68 in a register through the loop of notifyHit.
 void DownState::vf2C(uCharaBase* chara) {
-    uPlayer* player = static_cast<uPlayer*>(chara);
+    uLadder* ladder = static_cast<uLadder*>(chara);
     Unk0070d894* sequence = FUN_005a5bf4();
-    bool hit = player->unkD68->FUN_005eb714(0);
-    player->unkDBC = 5;
+    bool hit = ladder->unkD68->FUN_005eb714(0);
+    ladder->unkDBC = 5;
     if (hit && sequence->FUN_0070d894(0)) {
-        FUN_005a6fcc(player, true);
-        player->unkDBC = 0;
+        FUN_005a6fcc(ladder, true);
+        ladder->unkDBC = 0;
     } else {
-        FUN_005a6fcc(player, false);
+        FUN_005a6fcc(ladder, false);
     }
-    if (player->unkD68->FUN_005eb714(3)) {
-        notifyHit(player, 3);
+    if (ladder->unkD68->FUN_005eb714(3)) {
+        notifyHit(ladder, 3);
     }
 }
 #endif
 
 void DownState::vf30(uCharaBase* chara) {
-    uPlayer* player = static_cast<uPlayer*>(chara);
-    if (player->unkD70 != 2) {
-        FUN_005a69d8(player);
+    uLadder* ladder = static_cast<uLadder*>(chara);
+    if (ladder->unkD70 != 2) {
+        FUN_005a69d8(ladder);
     }
 }
 
@@ -279,18 +281,18 @@ void FallState::vf24(uCharaBase* chara) {
 #ifdef NON_MATCHING
 // The image puts the null third argument in a register before it tests the motion.
 void FallState::vf28(uCharaBase* chara) {
-    uPlayer* player = static_cast<uPlayer*>(chara);
-    cFightCollision* cfc = player->mAttackCollision.get();
+    uLadder* ladder = static_cast<uLadder*>(chara);
+    cFightCollision* cfc = ladder->mAttackCollision.get();
     switch (unk10) {
         case 0:
-            if (player->unkD90.FUN_00715d6c()) {
+            if (ladder->unkD90.FUN_00715d6c()) {
                 cfc->FUN_005ed954(true);
-                player->unkD90.FUN_005f22a8(true, 0.2f);
+                ladder->unkD90.FUN_005f22a8(true, 0.2f);
                 unk10 = 1;
             }
             break;
         case 1:
-            if (player->unkD90.FUN_00715d6c()) {
+            if (ladder->unkD90.FUN_00715d6c()) {
                 cfc->FUN_005ed954(false);
                 unk10 = 2;
             }

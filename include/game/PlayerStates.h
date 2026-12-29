@@ -13,7 +13,7 @@ namespace mercs {
 // The states of one source file: standing, falling, being down and the ladders. The file's name is ours; the link
 // order of its initialiser allows a stem of this length that starts with a capital.
 
-class uPlayer;
+class uLadder;
 
 class DownState : public StateBase {
     MT_CLASS(DownState)
@@ -59,8 +59,8 @@ class StandState : public StateBase {
     virtual void vf2C(uCharaBase* chara);
     virtual void vf30(uCharaBase* chara);
 
-    void FUN_0059c674(uPlayer* player);
-    void FUN_0059c898(uPlayer* player);
+    void FUN_0059c674(uLadder* ladder);
+    void FUN_0059c898(uLadder* ladder);
 
     cPosInterpolate unk10;
     bool unk50;
