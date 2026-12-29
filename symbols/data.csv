@@ -443,7 +443,7 @@ vaddr,name,unit
 00861398,_ZTVN13uGUISubtitles9Subtitles5MyDTIE,
 008613ac,_ZTVN13uGUISubtitles9SubtitlesE,
 00861558,_ZTVN14cPrimTexHandle5MyDTIE,
-00861ad4,_ZTV11Unk00241360,
+00861ad4,_ZTVN15MtCollisionUtil13MtArrayCustomE,
 00861c94,_ZTVN15MtCollisionUtil6MtListE,
 00861d50,_ZTVN15MtHeapAllocator5MyDTIE,
 00861d8c,_ZTVN15cGUIInstMessage5MyDTIE,

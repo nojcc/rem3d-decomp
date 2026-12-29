@@ -1,20 +1,9 @@
 #ifndef ENGINE_C_COLLISION_NODE_H
 #define ENGINE_C_COLLISION_NODE_H
 
-#include "engine/MtArray.h"
+#include "engine/MtArrayCustom.h"
 #include "engine/cUnit.h"
 #include "engine/cGeometryJoint.h"
-
-// The array a node holds, named after its destructor: an MtArray with two members more.
-class Unk00241360 : public MtArray {
-  public:
-    Unk00241360() : MtArray(false), unk14(0), unk18(false) {
-    }
-    virtual ~Unk00241360();
-
-    MtObject* unk14;
-    bool unk18;
-};
 
 // What a joint group's "mpMotionSequenceSupport" answers to; the class is not declared yet.
 class Unk0013b3ac : public MtObject {
@@ -69,7 +58,7 @@ class cCollisionNode : public cObjectBase {
     void FUN_00131404(const char* name);            // sets "EditDTI"
 
     const MtDTI* mpEditDTI;
-    Unk00241360 mGeometryArray;
+    MtCollisionUtil::MtArrayCustom mGeometryArray;
     MtAABB mBoundingAABB;
     u32 unk48;
     u8 unk4C;
