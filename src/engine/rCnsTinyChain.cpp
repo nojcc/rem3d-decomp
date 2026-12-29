@@ -19,8 +19,8 @@ bool rCnsTinyChain::vf2C(MtStream& stream) {
     in.FUN_001ddd30(&mPri, sizeof(mPri));
     in.FUN_001ddd30(&unk70, sizeof(unk70));
     if (unk70.unk00) {
-        u32 size = unk70.unk00 * 0x48;
-        unk98 = DTI.getAllocator()->memAlloc(size, 16);
+        u32 size = unk70.unk00 * sizeof(Unk98);
+        unk98 = static_cast<Unk98*>(DTI.getAllocator()->memAlloc(size, 16));
         if (!unk98) {
             vf3C();
             return false;
@@ -28,8 +28,8 @@ bool rCnsTinyChain::vf2C(MtStream& stream) {
         in.FUN_001ddd30(unk98, size);
     }
     if (unk70.unk04) {
-        u32 size = unk70.unk04 * 0x60;
-        unk9C = DTI.getAllocator()->memAlloc(size, 16);
+        u32 size = unk70.unk04 * sizeof(Unk9C);
+        unk9C = static_cast<Unk9C*>(DTI.getAllocator()->memAlloc(size, 16));
         if (!unk9C) {
             vf3C();
             return false;

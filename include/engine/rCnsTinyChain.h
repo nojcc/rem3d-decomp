@@ -22,6 +22,14 @@ class rCnsTinyChain : public rConstraint {
         char unk08[0x20];
     };
 
+    // An entry of each of the two tables; only its size is known. The names are ours.
+    struct Unk98 {
+        char unk00[0x48];
+    };
+    struct Unk9C {
+        char unk00[0x60];
+    };
+
     rCnsTinyChain() {
         mAttr = 16;
         memset(&unk70, 0, sizeof(unk70));
@@ -40,8 +48,8 @@ class rCnsTinyChain : public rConstraint {
 
     Unk68 unk68;
     Unk70 unk70;
-    void* unk98; // unk00 entries of 0x48 bytes
-    void* unk9C; // unk04 entries of 0x60 bytes
+    Unk98* unk98; // unk70.unk00 entries
+    Unk9C* unk9C; // unk70.unk04 entries
 };
 
 #endif
