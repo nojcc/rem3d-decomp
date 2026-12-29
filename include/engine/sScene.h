@@ -15,11 +15,7 @@ class Texture;
 // properties.
 class sScene : public cSystem {
     MT_CLASS(sScene)
-  public:
-    static sScene* mpInstance; // the only one; unlike most such pointers, not volatile
-    static sScene* getInstance() {
-        return mpInstance;
-    }
+    MT_PLAIN_SINGLETON(sScene)
 
     // The units of one kind in the sorted array. The names are ours.
     struct Range {

@@ -1,6 +1,7 @@
 #ifndef ENGINE_S_LT_PRIMITIVE_H
 #define ENGINE_S_LT_PRIMITIVE_H
 
+#include "engine/MtSingleton.h"
 #include "engine/cSystem.h"
 #include "engine/cBlendState.h"
 #include "engine/cPrim.h"
@@ -12,10 +13,7 @@
 class sLtPrimitive : public cSystem {
     MT_CLASS(sLtPrimitive)
 
-    static sLtPrimitive* mpInstance; // the only one; not volatile
-    static sLtPrimitive* getInstance() {
-        return mpInstance;
-    }
+    MT_PLAIN_SINGLETON(sLtPrimitive)
 
     enum {
         PRIM_NUM = 1, // the name is ours

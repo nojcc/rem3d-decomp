@@ -1,15 +1,12 @@
 #ifndef ENGINE_N_DRAW_TEXTURE_H
 #define ENGINE_N_DRAW_TEXTURE_H
 
+#include "engine/MtSingleton.h"
 #include "engine/nDrawBuffer.h"
 
 // Probably the state of what draws; only what is written here is declared.
 class Unk008be748 {
-  public:
-    static Unk008be748* mpInstance; // the only one; not volatile
-    static Unk008be748* getInstance() {
-        return mpInstance;
-    }
+    MT_PLAIN_SINGLETON(Unk008be748)
 
     void setUnk20(u8 value) {
         unk20 = value;

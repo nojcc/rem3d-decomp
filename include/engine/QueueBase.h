@@ -7,27 +7,12 @@
 
 namespace nNetwork {
 
-// The registered base of the protocols' queues. What MT_CLASS declares is written out: operator delete is not inline
-// here, and the queues that declare none of their own call it.
+// The registered base of the protocols' queues. Not MT_CLASS: operator delete is not inline here, and the queues that
+// declare none of their own call it.
 class QueueBase : public MtObject {
-  public:
-    class MyDTI : public MtDTI {
-      public:
-        MyDTI(const char* name, const MtDTI* parent, u32 size, u32 id = 0, u32 attr = 0, u32 allocator = 0,
-              u32 program = 0)
-            : MtDTI(name, parent, size, id, attr, allocator, program) {
-        }
-        virtual MtObject* newInstance() const;
-    };
+    MT_CLASS_COMMON;
     static MyDTI DTI;
-    virtual const MtDTI* getDTI() const {
-        return &DTI;
-    }
-    static void* operator new(size_t size) throw() {
-        return DTI.getAllocator()->memAlloc(size, 16, DTI.mID);
-    }
     static void operator delete(void* p);
-    static void* operator new(size_t size, u32 align) throw();
 
     virtual ~QueueBase() {
     }

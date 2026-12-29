@@ -74,7 +74,8 @@ u32 FUN_00478bfc(const char* str, u32 crc);
 // What a registered class declares: its registration, the factory it holds, and allocation through the allocator
 // the registration names. MT_NEW_INSTANCE defines the factory. The allocation with an explicit alignment is not
 // inline in the image; MT_ALIGNED_NEW defines it for a class that has it.
-#define MT_CLASS(T)                                                                                         \
+// MT_CLASS_COMMON is the part without DTI and operator delete, for a class whose delete is not inline.
+#define MT_CLASS_COMMON                                                                                     \
   public:                                                                                                   \
     class MyDTI : public MtDTI {                                                                            \
       public:                                                                                               \
@@ -84,17 +85,31 @@ u32 FUN_00478bfc(const char* str, u32 crc);
         }                                                                                                   \
         virtual MtObject* newInstance() const;                                                              \
     };                                                                                                      \
-    static MyDTI DTI;                                                                                       \
     virtual const MtDTI* getDTI() const {                                                                   \
         return &DTI;                                                                                        \
     }                                                                                                       \
     static void* operator new(size_t size) throw() {                                                        \
         return DTI.getAllocator()->memAlloc(size, 16, DTI.mID);                                             \
     }                                                                                                       \
-    static void operator delete(void* p) {                                                                  \
-        DTI.getAllocator()->memFree(p);                                                                     \
-    }                                                                                                       \
-    static void* operator new(size_t size, u32 align) throw();
+    static void* operator new(size_t size, u32 align) throw()
+
+#define MT_CLASS(T)                        \
+    MT_CLASS_COMMON;                       \
+    static MyDTI DTI;                      \
+    static void operator delete(void* p) { \
+        DTI.getAllocator()->memFree(p);    \
+    }
+
+// Allocation and release of an array of a registered class, for those that declare them.
+#define MT_ARRAY_NEW                                            \
+    static void* operator new[](size_t size) throw() {          \
+        return DTI.getAllocator()->memAlloc(size, 16, DTI.mID); \
+    }
+
+#define MT_ARRAY_DELETE                      \
+    static void operator delete[](void* p) { \
+        DTI.getAllocator()->memFree(p);      \
+    }
 
 #define MT_NEW_INSTANCE(T)                    \
     MtObject* T::MyDTI::newInstance() const { \

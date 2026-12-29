@@ -6,27 +6,11 @@
 
 extern s8 DAT_008be744; // probably set when every system is shared between threads
 
-// What MT_CLASS declares, written out: operator delete is not inline here. The systems that declare none of their own
-// call it.
+// Not MT_CLASS: operator delete is not inline here. The systems that declare none of their own call it.
 class cSystem : public MtObject {
-  public:
-    class MyDTI : public MtDTI {
-      public:
-        MyDTI(const char* name, const MtDTI* parent, u32 size, u32 id = 0, u32 attr = 0, u32 allocator = 0,
-              u32 program = 0)
-            : MtDTI(name, parent, size, id, attr, allocator, program) {
-        }
-        virtual MtObject* newInstance() const;
-    };
+    MT_CLASS_COMMON;
     static MyDTI DTI;
-    virtual const MtDTI* getDTI() const {
-        return &DTI;
-    }
-    static void* operator new(size_t size) throw() {
-        return DTI.getAllocator()->memAlloc(size, 16, DTI.mID);
-    }
     static void operator delete(void* p);
-    static void* operator new(size_t size, u32 align) throw();
 
     cSystem();
     virtual ~cSystem();

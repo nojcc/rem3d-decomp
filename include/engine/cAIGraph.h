@@ -31,9 +31,7 @@ class cAIGraph : public cAITask {
             }
         };
 
-        static void operator delete[](void* p) {
-            DTI.getAllocator()->memFree(p);
-        }
+        MT_ARRAY_DELETE
         virtual ~Node();
         virtual void vf10(MtPropertyList* list);
 
@@ -57,9 +55,7 @@ class cAIGraph : public cAITask {
     class Area : public Node {
         MT_CLASS(Area)
 
-        static void operator delete[](void* p) {
-            DTI.getAllocator()->memFree(p);
-        }
+        MT_ARRAY_DELETE
         virtual ~Area();
 
         Area() {

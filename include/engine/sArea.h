@@ -10,12 +10,7 @@
 class sArea : public cSystem {
     MT_CLASS(sArea)
 
-  public:
-    // Unlike most singletons, the pointer is not volatile.
-    static sArea* mpInstance;
-    static sArea* getInstance() {
-        return mpInstance;
-    }
+    MT_PLAIN_SINGLETON(sArea)
 
     // What is known of one area class, and its place in the tree of them.
     class AreaInfo : public MtObject {

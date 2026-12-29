@@ -1,16 +1,13 @@
 #ifndef ENGINE_S_MOUSE_H
 #define ENGINE_S_MOUSE_H
 
+#include "engine/MtSingleton.h"
 #include "engine/cSystem.h"
 
 class sMouse : public cSystem {
     MT_CLASS(sMouse)
 
-  public:
-    static sMouse* mpInstance; // not volatile, unlike the pointers MT_SINGLETON declares
-    static sMouse* getInstance() {
-        return mpInstance;
-    }
+    MT_PLAIN_SINGLETON(sMouse)
 
     // The state of one mouse, named after its constructor.
     struct Unk0061c69c {

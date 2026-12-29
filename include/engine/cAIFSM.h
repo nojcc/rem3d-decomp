@@ -19,12 +19,8 @@ class cAIFSM : public cAIObject {
             ClusterInfo() : unk04(0), unk08(0), unk0C(0), unk10(false), unk11(false), unk14(0), unk18(-1.0f), unk1C(0) {
             }
 
-            static void* operator new[](size_t size) throw() {
-                return DTI.getAllocator()->memAlloc(size, 16, DTI.mID);
-            }
-            static void operator delete[](void* p) {
-                DTI.getAllocator()->memFree(p);
-            }
+            MT_ARRAY_NEW
+            MT_ARRAY_DELETE
 
             cAIFSMCluster* unk04;
             cAIFSMNode* unk08;
@@ -41,9 +37,7 @@ class cAIFSM : public cAIObject {
         virtual ~Core();
         virtual void vf10(MtPropertyList* list);
 
-        static void operator delete[](void* p) {
-            DTI.getAllocator()->memFree(p);
-        }
+        MT_ARRAY_DELETE
 
         void FUN_00612b98(); // one step of the machine
         // The names of these three are ours. They are inlined wherever they are used.

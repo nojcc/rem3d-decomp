@@ -12,11 +12,7 @@
 // The system of the effects. The members' names are the engine's where it declares them as properties.
 class sEffect : public cSystem {
     MT_CLASS(sEffect)
-  public:
-    static sEffect* mpInstance; // the only one; unlike most such pointers, not volatile
-    static sEffect* getInstance() {
-        return mpInstance;
-    }
+    MT_PLAIN_SINGLETON(sEffect)
 
     // A level of detail's distances: it fades from the first to the second. The names are ours.
     struct LodRange {

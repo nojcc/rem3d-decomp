@@ -13,12 +13,8 @@ class rAIWayPoint : public cResource {
     class Link : public MtObject {
         MT_CLASS(Link)
 
-        static void* operator new[](size_t size) throw() {
-            return DTI.getAllocator()->memAlloc(size, 16, DTI.mID);
-        }
-        static void operator delete[](void* p) {
-            DTI.getAllocator()->memFree(p);
-        }
+        MT_ARRAY_NEW
+        MT_ARRAY_DELETE
 
         Link();
         virtual ~Link();

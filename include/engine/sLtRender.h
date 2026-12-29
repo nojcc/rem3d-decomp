@@ -8,11 +8,7 @@
 // The renderer's system. The members' names are the engine's where it declares them as properties.
 class sLtRender : public cSystem {
     MT_CLASS(sLtRender)
-  public:
-    static sLtRender* mpInstance; // the only one; unlike most such pointers, not volatile
-    static sLtRender* getInstance() {
-        return mpInstance;
-    }
+    MT_PLAIN_SINGLETON(sLtRender)
 
     // The settings. There are two: the one in use and the one that is edited. The names are ours.
     struct Settings {

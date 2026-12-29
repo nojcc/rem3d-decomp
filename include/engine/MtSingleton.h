@@ -14,6 +14,14 @@
         return mpInstance;         \
     }
 
+// The same for a class whose pointer is not volatile.
+#define MT_PLAIN_SINGLETON(T) \
+  public:                     \
+    static T* mpInstance;     \
+    static T* getInstance() { \
+        return mpInstance;    \
+    }
+
 // The pointers of a MtSingleton.
 template <class T, u32 N> struct MtInstances {
     T* volatile mp[N];

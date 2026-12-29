@@ -2,6 +2,7 @@
 #define ENGINE_S_PAD_H
 
 #include "engine/MtPropertyList.h"
+#include "engine/MtSingleton.h"
 #include "engine/Unk00328d68.h"
 #include "engine/Unk00329b1c.h"
 #include "engine/cSystem.h"
@@ -11,11 +12,7 @@
 
 class sPad : public cSystem {
     MT_CLASS(sPad)
-  public:
-    static sPad* mpInstance; // not volatile, unlike the pointers MT_SINGLETON declares
-    static sPad* getInstance() {
-        return mpInstance;
-    }
+    MT_PLAIN_SINGLETON(sPad)
 
     enum { PAD_NUM = 1 };
 

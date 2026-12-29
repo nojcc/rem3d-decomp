@@ -28,9 +28,7 @@ class cNeckControl : public MtObject {
         }
         virtual void vf10(MtPropertyList* list);
 
-        static void operator delete[](void* p) {
-            DTI.getAllocator()->memFree(p);
-        }
+        MT_ARRAY_DELETE
 
         bool mActive;
         u32 mBoneNo;

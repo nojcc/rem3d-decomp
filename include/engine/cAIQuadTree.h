@@ -9,9 +9,7 @@ class cAITreeBase : public cAITask {
     class Node : public MtObject {
         MT_CLASS(Node)
 
-        static void operator delete[](void* p) {
-            DTI.getAllocator()->memFree(p);
-        }
+        MT_ARRAY_DELETE
         virtual ~Node();
 
         Node() {
