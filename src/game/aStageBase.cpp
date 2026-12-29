@@ -122,25 +122,20 @@ void aStageBase::FUN_004d7f4c() {
     }
 }
 
-// Written out: with releaseResource() of cResource.h the function is 8 bytes longer than the original.
+#ifdef NON_MATCHING
+// The original loads and clears each pointer at its offset from the entry's address; here each pointer's own address is
+// put in a register and cleared through it, which makes the function 136 bytes instead of 128.
 void aStageBase::FUN_004d7490() {
     for (u32 i = 0; i < 2; i++) {
         for (u32 j = 0; j < 9; j++) {
-            if (mResources[i][j].unk0) {
-                mResources[i][j].unk0->FUN_00697960();
-                mResources[i][j].unk0 = 0;
-            }
-            if (mResources[i][j].unk4) {
-                mResources[i][j].unk4->FUN_00697960();
-                mResources[i][j].unk4 = 0;
-            }
-            if (mResources[i][j].unk8) {
-                mResources[i][j].unk8->FUN_00697960();
-                mResources[i][j].unk8 = 0;
-            }
+            Resources& entry = mResources[i][j];
+            releaseResource(entry.unk0);
+            releaseResource(entry.unk4);
+            releaseResource(entry.unk8);
         }
     }
 }
+#endif
 
 #ifdef NON_MATCHING
 // 44 words off (87 words for 90): the original puts the result of each of the two tests of the archives into a

@@ -1565,7 +1565,6 @@ address,name,unit
 004ba594,_ZN5mercs11Unk004ba59412FUN_004ba594Ev,src/game/Unk004ba594
 004ba620,_ZN5mercs21cOptionMerceParameter12FUN_004ba620Eb,src/game/cOptionMerceParameter
 004d7328,_ZN5mercs10aStageBase4vf28Ev,src/game/aStageBase
-004d7490,_ZN5mercs10aStageBase12FUN_004d7490Ev,src/game/aStageBase
 004d7f4c,_ZN5mercs10aStageBase12FUN_004d7f4cEv,src/game/aStageBase
 004d8024,_ZN5mercs10aStageBase4vf1CEv,src/game/aStageBase
 004d83c0,_ZN5mercs10aStageBase4vf20Ev,src/game/aStageBase
