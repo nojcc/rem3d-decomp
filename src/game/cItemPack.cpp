@@ -279,16 +279,8 @@ bool cBioItemPack::FUN_004fed24(bool draw) {
         if (item) {
             bool drawn = item->mBeFlag == 2 && (item->unk04_10 & 0x12) == 0x12;
             if (drawn != draw) {
-                if (draw) {
-                    item->unk04_10 |= 1;
-                } else {
-                    item->unk04_10 &= ~1;
-                }
-                if (draw) {
-                    item->unk04_10 |= 2;
-                } else {
-                    item->unk04_10 &= ~2;
-                }
+                item->putMove(draw);
+                item->putDraw(draw);
                 if (isWeaponId(item->FUN_006fc83c())) {
                     uWeapon* weapon = static_cast<uWeapon*>(item);
                     weapon->FUN_0058c74c(0, 0, 10.0f, 0.0f, 1.0f);

@@ -74,19 +74,11 @@ u32 cUnit::FUN_006f105c(u32 no) const {
 }
 
 void cUnit::setMove(bool move) {
-    if (move) {
-        unk04_10 |= 1;
-    } else {
-        unk04_10 &= ~1;
-    }
+    putMove(move);
 }
 
 void cUnit::setDraw(bool draw) {
-    if (draw) {
-        unk04_10 |= 2;
-    } else {
-        unk04_10 &= ~2;
-    }
+    putDraw(draw);
 }
 
 void cUnit::setFix(bool fix) {

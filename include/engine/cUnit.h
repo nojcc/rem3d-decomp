@@ -45,6 +45,21 @@ class cUnit : public MtObject {
         return mBeFlag == 2 && (unk04_10 & 1);
     }
     void setMove(bool move);
+    // What setMove and setDraw do, for code that has it in place. The names are ours.
+    void putMove(bool move) {
+        if (move) {
+            unk04_10 |= 1;
+        } else {
+            unk04_10 &= ~1;
+        }
+    }
+    void putDraw(bool draw) {
+        if (draw) {
+            unk04_10 |= 2;
+        } else {
+            unk04_10 &= ~2;
+        }
+    }
     bool FUN_00493298() { // reads Draw and Trans
         return (unk04_10 & 2) != 0;
     }
