@@ -208,6 +208,7 @@ address,name,unit
 0018cf34,_ZN11MtAllocator12FUN_0018cf34EP14MtPropertyList,src/engine/MtAllocator
 0018d1d4,_ZN11MtAllocator5MyDTID1Ev,src/engine/MtAllocator
 0018d1d8,_ZN11MtAllocator12FUN_0018d1d8Ej,src/engine/MtAllocator
+0018d1dc,_ZN11MtAllocator12FUN_0018d1dcEv,src/engine/MtAllocatorList
 0018d258,_ZN11MtAllocatorD0Ev,src/engine/MtAllocator
 0018d29c,_ZN11MtAllocatorD2Ev,src/engine/MtAllocator
 001a5c88,_ZNK14MtGeomCylinder4vf6CERK13MtLineSegmentP8MtRayHit,src/engine/MtGeomCylinder
@@ -2634,6 +2635,7 @@ address,name,unit
 0064ef70,_ZN7cSystem4vf1CEv,src/engine/cSystem
 0064ef74,_ZN7cSystem5MyDTID1Ev,src/engine/cSystem
 0064ef78,_ZN7cSystem4vf18Ev,src/engine/cSystem
+0064ef7c,_ZN7cSystem12FUN_0064ef7cEv,src/engine/cSystem
 0064efec,_ZN7cSystemD0Ev,src/engine/cSystem
 0064f028,_ZN7cSystemdlEPv,src/engine/cSystem
 0064f050,_ZN7cSystemnwEjj,src/engine/cSystem

@@ -6,22 +6,22 @@
 // of the calls, and the lock, the list and the table lie back to back: probably another file defined them. The file's
 // name is ours.
 #ifdef NON_MATCHING
-// The original has the critical section's entry in place of the call: it reads the thread register, takes the lock with
-// exclusive accesses and keeps whether it got it in a register, which it tests after the loop.
+// The original is three words longer: it holds the result of the attempt in a register that is 0 before the loop and
+// set after it, and releases the exclusive monitor behind the return.
 void MtAllocator::FUN_0018d13c() {
     if (usesLock()) {
-        mCriticalSection.FUN_0080a9f0();
+        mCriticalSection.enter();
     }
 }
+#endif
 
-// The original copies the lock's address into another register before the exclusive load, and its other registers
-// follow from that.
 void MtAllocator::FUN_0018d1dc() {
     if (usesLock()) {
         mCriticalSection.leave();
     }
 }
 
+#ifdef NON_MATCHING
 // The list of the allocators and the lock for it, with the table of DAT_008ee120 behind them. Their first two entries
 // are never taken out.
 extern Unk00267658 DAT_008ee014;

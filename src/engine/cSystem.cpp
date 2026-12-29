@@ -25,23 +25,20 @@ void cSystem::vf1C() {
 }
 
 #ifdef NON_MATCHING
-// The original has the critical section's entry in place of the call: it reads the thread register, takes the lock with
-// exclusive accesses and keeps whether it got it in a register, which it tests after the loop.
+// The original is four words longer: it keeps a second copy of the lock's address, holds the result of the attempt in a
+// register that is 0 before the loop and set after it, and releases the exclusive monitor behind the return.
 void cSystem::FUN_0064eee4() {
     if (isShared()) {
-        mCriticalSection.FUN_0080a9f0();
+        mCriticalSection.enter();
     }
 }
 #endif
 
-#ifdef NON_MATCHING
-// One word short: the original keeps a second copy of the lock's address while it releases it.
 void cSystem::FUN_0064ef7c() {
     if (isShared()) {
         mCriticalSection.leave();
     }
 }
-#endif
 
 void cSystem::operator delete(void* p) {
     DTI.getAllocator()->memFree(p);
