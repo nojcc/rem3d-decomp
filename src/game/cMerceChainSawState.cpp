@@ -1,6 +1,7 @@
 #include "game/cMerceChainSawState.h"
 #include "engine/MtMath.h"
 #include "game/FrameTime.h"
+#include "game/Unk004e6120.h"
 #include "game/getPosition.h"
 #include "game/Unk004fca88.h"
 #include "game/sNetworkManage.h"
@@ -9,8 +10,6 @@
 #include "game/uMerceChainSaw.h"
 
 namespace mercs {
-
-f32 FUN_004e61c0(f32 angle); // probably brings an angle into one turn
 
 // The DTIs of the player's side of the two cutting attacks.
 extern const MtDTI DAT_008d9b88;

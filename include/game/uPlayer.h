@@ -18,6 +18,12 @@ class Unk0070d894 {
     bool FUN_0070d968() const;
 };
 
+// What a player holds at 0x100C; its class is unknown.
+class Unk005aa11c {
+  public:
+    f32 FUN_005aa11c(); // probably a chance from 0 to 1
+};
+
 class uPlayer : public uCharaBase {
     MT_CLASS(uPlayer)
 
@@ -48,7 +54,8 @@ class uPlayer : public uCharaBase {
     Unk005f22e0 unkDC8;
     char unkDD8[4];
     cBioItemPack* unkDDC;
-    char unkDE0[0x230];
+    char unkDE0[0x22c];
+    Unk005aa11c* unk100C;
 };
 
 } // namespace mercs
