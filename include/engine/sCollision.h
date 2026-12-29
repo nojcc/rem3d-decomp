@@ -104,16 +104,94 @@ class sCollision : public cSystem {
 
         class cNodeListArray : public MtArray {
             MT_CLASS(cNodeListArray)
+
+            cNodeListArray() : MtArray(false) {
+                mAutoDelete = true;
+            }
+
+            virtual ~cNodeListArray();
+            virtual void vf10(MtPropertyList* list);
         };
+
+        Collider() : unk18(0), unk1C(2), unk24(0), unk28(0), unk2F(0) {
+        }
+        virtual ~Collider();
+        virtual void vf10(MtPropertyList* list);
 
         void FUN_0017c674(u32 a, u32 b, u32 c);
         void FUN_0017d4d4();
         void FUN_0017d54c();
         void FUN_0017d578();
 
-        cNodeListArray unk04; // the node lists
-        u32 unk18;            // counts the calls of FUN_0017d54c
-        char unk1C[0x14];
+        MtArray unk04; // the node lists
+        u32 unk18;     // counts the calls of FUN_0017d54c
+        u32 unk1C;
+        char unk20[0x4];
+        u32 unk24;
+        u32 unk28;
+        char unk2C[0x3];
+        u8 unk2F;
+    };
+
+    // Only the size is known.
+    class NodeList : public MtObject {
+        MT_CLASS(NodeList)
+
+        NodeList();
+        virtual ~NodeList();
+        virtual void vf10(MtPropertyList* list);
+
+        char unk04[0x194];
+    };
+
+    // What a node that takes part in tests carries. Layout from the factory.
+    class ActiveNodeInfo : public MtObject {
+        MT_CLASS(ActiveNodeInfo)
+
+        typedef void (MtObject::*Callback)();
+
+        ActiveNodeInfo() : unk04(0), unk08(0), unk0C(0), unk14(0), unk1C(0), unk24(0), unk28(1) {
+        }
+        virtual ~ActiveNodeInfo();
+        virtual void vf10(MtPropertyList* list);
+
+        u32 unk04;
+        u32 unk08;
+        Callback unk0C; // probably the functions the tests call, as the two below
+        Callback unk14;
+        Callback unk1C;
+        u32 unk24;
+        u32 unk28;
+    };
+
+    // Layout from the factory.
+    class ColliderActiveNodeInfo : public ActiveNodeInfo {
+        MT_CLASS(ColliderActiveNodeInfo)
+
+        ColliderActiveNodeInfo() : unk30(0xffffffff), unk34(true) {
+        }
+        virtual ~ColliderActiveNodeInfo();
+        virtual void vf10(MtPropertyList* list);
+
+        char unk2C[0x4];
+        u32 unk30;
+        bool unk34;
+    };
+
+    // Layout from the factory.
+    class ColliderPassiveNodeInfo : public MtObject {
+        MT_CLASS(ColliderPassiveNodeInfo)
+
+        ColliderPassiveNodeInfo() : unk08(0xffffffff), unk0C(0), unk10(true), unk14(0) {
+        }
+        virtual ~ColliderPassiveNodeInfo();
+        virtual void vf10(MtPropertyList* list);
+
+        char unk04[0x4];
+        u32 unk08;
+        u32 unk0C;
+        bool unk10;
+        u32 unk14;
     };
 
     class SbcInfoBase : public MtObject {
