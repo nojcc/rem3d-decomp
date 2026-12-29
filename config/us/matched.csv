@@ -1655,6 +1655,10 @@ address,name,unit
 004e42f4,_ZN5mercs17cFlowStateManagerD0Ev,src/game/cFlowStateManager
 004e4384,_ZN5mercs17cFlowStateManagerD1Ev,src/game/cFlowStateManager
 004e43fc,_ZN5mercs17cFlowStateManager12FUN_004e43fcEPKPK5MtDTIj,src/game/cFlowStateManager
+004e4704,_ZN5mercs5aS0005MyDTID1Ev,src/game/aS000
+004e4744,_ZN5mercs5aS0004vf38Ev,src/game/aS000
+004e4748,_ZN5mercs5aS0004vf3CEv,src/game/aS000
+004e474c,_ZN5mercs5aS000D0Ev,src/game/aS000
 004e47b4,_ZN5mercs6aS00004vf28Ev,src/game/aS0000
 004e47c0,_ZN5mercs6aS00005MyDTID1Ev,src/game/aS0000
 004e47e4,_ZN5mercs6aS0000D0Ev,src/game/aS0000
@@ -4300,6 +4304,8 @@ address,name,unit
 006fac98,_ZNK5mercs17cFlowStateManager5MyDTI11newInstanceEv,src/game/cFlowStateManager
 006fad14,_ZNK5mercs17cFlowStateManager6getDTIEv,src/game/cFlowStateManager
 006fadd4,_ZNK5mercs5aS0004vf40Ev,src/game/aS000
+006fade4,_ZNK5mercs5aS0005MyDTI11newInstanceEv,src/game/aS000
+006fae2c,_ZNK5mercs5aS0006getDTIEv,src/game/aS000
 006fae8c,_ZNK5mercs6aS00004vf50Ev,src/game/aS0000
 006fae94,_ZNK5mercs6aS00004vf4CEv,src/game/aS0000
 006faea4,_ZNK5mercs6aS00004vf40Ev,src/game/aS0000

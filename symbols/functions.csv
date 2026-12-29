@@ -2129,6 +2129,10 @@ vaddr,name,mangled
 004e44f4,mercs::cInitFlowStateBase::vf24,_ZN5mercs18cInitFlowStateBase4vf24EPNS_17cFlowStateManagerE
 004e4588,mercs::cInitFlowStateBase::cInitFlowStateBase,_ZN5mercs18cInitFlowStateBaseC2Ev
 004e45cc,mercs::cInitFlowStateBase::~cInitFlowStateBase,_ZN5mercs18cInitFlowStateBaseD1Ev
+004e4704,mercs::aS000::MyDTI::~MyDTI,_ZN5mercs5aS0005MyDTID1Ev
+004e4744,mercs::aS000::vf38,_ZN5mercs5aS0004vf38Ev
+004e4748,mercs::aS000::vf3C,_ZN5mercs5aS0004vf3CEv
+004e474c,mercs::aS000::~aS000,_ZN5mercs5aS000D0Ev
 004e47b4,mercs::aS0000::vf28,_ZN5mercs6aS00004vf28Ev
 004e47c0,mercs::aS0000::MyDTI::~MyDTI,_ZN5mercs6aS00005MyDTID1Ev
 004e47e4,mercs::aS0000::~aS0000,_ZN5mercs6aS0000D0Ev
@@ -5355,6 +5359,8 @@ vaddr,name,mangled
 006fac98,mercs::cFlowStateManager::MyDTI::newInstance,_ZNK5mercs17cFlowStateManager5MyDTI11newInstanceEv
 006fad14,mercs::cFlowStateManager::getDTI,_ZNK5mercs17cFlowStateManager6getDTIEv
 006fadd4,mercs::aS000::vf40,_ZNK5mercs5aS0004vf40Ev
+006fade4,mercs::aS000::MyDTI::newInstance,_ZNK5mercs5aS0005MyDTI11newInstanceEv
+006fae2c,mercs::aS000::getDTI,_ZNK5mercs5aS0006getDTIEv
 006fae8c,mercs::aS0000::vf50,_ZNK5mercs6aS00004vf50Ev
 006fae94,mercs::aS0000::vf4C,_ZNK5mercs6aS00004vf4CEv
 006faea4,mercs::aS0000::vf40,_ZNK5mercs6aS00004vf40Ev
