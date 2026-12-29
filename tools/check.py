@@ -139,6 +139,7 @@ CHECKS = {
     "lint-py": lint_py,
     "types": types,
     "offsets": source_check("raw_offsets"),
+    "void-pointers": source_check("void_pointers"),
     "layouts": source_check("duplicate_layouts"),
     "tables": tables,
     "game-data": game_data,

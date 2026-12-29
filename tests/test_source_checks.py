@@ -1,11 +1,13 @@
 """The checks of typed members and single definitions, on invented source."""
 
 import json
+import subprocess
 
 import cxx
 import duplicate_layouts
 import pytest
 import raw_offsets
+import void_pointers
 
 
 def kinds(check, files):
@@ -91,6 +93,58 @@ def test_raw_offsets_names_the_function():
     assert [(f.symbol, f.line) for f in raw_offsets.find_in({"a.cpp": code})] == [("cA::f", 4)]
 
 
+def test_void_pointers():
+    code = (
+        "class C {\n    void* mpOwner;\n    void set(const void* data, u32 n);\n    void** table();\n};\n"
+        "void C::f(void* p) {\n    static_cast<uPlayer*>(p)->hit();\n}\n"
+    )
+    found = [(f.symbol, f.kind) for f in void_pointers.find_in({"a.cpp": code})]
+    assert found == [
+        ("C mpOwner", "field"),
+        ("C::set data", "param"),
+        ("C::table table", "return"),
+        ("C::f p", "param"),
+        ("C::f p", "void-cast"),
+    ]
+
+
+def test_void_pointers_leaves_alone():
+    code = (
+        "class A {\n    void* operator new(size_t size);\n    void operator delete(void* p);\n"
+        "    virtual void* memAlloc(u32 size, u32 align);\n    virtual void memFree(void* p);\n};\n"
+        "// void* p\n"
+        "void f(u8* p, void (*fn)(u32)) {\n    use(static_cast<void*>(p), (void*)p, sizeof(void*));\n"
+        "    static_cast<Block*>(memory())->size = 0;\n}\n"
+    )
+    assert void_pointers.find_in({"a.cpp": code}) == []
+
+
+def test_void_pointers_of_overrides():
+    base = "namespace mercs {\nclass Base {\n    virtual void run(void* context, u32 n);\n};\n}\n"
+    derived = (
+        "namespace mercs {\nclass Middle : public Base {};\nclass Leaf : public Middle {\n"
+        "    void run(void* context, u32 n);\n};\n}\n"
+    )
+    out_of_line = "namespace mercs {\nvoid Leaf::run(void* context, u32 n) {\n}\n}\n"
+    found = void_pointers.find_in({"a.h": base, "b.h": derived, "c.cpp": out_of_line})
+    assert [(f.file, f.symbol) for f in found] == [("a.h", "Base::run context")]
+
+
+@pytest.mark.parametrize(
+    "code",
+    [
+        # the base is not in the files
+        "class B : public Elsewhere {\n    void run(void* context);\n};\n",
+        # not virtual in the base, another number of parameters, or another type there: no override
+        "class A {\n    void run(u8* p);\n};\nclass B : public A {\n    void run(void* context);\n};\n",
+        "class A {\n    virtual void run(u8* p, u32 n);\n};\nclass B : public A {\n    void run(void* context);\n};\n",
+        "class A {\n    virtual void run(u8* p);\n};\nclass B : public A {\n    void run(void* context);\n};\n",
+    ],
+)
+def test_void_pointers_that_override_nothing(code):
+    assert [(f.symbol, f.kind) for f in void_pointers.find_in({"a.h": code})] == [("B::run context", "param")]
+
+
 # As the project's headers define them, cut down.
 MACROS = (
     "#define MT_CLASS_COMMON \\\n  public: \\\n    virtual const MtDTI* getDTI() const { \\\n        return 0; \\\n    }\n"
@@ -168,3 +222,18 @@ def test_exceptions_need_one_entry_with_a_reason(tmp_path):
         write_exceptions(tmp_path, {"offsets": entries})
         with pytest.raises(SystemExit):
             cxx.load_exceptions(tmp_path, "offsets")
+
+
+def test_command_line(tmp_path, capsys):
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    for folder in ("src/game", "src/demo", "src/zlib"):
+        (tmp_path / folder).mkdir(parents=True)
+        (tmp_path / folder / "a.cpp").write_text("void f(void* p);\n")
+    run = ["--root", str(tmp_path)]
+    assert cxx.main("void-pointers", void_pointers.find, "advice", run) == 1
+    assert "src/game/a.cpp:1: f p [param]" in capsys.readouterr().out  # the demo and zlib are left out
+    entry = {"file": "src/game/a.cpp", "symbol": "f p", "kind": "param", "reason": "raw bytes"}
+    write_exceptions(tmp_path, {"void-pointers": [entry]})
+    assert cxx.main("void-pointers", void_pointers.find, "advice", run) == 0
+    (tmp_path / "src/game/a.cpp").write_text("void f(u8* p);\n")
+    assert cxx.main("void-pointers", void_pointers.find, "advice", run) == 1  # the entry no longer applies

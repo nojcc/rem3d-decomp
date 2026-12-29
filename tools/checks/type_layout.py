@@ -448,7 +448,12 @@ def record_method(cls, words, stmt):
         k = words.index("(")
         args = " ".join(words[k:])
     const = bool(re.search(r"\)\s*const\b", args))
-    cls.methods.append((name, "virtual" in words, const, stmt[0][1]))
+    count = 0
+    if "(" in words:
+        k = words.index("(")
+        params = split_top(stmt[k + 1 : match(stmt, k)])
+        count = 0 if [t[0] for t in params[0]] in ([], ["void"]) else len(params)
+    cls.methods.append((name, "virtual" in words, const, stmt[0][1], count))
     if "virtual" in words:
         cls.virtuals.append(name)
 
