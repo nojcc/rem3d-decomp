@@ -1780,7 +1780,7 @@ vaddr,name,mangled
 00494578,cWind::~cWind,_ZN5cWindD0Ev
 004947cc,mercs::sGameFlags::FUN_004947cc,_ZN5mercs10sGameFlags12FUN_004947ccEj
 004975e0,mercs::sAchievement::FUN_004975e0,_ZN5mercs12sAchievement12FUN_004975e0Ej
-00497900,mercs::Unk008d5830::FUN_00497900,_ZN5mercs11Unk008d583012FUN_00497900Ej
+00497900,mercs::sAchievement::FUN_00497900,_ZN5mercs12sAchievement12FUN_00497900Ej
 004984e0,mercs::sGameConfig::vf10,_ZN5mercs11sGameConfig4vf10EP14MtPropertyList
 00498890,mercs::sGameConfig::vf1C,_ZN5mercs11sGameConfig4vf1CEv
 00498894,mercs::sGameConfig::MyDTI::~MyDTI,_ZN5mercs11sGameConfig5MyDTID1Ev

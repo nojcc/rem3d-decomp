@@ -9,9 +9,14 @@ class sAchievement : public MtSingleton<sAchievement> {
     MT_CLASS(sAchievement)
 
     void FUN_004975e0(u32 no); // probably counts towards achievement no
+    void FUN_00497900(u32 arg);
 
     char unk18[0xf8];
 };
+
+// The pointer of sAchievement's instance, read as a plain pointer: getInstance's volatile read keeps the load before
+// the argument in EmotionProvokeState::vf30, where the image has it after.
+extern sAchievement* DAT_008d5830;
 
 } // namespace mercs
 

@@ -1,6 +1,7 @@
 #include "game/EmotionProvokeState.h"
-#include "game/Unk008d5830.h"
+#include "game/Unk008b4780.h"
 #include "game/Unk008d5948.h"
+#include "game/sAchievement.h"
 #include "game/uCharaBase.h"
 
 namespace mercs {
