@@ -9,8 +9,10 @@
 #include "engine/Unk006911c4.h"
 
 #include <math.h>
+#include <string.h>
 
-class cResource;
+#include "engine/cResource.h"
+
 class uModel;
 
 class sLtSound : public cSystem {
@@ -74,6 +76,56 @@ class sLtSound : public cSystem {
         s8 mEnable;
         Unk006911c4 mEffect;
         s32 mAuxBus;
+    };
+
+    // Where a request's sound is, or the one value it carries. The names are ours.
+    struct RequestParam {
+        MtFloat3 mPos;
+        uModel* mpModel;
+        s32 mJoint;
+        void reset() {
+            memset(this, 0, sizeof(*this));
+        }
+    };
+
+    // The same block for a sequence's note.
+    struct NoteParam {
+        f32 mVolume;
+        f32 mPitch;
+        u32 mProgram;  // the region above the program
+        u32 mVelocity; // the pan and the category above the velocity
+        u32 unk10;
+    };
+
+    // Something asked of the sound system, kept in a ring until it is run. The names are ours.
+    struct Request {
+        Request();
+        void clear();
+
+        // What is asked for; mType says which of the two.
+        union {
+            cResource* mpSe;
+            u32 mPriority; // a sequence's note
+        };
+        u32 mId;
+        const void* mpOwner; // the object or the channel whose sound it is
+        u8 mType;
+        u32 mCommand;
+        RequestParam mParam;
+        u32 unk28;
+        u32 unk2C;
+        u8 unk30;
+        cResource* mpSeRef;   // holds a reference to mpSe
+        cResource* mpBankRef; // holds a reference to a note's bank
+        u32 unk3C;
+    };
+
+    static const s32 REQUEST_COUNT = 64; // the size of the ring
+
+    struct Listener {
+        char unk00[0x10];
+        MtMatrix mMatrix; // the listening matrix
+        char unk50[0x40];
     };
 
     virtual void vf10(MtPropertyList* list);
@@ -159,9 +211,35 @@ class sLtSound : public cSystem {
     void FUN_006918d8(cResource* se, u32 id, MtObject* owner, const MtVector3* pos, u32 unk0,
                       u32 unk1); // not written
 
-    char unk14[0x938c];
+    char unk14[0x7bc4];
+    Request mRequest[REQUEST_COUNT];
+    char unk8BD8[0x700];
+    Unk00267658 mRequestLock;
+    char unk92E4[0x44];
+    Request* mpRequestRead;
+    Request* mpRequestWrite;
+    char unk9330[0x70];
     Reverb mReverb[2];
-    char unk9560[0xc98];
+    f32 mTotalMasterVol; // the master volumes, as gains
+    f32 mSeMasterVol;
+    f32 mBgmMasterVol;
+    f32 mEnvMasterVol;
+    f32 mVoiceMasterVol;
+    f32 mSystemMasterVol;
+    f32 mEventMasterVol;
+    char unk957C[0x4];
+    Listener mListener[4];
+    u32 mListenerNo;
+    s8 mCorrectVolume;
+    char unk97C5[0x5cf];
+    u32 mFlangingTimer;
+    char unk9D98[0xe4];
+    cResource* mpCurveSet;
+    cResource* mpDirectionalSet;
+    cResource* mpReverb;
+    char unk9E88[0x188];
+    cResource* mpCategoryFilter;
+    char unkA014[0x1e4];
 };
 
 #endif
