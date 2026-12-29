@@ -82,7 +82,7 @@ void cGUIInstance::vf20() {
     if (mpParent) {
         mpParent->mFlag |= 0x20000;
     }
-    cGUIObject::Unk60* entry = reinterpret_cast<cGUIObject::Unk60*>(unk64);
+    const cGUIObject::Unk60* entry = unk64;
     MtPropertyList list;
     vf10(&list);
     for (u32 i = 0; i < unk62; i++, entry++) {
@@ -729,7 +729,7 @@ void cGUIInstAnimation::vf20() {
     if (mpParent) {
         mpParent->mFlag |= 0x20000;
     }
-    cGUIObject::Unk60* entry = reinterpret_cast<cGUIObject::Unk60*>(unk64);
+    const cGUIObject::Unk60* entry = unk64;
     {
         MtPropertyList list;
         vf10(&list);
@@ -834,7 +834,7 @@ void cGUIInstAnimVariable::vf20() {
     if (mpParent) {
         mpParent->mFlag |= 0x20000;
     }
-    cGUIObject::Unk60* entry = reinterpret_cast<cGUIObject::Unk60*>(unk64);
+    const cGUIObject::Unk60* entry = unk64;
     {
         MtPropertyList list;
         vf10(&list);

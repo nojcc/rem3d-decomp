@@ -4,7 +4,7 @@
 #include "engine/MtMatrix.h"
 #include "engine/MtObject.h"
 #include "engine/MtRect.h"
-#include "engine/MtRect.h"
+#include "engine/cGUIObject.h"
 
 class Unk006f0944;
 class Unk006f0334;
@@ -83,7 +83,7 @@ class cGUIInstance : public MtObject {
     u32 mPriority;
     u32 unk60 : 16;
     u32 unk62 : 16;
-    u32 unk64;
+    const cGUIObject::Unk60* unk64; // unk62 values given to properties when the instance starts, in the resource
     cGUIInstance* mpChild;
     cGUIInstance* mpNext;
     cGUIInstance* mpParent;
