@@ -3134,6 +3134,7 @@ address,name,unit
 0064b1e8,_ZN6uMovieD0Ev,src/engine/uMovie
 0064dab0,_ZN7MtArray12FUN_0064dab0Ei,src/engine/MtArray
 0064e3cc,_ZN7cAITask4vf18EP18cAITaskJobPrimList,src/engine/cAITask
+0064e3d4,_ZN7cAITask4vf10EP14MtPropertyList,src/engine/cAITask
 0064e740,_ZN7cAITask12FUN_0064e740Ej,src/engine/cAITask
 0064e7d4,_ZN7cAITask12FUN_0064e7d4Ev,src/engine/cAITask
 0064e8b8,_ZN7cAITask5MyDTID1Ev,src/engine/cAITask

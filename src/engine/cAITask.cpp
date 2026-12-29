@@ -29,7 +29,19 @@ cAITask::~cAITask() {
     sAI::getInstance()->FUN_00467f70(this);
 }
 
-// 0064e3d4, cAITask::vf10, the property list: not written yet.
+void cAITask::vf10(MtPropertyList* list) {
+    cAIObject::vf10(list);
+    list->FUN_002234b8(MtProperty(this, "AI Task", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "mTaskStatus", &mTaskStatus, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "mEnablePerformanceManage", &mEnablePerformanceManage));
+    list->FUN_002234b8(MtProperty(this, "mOverloadManageType", &mOverloadManageType));
+    list->FUN_002234b8(MtProperty(this, "mPerformanceIndicator", &mPerformanceIndicator));
+    list->FUN_002234b8(MtProperty(this, "mLODLevel", &mLODLevel));
+    list->FUN_002234b8(MtProperty(this, "mTaskAllowTime", &mTaskAllowTime, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "mpPerformanceInfo", reinterpret_cast<MtObject**>(&mpPerformanceInfo),
+                                  MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+}
 
 void cAITask::vf18(cAITaskJobPrimList*) {
 }
