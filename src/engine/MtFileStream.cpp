@@ -4,6 +4,9 @@
 
 MT_NEW_INSTANCE(MtFileStream)
 
+MtFileStream::~MtFileStream() {
+}
+
 bool MtFileStream::vf18() {
     if (mpFile) {
         return mpFile->vf40();

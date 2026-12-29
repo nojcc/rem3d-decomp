@@ -73,7 +73,9 @@
     {"file": "include/game/cNeckControl.h", "symbol": "mercs::cNeckControl::Unk38", "kind": "layout", "reason": "An array of NeckControlInfo with its count; the other array-like pairs hold other element types."},
     {"file": "include/game/cNeckControl.h", "symbol": "mercs::cNeckControl::Unk40", "kind": "layout", "reason": "An array of Unk40Element with its count; the other array-like pairs hold other element types."},
     {"file": "include/game/cNeckControl.h", "symbol": "mercs::cNeckControl::Unk40Element", "kind": "layout", "reason": "A vertical and horizontal turn of one bone."},
-    {"file": "include/game/rLodParam.h", "symbol": "mercs::rLodParam::cParam::Range", "kind": "layout", "reason": "Registered as two separate float properties, high and low, not as a range type."}
+    {"file": "include/game/rLodParam.h", "symbol": "mercs::rLodParam::cParam::Range", "kind": "layout", "reason": "Registered as two separate float properties, high and low, not as a range type."},
+    {"file": "include/engine/rLtSoundSource.h", "symbol": "rLtSoundSource::AdpcmContext", "kind": "layout", "reason": "An ADPCM decoder's state (predictor and scale, two history samples), unrelated to the packed position."},
+    {"file": "include/game/Unk00707650.h", "symbol": "mercs::Unk00707650Vector", "kind": "layout", "reason": "A packed position in the game's code, unrelated to the sound source's ADPCM decoder state."}
   ],
   "offsets": [
     {"file": "include/engine/MtGeomAABB4.h", "symbol": "MtAABB4::maxOf", "kind": "member-address-as-array", "reason": "The four lanes x, y, z, w of an MtLane4 are walked by axis number as an array from x."},
@@ -243,7 +245,12 @@
     {"file": "src/game/cMerceChainSawState.cpp", "symbol": "cMerceChainSawStateSideJump::vf18 param", "kind": "void-cast", "reason": "The state casts the untyped parameter block of the base's vf18 to its own Param struct."},
     {"file": "src/game/cMerceChickenState.cpp", "symbol": "cMerceChickenState::vf18 param", "kind": "void-cast", "reason": "The state casts the untyped parameter block of the base's vf18 to its own Param struct."},
     {"file": "src/game/cMerceGatlinggunStateTurn.cpp", "symbol": "cMerceGatlinggunStateTurn::vf18 param", "kind": "void-cast", "reason": "The state casts the untyped parameter block of the base's vf18 to its own Param struct."},
-    {"file": "src/game/cMercePopokarimuState.cpp", "symbol": "cMercePopokarimuState::vf18 param", "kind": "void-cast", "reason": "The state casts the untyped parameter block of the base's vf18 to its own Param struct."}
+    {"file": "src/game/cMercePopokarimuState.cpp", "symbol": "cMercePopokarimuState::vf18 param", "kind": "void-cast", "reason": "The state casts the untyped parameter block of the base's vf18 to its own Param struct."},
+    {"file": "include/engine/rLtSoundSource.h", "symbol": "rLtSoundSource::vf5C dst", "kind": "param", "reason": "The caller's buffer for a decoder's state, whose form depends on the format."},
+    {"file": "src/engine/rLtSoundSource.cpp", "symbol": "rLtSoundSource::vf5C dst", "kind": "param", "reason": "The caller's buffer for a decoder's state, whose form depends on the format."},
+    {"file": "include/engine/rLtSoundSource.h", "symbol": "rLtSoundSource::FUN_00231fe0 dst", "kind": "param", "reason": "Receives bytes read from the file: headers, coefficients and sample data."},
+    {"file": "src/engine/rLtSoundSource.cpp", "symbol": "rLtSoundSource::FUN_00231fe0 dst", "kind": "param", "reason": "Receives bytes read from the file: headers, coefficients and sample data."},
+    {"file": "src/engine/rLtSoundSource.cpp", "symbol": "rLtSoundSourceADPCM::vf5C dst", "kind": "void-cast", "reason": "The caller's buffer for a decoder's state, which in this format is an AdpcmState."}
   ],
   "helpers": [
     {"file": "include/engine/MtBitArray.h", "symbol": "MtBitArray::test", "kind": "helper", "reason": "The same bit test over arrays in three classes; no function or registered type shows them to be one array class."},

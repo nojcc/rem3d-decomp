@@ -159,6 +159,7 @@ vaddr,name,unit
 00839980,.constdata,src/engine/nPrim
 00839c10,.constdata,src/engine/rAIFSM
 00839ef0,.constdata,src/engine/rConstraint
+0083a0cc,.constdata,src/engine/rLtSoundSource
 0083ae00,DAT_0083ae00,
 0083ae20,DAT_0083ae20,
 0083b4dc,.constdata,src/engine/sLtPrimitive
@@ -318,6 +319,7 @@ vaddr,name,unit
 0085b160,_ZTV14cAITaskJobPrim,
 0085b180,_ZTV14cAIUserProcess,
 0085b2c4,_ZTV14cPrimTexHandle,
+0085b404,_ZTV14rLtSoundSource,
 0085b5e4,_ZTV14uEffectEmitter,
 0085b8fc,_ZTV14uUniformShadow,
 0085b984,_ZTV15MtHeapAllocator,
@@ -335,6 +337,7 @@ vaddr,name,unit
 0085ca00,_ZTV18MtVirtualAllocator,
 0085cbf4,_ZTV18cPrimBufferManager,
 0085ce38,_ZTV19cGUIInstAnimControl,
+0085cec8,_ZTV19rLtSoundSourceADPCM,
 0085cfe0,_ZTV19uGrassWindDirection,
 0085d154,_ZTV20MtPerformanceCounter,
 0085d1b8,_ZTV20cAICopiableParameter,
@@ -447,6 +450,8 @@ vaddr,name,unit
 00861398,_ZTVN13uGUISubtitles9Subtitles5MyDTIE,
 008613ac,_ZTVN13uGUISubtitles9SubtitlesE,
 00861558,_ZTVN14cPrimTexHandle5MyDTIE,
+00861704,_ZTVN14rLtSoundSource5MyDTIE,
+00861718,_ZTVN14rLtSoundSource11Unk00861720E,
 00861ad4,_ZTVN15MtCollisionUtil13MtArrayCustomE,
 00861c94,_ZTVN15MtCollisionUtil6MtListE,
 00861d50,_ZTVN15MtHeapAllocator5MyDTIE,
@@ -463,6 +468,7 @@ vaddr,name,unit
 00862880,_ZTVN18MtDefaultAllocator5MyDTIE,
 008628bc,_ZTVN18MtVirtualAllocator5MyDTIE,
 008629a4,_ZTVN18cPrimBufferManager5MyDTIE,
+00862b64,_ZTVN19rLtSoundSourceADPCM5MyDTIE,
 00862b78,_ZTVN19uColorCorrectFilter5MyDTIE,
 00862b8c,_ZTVN19uColorCorrectFilter9Corrector5MyDTIE,
 00862ba0,_ZTVN19uColorCorrectFilter9CorrectorE,
@@ -1321,6 +1327,8 @@ vaddr,name,unit
 0090f1e8,_ZN11rCameraList3DTIE,
 0090f254,_ZN13rCnsTinyChain3DTIE,
 0090f29c,_ZN11rConstraint3DTIE,
+0090f4b8,_ZN14rLtSoundSource3DTIE,
+0090f4dc,_ZN19rLtSoundSourceADPCM3DTIE,
 0090f548,_ZN6rModel3DTIE,
 0090f5d8,_ZN10rScheduler3DTIE,
 0090f668,_ZN8rTexture3DTIE,

@@ -11,8 +11,7 @@ class MtFileStream : public MtStream {
 
     MtFileStream();
     MtFileStream(MtFile* file);
-    virtual ~MtFileStream() {
-    }
+    virtual ~MtFileStream();
     virtual bool vf18();
     virtual bool vf1C();
     virtual void vf24();

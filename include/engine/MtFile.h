@@ -25,6 +25,9 @@ class MtFile : public MtObject {
     virtual bool vf44(); // whether it can be written
     virtual void vf48();
 
+    // Probably opens the file of that path, and says whether it did.
+    bool FUN_006101ec(const char* path, u32 mode);
+
     char unk04[0x130];
 };
 
