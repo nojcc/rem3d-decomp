@@ -5,6 +5,7 @@
 #include "engine/MtObject.h"
 #include "engine/MtVector.h"
 #include "engine/nDrawResource.h"
+#include "engine/nDrawTexture.h"
 #include "engine/sLtShader.h"
 
 struct Unk006ab59c; // what the fogs hand over
@@ -15,12 +16,6 @@ class SamplerState;
 
 // The context the units are drawn with: it gathers the commands of a view. Only the members that written code
 // uses are declared; their names are ours.
-// The part of a texture's handle that drawing writes; the names are ours.
-struct TextureHandle {
-    u32 unk00;
-    u32 mUsed; // probably the last frame that drew with it
-};
-
 class cDraw : public MtObject {
     MT_CLASS(cDraw)
 
@@ -141,10 +136,10 @@ class cDraw : public MtObject {
     const MtMatrix* FUN_0048f538();
     void FUN_0048fdf4(); // probably finishes what is pending
 
-    void setTexture(TextureHandle* texture) {
+    void setTexture(nDraw::Texture* texture) {
         if (mState.unk108[STATE_TEXTURE] != reinterpret_cast<u32>(texture)) {
             if (texture) {
-                texture->mUsed = DAT_008bfd2c + 1;
+                texture->mRefFrame = DAT_008bfd2c + 1;
             }
             mState.unk108[STATE_TEXTURE] = reinterpret_cast<u32>(texture);
             mState.mDirty |= 1;

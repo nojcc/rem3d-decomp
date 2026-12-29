@@ -250,7 +250,7 @@ void cGUIFontFilterGradationOverlay::vf20(Draw& draw) {
         cDraw* buffer = draw.mpDraw;
         u32 state = (draw.unk08_0 ? 2 : 0) + draw.unk0C_0;
         buffer->FUN_0048df98(0xd73762ab, DAT_008bfe40[state].unk08[0]);
-        buffer->setTexture(reinterpret_cast<const FontFilterTexture*>(mTexture.mp)->mpHandle);
+        buffer->setTexture(reinterpret_cast<const FontFilterTexture*>(mTexture.mp)->mpTexture);
     }
 }
 
@@ -260,7 +260,7 @@ void cGUIFontFilterTextureBlend::vf20(Draw& draw) {
         u32 state = (draw.unk08_0 ? 2 : 0) + draw.unk0C_0;
         buffer->FUN_0048df98(0xd73762ab, DAT_008bfe40[state].unk08[0]);
         const FontFilterTexture* texture = reinterpret_cast<const FontFilterTexture*>(mTexture.mp);
-        buffer->setTexture(texture->mpHandle);
+        buffer->setTexture(texture->mpTexture);
         buffer->mFlag |= 2;
         f32* constants = buffer->allocConstants();
         if (constants) {

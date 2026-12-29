@@ -58,7 +58,7 @@ class cGUIFontFilter : public MtObject {
 // The parts of a texture that drawing reads. The names are ours.
 struct FontFilterTexture {
     char unk00[0xcc];
-    TextureHandle* mpHandle;
+    nDraw::Texture* mpTexture;
     f32 unkD0; // probably the two sizes of a texel
     f32 unkD4;
 };
