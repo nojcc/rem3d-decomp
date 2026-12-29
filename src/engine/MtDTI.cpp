@@ -8,7 +8,6 @@ bool DAT_008b6550;
 
 // The hash table of registrations, by the low byte of their ids.
 extern MtDTI* DAT_008e527c[256];
-extern MtDTI DAT_008e5258; // the parent of registrations that name none
 
 u32 FUN_00478bfc(const char* str, u32 crc) {
     for (u32 i = 0; str[i] != '\0'; i++) {

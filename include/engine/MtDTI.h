@@ -68,6 +68,10 @@ template <class T> inline const MtDTI* dtiOf() {
     return &T::DTI;
 }
 
+extern MtDTI DAT_008e5258; // the parent of registrations that name none
+
+// Finds the registration of that name at root or below it.
+MtDTI* FUN_008092d8(const char* name, MtDTI* root);
 MtDTI* FUN_00478c4c(u32 id);
 u32 FUN_00478bfc(const char* str, u32 crc);
 
@@ -109,6 +113,17 @@ u32 FUN_00478bfc(const char* str, u32 crc);
 #define MT_ARRAY_DELETE                      \
     static void operator delete[](void* p) { \
         DTI.getAllocator()->memFree(p);      \
+    }
+
+// The same allocation for an array, and its release, for a class that has them out of line.
+#define MT_ALIGNED_ARRAY_NEW(T)                                    \
+    void* T::operator new[](size_t size, u32 align) throw() {      \
+        return DTI.getAllocator()->memAlloc(size, align, DTI.mID); \
+    }
+
+#define MT_ARRAY_DELETE_OUT_OF_LINE(T)   \
+    void T::operator delete[](void* p) { \
+        DTI.getAllocator()->memFree(p);  \
     }
 
 #define MT_NEW_INSTANCE(T)                    \
