@@ -24,6 +24,8 @@ class uItem : public uCharaBase {
         return &unkD48;
     }
 
+    void FUN_005615dc(); // probably sets its commands up again
+
     char unkD34[0x14];
     cItem unkD48;
     rItemParam::ItemParam* unkD54; // probably its parameters

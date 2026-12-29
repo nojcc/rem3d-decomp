@@ -9,6 +9,18 @@ namespace mercs {
 class uWeapon : public uItem {
     MT_CLASS(uWeapon)
 
+    // Slots the vtable has; nothing is known of these functions.
+    virtual void vfC0();
+    virtual void vfC4();
+    virtual void vfC8();
+    virtual void vfCC();
+    virtual void vfD0();
+    virtual void vfD4();
+    virtual void vfD8();
+    virtual void vfDC();
+    virtual MtVector3 vfE0(); // probably where it is put when thrown
+    virtual MtVector3 vfE4(); // probably the angles it is put at
+
     s32 FUN_0058b810();                                                  // probably how many it can hold
     void FUN_0058c74c(u32 arg1, u32 arg2, f32 arg3, f32 arg4, f32 arg5); // probably sets a motion
     // Probably set the weapon off for its owner: thrown at a place in a direction. The arguments' types but the
@@ -24,7 +36,9 @@ class uWeapon : public uItem {
     char unkE5E[0x122];
     cCharaEffect::Handle unkF80;
     cCharaEffect::Handle unkF88;
-    char unkF90[0x78];
+    char unkF90[8];
+    uCharaBase* unkF98; // probably its owner
+    char unkF9C[0x6c];
 };
 
 } // namespace mercs

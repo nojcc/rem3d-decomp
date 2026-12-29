@@ -36,6 +36,8 @@ class sItem : public cSystem, public Unk00899730 {
         bool FUN_0055fd70(uWeapon* weapon);  // takes back a weapon of the sets
         void FUN_00560108(uWeapon* weapon);  // prepares a new weapon
         void FUN_005601d0();                 // deletes the weapons
+        // Takes an unused weapon of a set and puts it out.
+        uWeapon* FUN_0055faf8(u32 id, uCharaBase* owner, uCoord* parent, s32 joint);
 
         bool unk04;            // set once the weapons are made
         uWeapon* unk08[2][10]; // ID_WP_MINE
@@ -54,6 +56,14 @@ class sItem : public cSystem, public Unk00899730 {
     virtual uWeapon* vf2C(u32 no);              // one of unk40
 
     rItemParam::ItemParam* FUN_0055e408(u32 id); // the parameters of a kind of item
+    // Puts out a weapon of the sets, or a new one.
+    uWeapon* FUN_0055f574(uCharaBase* owner, u32 id, bool move, s32 level);
+    uWeapon* FUN_0055e89c(uCharaBase* owner, u32 id, bool move); // puts out a new weapon
+    uWeapon* FUN_005603ec(uCharaBase* owner);                    // puts out a uWpGndHandEmGG
+    // Probably sets off a mine where another weapon is.
+    uWeapon* FUN_005605a8(uCharaBase* owner, uWeapon* source, bool create);
+    // Makes a weapon and adds it to the units.
+    uWeapon* FUN_0055eb64(u32 id, uCoord* parent, s32 joint, u32 unused, u32 level);
     // Makes a weapon of a kind; the last argument is not used.
     uWeapon* FUN_0055e994(u32 id, uCoord* parent, s32 joint, u32 unused);
     uWeapon* FUN_00560708(uCharaBase* owner, const MtVector3* pos, const MtVector3* dir, u32 arg);

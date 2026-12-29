@@ -1,13 +1,20 @@
 // The game's items.
 #include "game/sItem.h"
+#include "game/classId.h"
+#include "engine/sUnit.h"
 #include "game/sNetworkManage.h"
+#include "game/Unk005d224c.h"
 
 namespace mercs {
 
-s32 sItem::UnkE4::FUN_0055fa24(uCharaBase* owner) {
-    if (!unk04 || !owner) {
-        return 0;
-    }
+enum {
+    ITEM_LIGHT_GROUP = 0x8008, // what the items put out are given
+    MINE_LIGHT_GROUP = 0x2002, // what a mine set off by another is given
+    NO_MOVE_LINE = 127         // getMoveLine of a unit that is in none
+}; // the names are ours
+
+// Which of the two sets of weapons is the owner's. The name is ours.
+inline u32 unkSide(uCharaBase* owner) {
     u32 side = 0;
     if (sNetworkManage::getInstance()->FUN_005e37fc()) {
         if ((sNetworkManage::getInstance()->FUN_005e35cc() && owner->FUN_006fc884()) ||
@@ -15,14 +22,425 @@ s32 sItem::UnkE4::FUN_0055fa24(uCharaBase* owner) {
             side = 1;
         }
     }
+    return side;
+}
+
+// Ends a weapon that is out. The name is ours.
+inline void unkKill(uWeapon* weapon) {
+    if (weapon) {
+        u32 line = weapon->getMoveLine();
+        if (line != NO_MOVE_LINE) {
+            weapon->vf3C();
+        }
+    }
+}
+
+// Takes a weapon that is out from its move line. The name is ours.
+inline void unkRemove(uWeapon* weapon) {
+    if (weapon) {
+        u32 line = weapon->getMoveLine();
+        if (line != NO_MOVE_LINE) {
+            sUnit::mpInstance->FUN_0060a340(weapon);
+        }
+    }
+}
+
+#ifdef NON_MATCHING
+// Numbers a new weapon; the number is not used here. The name is ours.
+inline void unkNumber(uWeapon* weapon) {
+    u32 serial;
+    Unk005d224c::getInstance()->FUN_005d224c(weapon, &serial);
+}
+
+// Gives a weapon the player its owner belongs to on the network. The name is ours.
+inline void unkTakeHost(uWeapon* weapon, const uCharaBase* owner) {
+    weapon->mNetOriginalHostPlayerSerialID = owner->mNetOriginalHostPlayerSerialID;
+}
+
+// Puts a weapon where its owner has it. The name is ours.
+inline void unkPutOut(uWeapon* weapon, bool draw, bool move) {
+    weapon->mLightGroup = ITEM_LIGHT_GROUP;
+    MtVector3 pos = weapon->vfE0();
+    MtVector3 angle = weapon->vfE4();
+    weapon->mPos = pos;
+    weapon->FUN_00639878(angle);
+    weapon->putDraw(draw);
+    weapon->putMove(move);
+}
+
+// Makes a weapon for an owner and numbers it. The name is ours.
+inline uWeapon* unkCreate(u32 id, uCharaBase* owner, s32 joint) {
+    uWeapon* item = sItem::getInstance()->FUN_0055eb64(id, owner, joint, 1, 0);
+    if (item) {
+        unkNumber(item);
+        unkTakeHost(item, owner);
+    }
+    return item;
+}
+
+// Probably whether a weapon stays in its move line while it is not out. The name is ours.
+inline bool unkIsUnkE34(const uWeapon* weapon) {
+    return (weapon->unkE34 & 0x20000) != 0;
+}
+
+// Makes an arrow of a class and shoots it for an owner. The name is ours.
+inline uWeapon* unkShoot(u32 id, uCharaBase* owner, const MtVector3* pos, const MtVector3* dir, u32 arg) {
+    uWeapon* item = sItem::getInstance()->FUN_0055e994(id, 0, 0, 0);
+    if (item) {
+        item->unkCount()->mValue = 0;
+        item->putMove(false);
+        item->putDraw(false);
+        item->mLightGroup = ITEM_LIGHT_GROUP;
+        item->unkE34 |= 0x10;
+        item->FUN_0058e6c4(owner);
+        item->FUN_0058f55c(owner, 0, pos, dir, arg);
+    }
+    return item;
+}
+
+// Deletes a unit, if there is one, and clears the pointer to it. The name is ours.
+template <class T> inline void unkDelete(T*& unit) {
+    if (unit) {
+        delete unit;
+        unit = 0;
+    }
+}
+
+#endif
+
+#ifdef NON_MATCHING
+// The original's frame is 8 bytes larger and it copies the player's number through r0 and r1.
+uWeapon* sItem::FUN_0055e89c(uCharaBase* owner, u32 id, bool move) {
+    uWeapon* item = sItem::getInstance()->FUN_0055eb64(id, owner, 13, 1, 0);
+    if (item) {
+        unkPutOut(item, false, move);
+        unkNumber(item);
+        unkTakeHost(item, owner);
+    }
+    return item;
+}
+#endif
+
+#ifdef NON_MATCHING
+// The original loads the instance earlier, copies the player's number through r0 and r1 and does not test the new
+// weapon twice.
+uWeapon* sItem::FUN_0055f574(uCharaBase* owner, u32 id, bool move, s32 level) {
+    uWeapon* item = unkE4.FUN_0055faf8(id, owner, owner, level);
+    if (!item) {
+        item = unkCreate(id, owner, level);
+    }
+    if (item) {
+        unkPutOut(item, false, move);
+        item->unkF98 = owner;
+    }
+    return item;
+}
+#endif
+
+#ifdef NON_MATCHING
+// As FUN_0055f574.
+uWeapon* sItem::FUN_005603ec(uCharaBase* owner) {
+    uWeapon* item = unkE4.FUN_0055faf8(ID_WP_GND_HAND_EM_GG, owner, owner, 13);
+    if (!item) {
+        item = unkCreate(ID_WP_GND_HAND_EM_GG, owner, 13);
+    }
+    if (item) {
+        unkPutOut(item, true, true);
+        item->unkF98 = owner;
+    }
+    return item;
+}
+#endif
+
+#ifdef NON_MATCHING
+// The original's frame is 8 bytes smaller and it copies the place in another order.
+uWeapon* sItem::FUN_005605a8(uCharaBase* owner, uWeapon* source, bool create) {
+    if (!owner || !source) {
+        return 0;
+    }
+    uWeapon* item;
+    if (create) {
+        item = FUN_0055eb64(ID_WP_MINE, 0, -1, 1, 0);
+        unkNumber(item);
+        unkTakeHost(item, owner);
+    } else {
+        item = unkE4.FUN_0055faf8(ID_WP_MINE, owner, 0, -1);
+    }
+    if (!item) {
+        return 0;
+    }
+    item->mLightGroup = MINE_LIGHT_GROUP;
+    item->mPos = MtVector3(source->unkB0.v[3].x, source->unkB0.v[3].y, source->unkB0.v[3].z);
+    item->FUN_00639878(source->getAngle());
+    item->unkD58 = 4;
+    item->unkCount()->mValue = 1;
+    MtVector3 angle = item->getAngle();
+    item->FUN_0058d2d8(owner, source, &item->mPos, &angle);
+    item->putMove(true);
+    item->putDraw(true);
+    return item;
+}
+#endif
+
+#ifdef NON_MATCHING
+// The original keeps the kind and the owner in each other's register and copies the player's number through r0 and r1.
+uWeapon* sItem::UnkE4::FUN_0055faf8(u32 id, uCharaBase* owner, uCoord* parent, s32 joint) {
+    uWeapon* item = 0;
+    if (!unk04 || !owner) {
+        return item;
+    }
+    u32 side = unkSide(owner);
+    uWeapon** weapons;
+    s32 num;
+    switch (id) {
+        case ID_WP_MINE:
+            weapons = unk08[side];
+            num = 10;
+            break;
+        case ID_WP_GND_HAND:
+            weapons = unk58[side];
+            num = 5;
+            break;
+        case ID_WP_GND_FLASH:
+            weapons = unk80[side];
+            num = 5;
+            break;
+        case ID_WP_GND_HAND_EM:
+            weapons = unkA8[side];
+            num = 5;
+            break;
+        case ID_WP_GND_HAND_EM_GG:
+            weapons = unkD0[side];
+            num = 5;
+            break;
+        case ID_WP_GND_FLASH_EM:
+            weapons = unkF8[side];
+            num = 5;
+            break;
+        default:
+            return item;
+    }
+    if (weapons) {
+        for (s32 i = 0; i < num; i++) {
+            u32 line = weapons[i]->getMoveLine();
+            if (line == NO_MOVE_LINE) {
+                item = weapons[i];
+                unkTakeHost(item, owner);
+                if (item->FUN_006fc83c() == ID_WP_MINE) {
+                    item->vfAC(2);
+                }
+                if (!unkIsUnkE34(item)) {
+                    sUnit::mpInstance->FUN_004ea2a0(item);
+                }
+                item->vf40(parent, joint);
+                item->unkCount()->mValue = 1;
+                item->mScale = DAT_008edac0;
+                if (id == ID_WP_MINE) {
+                    item->unkD58 = 4;
+                    item->FUN_005615dc();
+                    item->mDrawMode &= ~8;
+                }
+                sUnit::mpInstance->FUN_0060abd4(12, item, 0);
+                break;
+            }
+        }
+    }
+    return item;
+}
+#endif
+
+s32 sItem::UnkE4::FUN_0055fa24(uCharaBase* owner) {
+    if (!unk04 || !owner) {
+        return 0;
+    }
+    u32 side = unkSide(owner);
     s32 num = 0;
     for (s32 i = 0; i < 10; i++) {
-        if (unk08[side][i]->getMoveLine() == 127) {
+        if (unk08[side][i]->getMoveLine() == NO_MOVE_LINE) {
             num++;
         }
     }
     return num;
 }
+
+void sItem::UnkE4::FUN_0055f8d8() {
+    if (!unk04) {
+        return;
+    }
+    for (s32 i = 0; i < 2; i++) {
+        for (s32 j = 0; j < 10; j++) {
+            unkKill(unk08[i][j]);
+        }
+        for (s32 j = 0; j < 5; j++) {
+            unkKill(unk58[i][j]);
+            unkKill(unk80[i][j]);
+            unkKill(unkA8[i][j]);
+            unkKill(unkD0[i][j]);
+            unkKill(unkF8[i][j]);
+        }
+    }
+}
+
+// The deletions are written out: through unkDelete the bytes differ.
+void sItem::UnkE4::FUN_005601d0() {
+    if (!unk04) {
+        return;
+    }
+    for (s32 i = 0; i < 2; i++) {
+        for (s32 j = 0; j < 10; j++) {
+            unkRemove(unk08[i][j]);
+            if (unk08[i][j]) {
+                delete unk08[i][j];
+                unk08[i][j] = 0;
+            }
+        }
+        for (s32 j = 0; j < 5; j++) {
+            unkRemove(unk58[i][j]);
+            if (unk58[i][j]) {
+                delete unk58[i][j];
+                unk58[i][j] = 0;
+            }
+            unkRemove(unk80[i][j]);
+            if (unk80[i][j]) {
+                delete unk80[i][j];
+                unk80[i][j] = 0;
+            }
+            unkRemove(unkA8[i][j]);
+            if (unkA8[i][j]) {
+                delete unkA8[i][j];
+                unkA8[i][j] = 0;
+            }
+            unkRemove(unkD0[i][j]);
+            if (unkD0[i][j]) {
+                delete unkD0[i][j];
+                unkD0[i][j] = 0;
+            }
+            unkRemove(unkF8[i][j]);
+            if (unkF8[i][j]) {
+                delete unkF8[i][j];
+                unkF8[i][j] = 0;
+            }
+        }
+    }
+    unk04 = false;
+}
+
+#ifdef NON_MATCHING
+// The original copies the weapon into r0 before the first call.
+void sItem::UnkE4::FUN_00560108(uWeapon* weapon) {
+    if (!weapon) {
+        return;
+    }
+    weapon->vf40(0, -1);
+    weapon->mPos = DAT_008edab0;
+    weapon->FUN_00639878(DAT_008edab0);
+    weapon->putMove(false);
+    weapon->putDraw(false);
+    rItemParam::ItemParam* param = sItem::getInstance()->FUN_0055e408(weapon->FUN_006fc83c());
+    if (param) {
+        weapon->unkD54 = param;
+        weapon->unkE30 = getAmmoFlags(param);
+    }
+    unkNumber(weapon);
+}
+#endif
+
+#ifdef NON_MATCHING
+// The original keeps the zero in a register of its own.
+uWeapon* sItem::FUN_00560708(uCharaBase* owner, const MtVector3* pos, const MtVector3* dir, u32 arg) {
+    return unkShoot(ID_WP_ARROW, owner, pos, dir, arg);
+}
+#endif
+
+#ifdef NON_MATCHING
+// As FUN_00560708.
+uWeapon* sItem::FUN_005609fc(uCharaBase* owner, const MtVector3* pos, const MtVector3* dir, u32 arg) {
+    return unkShoot(ID_WP_ARROW2, owner, pos, dir, arg);
+}
+#endif
+
+#ifdef NON_MATCHING
+// The original takes this and the result in other registers and returns from two places.
+uWeapon* sItem::FUN_005607b0(uCharaBase* owner, uWeapon* weapon, const MtVector3* pos, const MtVector3* dir) {
+    uWeapon* item = 0;
+    if (weapon) {
+        u32 id;
+        switch (weapon->FUN_006fc83c()) {
+            case ID_WP_GND_LAUNCHER_EXP:
+            case ID_WP_GND_LAUNCHER_2WAY:
+                id = ID_WP_GND_LAUNCHER_EXP_SHELL;
+                break;
+            case ID_WP_GND_LAUNCHER_FLH:
+                id = ID_WP_GND_LAUNCHER_FLH_SHELL;
+                break;
+            case ID_WP_GND_LAUNCHER_ELE:
+                id = ID_WP_GND_LAUNCHER_ELE_SHELL;
+                break;
+            case ID_WP_RKT_LAUNCHER:
+                id = ID_WP_RKT_LAUNCHER_SHELL;
+                break;
+            default:
+                return item;
+        }
+        item = FUN_0055e994(id, 0, 0, 0);
+        if (!item) {
+            return item;
+        }
+        item->unkE34 |= 0x10;
+        item->FUN_0058e6c4(owner);
+        item->FUN_0058d2d8(owner, weapon, pos, dir);
+    }
+    return item;
+}
+#endif
+
+#ifdef NON_MATCHING
+// The original deletes unk204 through r1 and without conditional instructions, and does not move a pointer to the
+// slot it clears.
+void sItem::FUN_005608a4() {
+    for (u32 i = 0; i < 30; i++) {
+        if (unk40[i]) {
+            sUnit::mpInstance->FUN_0060a340(unk40[i]);
+            unkDelete(unk40[i]);
+        }
+    }
+    for (u32 i = 0; i < 10; i++) {
+        if (unkB8[i]) {
+            sUnit::mpInstance->FUN_0060a340(unkB8[i]);
+            unkDelete(unkB8[i]);
+        }
+    }
+    unkE4.FUN_005601d0();
+    releaseResource(unk3C);
+    if (unk204) {
+        unk204->FUN_0025ebe8();
+        Unk0025ebe8* object = unk204;
+        unk204 = 0;
+        if (object) {
+            delete object;
+        }
+    }
+    unk208.deleteAll();
+}
+#endif
+
+#ifdef NON_MATCHING
+// The original has two branches to the next word after the call and sets the result earlier.
+uWeapon* sItem::FUN_00560aa4(uCharaBase* owner, uWeapon* weapon, const MtVector3* pos, const MtVector3* dir) {
+    if (!weapon) {
+        return 0;
+    }
+    uWeapon* item;
+    for (u32 i = 0; i < 30; i++) {
+        item = vf2C(i);
+        if (item && item->unkCount()->mValue == 0) {
+            item->FUN_0058d2d8(owner, weapon, pos, dir);
+            break;
+        }
+    }
+    return item;
+}
+#endif
 
 uWeapon* sItem::vf2C(u32 no) {
     return unk40[no];

@@ -2145,7 +2145,9 @@ address,name,unit
 0055cca4,_ZN5mercs5cItemC1Ev,src/game/cItem
 0055ccc0,_ZN5mercs5cItemD0Ev,src/game/cItem
 0055e580,_ZN5mercs5sItem4vf10EP14MtPropertyList,src/game/sItem
+0055f8d8,_ZN5mercs5sItem5UnkE412FUN_0055f8d8Ev,src/game/sItem
 0055fa24,_ZN5mercs5sItem5UnkE412FUN_0055fa24EPNS_10uCharaBaseE,src/game/sItem
+005601d0,_ZN5mercs5sItem5UnkE412FUN_005601d0Ev,src/game/sItem
 00560b28,_ZN5mercs5sItem4vf2CEj,src/game/sItem
 00560b34,_ZN5mercs5sItem4vf28EjPNS_7uWeaponE,src/game/sItem
 00562d80,_ZN5mercs12ClimbWallLow5MyDTID1Ev,src/game/PlayerActionState
