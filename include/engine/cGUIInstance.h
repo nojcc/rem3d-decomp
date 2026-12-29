@@ -7,7 +7,7 @@
 #include "engine/cGUIObject.h"
 
 class Unk006f0944;
-class Unk006f0334;
+class rGUI;
 class Draw;
 
 // Probably an object a GUI shows: it has a parent, a list of children and a matrix.
@@ -76,7 +76,7 @@ class cGUIInstance : public MtObject {
     u32 unk04;
     MtMatrix mMatrix;
     Unk006f0944* unk48; // probably the GUI this belongs to
-    Unk006f0334* unk4C;
+    rGUI* unk4C;        // only ever set from uGUI::mpResource
     u32 mId;
     s32 unk54;
     u32 mFlag;

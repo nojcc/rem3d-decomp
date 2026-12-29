@@ -46,17 +46,6 @@ class Unk002f6840 {
     char unk18[0x54];
 };
 
-// What the instance's unk4C points at.
-class Unk006f0334 {
-  public:
-    struct Font {
-        u32 unk00;
-        rGUIFont* mpFont;
-    };
-
-    Font* FUN_006f0334(u32 no);
-};
-
 // Probably a GUI instance that shows a text.
 class cGUIInstMessage : public cGUIInstNull {
     MT_CLASS(cGUIInstMessage)

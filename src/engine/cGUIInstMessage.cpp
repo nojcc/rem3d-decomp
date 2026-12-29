@@ -1,6 +1,7 @@
 #include "engine/MtPropertyList.h"
 #include "engine/cGUIInstText.h"
 #include "engine/cGUIFontFilter.h"
+#include "engine/rGUI.h"
 #include "engine/Draw.h"
 
 cGUIInstMessage::MyDTI cGUIInstMessage::DTI("cGUIInstMessage", dtiOf<cGUIInstNull>(), sizeof(cGUIInstMessage));
@@ -156,7 +157,7 @@ rGUIFont* cGUIInstMessage::FUN_0024d254(u32 no) {
     if (!unk4C) {
         return sGUI::mpInstance->FUN_00472344(no);
     }
-    Unk006f0334::Font* font = unk4C->FUN_006f0334(no);
+    rGUI::Font* font = unk4C->FUN_006f0334(no);
     return font ? font->mpFont : 0;
 }
 
