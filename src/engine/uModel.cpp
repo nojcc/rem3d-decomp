@@ -4,6 +4,8 @@
 
 #include <string.h>
 
+extern u8 DAT_0083e2d4[];
+
 MT_NEW_INSTANCE(uModel::Joint)
 
 uModel::Joint::Joint() {
@@ -180,6 +182,8 @@ bool uModel::Motion::FUN_00719ea0() const {
 }
 
 MT_NEW_INSTANCE(uModel::Motion)
+
+MT_NEW_INSTANCE(uModel)
 
 void uModel::FUN_0063b1fc(u32 num) {
     if (mBlendNum == num) {
@@ -407,6 +411,35 @@ const char* uModel::getName() {
 
 bool uModel::vf64(u32 no, u32 attr, f32 interp, f32 frame, f32 speed) {
     return vf68(0, no, attr, interp, frame, speed);
+}
+
+uModel::uModel() {
+    mDrawMode = 0x827;
+    mModelStatus = 0;
+    unk258 = 0;
+    unk25C = 0;
+    unkC04 = 0;
+    unk260 = DAT_0083e2d4;
+    memset(mpMotionList, 0, sizeof(mpMotionList));
+    mBlendNum = 4;
+    mpModel = 0;
+    mUpdateNormal = false;
+    unkBF8 = 0;
+    mMotionBlurLimite = 100.0f;
+    mMotionBlurDist = 2000.0f;
+    mShowJointNo = true;
+    unkC08 = 0;
+    mParentJoint = false;
+    unk264 = 0;
+    unkC89 = false;
+    mNullTransScale = DAT_008edac0;
+    mDeltaPos = DAT_008edab0;
+    mDeltaQuat = DAT_008edca0;
+    unkC0C = this;
+    unkC84 = 4;
+    mMotionCalcFlag = 0;
+    memset(mMorphWeight, 0, sizeof(mMorphWeight));
+    unkC40 = 0;
 }
 
 // NON_MATCHING: the original calls Joint's operator delete[], which is inlined here, and keeps the address of each

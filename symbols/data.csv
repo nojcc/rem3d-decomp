@@ -188,6 +188,7 @@ vaddr,name,unit
 0083dfa4,.constdata,src/engine/uShadow
 0083e1bc,.constdata,src/engine/uActorModel
 0083e214,.constdata,src/engine/uModel
+0083e2d4,DAT_0083e2d4,
 0083e3d4,.constdata,src/engine/uModelMotion
 0083e4a4,.constdata,src/engine/uMotionCamera
 0083ef84,.constdata,src/engine/nHIDCameraParam
@@ -383,6 +384,7 @@ vaddr,name,unit
 0085e510,_ZTV6sMouse,
 0085e570,_ZTV6sScene,
 0085e6b8,_ZTV6uCoord,
+0085e768,_ZTV6uModel,
 0085e7e0,_ZTV6uMovie,
 0085e870,_ZTV7MtArray,
 0085e8c8,_ZTV7cAITask,

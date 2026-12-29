@@ -3854,6 +3854,7 @@ vaddr,name,mangled
 0066dcc0,Unk0066de50::FUN_0066dcc0,_ZN11Unk0066de5012FUN_0066dcc0Ej
 0066dd6c,Unk0066de50::FUN_0066dd6c,_ZN11Unk0066de5012FUN_0066dd6cEv
 0066de50,Unk0066de50::Unk0066de50,_ZN11Unk0066de50C1Ev
+0066def8,Unk0066def8::Unk0066def8,_ZN11Unk0066def8C1Ev
 0066e958,MtString::FUN_0066e958,_ZN8MtString12FUN_0066e958EPKc
 0066ed48,MtThread::~MtThread,_ZN8MtThreadD1Ev
 0066ee38,Unk0066ee18::~Unk0066ee18,_ZN11Unk0066ee18D1Ev
@@ -5486,6 +5487,7 @@ vaddr,name,mangled
 00719e30,uModel::Joint::getDTI,_ZNK6uModel5Joint6getDTIEv
 00719e3c,uModel::Joint::getAttr,_ZNK6uModel5Joint7getAttrEv
 00719e48,uModel::Joint::getType,_ZNK6uModel5Joint7getTypeEv
+00719e58,uModel::MyDTI::newInstance,_ZNK6uModel5MyDTI11newInstanceEv
 00719e98,uModel::Motion::getMotionNo,_ZNK6uModel6Motion11getMotionNoEv
 00719ea0,uModel::Motion::FUN_00719ea0,_ZNK6uModel6Motion12FUN_00719ea0Ev
 00719eb0,uModel::Motion::FUN_00719eb0,_ZNK6uModel6Motion12FUN_00719eb0Ev

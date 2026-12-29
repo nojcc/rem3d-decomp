@@ -6,6 +6,7 @@
 #include "engine/MtPropertyList.h"
 #include "engine/MtMatrix.h"
 #include "engine/MtQuaternion.h"
+#include "engine/Unk0066def8.h"
 #include "engine/uBaseModel.h"
 
 class cDraw;
@@ -247,11 +248,11 @@ class uModel : public uBaseModel {
         return &unk25C[index];
     }
 
-    MtVector4 unk238[2]; // probably; only its empty constructor is called
-    u32 unk258;          // how many joints there are
-    Joint* unk25C;       // the joints
-    u8* unk260;          // the index in unk25C of each joint number, 255 for none
-    u8* unk264;          // the joints' indices in the order in which they are worked out
+    Unk0066def8 unk238[2];
+    u32 unk258;    // how many joints there are
+    Joint* unk25C; // the joints
+    u8* unk260;    // the index in unk25C of each joint number, 255 for none
+    u8* unk264;    // the joints' indices in the order in which they are worked out
     u32 mModelStatus;
     u32 mBlendNum; // how many of mMotion are played
     u32 mMotionCalcFlag;

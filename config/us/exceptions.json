@@ -1,5 +1,6 @@
 {
   "layouts": [
+    {"file": "include/engine/Unk0066def8.h", "symbol": "Unk0066def8", "kind": "layout", "reason": "The executable constructs these with an empty constructor of their own at 0x66def8, so they are not the vector types, whose constructors are inline."},
     {"file": "include/engine/uGUI.h", "symbol": "Unk00475634", "kind": "layout", "reason": "Two GUI steps, called and returned to; uGameModel's two-pointer types are a resource's class and path and the ends of a list of them."},
     {"file": "include/game/uGameModel.h", "symbol": "mercs::Unk004e8b24Entry", "kind": "layout", "reason": "A class and a path, as slot 0x70 of a game model lists them; no other two-pointer type holds these."},
     {"file": "include/game/uGameModel.h", "symbol": "mercs::Unk004e8b24List", "kind": "layout", "reason": "The two ends of the array that slot 0x70 of a game model returns."},
