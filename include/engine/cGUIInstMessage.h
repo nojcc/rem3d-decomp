@@ -1,6 +1,7 @@
 #ifndef ENGINE_C_GUI_INST_MESSAGE_H
 #define ENGINE_C_GUI_INST_MESSAGE_H
 
+#include "engine/MtFloat2.h"
 #include "engine/MtRect.h"
 #include "engine/cGUIInstNull.h"
 
@@ -68,13 +69,6 @@ class Unk006f0334 {
     Font* FUN_006f0334(u32 no);
 };
 
-struct cGUIMessagePoint {
-    f32 x, y;
-
-    cGUIMessagePoint(f32 x, f32 y) : x(x), y(y) {
-    }
-};
-
 // Probably a GUI instance that shows a text.
 class cGUIInstMessage : public cGUIInstNull {
     MT_CLASS(cGUIInstMessage)
@@ -127,8 +121,8 @@ class cGUIInstMessage : public cGUIInstNull {
     void FUN_0024c554(u32 value);
     MtSize FUN_006c6dec() const;
     void FUN_0024b43c(const MtSize& size);
-    cGUIMessagePoint FUN_006c6ef0() const;
-    void FUN_0024d288(const cGUIMessagePoint& point);
+    MtFloat2 FUN_006c6ef0() const;
+    void FUN_0024d288(const MtFloat2& point);
 
     rGUIFont* FUN_0024d254(u32 no); // the font of a number
 
@@ -153,7 +147,7 @@ class cGUIInstMessage : public cGUIInstNull {
     u32 mFontFilter; // the filter in the low bits, and the flag below
     MtColor mColor;
     MtSize mFontSize;
-    cGUIMessagePoint unkF0;
+    MtFloat2 unkF0;
 };
 
 #endif

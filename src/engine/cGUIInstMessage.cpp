@@ -277,7 +277,7 @@ void cGUIInstMessage::FUN_0024c5a4(bool value) {
     }
 }
 
-void cGUIInstMessage::FUN_0024d288(const cGUIMessagePoint& point) {
+void cGUIInstMessage::FUN_0024d288(const MtFloat2& point) {
     unkF0 = point;
 }
 
@@ -344,7 +344,7 @@ u32 cGUIInstMessage::FUN_006c6e94() const {
     return mSamplerState;
 }
 
-cGUIMessagePoint cGUIInstMessage::FUN_006c6ef0() const {
+MtFloat2 cGUIInstMessage::FUN_006c6ef0() const {
     return unkF0;
 }
 
