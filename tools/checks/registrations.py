@@ -52,6 +52,10 @@ OTHER_BASES = {
         "mercs::cMerceState",
         "the vtables of its subclasses use the four empty functions cMerceState's other subclasses share",
     ),
+    "mercs::rScopeCamera": (
+        "mercs::rCameraBase",
+        "its factory and destructor call rCameraBase's constructor and destructor",
+    ),
 }
 
 # The template between a system with one instance and its registered parent.

@@ -108,6 +108,7 @@ vaddr,name,unit
 00812ba8,.constdata,src/game/cCameraControlInfo
 00812c3c,.constdata,src/game/cFreeCamera
 00812d4c,.constdata,src/game/rCameraBase
+00812de4,.constdata,src/game/rScopeCamera
 008133ac,.constdata,src/game/uCnsGlobalOffset
 008133cc,.constdata,src/game/uCnsGlobalRotX
 0081341c,.constdata,src/game/uCnsScale
@@ -791,6 +792,10 @@ vaddr,name,unit
 00896e44,_ZTVN5mercs11rCameraBase7cInterp5MyDTIE,
 00896e58,_ZTVN5mercs11rCameraBase7cInterpE,
 00896e80,_ZTVN5mercs11rCameraBaseE,
+00896f98,_ZTVN5mercs12rScopeCamera5MyDTIE,
+00896fac,_ZTVN5mercs12rScopeCamera8cElement5MyDTIE,
+00896fc0,_ZTVN5mercs12rScopeCamera8cElementE,
+00896fe8,_ZTVN5mercs12rScopeCameraE,
 008970b4,_ZTVN5mercs13uCameraManage5MyDTIE,
 008971f8,_ZTVN5mercs18cCameraControlInfo5MyDTIE,
 0089720c,_ZTVN5mercs18cCameraControlInfoE,
@@ -1050,6 +1055,8 @@ vaddr,name,unit
 008d7348,_ZN5mercs11rCameraBase3DTIE,
 008d736c,_ZN5mercs11rCameraBase7cInterp3DTIE,
 008d7390,_ZN5mercs11rCameraBase13cPartsSetting3DTIE,
+008d73fc,_ZN5mercs12rScopeCamera3DTIE,
+008d7420,_ZN5mercs12rScopeCamera8cElement3DTIE,
 008d74b0,_ZN5mercs10rTPSCamera8cElement3DTIE,
 008d74d4,_ZN5mercs13uCameraManage3DTIE,
 008d75ac,_ZN5mercs15cCharaStateBase3DTIE,

@@ -2855,6 +2855,14 @@ vaddr,name,mangled
 005b972c,mercs::rCameraBase::rCameraBase,_ZN5mercs11rCameraBaseC2Ev
 005b9764,mercs::rCameraBase::~rCameraBase,_ZN5mercs11rCameraBaseD0Ev
 005b9790,mercs::rCameraBase::~rCameraBase,_ZN5mercs11rCameraBaseD2Ev
+005bb19c,mercs::rScopeCamera::vf44,_ZN5mercs12rScopeCamera4vf44EP14MtPropertyList
+005bb2d0,mercs::rScopeCamera::vf2C,_ZN5mercs12rScopeCamera4vf2CER8MtStream
+005bb4d4,mercs::rScopeCamera::MyDTI::~MyDTI,_ZN5mercs12rScopeCamera5MyDTID1Ev
+005bb4d8,mercs::rScopeCamera::cElement::vf10,_ZN5mercs12rScopeCamera8cElement4vf10EP14MtPropertyList
+005bb890,mercs::rScopeCamera::cElement::vf18,_ZN5mercs12rScopeCamera8cElement4vf18ER11Unk001de250
+005bb948,mercs::rScopeCamera::cElement::MyDTI::~MyDTI,_ZN5mercs12rScopeCamera8cElement5MyDTID1Ev
+005bb94c,mercs::rScopeCamera::cElement::~cElement,_ZN5mercs12rScopeCamera8cElementD0Ev
+005bb978,mercs::rScopeCamera::~rScopeCamera,_ZN5mercs12rScopeCameraD0Ev
 005bd1e8,mercs::uCameraManage::FUN_005bd1e8,_ZN5mercs13uCameraManage12FUN_005bd1e8Ej
 005bdbb0,mercs::uCameraManage::FUN_005bdbb0,_ZN5mercs13uCameraManage12FUN_005bdbb0Ev
 005bddc4,mercs::uCameraManage::vf48,_ZN5mercs13uCameraManage4vf48Ev
@@ -4826,6 +4834,11 @@ vaddr,name,mangled
 007121f8,mercs::rCameraBase::getDTI,_ZNK5mercs11rCameraBase6getDTIEv
 00712204,mercs::rCameraBase::cInterp::MyDTI::newInstance,_ZNK5mercs11rCameraBase7cInterp5MyDTI11newInstanceEv
 00712290,mercs::rCameraBase::cInterp::getDTI,_ZNK5mercs11rCameraBase7cInterp6getDTIEv
+00712398,mercs::rScopeCamera::MyDTI::newInstance,_ZNK5mercs12rScopeCamera5MyDTI11newInstanceEv
+007123e8,mercs::rScopeCamera::getDTI,_ZNK5mercs12rScopeCamera6getDTIEv
+007123f4,mercs::rScopeCamera::getExt,_ZNK5mercs12rScopeCamera6getExtEv
+00712400,mercs::rScopeCamera::cElement::MyDTI::newInstance,_ZNK5mercs12rScopeCamera8cElement5MyDTI11newInstanceEv
+007124ac,mercs::rScopeCamera::cElement::getDTI,_ZNK5mercs12rScopeCamera8cElement6getDTIEv
 00712754,mercs::cCameraControlInfo::MyDTI::newInstance,_ZNK5mercs18cCameraControlInfo5MyDTI11newInstanceEv
 007127cc,mercs::cCameraControlInfo::getDTI,_ZNK5mercs18cCameraControlInfo6getDTIEv
 00712c04,mercs::rEffectParamList::EffectParam::FUN_00712c04,_ZNK5mercs16rEffectParamList11EffectParam12FUN_00712c04Ev
@@ -5316,6 +5329,7 @@ vaddr,name,mangled
 0074c518,__sti___15_nDrawBuffer_cpp,__sti___15_nDrawBuffer_cpp
 0074c8f4,__sti___15_rCameraBase_cpp,__sti___15_rCameraBase_cpp
 00757ed0,__sti___16_nDrawTexture_cpp,__sti___16_nDrawTexture_cpp
+00758790,__sti___16_rScopeCamera_cpp,__sti___16_rScopeCamera_cpp
 0075e5e0,__sti___17_nDrawResource_cpp,__sti___17_nDrawResource_cpp
 00790880,_tr_align,
 00790b60,_tr_flush_block,
