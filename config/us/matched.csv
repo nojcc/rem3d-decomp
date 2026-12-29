@@ -3780,6 +3780,7 @@ address,name,unit
 006bdda8,_ZNK11rConstraint6getDTIEv,src/engine/rConstraint
 006bddb4,_ZNK11rConvexHull5MyDTI11newInstanceEv,src/engine/rConvexHull
 006bdea4,_ZNK11rConvexHull6getDTIEv,src/engine/rConvexHull
+006bdeb0,_ZNK11rConvexHull4vf1CEv,src/engine/rConvexHull
 006be324,_ZNK11uActorModel10Constraint5MyDTI11newInstanceEv,src/engine/uActorModel
 006be374,_ZNK11uActorModel10Constraint6getDTIEv,src/engine/uActorModel
 006be380,_ZNK11uActorModel5MyDTI11newInstanceEv,src/engine/uActorModel

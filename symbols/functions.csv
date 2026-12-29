@@ -4796,6 +4796,7 @@ vaddr,name,mangled
 006bdda8,rConstraint::getDTI,_ZNK11rConstraint6getDTIEv
 006bddb4,rConvexHull::MyDTI::newInstance,_ZNK11rConvexHull5MyDTI11newInstanceEv
 006bdea4,rConvexHull::getDTI,_ZNK11rConvexHull6getDTIEv
+006bdeb0,rConvexHull::vf1C,_ZNK11rConvexHull4vf1CEv
 006be324,uActorModel::Constraint::MyDTI::newInstance,_ZNK11uActorModel10Constraint5MyDTI11newInstanceEv
 006be374,uActorModel::Constraint::getDTI,_ZNK11uActorModel10Constraint6getDTIEv
 006be380,uActorModel::MyDTI::newInstance,_ZNK11uActorModel5MyDTI11newInstanceEv
