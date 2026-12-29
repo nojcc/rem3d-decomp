@@ -7,6 +7,8 @@
 #include "engine/cSystem.h"
 #include "engine/cUnit.h"
 
+class cResource;
+
 namespace nDraw {
 class Texture;
 }
@@ -111,9 +113,9 @@ class sScene : public cSystem {
     u32 unk52C;
     u32 unk530;
     nDraw::Texture* unk534[10];
-    void* unk55C;
-    void* unk560;
-    void* unk564;
+    cResource* unk55C;
+    cResource* unk560;
+    cResource* unk564;
     nDraw::Texture* unk568[4];
     MtVector4 mTestParam;
     MtVector3 mTestPosition;
@@ -127,7 +129,7 @@ class sScene : public cSystem {
     u32 unk5C0;
     u32 unk5C4;
     u32 unk5C8;
-    void* mpTestTexture;
+    cResource* mpTestTexture;
     u32 unk5D0;
     bool unk5D4;
 };

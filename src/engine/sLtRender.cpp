@@ -1,9 +1,7 @@
 #include "engine/MtPerformanceCounter.h"
 #include "engine/MtPropertyList.h"
+#include "engine/nDrawResource.h"
 #include "engine/sLtRender.h"
-
-// Probably adds a reference to an object of the graphics library.
-void FUN_006023ec(void* object);
 
 void sLtRender::setRenderFps(f32 fps) {
 }
@@ -251,10 +249,10 @@ void sLtRender::vf10(MtPropertyList* list) {
 
 #ifdef NON_MATCHING
 // 0069bc08. The original calls the unlock and returns; here it is a tail call.
-void sLtRender::FUN_0069bc08(void* object) {
+void sLtRender::FUN_0069bc08(nDraw::Resource* object) {
     FUN_0064eee4();
     mpObjects6ce8[mObjectNum6cec] = object;
-    FUN_006023ec(object);
+    object->FUN_006023ec();
     mObjectNum6cec++;
     FUN_0064ef7c();
 }

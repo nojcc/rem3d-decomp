@@ -82,7 +82,7 @@ sScene::~sScene() {
         DTI.getAllocator()->memFree(unk120[i]);
     }
     if (unk564) {
-        static_cast<cResource*>(unk564)->FUN_00697960();
+        unk564->FUN_00697960();
         unk564 = 0;
     }
     if (unk118[0]) {
@@ -106,15 +106,15 @@ sScene::~sScene() {
         }
     }
     if (unk55C) {
-        static_cast<cResource*>(unk55C)->FUN_00697960();
+        unk55C->FUN_00697960();
         unk55C = 0;
     }
     if (unk560) {
-        static_cast<cResource*>(unk560)->FUN_00697960();
+        unk560->FUN_00697960();
         unk560 = 0;
     }
     if (mpTestTexture) {
-        static_cast<cResource*>(mpTestTexture)->FUN_00697960();
+        mpTestTexture->FUN_00697960();
         mpTestTexture = 0;
     }
     mpInstance = 0;

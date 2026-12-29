@@ -5,6 +5,10 @@
 #include "engine/MtSingleton.h"
 #include "engine/cSystem.h"
 
+namespace nDraw {
+class Resource;
+}
+
 // The renderer's system. The members' names are the engine's where it declares them as properties.
 class sLtRender : public cSystem {
     MT_CLASS(sLtRender)
@@ -42,7 +46,7 @@ class sLtRender : public cSystem {
     virtual void vf2C();
 
     void setRenderFps(f32 fps);
-    void FUN_0069bc08(void* object); // probably keeps an object until the frame has been drawn
+    void FUN_0069bc08(nDraw::Resource* object); // probably keeps an object until the frame has been drawn
     bool FUN_0069bc48();
     void setRenderSkip(bool enable);
     void setULCDEnable(bool enable);
@@ -162,7 +166,7 @@ class sLtRender : public cSystem {
     u32 unk6cdc;
     u32 unk6ce0;
     char unk6ce4[0x4];
-    void** mpObjects6ce8;
+    nDraw::Resource** mpObjects6ce8;
     u32 mObjectNum6cec;
     char unk6cf0[0x18];
     u32 unk6d08;
