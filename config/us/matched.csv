@@ -2810,6 +2810,18 @@ address,name,unit
 00692c24,_ZN11Unk00692c004vf38EbPKN11MtNetObject5FatalE,src/engine/Unk00692c00
 00692c30,_ZN11Unk00692c004vf1CEPKN11MtNetObject5FatalE,src/engine/Unk00692c00
 00693464,_ZN11Unk00692c004vf3CEbPKN11MtNetObject5FatalE,src/engine/Unk00692c00
+006937d4,_ZN8uSoundSe4vf50EP9cResourcejP8MtObjectf,src/engine/uSoundSe
+0069381c,_ZN8uSoundSe4vf4CEP9cResourcejP8MtObjectf,src/engine/uSoundSe
+00693858,_ZN8uSoundSe4vf10EP14MtPropertyList,src/engine/uSoundSe
+00693de4,_ZN8uSoundSe4vf48Ev,src/engine/uSoundSe
+00693dec,_ZN8uSoundSe4vf20Ev,src/engine/uSoundSe
+00693f38,_ZN8uSoundSe5MyDTID1Ev,src/engine/uSoundSe
+00693f3c,_ZN8uSoundSe4vf54EP9cResourcejP8MtObject,src/engine/uSoundSe
+00693f6c,_ZN8uSoundSe12FUN_00693f6cEv,src/engine/uSoundSe
+00694068,_ZN8uSoundSe4vf58EP9cResourcejP8MtObject,src/engine/uSoundSe
+006940ac,_ZN8uSoundSe4vf60EP9cResourcejP8MtObjectP6uModeli,src/engine/uSoundSe
+00694100,_ZN8uSoundSe4vf5CEP9cResourcejP8MtObjectRK9MtVector3,src/engine/uSoundSe
+00694150,_ZN8uSoundSeD0Ev,src/engine/uSoundSe
 00694f34,_ZN9MtGeomOBB4vf10EP14MtPropertyList,src/engine/MtGeomOBB
 00695230,_ZN9MtGeomOBB4vf30ERK10MtGeometry,src/engine/MtGeomOBB
 006952e0,_ZN9MtGeomOBB4vf18ER11Unk002223f4,src/engine/MtGeomOBB
@@ -4203,6 +4215,8 @@ address,name,unit
 0071d864,_ZNK8sLtSound6Reverb5MyDTI11newInstanceEv,src/engine/sLtSound
 0071d8d0,_ZNK8sLtSound6Reverb6getDTIEv,src/engine/sLtSound
 0071d8dc,_ZNK8sLtSound6Reverb8isEnableEv,src/engine/sLtSound
+0071da6c,_ZNK8uSoundSe5MyDTI11newInstanceEv,src/engine/uSoundSe
+0071db2c,_ZNK8uSoundSe6getDTIEv,src/engine/uSoundSe
 0071db4c,_ZNK9MtGeomOBB4vf88ERK10MtTriangleP8MtRayHit,src/engine/MtGeomOBB
 0071db64,_ZNK9MtGeomOBB4vf78ERK6MtAABBP8MtRayHit,src/engine/MtGeomOBB
 0071db7c,_ZNK9MtGeomOBB4vf70ERK8MtSphereP8MtRayHit,src/engine/MtGeomOBB
@@ -4309,6 +4323,7 @@ address,name,unit
 0073ea40,__sti___12_cPrimObj_cpp,src/engine/cPrimObj
 00740174,__sti___12_sLtSound_cpp,src/engine/sLtSound
 00740434,__sti___15_uActorModel_cpp,src/engine/uActorModel
+0074073c,__sti___12_uSoundSe_cpp,src/engine/uSoundSe
 00742684,__sti___13_uCnsScale_cpp,src/game/uCnsScale
 00742a6c,__sti___13_uEffect2D_cpp,src/engine/uEffect2D
 00742cd8,__sti___13_uLtFilter_cpp,src/engine/uLtFilter

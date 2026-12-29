@@ -149,6 +149,7 @@ vaddr,name,unit
 0083862c,.constdata,src/engine/MtGeomSphere
 0083866c,.constdata,src/engine/MtGeomConvex
 008386e8,.constdata,src/engine/uMovie
+00838a38,.constdata,src/engine/uSoundSe
 00838b28,.constdata,src/engine/cAIFSM
 00838d7c,.constdata,src/engine/cAIUserProcessContainer
 00838dbc,.constdata,src/engine/cArea
@@ -380,6 +381,7 @@ vaddr,name,unit
 0085ee6c,_ZTV8cAIAStar,
 0085eeb0,_ZTV8cAIGraph,
 0085eed4,_ZTV8cPrimObj,
+0085f0d4,_ZTV8uSoundSe,
 0085f140,_ZTV9MtGeomOBB,
 0085f228,_ZTV9MtGeomRay,
 0085f334,_ZTV9cAIObject,
@@ -941,6 +943,7 @@ vaddr,name,unit
 0089c420,_ZTVN8sLtSound6Reverb5MyDTIE,
 0089c434,_ZTVN8sLtSound6ReverbE,
 0089c474,_ZTV11Unk00692c00,
+0089c518,_ZTVN8uSoundSe5MyDTIE,
 0089c590,_ZTVN9cResource5MyDTIE,
 0089c644,_ZTVN9sResource10RemoteInfoE,
 0089c88c,_ZTVN9uColorFog5MyDTIE,
@@ -1258,6 +1261,7 @@ vaddr,name,unit
 0090de38,_ZN6uMovie6Player3DTIE,
 0090de5c,_ZN6uMovie6Player11AsyncReader3DTIE,
 0090de80,_ZN6uMovie6Player7Decoder3DTIE,
+0090df7c,_ZN8uSoundSe3DTIE,
 0090dfc4,_ZN10cAIFSMData3DTIE,
 0090dfe8,_ZN10cAIFSMData7Cluster3DTIE,
 0090e00c,_ZN10cAIFSMData4Core3DTIE,

@@ -3728,8 +3728,10 @@ vaddr,name,mangled
 0067bfb0,nNetwork::Protocol::MyDTI::~MyDTI,_ZN8nNetwork8Protocol5MyDTID1Ev
 0067c610,nNetwork::QueueBase::FUN_0067c610,_ZN8nNetwork9QueueBase12FUN_0067c610Ej
 0067c614,nNetwork::QueueBase::operator delete,_ZN8nNetwork9QueueBasedlEPv
+0068617c,sLtSound::FUN_0068617c,_ZN8sLtSound12FUN_0068617cEP9cResourcejP8MtObjectij
 00686738,sLtSound::CategoryFilter::MyDTI::~MyDTI,_ZN8sLtSound14CategoryFilter5MyDTID1Ev
 00686778,sLtSound::CategoryFilter::~CategoryFilter,_ZN8sLtSound14CategoryFilterD0Ev
+006880a8,sLtSound::FUN_006880a8,_ZN8sLtSound12FUN_006880a8EP9cResourcejP8MtObjectjf
 006893a4,sLtSound::FUN_006893a4,_ZN8sLtSound12FUN_006893a4Efb
 0068d00c,sLtSound::FUN_0068d00c,_ZN8sLtSound12FUN_0068d00cEP8MtObjectMS0_FvvE
 0068da88,sLtSound::MyDTI::~MyDTI,_ZN8sLtSound5MyDTID1Ev
@@ -3748,7 +3750,11 @@ vaddr,name,mangled
 0068f530,sLtSound::Reverb::Reverb,_ZN8sLtSound6ReverbC1Ev
 0068f56c,sLtSound::Reverb::~Reverb,_ZN8sLtSound6ReverbD0Ev
 0068f5a8,sLtSound::Reverb::~Reverb,_ZN8sLtSound6ReverbD1Ev
+0068f5c0,sLtSound::FUN_0068f5c0,_ZN8sLtSound12FUN_0068f5c0EP9cResourcejP8MtObjectj
 006911f8,Unk006911c4::FUN_006911f8,_ZN11Unk006911c412FUN_006911f8ERKNS_5ParamE
+006917b8,sLtSound::FUN_006917b8,_ZN8sLtSound12FUN_006917b8EP9cResourcejP8MtObjectjj
+00691824,sLtSound::FUN_00691824,_ZN8sLtSound12FUN_00691824EP9cResourcejP8MtObjectP6uModelijj
+006918d8,sLtSound::FUN_006918d8,_ZN8sLtSound12FUN_006918d8EP9cResourcejP8MtObjectPK9MtVector3jj
 00692c00,Unk00692c00::vf18,_ZN11Unk00692c004vf18Ev
 00692c04,Unk00692c00::vf20,_ZN11Unk00692c004vf20Ejj
 00692c08,Unk00692c00::vf24,_ZN11Unk00692c004vf24Ejj
@@ -3759,6 +3765,18 @@ vaddr,name,mangled
 00693194,sNetwork::FUN_00693194,_ZN8sNetwork12FUN_00693194EjjPKvj
 00693464,Unk00692c00::vf3C,_ZN11Unk00692c004vf3CEbPKN11MtNetObject5FatalE
 00693470,sNetwork::FUN_00693470,_ZN8sNetwork12FUN_00693470EPKN11MtNetObject5FatalE
+006937d4,uSoundSe::vf50,_ZN8uSoundSe4vf50EP9cResourcejP8MtObjectf
+0069381c,uSoundSe::vf4C,_ZN8uSoundSe4vf4CEP9cResourcejP8MtObjectf
+00693858,uSoundSe::vf10,_ZN8uSoundSe4vf10EP14MtPropertyList
+00693de4,uSoundSe::vf48,_ZN8uSoundSe4vf48Ev
+00693dec,uSoundSe::vf20,_ZN8uSoundSe4vf20Ev
+00693f38,uSoundSe::MyDTI::~MyDTI,_ZN8uSoundSe5MyDTID1Ev
+00693f3c,uSoundSe::vf54,_ZN8uSoundSe4vf54EP9cResourcejP8MtObject
+00693f6c,uSoundSe::FUN_00693f6c,_ZN8uSoundSe12FUN_00693f6cEv
+00694068,uSoundSe::vf58,_ZN8uSoundSe4vf58EP9cResourcejP8MtObject
+006940ac,uSoundSe::vf60,_ZN8uSoundSe4vf60EP9cResourcejP8MtObjectP6uModeli
+00694100,uSoundSe::vf5C,_ZN8uSoundSe4vf5CEP9cResourcejP8MtObjectRK9MtVector3
+00694150,uSoundSe::~uSoundSe,_ZN8uSoundSeD0Ev
 00694e00,MtRayHit::FUN_00694e00,_ZN8MtRayHit12FUN_00694e00ERK9MtVector3S2_bff
 00694f34,MtGeomOBB::vf10,_ZN9MtGeomOBB4vf10EP14MtPropertyList
 00695230,MtGeomOBB::vf30,_ZN9MtGeomOBB4vf30ERK10MtGeometry
@@ -5284,6 +5302,8 @@ vaddr,name,mangled
 0071d8d0,sLtSound::Reverb::getDTI,_ZNK8sLtSound6Reverb6getDTIEv
 0071d8dc,sLtSound::Reverb::isEnable,_ZNK8sLtSound6Reverb8isEnableEv
 0071d9a0,sNetwork::FUN_0071d9a0,_ZNK8sNetwork12FUN_0071d9a0Ev
+0071da6c,uSoundSe::MyDTI::newInstance,_ZNK8uSoundSe5MyDTI11newInstanceEv
+0071db2c,uSoundSe::getDTI,_ZNK8uSoundSe6getDTIEv
 0071db4c,MtGeomOBB::vf88,_ZNK9MtGeomOBB4vf88ERK10MtTriangleP8MtRayHit
 0071db64,MtGeomOBB::vf78,_ZNK9MtGeomOBB4vf78ERK6MtAABBP8MtRayHit
 0071db7c,MtGeomOBB::vf70,_ZNK9MtGeomOBB4vf70ERK8MtSphereP8MtRayHit
@@ -5415,6 +5435,7 @@ vaddr,name,mangled
 00738b74,__sti___8_uFog_cpp,__sti___8_uFog_cpp
 0073e30c,__sti___12_MtObject_cpp,__sti___12_MtObject_cpp
 00740434,__sti___15_uActorModel_cpp,__sti___15_uActorModel_cpp
+0074073c,__sti___12_uSoundSe_cpp,__sti___12_uSoundSe_cpp
 00748014,__sti___14_rFPSCamera_cpp,__sti___14_rFPSCamera_cpp
 0074c518,__sti___15_nDrawBuffer_cpp,__sti___15_nDrawBuffer_cpp
 0074c8f4,__sti___15_rCameraBase_cpp,__sti___15_rCameraBase_cpp

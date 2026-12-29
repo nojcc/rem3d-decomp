@@ -9,6 +9,9 @@
 
 #include <math.h>
 
+class cResource;
+class uModel;
+
 class sLtSound : public cSystem {
     MT_CLASS(sLtSound)
     MT_PLAIN_SINGLETON(sLtSound)
@@ -131,6 +134,18 @@ class sLtSound : public cSystem {
     // Probably removes a task that runs on the object.
     void FUN_0068d00c(MtObject* object, void (MtObject::*task)()); // not written
     void FUN_006893a4(f32 value, bool arg);                        // not written
+
+    // Sound number id of se, for an owner: its pitch and its volume, stopping it, and three ways of starting it.
+    void FUN_0068617c(cResource* se, u32 id, MtObject* owner, s32 pitch, u32 unk);  // not written
+    void FUN_006880a8(cResource* se, u32 id, MtObject* owner, u32 unk, f32 volume); // not written
+    void FUN_0068f5c0(cResource* se, u32 id, MtObject* owner, u32 unk);             // not written
+    void FUN_006917b8(cResource* se, u32 id, MtObject* owner, u32 unk0, u32 unk1);  // not written
+    // Attached to a joint of a model.
+    void FUN_00691824(cResource* se, u32 id, MtObject* owner, uModel* model, s32 joint, u32 unk0,
+                      u32 unk1); // not written
+    // At a position.
+    void FUN_006918d8(cResource* se, u32 id, MtObject* owner, const MtVector3* pos, u32 unk0,
+                      u32 unk1); // not written
 
     char unk14[0x938c];
     Reverb mReverb[2];
