@@ -163,6 +163,10 @@ struct __attribute__((aligned(8))) MtVector4 {
         w = v.w;
         return *this;
     }
+    // The i-th of x, y, z and w.
+    f32& operator[](u32 i) {
+        return (&x)[i];
+    }
     MtVector4 operator+(const MtVector4& v) const {
         return MtVector4(x + v.x, y + v.y, z + v.z, w + v.w);
     }

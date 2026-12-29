@@ -15,11 +15,6 @@ static inline MtMatrix product(const MtMatrix& a, const MtMatrix& b) {
     return out;
 }
 
-// The i-th of x, y, z, w. The name is ours.
-static inline f32& element(MtVector4& v, u32 i) {
-    return (&v.x)[i];
-}
-
 MT_NEW_INSTANCE(MtGeomOBB)
 
 MtGeomOBB::~MtGeomOBB() {
@@ -37,7 +32,7 @@ void MtGeomOBB::vf10(MtPropertyList* list) {
 void MtGeomOBB::vf18(Unk002223f4& source) {
     for (u32 i = 0; i < 4; i++) {
         for (u32 j = 0; j < 4; j++) {
-            element(mOBB.coord.v[i], j) = source.vf20();
+            mOBB.coord.v[i][j] = source.vf20();
         }
         mOBB.extent[i] = source.vf20();
     }
