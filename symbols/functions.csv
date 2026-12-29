@@ -196,6 +196,7 @@ vaddr,name,mangled
 0014b930,rGrassWind::MyDTI::~MyDTI,_ZN10rGrassWind5MyDTID1Ev
 0014bd00,rGrassWind::cParamSet::MyDTI::~MyDTI,_ZN10rGrassWind9cParamSet5MyDTID1Ev
 0014bdf4,rGrassWind::cParamSet::cParamSet,_ZN10rGrassWind9cParamSetC1Ej
+0014c1b0,rScheduler::FUN_0014c1b0,_ZN10rScheduler12FUN_0014c1b0Ev
 0014d2d8,sCollision::SbcInfoBase::vf10,_ZN10sCollision11SbcInfoBase4vf10EP14MtPropertyList
 0014d34c,sCollision::SbcInfoBase::~SbcInfoBase,_ZN10sCollision11SbcInfoBaseD0Ev
 0014d3cc,sCollision::SbcLockInfo::~SbcLockInfo,_ZN10sCollision11SbcLockInfoD0Ev
@@ -325,9 +326,32 @@ vaddr,name,mangled
 00186b2c,uCnsMatrix::~uCnsMatrix,_ZN10uCnsMatrixD0Ev
 00189d38,Unk00189d38::Unk00189d38,_ZN11Unk00189d38C1Ev
 00189f88,uGrassWind::uGrassWind,_ZN10uGrassWindC1Ejfff
+0018a07c,uScheduler::FUN_0018a07c,_ZN10uScheduler12FUN_0018a07cEv
+0018a084,uScheduler::FUN_0018a084,_ZN10uScheduler12FUN_0018a084Ej
+0018a088,uScheduler::FUN_0018a088,_ZN10uScheduler12FUN_0018a088Ev
+0018a0a4,uScheduler::FUN_0018a0a4,_ZN10uScheduler12FUN_0018a0a4Eb
+0018a608,uScheduler::FUN_0018a608,_ZN10uScheduler12FUN_0018a608ERK5MtDTIPKc
+0018a6ec,uScheduler::vf10,_ZN10uScheduler4vf10EP14MtPropertyList
+0018ac2c,uScheduler::FUN_0018ac2c,_ZN10uScheduler12FUN_0018ac2cEv
+0018acf8,uScheduler::FUN_0018acf8,_ZN10uScheduler12FUN_0018acf8Ef
+0018ae24,uScheduler::vf3C,_ZN10uScheduler4vf3CEv
+0018af28,uScheduler::vf20,_ZN10uScheduler4vf20Ev
+0018b05c,uScheduler::MyDTI::~MyDTI,_ZN10uScheduler5MyDTID1Ev
+0018b060,uScheduler::FUN_0018b060,_ZN10uScheduler12FUN_0018b060Ev
+0018b068,uScheduler::FUN_0018b068,_ZN10uScheduler12FUN_0018b068Ej
+0018b084,uScheduler::FUN_0018b084,_ZN10uScheduler12FUN_0018b084Ev
 0018b2bc,uScheduler::FUN_0018b2bc,_ZN10uScheduler12FUN_0018b2bcEP10rScheduler
-0018b35c,uScheduler::FUN_0018b35c,_ZN10uScheduler12FUN_0018b35cEa
+0018b31c,uScheduler::FUN_0018b31c,_ZN10uScheduler12FUN_0018b31cEP8MtObjectj
+0018b334,uScheduler::FUN_0018b334,_ZN10uScheduler12FUN_0018b334Ev
+0018b344,uScheduler::FUN_0018b344,_ZN10uScheduler12FUN_0018b344Ej
+0018b35c,uScheduler::FUN_0018b35c,_ZN10uScheduler12FUN_0018b35cEb
+0018b384,uScheduler::FUN_0018b384,_ZN10uScheduler12FUN_0018b384Ev
+0018b38c,uScheduler::FUN_0018b38c,_ZN10uScheduler12FUN_0018b38cEv
+0018b40c,uScheduler::FUN_0018b40c,_ZN10uScheduler12FUN_0018b40cEf
+0018b414,uScheduler::FUN_0018b414,_ZN10uScheduler12FUN_0018b414Ej
 0018b464,uScheduler::uScheduler,_ZN10uSchedulerC1Ev
+0018b4cc,uScheduler::~uScheduler,_ZN10uSchedulerD0Ev
+0018b4f8,uScheduler::~uScheduler,_ZN10uSchedulerD1Ev
 0018b5f0,uScheduler::operator new,_ZN10uSchedulernwEjj
 0018cd68,MtAllocator::FUN_0018cd68,_ZN11MtAllocator12FUN_0018cd68Ev
 0018cd70,MtAllocator::FUN_0018cd70,_ZN11MtAllocator12FUN_0018cd70Ev
@@ -1047,6 +1071,8 @@ vaddr,name,mangled
 00238628,uEffectEmitter::setKillNo,_ZN14uEffectEmitter9setKillNoEj
 00238630,uEffectEmitter::uEffectEmitter,_ZN14uEffectEmitterC1Ev
 00238808,uEffectEmitter::~uEffectEmitter,_ZN14uEffectEmitterD0Ev
+0023a58c,uSchedulerEdit::MyDTI::~MyDTI,_ZN14uSchedulerEdit5MyDTID1Ev
+0023a590,uSchedulerEdit::~uSchedulerEdit,_ZN14uSchedulerEditD0Ev
 0023b18c,uSoundSequence::FUN_0023b18c,_ZN14uSoundSequence12FUN_0023b18cEv
 0023b4c8,uSoundSequence::FUN_0023b4c8,_ZN14uSoundSequence12FUN_0023b4c8Ej
 0023b9dc,uSoundSequence::FUN_0023b9dc,_ZN14uSoundSequence12FUN_0023b9dcEj
@@ -4364,6 +4390,8 @@ vaddr,name,mangled
 006bc81c,uBaseModel::FUN_006bc81c,_ZNK10uBaseModel12FUN_006bc81cEv
 006bc824,uCnsMatrix::MyDTI::newInstance,_ZNK10uCnsMatrix5MyDTI11newInstanceEv
 006bc864,uCnsMatrix::getDTI,_ZNK10uCnsMatrix6getDTIEv
+006bca5c,uScheduler::MyDTI::newInstance,_ZNK10uScheduler5MyDTI11newInstanceEv
+006bcaf4,uScheduler::getDTI,_ZNK10uScheduler6getDTIEv
 006bcdb8,MtAllocator::MyDTI::newInstance,_ZNK11MtAllocator5MyDTI11newInstanceEv
 006bcdc0,MtAllocator::getDTI,_ZNK11MtAllocator6getDTIEv
 006bce1c,MtGeomAABB4::vf20,_ZNK11MtGeomAABB44vf20EP6MtAABB
@@ -4649,6 +4677,8 @@ vaddr,name,mangled
 006c5c34,uEffectEmitter::getAngle,_ZNK14uEffectEmitter8getAngleEv
 006c5dc0,uEffectEmitter::getOrder,_ZNK14uEffectEmitter8getOrderEv
 006c5dcc,uEffectEmitter::getKillNo,_ZNK14uEffectEmitter9getKillNoEv
+006c616c,uSchedulerEdit::MyDTI::newInstance,_ZNK14uSchedulerEdit5MyDTI11newInstanceEv
+006c6204,uSchedulerEdit::getDTI,_ZNK14uSchedulerEdit6getDTIEv
 006c62d0,uSoundSequence::FUN_006c62d0,_ZNK14uSoundSequence12FUN_006c62d0Ev
 006c62d8,uSoundSequence::FUN_006c62d8,_ZNK14uSoundSequence12FUN_006c62d8Ev
 006c62e0,uSoundSequence::FUN_006c62e0,_ZNK14uSoundSequence12FUN_006c62e0Ej
@@ -5829,6 +5859,7 @@ vaddr,name,mangled
 0074073c,__sti___12_uSoundSe_cpp,__sti___12_uSoundSe_cpp
 007424ec,__sti___13_uCnsGroup_cpp,__sti___13_uCnsGroup_cpp
 00748014,__sti___14_rFPSCamera_cpp,__sti___14_rFPSCamera_cpp
+0074a5c4,__sti___14_uScheduler_cpp,__sti___14_uScheduler_cpp
 0074c518,__sti___15_nDrawBuffer_cpp,__sti___15_nDrawBuffer_cpp
 0074c8f4,__sti___15_rCameraBase_cpp,__sti___15_rCameraBase_cpp
 00757ed0,__sti___16_nDrawTexture_cpp,__sti___16_nDrawTexture_cpp

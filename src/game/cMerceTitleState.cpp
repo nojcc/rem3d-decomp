@@ -208,9 +208,9 @@ void cMerceTitleCapcomLogoState::vf1C(cFlowStateManager* manager) {
     cFlowStateBase::vf1C(manager);
     unk0C = new (16) uScheduler;
     unk0C->FUN_0018b2bc(unk10);
-    unk0C->unk3C = 2.0f;
+    unk0C->mSpeed = 2.0f;
     unk0C->FUN_0018b35c(0);
-    unk0C->unk41 = 0;
+    unk0C->mLoop = false;
     sUnit::mpInstance->FUN_0060abd4(0, unk0C, 0);
     sLtRender::getInstance()->mEditSettings.mULCDEnable = true;
     unk14 = new (16) uScheduler;
