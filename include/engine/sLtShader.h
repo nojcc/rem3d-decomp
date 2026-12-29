@@ -28,16 +28,34 @@ class sLtShader : public cSystem {
         u32 unk4;
     };
 
+    // What a state's entry leads to; probably.
+    struct Unk1B8 {
+        u32 unk0;
+        char unk4[0x44];
+        u32 unk48;
+        u32 unk4C;
+        u32 unk50;
+    };
+
+    // What the file keeps of an object besides it: the start of its name's CRC and the objects it refers to. The
+    // names are ours.
+    struct Unk1C {
+        u32 unk0_0 : 20;
+        u32 unk0_20 : 6; // how many of those at unk4 are of the file's kind 3
+        u32 unk0_26 : 6; // how many others
+        u16* unk4;       // into unk20
+    };
+
     virtual ~sLtShader();
     virtual void vf10(MtPropertyList* list);
     virtual void vf1C();
 
-    void* FUN_006a26c8(const Unk18* object, u32 index); // looks up one of the object's entries; probably
+    Unk1B8* FUN_006a26c8(const Unk18* object, u32 index); // looks up one of the object's entries; probably
 
     rLtShader* unk14; // the shader file
     Unk18** unk18;    // its objects
-    void* unk1C;      // freed by the destructor
-    void* unk20;      // freed by the destructor
+    Unk1C* unk1C;     // unk24 of them
+    u16* unk20;       // the objects' numbers that unk1C points into
     u32 unk24;        // the number of objects
     bool unk28;       // vf1C reads the file again when set; probably
     Entry unk2C[0x400];

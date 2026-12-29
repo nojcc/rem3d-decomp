@@ -35,7 +35,7 @@ void cDraw::FUN_0048df98(u32 hash, u32 value) {
     mState.unkD8 = hash;
     mState.unkB4_8 = value;
     const sLtShader::Unk18* object = reinterpret_cast<const sLtShader::Unk18*>(unk10[hash & 0xfff].unk0);
-    mState.unk98 = static_cast<Unk1B8*>(sLtShader::getInstance()->FUN_006a26c8(object, value));
+    mState.unk98 = sLtShader::getInstance()->FUN_006a26c8(object, value);
     mState.unk8C = mState.unk98->unk48;
     mState.unk90 = mState.unk98->unk4C;
     mState.unk94 = mState.unk98->unk50;

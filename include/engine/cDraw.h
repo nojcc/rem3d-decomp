@@ -19,15 +19,6 @@ class SamplerState;
 class cDraw : public MtObject {
     MT_CLASS(cDraw)
 
-    // What a state's entry leads to; probably.
-    struct Unk1B8 {
-        u32 unk0;
-        char unk4[0x44];
-        u32 unk48;
-        u32 unk4C;
-        u32 unk50;
-    };
-
     // The head of a command's block.
     struct Block {
         u32 unk0_0 : 24;
@@ -78,7 +69,7 @@ class cDraw : public MtObject {
         u32 unk8C;
         u32 unk90;
         u32 unk94;
-        Unk1B8* unk98;
+        sLtShader::Unk1B8* unk98;
         char unk9C[0x14];
         u32 unkB0_0 : 5; // probably the layer
         u32 unkB0_5 : 27;
