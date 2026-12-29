@@ -921,7 +921,7 @@ vaddr,name,unit
 0089c8a0,_ZTVN9uEffect2D5MyDTIE,
 008a4bd2,DAT_008a4bd2,
 008ab6d0,DAT_008ab6d0,
-008ab6e8,_ZN5mercs12DAT_008ab6e8E,
+008ab6e8,_ZN5mercs11aMerceTitle10mpInstanceE,
 008aba60,.data,src/game/uCameraManage
 008aba70,.data,src/game/cCharaStateBase
 008abad8,.data,src/game/cNeckControl

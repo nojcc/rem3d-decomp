@@ -6,11 +6,11 @@
 #include "engine/sPad.h"
 #include "engine/sResource.h"
 #include "engine/sUnit.h"
-#include "game/Unk008ab6e8.h"
 #include "engine/nDrawResource.h"
 #include "game/Unk004e9718.h"
 #include "engine/sArea.h"
 #include "game/aMerceMain.h"
+#include "game/aMerceTitle.h"
 #include "game/aReboot.h"
 #include "game/cFlowStateManager.h"
 #include "game/sSoundManager.h"
@@ -225,7 +225,7 @@ void cMerceTitleCapcomLogoState::vf1C(cFlowStateManager* manager) {
 void cMerceTitleDemoState::vf1C(cFlowStateManager* manager) {
     cFlowStateBase::vf1C(manager);
     unk08 = 0;
-    DAT_008ab6e8->unk5C.FUN_005a8438();
+    aMerceTitle::mpInstance->mMoviePlayer.FUN_005a8438();
     sLtRender::getInstance()->mEditSettings.mULCDEnable = true;
 }
 #endif
@@ -234,18 +234,18 @@ void cMerceTitleDemoState::vf20(cFlowStateManager* manager) {
     cFlowStateBase::vf20(manager);
     switch (unk08) {
         case 0:
-            if (DAT_008ab6e8->unk5C.FUN_00711108()) {
+            if (aMerceTitle::mpInstance->mMoviePlayer.FUN_00711108()) {
                 unk08++;
                 Unk004e9718::getInstance()->FUN_004e9718(2, 0.5f);
-                DAT_008ab6e8->unk5C.FUN_005a82c0("movie\\m0d_us");
+                aMerceTitle::mpInstance->mMoviePlayer.FUN_005a82c0("movie\\m0d_us");
             }
             break;
         case 1: {
-            DAT_008ab6e8->unk5C.FUN_005a8274();
+            aMerceTitle::mpInstance->mMoviePlayer.FUN_005a8274();
             sPad* pad = sPad::mpInstance;
             u32 trg = pad->mPad[0].mState.Trg;
             if ((trg & (pad->mDecideButton | pad->mCancelButton | 0x1000000 | 8)) ||
-                DAT_008ab6e8->unk5C.FUN_00711108()) {
+                aMerceTitle::mpInstance->mMoviePlayer.FUN_00711108()) {
                 unk08++;
                 Unk004e9718::getInstance()->FUN_004e9770(2, 0.5f);
             }
@@ -269,8 +269,8 @@ void cMerceTitleDemoState::vf24(cFlowStateManager* manager) {
     if (sLtRender::getInstance()) {
         sLtRender::getInstance()->mEditSettings.mULCDEnable = false;
     }
-    if (DAT_008ab6e8) {
-        DAT_008ab6e8->unk5C.FUN_005a8438();
+    if (aMerceTitle::mpInstance) {
+        aMerceTitle::mpInstance->mMoviePlayer.FUN_005a8438();
     }
     if (Unk004e9718::getInstance()) {
         Unk004e9718::getInstance()->FUN_004e9770(2, 0.0f);
