@@ -14,7 +14,7 @@ extern f32 DAT_008ac700;
 extern f32 DAT_008ac704;
 extern f32 DAT_008ac708;
 
-extern const f32 DAT_008ac6f0;
+extern f32 DAT_008ac6f0;
 extern const f32 DAT_00814930[]; // probably how long it waits, by some level
 extern f32 DAT_008ac69c;         // probably how near it stops running
 extern f32 DAT_008ac6d0;         // probably how far ahead it strikes

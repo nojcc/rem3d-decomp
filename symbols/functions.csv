@@ -218,6 +218,7 @@ vaddr,name,mangled
 00150450,sCollision::ScrColInfoFind::~ScrColInfoFind,_ZN10sCollision14ScrColInfoFindD1Ev
 001505d8,sCollision::cSbcMoveMatrix::cSbcMoveMatrix,_ZN10sCollision14cSbcMoveMatrixC1Ev
 001505f0,sCollision::cSbcMoveMatrix::~cSbcMoveMatrix,_ZN10sCollision14cSbcMoveMatrixD0Ev
+00152248,sCollision::FUN_00152248,_ZN10sCollision12FUN_00152248ERK10MtLineEndsRK11Unk0017b300
 001530cc,sCollision::ScrColInfoBasic::ScrColInfoBasic,_ZN10sCollision15ScrColInfoBasicC1Ev
 00153130,sCollision::ScrColInfoBasic::~ScrColInfoBasic,_ZN10sCollision15ScrColInfoBasicD0Ev
 00153168,sCollision::ScrColInfoBasic::~ScrColInfoBasic,_ZN10sCollision15ScrColInfoBasicD1Ev
@@ -251,6 +252,7 @@ vaddr,name,mangled
 00178ab4,sCollision::Sbc::Parts::vf10,_ZN10sCollision3Sbc5Parts4vf10EP14MtPropertyList
 00178f18,sCollision::Sbc::Parts::~Parts,_ZN10sCollision3Sbc5PartsD0Ev
 00178f70,sCollision::Sbc::Sbc,_ZN10sCollision3SbcC1Ev
+0017b0a0,Unk0017b300::FUN_0017b0a0,_ZN11Unk0017b30012FUN_0017b0a0Ejjjj
 0017b300,Unk0017b300::Unk0017b300,_ZN11Unk0017b300C1EjjM8MtObjectFvvEjjjjjjb
 0017b420,Unk0017b300::operator=,_ZN11Unk0017b300aSERKS_
 0017b5cc,sCollision::vf18,_ZN10sCollision4vf18Ev
@@ -2519,10 +2521,15 @@ vaddr,name,mangled
 00511aac,mercs::uCnsWaistControl::~uCnsWaistControl,_ZN5mercs16uCnsWaistControlD0Ev
 00511ad8,mercs::uCnsWaistControl::~uCnsWaistControl,_ZN5mercs16uCnsWaistControlD1Ev
 005130a0,mercs::uMercePopokarimu::FUN_005130a0,_ZN5mercs16uMercePopokarimu12FUN_005130a0Ev
+00513190,mercs::uMercePopokarimu::FUN_00513190,_ZN5mercs16uMercePopokarimu12FUN_00513190Ev
 005131a0,mercs::uMercePopokarimu::FUN_005131a0,_ZN5mercs16uMercePopokarimu12FUN_005131a0Ev
+005133b4,mercs::uMercePopokarimu::FUN_005133b4,_ZN5mercs16uMercePopokarimu12FUN_005133b4Ej
+005133f4,mercs::uMercePopokarimu::vf10,_ZN5mercs16uMercePopokarimu4vf10EP14MtPropertyList
 00514100,mercs::uMercePopokarimu::FUN_00514100,_ZN5mercs16uMercePopokarimu12FUN_00514100ERK9MtVector3
+005142d4,mercs::uMercePopokarimu::FUN_005142d4,_ZN5mercs16uMercePopokarimu12FUN_005142d4Ev
 00514320,mercs::uMercePopokarimu::FUN_00514320,_ZN5mercs16uMercePopokarimu12FUN_00514320Ev
-00514428,mercs::uMercePopokarimu::FUN_00514428,_ZN5mercs16uMercePopokarimu12FUN_00514428ERK9MtVector3
+00514410,mercs::uMercePopokarimu::FUN_00514410,_ZN5mercs16uMercePopokarimu12FUN_00514410EPKNS_11Unk00514410E
+00514428,mercs::uMercePopokarimu::FUN_00514428,_ZN5mercs16uMercePopokarimu12FUN_00514428ER9MtVector3
 005175e0,mercs::cCharaStateManager::FUN_005175e0,_ZN5mercs18cCharaStateManager12FUN_005175e0EPK5MtDTIjPKv
 00518514,mercs::cCharaStateManager::FUN_00518514,_ZN5mercs18cCharaStateManager12FUN_00518514EjjPKv
 00519090,mercs::cMerceChickenState::MyDTI::~MyDTI,_ZN5mercs18cMerceChickenState5MyDTID1Ev

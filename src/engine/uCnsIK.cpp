@@ -15,7 +15,7 @@ uCnsIK::MyDTI uCnsIK::DTI("uCnsIK", dtiOf<uConstraint>(), sizeof(uCnsIK));
 
 // The image loads 0 again for the fourth member of each vector after a call; here one register keeps it.
 #ifdef NON_MATCHING
-uCnsIK::uCnsIK() : unkBB0(0x7fffffff, 0x3fffffff, 0, 0, 10, 0, 1, 1, 0, true) {
+uCnsIK::uCnsIK() : unkBB0(0x7fffffff, COLLISION_FILTER, 0, 0, 10, 0, 1, 1, 0, true) {
     mpCnsIKRes = 0;
     unkBC = 0;
     mJointNum = 3;

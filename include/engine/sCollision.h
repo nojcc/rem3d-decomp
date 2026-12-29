@@ -18,6 +18,8 @@
 #include "engine/cSystem.h"
 #include <float.h>
 
+struct Unk0017b300;
+
 extern const u32 DAT_0083f974;
 extern const u32 DAT_0083fc30;
 extern const u32 DAT_00840c18;
@@ -517,7 +519,8 @@ class sCollision : public cSystem {
     void FUN_0014fdf4(const MtRange& range);
     void FUN_0014fdfc(f32 angle); // sets the wall angle
     u32 FUN_00152230();
-    f32 FUN_00152240(); // the slope angle
+    f32 FUN_00152240();                                                  // the slope angle
+    bool FUN_00152248(const MtLineEnds& line, const Unk0017b300& param); // probably whether the line hits anything
     void FUN_001523a4();
     void FUN_001523e8(u32 index, u32 parts, bool value);
     void FUN_0015242c();
