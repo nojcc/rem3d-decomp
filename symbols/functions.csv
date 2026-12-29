@@ -3348,7 +3348,7 @@ vaddr,name,mangled
 005a98a0,mercs::cSkillEffect::MyDTI::~MyDTI,_ZN5mercs12cSkillEffect5MyDTID1Ev
 005a98a4,mercs::cSkillEffect::~cSkillEffect,_ZN5mercs12cSkillEffectD0Ev
 005a99a0,mercs::uCharaBase::FUN_005a99a0,_ZN5mercs10uCharaBase12FUN_005a99a0Ev
-005aa11c,mercs::Unk005aa11c::FUN_005aa11c,_ZN5mercs11Unk005aa11c12FUN_005aa11cEv
+005aa11c,mercs::cSkillManager::FUN_005aa11c,_ZN5mercs13cSkillManager12FUN_005aa11cEv
 005aa2b8,mercs::cSkillManager::vf10,_ZN5mercs13cSkillManager4vf10EP14MtPropertyList
 005aa2bc,mercs::cSkillManager::FUN_005aa2bc,_ZN5mercs13cSkillManager12FUN_005aa2bcEj
 005aa374,mercs::cSkillManager::FUN_005aa374,_ZN5mercs13cSkillManager12FUN_005aa374Ev

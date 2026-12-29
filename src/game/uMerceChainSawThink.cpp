@@ -4,6 +4,7 @@
 #include "game/Unk004e6120.h"
 #include "game/Unk004fca88.h"
 #include "game/cMerceChainSawStateNet.h"
+#include "game/cSkillManager.h"
 #include "game/classId.h"
 #include "game/getPosition.h"
 #include "game/uMerceChainSaw.h"

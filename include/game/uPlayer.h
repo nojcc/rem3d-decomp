@@ -6,6 +6,7 @@
 
 namespace mercs {
 
+class cSkillManager;
 class uCameraManage;
 
 // Probably what is asked whether a sequence has been reached; its class is unknown.
@@ -13,12 +14,6 @@ class Unk0070d894 {
   public:
     bool FUN_0070d894(u32 no) const;
     bool FUN_0070d968() const;
-};
-
-// What a player holds at 0x100C; its class is unknown.
-class Unk005aa11c {
-  public:
-    f32 FUN_005aa11c(); // probably a chance from 0 to 1
 };
 
 class uPlayer : public uCharaBase {
@@ -33,7 +28,7 @@ class uPlayer : public uCharaBase {
     char unkD49[0x93];
     cBioItemPack* unkDDC;
     char unkDE0[0x22c];
-    Unk005aa11c* unk100C;
+    cSkillManager* unk100C;
 };
 
 } // namespace mercs
