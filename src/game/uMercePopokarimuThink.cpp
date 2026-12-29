@@ -75,7 +75,7 @@ u32 uMercePopokarimuThink::FUN_00531d0c() {
         case 1:
             return FUN_005323d8();
         case 17: {
-            void* other = FUN_00532e50(true);
+            uCharaBase* other = FUN_00532e50(true);
             if (other) {
                 vf44(other);
                 return FUN_00532d44();
@@ -198,7 +198,7 @@ u32 uMercePopokarimuThink::FUN_005323d8() {
 #ifdef NON_MATCHING
 // Two instructions short: the original's frame is four bytes larger with the two vectors the other way round,
 // and the state of the player is tested with predicated instructions.
-void* uMercePopokarimuThink::FUN_00532e50(bool now) {
+uCharaBase* uMercePopokarimuThink::FUN_00532e50(bool now) {
     if (unk68->mVitality <= 0.0f) {
         return 0;
     }
@@ -219,7 +219,7 @@ void* uMercePopokarimuThink::FUN_00532e50(bool now) {
     if (DAT_0081495c[unk68->unk1224] > mRearAttackCount && unk68->unk1150 && (unk68->unk1154 & 0x1019) &&
         unk68->unk1384 != 1) {
         MtVector3 pos = unk68->mPos;
-        uCharaBase* target = static_cast<uCharaBase*>(unk68->FUN_004fab58());
+        uCharaBase* target = unk68->FUN_004fab58();
         if (target) {
             if (fabsf(getDirection(pos, target->mPos, unk68->getAngle())) >= 2.3561947f) {
                 mRearAttackCount++;
@@ -302,7 +302,7 @@ inline u32 uMercePopokarimuThink::pickNext() {
             no = unk68->mStateManager->unk3C;
             uCharaBase* other = unk68->FUN_004f9f58();
             if (!other) {
-                other = static_cast<uCharaBase*>(unk68->FUN_004fab58());
+                other = unk68->FUN_004fab58();
                 if (!other) {
                     return no;
                 }
@@ -334,7 +334,7 @@ void uMercePopokarimuThink::vf58() {
     unk28.unk28_8 = 0;
     unk28.unk28_16 = 0;
     unk28.unk28_24 = 0;
-    void* target = unk68->FUN_004fab58();
+    uCharaBase* target = unk68->FUN_004fab58();
     if (target) {
         vf44(target);
         unk68->FUN_004f3bbc(target);

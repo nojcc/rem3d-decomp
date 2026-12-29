@@ -3,9 +3,8 @@
 
 #include "game/UnkCallback.h"
 #include "engine/MtPropertyList.h"
+#include "engine/uModel.h"
 #include "game/Unk005f22e0.h"
-
-class uModel;
 
 namespace mercs {
 
@@ -88,7 +87,7 @@ class cNeckControl : public MtObject {
     cNeckControl();
     virtual ~cNeckControl();
     virtual void vf10(MtPropertyList* list);
-    virtual void vf18(void* joint); // probably turns one joint of the neck
+    virtual void vf18(uModel::Joint* joint); // probably turns one joint of the neck
     virtual bool vf1C() {
         return false;
     }

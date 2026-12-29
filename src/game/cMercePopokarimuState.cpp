@@ -1089,7 +1089,7 @@ void cMercePopokarimuStateWarpOut::vf2C(uCharaBase* chara) {
                 enemy->vf64(4, 0, 10.0f, 0.0f, 1.0f);
                 enemy->unk04_10 |= 2;
                 enemy->unkCF8->setUnk04(true);
-                uCoord* target = static_cast<uCoord*>(enemy->FUN_004fab58());
+                uCharaBase* target = enemy->FUN_004fab58();
                 if (target) {
                     UnkAngle angle = enemy->getAngle();
                     angle.y = enemy->FUN_004e6cb4(target->mPos);

@@ -52,9 +52,9 @@ class uMercePopokarimuThink : public uMerceThink {
     u32 FUN_00531eac();
     u32 FUN_00532200();
     u32 FUN_005323d8();
-    void* FUN_00532e50(bool now); // probably the player behind it that it will turn on
-    void FUN_00532044();          // counts the timers down
-    u32 FUN_00532124(u32 no);     // probably picks a turn or an attack by where it faces
+    uCharaBase* FUN_00532e50(bool now); // probably the player behind it that it will turn on
+    void FUN_00532044();                // counts the timers down
+    u32 FUN_00532124(u32 no);           // probably picks a turn or an attack by where it faces
     u32 FUN_00532d44();
     bool FUN_0053301c(f32 limit, bool wait); // probably whether it faces too far away
     bool FUN_00533458();                     // probably whether it can grab

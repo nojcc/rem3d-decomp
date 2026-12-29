@@ -43,8 +43,8 @@ class sPlayer : public MtSingleton<sPlayer> {
         Node* mpEnd;
     };
 
-    // Probably finds the object's place in the list.
-    void* FUN_00572fec(MtObject* object);
+    // Probably whether the list holds the object, a player that is alive.
+    bool FUN_00572fec(MtObject* object);
 
     List unk18;
 };

@@ -16,7 +16,7 @@ class uMerceThink : public uEnemyThink {
     virtual void vf18();
     virtual void vf20();
     virtual void vf40();
-    virtual void vf44(void* target);
+    virtual void vf44(uCharaBase* target);
     virtual void vf48();
     virtual void vf4C(u32 no, u32 arg, const void* param); // probably enters the action of a number
     virtual void vf50() {

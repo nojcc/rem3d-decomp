@@ -64,8 +64,8 @@ class uMerceEnemy : public uEnemyBase {
     bool FUN_004fb9c4();
     uCharaBase* FUN_004fcd1c(u32 no);                          // probably the player of a number
     bool FUN_004fc878(uCharaBase* target, u32 arg1, u32 arg2); // probably whether an attack hits
-    void* FUN_004fab58();
-    void FUN_004f3bbc(void* target);
+    uCharaBase* FUN_004fab58();
+    void FUN_004f3bbc(uCharaBase* target);
     u32 FUN_004f8518(u32 range); // probably a random number below range
     bool FUN_004f1ea0(const MtVector3& from, const MtVector3& to);
     f32 FUN_004e6cb4(const MtVector3& pos); // probably the direction to a point
