@@ -298,7 +298,7 @@ class Grid : public MtObject {
         // Frees the list. The name is ours.
         void clear() {
             if (mpLayoutIDList) {
-                DTI.getAllocator()->memFree(mpLayoutIDList);
+                DTI.FUN_008048e0()->memFree(mpLayoutIDList);
                 mpLayoutIDList = 0;
                 mLayoutIDNum = 0;
             }

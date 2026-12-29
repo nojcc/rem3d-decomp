@@ -834,7 +834,7 @@ u32 Grid::Cell::FUN_007183cc() const {
 void Grid::Cell::FUN_00606c38(u32 num) {
     clear();
     if (num) {
-        mpLayoutIDList = static_cast<s32*>(DTI.getAllocator()->memAlloc(num * sizeof(s32), 16));
+        mpLayoutIDList = static_cast<s32*>(DTI.FUN_008048e0()->memAlloc(num * sizeof(s32), 16));
         mLayoutIDNum = num;
         memset(mpLayoutIDList, -1, num * sizeof(s32));
     }

@@ -3378,7 +3378,7 @@ address,name,unit
 0068f56c,_ZN8sLtSound6ReverbD0Ev,src/engine/sLtSound
 0068f5a8,_ZN8sLtSound6ReverbD1Ev,src/engine/sLtSound
 0068f5c0,_ZN8sLtSound12FUN_0068f5c0EP9cResourcejP8MtObjectj,src/engine/sLtSound
-0068f62c,_ZN8sLtSound7Request5clearEv,src/engine/sLtSound
+0068f62c,_ZN8sLtSound7Request12FUN_0068f62cEv,src/engine/sLtSound
 00690f18,_ZN8sLtSound12FUN_00690f18EiPN14uSoundSequence7ChannelE,src/engine/sLtSound
 006917b8,_ZN8sLtSound12FUN_006917b8EP9cResourcejP8MtObjectjj,src/engine/sLtSound
 00691824,_ZN8sLtSound12FUN_00691824EP9cResourcejP8MtObjectP6uModelijj,src/engine/sLtSound

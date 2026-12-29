@@ -19,8 +19,8 @@ uSoundSequence::~uSoundSequence() {
     for (u32 i = 0; i < 16; i++) {
         releaseResource(mChannel[i].mpBank);
     }
-    DTI.getAllocator()->memFree(mpMarker);
-    DTI.getAllocator()->memFree(mpMarkerTrack);
+    DTI.FUN_008048e0()->memFree(mpMarker);
+    DTI.FUN_008048e0()->memFree(mpMarkerTrack);
     releaseResource(mpSequence);
     for (u32 i = 0; i < 16; i++) {
         releaseResource(mpBank[i]);
@@ -82,8 +82,8 @@ void uSoundSequence::FUN_0023b4c8(u32 num) {
 void uSoundSequence::FUN_0023b4cc(rSoundSequence* sequence) {
     mStateLock.FUN_0080a9f0();
     FUN_0023b72c();
-    DTI.getAllocator()->memFree(mpMarker);
-    DTI.getAllocator()->memFree(mpMarkerTrack);
+    DTI.FUN_008048e0()->memFree(mpMarker);
+    DTI.FUN_008048e0()->memFree(mpMarkerTrack);
     mpMarker = 0;
     mpMarkerTrack = 0;
     mMarkerNum = 0;
@@ -115,7 +115,7 @@ void uSoundSequence::FUN_0023b72c() {
         sLtSound::mpInstance->FUN_00690f18(-1, &mChannel[i]);
     }
     sLtSound::mpInstance->FUN_0068d00c(this, static_cast<void (MtObject::*)()>(&uSoundSequence::FUN_0023c5a4));
-    DTI.getAllocator()->memFree(mpTrack);
+    DTI.FUN_008048e0()->memFree(mpTrack);
     mpTrack = 0;
     mState = SEQUENCE_STOP;
 }

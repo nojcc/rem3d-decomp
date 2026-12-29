@@ -68,7 +68,7 @@ class YuvBuffer : public MtObject {
     // Frees the buffer and clears its description. The name is ours.
     void clear() {
         if (mpData) {
-            DTI.getAllocator()->memFree(mpData);
+            DTI.FUN_008048e0()->memFree(mpData);
             mpData = 0;
         }
         mFormat = 0;

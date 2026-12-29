@@ -30,7 +30,7 @@ void uCharaBase::FUN_004ef9b4(s32 id) {
 }
 
 void uCharaBase::operator delete(void* p) {
-    DTI.getAllocator()->memFree(p);
+    DTI.FUN_008048e0()->memFree(p);
 }
 
 } // namespace mercs

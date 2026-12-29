@@ -11,7 +11,7 @@ class cAIGraph : public cAITask {
     // Frees memory with the graph's allocator. The name is ours.
     static void freeMemory(void* p) {
         if (p) {
-            DTI.getAllocator()->memFree(p);
+            DTI.FUN_008048e0()->memFree(p);
         }
     }
 

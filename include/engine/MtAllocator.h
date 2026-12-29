@@ -23,8 +23,8 @@ class MtAllocator : public MtObject {
     virtual void* memAlloc(u32 size, u32 align) = 0;
     virtual void* memAlloc(u32 size, u32 align, u32 id) = 0; // id: the class's, from its registration
     virtual void* vf28(u32 size, u32 align, u32 id, u32 flags) = 0;
-    virtual void memFree(void* p) = 0;
-    virtual u32 vf30(void* p) = 0; // the size of a block
+    virtual void memFree(void* p) = 0; // the name is ours, made after memAlloc
+    virtual u32 vf30(void* p) = 0;     // the size of a block
 
     // Enter and leave the critical section, if mAttr asks for it.
     void FUN_0018d13c();
@@ -63,7 +63,7 @@ extern MtAllocator* DAT_008ee120[];
 // Memory for num elements from the allocator the registration names; the name is ours.
 template <class T> inline T* allocArray(const MtDTI& dti, u32 num) {
     u32 size = num * sizeof(T);
-    return static_cast<T*>(dti.getAllocator()->memAlloc(size, 16));
+    return static_cast<T*>(dti.FUN_008048e0()->memAlloc(size, 16));
 }
 
 #endif

@@ -6,7 +6,7 @@ MT_NEW_INSTANCE(rCameraList)
 // 001cdb24. Five words off: two registers are swapped in the first loop.
 bool rCameraList::vf2C(MtStream& stream) {
     u32 size = stream.vf48();
-    mpHeader = static_cast<Header*>(DTI.getAllocator()->memAlloc(size, 16));
+    mpHeader = static_cast<Header*>(DTI.FUN_008048e0()->memAlloc(size, 16));
     stream.vf34(mpHeader, size);
     Header* header = mpHeader;
     if (header->mMagic != 0x4d434c || header->mVersion != 3) {

@@ -18,7 +18,7 @@ MT_NEW_INSTANCE(cAIPacketQueue)
 
 cAIQuadTree::~cAIQuadTree() {
     if (unk80) {
-        DTI.getAllocator()->memFree(unk80);
+        DTI.FUN_008048e0()->memFree(unk80);
         unk80 = 0;
     }
 }
@@ -109,11 +109,11 @@ cAIAStar::~cAIAStar() {
         delete[] unk80;
     }
     if (unkE4) {
-        DTI.getAllocator()->memFree(unkE4);
+        DTI.FUN_008048e0()->memFree(unkE4);
         unkE4 = 0;
     }
     if (unkE8) {
-        DTI.getAllocator()->memFree(unkE8);
+        DTI.FUN_008048e0()->memFree(unkE8);
     }
 }
 
@@ -123,7 +123,7 @@ cAIGraph::Node::~Node() {
             Link* link = unk0C;
             unk0C = link->unk08;
             link->unlink();
-            cAIGraph::DTI.getAllocator()->memFree(link);
+            cAIGraph::DTI.FUN_008048e0()->memFree(link);
         }
     }
 }

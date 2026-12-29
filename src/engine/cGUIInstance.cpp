@@ -70,7 +70,7 @@ void cGUIInstance::vf4C(cGUIInstance* other) {
 }
 
 void* cGUIInstance::vf40(u32 size) {
-    return DTI.getAllocator()->memAlloc(size, 16);
+    return DTI.FUN_008048e0()->memAlloc(size, 16);
 }
 
 void cGUIInstance::vf44(void* p) {

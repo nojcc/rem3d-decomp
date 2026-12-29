@@ -35,7 +35,7 @@ class MtArray : public MtObject {
     // Frees the list without deleting the elements.
     void release() {
         if (mpArray) {
-            DTI.getAllocator()->memFree(mpArray);
+            DTI.FUN_008048e0()->memFree(mpArray);
         }
         mpArray = 0;
         unk08 = 0;
@@ -63,10 +63,10 @@ class MtArray : public MtObject {
     }
     // Moves the elements to an array with room for num of them.
     void reserve(u32 num) {
-        MtObject** array = static_cast<MtObject**>(DTI.getAllocator()->memAlloc(num * sizeof(MtObject*), 16));
+        MtObject** array = static_cast<MtObject**>(DTI.FUN_008048e0()->memAlloc(num * sizeof(MtObject*), 16));
         memset(array, 0, num * sizeof(MtObject*));
         memcpy(array, mpArray, mLength * sizeof(MtObject*));
-        DTI.getAllocator()->memFree(mpArray);
+        DTI.FUN_008048e0()->memFree(mpArray);
         mpArray = array;
         unk08 = num;
     }

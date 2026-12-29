@@ -59,7 +59,7 @@ void uEffect::vf8C() {
         for (u32 i = 0; i < mJointNum; i++) {
             unk1F4[i].~Unk1F4();
         }
-        DTI.getAllocator()->memFree(unk1F4);
+        DTI.FUN_008048e0()->memFree(unk1F4);
         unk1F4 = 0;
         unk1F8 = 0;
     }

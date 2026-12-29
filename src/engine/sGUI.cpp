@@ -30,7 +30,7 @@ void sGUI::FUN_004716f0(rGUIIconInfo* info) {
     release(mpIcon);
     release(mpIconName);
     if (info) {
-        info->FUN_001f4518(&mpIcon, &mpIconName, DTI.getAllocator());
+        info->FUN_001f4518(&mpIcon, &mpIconName, DTI.FUN_008048e0());
     }
 }
 #endif

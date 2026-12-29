@@ -10,7 +10,7 @@ MT_NEW_INSTANCE(rLtSoundSourceADPCM)
 
 rLtSoundSource::~rLtSoundSource() {
     if (mOwnsData) {
-        DTI.getAllocator()->memFree(mpData);
+        DTI.FUN_008048e0()->memFree(mpData);
     }
     delete mpStream;
 }
@@ -28,7 +28,7 @@ void rLtSoundSource::vf10(MtPropertyList* list) {
 
 bool rLtSoundSource::vf2C(MtStream& stream) {
     if (mOwnsData) {
-        DTI.getAllocator()->memFree(mpData);
+        DTI.FUN_008048e0()->memFree(mpData);
         mpData = 0;
         mOwnsData = false;
     }
@@ -49,7 +49,7 @@ bool rLtSoundSource::vf2C(MtStream& stream) {
         return vf6C();
     }
     mOwnsData = true;
-    u8* data = static_cast<u8*>(DTI.getAllocator()->memAlloc(stream.vf48(), 16));
+    u8* data = static_cast<u8*>(DTI.FUN_008048e0()->memAlloc(stream.vf48(), 16));
     if (data) {
         stream.vf34(data, stream.vf48());
         mLoadedSize = stream.vf48();
@@ -64,7 +64,7 @@ bool rLtSoundSource::vf2C(MtStream& stream) {
 // 00231a50. Ten words off: two registers are swapped where the position is reset.
 bool rLtSoundSource::vf44() {
     if (!mpData) {
-        u8* data = static_cast<u8*>(DTI.getAllocator()->memAlloc(mInfo.unk18, 16));
+        u8* data = static_cast<u8*>(DTI.FUN_008048e0()->memAlloc(mInfo.unk18, 16));
         if (!data) {
             return false;
         }
@@ -73,7 +73,7 @@ bool rLtSoundSource::vf44() {
         u32 size = FUN_00231fe0(data, mInfo.unk18, 0);
         FUN_002320bc();
         if (mInfo.unk18 != size) {
-            DTI.getAllocator()->memFree(data);
+            DTI.FUN_008048e0()->memFree(data);
             return false;
         }
         delete mpStream;
@@ -219,7 +219,7 @@ bool rLtSoundSourceADPCM::FUN_002f6b34() {
         u8* own = 0;
         u8* work = src;
         if (!src) {
-            src = own = static_cast<u8*>(DTI.getAllocator()->memAlloc(size, 16));
+            src = own = static_cast<u8*>(DTI.FUN_008048e0()->memAlloc(size, 16));
             if (!src) {
                 return false;
             }
@@ -242,7 +242,7 @@ bool rLtSoundSourceADPCM::FUN_002f6b34() {
         if (work) {
             DAT_008ee120[6]->memFree(work);
         } else if (own) {
-            DTI.getAllocator()->memFree(own);
+            DTI.FUN_008048e0()->memFree(own);
         }
         mIsArranged = true;
     }

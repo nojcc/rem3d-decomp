@@ -104,7 +104,7 @@ class sLtSound : public cSystem {
     // Something asked of the sound system, kept in a ring until it is run. The names are ours.
     struct Request {
         Request();
-        void clear();
+        void FUN_0068f62c();
 
         // What is asked for; mType says which of the two.
         union {

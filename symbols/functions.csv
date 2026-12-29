@@ -4358,7 +4358,7 @@ vaddr,name,mangled
 0068f56c,sLtSound::Reverb::~Reverb,_ZN8sLtSound6ReverbD0Ev
 0068f5a8,sLtSound::Reverb::~Reverb,_ZN8sLtSound6ReverbD1Ev
 0068f5c0,sLtSound::FUN_0068f5c0,_ZN8sLtSound12FUN_0068f5c0EP9cResourcejP8MtObjectj
-0068f62c,sLtSound::Request::clear,_ZN8sLtSound7Request5clearEv
+0068f62c,sLtSound::Request::FUN_0068f62c,_ZN8sLtSound7Request12FUN_0068f62cEv
 0068f69c,sLtSound::Request::Request,_ZN8sLtSound7RequestC1Ev
 00690f18,sLtSound::FUN_00690f18,_ZN8sLtSound12FUN_00690f18EiPN14uSoundSequence7ChannelE
 006911f8,Unk006911c4::FUN_006911f8,_ZN11Unk006911c412FUN_006911f8ERKNS_5ParamE
@@ -6490,7 +6490,7 @@ vaddr,name,mangled
 007fc120,uGsParticle::FUN_007fc0e4<1>,_ZNK11uGsParticle12FUN_007fc0e4ILj1EEE7MtColorv
 007fc15c,uGsParticle::FUN_007fc0e4<2>,_ZNK11uGsParticle12FUN_007fc0e4ILj2EEE7MtColorv
 007fc198,uGsParticle::FUN_007fc0e4<3>,_ZNK11uGsParticle12FUN_007fc0e4ILj3EEE7MtColorv
-007fd758,cScopedResource<mercs::rCnsWaistControl>::valid,_ZNK15cScopedResourceIN5mercs16rCnsWaistControlEE5validEv
+007fd758,cScopedResource<mercs::rCnsWaistControl>::FUN_007fd758,_ZNK15cScopedResourceIN5mercs16rCnsWaistControlEE12FUN_007fd758Ev
 007fd854,nNetwork::PacketQueue<nNetwork::ProtocolUnrel::Header>::getCount,_ZNK8nNetwork11PacketQueueINS_13ProtocolUnrel6HeaderEE8getCountEv
 007fd87c,nNetwork::PacketQueue<nNetwork::ProtocolUnrel::Header>::getLength,_ZNK8nNetwork11PacketQueueINS_13ProtocolUnrel6HeaderEE9getLengthEv
 007fd894,nNetwork::PacketQueue<nNetwork::ProtocolHybrid::Header>::getCount,_ZNK8nNetwork11PacketQueueINS_14ProtocolHybrid6HeaderEE8getCountEv
@@ -6505,7 +6505,7 @@ vaddr,name,mangled
 00804498,cSystem::~cSystem,_ZN7cSystemD2Ev
 00804508,FUN_00804508,_Z12FUN_00804508Pi
 00804858,MtAllocator::vf1C,_ZN11MtAllocator4vf1CEPKctjt
-008048e0,MtDTI::getAllocator,_ZNK5MtDTI12getAllocatorEv
+008048e0,MtDTI::FUN_008048e0,_ZNK5MtDTI12FUN_008048e0Ev
 00806958,MtThread::FUN_00806958,_ZN8MtThread12FUN_00806958Ev
 0080723c,FUN_0080723c,_Z12FUN_0080723cPj6Handle
 00807268,__2snprintf,__2snprintf

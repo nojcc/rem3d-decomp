@@ -390,7 +390,7 @@ bool uEffect2D::FUN_0072085c() const {
 
 void uEffect2D::vf6C() {
     if (mpGenerator) {
-        DTI.getAllocator()->memFree(mpGenerator);
+        DTI.FUN_008048e0()->memFree(mpGenerator);
         mpGenerator = 0;
     }
     mGeneratorNum = mGeneratorMoveNum = 0;

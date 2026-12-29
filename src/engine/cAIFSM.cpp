@@ -385,7 +385,7 @@ void cAIFSMData::vf10(MtPropertyList* list) {
 cAIFSMData::~cAIFSMData() {
     clearCores();
     if (unk50) {
-        DTI.getAllocator()->memFree(unk50);
+        DTI.FUN_008048e0()->memFree(unk50);
     }
     unk4C = 0;
     unk50 = 0;

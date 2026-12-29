@@ -36,8 +36,8 @@ sScene::sScene(u32 unitNum, u32 entityNum) {
     mShowShadowTree = false;
     mShowWindTree = false;
     memset(mRange, 0, sizeof(mRange));
-    mpUnit = static_cast<cUnit**>(DTI.getAllocator()->memAlloc(unitNum * sizeof(cUnit*), 16));
-    mpNode = static_cast<Node*>(DTI.getAllocator()->memAlloc(entityNum * sizeof(Node), 16));
+    mpUnit = static_cast<cUnit**>(DTI.FUN_008048e0()->memAlloc(unitNum * sizeof(cUnit*), 16));
+    mpNode = static_cast<Node*>(DTI.FUN_008048e0()->memAlloc(entityNum * sizeof(Node), 16));
     memset(mUseBit, 0, sizeof(mUseBit));
     mDebugView = -1;
     unk528 = 0;
@@ -61,7 +61,7 @@ sScene::sScene(u32 unitNum, u32 entityNum) {
     mTextureMipLimit = 1;
     mTextureDetail = 0;
     for (u32 i = 0; i < 1; i++) {
-        unk120[i] = DTI.getAllocator()->memAlloc(0x30000, 16);
+        unk120[i] = DTI.FUN_008048e0()->memAlloc(0x30000, 16);
     }
     unk564 = 0;
     memset(unk118, 0, sizeof(unk118));
@@ -76,10 +76,10 @@ sScene::sScene(u32 unitNum, u32 entityNum) {
 
 sScene::~sScene() {
     vf18();
-    DTI.getAllocator()->memFree(mpUnit);
-    DTI.getAllocator()->memFree(mpNode);
+    DTI.FUN_008048e0()->memFree(mpUnit);
+    DTI.FUN_008048e0()->memFree(mpNode);
     for (u32 i = 0; i < 1; i++) {
-        DTI.getAllocator()->memFree(unk120[i]);
+        DTI.FUN_008048e0()->memFree(unk120[i]);
     }
     releaseResource(unk564);
     if (unk118[0]) {

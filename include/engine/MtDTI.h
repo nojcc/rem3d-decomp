@@ -20,7 +20,7 @@ class MtDTI {
     }
     virtual MtObject* newInstance() const;
 
-    MtAllocator* getAllocator() const;
+    MtAllocator* FUN_008048e0() const;
     const char* getName() const {
         return mName;
     }
@@ -94,7 +94,7 @@ u32 FUN_00478bfc(const char* str, u32 crc);
         return &DTI;                                                                                        \
     }                                                                                                       \
     static void* operator new(size_t size) throw() {                                                        \
-        return DTI.getAllocator()->memAlloc(size, 16, DTI.mID);                                             \
+        return DTI.FUN_008048e0()->memAlloc(size, 16, DTI.mID);                                             \
     }                                                                                                       \
     static void* operator new(size_t size, u32 align) throw()
 
@@ -102,29 +102,29 @@ u32 FUN_00478bfc(const char* str, u32 crc);
     MT_CLASS_COMMON;                       \
     static MyDTI DTI;                      \
     static void operator delete(void* p) { \
-        DTI.getAllocator()->memFree(p);    \
+        DTI.FUN_008048e0()->memFree(p);    \
     }
 
 // Allocation and release of an array of a registered class, for those that declare them.
 #define MT_ARRAY_NEW                                            \
     static void* operator new[](size_t size) throw() {          \
-        return DTI.getAllocator()->memAlloc(size, 16, DTI.mID); \
+        return DTI.FUN_008048e0()->memAlloc(size, 16, DTI.mID); \
     }
 
 #define MT_ARRAY_DELETE                      \
     static void operator delete[](void* p) { \
-        DTI.getAllocator()->memFree(p);      \
+        DTI.FUN_008048e0()->memFree(p);      \
     }
 
 // The same allocation for an array, and its release, for a class that has them out of line.
 #define MT_ALIGNED_ARRAY_NEW(T)                                    \
     void* T::operator new[](size_t size, u32 align) throw() {      \
-        return DTI.getAllocator()->memAlloc(size, align, DTI.mID); \
+        return DTI.FUN_008048e0()->memAlloc(size, align, DTI.mID); \
     }
 
 #define MT_ARRAY_DELETE_OUT_OF_LINE(T)   \
     void T::operator delete[](void* p) { \
-        DTI.getAllocator()->memFree(p);  \
+        DTI.FUN_008048e0()->memFree(p);  \
     }
 
 #define MT_NEW_INSTANCE(T)                    \
@@ -140,7 +140,7 @@ u32 FUN_00478bfc(const char* str, u32 crc);
 
 #define MT_ALIGNED_NEW(T)                                          \
     void* T::operator new(size_t size, u32 align) throw() {        \
-        return DTI.getAllocator()->memAlloc(size, align, DTI.mID); \
+        return DTI.FUN_008048e0()->memAlloc(size, align, DTI.mID); \
     }
 
 #endif

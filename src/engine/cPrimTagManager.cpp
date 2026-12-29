@@ -10,18 +10,18 @@ MT_ALIGNED_NEW(cPrimTagManager)
 cPrimTagManager::cPrimTagManager(u32 size)
     : mpTags(0), mpSortEntries(0), mSize(size),
       mTagNum(size / (sizeof(cPrimTagList::Tag) + sizeof(cPrimTagList::SortEntry))) {
-    mpTags = static_cast<cPrimTagList::Tag*>(DTI.getAllocator()->memAlloc(mTagNum * sizeof(cPrimTagList::Tag), 16));
+    mpTags = static_cast<cPrimTagList::Tag*>(DTI.FUN_008048e0()->memAlloc(mTagNum * sizeof(cPrimTagList::Tag), 16));
     mpSortEntries = static_cast<cPrimTagList::SortEntry*>(
-        DTI.getAllocator()->memAlloc(mTagNum * sizeof(cPrimTagList::SortEntry), 16));
+        DTI.FUN_008048e0()->memAlloc(mTagNum * sizeof(cPrimTagList::SortEntry), 16));
 }
 
 cPrimTagManager::~cPrimTagManager() {
     if (mpTags) {
-        DTI.getAllocator()->memFree(mpTags);
+        DTI.FUN_008048e0()->memFree(mpTags);
         mpTags = 0;
     }
     if (mpSortEntries) {
-        DTI.getAllocator()->memFree(mpSortEntries);
+        DTI.FUN_008048e0()->memFree(mpSortEntries);
         mpSortEntries = 0;
     }
 }

@@ -46,10 +46,10 @@ u32 rAIPathBase::HierarchyArea::FUN_001cb5fc() {
 
 void rAIPathBase::HierarchyArea::FUN_001cb604(u32 num) {
     if (mpLink) {
-        DTI.getAllocator()->memFree(mpLink);
+        DTI.FUN_008048e0()->memFree(mpLink);
     }
     if (num) {
-        mpLink = static_cast<u8*>(DTI.getAllocator()->memAlloc(num, 16));
+        mpLink = static_cast<u8*>(DTI.FUN_008048e0()->memAlloc(num, 16));
         memset(mpLink, 0, num);
         mNumberOfLink = num;
     }
@@ -61,10 +61,10 @@ u32 rAIPathBase::HierarchyArea::FUN_001cb670() {
 
 void rAIPathBase::HierarchyArea::FUN_001cb678(u32 num) {
     if (mpChild) {
-        DTI.getAllocator()->memFree(mpChild);
+        DTI.FUN_008048e0()->memFree(mpChild);
     }
     if (num) {
-        mpChild = static_cast<u8*>(DTI.getAllocator()->memAlloc(num, 16));
+        mpChild = static_cast<u8*>(DTI.FUN_008048e0()->memAlloc(num, 16));
         memset(mpChild, 0, num);
         mNumberOfChild = num;
     }
@@ -116,10 +116,10 @@ void rAIPathBase::HierarchyArea::FUN_001cb7f4(u32 child, u32 index) {
 
 rAIPathBase::HierarchyArea::~HierarchyArea() {
     if (mpChild) {
-        DTI.getAllocator()->memFree(mpChild);
+        DTI.FUN_008048e0()->memFree(mpChild);
     }
     if (mpLink) {
-        DTI.getAllocator()->memFree(mpLink);
+        DTI.FUN_008048e0()->memFree(mpLink);
     }
     if (mpGeometryList) {
         for (u32 i = 0; i < mNumberOfGeometry; i++) {

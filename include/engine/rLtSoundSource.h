@@ -19,10 +19,10 @@ class rLtSoundSource : public cResource {
     class Unk00861720 : public MtFileStream {
       public:
         static void* operator new(size_t size) throw() {
-            return rLtSoundSource::DTI.getAllocator()->memAlloc(size, 16);
+            return rLtSoundSource::DTI.FUN_008048e0()->memAlloc(size, 16);
         }
         static void operator delete(void* p) {
-            rLtSoundSource::DTI.getAllocator()->memFree(p);
+            rLtSoundSource::DTI.FUN_008048e0()->memFree(p);
         }
 
         virtual ~Unk00861720() {

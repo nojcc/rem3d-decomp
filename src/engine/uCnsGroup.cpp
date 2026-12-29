@@ -22,7 +22,7 @@ uCnsGroup::~uCnsGroup() {
     for (u32 i = 0; i < mGroupNum; i++) {
         delete mpGroups[i];
     }
-    DTI.getAllocator()->memFree(mpGroups);
+    DTI.FUN_008048e0()->memFree(mpGroups);
 }
 
 uCnsGroup::cGroup* uCnsGroup::vf80(u32 no) {
@@ -44,7 +44,7 @@ void uCnsGroup::FUN_006a9e20(u32 num) {
     }
     vf5C();
     if (num) {
-        cGroup** groups = static_cast<cGroup**>(DTI.getAllocator()->memAlloc(num * sizeof(cGroup*), 16));
+        cGroup** groups = static_cast<cGroup**>(DTI.FUN_008048e0()->memAlloc(num * sizeof(cGroup*), 16));
         u32 keep = MtMin(num, mGroupNum);
         for (u32 i = 0; i < keep; i++) {
             groups[i] = mpGroups[i];
@@ -59,14 +59,14 @@ void uCnsGroup::FUN_006a9e20(u32 num) {
             }
         }
         if (mpGroups) {
-            DTI.getAllocator()->memFree(mpGroups);
+            DTI.FUN_008048e0()->memFree(mpGroups);
         }
         mpGroups = groups;
     } else {
         for (u32 i = 0; i < mGroupNum; i++) {
             delete mpGroups[i];
         }
-        DTI.getAllocator()->memFree(mpGroups);
+        DTI.FUN_008048e0()->memFree(mpGroups);
         mpGroups = 0;
     }
     mGroupNum = num;
@@ -124,7 +124,7 @@ void uCnsGroup::cGroup::FUN_006aa344(u32 num) {
     }
     vf20(false);
     if (num) {
-        cNode** nodes = static_cast<cNode**>(DTI.getAllocator()->memAlloc(num * sizeof(cNode*), 16));
+        cNode** nodes = static_cast<cNode**>(DTI.FUN_008048e0()->memAlloc(num * sizeof(cNode*), 16));
         u32 keep = MtMin(num, mNodeNum);
         for (u32 i = 0; i < keep; i++) {
             nodes[i] = mpNodes[i];
@@ -139,7 +139,7 @@ void uCnsGroup::cGroup::FUN_006aa344(u32 num) {
             }
         }
         if (mpNodes) {
-            DTI.getAllocator()->memFree(mpNodes);
+            DTI.FUN_008048e0()->memFree(mpNodes);
         }
         mpNodes = nodes;
     } else {
@@ -147,7 +147,7 @@ void uCnsGroup::cGroup::FUN_006aa344(u32 num) {
             delete mpNodes[i];
         }
         if (mpNodes) {
-            DTI.getAllocator()->memFree(mpNodes);
+            DTI.FUN_008048e0()->memFree(mpNodes);
             mpNodes = 0;
         }
     }
@@ -279,7 +279,7 @@ uCnsGroup::cGroup::~cGroup() {
     for (u32 i = 0; i < mNodeNum; i++) {
         delete mpNodes[i];
     }
-    DTI.getAllocator()->memFree(mpNodes);
+    DTI.FUN_008048e0()->memFree(mpNodes);
     if (mpChildren) {
         delete[] mpChildren;
         mpChildren = 0;

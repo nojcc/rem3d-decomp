@@ -29,7 +29,7 @@ Buffer::~Buffer() {
 
 DMABuffer::~DMABuffer() {
     if (unk18) {
-        DTI.getAllocator()->memFree(unk18);
+        DTI.FUN_008048e0()->memFree(unk18);
     }
 }
 

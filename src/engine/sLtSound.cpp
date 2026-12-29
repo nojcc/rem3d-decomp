@@ -486,15 +486,15 @@ inline sLtSound::Request* sLtSound::takeRequest() {
     return request;
 }
 
-// The original unlocks on each path of the ring, and has a nop between loading r0 and the call of Request::clear,
-// without loading r0 again. Here the two paths share one unlock and clear is inlined.
+// The original unlocks on each path of the ring, and has a nop between loading r0 and the call of
+// Request::FUN_0068f62c, without loading r0 again. Here the two paths share one unlock and it is inlined.
 void sLtSound::FUN_00683558(cResource* se, u32 id, const void* owner, const void* param, u32 unk0, u32 type,
                             u32 command, u32 unk1, u32 unk2) {
     Request* request = takeRequest();
     if (!request) {
         return;
     }
-    request->clear();
+    request->FUN_0068f62c();
     setResource(request->mpSeRef, se);
     request->mpSe = se;
     request->mId = id;
@@ -562,7 +562,7 @@ void sLtSound::FUN_00690f18(s32 note, uSoundSequence::Channel* channel) {
 }
 
 #ifdef NON_MATCHING
-// The original calls clear; here it is inlined.
+// The original calls FUN_0068f62c; here it is inlined.
 sLtSound::Request::Request() {
     mpSe = 0;
     mId = 0;
@@ -573,11 +573,11 @@ sLtSound::Request::Request() {
     mParam.reset();
     mpSeRef = 0;
     mpBankRef = 0;
-    clear();
+    FUN_0068f62c();
 }
 #endif
 
-void sLtSound::Request::clear() {
+void sLtSound::Request::FUN_0068f62c() {
     mpSe = 0;
     mId = 0;
     mpOwner = 0;
@@ -591,8 +591,8 @@ void sLtSound::Request::clear() {
 }
 
 #ifdef NON_MATCHING
-// The original unlocks on each path of the ring, and has a nop between loading r0 and the call of Request::clear,
-// without loading r0 again. Here the two paths share one unlock and clear is inlined.
+// The original unlocks on each path of the ring, and has a nop between loading r0 and the call of
+// Request::FUN_0068f62c, without loading r0 again. Here the two paths share one unlock and it is inlined.
 void sLtSound::FUN_00691690(rLtSoundBank* bank, u32 program, u32 region, s32 pan, u32 priority,
                             uSoundSequence::Channel* channel, u32 velocity, u32 note, u32 category, f32 volume,
                             f32 pitch) {
@@ -609,7 +609,7 @@ void sLtSound::FUN_00691690(rLtSoundBank* bank, u32 program, u32 region, s32 pan
     if (!request) {
         return;
     }
-    request->clear();
+    request->FUN_0068f62c();
     setResource(request->mpBankRef, bank);
     request->mPriority = priority;
     request->mId = note;

@@ -35,8 +35,8 @@ MtObject* FUN_00130d9c(MtObject* source, MtObject* dest, u32 exact) {
             copied = true;
         } else if (to != from) {
             u32 num = from->mLength;
-            MtArray::DTI.getAllocator()->memFree(to->mpArray);
-            to->mpArray = static_cast<MtObject**>(MtArray::DTI.getAllocator()->memAlloc(num * sizeof(MtObject*), 16));
+            MtArray::DTI.FUN_008048e0()->memFree(to->mpArray);
+            to->mpArray = static_cast<MtObject**>(MtArray::DTI.FUN_008048e0()->memAlloc(num * sizeof(MtObject*), 16));
             memcpy(to->mpArray, from->mpArray, num * sizeof(MtObject*));
             to->mLength = num;
             to->unk08 = num;
@@ -731,7 +731,7 @@ cGeometryJointGroup::~cGeometryJointGroup() {
         delete mpFreeObject;
     }
     if (mpUniqueID) {
-        cObjectBase::DTI.getAllocator()->memFree(mpUniqueID);
+        cObjectBase::DTI.FUN_008048e0()->memFree(mpUniqueID);
     }
     if (mpMotionSequenceSupport) {
         delete mpMotionSequenceSupport;
@@ -760,11 +760,11 @@ void cGeometryJointGroup::FUN_00139a34(u32 number) {
     if (mUniqueIDNum != number) {
         u32* old = mpUniqueID;
         if (old) {
-            cObjectBase::DTI.getAllocator()->memFree(old);
+            cObjectBase::DTI.FUN_008048e0()->memFree(old);
             mpUniqueID = 0;
         }
         u32 size = number * sizeof(u32);
-        mpUniqueID = static_cast<u32*>(cObjectBase::DTI.getAllocator()->memAlloc(size, 16));
+        mpUniqueID = static_cast<u32*>(cObjectBase::DTI.FUN_008048e0()->memAlloc(size, 16));
         mUniqueIDNum = number;
     }
 }

@@ -20,7 +20,7 @@ bool rCnsTinyChain::vf2C(MtStream& stream) {
     in.FUN_001ddd30(&unk70, sizeof(unk70));
     if (unk70.unk00) {
         u32 size = unk70.unk00 * sizeof(Unk98);
-        unk98 = static_cast<Unk98*>(DTI.getAllocator()->memAlloc(size, 16));
+        unk98 = static_cast<Unk98*>(DTI.FUN_008048e0()->memAlloc(size, 16));
         if (!unk98) {
             vf3C();
             return false;
@@ -29,7 +29,7 @@ bool rCnsTinyChain::vf2C(MtStream& stream) {
     }
     if (unk70.unk04) {
         u32 size = unk70.unk04 * sizeof(Unk9C);
-        unk9C = static_cast<Unk9C*>(DTI.getAllocator()->memAlloc(size, 16));
+        unk9C = static_cast<Unk9C*>(DTI.FUN_008048e0()->memAlloc(size, 16));
         if (!unk9C) {
             vf3C();
             return false;
@@ -42,20 +42,20 @@ bool rCnsTinyChain::vf2C(MtStream& stream) {
 void rCnsTinyChain::vf3C() {
     memset(&unk70, 0, sizeof(unk70));
     if (unk98) {
-        DTI.getAllocator()->memFree(unk98);
+        DTI.FUN_008048e0()->memFree(unk98);
         unk98 = 0;
     }
     if (unk9C) {
-        DTI.getAllocator()->memFree(unk9C);
+        DTI.FUN_008048e0()->memFree(unk9C);
         unk9C = 0;
     }
 }
 
 rCnsTinyChain::~rCnsTinyChain() {
     if (unk98) {
-        DTI.getAllocator()->memFree(unk98);
+        DTI.FUN_008048e0()->memFree(unk98);
     }
     if (unk9C) {
-        DTI.getAllocator()->memFree(unk9C);
+        DTI.FUN_008048e0()->memFree(unk9C);
     }
 }

@@ -54,7 +54,7 @@ void YuvBuffer::FUN_0046ef38(u32 format, u32 width, u32 height) {
     clear();
     u32 stride = static_cast<s16>(width) * 2;
     mSize = stride * static_cast<s16>(height);
-    mpData = DTI.getAllocator()->memAlloc(mSize, 64);
+    mpData = DTI.FUN_008048e0()->memAlloc(mSize, 64);
     mFormat = format;
     mWight = width;
     mHeight = height;

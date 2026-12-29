@@ -50,7 +50,7 @@ class uMovie : public cUnit {
     static MtAllocator* getMovieAllocator() {
         MtAllocator* allocator = DAT_008be728;
         if (!allocator) {
-            allocator = DTI.getAllocator();
+            allocator = DTI.FUN_008048e0();
         }
         return allocator;
     }

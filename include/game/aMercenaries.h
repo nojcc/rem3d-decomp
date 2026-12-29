@@ -35,7 +35,8 @@ class aMercenaries : public aStageBase {
     virtual void vf38();
     virtual void vf3C();
     virtual const char* vf4C() const = 0;
-    virtual s32 vf50() const = 0; // probably the stage's number
+    // 0 to 11 in the order of the names, but aS00c0 gives 11 like aS00b0. It goes to sSoundManager::FUN_005ab2fc.
+    virtual s32 vf50() const = 0;
 
     cResource* unk1A4;
     u8 unk1A8;

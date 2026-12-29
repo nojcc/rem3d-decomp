@@ -20,13 +20,13 @@ template <class T> class cScopedResource : public MtObject {
     }
     // True while a resource is held.
     operator Bool() const {
-        return mp ? &cScopedResource::valid : 0;
+        return mp ? &cScopedResource::FUN_007fd758 : 0;
     }
 
     T* mp;
 
   private:
-    void valid() const {
+    void FUN_007fd758() const {
     }
 };
 

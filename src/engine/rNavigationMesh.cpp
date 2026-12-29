@@ -28,7 +28,7 @@ u32 rNavigationMesh::nodeData::FUN_00250a80() {
 
 // The names are ours.
 static inline void newWords(u32*& words, u32 num) {
-    words = static_cast<u32*>(rNavigationMesh::nodeData::DTI.getAllocator()->memAlloc(num * sizeof(u32), 16));
+    words = static_cast<u32*>(rNavigationMesh::nodeData::DTI.FUN_008048e0()->memAlloc(num * sizeof(u32), 16));
     memset(words, 0, num * sizeof(u32));
 }
 
@@ -50,12 +50,12 @@ void rNavigationMesh::nodeData::FUN_00250a88(u32 num) {
         for (u32 i = 0; i < kept; i++) {
             words[i] = mpAttribute[i];
         }
-        DTI.getAllocator()->memFree(mpAttribute);
+        DTI.FUN_008048e0()->memFree(mpAttribute);
         newWords(mpAttribute, num);
         for (u32 i = 0; i < kept; i++) {
             mpAttribute[i] = words[i];
         }
-        DTI.getAllocator()->memFree(words);
+        DTI.FUN_008048e0()->memFree(words);
     } else {
         newWords(mpAttribute, num);
     }
@@ -81,16 +81,16 @@ rNavigationMesh::nodeData::nodeData() {
 rNavigationMesh::nodeData::~nodeData() {
     if (!unk44) {
         if (mpAttribute) {
-            DTI.getAllocator()->memFree(mpAttribute);
+            DTI.FUN_008048e0()->memFree(mpAttribute);
         }
         if (unk2C) {
-            DTI.getAllocator()->memFree(unk2C);
+            DTI.FUN_008048e0()->memFree(unk2C);
         }
         if (unk34) {
-            DTI.getAllocator()->memFree(unk34);
+            DTI.FUN_008048e0()->memFree(unk34);
         }
         if (unk3C) {
-            DTI.getAllocator()->memFree(unk3C);
+            DTI.FUN_008048e0()->memFree(unk3C);
         }
     }
 }

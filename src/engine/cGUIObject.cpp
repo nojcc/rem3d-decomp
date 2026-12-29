@@ -17,7 +17,7 @@ cGUIObject::cGUIObject()
 cGUIObject::~cGUIObject() {
     Unk64* tracks = mpUnk64;
     if (tracks) {
-        DTI.getAllocator()->memFree(tracks);
+        DTI.FUN_008048e0()->memFree(tracks);
         mpUnk64 = 0;
     }
     for (cGUIObject* child = mpChild; child;) {
@@ -437,7 +437,7 @@ void cGUIObject::FUN_00130748(cGUIObject* next) {
 }
 
 void* cGUIObject::vf38(u32 size) {
-    return DTI.getAllocator()->memAlloc(size, 16);
+    return DTI.FUN_008048e0()->memAlloc(size, 16);
 }
 
 void cGUIObject::FUN_00130788(cGUIObject* child) {

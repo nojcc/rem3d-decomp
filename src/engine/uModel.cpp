@@ -167,7 +167,7 @@ uModel::Motion::Motion() {
 }
 
 uModel::Motion::~Motion() {
-    DTI.getAllocator()->memFree(unk128);
+    DTI.FUN_008048e0()->memFree(unk128);
 }
 
 MtObject* uModel::Constraint::MyDTI::newInstance() const {
@@ -195,14 +195,14 @@ void uModel::FUN_0063b1fc(u32 num) {
     }
     u32 jointNum = unk258;
     for (u32 i = 0; i < mBlendNum; i++) {
-        DTI.getAllocator()->memFree(mMotion[i].unk128);
+        DTI.FUN_008048e0()->memFree(mMotion[i].unk128);
         mMotion[i].unk128 = 0;
     }
     mBlendNum = num;
     if (jointNum) {
         for (u32 i = 0; i < mBlendNum; i++) {
             u32 size = jointNum * sizeof(Motion::Unk128);
-            Motion::Unk128* work = static_cast<Motion::Unk128*>(DTI.getAllocator()->memAlloc(size, 16));
+            Motion::Unk128* work = static_cast<Motion::Unk128*>(DTI.FUN_008048e0()->memAlloc(size, 16));
             mMotion[i].unk128 = work;
             if (work) {
                 memset(work, 0, size);
@@ -448,17 +448,17 @@ uModel::uModel() {
 uModel::~uModel() {
     delete[] unk25C;
     unk25C = 0;
-    DTI.getAllocator()->memFree(unk264);
+    DTI.FUN_008048e0()->memFree(unk264);
     if (unkC04) {
         for (u32 i = 0; i < unkC08; i++) {
             sScene::getInstance()->FUN_00620258(unkC04[i]);
         }
-        DTI.getAllocator()->memFree(unkC04);
+        DTI.FUN_008048e0()->memFree(unkC04);
     }
     for (u32 i = 0; i < 16; i++) {
         releaseResource(mpMotionList[i]);
     }
-    DTI.getAllocator()->memFree(unkC40);
+    DTI.FUN_008048e0()->memFree(unkC40);
 }
 #endif
 
