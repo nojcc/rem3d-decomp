@@ -22,11 +22,27 @@ class cNetInterpMove;
 class cSwitchParts;
 class cZoneUser;
 
+class uCharaBase;
+
 // What cHitInfoPool holds: a hit on a character. Only the members used are declared; the name is ours.
 struct Unk00498bf0 {
-    char unk00[0x48];
+    // Probably the number of the attack. The name is ours.
+    u32 getAttackNo() const {
+        return unk44 & 0xff;
+    }
+
+    char unk00[0x38];
+    uCharaBase* unk38; // probably who it comes from
+    uCharaBase* unk3C; // probably what struck
+    char unk40[4];
+    u32 unk44; // its low byte is probably the number of the attack
     f32 unk48;
-    char unk4C[0x3c];
+    char unk4C[0xc];
+    u32 unk58; // flags
+    u32 unk5C; // flags
+    char unk60[0x10];
+    f32 unk70; // probably the damage
+    char unk74[0x14];
 };
 
 // A word read as an integer or as a number. The names are ours.

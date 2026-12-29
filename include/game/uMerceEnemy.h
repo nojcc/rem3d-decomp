@@ -23,9 +23,9 @@ class uMerceEnemy : public uEnemyBase {
     virtual void vfC8(u32 arg1, u32 arg2, u32 arg3);
     virtual void vfCC() {
     } // removed from every vtable in the image
-    virtual void vfD0();
-    virtual void vfD4();
-    virtual void vfD8();
+    virtual bool vfD0(const Unk00498bf0& hit);           // probably takes a hit
+    virtual void vfD4(const Unk00498bf0& hit);           // probably counts the hit's damage
+    virtual f32 vfD8(const Unk00498bf0& hit, f32 value); // probably changes the damage
     virtual void vfDC(u32 arg, u32 arg2);
     virtual void vfE0();
     virtual void vfE4() {
