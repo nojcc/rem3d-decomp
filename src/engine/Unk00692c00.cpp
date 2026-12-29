@@ -1,5 +1,7 @@
 #include "engine/Unk00692c00.h"
 
+#include "engine/sNetwork.h"
+
 void Unk00692c00::vf18() {
 }
 

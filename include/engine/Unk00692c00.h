@@ -3,13 +3,9 @@
 
 #include "engine/SessionListener.h"
 
-// Takes a session's errors.
-class Unk00693470 {
-  public:
-    void FUN_00693470(const MtNetObject::Fatal* error); // probably reports it
-};
+class sNetwork;
 
-// A listener that passes the errors on. It registers no class of its own.
+// A listener that passes the errors on to sNetwork, which holds it. It registers no class of its own.
 class Unk00692c00 : public nNetwork::SessionListener {
   public:
     virtual void vf18();
@@ -21,7 +17,7 @@ class Unk00692c00 : public nNetwork::SessionListener {
     virtual void vf3C(bool succeeded, const MtNetObject::Fatal* error);
     virtual void vf40(bool succeeded, u32 arg1, const MtNetObject::Fatal* error);
 
-    Unk00693470* mpTarget; // the name is ours
+    sNetwork* mpTarget; // the name is ours
 };
 
 #endif

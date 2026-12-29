@@ -4,6 +4,7 @@
 #include "engine/MtNetObject.h"
 #include "engine/MtSingleton.h"
 #include "engine/Session.h"
+#include "engine/Unk00692c00.h"
 
 namespace nNetwork {
 class Connect;
@@ -20,6 +21,7 @@ class sNetwork : public cSystem {
     nNetwork::SessionDatabase* FUN_0071d9a0() const;
     // Takes a packet that a protocol received. Not inline.
     void FUN_00693194(u32 type, u32 arg1, const void* data, u32 size);
+    void FUN_00693470(const MtNetObject::Fatal* error); // probably reports a session's error
 
     // These three are inline and read only sNetwork's data; whether sNetwork or sNetworkManage declares them is not
     // known. Their names are ours.
@@ -49,7 +51,9 @@ class sNetwork : public cSystem {
     nNetwork::Session* mpSession;
     nNetwork::Connect* mpConnect;
     nNetwork::Transport* mpTransport;
-    u8 unk68[0x154];
+    Unk00692c00 unk68; // its target is this object
+    // Holds mCallback, 16 of sNetwork::Callback, and mReceiveBuffer.
+    u8 unk70[0x14c];
     bool mBuffering;
     u32 mUnresponsiveLimit;
     bool mUseErrorEulaApplet;
