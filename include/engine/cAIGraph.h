@@ -20,9 +20,11 @@ class cAIGraph : public cAITask {
 
         // A link to another node. The name is ours.
         struct Link {
-            u32 unk00;
-            u32 unk04;
+            Node* unk00; // the node it leads to
+            f32 unk04;
             Link* unk08; // the next link
+            u32 unk0C;
+            u8 unk10;
 
             // Takes the link out of its chain. The name is ours.
             void unlink() {
@@ -98,10 +100,10 @@ class cAIGraph : public cAITask {
     u16 unk64; // 0 if there is no unk78
     u16 unk66;
     char unk68[4];
-    void* unk6C;
-    Area* unk70; // the areas
-    void* unk74;
-    void* unk78;
+    Node::Link* unk6C; // unk5C links
+    Area* unk70;       // the areas
+    Node::Link* unk74; // unk62 links
+    Node::Link* unk78; // unk64 links
 };
 
 #endif
