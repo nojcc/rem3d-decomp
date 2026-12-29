@@ -146,7 +146,7 @@ bool sScene::FUN_00621020(cDraw* view) {
 }
 
 // 006210b0. The original keeps the draw mode's mask and the number of units in other registers.
-void* sScene::FUN_006210b0(cDraw* view, bool second) {
+nDraw::RasterizerState* sScene::FUN_006210b0(cDraw* view, bool second) {
     u32 bit = 1 << view->mState.unkB4_1;
     const Range* range = &mRange[KIND_GAS];
     for (u32 i = 0; i < range->mNum; i++) {

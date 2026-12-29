@@ -10,8 +10,9 @@
 class cResource;
 
 namespace nDraw {
+class RasterizerState;
 class Texture;
-}
+} // namespace nDraw
 
 // The system that keeps the units of a scene. The members' names are the engine's where it declares them as
 // properties.
@@ -76,7 +77,7 @@ class sScene : public cSystem {
     void FUN_0062133c(cUnit* unit); // probably takes the unit out again
     bool FUN_00620178(cDraw* view, u32 group);
     bool FUN_00621020(cDraw* view);
-    void* FUN_006210b0(cDraw* view, bool second);
+    nDraw::RasterizerState* FUN_006210b0(cDraw* view, bool second);
     static int FUN_00621404(const void* a, const void* b);
     static u32 FUN_0062143c(cUnit* unit); // the key by which the units are sorted
     void FUN_0061f974();                  // probably loads the textures the scene draws with
