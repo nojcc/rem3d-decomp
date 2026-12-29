@@ -15,35 +15,41 @@ class rEnemyParam : public cResource {
     class cParam : public MtObject {
         MT_CLASS(cParam)
 
+        // The values, which the constructor clears as one block. The names of the type and of mValues are ours; the
+        // unk members keep their offsets in cParam.
+        struct Values {
+            f32 mHP;
+            f32 unk8; // special HP
+            f32 mPartsHp[7];
+            u32 mRank;
+            f32 mParasResist[7];
+            // Resistance to each kind of attack.
+            f32 unk48; // handgun
+            f32 unk4C; // shotgun
+            f32 unk50; // sniper rifle
+            f32 unk54; // machine gun
+            f32 unk58; // magnum
+            f32 unk5C; // assault rifle
+            f32 unk60; // individual guns
+            f32 unk64; // grenade
+            f32 unk68; // "Milly", probably a weapon
+            f32 unk6C; // explosion
+            f32 unk70; // fire
+            f32 unk74; // flash
+            f32 unk78; // electricity
+            f32 unk7C; // acid
+            f32 unk80; // ice
+            f32 unk84; // CQC
+            f32 unk88; // traps
+            f32 mEmAtk[2];
+        };
+
         cParam() {
-            memset(&mHP, 0, sizeof(cParam) - sizeof(MtObject));
+            memset(&mValues, 0, sizeof(mValues));
         }
         virtual void vf10(MtPropertyList* list);
 
-        f32 mHP;
-        f32 unk8; // special HP
-        f32 mPartsHp[7];
-        u32 mRank;
-        f32 mParasResist[7];
-        // Resistance to each kind of attack.
-        f32 unk48; // handgun
-        f32 unk4C; // shotgun
-        f32 unk50; // sniper rifle
-        f32 unk54; // machine gun
-        f32 unk58; // magnum
-        f32 unk5C; // assault rifle
-        f32 unk60; // individual guns
-        f32 unk64; // grenade
-        f32 unk68; // "Milly", probably a weapon
-        f32 unk6C; // explosion
-        f32 unk70; // fire
-        f32 unk74; // flash
-        f32 unk78; // electricity
-        f32 unk7C; // acid
-        f32 unk80; // ice
-        f32 unk84; // CQC
-        f32 unk88; // traps
-        f32 mEmAtk[2];
+        Values mValues;
     };
 
     rEnemyParam();
