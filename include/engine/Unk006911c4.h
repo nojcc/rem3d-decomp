@@ -9,7 +9,7 @@
 void FUN_003a2710(s8 bus); // probably removes the bus's effect
 void FUN_003a2db4(s8 bus, bool enable);
 void FUN_003a2e44(s8 bus, f32 volume);
-void FUN_003a2e78(s8 bus, void (*callback)(void*, void*, void*), void* arg);
+void FUN_003a2e78(s8 bus, void (*callback)(s32** channels, u32 samples, void* arg), void* arg);
 
 // An effect on one of the sound library's buses: probably the reverb.
 class Unk006911c4 {
@@ -34,8 +34,8 @@ class Unk006911c4 {
     }
 
     // Processes one frame of the bus under the lock.
-    static void FUN_006911c4(void* frame, void* work, void* arg);
-    void FUN_001001c4(void* frame, void* work);
+    static void FUN_006911c4(s32** channels, u32 samples, void* arg);
+    void FUN_001001c4(s32** channels, u32 samples);
     void FUN_006911f8(const Param& param);
 
     // The names of the helpers from here on are ours.
