@@ -113,7 +113,7 @@ The README's badges read `badges/code.json` and `badges/functions.json` on the p
 ## Checks
 
 ```bash
-python3 tools/check.py                # formatting, lint, declarations, tables, game data, tests, build, classes, link order
+python3 tools/check.py                # every check: formatting and lint, the source checks, tests, build, classes, link order
 python3 tools/check.py --fix          # apply the formatters and sort the tables first
 python3 tools/progress.py             # matched code bytes
 python3 tools/check.py --only classes  # sizes and parents against the registrations

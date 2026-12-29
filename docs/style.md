@@ -39,6 +39,37 @@ order check holds this.
 A header holds one class, or a few that only make sense together; a class nested in another is declared in the outer
 class's header. Each type is declared in one place.
 
+## Typed members and single definitions
+
+- A field is a member of its class, reached by name: no offset added to a pointer, no cast to reach into an object,
+  no struct of filler that stands for part of another class. An offset that the game's own data holds is data, and is
+  used as it is. An unknown field is `unk1C` at its real offset.
+- A pointer has its type. `void*` is for memory that has none: allocators, copies of bytes.
+- Each object is described once: one type, in one header, that everything uses.
+- A helper, macro, constant or enum is defined once, where its users can include it.
+
+```cpp
+// not this                                  // this
+void takeHit(void* player) {                 class Player {
+    *(int*)((char*)player + 4) -= 10;            char* name;
+}                                                s32 health;
+                                                 void takeHit() { health -= 10; }
+                                             };
+```
+
+`tools/check.py` holds this with `offsets`, `void-pointers`, `layouts` and `helpers`; the scripts in
+`tools/checks/` say what each reports and what it cannot see, so a pass does not show that the rules are met.
+
+Where the code has to stay as it is, list it in `config/us/exceptions.json`, under the check's name:
+
+```json
+{"file": "include/engine/cDraw.h", "symbol": "cDraw::allocConstants", "kind": "reinterpret-cast", "count": 2,
+ "reason": "frame memory arena"}
+```
+
+`symbol` and `kind` are as the check prints them (`file:line: symbol [kind]`), `count` is 1 when left out, and the
+reason says in plain words why this is right. An entry that allows more than there is fails too: lower or remove it.
+
 ## The two programs
 
 The Mercenaries and the Revelations demo both define classes such as `uActionIcon`. Their symbols differ in an
