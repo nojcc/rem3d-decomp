@@ -4,12 +4,14 @@
 #include "engine/cSystem.h"
 #include "engine/MtMatrix.h"
 #include "engine/MtPropertyList.h"
+#include "engine/MtSingleton.h"
 #include "engine/Unk006911c4.h"
 
 #include <math.h>
 
 class sLtSound : public cSystem {
     MT_CLASS(sLtSound)
+    MT_PLAIN_SINGLETON(sLtSound)
 
     class CategoryFilter : public MtObject {
         MT_CLASS(CategoryFilter)
@@ -126,6 +128,9 @@ class sLtSound : public cSystem {
     void FUN_00688048(u32 value);
 
     void FUN_0068f400(u32 no, bool enable);
+    // Probably removes a task that runs on the object.
+    void FUN_0068d00c(MtObject* object, void (MtObject::*task)()); // not written
+    void FUN_006893a4(f32 value, bool arg);                        // not written
 
     char unk14[0x938c];
     Reverb mReverb[2];

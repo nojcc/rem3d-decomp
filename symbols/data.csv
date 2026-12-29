@@ -964,7 +964,7 @@ vaddr,name,unit
 008be7d4,_ZN12sLtPrimitive10mpInstanceE,
 008be7d8,_ZN9sLtRender10mpInstanceE,
 008be7dc,_ZN9sLtShader10mpInstanceE,
-008be7e0,DAT_008be7e0,
+008be7e0,_ZN8sLtSound10mpInstanceE,
 008be7e4,_ZN5sMain13mBuildVersionE,
 008be7e8,_ZN5sMain10mpInstanceE,
 008be7ec,_ZN6sMouse10mpInstanceE,

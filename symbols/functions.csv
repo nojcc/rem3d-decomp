@@ -3646,8 +3646,8 @@ vaddr,name,mangled
 0067c614,nNetwork::QueueBase::operator delete,_ZN8nNetwork9QueueBasedlEPv
 00686738,sLtSound::CategoryFilter::MyDTI::~MyDTI,_ZN8sLtSound14CategoryFilter5MyDTID1Ev
 00686778,sLtSound::CategoryFilter::~CategoryFilter,_ZN8sLtSound14CategoryFilterD0Ev
-006893a4,Unk0068d00c::FUN_006893a4,_ZN11Unk0068d00c12FUN_006893a4Efb
-0068d00c,Unk0068d00c::FUN_0068d00c,_ZN11Unk0068d00c12FUN_0068d00cEP8MtObjectMS1_FvvE
+006893a4,sLtSound::FUN_006893a4,_ZN8sLtSound12FUN_006893a4Efb
+0068d00c,sLtSound::FUN_0068d00c,_ZN8sLtSound12FUN_0068d00cEP8MtObjectMS0_FvvE
 0068da88,sLtSound::MyDTI::~MyDTI,_ZN8sLtSound5MyDTID1Ev
 0068eb94,sLtSound::Reverb::setDensity,_ZN8sLtSound6Reverb10setDensityEf
 0068ebf4,sLtSound::Reverb::setERLevel,_ZN8sLtSound6Reverb10setERLevelEf

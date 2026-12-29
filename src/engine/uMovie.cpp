@@ -3,6 +3,7 @@
 #include "engine/uMovie.h"
 #include "engine/MtNew.h"
 #include "engine/MtPropertyList.h"
+#include "engine/sLtSound.h"
 
 // 00649200. Not matched: the registers of this, of the two halves of the sleep's argument and of its factor come out
 // in another order. Its constant is the first of the file's table, which the property list reads past.
@@ -15,7 +16,7 @@ void uMovie::Player::Decoder::FUN_00649200() {
                 FUN_008085f4(milliSeconds(1));
             } while (unkB8);
         }
-        DAT_008be7e0->FUN_0068d00c(this, reinterpret_cast<void (MtObject::*)()>(&Decoder::FUN_00648c68));
+        sLtSound::mpInstance->FUN_0068d00c(this, reinterpret_cast<void (MtObject::*)()>(&Decoder::FUN_00648c68));
         Unk0091bd2c::FUN_003a502c(unkC8);
         unkC8 = 0;
     }
