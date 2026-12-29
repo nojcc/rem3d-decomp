@@ -288,9 +288,9 @@ u32 sEffect::FUN_0071aa9c() const {
 
 #ifdef NON_MATCHING
 // 0065f65c. The original calls the unlock and returns; here it is a tail call.
-void sEffect::FUN_0065f65c(const u32* mask, u32 arg) {
+void sEffect::FUN_0065f65c(const uMultiFilter::Pass* pass, cResource* texture) {
     FUN_0064eee4();
-    mMBF.draw(mask, arg);
+    mMBF.draw(pass, texture);
     FUN_0064ef7c();
 }
 

@@ -4,10 +4,10 @@
 #include "engine/MtRect.h"
 #include "engine/MtSingleton.h"
 #include "engine/MtVector.h"
-#include "engine/Unk00266520.h"
 #include "engine/Unk0066de50.h"
 #include "engine/cSystem.h"
 #include "engine/cWind.h"
+#include "engine/uMultiBlurFilter.h"
 
 // The system of the effects. The members' names are the engine's where it declares them as properties.
 class sEffect : public cSystem {
@@ -28,7 +28,7 @@ class sEffect : public cSystem {
 
     // The motion blur filters. The names are ours, after the properties of the values.
     struct MBF {
-        Unk00266520* mpUnit[8];
+        uMultiBlurFilter* mpUnit[8];
         u32 mType : 8;
         u32 mPass : 8;
         u32 mNum : 8;
@@ -56,7 +56,7 @@ class sEffect : public cSystem {
         // Lets go of the units that have ended.
         void move() {
             for (u32 i = 0; i < 8; i++) {
-                Unk00266520* unit = mpUnit[i];
+                uMultiBlurFilter* unit = mpUnit[i];
                 if (unit) {
                     if (!unit->cUnit::vf0C()) {
                         mpUnit[i] = 0;
@@ -69,13 +69,13 @@ class sEffect : public cSystem {
                 }
             }
         }
-        void draw(const u32* mask, u32 arg) {
+        void draw(const uMultiFilter::Pass* pass, cResource* texture) {
             for (u32 i = 0; i < 8; i++) {
                 if (mpUnit[i] && mpUnit[i]->getBeFlag() != 2 && mpUnit[i]->getBeFlag() != 1) {
                     mpUnit[i] = 0;
                 }
-                if ((*mask & (1 << i)) && mType == 0 && mpUnit[i]) {
-                    mpUnit[i]->FUN_00266520(mask, arg);
+                if ((pass->unk00 & (1 << i)) && mType == 0 && mpUnit[i]) {
+                    mpUnit[i]->FUN_00266520(pass, texture);
                 }
             }
         }
@@ -142,7 +142,7 @@ class sEffect : public cSystem {
     void FUN_0065e5f8(const MtRange& range);
     void FUN_0065f640(u32 no, f32 dist);
     void setEffectVolume(u32 volume);
-    void FUN_0065f65c(const u32* mask, u32 arg);
+    void FUN_0065f65c(const uMultiFilter::Pass* pass, cResource* texture);
     void FUN_0065f6e4(u32 num);
     void FUN_0065f6ec(u32 pass);
     void FUN_0065f6f4(bool draw);

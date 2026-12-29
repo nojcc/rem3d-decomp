@@ -1075,7 +1075,7 @@ vaddr,name,mangled
 0025800c,cAIConditionTree::cAIConditionTree,_ZN16cAIConditionTreeC1Ev
 002581e0,cAIConditionTree::~cAIConditionTree,_ZN16cAIConditionTreeD1Ev
 0025e010,cParticleManager::MyDTI::~MyDTI,_ZN16cParticleManager5MyDTID1Ev
-00266520,Unk00266520::FUN_00266520,_ZN11Unk0026652012FUN_00266520EPKjj
+00266520,uMultiBlurFilter::FUN_00266520,_ZN16uMultiBlurFilter12FUN_00266520EPKN12uMultiFilter4PassEP9cResource
 00267658,Unk00267658::Unk00267658,_ZN11Unk00267658C1Ev
 002676a4,MtGeomLineSegment::vf10,_ZN17MtGeomLineSegment4vf10EP14MtPropertyList
 0026799c,MtGeomLineSegment::vf30,_ZN17MtGeomLineSegment4vf30ERK10MtGeometry
