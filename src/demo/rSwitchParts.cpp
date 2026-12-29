@@ -39,7 +39,7 @@ MT_NEW_INSTANCE(cSwitchParam)
 
 void cSwitchParam::Set::FUN_003f04cc() {
     for (u32 i = 0; i < 4; i++) {
-        mBits[i] = 0;
+        mParts[i] = 0;
     }
     mName = "";
 }
@@ -47,7 +47,7 @@ void cSwitchParam::Set::FUN_003f04cc() {
 void cSwitchParam::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mName", &mSet.mName, 1));
     list->FUN_002234b8(MtProperty(this, "param", MtProperty::TYPE_GROUP, 2));
-    list->FUN_002234b8(MtProperty(this, "mParts", mSet.mBits, 0x20, 4));
+    list->FUN_002234b8(MtProperty(this, "mParts", mSet.mParts, 0x20, 4));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 2));
     if (mpTarget) {
         MtPropertyList properties;
@@ -78,7 +78,7 @@ void rSwitchParts::FUN_003f0590() {
     for (u32 i = 0; i < 2; i++) {
         cSwitchParam* param = new cSwitchParam;
         for (u32 j = 0; j < 4; j++) {
-            param->mSet.mBits[j] = sets[i].mBits;
+            param->mSet.mParts[j] = sets[i].mBits;
         }
         param->mSet.mName = sets[i].mName;
         mSetList.push(param);
@@ -96,7 +96,7 @@ bool rSwitchParts::vf2C(MtStream& stream) {
     u32 num = reader.vf0C();
     for (u32 i = 0; i < num; i++) {
         cSwitchParam* param = new cSwitchParam;
-        reader.FUN_001ddd30(param->mSet.mBits, sizeof(param->mSet.mBits));
+        reader.FUN_001ddd30(param->mSet.mParts, sizeof(param->mSet.mParts));
         u32 length = reader.vf0C();
         char* str = new ((Unk00722300())) char[length + 1];
         reader.FUN_001dd668(str, length + 1);

@@ -17,7 +17,7 @@ sGameConfig::sGameConfig() {
     unk25 = 0;
     unk28 = 20;
     unk2C = 20;
-    mControls[0].unk04 = 0;
+    mControl[0].unk04 = 0;
 }
 
 sGameConfig::~sGameConfig() {

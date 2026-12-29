@@ -23,7 +23,7 @@ class cSwitchParts : public MtObject {
     uModel* mpModel;
     s8 unk08;
     cScopedResource<rSwitchParts> mResource;
-    u32 mPartsSelectCrc[4];
+    u32 mPartsSetCrc[4];
     u32 mSequenceSetCrc;
 };
 

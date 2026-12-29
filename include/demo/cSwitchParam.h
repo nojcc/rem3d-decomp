@@ -6,7 +6,8 @@
 
 namespace app {
 
-// 32 bytes. One set of a model's parts. Its functions are in rSwitchParts.cpp; the names of its members are ours.
+// 32 bytes. One set of a model's parts. Its functions are in rSwitchParts.cpp; the names of its members are ours,
+// except mParts and mName in Set, which are properties.
 class cSwitchParam : public MtObject {
     MT_CLASS(cSwitchParam)
 
@@ -16,11 +17,11 @@ class cSwitchParam : public MtObject {
         MtObject* mpObject;
     };
 
-    // The parts the set turns on, one bit each, and its name. The names are ours.
+    // The parts the set turns on, one bit each, and its name. Both names are property names; the struct's is ours.
     struct Set {
         void FUN_003f04cc(); // empties the set
 
-        u32 mBits[4];
+        u32 mParts[4];
         MtString mName;
     };
 

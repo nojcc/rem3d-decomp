@@ -72,7 +72,7 @@ class YuvBuffer : public MtObject {
             mpData = 0;
         }
         mFormat = 0;
-        mWidth = 0;
+        mWight = 0;
         mHeight = 0;
         mSize = 0;
         mTransferSize = 0;
@@ -83,7 +83,7 @@ class YuvBuffer : public MtObject {
 
     void* mpData;
     u32 mFormat;
-    u32 mWidth;
+    u32 mWight; // the width, as its property spells it
     u32 mHeight;
     u32 mSize;
     u32 mTransferSize;

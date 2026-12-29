@@ -32,7 +32,7 @@ class sGameConfig : public MtSingleton<sGameConfig> {
         unk2C = value;
     }
 
-    cControl mControls[1]; // the name is ours
+    cControl mControl[1];
     u8 unk24;
     u8 unk25;
     u32 unk28;

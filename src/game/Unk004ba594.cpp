@@ -7,7 +7,7 @@ extern template class MtSingleton<mercs::sGameConfig>;
 namespace mercs {
 
 void Unk004ba594::FUN_004ba594() {
-    unk04 = sGameConfig::getInstance()->mControls[0].unk08;
+    unk04 = sGameConfig::getInstance()->mControl[0].unk08;
     unk05 = sPad::mpInstance->FUN_004d3260(0);
     unk06 = sPad::mpInstance->FUN_004d324c(0);
     unk07 = sPad::mpInstance->FUN_004d31f4(0);

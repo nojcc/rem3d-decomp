@@ -18,12 +18,12 @@ class MtList : public MtObject {
 
     virtual void vf10(MtPropertyList* list);
 
-    MtList() : unk04(0), unk08(0), mAutoDelete(false) {
+    MtList() : unk04(0), unk08(0), mFlgAutoDelete(false) {
     }
 
     u32 unk04;
     u32 unk08;
-    bool mAutoDelete;
+    bool mFlgAutoDelete;
 };
 
 } // namespace MtCollisionUtil

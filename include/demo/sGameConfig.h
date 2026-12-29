@@ -25,7 +25,7 @@ class sGameConfig : public MtSingleton<sGameConfig> {
     virtual void vf18();
     virtual void vf1C();
 
-    cControl mControls[1]; // the name is ours
+    cControl mControl[1];
     u8 unk24;
     u8 unk25;
     u32 unk28;

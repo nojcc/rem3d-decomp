@@ -33,7 +33,7 @@ u32* rSwitchParts::FUN_006fdae8(u32 crc) const {
     for (u32 i = 0; i < mSetList.mLength; i++) {
         cSwitchParam* param = static_cast<cSwitchParam*>(mSetList.mpArray[i]);
         if (FUN_00478bfc(param->mSet.mName.c_str(), 0xffffffff) == crc) {
-            return param->mSet.mBits;
+            return param->mSet.mParts;
         }
     }
     return 0;
@@ -50,7 +50,7 @@ MT_NEW_INSTANCE(cSwitchParam)
 
 void cSwitchParam::Set::FUN_00502314() {
     for (u32 i = 0; i < 4; i++) {
-        mBits[i] = 0;
+        mParts[i] = 0;
     }
     mName = "";
 }
@@ -58,7 +58,7 @@ void cSwitchParam::Set::FUN_00502314() {
 void cSwitchParam::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mName", &mSet.mName, MtProperty::ATTR_READ_ONLY));
     list->FUN_002234b8(MtProperty(this, "param", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP));
-    list->FUN_002234b8(MtProperty(this, "mParts", mSet.mBits, MtProperty::ATTR_ARRAY, 4));
+    list->FUN_002234b8(MtProperty(this, "mParts", mSet.mParts, MtProperty::ATTR_ARRAY, 4));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, MtProperty::ATTR_GROUP));
     if (mpTarget) {
         MtPropertyList properties;
@@ -90,7 +90,7 @@ void rSwitchParts::FUN_005023d8() {
     for (u32 i = 0; i < 2; i++) {
         cSwitchParam* param = new cSwitchParam;
         for (u32 j = 0; j < 4; j++) {
-            param->mSet.mBits[j] = sets[i].mBits;
+            param->mSet.mParts[j] = sets[i].mBits;
         }
         param->mSet.mName = sets[i].mName;
         mSetList.push(param);
@@ -108,7 +108,7 @@ bool rSwitchParts::vf2C(MtStream& stream) {
     u32 num = reader.vf0C();
     for (u32 i = 0; i < num; i++) {
         cSwitchParam* param = new cSwitchParam;
-        reader.FUN_001ddd30(param->mSet.mBits, sizeof(param->mSet.mBits));
+        reader.FUN_001ddd30(param->mSet.mParts, sizeof(param->mSet.mParts));
         u32 length = reader.vf0C();
         char* str = new ((Unk00722300())) char[length + 1];
         reader.FUN_001dd668(str, length + 1);
