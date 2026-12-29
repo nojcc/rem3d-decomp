@@ -1,4 +1,5 @@
 #include "engine/MtMath.h"
+#include "engine/cDraw.h"
 #include "engine/cGUIInstAnimControl.h"
 #include "engine/cGUIInstAnimVariable.h"
 #include "engine/cGUIInstAnimation.h"
@@ -430,13 +431,13 @@ void cGUIInstNull::FUN_001ed338(Unk0046b3d0* context) {
         return;
     }
     context->mDepthState = depth;
-    Unk0048d374* device = context->unk04;
-    u32 state = device->unk228[DAT_008bfddc[context->mDepthState][context->unk08_16] & 0xfff];
+    cDraw* device = context->unk04;
+    u32 state = device->mState.unk108[DAT_008bfddc[context->mDepthState][context->unk08_16] & 0xfff];
     u8 ref = context->unk18_18 + context->unk18_2;
-    if (device->unk17C != state || device->unk174_0 != ref) {
-        device->unk17C = state;
-        device->unk174_0 = ref;
-        device->unk174_30 = 1;
+    if (device->mState.unk5C != state || device->mState.unk54_0 != ref) {
+        device->mState.unk5C = state;
+        device->mState.unk54_0 = ref;
+        device->mState.unk54_30 = 1;
     }
 }
 #endif

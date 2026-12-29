@@ -123,7 +123,7 @@ sScene::~sScene() {
 #ifdef NON_MATCHING
 // 00620178. The original keeps the values in other registers and sets the result to 0 earlier; 21 words differ.
 bool sScene::FUN_00620178(cDraw* view, u32 group) {
-    u32 bit = 1 << view->unk1D4_1;
+    u32 bit = 1 << view->mState.unkB4_1;
     const Range* range = &mRange[KIND_SHADOW];
     for (u32 i = 0; i < range->mNum; i++) {
         uShadow* shadow = static_cast<uShadow*>(mpUnit[range->mStart + i]);
@@ -133,20 +133,20 @@ bool sScene::FUN_00620178(cDraw* view, u32 group) {
             return true;
         }
     }
-    if (view->unk7F0) {
-        view->unk7F0 = 0;
-        view->mDirty |= 1;
+    if (view->mState.unk108[cDraw::STATE_172]) {
+        view->mState.unk108[cDraw::STATE_172] = 0;
+        view->mState.mDirty |= 1;
     }
-    if ((view->unk618 & ~0xf) != view->unk10[0xfc].unk0) {
-        view->unk618 = view->unk10[0xfc].unk0;
-        view->mDirty |= 1;
+    if ((view->mState.unk108[cDraw::STATE_0FC] & ~0xf) != view->unk10[cDraw::STATE_0FC].unk0) {
+        view->mState.unk108[cDraw::STATE_0FC] = view->unk10[cDraw::STATE_0FC].unk0;
+        view->mState.mDirty |= 1;
     }
     return false;
 }
 
 // 00621020. The original keeps the number of units and the first one's place in each other's registers.
 bool sScene::FUN_00621020(cDraw* view) {
-    u32 bit = 1 << view->unk1D4_1;
+    u32 bit = 1 << view->mState.unkB4_1;
     const Range* range = &mRange[KIND_FILTER];
     for (u32 i = 0; i < range->mNum; i++) {
         uFilter* filter = static_cast<uFilter*>(mpUnit[range->mStart + i]);
@@ -159,11 +159,11 @@ bool sScene::FUN_00621020(cDraw* view) {
 
 // 006210b0. The original keeps the draw mode's mask and the number of units in other registers.
 void* sScene::FUN_006210b0(cDraw* view, bool second) {
-    u32 bit = 1 << view->unk1D4_1;
+    u32 bit = 1 << view->mState.unkB4_1;
     const Range* range = &mRange[KIND_GAS];
     for (u32 i = 0; i < range->mNum; i++) {
         uGas* gas = static_cast<uGas*>(mpUnit[range->mStart + i]);
-        if (gas->mBeFlag == 2 && (gas->unk04_10 & 0x12) == 0x12 && (gas->mDrawMode & view->unk1D4_16) &&
+        if (gas->mBeFlag == 2 && (gas->unk04_10 & 0x12) == 0x12 && (gas->mDrawMode & view->mState.unkB4_16) &&
             (bit & gas->mDrawView)) {
             return second ? gas->unk1AC : gas->unk1B0;
         }

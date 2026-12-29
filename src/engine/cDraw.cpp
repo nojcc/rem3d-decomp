@@ -6,11 +6,11 @@
 extern const char DAT_00840084[]; // probably what a state without its own uses, like DAT_00840058
 
 const void* cDraw::FUN_00489920() {
-    return reinterpret_cast<const char*>(unk3DC & ~15) + 0x80;
+    return reinterpret_cast<const char*>(mState.unk108[STATE_MATRICES] & ~15) + 0x80;
 }
 
 const void* cDraw::FUN_00489930() {
-    return reinterpret_cast<const void*>(unk3DC & ~15);
+    return reinterpret_cast<const void*>(mState.unk108[STATE_MATRICES] & ~15);
 }
 
 void cDraw::FUN_0048993c() {
@@ -21,26 +21,26 @@ void cDraw::FUN_0048993c() {
 }
 
 const MtVector3& cDraw::FUN_0048dd54() {
-    return *reinterpret_cast<const MtVector3*>((unk3D8 & ~15) + 16);
+    return *reinterpret_cast<const MtVector3*>((mState.unk108[STATE_VECTORS] & ~15) + 16);
 }
 
 const MtVector3& cDraw::FUN_0048dd64() {
-    return *reinterpret_cast<const MtVector3*>(unk3D8 & ~15);
+    return *reinterpret_cast<const MtVector3*>(mState.unk108[STATE_VECTORS] & ~15);
 }
 
 void cDraw::FUN_0048df98(u32 hash, u32 value) {
-    if (unk1F8 == hash && unk1D4_8 == value) {
+    if (mState.unkD8 == hash && mState.unkB4_8 == value) {
         return;
     }
-    unk1F8 = hash;
-    unk1D4_8 = value;
-    unk1B8 = static_cast<Unk1B8*>(DAT_008be7dc->FUN_006a26c8(unk10[hash & 0xfff].unk0));
-    unk1AC = unk1B8->unk48;
-    unk1B0 = unk1B8->unk4C;
-    unk1B4 = unk1B8->unk50;
-    unk1A8 = (unk1B8->unk0 & 0x80000000) ? unk200 : DAT_00840084;
-    unk1A4 = (unk1B8->unk0 & 0x40000000) ? unk204 : static_cast<const void*>(&DAT_00840058);
-    mDirty |= 1;
+    mState.unkD8 = hash;
+    mState.unkB4_8 = value;
+    mState.unk98 = static_cast<Unk1B8*>(DAT_008be7dc->FUN_006a26c8(unk10[hash & 0xfff].unk0));
+    mState.unk8C = mState.unk98->unk48;
+    mState.unk90 = mState.unk98->unk4C;
+    mState.unk94 = mState.unk98->unk50;
+    mState.unk88 = (mState.unk98->unk0 & 0x80000000) ? mState.unkE0 : DAT_00840084;
+    mState.unk84 = (mState.unk98->unk0 & 0x40000000) ? mState.unkE4 : static_cast<const void*>(&DAT_00840058);
+    mState.mDirty |= 1;
 }
 
 void cDraw::FUN_0048e03c() {
@@ -51,11 +51,11 @@ void cDraw::FUN_0048e03c() {
     mpTop += sizeof(Block);
     block->unk0_24 = 11;
     block->unk4 = 3;
-    block->unk8 = unk3D0;
+    block->unk8 = mState.unk108[STATE_06A];
 
     Command& command = unk34[unk38++];
-    command.unk0_27 = unk1D0_0;
-    command.unk0_0 = unk1E0 + unk1D0_5;
+    command.unk0_27 = mState.unkB0_0;
+    command.unk0_0 = mState.unkC0 + mState.unkB0_5;
     command.unk4 = block;
 }
 
@@ -64,11 +64,11 @@ void cDraw::FUN_0048f51c() {
 }
 
 f32 cDraw::FUN_0048f528() {
-    return reinterpret_cast<const f32*>(unk3D8 & ~15)[3];
+    return reinterpret_cast<const f32*>(mState.unk108[STATE_VECTORS] & ~15)[3];
 }
 
 const void* cDraw::FUN_0048f538() {
-    return reinterpret_cast<const char*>(unk3DC & ~15) + 0x40;
+    return reinterpret_cast<const char*>(mState.unk108[STATE_MATRICES] & ~15) + 0x40;
 }
 
 void cDraw::FUN_0048fdf4() {

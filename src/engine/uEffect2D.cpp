@@ -629,7 +629,7 @@ void uEffect2D::vf2C(cDraw* context) {
 }
 
 bool uEffect2D::vf7C(cDraw* context) const {
-    if (context->unk1D4_16 & 1) {
+    if (context->mState.unkB4_16 & 1) {
         return true;
     }
     return false;

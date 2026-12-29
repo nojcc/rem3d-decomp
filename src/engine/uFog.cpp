@@ -225,8 +225,8 @@ void uColorFog::vf24() {
 
 void uColorFog::vf40(cDraw* context) {
     if (mDistanceType) {
-        context->setUnk204(&unkE0);
+        context->setUnkE4(&unkE0);
     } else {
-        context->setUnk204(&DAT_00840058);
+        context->setUnkE4(&DAT_00840058);
     }
 }

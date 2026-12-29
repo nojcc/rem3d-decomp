@@ -115,7 +115,7 @@ void uShadow::vf18() {
 }
 
 void uShadow::vf2C(cDraw* context) {
-    if ((context->unk1D4_16 & 1) && !mStandBy) {
+    if ((context->mState.unkB4_16 & 1) && !mStandBy) {
         vf44(context);
     }
 }
@@ -123,7 +123,7 @@ void uShadow::vf2C(cDraw* context) {
 void uShadow::vf40(cDraw* context) {
     nDraw::SamplerState* sampler = mpSamplerState;
     sampler->mRefFrame = DAT_008bfd2c + 1;
-    context->unk614 = sampler;
+    context->setShadowSampler(sampler);
 }
 
 void uShadow::vf48() {

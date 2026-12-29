@@ -5,6 +5,10 @@
 #include "engine/MtVector.h"
 #include "engine/nDrawResource.h"
 
+namespace nDraw {
+class SamplerState;
+}
+
 // The context the units are drawn with: it gathers the commands of a view. Only the members that written code
 // uses are declared; their names are ours.
 // The part of a texture's handle that drawing writes; the names are ours.
@@ -59,10 +63,70 @@ class cDraw : public MtObject {
         char unkC[0x84];
     };
 
+    // What FUN_0048d374 looks a blend state up in; probably.
+    struct Unk1FC;
+
+    // The numbers of the states whose values are read or written here.
+    enum {
+        STATE_06A = 0x6a,
+        STATE_06B = 0x6b,
+        STATE_VECTORS = 0x6c,        // the address of a block, with flags in the low four bits
+        STATE_MATRICES = 0x6d,       // the address of another
+        STATE_SHADOW_SAMPLER = 0xfb, // probably the sampler of the shadow map
+        STATE_0FC = 0xfc,
+        STATE_13F = 0x13f,       // memory for constants, taken as allocConstants takes it
+        STATE_CONSTANTS = 0x142, // the memory for the constants of the shader that is set
+        STATE_172 = 0x172,
+        STATE_TEXTURE = 0x178,
+        STATE_NUM = 0x400
+    };
+
+    // What the units are drawn with: the context has one in use and keeps saved copies of it; the name is ours.
+    struct State {
+        char unk00[0x54];
+        u32 unk54_0 : 8;
+        u32 unk54_8 : 22;
+        u32 unk54_30 : 2; // probably set when the state has to be sent again
+        u32 unk58;
+        u32 unk5C;
+        char unk60[0x20];
+        u32 mDirty; // bit 0: something a command needs has changed
+        const void* unk84;
+        const void* unk88;
+        u32 unk8C;
+        u32 unk90;
+        u32 unk94;
+        Unk1B8* unk98;
+        char unk9C[0x14];
+        u32 unkB0_0 : 5; // probably the layer
+        u32 unkB0_5 : 27;
+        u32 unkB4_0 : 1;
+        u32 unkB4_1 : 5; // probably the number of the view
+        u32 unkB4_6 : 2;
+        u32 unkB4_8 : 8;
+        u32 unkB4_16 : 16; // compared with the units' draw modes
+        char unkB8[8];
+        u32 unkC0;
+        char unkC4[0x14];
+        u32 unkD8; // the hash of the state that is set
+        const Unk1FC* unkDC;
+        const void* unkE0;
+        const void* unkE4;
+        char unkE8[0x20];
+        // The value of each state, which the low 12 bits of a state's name index. What a value is depends on the state.
+        u32 unk108[STATE_NUM];
+    };
+
+    // What the table holds pointers to.
+    void setShadowSampler(nDraw::SamplerState* sampler) {
+        mState.unk108[STATE_SHADOW_SAMPLER] = reinterpret_cast<u32>(sampler);
+    }
+
     // Non-const, as the order of their names in the image asks.
     const void* FUN_00489920();
     const void* FUN_00489930();
     void FUN_0048993c();                    // takes a new piece of the frame's memory
+    void FUN_0048d374(u32 blend);           // probably sets the blend state
     const MtVector3& FUN_0048dd54();        // probably the direction the view looks in
     const MtVector3& FUN_0048dd64();        // probably where the view is
     void FUN_0048df98(u32 hash, u32 value); // sets a state by the hash of its name; probably
@@ -74,20 +138,20 @@ class cDraw : public MtObject {
     void FUN_0048fdf4(); // probably finishes what is pending
 
     void setTexture(TextureHandle* texture) {
-        if (mpTexture != texture) {
+        if (mState.unk108[STATE_TEXTURE] != reinterpret_cast<u32>(texture)) {
             if (texture) {
                 texture->mUsed = DAT_008bfd2c + 1;
             }
-            mpTexture = texture;
-            mDirty |= 1;
+            mState.unk108[STATE_TEXTURE] = reinterpret_cast<u32>(texture);
+            mState.mDirty |= 1;
         }
     }
     // Takes what the fogs hand over; probably.
-    void setUnk204(const void* p) {
-        unk204 = p;
-        if (unk1A4 != p) {
-            unk1A4 = p;
-            mDirty |= 1;
+    void setUnkE4(const void* p) {
+        mState.unkE4 = p;
+        if (mState.unk84 != p) {
+            mState.unk84 = p;
+            mState.mDirty |= 1;
         }
     }
     // Memory for the constants of the shader that is set.
@@ -108,45 +172,12 @@ class cDraw : public MtObject {
     char unk50[0x90];
     MtVector3 unkE0; // added to positions in the world
     u32 unkF0;
-    char unkF4[0xac];
-    u32 mDirty; // bit 0: something a command needs has changed
-    const void* unk1A4;
-    const void* unk1A8;
-    u32 unk1AC;
-    u32 unk1B0;
-    u32 unk1B4;
-    Unk1B8* unk1B8;
-    char unk1BC[0x14];
-    u32 unk1D0_0 : 5; // probably the layer
-    u32 unk1D0_5 : 27;
-    u32 unk1D4_0 : 1;
-    u32 unk1D4_1 : 5; // probably the number of the view
-    u32 unk1D4_6 : 2;
-    u32 unk1D4_8 : 8;
-    u32 unk1D4_16 : 16; // compared with the units' draw modes
-    char unk1D8[8];
-    u32 unk1E0;
-    char unk1E4[0x14];
-    u32 unk1F8; // the hash of the state that is set
-    char unk1FC[4];
-    const void* unk200;
-    const void* unk204;
-    char unk208[0x1c8];
-    // Addresses of blocks in the frame's memory, with flags in the low four bits.
-    u32 unk3D0;
-    u32 unk3D4;
-    u32 unk3D8;
-    u32 unk3DC;
-    char unk3E0[0x234];
-    void* unk614; // probably the sampler of the shadow map
-    u32 unk618;
-    char unk61C[0x114];
-    f32* mpConstants;
-    char unk734[0xbc];
-    u32 unk7F0;
-    char unk7F4[0x14];
-    TextureHandle* mpTexture;
-    char unk80C[0x6374];
+    char unkF4[0x2c];
+    State mState;
+    State mSaved[5]; // what was saved of it, the newest last; probably
+    char unk6750[0x28];
+    u32 unk6778; // the number of them; probably
+    char unk677C[0x404];
 };
 
 inline f32* cDraw::allocConstants() {
@@ -155,9 +186,9 @@ inline f32* cDraw::allocConstants() {
         FUN_0048993c();
     }
     u8* top = mpTop;
-    mpConstants = reinterpret_cast<f32*>(top);
+    mState.unk108[STATE_CONSTANTS] = reinterpret_cast<u32>(top);
     mpTop = top + size;
-    mDirty |= 1;
+    mState.mDirty |= 1;
     return reinterpret_cast<f32*>(top);
 }
 
