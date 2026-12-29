@@ -1,9 +1,56 @@
-#include "engine/MtPropertyList.h"
 #include "game/rCameraBase.h"
+
+#include "engine/MtPropertyList.h"
 
 namespace mercs {
 
+rCameraBase::MyDTI rCameraBase::DTI("rCameraBase", dtiOf<cResource>(), sizeof(rCameraBase), 0, 0, 0, 1);
+rCameraBase::cInterp::MyDTI rCameraBase::cInterp::DTI("rCameraBase::cInterp", dtiOf<MtObject>(),
+                                                      sizeof(rCameraBase::cInterp), 0, 0, 0, 1);
+rCameraBase::cPartsSetting::MyDTI rCameraBase::cPartsSetting::DTI("rCameraBase::cPartsSetting", dtiOf<MtObject>(),
+                                                                  sizeof(rCameraBase::cPartsSetting), 0, 0, 0, 1);
+
+MT_NEW_INSTANCE(rCameraBase)
 MT_NEW_INSTANCE(rCameraBase::cInterp)
+MT_NEW_INSTANCE(rCameraBase::cPartsSetting)
+
+void rCameraBase::cPartsSetting::vf10(MtPropertyList* list) {
+    u32 attr = 0;
+    if (unk04 & 16) {
+        attr = MtProperty::ATTR_READ_ONLY;
+    }
+    list->FUN_002234b8(MtProperty(this, "mNameCrc", &mNameCrc, attr));
+}
+
+bool rCameraBase::cPartsSetting::vf18(Unk001de250& reader) {
+    mNameCrc = reader.vf0C();
+    return true;
+}
+
+rCameraBase::cPartsSetting::cPartsSetting() : unk04(0), mNameCrc(0) {
+}
+
+rCameraBase::cPartsSetting::~cPartsSetting() {
+}
+
+rCameraBase::rCameraBase() : mArray(false) {
+}
+
+void rCameraBase::vf10(MtPropertyList* list) {
+    cResource::vf10(list);
+    vf44(list);
+}
+
+MtObject* rCameraBase::vf4C(s32 no) {
+    if (static_cast<s32>(mArray.mLength) <= no) {
+        return 0;
+    }
+    return mArray.mpArray[no];
+}
+
+rCameraBase::~rCameraBase() {
+    mArray.deleteAll();
+}
 
 rCameraBase::cInterp::cInterp()
     : mLagInterpGamma(0.75f), mLagMainGamma(0.75f), mLagWaitEpsilon(0.0f), mLagMoveEpsilon(0.0f), mInterpSec(0.0f),
