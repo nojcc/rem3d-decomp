@@ -24,7 +24,7 @@ class cPrimBufferManager : public cPrimObj {
                 return 0;
             }
             unk30 = 0;
-            unk24 = reinterpret_cast<u32>(memory) - reinterpret_cast<u32>(sLtRender::getInstance()->mpBuffer6bd8);
+            unk24 = memory - sLtRender::getInstance()->mpBuffer6bd8;
             unk28 = 0;
             unk14 = 0;
         }
