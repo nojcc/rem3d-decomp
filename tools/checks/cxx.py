@@ -63,6 +63,22 @@ def lex(text):
     return toks, macros
 
 
+def arguments(text, i):
+    """The arguments, or parameters, between the ( at i and its )."""
+    out, depth, start = [], 0, i + 1
+    for j in range(i, len(text)):
+        if text[j] in "([{<":
+            depth += 1
+        elif text[j] in ")]}>" and text[j - 1 : j + 1] != "->":
+            depth -= 1
+            if not depth:
+                return [*out, text[start:j].strip()]
+        elif text[j] == "," and depth == 1:
+            out.append(text[start:j].strip())
+            start = j + 1
+    return []
+
+
 # --- scopes ------------------------------------------------------------------
 
 ATTRIBUTE = re.compile(r"\b(?:__attribute__\s*\(\((?:[^()]|\([^()]*\))*\)\)|__declspec\s*\([^()]*\))")

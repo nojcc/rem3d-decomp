@@ -5,10 +5,90 @@ import json
 import cxx
 import duplicate_layouts
 import pytest
+import raw_offsets
 
 
 def kinds(check, files):
     return [f.kind for f in check.find_in(files)]
+
+
+OFFSETS = {
+    "reinterpret-cast": "void f(Player* p) { *reinterpret_cast<int*>(reinterpret_cast<char*>(p) + 4) -= 10; }",
+    "c-cast-pointer": "void f(Player* p) { *(int *)((char *)p + 0x4) -= 10; }",
+    "c-cast-reference": "void g(C* c) { use((Vector&)c->x); }",
+    "static-cast-scalar-arith": "u32 g(Buffer* b) { return static_cast<u8*>(b->data())[4]; }",
+    "static-cast-via-void": "void g(C* c) { use(static_cast<View*>(static_cast<void*>(&c->unk10))); }",
+    "address-to-integer": "u32 g() { return read((u32)this + 8); }",
+    "address-indexed": "f32 g(V& v, u32 i) { return (&v.x)[i]; }",
+    "address-plus": "void g(C* c) { s32* p = &c->unk10 + 2; *p = 0; }",
+    "member-address-as-array": "void g(C* c) { const f32* v = &c->lanes.x; use(v[3]); }",
+    "negative-index": "u32 g(u32* p) { return p[-1]; }",
+    "block-op-over-members": "void g(C* c) { memset(&c->mHP, 0, sizeof(C) - sizeof(Base)); }",
+    "offsetof": "u32 g() { return offsetof(C, mHP); }",
+    "byte-pointer-plus": "void g() {\n    char* first = get();\n    use(first + 0xa4);\n}",
+}
+
+
+@pytest.mark.parametrize("kind", OFFSETS)
+def test_raw_offsets(kind):
+    assert kind in kinds(raw_offsets, {"a.cpp": OFFSETS[kind]})
+
+
+@pytest.mark.parametrize(
+    "code",
+    [
+        "class P { int health; void takeHit() { health -= 10; } };",
+        '// *(int*)((char*)p + 4)\n/* (&v.x)[i] */\nconst char* s = "(char*)p";',
+        "void f(char*) {}\nvoid g(const u8* p, u32 (*fn)(void*));\ntemplate <class T> T* h(T* (*f)());",
+        "u32 n = sizeof(void*) + sizeof(char*) * 2;",
+        "void g(C* c) { s32* p = &c->unk10; use(&c->rect, &list[i + 1], a & b + 1); }",
+        "void g(C* c) { if (c->unk10 && b) x = c->y - 1; }",
+        # accessors registered for a property, and a member pointer seen as its base
+        "void g() { add(reinterpret_cast<MtProperty::Func>(&C::f), reinterpret_cast<MtObject**>(&mpParent)); }",
+        # offsets the data itself holds
+        "Motion* g(Header* h) { return reinterpret_cast<Motion*>(reinterpret_cast<u8*>(h) + h->mMotionOffset); }",
+        "u8* g(File* f) { return reinterpret_cast<u8*>(mpBuffer) + mDataOffset; }",
+        # an allocator
+        "class A { virtual void* memAlloc(u32 size, u32 align); virtual void memFree(void* p); };",
+        # a helper that takes no offset
+        "Block* at(void* p) { return reinterpret_cast<Block*>(p); }\nvoid g() { at(q)->size = 4; }",
+    ],
+)
+def test_raw_offsets_leaves_alone(code):
+    found = raw_offsets.find_in({"a.cpp": code})
+    assert [f for f in found if f.line > 1 or not code.startswith("Block*")] == []
+
+
+def test_raw_offsets_stored_offset_with_a_fixed_part():
+    code = "u8* g(H* h) { return reinterpret_cast<u8*>(h) + h->mOffset + 8; }"
+    assert kinds(raw_offsets, {"a.cpp": code}) == ["reinterpret-cast"]
+    code = "u8* g(H* h) { return reinterpret_cast<u8*>(h) + kHealthOffset; }"
+    assert kinds(raw_offsets, {"a.cpp": code}) == ["reinterpret-cast"]
+
+
+def test_raw_offsets_through_a_macro_or_a_helper():
+    files = {
+        "a.h": "#define AT(T, p, n) (*reinterpret_cast<T*>(reinterpret_cast<u8*>(p) + (n)))\n"
+        "inline s32& word(void* p, u32 n) {\n    return *(s32*)((u8*)p + n);\n}\n",
+        "b.cpp": "void f(C* c) {\n    AT(s32, c, 0x44) = 1;\n    word(c, 8) = 2;\n    word(c, i) = 3;\n}\n",
+    }
+    calls = [(f.file, f.line) for f in raw_offsets.find_in(files) if f.kind == "offset-helper-call"]
+    assert calls == [("b.cpp", 2), ("b.cpp", 3)]
+
+
+def test_raw_offsets_view_type():
+    view = "struct View {\n    u8 unk0[0x40];\n    f32 mSpeed;\n};\n"
+    use = "void g(C* c) { static_cast<View*>(c->get())->mSpeed = 0; }"
+    assert "view-type" in kinds(raw_offsets, {"a.h": view, "b.cpp": use})
+    # held by value and never cast to; or only a size, with no field to reach
+    assert kinds(raw_offsets, {"a.h": view, "b.cpp": "View gView;"}) == []
+    opaque = "struct View {\n    u32 unk0[8];\n};\n"
+    assert "view-type" not in kinds(raw_offsets, {"a.h": opaque, "b.cpp": use})
+
+
+def test_raw_offsets_names_the_function():
+    code = "namespace mercs {\nvoid cA::f(void* p)\n{\n    ((int*)p)[1] = 0;\n}\n}\n"
+    assert [(f.symbol, f.line) for f in raw_offsets.find_in({"a.cpp": code})] == [("cA::f", 4)]
 
 
 # As the project's headers define them, cut down.

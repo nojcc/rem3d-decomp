@@ -138,6 +138,7 @@ CHECKS = {
     "format-py": format_py,
     "lint-py": lint_py,
     "types": types,
+    "offsets": source_check("raw_offsets"),
     "layouts": source_check("duplicate_layouts"),
     "tables": tables,
     "game-data": game_data,
