@@ -2,6 +2,10 @@
 #define GAME_U_CHARA_BASE_H
 
 #include "game/cCharaStateManager.h"
+#include "game/cFightCollision.h"
+#include "game/cObjectAdjust.h"
+#include "game/cSkipModel.h"
+#include "game/cStageAdjust.h"
 #include "game/uGameModel.h"
 
 namespace mercs {
@@ -29,31 +33,6 @@ struct __attribute__((aligned(8))) UnkAngle {
 };
 
 // Objects a character points at whose classes are unknown.
-class Unk005e9270 {
-  public:
-    void FUN_005e9270(bool flag, f32 value);
-
-    char unk00[0x58];
-    u8 unk58;
-};
-
-struct Unk005ed758 {
-    char unk00[0xe9];
-    u8 unkE9;
-    u8 unkEA;
-    char unkEB[0x246];
-    u8 unk331;
-};
-
-class Unk005ed954 {
-  public:
-    void FUN_005ed954(bool on);
-    Unk005ed758* FUN_005ed758(u32 id);
-
-    char unk00[0x18];
-    u8 unk18;
-};
-
 class Unk005c4e58 {
   public:
     void FUN_005c4e58(u32 arg1, s32 arg2, void* arg3);
@@ -63,54 +42,6 @@ class Unk005ac85c {
   public:
     void FUN_005ac85c(u32 request, const MtVector3& pos);
     void FUN_005ac7f8(u32 arg);
-};
-
-// A part of a character whose class is unknown. The names of its members and setters are ours.
-struct UnkCF8 {
-    char unk00[4];
-    bool unk04;
-    u8 unk05;
-    u8 unk06;
-    u8 unk07;
-    char unk08[0x3c];
-    u32 unk44;
-    char unk48[0x28];
-    bool unk70;
-    u8 unk71;
-    char unk72[2];
-    u32 unk74; // bit 0: probably whether it is on the ground
-    char unk78[0xb8];
-    bool unk130;
-
-    void setUnk04(bool value);
-    void setUnk71(bool value);
-    void setUnk130(bool value);
-    void putUnk130(bool value) { // the name is ours
-        unk130 = value;
-    }
-    void putUnk70(bool value) { // the name is ours
-        unk70 = value;
-    }
-    void putUnk71(bool value) { // the name is ours
-        unk71 = value;
-    }
-};
-
-struct UnkD14 {
-    char unk00[4];
-    u8 unk04;
-    char unk05[0xb];
-    bool unk10;
-
-    void FUN_004ebc30();
-
-    void setUnk04(bool value) { // the name is ours
-        unk04 = value;
-    }
-    void reset() { // the name is ours
-        unk04 = false;
-        unk10 = false;
-    }
 };
 
 // The base of the characters.
@@ -170,12 +101,13 @@ class uCharaBase : public uGameModel {
     f32 mMaxVitality;
     char unkCD0[0x20];
     cCharaStateManager* mStateManager;
-    Unk005e9270* unkCF4;
-    UnkCF8* unkCF8;
-    Unk005ed954* unkCFC;
-    Unk005ed954* unkD00;
-    char unkD04[0x10];
-    UnkD14* unkD14;
+    cObjectAdjust* unkCF4;
+    cStageAdjust* unkCF8;
+    cFightCollision* unkCFC;
+    cFightCollision* unkD00;
+    cFightCollision* unkD04;
+    char unkD08[0xc];
+    cSkipModel* unkD14;
     Unk005c4e58* unkD18;
     Unk005ac85c* unkD1C;
     char unkD20[0x18];

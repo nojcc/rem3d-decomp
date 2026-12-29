@@ -54,7 +54,7 @@ void StandState::vf18(uCharaBase* chara, u32 arg, const void* param) {
     FUN_005a69d8(player);
     player->unkDBC = 5;
     player->unkDC4 = 0;
-    UnkD14* d14 = chara->unkD14;
+    cSkipModel* d14 = chara->unkD14;
     d14->unk04 = 2;
     d14->FUN_004ebc30();
     d14->unk10 = false;
@@ -191,7 +191,7 @@ void DownState::vf18(uCharaBase* chara, u32 arg, const void* param) {
     FUN_005a69d8(player);
     player->unkDBC = 5;
     player->unkDC4 = 0;
-    UnkD14* d14 = player->unkD14;
+    cSkipModel* d14 = player->unkD14;
     d14->unk04 = 2;
     d14->FUN_004ebc30();
     d14->unk10 = false;
@@ -280,7 +280,7 @@ void FallState::vf24(uCharaBase* chara) {
 // The image puts the null third argument in a register before it tests the motion.
 void FallState::vf28(uCharaBase* chara) {
     uPlayer* player = static_cast<uPlayer*>(chara);
-    Unk005ed954* cfc = player->unkCFC;
+    cFightCollision* cfc = player->unkCFC;
     switch (unk10) {
         case 0:
             if (player->unkD90.FUN_00715d6c()) {

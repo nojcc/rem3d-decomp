@@ -1893,7 +1893,7 @@ vaddr,name,mangled
 004e6390,mercs::FUN_004e6390,_ZN5mercs12FUN_004e6390ERK9MtVector3S2_f
 004e9770,mercs::Unk004e9718::FUN_004e9770,_ZN5mercs11Unk004e971812FUN_004e9770Eif
 004ea6b0,mercs::cCharaListener::vf1C,_ZN5mercs14cCharaListener4vf1CEv
-004ebc30,mercs::UnkD14::FUN_004ebc30,_ZN5mercs6UnkD1412FUN_004ebc30Ev
+004ebc30,mercs::cSkipModel::FUN_004ebc30,_ZN5mercs10cSkipModel12FUN_004ebc30Ev
 004ebe68,mercs::rItemParam::vf10,_ZN5mercs10rItemParam4vf10EP14MtPropertyList
 004ec5e0,mercs::rItemParam::ItemParam::vf10,_ZN5mercs10rItemParam9ItemParam4vf10EP14MtPropertyList
 004ec8cc,mercs::rItemParam::ItemParam::MyDTI::~MyDTI,_ZN5mercs10rItemParam9ItemParam5MyDTID1Ev
@@ -2957,7 +2957,7 @@ vaddr,name,mangled
 005e49d4,mercs::cPosInterpolate::cPosInterpolate,_ZN5mercs15cPosInterpolateC1Ev
 005e4a78,mercs::cPosInterpolate::~cPosInterpolate,_ZN5mercs15cPosInterpolateD1Ev
 005e535c,mercs::Unk005e535c::Unk005e535c,_ZN5mercs11Unk005e535cC1Ev
-005e9270,mercs::Unk005e9270::FUN_005e9270,_ZN5mercs11Unk005e927012FUN_005e9270Ebf
+005e9270,mercs::cObjectAdjust::FUN_005e9270,_ZN5mercs13cObjectAdjust12FUN_005e9270Ebf
 005e9fa8,mercs::cEventCollision::FUN_005e9fa8,_ZN5mercs15cEventCollision12FUN_005e9fa8Eii
 005eb230,mercs::cEventCollision::vf10,_ZN5mercs15cEventCollision4vf10EP14MtPropertyList
 005eb6b0,mercs::cEventCollision::FUN_005eb6b0,_ZN5mercs15cEventCollision12FUN_005eb6b0Ev
@@ -2970,9 +2970,9 @@ vaddr,name,mangled
 005eb880,mercs::cEventCollision::cEventCollision,_ZN5mercs15cEventCollisionC1Ev
 005eb8f8,mercs::cEventCollision::~cEventCollision,_ZN5mercs15cEventCollisionD0Ev
 005eb924,mercs::cEventCollision::~cEventCollision,_ZN5mercs15cEventCollisionD1Ev
-005ed758,mercs::Unk005ed954::FUN_005ed758,_ZN5mercs11Unk005ed95412FUN_005ed758Ej
+005ed758,mercs::cFightCollision::FUN_005ed758,_ZN5mercs15cFightCollision12FUN_005ed758Ej
 005ed948,mercs::uCharaBase::FUN_005ed948,_ZN5mercs10uCharaBase12FUN_005ed948Ev
-005ed954,mercs::Unk005ed954::FUN_005ed954,_ZN5mercs11Unk005ed95412FUN_005ed954Eb
+005ed954,mercs::cFightCollision::FUN_005ed954,_ZN5mercs15cFightCollision12FUN_005ed954Eb
 005edac8,mercs::rEventCollision::CollisionList::vf10,_ZN5mercs15rEventCollision13CollisionList4vf10EP14MtPropertyList
 005ee17c,mercs::rEventCollision::CollisionList::MyDTI::~MyDTI,_ZN5mercs15rEventCollision13CollisionList5MyDTID1Ev
 005ee1b0,mercs::rEventCollision::CollisionList::CollisionList,_ZN5mercs15rEventCollision13CollisionListC1Ev
