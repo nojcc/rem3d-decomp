@@ -65,12 +65,8 @@ class sUnit : public cSystem {
     sUnit(u32 moveLineNum, u32 unitGroupNum);
     virtual ~sUnit();
     virtual void vf10(MtPropertyList* list);
-    virtual void vf18(); // deletes every unit
-    virtual void vf1C(); // probably called once a frame
-    virtual void vf20() {
-    } // removed from every vtable in the image
-    virtual void vf24() {
-    } // removed from every vtable in the image
+    virtual void vf18();               // deletes every unit
+    virtual void vf1C();               // probably called once a frame
     virtual void vf28();               // calls vf3C for every line
     virtual void vf2C();               // calls vf40 for every line
     virtual const char* vf30(u8 line); // the name of a line

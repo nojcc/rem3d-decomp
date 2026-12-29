@@ -44,10 +44,9 @@ class uSoundSe : public cUnit {
     virtual ~uSoundSe();
     virtual void vf10(MtPropertyList* list);
     virtual void vf20();
-    virtual void vf40() {
-    } // removed from every vtable in the image
-    virtual void vf44() {
-    } // removed from every vtable in the image
+    // The original has zero in the slots of vf40 and vf44: nothing is known of their bodies.
+    virtual void vf40();
+    virtual void vf44();
     virtual bool vf48(); // probably whether it may play
     virtual void vf4C(cResource* se, u32 id, MtObject* owner, f32 volume);
     virtual void vf50(cResource* se, u32 id, MtObject* owner, f32 pitch);

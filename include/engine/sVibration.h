@@ -134,12 +134,8 @@ class sVibration : public cSystem {
     sVibration();
     virtual ~sVibration();
     virtual void vf10(MtPropertyList* list);
-    virtual void vf18(); // stops everything
-    virtual void vf1C(); // probably called once a frame
-    virtual void vf20() {
-    } // removed from every vtable in the image
-    virtual void vf24() {
-    } // removed from every vtable in the image
+    virtual void vf18();       // stops everything
+    virtual void vf1C();       // probably called once a frame
     virtual void vf28() const; // takes arguments, not worked out
     virtual u32 vf2C() const;  // the number of pads
     virtual u32 vf30() const;  // probably the number of viewports with a camera

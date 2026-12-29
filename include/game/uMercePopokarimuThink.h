@@ -38,11 +38,10 @@ class uMercePopokarimuThink : public uMerceThink {
     virtual u32 vf6C();
     virtual u32 vf70();
     virtual void vf74();
-    virtual void vf88() {
-    } // removed from every vtable in the image
+    // The original has zero in the slots of vf88 and vf90: nothing is known of their bodies.
+    virtual void vf88();
     virtual void vf8C();
-    virtual void vf90() {
-    } // removed from every vtable in the image
+    virtual void vf90();
     virtual bool vf94(bool now); // probably whether to turn on the player behind it
     virtual u32 vf98(u32 no);
 

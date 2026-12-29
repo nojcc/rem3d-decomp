@@ -68,8 +68,8 @@ class cGUIObject : public MtObject {
     virtual void vf30(const MtMatrix& matrix); // sets the matrix
     virtual bool vf34(s32 x, s32 y) const;     // probably whether the point is on the object
     virtual void* vf38(u32 size);              // allocates for the object
-    virtual void vf3C() {
-    } // removed from every vtable in the image
+    // The original has zero in the slot of vf3C: nothing is known of its body.
+    virtual void vf3C();
     virtual void vf40();
 
     void setVisible(bool visible);

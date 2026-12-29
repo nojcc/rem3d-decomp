@@ -31,11 +31,9 @@ class uCnsIK : public uConstraint {
         }
         virtual void vf5C() {
         }
-        virtual void vf60(cResource* res) {
-        } // removed from the vtable in the image
-        virtual cResource* vf64() {
-            return 0;
-        } // removed from the vtable in the image
+        // The original has zero in the slots of vf60 and vf64: nothing is known of their bodies.
+        virtual void vf60(cResource* res);
+        virtual cResource* vf64();
 
         uCnsIK* unk68; // the owner of the joint
         JointInfo* mpJointInfo;
@@ -96,16 +94,12 @@ class uCnsIK : public uConstraint {
     virtual void vf60(cResource* res);
     virtual cResource* vf64();
     virtual void vf6C(uModel* model);
-    virtual void vf74() {
-    } // removed from the vtable in the image
-    virtual void vf78() {
-    } // removed from the vtable in the image
     virtual void vf7C();
     virtual void vf80();
     virtual void vf84();
     virtual void vf88(MtPropertyList* list); // adds the collision parameters
-    virtual void vf8C() {
-    } // removed from the vtable in the image
+    // The original has zero in the slot of vf8C: nothing is known of its body.
+    virtual void vf8C();
 
     // The accessors of the properties of these names.
     JointInfo* FUN_0062ea28(u32 index); // "mJointInfo"

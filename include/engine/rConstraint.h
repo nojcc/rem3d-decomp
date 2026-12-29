@@ -11,8 +11,8 @@ class rConstraint : public cResource {
     virtual ~rConstraint() {
     } // inline: the image has no plain destructor of this class for the derived ones to call
     virtual void vf10(MtPropertyList* list);
-    virtual void vf40() {
-    } // removed from the vtable in the image
+    // The original has zero in the slot of vf40: nothing is known of its body.
+    virtual void vf40();
 
     u32 mID; // hides cResource's mID; the property list shows this one
     u32 mPri;

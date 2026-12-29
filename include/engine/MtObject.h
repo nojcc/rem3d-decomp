@@ -14,8 +14,9 @@ class MtObject {
 
     virtual ~MtObject() {
     }
-    virtual void vf08() {
-    } // removed from every vtable in the image
+    // The original has zero in the slot of vf08: nothing is known of its body. Declared inline,
+    // without one, so that it is not the key function, which would move the vtable.
+    inline virtual void vf08();
     virtual bool vf0C() const {
         return true;
     }

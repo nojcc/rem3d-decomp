@@ -37,8 +37,8 @@ class uBaseEffect : public uCoord {
     virtual void setRestartFlag(bool flag);
     virtual void setEffectList(rEffectList* list);
     virtual void vf68(); // probably lets the effect finish
-    virtual void vf6C() {
-    } // removed from every vtable in the image
+    // The original has zero in the slot of vf6C: nothing is known of its body.
+    virtual void vf6C();
     virtual void vf70(); // probably clears the effect
     virtual void vf74(); // probably stops the effect
     virtual void vf78(); // probably starts it again

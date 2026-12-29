@@ -37,8 +37,8 @@ class uCnsWaistControl : public uConstraint {
     virtual void vf54(uModel::Joint* joint, uModel* model);
     virtual void vf58();
     virtual void vf5C();
-    virtual void vf60(cResource* res) {
-    } // removed from the vtable in the image
+    // The original has zero in the slot of vf60: nothing is known of its body.
+    virtual void vf60(cResource* res);
     virtual cResource* vf64();
     virtual void vf6C(uModel* model);
 
@@ -69,15 +69,10 @@ class uCnsBase : public uConstraint {
     }
     virtual void vf10(MtPropertyList* list);
     virtual void vf2C(cDraw* context);
-    virtual cResource* vf64() {
-        return 0;
-    } // removed from the vtable in the image
-    virtual void vf74() {
-    } // removed from the vtable in the image
-    virtual void vf78() {
-    } // removed from the vtable in the image
-    virtual void vf7C(const Unk0055ca64& param) {
-    } // removed from the vtable in the image
+    // The original has zero in the slot of vf64: nothing is known of its body.
+    virtual cResource* vf64();
+    // The original has zero in the slot of vf7C: nothing is known of its body.
+    virtual void vf7C(const Unk0055ca64& param);
 
     void FUN_0055ca80(f32 blend);  // sets mBlend
     void FUN_0055cbd0(f32 rotate); // sets mParentRotateX

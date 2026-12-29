@@ -52,25 +52,16 @@ class sScene : public cSystem {
     virtual void vf10(MtPropertyList* list);
     virtual void vf18(); // forgets the units
     virtual void vf1C(); // probably sorts the units by kind, once a frame
-    virtual void vf20() {
-    } // removed from every vtable in the image
-    virtual void vf24() {
-    } // removed from every vtable in the image
     virtual void vf28();
     virtual void vf2C();
     virtual void vf30(); // does nothing
-    virtual void vf34() {
-    } // removed from every vtable in the image
-    virtual void vf38() {
-    } // removed from every vtable in the image
-    virtual void vf3C() {
-    } // removed from every vtable in the image
-    virtual void vf40() {
-    } // removed from every vtable in the image
-    virtual void vf44() {
-    } // removed from every vtable in the image
-    virtual void vf48() {
-    } // removed from every vtable in the image
+    // The original has zero in the slots of vf34, vf38, vf3C, vf40, vf44 and vf48: nothing is known of their bodies.
+    virtual void vf34();
+    virtual void vf38();
+    virtual void vf3C();
+    virtual void vf40();
+    virtual void vf44();
+    virtual void vf48();
 
     void FUN_00620258(u32 range);
     void FUN_006212e8(cUnit* unit); // probably adds a unit

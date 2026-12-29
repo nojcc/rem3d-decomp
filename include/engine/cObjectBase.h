@@ -11,19 +11,14 @@ class cObjectBase : public MtObject {
 
     cObjectBase() : mbActive(true) {
     }
-    // The six below are removed from every vtable in the image.
-    virtual void vf18() {
-    }
-    virtual void vf1C() {
-    }
-    virtual void vf20() {
-    }
-    virtual void vf24() {
-    }
-    virtual void vf28() {
-    }
-    virtual void vf2C(const MtObject* source) { // Probably copies source
-    }
+    // The original has zero in the slots of vf18, vf1C, vf20, vf24, vf28 and vf2C: nothing is known of their
+    // bodies. Declared inline, without them, so that none is the key function, which would move the vtable.
+    inline virtual void vf18();
+    inline virtual void vf1C();
+    inline virtual void vf20();
+    inline virtual void vf24();
+    inline virtual void vf28();
+    inline virtual void vf2C(const MtObject* source);
     virtual bool vf30() const; // whether it is active
     virtual void vf34(bool active);
     virtual void vf10(MtPropertyList* list);

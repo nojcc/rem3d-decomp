@@ -25,15 +25,11 @@ class cBioItemPack : public cItemPack {
     virtual ~cBioItemPack();
     virtual void vf10(MtPropertyList* list);
     virtual void vf1C(u32 slot, uItem* item, u32 arg, bool silent); // probably takes an item in
-    virtual void vf20() {
-    } // removed from every vtable in the image
-    virtual void vf24() {
-    } // removed from every vtable in the image
-    virtual void vf28(u32 from, u32 to);  // combines two items, or swaps them
-    virtual u32 vf2C(u32 slot) const;     // the kind of the item in a slot
-    virtual s32 vf30(u32 slot) const;     // its number
-    virtual void vf34(u32 slot, s32 num); // adds to the number
-    virtual void vf38(u32 slot, s32 num); // takes from the number
+    virtual void vf28(u32 from, u32 to);                            // combines two items, or swaps them
+    virtual u32 vf2C(u32 slot) const;                               // the kind of the item in a slot
+    virtual s32 vf30(u32 slot) const;                               // its number
+    virtual void vf34(u32 slot, s32 num);                           // adds to the number
+    virtual void vf38(u32 slot, s32 num);                           // takes from the number
 
     bool FUN_004fe54c(u32 id); // probably whether an item of a kind can be chosen
     bool FUN_004fe624();       // probably uses the chosen item up by one

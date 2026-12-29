@@ -32,10 +32,9 @@ class uConstraint : public cUnit {
     virtual void vf18();
     virtual void vf20();
     virtual void vf3C();
-    virtual void vf40() {
-    } // removed from the vtable in the image
-    virtual void vf44() {
-    } // removed from the vtable in the image
+    // The original has zero in the slots of vf40, vf44, vf74 and vf78: nothing is known of their bodies.
+    virtual void vf40();
+    virtual void vf44();
     virtual u32 vf48();                  // probably how many targets it has
     virtual uModel::Joint* vf4C(u32 no); // probably the joint of target no
     virtual void vf50(u32 value);        // sets mPri
@@ -47,10 +46,8 @@ class uConstraint : public cUnit {
     virtual uModel* vf68();           // the getter of the mpModel property
     virtual void vf6C(uModel* model); // its setter
     virtual void vf70(uModel* model);
-    virtual void vf74() {
-    } // removed from the vtable in the image
-    virtual void vf78() {
-    } // removed from the vtable in the image
+    virtual void vf74();
+    virtual void vf78();
 
     u32 FUN_006bebac() const { // "Pri"
         return mPri;

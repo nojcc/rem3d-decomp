@@ -34,8 +34,8 @@ class cUnit : public MtObject {
         return false;
     }
     virtual const char* getName();
-    virtual void vf38() {
-    } // removed from every vtable in the image
+    // The original has zero in the slot of vf38: nothing is known of its body.
+    virtual void vf38();
     virtual void vf3C(); // probably ends the unit
 
     // How many frames the last step of time was; the accessors' names are ours.

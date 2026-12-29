@@ -40,10 +40,6 @@ class sLtRender : public cSystem {
     virtual void vf10(MtPropertyList* list);
     virtual void vf18(); // probably empties the frame's lists
     virtual void vf1C();
-    virtual void vf20() {
-    } // removed from every vtable in the image
-    virtual void vf24() {
-    } // removed from every vtable in the image
     virtual void vf28();
     virtual void vf2C();
 

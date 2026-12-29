@@ -27,15 +27,14 @@ class uMerceThink : public uEnemyThink {
     virtual void vf44(uCharaBase* target);
     virtual void vf48();
     virtual void vf4C(u32 no, u32 arg, const void* param); // probably enters the action of a number
-    virtual void vf50() {
-    } // removed from every vtable in the image
+    // The original has zero in the slot of vf50: nothing is known of its body.
+    virtual void vf50();
     virtual void vf54();
     virtual void vf58();
     virtual void vf5C();
     virtual void vf60();
     virtual void vf64();
-    virtual void vf68() {
-    } // empty here; the classes below have their own
+    virtual void vf68(); // the classes below have their own; nothing is known of one here
     virtual u32 vf6C();
     virtual u32 vf70();
     virtual void vf74();

@@ -20,9 +20,8 @@ class uCnsGlobalOffset : public uConstraint {
     virtual void vf54(uModel::Joint* joint, uModel* model);
     virtual void vf58();
     virtual void vf5C();
-    virtual cResource* vf64() {
-        return 0;
-    } // removed from the vtable in the image
+    // The original has zero in the slot of vf64: nothing is known of its body.
+    virtual cResource* vf64();
 
     MtVector4 mOffset; // in the model's axes
     u32 mJointNo;

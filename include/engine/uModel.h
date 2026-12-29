@@ -32,12 +32,10 @@ class uModel : public uBaseModel {
             return 0;
         }
         // Zero in every vtable in the image: removed.
-        virtual void vf24() {
-        }
-        virtual void vf28() {
-        }
-        virtual void vf2C() {
-        }
+        // The original has zero in the slots of vf24, vf28 and vf2C: nothing is known of their bodies.
+        virtual void vf24();
+        virtual void vf28();
+        virtual void vf2C();
     };
 
     // Probably one motion being played on the model.
@@ -206,8 +204,8 @@ class uModel : public uBaseModel {
     virtual bool vf64(u32 no, u32 attr, f32 interp, f32 frame, f32 speed);
     // The same on a layer, an index in mMotion.
     virtual bool vf68(u32 layer, u32 no, u32 attr, f32 interp, f32 frame, f32 speed);
-    virtual void vf6C() {
-    } // removed from every vtable in the image
+    // The original has zero in the slot of vf6C: nothing is known of its body.
+    virtual void vf6C();
 
     void FUN_0063b004();                       // probably moves the motions
     void FUN_0063ffa8();                       // the last thing vf44 does

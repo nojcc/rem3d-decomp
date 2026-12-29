@@ -60,12 +60,8 @@ class sMain : public cSystem {
     virtual ~sMain();
     virtual void vf10(MtPropertyList* list);
     virtual void vf1C(); // probably called once a frame
-    virtual void vf20() {
-    } // removed from every vtable in the image
-    virtual void vf24() {
-    } // removed from every vtable in the image
-    virtual void vf28() {
-    } // removed from every vtable in the image
+    // The original has zero in the slot of vf28: nothing is known of its body.
+    virtual void vf28();
     virtual void vf2C();
     // Slots the vtable has; nothing is known of these functions.
     virtual void vf30();

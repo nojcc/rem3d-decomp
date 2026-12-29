@@ -71,13 +71,12 @@ class uGUI : public uCoord {
     virtual void vf2C(cDraw* context);
     virtual const char* getName(); // the file name of the layout
     // The virtual functions this class adds.
-    virtual void vf50() {
-    } // removed from every vtable in the image
+    // The original has zero in the slots of vf50 and vf60: nothing is known of their bodies.
+    virtual void vf50();
     virtual void vf54(Draw* context);       // draws
     virtual void vf58(Draw* context);       // draws
     virtual void vf5C(cResource* resource); // sets mpResource
-    virtual void vf60() {
-    } // removed from every vtable in the image
+    virtual void vf60();
     virtual void vf64(bool play); // sets the property Play
     virtual void vf68();          // empty
     virtual void vf6C();          // empty

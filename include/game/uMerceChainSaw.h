@@ -20,8 +20,8 @@ class uMerceChainSaw : public uMerceEnemy {
     virtual u32 vf114();
     virtual u32 vf118();
     virtual u32 vf11C();
-    virtual void vf120() {
-    } // removed from every vtable in the image
+    // The original has zero in the slot of vf120: nothing is known of its body.
+    virtual void vf120();
 
     f32 unk1384; // probably how long it plays dead
     s16 unk1388;

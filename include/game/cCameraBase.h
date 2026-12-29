@@ -37,8 +37,8 @@ class cCameraBase : public MtObject {
     virtual void vf3C(s32 cameraNo);
     virtual s32 vf40() const;
     virtual MtObject* vf44();
-    virtual void vf48() {
-    }
+    // The original has zero in the slot of vf48: nothing is known of its body.
+    virtual void vf48();
     virtual void vf4C(MtMatrix* out); // the view matrix
     virtual void vf50(MtMatrix* out); // the projection matrix
 

@@ -25,30 +25,23 @@ class cCollisionNode : public cObjectBase {
     virtual void vf10(MtPropertyList* list);
     // Copies source: the class of its shapes unless keepDTI, and its shapes too if asked for.
     virtual void vf38(const cCollisionNode* source, bool keepDTI, bool copyShapes);
-    virtual void vf3C() {
-    }
-    virtual void vf40() {
-    }
+    // The original has zero in the slots of vf3C, vf40, vf4C, vf54, vf58, vf60, vf64, vf68 and vf6C: nothing is known
+    // of their bodies.
+    virtual void vf3C();
+    virtual void vf40();
     // Adds a shape that takes geometry; returns its index, else -1.
     virtual u32 vf44(MtGeometry* geometry, bool localAllocate);
     // Gives the shape at index geometry, adding one if there is none there.
     virtual u32 vf48(MtGeometry* geometry, u32 index, bool localAllocate);
-    virtual void vf4C() {
-    }
+    virtual void vf4C();
     virtual MtGeometry* vf50(u32 index);
-    virtual void vf54() {
-    }
-    virtual void vf58() {
-    }
+    virtual void vf54();
+    virtual void vf58();
     virtual void vf5C(); // deletes the shapes
-    virtual void vf60() {
-    }
-    virtual void vf64() {
-    }
-    virtual void vf68() {
-    }
-    virtual void vf6C() {
-    }
+    virtual void vf60();
+    virtual void vf64();
+    virtual void vf68();
+    virtual void vf6C();
 
     cGeometry* FUN_00131a04(u32 index);
     void FUN_00131a28();              // sets the box from the shapes' boxes

@@ -89,32 +89,24 @@ class sEffect : public cSystem {
     virtual void vf10(MtPropertyList* list);
     virtual void vf18(); // sets the parameters to their first values
     virtual void vf1C(); // probably called once a frame
-    virtual void vf20() {
-    } // removed from every vtable in the image
-    virtual void vf24() {
-    } // removed from every vtable in the image
     virtual void vf28();
     virtual u32 vf2C() const {
         return 8;
     }
-    virtual void vf30() {
-    } // removed from every vtable in the image
-    virtual void vf34() {
-    } // removed from every vtable in the image
-    virtual void vf38() {
-    } // removed from every vtable in the image
+    // The original has zero in the slots of vf30, vf34, vf38, vf44, vf48, vf4C, vf5C and vf60: nothing is known of
+    // their bodies.
+    virtual void vf30();
+    virtual void vf34();
+    virtual void vf38();
     virtual u32 vf3C() const {
         return 30;
     }
     virtual u32 vf40() const {
         return 31;
     }
-    virtual void vf44() {
-    } // removed from every vtable in the image
-    virtual void vf48() {
-    } // removed from every vtable in the image
-    virtual void vf4C() {
-    } // removed from every vtable in the image
+    virtual void vf44();
+    virtual void vf48();
+    virtual void vf4C();
     virtual u32 vf50() const {
         return 30;
     }
@@ -122,10 +114,8 @@ class sEffect : public cSystem {
         return 31;
     }
     virtual MtObject* vf58(); // probably makes a unit of the effects
-    virtual void vf5C() {
-    } // removed from every vtable in the image
-    virtual void vf60() {
-    } // removed from every vtable in the image
+    virtual void vf5C();
+    virtual void vf60();
 
     void* FUN_0065e38c(u32 no, u32 size); // one of the temporary buffers, if size fits
     void FUN_0065e3b8(u32 num);           // the number of culling distances cannot be changed

@@ -34,20 +34,17 @@ class sGUI : public cSystem {
     virtual void vf10(MtPropertyList* list);
     virtual void vf18();
     virtual void vf1C();
-    virtual void vf28() {
-    } // removed from the vtable in the image
+    // The original has zero in the slots of vf28, vf30, vf38 and vf4C: nothing is known of their bodies.
+    virtual void vf28();
     virtual void vf2C(); // probably starts a frame: takes the next vertex buffer and locks it
-    virtual void vf30() {
-    } // removed from the vtable in the image
+    virtual void vf30();
     virtual void vf34(); // probably unlocks the vertex buffer
-    virtual void vf38() {
-    } // removed from the vtable in the image
+    virtual void vf38();
     virtual void vf3C(cGUITextData* data); // frees what a text step of type 17 holds
     virtual void vf40();                   // empty here; sBioGUI's override takes arguments of unknown types
     virtual s32 vf44(const char* name);    // looks name up in the loaded icons
     virtual s32 vf48(const char* name, const rGUIIconInfo::Entry* list); // the value of name in list, else -1
-    virtual void vf4C() {
-    } // removed from the vtable in the image
+    virtual void vf4C();
     virtual void vf50(void* p); // frees p
 
     // Frees p and clears it, if it is set; the name is ours.

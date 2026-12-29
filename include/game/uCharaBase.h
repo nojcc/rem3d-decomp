@@ -88,17 +88,15 @@ class uCharaBase : public uGameModel {
     virtual bool vf74(cResource* resource, u32 no);
     virtual void vf78();
     virtual void vf7C();
-    virtual void vf80() {
-    } // removed from every vtable in the image
-    virtual void vf84() {
-    } // removed from every vtable in the image
+    // The original has zero in the slots of vf80, vf84 and vf9C: nothing is known of their bodies.
+    virtual void vf80();
+    virtual void vf84();
     virtual void vf88();
     virtual void vf8C();
     virtual void vf90();
     virtual u32 vf94(const Unk00498bf0& hit); // probably how it takes a hit; vfA8 returns it
     virtual f32 vf98(const Unk00498bf0& hit); // probably the damage of a hit
-    virtual void vf9C() {
-    } // removed from every vtable in the image
+    virtual void vf9C();
     virtual MtVector3 vfA0() const; // probably the place it is aimed at
     virtual bool vfA4() const;      // bit 1 of unkCB0
     virtual u32 vfA8(const Unk00498bf0& hit);

@@ -28,8 +28,8 @@ class cGUIInstance : public MtObject {
     virtual void vf18();
     virtual void vf1C(MtPropertyList* list); // probably declares the events
     virtual void vf20();
-    virtual void vf24() {
-    } // removed from every vtable in the image
+    // The original has zero in the slot of vf24: nothing is known of its body.
+    virtual void vf24();
     virtual void vf28(f32 delta) = 0;
     virtual void vf2C(Draw* context);
     virtual void vf30(Draw* context) = 0;

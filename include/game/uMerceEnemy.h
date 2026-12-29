@@ -27,24 +27,19 @@ class uMerceEnemy : public uEnemyBase {
     virtual ~uMerceEnemy();
 
     virtual void vfC0();
-    virtual void vfC4() {
-    } // empty here; uMajini's vtable has a function
+    // The original has zero in the slots of vfC4, vfCC, vfE4, vfE8, vfEC and vfF0: nothing is known of their bodies.
+    virtual void vfC4(); // uMajini's vtable has a function here
     virtual void vfC8(u32 arg1, u32 arg2, u32 arg3);
-    virtual void vfCC() {
-    } // removed from every vtable in the image
+    virtual void vfCC();
     virtual bool vfD0(const Unk00498bf0& hit);           // probably takes a hit
     virtual void vfD4(const Unk00498bf0& hit);           // probably counts the hit's damage
     virtual f32 vfD8(const Unk00498bf0& hit, f32 value); // probably changes the damage
     virtual void vfDC(u32 arg, u32 arg2);
     virtual void vfE0();
-    virtual void vfE4() {
-    } // removed from every vtable in the image
-    virtual void vfE8() {
-    } // removed from every vtable in the image
-    virtual void vfEC() {
-    } // removed from every vtable in the image
-    virtual void vfF0() {
-    } // removed from every vtable in the image
+    virtual void vfE4();
+    virtual void vfE8();
+    virtual void vfEC();
+    virtual void vfF0();
     virtual void vfF4();
     virtual void vfF8();
     virtual void vfFC();

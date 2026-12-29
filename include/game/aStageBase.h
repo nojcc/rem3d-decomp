@@ -89,12 +89,9 @@ class aStageBase : public cFlowManageArea {
     virtual void vf38();
     virtual void vf3C();
     virtual const char* vf40() const; // probably the path of the stage's archive
-    // The slots of vf44 and vf48 are zero in every vtable in the image, their functions removed by the linker: that
-    // their bodies are empty is assumed.
-    virtual void vf44() {
-    }
-    virtual void vf48() {
-    }
+    // The original has zero in the slots of vf44 and vf48: nothing is known of their bodies.
+    virtual void vf44();
+    virtual void vf48();
 
     bool FUN_004d6b40();                  // loads the characters' archives
     bool FUN_004d7334();                  // loads the weapons' archives

@@ -31,14 +31,11 @@ class cItemPack : public MtObject {
         return item;
     }
     // Empty here and left out of the image; cBioItemPack overrides the first and the last.
-    virtual void vf1C(u32 slot, uItem* item, u32 arg, bool silent) {
-    }
-    virtual void vf20() {
-    }
-    virtual void vf24() {
-    }
-    virtual void vf28(u32 from, u32 to) {
-    }
+    // The original has zero in the slots of vf1C, vf20, vf24 and vf28: nothing is known of their bodies.
+    virtual void vf1C(u32 slot, uItem* item, u32 arg, bool silent);
+    virtual void vf20();
+    virtual void vf24();
+    virtual void vf28(u32 from, u32 to);
 
     uItem* mpItem[ITEM_SLOT_NUM];
 };

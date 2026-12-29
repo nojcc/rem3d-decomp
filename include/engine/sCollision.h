@@ -333,8 +333,8 @@ class sCollision : public cSystem {
         MT_CLASS(SbcInfoBase)
 
         virtual void vf10(MtPropertyList* list);
-        virtual void vf18() {
-        } // removed from the vtable in the image
+        // The original has zero in the slot of vf18: nothing is known of its body.
+        virtual void vf18();
 
         u32 unk04;
         char unk08[0x10];

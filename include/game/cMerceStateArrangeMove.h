@@ -18,8 +18,8 @@ class cMerceStateArrangeMove : public cCharaStateBase {
     virtual void vf3C(uCharaBase* chara);
     virtual void vf40(uCharaBase* chara);
     virtual bool vf44(uCharaBase* chara);
-    virtual void vf48() {
-    } // removed from every vtable in the image
+    // The original has zero in the slot of vf48: nothing is known of its body.
+    virtual void vf48();
 
     char unk10[0xc];
     f32 unk1C;

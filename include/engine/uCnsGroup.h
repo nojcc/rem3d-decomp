@@ -71,11 +71,9 @@ class uCnsGroup : public uConstraint {
         virtual u32 vf48();
         virtual uModel::Joint* vf4C(u32 no);
         virtual void vf54(uModel::Joint* joint, uModel* model);
-        virtual void vf60(cResource* res) {
-        } // removed from the vtable in the image
-        virtual cResource* vf64() {
-            return 0;
-        } // removed from the vtable in the image
+        // The original has zero in the slots of vf60 and vf64: nothing is known of their bodies.
+        virtual void vf60(cResource* res);
+        virtual cResource* vf64();
 
         cGroup* mpGroup;
         u32 mNodeNo;
@@ -97,10 +95,9 @@ class uCnsGroup : public uConstraint {
     virtual void vf7C();
     virtual cGroup* vf80(u32 no); // makes group no
     virtual void vf84();
-    virtual void vf88() {
-    } // removed from the vtable in the image
-    virtual void vf8C() {
-    } // removed from the vtable in the image
+    // The original has zero in the slots of vf88 and vf8C: nothing is known of their bodies.
+    virtual void vf88();
+    virtual void vf8C();
 
     // The accessors of the property "Groups".
     cGroup* FUN_006aae5c(u32 no);

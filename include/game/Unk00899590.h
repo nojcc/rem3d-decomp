@@ -18,8 +18,9 @@ class Unk00899450 {
         mpNext = 0;
         mpPrev = 0;
     }
-    virtual void vf00() {
-    } // removed from the vtable in the image
+    // The original has zero in the slot: nothing is known of its body. Declared inline, without one, so that it is not
+    // the key function.
+    inline virtual void vf00();
 
     Unk00899450* mpPrev;
     Unk00899450* mpNext;
@@ -30,8 +31,9 @@ class Unk00899554 {
   public:
     ~Unk00899554() {
     }
-    virtual void vf00() {
-    } // removed from the vtable in the image
+    // The original has zero in the slot: nothing is known of its body. Declared inline, without one, so that it is not
+    // the key function.
+    inline virtual void vf00();
 
     MtObject* mpObject;
 };

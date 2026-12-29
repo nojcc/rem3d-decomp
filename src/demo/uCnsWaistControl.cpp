@@ -182,10 +182,6 @@ void uCnsWaistControl::FUN_00511424(f32 weight) {
 }
 #endif
 
-cResource* uCnsWaistControl::vf64() {
-    return mResource.mp;
-}
-
 // Not matching yet.
 #ifdef NON_MATCHING
 void uCnsWaistControl::FUN_00510db8(rCnsWaistControl* res) {

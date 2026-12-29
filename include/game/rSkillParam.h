@@ -34,12 +34,10 @@ class rSkillParam : public cResource {
     virtual bool vf24(); // makes thirty empty entries
     virtual bool vf2C(MtStream& stream);
     // The three slots are empty in the image.
-    virtual void vf30() {
-    }
-    virtual void vf34() {
-    }
-    virtual void vf38() {
-    }
+    // The original has zero in the slots of vf30, vf34 and vf38: nothing is known of their bodies.
+    virtual void vf30();
+    virtual void vf34();
+    virtual void vf38();
     virtual void vf3C(); // frees the entries
     // A slot the vtable has; nothing is known of the function.
     virtual void vf40();

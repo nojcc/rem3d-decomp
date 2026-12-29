@@ -35,8 +35,8 @@ class uMerceChainSawThink : public uMerceThink {
     virtual u32 vf7C(u32 no);
     virtual bool vf80(u32& no); // probably whether to turn on another player
     virtual bool vf84();
-    virtual void vf88() {
-    } // removed from every vtable in the image
+    // The original has zero in the slot of vf88: nothing is known of its body.
+    virtual void vf88();
 
     bool FUN_0051d86c();
     bool FUN_0051da04();

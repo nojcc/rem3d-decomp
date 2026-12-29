@@ -42,18 +42,14 @@ class sLtPrimitive : public cSystem {
     virtual void vf10(MtPropertyList* list);
     virtual void vf1C() {
     }
-    virtual void vf20() {
-    } // removed from the vtable
-    virtual void vf24() {
-    } // removed from the vtable
     virtual void vf28();
     virtual void vf2C() {
     }
     virtual cPrimTagList::Result vf30();
     virtual cPrimTagList::Result vf34(cDraw* context);
     virtual void vf38(u32 vertexSize, u32 indexSize, u32 tagNum);
-    virtual void vf3C() {
-    } // removed from the vtable
+    // The original has zero in the slot of vf3C: nothing is known of its body.
+    virtual void vf3C();
     virtual void vf40(cDraw* context, DrawList* list);
     virtual void vf44();
     virtual void vf48();
