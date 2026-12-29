@@ -54,7 +54,7 @@ void uCnsMatrix::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mMat", &mMat));
 }
 
-void uCnsMatrix::vf2C(void* context) {
+void uCnsMatrix::vf2C(cDraw* context) {
 }
 
 u32 uCnsMatrix::FUN_001869f4() {

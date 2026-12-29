@@ -30,7 +30,7 @@ cPrimTagList::Result sLtPrimitive::vf30() {
     return mpPrim[0]->FUN_00492314();
 }
 
-cPrimTagList::Result sLtPrimitive::vf34(void* context) {
+cPrimTagList::Result sLtPrimitive::vf34(cDraw* context) {
     cPrim* prim = mpPrim[0];
     u32 num = prim->mpTagList->getMarkNum();
     if (num != 0) {
@@ -49,14 +49,14 @@ void sLtPrimitive::vf54() {
     mpPrim[0]->FUN_0049236c();
 }
 
-cPrim* sLtPrimitive::FUN_001f7714(void* context, u32 type, const void* owner) {
+cPrim* sLtPrimitive::FUN_001f7714(cDraw* context, u32 type, const void* owner) {
     cPrim* prim = mpPrim[0];
     prim->FUN_004923d4(context);
     prim->setState(cPrim::State().type(type), owner);
     return prim;
 }
 
-cPrim* sLtPrimitive::FUN_001f774c(void* context, u32 type, const void* owner) {
+cPrim* sLtPrimitive::FUN_001f774c(cDraw* context, u32 type, const void* owner) {
     cPrim* prim = mpPrim[0];
     if (type == 2) {
         prim->FUN_004923d4(context);

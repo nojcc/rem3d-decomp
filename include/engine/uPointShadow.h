@@ -3,6 +3,8 @@
 
 #include "engine/uShadow.h"
 
+class cDraw;
+
 class uPointShadow : public uShadow {
     MT_CLASS(uPointShadow)
 
@@ -14,11 +16,11 @@ class uPointShadow : public uShadow {
     }
     virtual void vf10(MtPropertyList* list);
     virtual void vf24();
-    virtual void vf40(void* context);
-    virtual void vf44(void* context);
+    virtual void vf40(cDraw* context);
+    virtual void vf44(cDraw* context);
     virtual void vf48();
 
-    void FUN_001fa9a8(void* context, u32 arg1);
+    void FUN_001fa9a8(cDraw* context, u32 arg1);
 
     MtVector3 mLightPos;
 };

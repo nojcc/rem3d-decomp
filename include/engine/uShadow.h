@@ -4,9 +4,10 @@
 #include "engine/MtVector.h"
 #include "engine/cUnit.h"
 
-class MtPropertyList;
 struct MtMatrix;
+class MtPropertyList;
 struct MtRect;
+class cDraw;
 
 namespace nDraw {
 class RasterizerState;
@@ -21,16 +22,16 @@ class uShadow : public cUnit {
     uShadow();
     virtual ~uShadow();
     virtual void vf18();
-    virtual void vf2C(void* context);
-    virtual void vf40(void* context); // hands the sampler of the map to what is drawn
-    virtual void vf44(void* context) {
+    virtual void vf2C(cDraw* context);
+    virtual void vf40(cDraw* context); // hands the sampler of the map to what is drawn
+    virtual void vf44(cDraw* context) {
     }
     virtual void vf48(); // probably makes the depth map
 
     void FUN_0066b430(MtPropertyList* list); // declares the properties that all shadows have
 
     // Draws what casts the shadow into the part of the map, or into one of its faces.
-    void FUN_0066b12c(void* context, const MtMatrix& view, const MtMatrix& proj, const MtRect& rect, u32 face);
+    void FUN_0066b12c(cDraw* context, const MtMatrix& view, const MtMatrix& proj, const MtRect& rect, u32 face);
 
     void updateRasterizerState(); // makes the state anew; the name is ours
     // Drops a light that is being removed. The name is ours.

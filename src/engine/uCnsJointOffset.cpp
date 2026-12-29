@@ -64,7 +64,7 @@ void uCnsJointOffset::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mTrans", &mTrans));
 }
 
-void uCnsJointOffset::vf2C(void* context) {
+void uCnsJointOffset::vf2C(cDraw* context) {
 }
 
 u32 uCnsJointOffset::FUN_00254010() {

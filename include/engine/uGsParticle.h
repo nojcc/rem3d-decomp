@@ -6,6 +6,8 @@
 #include "engine/cResource.h"
 #include "engine/cUnit.h"
 
+class cDraw;
+
 // A unit that owns one particle system and its textures, and shows its settings as properties.
 class uGsParticle : public cUnit {
     MT_CLASS(uGsParticle)
@@ -14,7 +16,7 @@ class uGsParticle : public cUnit {
     virtual ~uGsParticle();
     virtual void vf10(MtPropertyList* list);
     virtual void vf20();
-    virtual void vf2C(void* context);
+    virtual void vf2C(cDraw* context);
 
     void FUN_00234884(u32 preset); // the "Preset" buttons
 

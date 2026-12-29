@@ -8,6 +8,8 @@
 #include "engine/sCollision.h"
 #include "engine/uConstraint.h"
 
+class cDraw;
+
 // Inverse kinematics over a chain of up to four joints.
 class uCnsIK : public uConstraint {
     MT_CLASS(uCnsIK)
@@ -85,7 +87,7 @@ class uCnsIK : public uConstraint {
     }
 
     virtual void vf10(MtPropertyList* list);
-    virtual void vf2C(void* context);
+    virtual void vf2C(cDraw* context);
     virtual const char* getName();
     virtual u32 vf48();
     virtual uModel::Joint* vf4C(u32 no);

@@ -604,27 +604,27 @@ u32 uEffect2D::FUN_00720a38() const {
     return mTimer;
 }
 
-void uEffect2D::vf2C(void* context) {
+void uEffect2D::vf2C(cDraw* context) {
     if (!mpEffect2D || vf54()) {
         return;
     }
     if (unk138_29) {
-        if (vf7C(static_cast<cDraw*>(context))) {
-            FUN_006ac038(static_cast<cDraw*>(context));
+        if (vf7C(context)) {
+            FUN_006ac038(context);
         }
         return;
     }
-    s32 alpha = FUN_00720874(static_cast<cDraw*>(context));
+    s32 alpha = FUN_00720874(context);
     if (!alpha) {
         return;
     }
-    void* primitives = sLtPrimitive::getInstance()->FUN_001f7714(static_cast<cDraw*>(context), unkF2, this);
+    void* primitives = sLtPrimitive::getInstance()->FUN_001f7714(context, unkF2, this);
     void* buffer = 0;
     if (unk108) {
-        buffer = sEffect::getInstance()->FUN_0065e38c(static_cast<cDraw*>(context)->unk48, unk108);
+        buffer = sEffect::getInstance()->FUN_0065e38c(context->unk48, unk108);
     }
     for (u32 i = 0; i < mGeneratorNum; i++) {
-        mpGenerator[i].FUN_00310d78(static_cast<cDraw*>(context), primitives, alpha, 0, buffer);
+        mpGenerator[i].FUN_00310d78(context, primitives, alpha, 0, buffer);
     }
 }
 

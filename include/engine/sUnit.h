@@ -5,6 +5,8 @@
 #include "engine/cSystem.h"
 #include "engine/cUnit.h"
 
+class cDraw;
+
 // Probably updates and draws every unit: they are linked into its move lines.
 class sUnit : public cSystem {
     MT_CLASS(sUnit)
@@ -69,7 +71,7 @@ class sUnit : public cSystem {
     virtual void vf28();               // calls vf3C for every line
     virtual void vf2C();               // calls vf40 for every line
     virtual const char* vf30(u8 line); // the name of a line
-    virtual void vf34(void* context);  // probably draws the units; the context's class is unknown
+    virtual void vf34(cDraw* context); // probably draws the units
     virtual void vf38(u8 line);        // probably moves the units of a line
     virtual void vf3C(u8 line);        // the same, with a second pass over them
     virtual void vf40(u8 line);        // like vf3C, with no last pass

@@ -114,16 +114,16 @@ void uShadow::vf18() {
     }
 }
 
-void uShadow::vf2C(void* context) {
-    if ((static_cast<cDraw*>(context)->unk1D4_16 & 1) && !mStandBy) {
+void uShadow::vf2C(cDraw* context) {
+    if ((context->unk1D4_16 & 1) && !mStandBy) {
         vf44(context);
     }
 }
 
-void uShadow::vf40(void* context) {
+void uShadow::vf40(cDraw* context) {
     nDraw::SamplerState* sampler = mpSamplerState;
     sampler->mRefFrame = DAT_008bfd2c + 1;
-    static_cast<cDraw*>(context)->unk614 = sampler;
+    context->unk614 = sampler;
 }
 
 void uShadow::vf48() {
@@ -253,11 +253,11 @@ void uPointShadow::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 0));
 }
 
-void uSpotShadow::vf44(void* context) {
+void uSpotShadow::vf44(cDraw* context) {
     FUN_001dbefc(context, (unk04_10 & 4) != 0);
 }
 
-void uPointShadow::vf44(void* context) {
+void uPointShadow::vf44(cDraw* context) {
     FUN_001fa9a8(context, (unk04_10 & 4) != 0);
 }
 
@@ -273,7 +273,7 @@ void uPointShadow::vf48() {
     }
 }
 
-void uUniformShadow::vf44(void* context) {
+void uUniformShadow::vf44(cDraw* context) {
     if (mpDepthMap) {
         MtMatrix view;
         MtMatrix proj;
@@ -285,9 +285,9 @@ void uUniformShadow::vf44(void* context) {
 #ifdef NON_MATCHING
 // 35 words differ: the locals are where the original has them, but it loads the light's members in another order and
 // stores the target before the eye.
-void uSpotShadow::FUN_001dbefc(void* context, u32 arg1) {
+void uSpotShadow::FUN_001dbefc(cDraw* context, u32 arg1) {
     if (mpDepthMap) {
-        const MtVector3& offset = static_cast<cDraw*>(context)->unkE0;
+        const MtVector3& offset = context->unkE0;
         MtMatrix view;
         MtMatrix proj;
         MtVector3 target;
@@ -311,9 +311,9 @@ void uSpotShadow::FUN_001dbefc(void* context, u32 arg1) {
 // With the two arrays defined static in this file 7 words differ: the angle and the far distance are loaded the other
 // way round, and two additions of addresses are swapped. They are not defined yet, because the initialiser that builds
 // them also registers the classes.
-void uPointShadow::FUN_001fa9a8(void* context, u32 arg1) {
+void uPointShadow::FUN_001fa9a8(cDraw* context, u32 arg1) {
     if (mpDepthMap) {
-        const MtVector3& offset = static_cast<cDraw*>(context)->unkE0;
+        const MtVector3& offset = context->unkE0;
         MtVector3 eye(mLightPos.x + offset.x, mLightPos.y + offset.y, mLightPos.z + offset.z);
         MtMatrix proj;
         proj.FUN_0066d114(16.0f, mShadowViewDistance, MT_PI * 0.5f, 1.0f);
@@ -433,12 +433,12 @@ void uPointShadow::vf24() {
 #ifdef NON_MATCHING
 // 149 of 226 words differ, nearly all in which registers hold the values: the size is the original's, and so are the
 // calls and the constants. The products are spelled out because the vectors have no operators for them.
-void uUniformShadow::FUN_0023e3d8(void* context, MtMatrix* view, MtMatrix* proj) {
+void uUniformShadow::FUN_0023e3d8(cDraw* context, MtMatrix* view, MtMatrix* proj) {
     f32 width = (mShadowViewSize.x - mShadowViewSize.y) * 1.4142135f;
     f32 nearSize = mShadowViewSize.x;
     f32 farSize = mShadowViewSize.y;
-    MtVector3 dir(static_cast<cDraw*>(context)->FUN_0048dd54());
-    MtVector3 pos(static_cast<cDraw*>(context)->FUN_0048dd64());
+    MtVector3 dir(context->FUN_0048dd54());
+    MtVector3 pos(context->FUN_0048dd64());
     MtVector3 nearOffset(dir.x * nearSize, dir.y * nearSize, dir.z * nearSize);
     MtVector3 farOffset(dir.x * farSize, dir.y * farSize, dir.z * farSize);
     MtVector3 nearPos(pos.x + nearOffset.x, pos.y + nearOffset.y, pos.z + nearOffset.z);

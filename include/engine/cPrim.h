@@ -7,6 +7,8 @@
 
 #include <string.h>
 
+class cDraw;
+
 // Probably what primitives are drawn through. The names of the nested types, of the inline helpers and of the
 // unknown members are ours.
 class cPrim : public cPrimObj {
@@ -84,7 +86,7 @@ class cPrim : public cPrimObj {
     cPrimTagList::Result FUN_004922d4(); // probably: pop
     cPrimTagList::Result FUN_00492314(); // probably: push
     void FUN_0049236c();                 // probably: reset
-    void FUN_004923d4(void* context);    // probably: begin
+    void FUN_004923d4(cDraw* context);   // probably: begin
     void FUN_004925e0(void* work);       // probably: sort
 
     cPrimTagList* mpTagList;

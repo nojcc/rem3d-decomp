@@ -109,7 +109,7 @@ void uCnsWaistControl::vf20() {
 
 // The original passes the bound function through more copies.
 #ifdef NON_MATCHING
-void uCnsWaistControl::vf2C(void* context) {
+void uCnsWaistControl::vf2C(cDraw* context) {
     forEachConstraint(mConstraints, std::bind2nd(std::mem_fun(&uCnsBase::vf2C), context));
 }
 #endif
@@ -410,7 +410,7 @@ void uCnsBase::FUN_0055cbe0(f32 weight) {
     mBlendWeight = weight;
 }
 
-void uCnsBase::vf2C(void* context) {
+void uCnsBase::vf2C(cDraw* context) {
 }
 
 } // namespace app

@@ -295,7 +295,7 @@ cResource* uCnsIK::vf64() {
     return mpCnsIKRes;
 }
 
-void uCnsIK::vf2C(void* context) {
+void uCnsIK::vf2C(cDraw* context) {
 }
 
 // The code matches, but its constant table starts after that of the constructor, which is not matched yet.

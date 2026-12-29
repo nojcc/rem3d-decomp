@@ -7,6 +7,8 @@
 #include "engine/uConstraint.h"
 #include "game/rCnsWaistControl.h"
 
+class cDraw;
+
 namespace mercs {
 
 // What one constraint of the waist control is made from. The name is ours.
@@ -30,7 +32,7 @@ class uCnsWaistControl : public uConstraint {
     virtual void vf10(MtPropertyList* list);
     virtual void vf18();
     virtual void vf20();
-    virtual void vf2C(void* context);
+    virtual void vf2C(cDraw* context);
     virtual void vf3C();
     virtual void vf54(uModel::Joint* joint, uModel* model);
     virtual void vf58();
@@ -66,7 +68,7 @@ class uCnsBase : public uConstraint {
     uCnsBase() : mJointNo(-1), mParentRotateX(0.0f) {
     }
     virtual void vf10(MtPropertyList* list);
-    virtual void vf2C(void* context);
+    virtual void vf2C(cDraw* context);
     virtual cResource* vf64() {
         return 0;
     } // removed from the vtable in the image

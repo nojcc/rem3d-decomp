@@ -10,6 +10,8 @@
 #include "engine/cPrimTexHandleManager.h"
 #include "engine/MtPropertyList.h"
 
+class cDraw;
+
 class sLtPrimitive : public cSystem {
     MT_CLASS(sLtPrimitive)
 
@@ -47,19 +49,19 @@ class sLtPrimitive : public cSystem {
     virtual void vf2C() {
     }
     virtual cPrimTagList::Result vf30();
-    virtual cPrimTagList::Result vf34(void* context);
+    virtual cPrimTagList::Result vf34(cDraw* context);
     virtual void vf38(u32 vertexSize, u32 indexSize, u32 tagNum);
     virtual void vf3C() {
     } // removed from the vtable
-    virtual void vf40(void* context, DrawList* list);
+    virtual void vf40(cDraw* context, DrawList* list);
     virtual void vf44();
     virtual void vf48();
     virtual void vf4C();
     virtual void vf50();
     virtual void vf54();
 
-    cPrim* FUN_001f7714(void* context, u32 type, const void* owner);
-    cPrim* FUN_001f774c(void* context, u32 type, const void* owner);
+    cPrim* FUN_001f7714(cDraw* context, u32 type, const void* owner);
+    cPrim* FUN_001f774c(cDraw* context, u32 type, const void* owner);
 
     u32 unk14; // probably the state: 0 made, 1 set up, 2 destroyed
     u32 unk18[3];

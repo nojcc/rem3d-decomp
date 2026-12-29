@@ -7,8 +7,9 @@
 #include "engine/rGUI.h"
 #include "engine/uCoord.h"
 
-class cGUIInstance;
 class Unk0046b3d0;
+class cDraw;
+class cGUIInstance;
 
 // A step of a flow, as a uGUI follows it; what slot 0x84 returns.
 struct Unk006f0994 {
@@ -60,7 +61,7 @@ class uGUI : public uCoord {
     virtual void vf18();
     virtual void vf20();
     virtual void vf28();
-    virtual void vf2C(void* context);
+    virtual void vf2C(cDraw* context);
     virtual const char* getName(); // the file name of the layout
     // The virtual functions this class adds.
     virtual void vf50() {

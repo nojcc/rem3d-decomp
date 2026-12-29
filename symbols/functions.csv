@@ -237,7 +237,7 @@ vaddr,name,mangled
 00184180,uBaseModel::FUN_00184180,_ZN10uBaseModel12FUN_00184180Ev
 00184230,uBaseModel::FUN_00184230,_ZN10uBaseModel12FUN_00184230Ei
 0018424c,uBaseModel::vf48,_ZN10uBaseModel4vf48Ev
-0018453c,uBaseModel::vf2C,_ZN10uBaseModel4vf2CEPv
+0018453c,uBaseModel::vf2C,_ZN10uBaseModel4vf2CEP5cDraw
 001848e8,uBaseModel::vf20,_ZN10uBaseModel4vf20Ev
 00184914,uBaseModel::vf28,_ZN10uBaseModel4vf28Ev
 0018491c,uBaseModel::getName,_ZN10uBaseModel7getNameEv
@@ -250,7 +250,7 @@ vaddr,name,mangled
 00185844,uCnsMatrix::vf64,_ZN10uCnsMatrix4vf64Ev
 0018584c,uCnsMatrix::vf60,_ZN10uCnsMatrix4vf60EP9cResource
 00185a08,uCnsMatrix::vf10,_ZN10uCnsMatrix4vf10EP14MtPropertyList
-00185bfc,uCnsMatrix::vf2C,_ZN10uCnsMatrix4vf2CEPv
+00185bfc,uCnsMatrix::vf2C,_ZN10uCnsMatrix4vf2CEP5cDraw
 00185c00,uCnsMatrix::MyDTI::~MyDTI,_ZN10uCnsMatrix5MyDTID1Ev
 001869f4,uCnsMatrix::FUN_001869f4,_ZN10uCnsMatrix12FUN_001869f4Ev
 001869fc,uCnsMatrix::FUN_001869fc,_ZN10uCnsMatrix12FUN_001869fcEj
@@ -681,17 +681,17 @@ vaddr,name,mangled
 001d9e3c,uGsParticle::FUN_001d9e3c,_ZN11uGsParticle12FUN_001d9e3cEb
 001d9e54,uGsParticle::FUN_001d9e54,_ZN11uGsParticle12FUN_001d9e54Eb
 001d9e6c,uGsParticle::FUN_001d9e6c,_ZN11uGsParticle12FUN_001d9e6cEP9cResource
-001d9eac,uGsParticle::vf2C,_ZN11uGsParticle4vf2CEPv
+001d9eac,uGsParticle::vf2C,_ZN11uGsParticle4vf2CEP5cDraw
 001d9f60,uGsParticle::vf20,_ZN11uGsParticle4vf20Ev
 001d9f80,uGsParticle::MyDTI::~MyDTI,_ZN11uGsParticle5MyDTID1Ev
 001d9f84,uGsParticle::setPRNG,_ZN11uGsParticle7setPRNGERK9MtVector3
 001d9fb4,uGsParticle::setScale,_ZN11uGsParticle8setScaleERK9MtVector3
 001d9fe4,uGsParticle::~uGsParticle,_ZN11uGsParticleD0Ev
-001db728,uSpotShadow::vf40,_ZN11uSpotShadow4vf40EPv
+001db728,uSpotShadow::vf40,_ZN11uSpotShadow4vf40EP5cDraw
 001dbc2c,uSpotShadow::vf10,_ZN11uSpotShadow4vf10EP14MtPropertyList
 001dbee8,uSpotShadow::MyDTI::~MyDTI,_ZN11uSpotShadow5MyDTID1Ev
-001dbeec,uSpotShadow::vf44,_ZN11uSpotShadow4vf44EPv
-001dbefc,uSpotShadow::FUN_001dbefc,_ZN11uSpotShadow12FUN_001dbefcEPvj
+001dbeec,uSpotShadow::vf44,_ZN11uSpotShadow4vf44EP5cDraw
+001dbefc,uSpotShadow::FUN_001dbefc,_ZN11uSpotShadow12FUN_001dbefcEP5cDrawj
 001dc038,uSpotShadow::vf24,_ZN11uSpotShadow4vf24Ev
 001dc344,uSpotShadow::uSpotShadow(),_ZN11uSpotShadowC1Ev
 001dc3c4,uSpotShadow::~uSpotShadow,_ZN11uSpotShadowD0Ev
@@ -820,10 +820,10 @@ vaddr,name,mangled
 001f6788,sLtPrimitive::vf1C,_ZN12sLtPrimitive4vf1CEv
 001f678c,sLtPrimitive::MyDTI::~MyDTI,_ZN12sLtPrimitive5MyDTID1Ev
 001f6790,sLtPrimitive::vf28,_ZN12sLtPrimitive4vf28Ev
-001f67d8,sLtPrimitive::vf40,_ZN12sLtPrimitive4vf40EPvPNS_8DrawListE
-001f7714,sLtPrimitive::FUN_001f7714,_ZN12sLtPrimitive12FUN_001f7714EPvjPKv
-001f774c,sLtPrimitive::FUN_001f774c,_ZN12sLtPrimitive12FUN_001f774cEPvjPKv
-001f7798,sLtPrimitive::vf34,_ZN12sLtPrimitive4vf34EPv
+001f67d8,sLtPrimitive::vf40,_ZN12sLtPrimitive4vf40EP5cDrawPNS_8DrawListE
+001f7714,sLtPrimitive::FUN_001f7714,_ZN12sLtPrimitive12FUN_001f7714EP5cDrawjPKv
+001f774c,sLtPrimitive::FUN_001f774c,_ZN12sLtPrimitive12FUN_001f774cEP5cDrawjPKv
+001f7798,sLtPrimitive::vf34,_ZN12sLtPrimitive4vf34EP5cDraw
 001f7850,sLtPrimitive::sLtPrimitive,_ZN12sLtPrimitiveC1Ejjj
 001f7918,sLtPrimitive::~sLtPrimitive,_ZN12sLtPrimitiveD0Ev
 001f7944,sLtPrimitive::~sLtPrimitive,_ZN12sLtPrimitiveD1Ev
@@ -831,12 +831,12 @@ vaddr,name,mangled
 001f9854,uGrassEffect::MyDTI::~MyDTI,_ZN12uGrassEffect5MyDTID1Ev
 001fa2a4,uOrthoCamera::MyDTI::~MyDTI,_ZN12uOrthoCamera5MyDTID1Ev
 001fa2a8,uOrthoCamera::~uOrthoCamera,_ZN12uOrthoCameraD0Ev
-001fa2d4,uPointShadow::vf40,_ZN12uPointShadow4vf40EPv
+001fa2d4,uPointShadow::vf40,_ZN12uPointShadow4vf40EP5cDraw
 001fa728,uPointShadow::vf10,_ZN12uPointShadow4vf10EP14MtPropertyList
 001fa8d8,uPointShadow::vf48,_ZN12uPointShadow4vf48Ev
 001fa994,uPointShadow::MyDTI::~MyDTI,_ZN12uPointShadow5MyDTID1Ev
-001fa998,uPointShadow::vf44,_ZN12uPointShadow4vf44EPv
-001fa9a8,uPointShadow::FUN_001fa9a8,_ZN12uPointShadow12FUN_001fa9a8EPvj
+001fa998,uPointShadow::vf44,_ZN12uPointShadow4vf44EP5cDraw
+001fa9a8,uPointShadow::FUN_001fa9a8,_ZN12uPointShadow12FUN_001fa9a8EP5cDrawj
 001faad0,uPointShadow::vf24,_ZN12uPointShadow4vf24Ev
 001fada8,uPointShadow::~uPointShadow,_ZN12uPointShadowD0Ev
 001fbc48,MtGeomCapsule::vf10,_ZN13MtGeomCapsule4vf10EP14MtPropertyList
@@ -964,11 +964,11 @@ vaddr,name,mangled
 00238628,uEffectEmitter::setKillNo,_ZN14uEffectEmitter9setKillNoEj
 00238630,uEffectEmitter::uEffectEmitter,_ZN14uEffectEmitterC1Ev
 00238808,uEffectEmitter::~uEffectEmitter,_ZN14uEffectEmitterD0Ev
-0023e3d8,"uUniformShadow::FUN_0023e3d8(void*, MtMatrix*, MtMatrix*)",_ZN14uUniformShadow12FUN_0023e3d8EPvP8MtMatrixS2_
-0023e760,uUniformShadow::vf40,_ZN14uUniformShadow4vf40EPv
+0023e3d8,"uUniformShadow::FUN_0023e3d8(cDraw*, MtMatrix*, MtMatrix*)",_ZN14uUniformShadow12FUN_0023e3d8EP5cDrawP8MtMatrixS3_
+0023e760,uUniformShadow::vf40,_ZN14uUniformShadow4vf40EP5cDraw
 0023ed1c,uUniformShadow::vf10,_ZN14uUniformShadow4vf10EP14MtPropertyList
 0023ef30,uUniformShadow::MyDTI::~MyDTI,_ZN14uUniformShadow5MyDTID1Ev
-0023ef34,uUniformShadow::vf44,_ZN14uUniformShadow4vf44EPv
+0023ef34,uUniformShadow::vf44,_ZN14uUniformShadow4vf44EP5cDraw
 0023efa4,uUniformShadow::vf24,_ZN14uUniformShadow4vf24Ev
 0023f204,uUniformShadow::~uUniformShadow,_ZN14uUniformShadowD0Ev
 0023f57c,MtCollisionUtil::MtDtiObject::FUN_0023f57c,_ZN15MtCollisionUtil11MtDtiObject12FUN_0023f57cEj
@@ -1053,7 +1053,7 @@ vaddr,name,mangled
 00252534,uCnsJointOffset::vf64,_ZN15uCnsJointOffset4vf64Ev
 0025253c,uCnsJointOffset::vf60,_ZN15uCnsJointOffset4vf60EP9cResource
 002526e4,uCnsJointOffset::vf10,_ZN15uCnsJointOffset4vf10EP14MtPropertyList
-00252a78,uCnsJointOffset::vf2C,_ZN15uCnsJointOffset4vf2CEPv
+00252a78,uCnsJointOffset::vf2C,_ZN15uCnsJointOffset4vf2CEP5cDraw
 00252a7c,uCnsJointOffset::MyDTI::~MyDTI,_ZN15uCnsJointOffset5MyDTID1Ev
 00253fe0,uCnsJointOffset::vf5C,_ZN15uCnsJointOffset4vf5CEv
 00253fe4,uCnsJointOffset::vf58,_ZN15uCnsJointOffset4vf58Ev
@@ -1321,7 +1321,7 @@ vaddr,name,mangled
 003f4034,app::uCnsWaistControl::vf10,_ZN3app16uCnsWaistControl4vf10EP14MtPropertyList
 003f435c,app::uCnsWaistControl::FUN_005113b4,_ZN3app16uCnsWaistControl12FUN_005113b4Ef
 003f43cc,app::uCnsWaistControl::FUN_00511424,_ZN3app16uCnsWaistControl12FUN_00511424Ef
-003f443c,app::uCnsWaistControl::vf2C,_ZN3app16uCnsWaistControl4vf2CEPv
+003f443c,app::uCnsWaistControl::vf2C,_ZN3app16uCnsWaistControl4vf2CEP5cDraw
 003f44fc,app::uCnsWaistControl::vf3C,_ZN3app16uCnsWaistControl4vf3CEv
 003f4558,app::uCnsWaistControl::vf20,_ZN3app16uCnsWaistControl4vf20Ev
 003f4658,app::uCnsWaistControl::MyDTI::~MyDTI,_ZN3app16uCnsWaistControl5MyDTID1Ev
@@ -1362,7 +1362,7 @@ vaddr,name,mangled
 00402b5c,app::uCnsBase::FUN_0055cbd0,_ZN3app8uCnsBase12FUN_0055cbd0Ef
 00402b64,app::uCnsBase::FUN_0055cbd8,_ZN3app8uCnsBase12FUN_0055cbd8Ef
 00402b6c,app::uCnsBase::FUN_0055cbe0,_ZN3app8uCnsBase12FUN_0055cbe0Ef
-00402b74,app::uCnsBase::vf2C,_ZN3app8uCnsBase4vf2CEPv
+00402b74,app::uCnsBase::vf2C,_ZN3app8uCnsBase4vf2CEP5cDraw
 00402b78,app::uCnsBase::MyDTI::~MyDTI,_ZN3app8uCnsBase5MyDTID1Ev
 004074c4,app::EludeState::Param::vf10,_ZN3app10EludeState5Param4vf10EP14MtPropertyList
 00407598,app::EludeState::Param::MyDTI::~MyDTI,_ZN3app10EludeState5Param5MyDTID1Ev
@@ -1729,7 +1729,7 @@ vaddr,name,mangled
 00492360,cPrim::MyDTI::~MyDTI,_ZN5cPrim5MyDTID1Ev
 00492364,sLtPrimitive::vf54,_ZN12sLtPrimitive4vf54Ev
 0049236c,cPrim::FUN_0049236c,_ZN5cPrim12FUN_0049236cEv
-004923d4,cPrim::FUN_004923d4,_ZN5cPrim12FUN_004923d4EPv
+004923d4,cPrim::FUN_004923d4,_ZN5cPrim12FUN_004923d4EP5cDraw
 004925e0,cPrim::FUN_004925e0,_ZN5cPrim12FUN_004925e0EPv
 00492828,cPrim::cPrim,_ZN5cPrimC1Ev
 00492968,cPrim::~cPrim,_ZN5cPrimD0Ev
@@ -1740,7 +1740,7 @@ vaddr,name,mangled
 00492a4c,cUnit::setMoveLine,_ZN5cUnit11setMoveLineEj
 00492a68,uFog::vf10,_ZN4uFog4vf10EP14MtPropertyList
 00492a6c,cUnit::vf10,_ZN5cUnit4vf10EP14MtPropertyList
-004931ec,cUnit::vf2C,_ZN5cUnit4vf2CEPv
+004931ec,cUnit::vf2C,_ZN5cUnit4vf2CEP5cDraw
 004931f0,cUnit::vf3C,_ZN5cUnit4vf3CEv
 0049321c,cUnit::vf20,_ZN5cUnit4vf20Ev
 00493220,cUnit::vf28,_ZN5cUnit4vf28Ev
@@ -2008,7 +2008,7 @@ vaddr,name,mangled
 0051108c,mercs::uCnsWaistControl::vf10,_ZN5mercs16uCnsWaistControl4vf10EP14MtPropertyList
 005113b4,mercs::uCnsWaistControl::FUN_005113b4,_ZN5mercs16uCnsWaistControl12FUN_005113b4Ef
 00511424,mercs::uCnsWaistControl::FUN_00511424,_ZN5mercs16uCnsWaistControl12FUN_00511424Ef
-00511494,mercs::uCnsWaistControl::vf2C,_ZN5mercs16uCnsWaistControl4vf2CEPv
+00511494,mercs::uCnsWaistControl::vf2C,_ZN5mercs16uCnsWaistControl4vf2CEP5cDraw
 00511554,mercs::uCnsWaistControl::vf3C,_ZN5mercs16uCnsWaistControl4vf3CEv
 005115b0,mercs::uCnsWaistControl::vf20,_ZN5mercs16uCnsWaistControl4vf20Ev
 005116b0,mercs::uCnsWaistControl::MyDTI::~MyDTI,_ZN5mercs16uCnsWaistControl5MyDTID1Ev
@@ -2582,7 +2582,7 @@ vaddr,name,mangled
 0055cbd0,mercs::uCnsBase::FUN_0055cbd0,_ZN5mercs8uCnsBase12FUN_0055cbd0Ef
 0055cbd8,mercs::uCnsBase::FUN_0055cbd8,_ZN5mercs8uCnsBase12FUN_0055cbd8Ef
 0055cbe0,mercs::uCnsBase::FUN_0055cbe0,_ZN5mercs8uCnsBase12FUN_0055cbe0Ef
-0055cbe8,mercs::uCnsBase::vf2C,_ZN5mercs8uCnsBase4vf2CEPv
+0055cbe8,mercs::uCnsBase::vf2C,_ZN5mercs8uCnsBase4vf2CEP5cDraw
 0055cbec,mercs::uCnsBase::MyDTI::~MyDTI,_ZN5mercs8uCnsBase5MyDTID1Ev
 00562d80,mercs::ClimbWallLow::MyDTI::~MyDTI,_ZN5mercs12ClimbWallLow5MyDTID1Ev
 00562e9c,mercs::ClimbWallLow::vf2C,_ZN5mercs12ClimbWallLow4vf2CEPNS_10uCharaBaseE
@@ -2727,7 +2727,7 @@ vaddr,name,mangled
 005a79cc,mercs::rLodParam::cParam::vf10,_ZN5mercs9rLodParam6cParam4vf10EP14MtPropertyList
 005a7c4c,mercs::rLodParam::cParam::~cParam,_ZN5mercs9rLodParam6cParamD0Ev
 005a7dac,mercs::uCnsScale::vf10,_ZN5mercs9uCnsScale4vf10EP14MtPropertyList
-005a7ef8,mercs::uCnsScale::vf2C,_ZN5mercs9uCnsScale4vf2CEPv
+005a7ef8,mercs::uCnsScale::vf2C,_ZN5mercs9uCnsScale4vf2CEP5cDraw
 005a7efc,mercs::uCnsScale::vf3C,_ZN5mercs9uCnsScale4vf3CEv
 005a7f00,mercs::uCnsScale::vf20,_ZN5mercs9uCnsScale4vf20Ev
 005a7f04,mercs::uCnsScale::MyDTI::~MyDTI,_ZN5mercs9uCnsScale5MyDTID1Ev
@@ -3186,7 +3186,7 @@ vaddr,name,mangled
 00609808,sUnit::FUN_00609808,_ZN5sUnit12FUN_00609808EP5cUnitPKj
 006099d0,sUnit::vf10,_ZN5sUnit4vf10EP14MtPropertyList
 00609a6c,sUnit::FUN_00609a6c,_ZN5sUnit12FUN_00609a6cEP5cUnit
-00609b74,sUnit::vf34,_ZN5sUnit4vf34EPv
+00609b74,sUnit::vf34,_ZN5sUnit4vf34EP5cDraw
 00609cec,sUnit::vf38,_ZN5sUnit4vf38Eh
 00609f44,sUnit::vf1C,_ZN5sUnit4vf1CEv
 0060a030,sUnit::vf40,_ZN5sUnit4vf40Eh
@@ -3303,7 +3303,7 @@ vaddr,name,mangled
 006327f0,uCnsIK::FUN_006327f0,_ZN6uCnsIK12FUN_006327f0EP6uModel
 00632800,uCnsIK::FUN_00632800,_ZN6uCnsIK12FUN_00632800Ej
 00632808,uCnsIK::FUN_00632808,_ZN6uCnsIK12FUN_00632808Ej
-00632810,uCnsIK::vf2C,_ZN6uCnsIK4vf2CEPv
+00632810,uCnsIK::vf2C,_ZN6uCnsIK4vf2CEP5cDraw
 00632814,uCnsIK::MyDTI::~MyDTI,_ZN6uCnsIK5MyDTID1Ev
 00632818,uCnsIK::vf80,_ZN6uCnsIK4vf80Ev
 00632d38,uCnsIK::vf54,_ZN6uCnsIK4vf54EPN6uModel5JointEPS0_
@@ -3383,7 +3383,7 @@ vaddr,name,mangled
 00644f14,uModel::uModel,_ZN6uModelC2Ev
 006450f0,uModel::~uModel,_ZN6uModelD2Ev
 0064523c,uMovie::vf10,_ZN6uMovie4vf10EP14MtPropertyList
-00645540,uMovie::vf2C,_ZN6uMovie4vf2CEPv
+00645540,uMovie::vf2C,_ZN6uMovie4vf2CEP5cDraw
 00645fa4,uMovie::vf3C,_ZN6uMovie4vf3CEv
 00645fe0,uMovie::MyDTI::~MyDTI,_ZN6uMovie5MyDTID1Ev
 00645fe4,uMovie::vf18,_ZN6uMovie4vf18Ev
@@ -3520,7 +3520,7 @@ vaddr,name,mangled
 00666f98,uEffect::vfEC,_ZN7uEffect4vfECEv
 00666f9c,uEffect::vfDC,_ZN7uEffect4vfDCEv
 00666fa0,uEffect::vfE0,_ZN7uEffect4vfE0Ev
-00666fa8,uEffect::vf2C,_ZN7uEffect4vf2CEPv
+00666fa8,uEffect::vf2C,_ZN7uEffect4vf2CEP5cDraw
 00667180,uEffect::vf20,_ZN7uEffect4vf20Ev
 00667214,uEffect::vf28,_ZN7uEffect4vf28Ev
 00667414,uEffect::vf70,_ZN7uEffect4vf70Ev
@@ -3535,20 +3535,20 @@ vaddr,name,mangled
 00668274,uEffect::~uEffect,_ZN7uEffectD1Ev
 00668650,uFilter::vf10,_ZN7uFilter4vf10EP14MtPropertyList
 00668ba0,uFilter::MyDTI::~MyDTI,_ZN7uFilter5MyDTID1Ev
-0066b12c,"uShadow::FUN_0066b12c(void*, MtMatrix const&, MtMatrix const&, MtRect const&, unsigned int)",_ZN7uShadow12FUN_0066b12cEPvRK8MtMatrixS3_RK6MtRectj
+0066b12c,"uShadow::FUN_0066b12c(cDraw*, MtMatrix const&, MtMatrix const&, MtRect const&, unsigned int)",_ZN7uShadow12FUN_0066b12cEP5cDrawRK8MtMatrixS4_RK6MtRectj
 0066b264,uShadow::setMapSize,_ZN7uShadow10setMapSizeEj
 0066b2d0,uShadow::setStandBy,_ZN7uShadow10setStandByEb
-0066b320,uShadow::vf40,_ZN7uShadow4vf40EPv
+0066b320,uShadow::vf40,_ZN7uShadow4vf40EP5cDraw
 0066b340,uShadow::vf48,_ZN7uShadow4vf48Ev
 0066b3f8,uShadow::setShadowDepthBias,_ZN7uShadow18setShadowDepthBiasEf
 0066b414,uShadow::setShadowDepthScale,_ZN7uShadow19setShadowDepthScaleEf
 0066b430,uShadow::FUN_0066b430,_ZN7uShadow12FUN_0066b430EP14MtPropertyList
 0066b8e0,uShadow::setShadowViewDistance,_ZN7uShadow21setShadowViewDistanceEf
 0066b904,uShadow::setBackforwardViewDistance,_ZN7uShadow26setBackforwardViewDistanceEf
-0066b920,uShadow::vf2C,_ZN7uShadow4vf2CEPv
+0066b920,uShadow::vf2C,_ZN7uShadow4vf2CEP5cDraw
 0066b948,uShadow::MyDTI::~MyDTI,_ZN7uShadow5MyDTID1Ev
 0066b94c,uShadow::vf18,_ZN7uShadow4vf18Ev
-0066b978,uShadow::vf44,_ZN7uShadow4vf44EPv
+0066b978,uShadow::vf44,_ZN7uShadow4vf44EP5cDraw
 0066b97c,uShadow::uShadow,_ZN7uShadowC1Ev
 0066bac0,uShadow::~uShadow,_ZN7uShadowD0Ev
 0066baec,uShadow::~uShadow,_ZN7uShadowD1Ev
@@ -3787,7 +3787,7 @@ vaddr,name,mangled
 006ae7ec,uEffect2D::vf70,_ZN9uEffect2D4vf70Ev
 006ae7f0,uEffect2D::vf74,_ZN9uEffect2D4vf74EPK11Unk006ae7f0P11Unk006ae860P18Unk006ae7f0_OffsetRK8MtFloat2S9_
 006ae860,uEffect2D::vf78,_ZN9uEffect2D4vf78EPK11Unk006ae7f0P11Unk006ae860PK18Unk006ae7f0_Offset
-006ae8c0,uEffect2D::vf2C,_ZN9uEffect2D4vf2CEPv
+006ae8c0,uEffect2D::vf2C,_ZN9uEffect2D4vf2CEP5cDraw
 006ae9ec,uEffect2D::vf20,_ZN9uEffect2D4vf20Ev
 006aeb04,uEffect2D::MyDTI::~MyDTI,_ZN9uEffect2D5MyDTID1Ev
 006aeb08,uEffect2D::vf18,_ZN9uEffect2D4vf18Ev

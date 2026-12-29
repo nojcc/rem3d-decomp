@@ -4,6 +4,7 @@
 #include "engine/MtObject.h"
 
 struct MtSphere;
+class cDraw;
 
 // The base of the objects that are updated and drawn every frame.
 class cUnit : public MtObject {
@@ -25,8 +26,8 @@ class cUnit : public MtObject {
     }
     virtual void vf28() {
     }
-    virtual void vf2C(void* context) {
-    } // probably draws; the context's class is unknown
+    virtual void vf2C(cDraw* context) {
+    } // probably draws
     // Stores a sphere around the unit in *sphere and returns true, if the unit has one.
     virtual bool vf30(MtSphere* sphere) {
         return false;

@@ -3,6 +3,8 @@
 
 #include "engine/uBaseEffect.h"
 
+class cDraw;
+
 // An effect. The members that are declared as properties have the engine's names; the others are named after their
 // offsets.
 class uEffect : public uBaseEffect {
@@ -69,7 +71,7 @@ class uEffect : public uBaseEffect {
     virtual void vf20();
     virtual void vf24();
     virtual void vf28();
-    virtual void vf2C(void* context);
+    virtual void vf2C(cDraw* context);
     virtual bool vf30(MtSphere* sphere);
     virtual void vf40(uCoord* parent, s32 no);
     virtual void vf50(uCoord* parent);

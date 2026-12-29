@@ -7,6 +7,8 @@
 #include "engine/rModel.h"
 #include "engine/uCoord.h"
 
+class cDraw;
+
 // A model in the world, drawn from an rModel.
 class uBaseModel : public uCoord {
     MT_CLASS(uBaseModel)
@@ -17,7 +19,7 @@ class uBaseModel : public uCoord {
     virtual void vf20();
     virtual void vf24();
     virtual void vf28();
-    virtual void vf2C(void* context);
+    virtual void vf2C(cDraw* context);
     virtual bool vf30(MtSphere* sphere);
     virtual const char* getName(); // the file name of the model
     virtual void vf48();

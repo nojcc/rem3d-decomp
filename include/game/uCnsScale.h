@@ -3,6 +3,8 @@
 
 #include "engine/uConstraint.h"
 
+class cDraw;
+
 namespace mercs {
 
 class uCnsScale : public uConstraint {
@@ -15,7 +17,7 @@ class uCnsScale : public uConstraint {
     virtual void vf10(MtPropertyList* list);
     virtual void vf18();
     virtual void vf20();
-    virtual void vf2C(void*) {
+    virtual void vf2C(cDraw*) {
     } // does nothing, instead of cUnit's
     virtual void vf3C();
     virtual void vf54(uModel::Joint* joint, uModel* model);

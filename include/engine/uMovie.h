@@ -9,6 +9,8 @@
 #include "engine/cUnit.h"
 #include "sdk/svc.h"
 
+class cDraw;
+
 // Probably destroys a thread. It hands the handle to the object whose pointer is at 0x91bd2c, so it is taken to be a
 // static member of that object's class: the link order does not allow a free function here.
 class Unk0091bd2c {
@@ -225,7 +227,7 @@ class uMovie : public cUnit {
     virtual void vf10(MtPropertyList* list);
     virtual void vf18();
     virtual void vf20();
-    virtual void vf2C(void* context); // not written
+    virtual void vf2C(cDraw* context); // not written
     virtual void vf3C();
 
     // The accessors of the property "Pass".

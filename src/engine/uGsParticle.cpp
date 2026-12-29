@@ -135,7 +135,7 @@ void uGsParticle::FUN_001d9e6c(cResource* procTex) {
     }
 }
 
-void uGsParticle::vf2C(void* context) {
+void uGsParticle::vf2C(cDraw* context) {
     if (mpProcTex) {
         unk30->vf04(context, mpProcTex, Unk0023543c());
     } else {

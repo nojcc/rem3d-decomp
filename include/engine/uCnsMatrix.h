@@ -5,6 +5,8 @@
 #include "engine/rCnsMatrix.h"
 #include "engine/uConstraint.h"
 
+class cDraw;
+
 class uCnsMatrix : public uConstraint {
     MT_CLASS(uCnsMatrix)
 
@@ -16,7 +18,7 @@ class uCnsMatrix : public uConstraint {
         }
     }
     virtual void vf10(MtPropertyList* list);
-    virtual void vf2C(void* context);
+    virtual void vf2C(cDraw* context);
     virtual void vf54(uModel::Joint* joint, uModel* model); // not written yet
     virtual void vf58();
     virtual void vf5C();

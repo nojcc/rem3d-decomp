@@ -5,6 +5,7 @@
 #include "engine/MtObject.h"
 #include "engine/MtVector.h"
 
+class cDraw;
 class cResource;
 
 // How a particle system is drawn: the value of DAT_008be760 until it is changed.
@@ -64,11 +65,11 @@ struct __attribute__((aligned(8))) Unk0023543c {
 // uGsParticle's properties reach are named after the property labels.
 class Unk0023505c {
   public:
-    virtual u32 vf00(void* context, cResource* texture, const Unk0023543c& work, u32 a = 0, u32 b = 0, u32 c = 0);
-    virtual u32 vf04(void* context, cResource* procTex, const Unk0023543c& work, u32 a = 0, u32 b = 0, u32 c = 0);
+    virtual u32 vf00(cDraw* context, cResource* texture, const Unk0023543c& work, u32 a = 0, u32 b = 0, u32 c = 0);
+    virtual u32 vf04(cDraw* context, cResource* procTex, const Unk0023543c& work, u32 a = 0, u32 b = 0, u32 c = 0);
     virtual void vf08();
     virtual void vf0C();
-    virtual void vf10(void* context, u8 pass, u32 a, const Unk008be760* state, u32 mask); // probably draws
+    virtual void vf10(cDraw* context, u8 pass, u32 a, const Unk008be760* state, u32 mask); // probably draws
     virtual void vf14();
     virtual void vf18();
     virtual void vf1C();

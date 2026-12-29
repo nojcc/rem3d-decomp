@@ -4,6 +4,7 @@
 #include "engine/uShadow.h"
 
 struct MtMatrix;
+class cDraw;
 
 class uUniformShadow : public uShadow {
     MT_CLASS(uUniformShadow)
@@ -16,10 +17,10 @@ class uUniformShadow : public uShadow {
     }
     virtual void vf10(MtPropertyList* list);
     virtual void vf24();
-    virtual void vf40(void* context);
-    virtual void vf44(void* context);
+    virtual void vf40(cDraw* context);
+    virtual void vf44(cDraw* context);
 
-    void FUN_0023e3d8(void* context, MtMatrix* view, MtMatrix* proj); // probably makes the light's two matrices
+    void FUN_0023e3d8(cDraw* context, MtMatrix* view, MtMatrix* proj); // probably makes the light's two matrices
 
     MtVector3 mLightDir;
 };

@@ -82,7 +82,7 @@ class uEffect2D : public uCoord {
     }
     virtual void vf20();
     virtual void vf24();
-    virtual void vf2C(void* context); // probably draws
+    virtual void vf2C(cDraw* context); // probably draws
     virtual bool vf30(MtSphere* sphere);
     virtual const char* getName();
     virtual void vf48();
