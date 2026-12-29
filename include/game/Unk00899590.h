@@ -8,6 +8,10 @@ namespace mercs {
 // A link in a list, such as the one sCharaBase keeps of the characters. The names of the members are ours.
 class Unk00899450 {
   public:
+    Unk00899450() {
+        mpNext = 0;
+        mpPrev = 0;
+    }
     ~Unk00899450() { // takes the link out of its list
         if (mpPrev) {
             mpPrev->mpNext = mpNext;
@@ -29,6 +33,8 @@ class Unk00899450 {
 // What a link is in its list for.
 class Unk00899554 {
   public:
+    Unk00899554() : mpObject(0) {
+    }
     ~Unk00899554() {
     }
     // The original has zero in the slot: nothing is known of its body. Declared inline, without one, so that it is not
