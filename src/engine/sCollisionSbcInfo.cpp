@@ -23,6 +23,10 @@ void sCollision::SbcInfo::vf18() {
     }
 }
 
+sCollision::SbcInfo::SbcInfo() {
+    vf18();
+}
+
 sCollision::SbcInfo::~SbcInfo() {
     vf18();
 }

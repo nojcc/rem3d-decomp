@@ -15,6 +15,7 @@
 #include "engine/cScrCommonFilter.h"
 #include "engine/cDynamicBVHCollision.h"
 #include "engine/cSystem.h"
+#include <float.h>
 
 extern const u32 DAT_0083f974;
 extern const u32 DAT_0083fc30;
@@ -297,9 +298,7 @@ class sCollision : public cSystem {
     class SbcInfo : public SbcInfoBase {
         MT_CLASS(SbcInfo)
 
-        SbcInfo() {
-            vf18();
-        }
+        SbcInfo();
         virtual ~SbcInfo();
         virtual void vf18(); // back to the values of a new one
 
@@ -334,6 +333,126 @@ class sCollision : public cSystem {
         MtVector3 unk78;
         MtVector3 unk88;
         char unk98[0x30];
+    };
+
+    // What a query on the sbcs carries: the kinds of query derive from it. The layouts of these
+    // classes come from their factories.
+    class ScrColInfoBasicBase : public MtObject {
+        MT_CLASS(ScrColInfoBasicBase)
+
+        virtual ~ScrColInfoBasicBase();
+
+        MtVector3 unk08;
+        MtVector3 unk18;
+        MtVector3 unk28;
+        char unk38[0x8];
+        MtVector3 unk40;
+        MtVector3 unk50;
+        MtVector3 unk60;
+        char unk70[0x4];
+        SbcInfo unk74;
+        char unkD0[0x10];
+    };
+
+    class ScrColInfoBasic : public ScrColInfoBasicBase {
+        MT_CLASS(ScrColInfoBasic)
+
+        ScrColInfoBasic();
+        virtual ~ScrColInfoBasic();
+
+        char unkE0[0x88];
+    };
+
+    class ScrColInfoFind : public ScrColInfoBasic {
+        MT_CLASS(ScrColInfoFind)
+
+        ScrColInfoFind() {
+        }
+        virtual ~ScrColInfoFind();
+
+        MtVector3 unk168;
+        MtVector3 unk178;
+        char unk188[0x28];
+    };
+
+    class ScrColInfoCastConvex : public ScrColInfoFind {
+        MT_CLASS(ScrColInfoCastConvex)
+
+        // Probably what the cast has found so far. The name is ours.
+        struct Result {
+            Result() : unk00(FLT_MAX), unk04(0.0f), unk08(false) {
+            }
+
+            f32 unk00;
+            f32 unk04;
+            bool unk08;
+        };
+
+        ScrColInfoCastConvex() {
+        }
+        virtual ~ScrColInfoCastConvex();
+
+        MtVector3 unk1B0;
+        MtVector3 unk1C0;
+        Result unk1D0;
+        char unk1DC[0xc];
+    };
+
+    class ScrColInfoAdjustPosition : public ScrColInfoCastConvex {
+        MT_CLASS(ScrColInfoAdjustPosition)
+
+        ScrColInfoAdjustPosition() {
+        }
+        virtual ~ScrColInfoAdjustPosition();
+
+        char unk1E8[0x8];
+        MtVector3 unk1F0;
+        MtVector3 unk200;
+        char unk210[0x18];
+        MtVector3 unk228;
+        char unk238[0x40];
+        MtVector3 unk278;
+    };
+
+    class ScrColInfoGetAreaPoly : public ScrColInfoBasic {
+        MT_CLASS(ScrColInfoGetAreaPoly)
+
+        ScrColInfoGetAreaPoly() {
+        }
+        virtual ~ScrColInfoGetAreaPoly();
+
+        char unk168[0x18];
+        MtVector3 unk180;
+        char unk190[0x8];
+        MtGeomOBB unk198;
+    };
+
+    class ScrColInfoOriginal : public ScrColInfoBasic {
+        MT_CLASS(ScrColInfoOriginal)
+
+        ScrColInfoOriginal() {
+        }
+        virtual ~ScrColInfoOriginal();
+
+        char unk168[0x18];
+    };
+
+    class ScrColInfoPreTraverse : public ScrColInfoBasic {
+        MT_CLASS(ScrColInfoPreTraverse)
+
+        ScrColInfoPreTraverse() {
+        }
+        virtual ~ScrColInfoPreTraverse();
+
+        char unk168[0x8];
+    };
+
+    class ScrColInfoFind4 : public ScrColInfoBasicBase {
+        MT_CLASS(ScrColInfoFind4)
+
+        virtual ~ScrColInfoFind4();
+
+        char unkE0[0x110];
     };
 
     virtual ~sCollision();
