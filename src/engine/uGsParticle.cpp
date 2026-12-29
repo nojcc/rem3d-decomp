@@ -370,7 +370,7 @@ INSTANTIATE_NODE(3)
 void uGsParticle::vf10(MtPropertyList* list) {
     cUnit::vf10(list);
     list->FUN_002234b8(MtProperty(this, "mDrawPass", &mDrawPass));
-    list->FUN_002234b8(MtProperty(this, "Transform", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Transform", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     {
         list->FUN_002234b8(MtProperty(this, "Position", MtProperty::TYPE_VECTOR3, &uGsParticle::getPosition,
                                       &uGsParticle::setPosition));
@@ -380,7 +380,7 @@ void uGsParticle::vf10(MtPropertyList* list) {
             MtProperty(this, "Scale", MtProperty::TYPE_VECTOR3, &uGsParticle::getScale, &uGsParticle::setScale));
     }
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_SEPARATOR));
-    list->FUN_002234b8(MtProperty(this, "Material", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Material", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     {
         list->FUN_002234b8(
             MtProperty(this, "Clip", MtProperty::TYPE_BOOL, &uGsParticle::FUN_006beddc, &uGsParticle::FUN_001d7f40));
@@ -420,7 +420,7 @@ void uGsParticle::vf10(MtPropertyList* list) {
             MtProperty(this, "Explosion-2", static_cast<MtProperty::Event32>(&uGsParticle::FUN_00234884), 0, 3));
     }
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
-    list->FUN_002234b8(MtProperty(this, "Particle", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Particle", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     {
         list->FUN_002234b8(
             MtProperty(this, "Quantity", MtProperty::TYPE_U32, &uGsParticle::FUN_006bee08, &uGsParticle::FUN_001d9e10));
@@ -434,7 +434,7 @@ void uGsParticle::vf10(MtPropertyList* list) {
                                       &uGsParticle::FUN_006bed30, &uGsParticle::FUN_006bed9c));
     }
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_SEPARATOR));
-    list->FUN_002234b8(MtProperty(this, "Size", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Size", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     {
         list->FUN_002234b8(MtProperty(this, "Min. Size", MtProperty::TYPE_F32, &uGsParticle::FUN_006bedfc,
                                       &uGsParticle::FUN_001d9e04));
@@ -442,7 +442,7 @@ void uGsParticle::vf10(MtPropertyList* list) {
                                       &uGsParticle::FUN_001d9df8));
     }
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
-    list->FUN_002234b8(MtProperty(this, "Node-0", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Node-0", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     {
         list->FUN_002234b8(MtProperty(this, "Center-0", MtProperty::TYPE_VECTOR3, &uGsParticle::FUN_007fbf64<0>,
                                       &uGsParticle::FUN_007b0f8c<0>));
@@ -460,7 +460,7 @@ void uGsParticle::vf10(MtPropertyList* list) {
                                       &uGsParticle::FUN_007b114c<0>));
     }
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
-    list->FUN_002234b8(MtProperty(this, "Node-1", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Node-1", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     {
         list->FUN_002234b8(MtProperty(this, "Center-1", MtProperty::TYPE_VECTOR3, &uGsParticle::FUN_007fbf64<1>,
                                       &uGsParticle::FUN_007b0f8c<1>));
@@ -478,7 +478,7 @@ void uGsParticle::vf10(MtPropertyList* list) {
                                       &uGsParticle::FUN_007b114c<1>));
     }
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
-    list->FUN_002234b8(MtProperty(this, "Node-2", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Node-2", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     {
         list->FUN_002234b8(MtProperty(this, "Center-2", MtProperty::TYPE_VECTOR3, &uGsParticle::FUN_007fbf64<2>,
                                       &uGsParticle::FUN_007b0f8c<2>));
@@ -496,7 +496,7 @@ void uGsParticle::vf10(MtPropertyList* list) {
                                       &uGsParticle::FUN_007b114c<2>));
     }
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
-    list->FUN_002234b8(MtProperty(this, "Node-3", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Node-3", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     {
         list->FUN_002234b8(MtProperty(this, "Center-3", MtProperty::TYPE_VECTOR3, &uGsParticle::FUN_007fbf64<3>,
                                       &uGsParticle::FUN_007b0f8c<3>));

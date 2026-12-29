@@ -77,14 +77,14 @@ void uColorCorrectFilter::vf10(MtPropertyList* list) {
     uFilter::vf10(list);
     list->FUN_002234b8(MtProperty(this, "Precision", MtProperty::TYPE_U32, &uColorCorrectFilter::FUN_002f71bc,
                                   &uColorCorrectFilter::FUN_002f71e0, MtProperty::ATTR_READ_ONLY));
-    list->FUN_002234b8(MtProperty(this, "LinearCorrector", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "LinearCorrector", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mCorrector", mCorrector[0], MtProperty::ATTR_ARRAY, 16));
-    list->FUN_002234b8(MtProperty(this, "GammaCurve", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "GammaCurve", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mGamma", MtProperty::TYPE_VECTOR3, &uColorCorrectFilter::FUN_006cee44,
                                   &uColorCorrectFilter::FUN_002f943c));
-    list->FUN_002234b8(MtProperty(this, "ToneCurve", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "ToneCurve", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "ToneCurveRGB", MtProperty::TYPE_EASE_CURVE, &uColorCorrectFilter::FUN_002f71d4,
-                                  &uColorCorrectFilter::FUN_002f71e4, 2));
+                                  &uColorCorrectFilter::FUN_002f71e4, MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "ChannelToneCurve", MtProperty::TYPE_GROUP));
     list->FUN_002234b8(MtProperty(this, "mToneCurveR", MtProperty::TYPE_EASE_CURVE, &uColorCorrectFilter::FUN_006ced4c,
                                   &uColorCorrectFilter::FUN_002f72fc));

@@ -6,12 +6,12 @@
 #ifdef NON_MATCHING
 void cGUIObj2D::vf10(MtPropertyList* list) {
     cGUIObject::vf10(list);
-    list->FUN_002234b8(MtProperty(this, "2D Property", MtProperty::TYPE_PAGE_BEGIN, 4));
-    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "2D Property", MtProperty::TYPE_PAGE_BEGIN, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "ControlPoint", MtProperty::TYPE_U32, &cGUIObj2D::getControlPoint,
                                   &cGUIObj2D::setControlPoint));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
-    list->FUN_002234b8(MtProperty(this, "Position", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Position", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(
         MtProperty(this, "PosX", MtProperty::TYPE_F32, &cGUIObj2D::FUN_0071f560, &cGUIObj2D::FUN_00696ca0));
     list->FUN_002234b8(
@@ -19,7 +19,7 @@ void cGUIObj2D::vf10(MtPropertyList* list) {
     list->FUN_002234b8(
         MtProperty(this, "PosZ", MtProperty::TYPE_F32, &cGUIObj2D::FUN_0071f570, &cGUIObj2D::FUN_00696d08));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
-    list->FUN_002234b8(MtProperty(this, "Rotation ", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Rotation ", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(
         MtProperty(this, "RotationX", MtProperty::TYPE_F32, &cGUIObj2D::getRotationX, &cGUIObj2D::setRotationX));
     list->FUN_002234b8(

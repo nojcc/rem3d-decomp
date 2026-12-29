@@ -28,5 +28,6 @@ cPrimTexHandleManager::~cPrimTexHandleManager() {
 }
 
 void cPrimTexHandleManager::vf10(MtPropertyList* list) {
-    list->FUN_002234b8(MtProperty(this, "mTextureMax", &mTextureMax, 3));
+    list->FUN_002234b8(
+        MtProperty(this, "mTextureMax", &mTextureMax, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
 }

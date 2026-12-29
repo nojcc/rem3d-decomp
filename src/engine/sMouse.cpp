@@ -6,7 +6,7 @@
 
 void sMouse::vf10(MtPropertyList* list) {
     cSystem::vf10(list);
-    list->FUN_002234b8(MtProperty(this, "Repeat", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Repeat", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mRepeatStartTime", &mRepeatStartTime, MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "mRepeatTime", &mRepeatTime, MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));

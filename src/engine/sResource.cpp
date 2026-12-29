@@ -35,7 +35,7 @@ sResource::RemoteInfo::~RemoteInfo() {
 // Short of the game's: the game calls the function that adds a property, as it does in a file with more callers of
 // it. The other classes of the file are not declared yet.
 void sResource::RemoteInfo::vf10(MtPropertyList* list) {
-    list->FUN_002234b8(MtProperty(this, "mEnable", &mEnable, 3));
+    list->FUN_002234b8(MtProperty(this, "mEnable", &mEnable, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "mPCName", MtProperty::TYPE_CSTRING, &sResource::RemoteInfo::getPCName,
                                   &sResource::RemoteInfo::setPCName));
     list->FUN_002234b8(MtProperty(this, "mFolderName", MtProperty::TYPE_CSTRING, &sResource::RemoteInfo::getFolderName,

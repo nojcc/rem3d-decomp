@@ -6,16 +6,17 @@ MT_NEW_INSTANCE(sLtPrimitive)
 
 void sLtPrimitive::vf10(MtPropertyList* list) {
     cSystem::vf10(list);
-    list->FUN_002234b8(MtProperty(this, "mDrawPrimitive", &mDrawPrimitive, 2));
-    list->FUN_002234b8(MtProperty(this, "mHDRLegacy", &mHDRLegacy, 2));
+    list->FUN_002234b8(MtProperty(this, "mDrawPrimitive", &mDrawPrimitive, MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "mHDRLegacy", &mHDRLegacy, MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "mDepthDiv", &mDepthDiv));
     list->FUN_002234b8(MtProperty(this, "mLineWidth", &mLineWidth));
     list->FUN_002234b8(MtProperty(this, "mZOffsetScale", &mZOffsetScale));
     list->FUN_002234b8(MtProperty(this, "mPrimModelLtNum", &mPrimModelLtNum));
     list->FUN_002234b8(MtProperty(this, "mPrimAlphaClip", &mPrimAlphaClip));
-    list->FUN_002234b8(MtProperty(this, "Sprite Offset", MtProperty::TYPE_GROUP, 6));
+    list->FUN_002234b8(
+        MtProperty(this, "Sprite Offset", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | MtProperty::ATTR_4));
     addSpriteOffset(list);
-    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 2));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, MtProperty::ATTR_GROUP));
 }
 
 void sLtPrimitive::vf28() {

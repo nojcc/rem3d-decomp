@@ -33,10 +33,12 @@ void cUnit::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "Fix", MtProperty::TYPE_BOOL, &cUnit::isFix, &cUnit::setFix));
     list->FUN_002234b8(MtProperty(this, "mDrawMode", MtProperty::TYPE_U32, &cUnit::getDrawMode, &cUnit::setDrawMode));
     list->FUN_002234b8(MtProperty(this, "mDrawView", MtProperty::TYPE_U32, &cUnit::getDrawView, &cUnit::setDrawView));
-    list->FUN_002234b8(MtProperty(this, "Name", MtProperty::TYPE_STRING, &cUnit::getName, &cUnit::setName, 3));
-    list->FUN_002234b8(
-        MtProperty(this, "mMoveLine", MtProperty::TYPE_U32, &cUnit::getMoveLine, &cUnit::setMoveLine, 1));
-    list->FUN_002234b8(MtProperty(this, "mBeFlag", MtProperty::TYPE_U32, &cUnit::getBeFlag, &cUnit::setBeFlag, 3));
+    list->FUN_002234b8(MtProperty(this, "Name", MtProperty::TYPE_STRING, &cUnit::getName, &cUnit::setName,
+                                  MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "mMoveLine", MtProperty::TYPE_U32, &cUnit::getMoveLine, &cUnit::setMoveLine,
+                                  MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "mBeFlag", MtProperty::TYPE_U32, &cUnit::getBeFlag, &cUnit::setBeFlag,
+                                  MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "mRno", &mRno, MtProperty::ATTR_READ_ONLY));
     list->FUN_002234b8(MtProperty(this, "mUnitParam", &mUnitParam, MtProperty::ATTR_READ_ONLY));
     list->FUN_002234b8(MtProperty(this, "mDeltaTime", &mDeltaTime, MtProperty::ATTR_READ_ONLY));
@@ -45,11 +47,12 @@ void cUnit::vf10(MtPropertyList* list) {
     list->FUN_002234b8(
         MtProperty(this, "mUnitGroup", mUnitGroup, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_ARRAY, 4));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, MtProperty::ATTR_GROUP));
-    list->FUN_002234b8(MtProperty(this, "Trans", MtProperty::TYPE_BOOL, &cUnit::FUN_00493298, &cUnit::setDraw, 3));
-    list->FUN_002234b8(
-        MtProperty(this, "mTransMode", MtProperty::TYPE_U32, &cUnit::getDrawMode, &cUnit::setDrawMode, 3));
-    list->FUN_002234b8(
-        MtProperty(this, "mTransView", MtProperty::TYPE_U32, &cUnit::getDrawView, &cUnit::setDrawView, 3));
+    list->FUN_002234b8(MtProperty(this, "Trans", MtProperty::TYPE_BOOL, &cUnit::FUN_00493298, &cUnit::setDraw,
+                                  MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "mTransMode", MtProperty::TYPE_U32, &cUnit::getDrawMode, &cUnit::setDrawMode,
+                                  MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "mTransView", MtProperty::TYPE_U32, &cUnit::getDrawView, &cUnit::setDrawView,
+                                  MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
 }
 
 const char* cUnit::getName() {

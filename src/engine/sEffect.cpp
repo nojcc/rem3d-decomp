@@ -346,7 +346,7 @@ sEffect::sEffect() {
 // the file.
 void sEffect::vf10(MtPropertyList* list) {
     cSystem::vf10(list);
-    list->FUN_002234b8(MtProperty(this, "Effect Control", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Effect Control", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(
         MtProperty(this, "mKillNoMin", MtProperty::TYPE_U32, &sEffect::getKillNoMin, &sEffect::setKillNoMin));
     list->FUN_002234b8(
@@ -390,9 +390,11 @@ void sEffect::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mEffectFpsEnable", &mEffectFpsEnable));
     list->FUN_002234b8(
         MtProperty(this, "EventRandomSeed", MtProperty::TYPE_U32, &sEffect::FUN_0071aa38, &sEffect::FUN_0066dcb4));
-    list->FUN_002234b8(MtProperty(this, "mTempBuffSize", &mTempBuffSize, 3));
+    list->FUN_002234b8(
+        MtProperty(this, "mTempBuffSize", &mTempBuffSize, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "mDefaultSizeAdjustType", &mDefaultSizeAdjustType));
-    list->FUN_002234b8(MtProperty(this, "mDefaultScreenSize", &mDefaultScreenSize, 3));
+    list->FUN_002234b8(MtProperty(this, "mDefaultScreenSize", &mDefaultScreenSize,
+                                  MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "mOcclusionParticleDraw", MtProperty::TYPE_BOOL, &sEffect::FUN_0071aa78,
                                   &sEffect::FUN_0065f6f4));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 0));

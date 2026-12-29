@@ -15,7 +15,7 @@ void rLodParam::vf10(MtPropertyList* list) {
 
 void rLodParam::cParam::vf10(MtPropertyList* list) {
     // Lod範囲: LOD ranges
-    list->FUN_002234b8(MtProperty(this, "Lod\x94\xcd\x88\xcd", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Lod\x94\xcd\x88\xcd", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     // Higモデル範囲(以内)(cm): range of the high model (within) (cm)
     list->FUN_002234b8(
         MtProperty(this, "Hig\x83\x82\x83\x66\x83\x8b\x94\xcd\x88\xcd(\x88\xc8\x93\xe0)(cm)", &unk04.high));

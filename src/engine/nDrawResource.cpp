@@ -12,7 +12,8 @@ MtObject* Resource::MyDTI::newInstance() const {
 }
 
 void Resource::vf10(MtPropertyList* list) {
-    list->FUN_002234b8(MtProperty(this, "Resource", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | 4));
+    list->FUN_002234b8(
+        MtProperty(this, "Resource", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "RefCount", &mRefCount, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "mRefFrame", &mRefFrame, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "mCRC", &mCRC, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));

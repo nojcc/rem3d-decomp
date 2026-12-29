@@ -19,7 +19,7 @@ void Member::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "MemberIndex", &mMemberIndex, MtProperty::ATTR_READ_ONLY));
     list->FUN_002234b8(MtProperty(this, "Name", &mName, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "PID", &mPID, MtProperty::ATTR_READ_ONLY));
-    list->FUN_002234b8(MtProperty(this, "ATTRIBUTE", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "ATTRIBUTE", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "Valid", &mInfo.mValid, MtProperty::ATTR_READ_ONLY));
     list->FUN_002234b8(MtProperty(this, "Private", &mInfo.mPrivate, MtProperty::ATTR_READ_ONLY));
     list->FUN_002234b8(MtProperty(this, "Host", &mInfo.mHost, MtProperty::ATTR_READ_ONLY));

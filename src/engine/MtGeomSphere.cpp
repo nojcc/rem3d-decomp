@@ -19,8 +19,8 @@ MtGeomSphere::~MtGeomSphere() {
 void MtGeomSphere::vf10(MtPropertyList* list) {
     MtGeomConvex::vf10(list);
     list->FUN_002234b8(MtProperty(this, "Single Param", MtProperty::TYPE_PAGE_BEGIN));
-    list->FUN_002234b8(MtProperty(this, "mSphere.pos", &mSphere.pos, 0x2000));
-    list->FUN_002234b8(MtProperty(this, "mSphere.r", &mSphere.r, 0x2000));
+    list->FUN_002234b8(MtProperty(this, "mSphere.pos", &mSphere.pos, MtProperty::ATTR_2000));
+    list->FUN_002234b8(MtProperty(this, "mSphere.r", &mSphere.r, MtProperty::ATTR_2000));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END));
     list->FUN_002234b8(MtProperty(this, "mSphere", &mSphere));
 }

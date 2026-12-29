@@ -56,24 +56,25 @@ void cSwitchParam::Set::FUN_00502314() {
 }
 
 void cSwitchParam::vf10(MtPropertyList* list) {
-    list->FUN_002234b8(MtProperty(this, "mName", &mSet.mName, 1));
-    list->FUN_002234b8(MtProperty(this, "param", MtProperty::TYPE_GROUP, 2));
-    list->FUN_002234b8(MtProperty(this, "mParts", mSet.mBits, 0x20, 4));
-    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 2));
+    list->FUN_002234b8(MtProperty(this, "mName", &mSet.mName, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "param", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "mParts", mSet.mBits, MtProperty::ATTR_ARRAY, 4));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, MtProperty::ATTR_GROUP));
     if (mpTarget) {
         MtPropertyList properties;
         mpTarget->mpObject->vf10(&properties);
         MtProperty* prop = properties.FUN_006c34a8("Parts");
         if (prop) {
-            list->FUN_002234b8(MtProperty(this, "Parts", MtProperty::TYPE_GROUP, 6));
+            list->FUN_002234b8(
+                MtProperty(this, "Parts", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | MtProperty::ATTR_4));
             for (prop = prop->mpNext; prop; prop = prop->mpNext) {
-                prop->mAttr |= 2;
+                prop->mAttr |= MtProperty::ATTR_GROUP;
                 list->FUN_002234b8(*prop);
                 if (strcmp(prop->mName, "PartsDisp") == 0) {
                     break;
                 }
             }
-            list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 2));
+            list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, MtProperty::ATTR_GROUP));
         }
     }
 }

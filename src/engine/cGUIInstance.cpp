@@ -310,8 +310,8 @@ void cGUIInstance::FUN_001ef4a4(const MtMatrix& matrix, const s32* rect) {
 // cGUIInstance's words differ only in four offsets into it.
 #ifdef NON_MATCHING
 void cGUIInstance::vf10(MtPropertyList* list) {
-    list->FUN_002234b8(MtProperty(this, "Instance Property", MtProperty::TYPE_PAGE_BEGIN, 4));
-    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Instance Property", MtProperty::TYPE_PAGE_BEGIN, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mId", &mId, MtProperty::ATTR_READ_ONLY));
     list->FUN_002234b8(
         MtProperty(this, "Visible", MtProperty::TYPE_BOOL, &cGUIInstance::FUN_006c062c, &cGUIInstance::FUN_001ef210));
@@ -334,8 +334,8 @@ void cGUIInstance::vf10(MtPropertyList* list) {
 #ifdef NON_MATCHING
 void cGUIInstNull::vf10(MtPropertyList* list) {
     cGUIInstance::vf10(list);
-    list->FUN_002234b8(MtProperty(this, "Null Property", MtProperty::TYPE_PAGE_BEGIN, 4));
-    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Null Property", MtProperty::TYPE_PAGE_BEGIN, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     bool kind = DTI.isKindOf(*getDTI());
     if (kind) {
         list->FUN_002234b8(
@@ -346,7 +346,7 @@ void cGUIInstNull::vf10(MtPropertyList* list) {
     list->FUN_002234b8(
         MtProperty(this, "Alignment", MtProperty::TYPE_U32, &cGUIInstNull::getAlignment, &cGUIInstNull::setAlignment));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
-    list->FUN_002234b8(MtProperty(this, "Position", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Position", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(
         MtProperty(this, "PosX", MtProperty::TYPE_F32, &cGUIInstNull::FUN_006bfa44, &cGUIInstNull::FUN_001ed47c));
     list->FUN_002234b8(
@@ -354,7 +354,7 @@ void cGUIInstNull::vf10(MtPropertyList* list) {
     list->FUN_002234b8(
         MtProperty(this, "PosZ", MtProperty::TYPE_F32, &cGUIInstNull::FUN_006bfa54, &cGUIInstNull::FUN_001ed4c4));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
-    list->FUN_002234b8(MtProperty(this, "Scale", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Scale", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(
         MtProperty(this, "SclX", MtProperty::TYPE_F32, &cGUIInstNull::FUN_006bfb34, &cGUIInstNull::FUN_001ee0cc));
     list->FUN_002234b8(
@@ -362,7 +362,7 @@ void cGUIInstNull::vf10(MtPropertyList* list) {
     list->FUN_002234b8(
         MtProperty(this, "SclZ", MtProperty::TYPE_F32, &cGUIInstNull::FUN_006bfb44, &cGUIInstNull::FUN_001ee14c));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
-    list->FUN_002234b8(MtProperty(this, "Rotation ", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Rotation ", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(
         MtProperty(this, "RotationX", MtProperty::TYPE_F32, &cGUIInstNull::getRotationX, &cGUIInstNull::setRotationX));
     list->FUN_002234b8(
@@ -372,7 +372,7 @@ void cGUIInstNull::vf10(MtPropertyList* list) {
     list->FUN_002234b8(
         MtProperty(this, "Rotation", MtProperty::TYPE_F32, &cGUIInstNull::getRotationZ, &cGUIInstNull::setRotationZ));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
-    list->FUN_002234b8(MtProperty(this, "ColorControl Property", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "ColorControl Property", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "ColorControl", MtProperty::TYPE_U32, &cGUIInstNull::getColorControl,
                                   &cGUIInstNull::setColorControl));
     list->FUN_002234b8(MtProperty(this, "ColorScale", MtProperty::TYPE_VECTOR4, &cGUIInstNull::getColorScale,
@@ -823,8 +823,8 @@ MT_NEW_INSTANCE(cGUIInstAnimVariable)
 #ifdef NON_MATCHING
 void cGUIInstAnimVariable::vf10(MtPropertyList* list) {
     cGUIInstAnimation::vf10(list);
-    list->FUN_002234b8(MtProperty(this, "AnimVariable Property", MtProperty::TYPE_PAGE_BEGIN, 4));
-    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "AnimVariable Property", MtProperty::TYPE_PAGE_BEGIN, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "Variable", MtProperty::TYPE_U32, &cGUIInstAnimVariable::FUN_006d3afc,
                                   &cGUIInstAnimVariable::vf58));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));

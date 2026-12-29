@@ -915,16 +915,16 @@ MT_ALIGNED_NEW(ShapeInfoGlobal)
 #ifdef NON_MATCHING
 // Not matching: the tables of constants do not have the same layout.
 void ShapeInfoBase::vf10(MtPropertyList* list) {
-    list->FUN_002234b8(MtProperty(this, "Common", MtProperty::TYPE_GROUP, 4));
-    list->FUN_002234b8(
-        MtProperty(this, "CenterPos", MtProperty::TYPE_VECTOR3, &ShapeInfoBase::vf34, &ShapeInfoBase::vf38, 2));
+    list->FUN_002234b8(MtProperty(this, "Common", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "CenterPos", MtProperty::TYPE_VECTOR3, &ShapeInfoBase::vf34,
+                                  &ShapeInfoBase::vf38, MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "mDecay", &mDecay));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }
 
 void ShapeInfoArea::vf10(MtPropertyList* list) {
     ShapeInfoBase::vf10(list);
-    list->FUN_002234b8(MtProperty(this, "Shape", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Shape", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mVertex", MtProperty::TYPE_VECTOR3, &ShapeInfoArea::getVertex,
                                   &ShapeInfoArea::setVertex, 0, &ShapeInfoArea::FUN_007174e0,
                                   &ShapeInfoArea::FUN_00603e70));
@@ -936,27 +936,27 @@ void ShapeInfoArea::vf10(MtPropertyList* list) {
 
 void ShapeInfoAABB::vf10(MtPropertyList* list) {
     ShapeInfoBase::vf10(list);
-    list->FUN_002234b8(MtProperty(this, "Shape", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Shape", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "minpos", MtProperty::TYPE_VECTOR3, &ShapeInfoAABB::FUN_007172a8,
-                                  &ShapeInfoAABB::FUN_00603cec, 2));
+                                  &ShapeInfoAABB::FUN_00603cec, MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "maxpos", MtProperty::TYPE_VECTOR3, &ShapeInfoAABB::FUN_0071717c,
-                                  &ShapeInfoAABB::FUN_0060371c, 2));
+                                  &ShapeInfoAABB::FUN_0060371c, MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "v000", MtProperty::TYPE_VECTOR3, &ShapeInfoAABB::FUN_007172a8,
-                                  &ShapeInfoAABB::FUN_00603cec, 2));
+                                  &ShapeInfoAABB::FUN_00603cec, MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "v001", MtProperty::TYPE_VECTOR3, &ShapeInfoAABB::FUN_00717164,
-                                  &ShapeInfoAABB::FUN_00603704, 2));
+                                  &ShapeInfoAABB::FUN_00603704, MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "v010", MtProperty::TYPE_VECTOR3, &ShapeInfoAABB::FUN_00717154,
-                                  &ShapeInfoAABB::FUN_006036f4, 2));
+                                  &ShapeInfoAABB::FUN_006036f4, MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "v011", MtProperty::TYPE_VECTOR3, &ShapeInfoAABB::FUN_00717174,
-                                  &ShapeInfoAABB::FUN_00603714, 2));
+                                  &ShapeInfoAABB::FUN_00603714, MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "v100", MtProperty::TYPE_VECTOR3, &ShapeInfoAABB::FUN_0071714c,
-                                  &ShapeInfoAABB::FUN_006036ec, 2));
+                                  &ShapeInfoAABB::FUN_006036ec, MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "v101", MtProperty::TYPE_VECTOR3, &ShapeInfoAABB::FUN_0071716c,
-                                  &ShapeInfoAABB::FUN_0060370c, 2));
+                                  &ShapeInfoAABB::FUN_0060370c, MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "v110", MtProperty::TYPE_VECTOR3, &ShapeInfoAABB::FUN_0071715c,
-                                  &ShapeInfoAABB::FUN_006036fc, 2));
+                                  &ShapeInfoAABB::FUN_006036fc, MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "v111", MtProperty::TYPE_VECTOR3, &ShapeInfoAABB::FUN_0071717c,
-                                  &ShapeInfoAABB::FUN_0060371c, 2));
+                                  &ShapeInfoAABB::FUN_0060371c, MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP));
     list->FUN_002234b8(MtProperty(this, "mAABB", &mAABB));
@@ -965,60 +965,60 @@ void ShapeInfoAABB::vf10(MtPropertyList* list) {
 
 void ShapeInfoOBB::vf10(MtPropertyList* list) {
     ShapeInfoBase::vf10(list);
-    list->FUN_002234b8(MtProperty(this, "Extended Decay", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Extended Decay", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mIsEnableExtendedDecay", &mIsEnableExtendedDecay));
-    list->FUN_002234b8(MtProperty(this, "mDecayX", &mDecay, 2));
+    list->FUN_002234b8(MtProperty(this, "mDecayX", &mDecay, MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "mDecayY", &mDecayY));
     list->FUN_002234b8(MtProperty(this, "mDecayZ", &mDecayZ));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
-    list->FUN_002234b8(MtProperty(this, "Shape", MtProperty::TYPE_GROUP, 4));
-    list->FUN_002234b8(
-        MtProperty(this, "Height", MtProperty::TYPE_F32, &ShapeInfoOBB::getHeight, &ShapeInfoOBB::setHeight, 2));
+    list->FUN_002234b8(MtProperty(this, "Shape", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "Height", MtProperty::TYPE_F32, &ShapeInfoOBB::getHeight,
+                                  &ShapeInfoOBB::setHeight, MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "mOBB.extent", &mOBB.extent));
     list->FUN_002234b8(MtProperty(this, "mOBB.coord", &mOBB.coord));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP));
-    list->FUN_002234b8(MtProperty(this, "mOBB", &mOBB, 2));
+    list->FUN_002234b8(MtProperty(this, "mOBB", &mOBB, MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }
 
 void ShapeInfoSphere::vf10(MtPropertyList* list) {
     ShapeInfoBase::vf10(list);
-    list->FUN_002234b8(MtProperty(this, "Shape", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Shape", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mSphere", &mSphere));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }
 
 void ShapeInfoCapsule::vf10(MtPropertyList* list) {
     ShapeInfoBase::vf10(list);
-    list->FUN_002234b8(MtProperty(this, "Shape", MtProperty::TYPE_GROUP, 4));
-    list->FUN_002234b8(MtProperty(this, "Position0", &mCapsule.p0, 2));
-    list->FUN_002234b8(MtProperty(this, "Position1", &mCapsule.p1, 2));
-    list->FUN_002234b8(MtProperty(this, "Radius", &mCapsule.r, 2));
+    list->FUN_002234b8(MtProperty(this, "Shape", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "Position0", &mCapsule.p0, MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "Position1", &mCapsule.p1, MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "Radius", &mCapsule.r, MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
-    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mCapsule", &mCapsule));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }
 
 void ShapeInfoCylinder::vf10(MtPropertyList* list) {
     ShapeInfoBase::vf10(list);
-    list->FUN_002234b8(MtProperty(this, "Shape", MtProperty::TYPE_GROUP, 4));
-    list->FUN_002234b8(MtProperty(this, "Position0", &mCylinder.p0, 2));
-    list->FUN_002234b8(MtProperty(this, "Position1", &mCylinder.p1, 2));
-    list->FUN_002234b8(MtProperty(this, "Radius", &mCylinder.r, 2));
+    list->FUN_002234b8(MtProperty(this, "Shape", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "Position0", &mCylinder.p0, MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "Position1", &mCylinder.p1, MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "Radius", &mCylinder.r, MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
-    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mCylinder", &mCylinder));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }
 
 void ShapeInfoCone::vf10(MtPropertyList* list) {
     ShapeInfoBase::vf10(list);
-    list->FUN_002234b8(MtProperty(this, "Shape", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Shape", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mPos", &mPos));
-    list->FUN_002234b8(
-        MtProperty(this, "mHeight", MtProperty::TYPE_F32, &ShapeInfoCone::getHeight, &ShapeInfoCone::setHeight, 0x80));
+    list->FUN_002234b8(MtProperty(this, "mHeight", MtProperty::TYPE_F32, &ShapeInfoCone::getHeight,
+                                  &ShapeInfoCone::setHeight, MtProperty::ATTR_ACCESSOR));
     list->FUN_002234b8(MtProperty(this, "mTopRadius", &mTopRadius));
     list->FUN_002234b8(MtProperty(this, "mBottomRadius", &mBottomRadius));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
@@ -1026,14 +1026,14 @@ void ShapeInfoCone::vf10(MtPropertyList* list) {
 
 void ShapeInfoPoint::vf10(MtPropertyList* list) {
     ShapeInfoBase::vf10(list);
-    list->FUN_002234b8(MtProperty(this, "Shape", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Shape", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mPos", &mPos));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }
 
 void ShapeInfoLine::vf10(MtPropertyList* list) {
     ShapeInfoBase::vf10(list);
-    list->FUN_002234b8(MtProperty(this, "Shape", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Shape", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "Position0", &mLineSegment.p0));
     list->FUN_002234b8(MtProperty(this, "Position1", &mLineSegment.p1));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
@@ -1043,8 +1043,8 @@ void ShapeInfoLine::vf10(MtPropertyList* list) {
 // declared.
 void ShapeInfoPanel::vf10(MtPropertyList* list) {
     ShapeInfoBase::vf10(list);
-    list->FUN_002234b8(MtProperty(this, "Shape", MtProperty::TYPE_GROUP, 4));
-    list->FUN_002234b8(MtProperty(this, "mVertex", mVertex, 0x20, 4));
+    list->FUN_002234b8(MtProperty(this, "Shape", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "mVertex", mVertex, MtProperty::ATTR_ARRAY, 4));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }
 #endif

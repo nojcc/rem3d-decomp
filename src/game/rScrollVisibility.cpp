@@ -54,7 +54,7 @@ void cUnitVisibility::FUN_005ca188(bool visible) {
 
 void cUnitVisibility::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "Name", &mName));
-    list->FUN_002234b8(MtProperty(this, "visible", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "visible", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(
         MtProperty(this, "+Z", MtProperty::TYPE_BOOL, &cUnitVisibility::FUN_00713370, &cUnitVisibility::FUN_005ca104));
     list->FUN_002234b8(MtProperty(this, "+Z+X", MtProperty::TYPE_BOOL, &cUnitVisibility::FUN_00713380,

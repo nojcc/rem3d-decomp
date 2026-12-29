@@ -263,7 +263,7 @@ void Texture::FUN_005ff4ac(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32
 void Texture::vf10(MtPropertyList* list) {
     const u32 attr = MtProperty::ATTR_READ_ONLY;
     Buffer::vf10(list);
-    list->FUN_002234b8(MtProperty(this, "Desc", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Desc", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(
         MtProperty(this, "Width", MtProperty::TYPE_U32, &Texture::getWidth, &Texture::FUN_00602554, attr));
     list->FUN_002234b8(

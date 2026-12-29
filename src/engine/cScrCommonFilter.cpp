@@ -52,9 +52,9 @@ void cScrCommonFilter::FUN_001384d0(MtPropertyList* list, MtObject* owner, const
                                     const char* indexName) {
     list->FUN_002234b8(MtProperty(this, typeName, &mScrType));
     list->FUN_002234b8(MtProperty(this, groupName, MtProperty::TYPE_U32, &cScrCommonFilter::getScrGroup,
-                                  &cScrCommonFilter::FUN_00138498, 1));
+                                  &cScrCommonFilter::FUN_00138498, MtProperty::ATTR_READ_ONLY));
     list->FUN_002234b8(MtProperty(this, indexName, MtProperty::TYPE_U8, &cScrCommonFilter::FUN_006b698c,
-                                  &cScrCommonFilter::FUN_00138324, 1));
+                                  &cScrCommonFilter::FUN_00138324, MtProperty::ATTR_READ_ONLY));
 }
 #endif
 

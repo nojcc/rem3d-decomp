@@ -41,7 +41,7 @@ sVibration::~sVibration() {
 
 void sVibration::vf10(MtPropertyList* list) {
     cSystem::vf10(list);
-    list->FUN_002234b8(MtProperty(this, "System Parameter", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "System Parameter", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mpVibration", "resource",
                                   reinterpret_cast<MtProperty::GetResource>(&sVibration::FUN_0018191c),
                                   static_cast<MtProperty::SetResource>(&sVibration::FUN_00181924)));
@@ -55,14 +55,14 @@ void sVibration::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
     list->FUN_002234b8(MtProperty(this, "mPadViewportNo", MtProperty::TYPE_U32, &sVibration::FUN_006bbdf0,
                                   &sVibration::FUN_00182354, 0, &sVibration::FUN_006bc674, &sVibration::FUN_001818ec));
-    list->FUN_002234b8(MtProperty(this, "Request Parameter", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Request Parameter", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mVibReqType", &mVibReqType));
     list->FUN_002234b8(MtProperty(this, "mVibListNo", &mVibListNo));
     list->FUN_002234b8(MtProperty(this, "mVibPriority", &mVibPriority));
     list->FUN_002234b8(MtProperty(this, "mVibPad", &mVibPad));
     list->FUN_002234b8(MtProperty(this, "mVibCamera", &mVibCamera));
     list->FUN_002234b8(MtProperty(this, "mVibPos", &mVibPos));
-    list->FUN_002234b8(MtProperty(this, "mpVibUnit", &mpVibUnit, 0x10));
+    list->FUN_002234b8(MtProperty(this, "mpVibUnit", &mpVibUnit, MtProperty::ATTR_10));
     list->FUN_002234b8(MtProperty(this, "mVibUnitParentNo", &mVibUnitParentNo));
     list->FUN_002234b8(MtProperty(this, "mVibFinishTime", &mVibFinishTime));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));

@@ -143,37 +143,48 @@ sMain::sMain() {
 void sMain::vf10(MtPropertyList* list) {
     cSystem::vf10(list);
     list->FUN_002234b8(MtProperty(this, "Main", MtProperty::TYPE_PAGE_BEGIN));
-    list->FUN_002234b8(MtProperty(this, "FrameRate", MtProperty::TYPE_GROUP, 4));
-    list->FUN_002234b8(MtProperty(this, "mFps", &mFps, 0x300));
+    list->FUN_002234b8(MtProperty(this, "FrameRate", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "mFps", &mFps, MtProperty::ATTR_100 | MtProperty::ATTR_200));
     list->FUN_002234b8(MtProperty(this, "mActualFps", &mActualFps, MtProperty::ATTR_READ_ONLY));
-    list->FUN_002234b8(MtProperty(this, "mMaxFps", &mMaxFps, 0x300));
+    list->FUN_002234b8(MtProperty(this, "mMaxFps", &mMaxFps, MtProperty::ATTR_100 | MtProperty::ATTR_200));
+    list->FUN_002234b8(MtProperty(this, "mFrameWait", MtProperty::TYPE_BOOL, &sMain::getFrameWait, &sMain::setFrameWait,
+                                  MtProperty::ATTR_100 | MtProperty::ATTR_200));
+    list->FUN_002234b8(MtProperty(this, "Time", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "mTimer", &mTimer, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
     list->FUN_002234b8(
-        MtProperty(this, "mFrameWait", MtProperty::TYPE_BOOL, &sMain::getFrameWait, &sMain::setFrameWait, 0x300));
-    list->FUN_002234b8(MtProperty(this, "Time", MtProperty::TYPE_GROUP, 4));
-    list->FUN_002234b8(MtProperty(this, "mTimer", &mTimer, 3));
-    list->FUN_002234b8(MtProperty(this, "mFrameTimer", &mFrameTimer, 3));
-    list->FUN_002234b8(MtProperty(this, "mDeltaTime", &mDeltaTime, 3));
-    list->FUN_002234b8(MtProperty(this, "mDeltaTimeLimite", &mDeltaTimeLimite, 2));
-    list->FUN_002234b8(MtProperty(this, "mDeltaTimeBorder", &mDeltaTimeBorder, 2));
-    list->FUN_002234b8(MtProperty(this, "mDelayFrame", &mDelayFrame, 3));
-    list->FUN_002234b8(MtProperty(this, "mGlobalSpeed", &mGlobalSpeed, 2));
+        MtProperty(this, "mFrameTimer", &mFrameTimer, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(
+        MtProperty(this, "mDeltaTime", &mDeltaTime, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "mDeltaTimeLimite", &mDeltaTimeLimite, MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "mDeltaTimeBorder", &mDeltaTimeBorder, MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(
+        MtProperty(this, "mDelayFrame", &mDelayFrame, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "mGlobalSpeed", &mGlobalSpeed, MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "mPause", &mPause, 0));
-    list->FUN_002234b8(MtProperty(this, "ResetFrame", static_cast<MtProperty::Func>(&sMain::FUN_00607f24), 0xa));
-    list->FUN_002234b8(MtProperty(this, "ResetTimer", static_cast<MtProperty::Func>(&sMain::FUN_00607f54), 0xa));
+    list->FUN_002234b8(MtProperty(this, "ResetFrame", static_cast<MtProperty::Func>(&sMain::FUN_00607f24),
+                                  MtProperty::ATTR_GROUP | MtProperty::ATTR_BUTTON));
+    list->FUN_002234b8(MtProperty(this, "ResetTimer", static_cast<MtProperty::Func>(&sMain::FUN_00607f54),
+                                  MtProperty::ATTR_GROUP | MtProperty::ATTR_BUTTON));
     // The constant table also holds these two functions, and nothing reads them: probably two more events that were
     // compiled and then dropped. These locals stand in for them.
     MtProperty unused0(this, "", static_cast<MtProperty::Func>(&sMain::FUN_00609310), 0xa);
     MtProperty unused1(this, "", static_cast<MtProperty::Func>(&sMain::FUN_00608cd8), 0xa);
-    list->FUN_002234b8(MtProperty(this, "System", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "System", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mJobThreadNum", MtProperty::TYPE_U32, &sMain::FUN_00608cd0,
                                   &sMain::setJobThreadNum, MtProperty::ATTR_GROUP));
-    list->FUN_002234b8(MtProperty(this, "mDelayJobThreadNum", &mDelayJobThreadNum, 3));
-    list->FUN_002234b8(MtProperty(this, "mDelayJobWritePt", &mDelayJobWritePt, 3));
-    list->FUN_002234b8(MtProperty(this, "mDelayJobReadPt", &mDelayJobReadPt, 3));
-    list->FUN_002234b8(MtProperty(this, "mBuildVersion", &mBuildVersion, 3));
-    list->FUN_002234b8(MtProperty(this, "mCPUCaps", &mCPUCaps, 3));
-    list->FUN_002234b8(MtProperty(this, "mCPUCoreNum", &mCPUCoreNum, 3));
-    list->FUN_002234b8(MtProperty(this, "mCPULogicalProcessorNum", &mCPULogicalProcessorNum, 3));
+    list->FUN_002234b8(MtProperty(this, "mDelayJobThreadNum", &mDelayJobThreadNum,
+                                  MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(
+        MtProperty(this, "mDelayJobWritePt", &mDelayJobWritePt, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(
+        MtProperty(this, "mDelayJobReadPt", &mDelayJobReadPt, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(
+        MtProperty(this, "mBuildVersion", &mBuildVersion, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "mCPUCaps", &mCPUCaps, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(
+        MtProperty(this, "mCPUCoreNum", &mCPUCoreNum, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "mCPULogicalProcessorNum", &mCPULogicalProcessorNum,
+                                  MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END));
 }

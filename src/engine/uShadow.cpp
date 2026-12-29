@@ -213,7 +213,7 @@ void uShadow::setBackforwardViewDistance(f32 value) {
 
 void uShadow::FUN_0066b430(MtPropertyList* list) {
     cUnit::vf10(list);
-    list->FUN_002234b8(MtProperty(this, "Common", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Common", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mShadowGroup", &mShadowGroup));
     list->FUN_002234b8(MtProperty(this, "mMapSize", MtProperty::TYPE_U32, &uShadow::getMapSize, &uShadow::setMapSize));
     list->FUN_002234b8(MtProperty(this, "mShadowViewDistance", MtProperty::TYPE_F32, &uShadow::getShadowViewDistance,
@@ -227,7 +227,7 @@ void uShadow::FUN_0066b430(MtPropertyList* list) {
                                   &uShadow::getBackforwardViewDistance, &uShadow::setBackforwardViewDistance));
     list->FUN_002234b8(MtProperty(this, "mStandBy", MtProperty::TYPE_BOOL, &uShadow::isStandBy, &uShadow::setStandBy));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 0));
-    list->FUN_002234b8(MtProperty(this, "Textures", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Textures", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mpDepthMap", reinterpret_cast<MtObject**>(&mpDepthMap),
                                   MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 0));
@@ -235,32 +235,32 @@ void uShadow::FUN_0066b430(MtPropertyList* list) {
 
 void uUniformShadow::vf10(MtPropertyList* list) {
     FUN_0066b430(list);
-    list->FUN_002234b8(MtProperty(this, "uUniformShadow", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "uUniformShadow", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mLightDir", &mLightDir));
     list->FUN_002234b8(MtProperty(this, "mTargetLightEnable", &mTargetLightEnable));
-    list->FUN_002234b8(MtProperty(this, "mpTargetLight", &mpTargetLight, 16));
+    list->FUN_002234b8(MtProperty(this, "mpTargetLight", &mpTargetLight, MtProperty::ATTR_10));
     list->FUN_002234b8(MtProperty(this, "mShadowViewSize", &mShadowViewSize));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 0));
 }
 
 void uSpotShadow::vf10(MtPropertyList* list) {
     FUN_0066b430(list);
-    list->FUN_002234b8(MtProperty(this, "uSpotShadow", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "uSpotShadow", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mLightPos", &mLightPos));
     list->FUN_002234b8(MtProperty(this, "mLightDir", &mLightDir));
     list->FUN_002234b8(MtProperty(this, "mLightCone", &mLightCone));
     list->FUN_002234b8(MtProperty(this, "mLightSpread", &mLightSpread));
     list->FUN_002234b8(MtProperty(this, "mTargetLightEnable", &mTargetLightEnable));
-    list->FUN_002234b8(MtProperty(this, "mpTargetLight", &mpTargetLight, 16));
+    list->FUN_002234b8(MtProperty(this, "mpTargetLight", &mpTargetLight, MtProperty::ATTR_10));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 0));
 }
 
 void uPointShadow::vf10(MtPropertyList* list) {
     FUN_0066b430(list);
-    list->FUN_002234b8(MtProperty(this, "uPointShadow", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "uPointShadow", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mLightPos", &mLightPos));
     list->FUN_002234b8(MtProperty(this, "mTargetLightEnable", &mTargetLightEnable));
-    list->FUN_002234b8(MtProperty(this, "mpTargetLight", &mpTargetLight, 16));
+    list->FUN_002234b8(MtProperty(this, "mpTargetLight", &mpTargetLight, MtProperty::ATTR_10));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 0));
 }
 

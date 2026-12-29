@@ -16,7 +16,7 @@ const MtDTI* cArea::vf28() {
 }
 
 void cArea::vf10(MtPropertyList* list) {
-    list->FUN_002234b8(MtProperty(this, "Area", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Area", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mInit", &mInit, MtProperty::ATTR_READ_ONLY));
     list->FUN_002234b8(MtProperty(this, "mRno", &mRno, MtProperty::ATTR_READ_ONLY));
     list->FUN_002234b8(MtProperty(this, "mAreaPt", &mAreaPt, MtProperty::ATTR_READ_ONLY));

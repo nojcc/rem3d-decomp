@@ -12,7 +12,7 @@ void cAIFSM::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mCoreList", MtProperty::TYPE_CLASS_REF, &cAIFSM::FUN_0061361c,
                                   &cAIFSM::FUN_00613648, MtProperty::ATTR_ARRAY, &cAIFSM::FUN_00612414,
                                   &cAIFSM::FUN_0061241c));
-    list->FUN_002234b8(MtProperty(this, "Free Work", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Free Work", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mIFree", mIFree, MtProperty::ATTR_ARRAY, 8));
     list->FUN_002234b8(MtProperty(this, "mFFree", mFFree, MtProperty::ATTR_ARRAY, 8));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
@@ -308,7 +308,7 @@ void cAIFSM::Core::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mpResource", "resource", &mpResource, 0, 0));
     list->FUN_002234b8(
         MtProperty(this, "mStatus", MtProperty::TYPE_U32, &cAIFSM::Core::FUN_00613220, &cAIFSM::Core::FUN_00613228));
-    list->FUN_002234b8(MtProperty(this, "Free Work", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Free Work", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mIFree", mIFree, MtProperty::ATTR_ARRAY, 8));
     list->FUN_002234b8(MtProperty(this, "mFFree", mFFree, MtProperty::ATTR_ARRAY, 8));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));

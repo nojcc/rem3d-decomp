@@ -5,7 +5,7 @@
 MT_NEW_INSTANCE(cPrimTagList)
 
 void cPrimTagList::vf10(MtPropertyList* list) {
-    list->FUN_002234b8(MtProperty(this, "mTagSize", &mTagSize, 3));
+    list->FUN_002234b8(MtProperty(this, "mTagSize", &mTagSize, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
 }
 
 cPrimTagList::Result cPrimTagList::FUN_001f0438() {

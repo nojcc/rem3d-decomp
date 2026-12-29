@@ -61,21 +61,22 @@ void uMotionCamera::FUN_002183a8(rCameraList* list) {
 void uMotionCamera::vf10(MtPropertyList* list) {
     uCamera::vf10(list);
     list->FUN_002234b8(MtProperty(this, "mFovType", &mFovType));
-    list->FUN_002234b8(MtProperty(this, "Coord", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | 4));
-    list->FUN_002234b8(MtProperty(this, "mpParent", &mpParent, 0x10));
+    list->FUN_002234b8(MtProperty(this, "Coord", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "mpParent", &mpParent, MtProperty::ATTR_10));
     list->FUN_002234b8(MtProperty(this, "mParentNo", &mParentNo));
-    list->FUN_002234b8(MtProperty(this, "Offset", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | 4));
+    list->FUN_002234b8(MtProperty(this, "Offset", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mOffsetPos", &mOffsetPos));
     list->FUN_002234b8(MtProperty(this, "mTrackPos", &mTrackPos));
     list->FUN_002234b8(MtProperty(this, "mTrackTarget", &mTrackTarget));
     list->FUN_002234b8(MtProperty(this, "mTrackLink", &mTrackLink));
     list->FUN_002234b8(MtProperty(this, "mZoom", &mZoom));
     list->FUN_002234b8(MtProperty(this, "mRoll", &mRoll));
-    list->FUN_002234b8(MtProperty(this, "Resource", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | 4));
+    list->FUN_002234b8(
+        MtProperty(this, "Resource", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mpCameraList", "resource",
                                   reinterpret_cast<MtProperty::GetResource>(&uMotionCamera::FUN_002183a0),
                                   reinterpret_cast<MtProperty::SetResource>(&uMotionCamera::FUN_002183a8)));
-    list->FUN_002234b8(MtProperty(this, "Motion", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | 4));
+    list->FUN_002234b8(MtProperty(this, "Motion", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mCut", &mCut));
     list->FUN_002234b8(MtProperty(this, "mFrame", &mFrame));
     list->FUN_002234b8(MtProperty(this, "mSpeed", &mSpeed));

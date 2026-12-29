@@ -182,14 +182,14 @@ void uEffect2D::FUN_006ac844() {
 // a type and for an attribute), and the original is two words longer.
 void uEffect2D::vf10(MtPropertyList* list) {
     cUnit::vf10(list);
-    list->FUN_002234b8(MtProperty(this, "Coord", MtProperty::TYPE_GROUP, 4));
-    list->FUN_002234b8(MtProperty(this, "mPos", &mPos, 0x600));
+    list->FUN_002234b8(MtProperty(this, "Coord", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "mPos", &mPos, MtProperty::ATTR_200 | MtProperty::ATTR_400));
     list->FUN_002234b8(MtProperty(this, "mParentNo", &mParentNo));
-    list->FUN_002234b8(
-        MtProperty(this, "mpParent", MtProperty::TYPE_CLASS_REF, &uCoord::getParent, &uEffect2D::vf50, 0x10));
+    list->FUN_002234b8(MtProperty(this, "mpParent", MtProperty::TYPE_CLASS_REF, &uCoord::getParent, &uEffect2D::vf50,
+                                  MtProperty::ATTR_10));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 0));
-    list->FUN_002234b8(MtProperty(this, "mScreenPos", &mScreenPos, 0x600));
-    list->FUN_002234b8(MtProperty(this, "Mode", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "mScreenPos", &mScreenPos, MtProperty::ATTR_200 | MtProperty::ATTR_400));
+    list->FUN_002234b8(MtProperty(this, "Mode", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "SleepMode", MtProperty::TYPE_BOOL, &uEffect2D::vf54, &uEffect2D::vf58));
     list->FUN_002234b8(
         MtProperty(this, "SchedulerMode", MtProperty::TYPE_BOOL, &uEffect2D::FUN_00720988, &uEffect2D::FUN_006ae484));
@@ -200,10 +200,10 @@ void uEffect2D::vf10(MtPropertyList* list) {
     list->FUN_002234b8(
         MtProperty(this, "WorldPosMode", MtProperty::TYPE_BOOL, &uEffect2D::FUN_0072085c, &uEffect2D::FUN_006ae400));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 0));
-    list->FUN_002234b8(MtProperty(this, "Flag", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Flag", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "RestartFlag", MtProperty::TYPE_BOOL, &uEffect2D::vf5C, &uEffect2D::vf60));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 0));
-    list->FUN_002234b8(MtProperty(this, "Control", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Control", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(
         MtProperty(this, "mDeltaTimeCoef", MtProperty::TYPE_F32, &uEffect2D::FUN_0072086c, &uEffect2D::FUN_006ae47c));
     list->FUN_002234b8(MtProperty(this, "mBaseFps", &mBaseFps, MtProperty::ATTR_READ_ONLY));
@@ -216,11 +216,14 @@ void uEffect2D::vf10(MtPropertyList* list) {
         MtProperty(this, "mLifeFrame", MtProperty::TYPE_U32, &uEffect2D::FUN_007207dc, &uEffect2D::FUN_006ac7e0));
     list->FUN_002234b8(
         MtProperty(this, "mWaitFrame", MtProperty::TYPE_U32, &uEffect2D::FUN_00720804, &uEffect2D::FUN_006ac830));
-    list->FUN_002234b8(MtProperty(this, "Finish", reinterpret_cast<MtProperty::Func>(&uEffect2D::FUN_006aecb0), 0xa));
-    list->FUN_002234b8(MtProperty(this, "Restart", reinterpret_cast<MtProperty::Func>(&uEffect2D::FUN_006aed18), 0xa));
-    list->FUN_002234b8(MtProperty(this, "Clear", reinterpret_cast<MtProperty::Func>(&uEffect2D::FUN_006aeb0c), 0xa));
-    list->FUN_002234b8(
-        MtProperty(this, "KeepHoldOff", reinterpret_cast<MtProperty::Func>(&uEffect2D::FUN_006ac844), 0xa));
+    list->FUN_002234b8(MtProperty(this, "Finish", reinterpret_cast<MtProperty::Func>(&uEffect2D::FUN_006aecb0),
+                                  MtProperty::ATTR_GROUP | MtProperty::ATTR_BUTTON));
+    list->FUN_002234b8(MtProperty(this, "Restart", reinterpret_cast<MtProperty::Func>(&uEffect2D::FUN_006aed18),
+                                  MtProperty::ATTR_GROUP | MtProperty::ATTR_BUTTON));
+    list->FUN_002234b8(MtProperty(this, "Clear", reinterpret_cast<MtProperty::Func>(&uEffect2D::FUN_006aeb0c),
+                                  MtProperty::ATTR_GROUP | MtProperty::ATTR_BUTTON));
+    list->FUN_002234b8(MtProperty(this, "KeepHoldOff", reinterpret_cast<MtProperty::Func>(&uEffect2D::FUN_006ac844),
+                                  MtProperty::ATTR_GROUP | MtProperty::ATTR_BUTTON));
     list->FUN_002234b8(
         MtProperty(this, "mKillNo", MtProperty::TYPE_U32, &uEffect2D::FUN_00720a40, &uEffect2D::FUN_006af11c));
     list->FUN_002234b8(
@@ -231,20 +234,22 @@ void uEffect2D::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mDrawPriority", &mDrawPriority));
     list->FUN_002234b8(MtProperty(this, "mAlphaRate", &mAlphaRate));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 0));
-    list->FUN_002234b8(MtProperty(this, "Resource", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Resource", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mpEffect2D", "resource",
                                   reinterpret_cast<MtProperty::GetResource>(&uEffect2D::FUN_006abf48),
                                   reinterpret_cast<MtProperty::SetResource>(&uEffect2D::FUN_006abf54)));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 0));
     list->FUN_002234b8(MtProperty(this, "ResourceFlag", MtProperty::TYPE_GROUP, 0));
     list->FUN_002234b8(MtProperty(this, "Group", MtProperty::TYPE_BOOL, &uEffect2D::FUN_00720844,
-                                  &uEffect2D::FUN_006ae3dc, 2, &uEffect2D::FUN_00720810, &uEffect2D::FUN_006abf50));
+                                  &uEffect2D::FUN_006ae3dc, MtProperty::ATTR_GROUP, &uEffect2D::FUN_00720810,
+                                  &uEffect2D::FUN_006abf50));
     list->FUN_002234b8(MtProperty(this, "Material", MtProperty::TYPE_BOOL, &uEffect2D::FUN_007209b0,
-                                  &uEffect2D::FUN_006ae744, 2, &uEffect2D::FUN_00720810, &uEffect2D::FUN_006abf50));
+                                  &uEffect2D::FUN_006ae744, MtProperty::ATTR_GROUP, &uEffect2D::FUN_00720810,
+                                  &uEffect2D::FUN_006abf50));
     list->FUN_002234b8(MtProperty(this, "mGroupFlag", &mGroupFlag));
     list->FUN_002234b8(MtProperty(this, "mMaterialFlag", &mMaterialFlag));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 0));
-    list->FUN_002234b8(MtProperty(this, "Generator", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Generator", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mGeneratorNum", MtProperty::TYPE_U32, &uEffect2D::FUN_00720838,
                                   MtProperty::ATTR_READ_ONLY, &uEffect2D::FUN_006abf50));
     list->FUN_002234b8(MtProperty(this, "mGeneratorMoveNum", MtProperty::TYPE_U32, &uEffect2D::FUN_007209c8,
@@ -252,7 +257,7 @@ void uEffect2D::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mGeneratorBuffSize", MtProperty::TYPE_U32, &uEffect2D::FUN_007209e4,
                                   MtProperty::ATTR_READ_ONLY, &uEffect2D::FUN_006abf50));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 0));
-    list->FUN_002234b8(MtProperty(this, "RenderTarget", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "RenderTarget", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mRTBaseMapColor", &mRTBaseMapColor));
     list->FUN_002234b8(MtProperty(this, "mRTNormalMapColor", &mRTNormalMapColor));
     list->FUN_002234b8(

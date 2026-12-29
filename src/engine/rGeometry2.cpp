@@ -16,7 +16,7 @@ static inline bool isShapeArray(const MtObject* object) {
 }
 
 void rGeometry2::cGeometry::vf10(MtPropertyList* list) {
-    list->FUN_002234b8(MtProperty(this, "WorldGeometry", MtProperty::TYPE_PAGE_BEGIN, 4));
+    list->FUN_002234b8(MtProperty(this, "WorldGeometry", MtProperty::TYPE_PAGE_BEGIN, MtProperty::ATTR_4));
     if (getGeometry()) {
         switch (static_cast<u8>(getGeometry()->mType)) {
             case 5:
@@ -48,16 +48,16 @@ void rGeometry2::cGeometry::vf10(MtPropertyList* list) {
     }
     list->FUN_002234b8(MtProperty(this, "Scale", &mbScale));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END));
-    list->FUN_002234b8(MtProperty(this, "AttachInfo", MtProperty::TYPE_PAGE_BEGIN, 4));
+    list->FUN_002234b8(MtProperty(this, "AttachInfo", MtProperty::TYPE_PAGE_BEGIN, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mAttachMode", &mAttachMode));
-    list->FUN_002234b8(MtProperty(this, "Joint", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Joint", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mJointNo0", &mJointNo0));
     list->FUN_002234b8(MtProperty(this, "mJointNo1", &mJointNo1));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END));
-    list->FUN_002234b8(MtProperty(this, "AddonInfo", MtProperty::TYPE_PAGE_BEGIN, 4));
-    list->FUN_002234b8(MtProperty(this, "Addon", MtProperty::TYPE_GROUP, 4));
-    list->FUN_002234b8(MtProperty(this, "mpAddonObject", &mpAddonObject, 4));
+    list->FUN_002234b8(MtProperty(this, "AddonInfo", MtProperty::TYPE_PAGE_BEGIN, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "Addon", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "mpAddonObject", &mpAddonObject, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END));
     nCollision::cGeometry::vf10(list);
@@ -67,8 +67,8 @@ void rGeometry2::cGeometry::vf10(MtPropertyList* list) {
     }
     list->FUN_002234b8(
         MtProperty(this, "mpAttachGeometry", reinterpret_cast<MtObject**>(&mpAttachGeometry), MtProperty::ATTR_GROUP));
-    list->FUN_002234b8(MtProperty(this, "mpAttachModel", &mpAttachModel, 0x12));
-    list->FUN_002234b8(MtProperty(this, "mBeforeAttachPos0", &mBeforeAttachPos0, 0x2000));
+    list->FUN_002234b8(MtProperty(this, "mpAttachModel", &mpAttachModel, MtProperty::ATTR_GROUP | MtProperty::ATTR_10));
+    list->FUN_002234b8(MtProperty(this, "mBeforeAttachPos0", &mBeforeAttachPos0, MtProperty::ATTR_2000));
     list->FUN_002234b8(MtProperty(this, "ListUI(rGeometry2::cGeometry)", MtProperty::TYPE_PAGE_BEGIN));
     list->FUN_002234b8(MtProperty(this, "Attach", &mAttachMode, MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "Jnt0", &mJointNo0, MtProperty::ATTR_GROUP));
@@ -77,7 +77,7 @@ void rGeometry2::cGeometry::vf10(MtPropertyList* list) {
         MtPropertyList addonList;
         mpAddonObject->vf10(&addonList);
         for (MtProperty* property = addonList.FUN_006c353c(); property; property = property->mpNext) {
-            property->mAttr |= 0x2000 | MtProperty::ATTR_GROUP;
+            property->mAttr |= MtProperty::ATTR_2000 | MtProperty::ATTR_GROUP;
             list->FUN_002234b8(*property);
         }
     }
@@ -110,10 +110,10 @@ rGeometry2::MyDTI rGeometry2::DTI("rGeometry2", dtiOf<cResource>(), sizeof(rGeom
 #ifdef NON_MATCHING
 void rGeometry2::cGeometryArray::vf10(MtPropertyList* list) {
     nCollision::cCollisionNode::vf10(list);
-    list->FUN_002234b8(MtProperty(this, "mpAddonObject", &mpAddonObject, 4));
-    list->FUN_002234b8(MtProperty(this, "SequenceInfo", MtProperty::TYPE_PAGE_BEGIN, 4));
+    list->FUN_002234b8(MtProperty(this, "mpAddonObject", &mpAddonObject, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "SequenceInfo", MtProperty::TYPE_PAGE_BEGIN, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mFlgEnableSequence", &mFlgEnableSequence));
-    list->FUN_002234b8(MtProperty(this, "Sequence", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Sequence", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mMotionListIndex", &mMotionListIndex));
     list->FUN_002234b8(MtProperty(this, "mSequenceIndex", &mSequenceIndex));
     list->FUN_002234b8(MtProperty(this, "mTargetSequenceBitIndex", &mTargetSequenceBitIndex));

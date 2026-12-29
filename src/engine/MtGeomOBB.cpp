@@ -34,8 +34,8 @@ MtGeomOBB::~MtGeomOBB() {
 void MtGeomOBB::vf10(MtPropertyList* list) {
     MtGeomConvex::vf10(list);
     list->FUN_002234b8(MtProperty(this, "Single Param", MtProperty::TYPE_PAGE_BEGIN));
-    list->FUN_002234b8(MtProperty(this, "mOBB.extent", &mOBB.extent, 0x2000));
-    list->FUN_002234b8(MtProperty(this, "mOBB.coord", &mOBB.coord, 0x2000));
+    list->FUN_002234b8(MtProperty(this, "mOBB.extent", &mOBB.extent, MtProperty::ATTR_2000));
+    list->FUN_002234b8(MtProperty(this, "mOBB.coord", &mOBB.coord, MtProperty::ATTR_2000));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END));
     list->FUN_002234b8(MtProperty(this, "mOBB", &mOBB));
 }

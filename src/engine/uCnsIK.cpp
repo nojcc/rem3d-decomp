@@ -103,7 +103,7 @@ void uCnsIK::JointInfo::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mLen", &mLen, MtProperty::ATTR_READ_ONLY));
     list->FUN_002234b8(MtProperty(this, "mCnsJoint", mCnsJoint, MtProperty::ATTR_GROUP));
     if (mpJoint) {
-        list->FUN_002234b8(MtProperty(this, "mpJoint", &mpJoint, MtProperty::ATTR_GROUP | 0x10));
+        list->FUN_002234b8(MtProperty(this, "mpJoint", &mpJoint, MtProperty::ATTR_GROUP | MtProperty::ATTR_10));
     }
 }
 #endif
@@ -305,16 +305,16 @@ void uCnsIK::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mpCnsIKRes", "resource",
                                   reinterpret_cast<MtProperty::GetResource>(&uCnsIK::vf64),
                                   static_cast<MtProperty::SetResource>(&uCnsIK::vf60)));
-    list->FUN_002234b8(MtProperty(this, "UpVector", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "UpVector", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "Dir", reinterpret_cast<s32*>(&unk16C)));
     list->FUN_002234b8(MtProperty(this, "Up", reinterpret_cast<s32*>(&unk170)));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
-    list->FUN_002234b8(MtProperty(this, "IK Option", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "IK Option", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mUseScale", &mUseScale));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
     list->FUN_002234b8(MtProperty(this, "mJointNum", &mJointNum, MtProperty::ATTR_READ_ONLY));
     list->FUN_002234b8(MtProperty(this, "mEffNo", &mEffNo, MtProperty::ATTR_READ_ONLY));
-    list->FUN_002234b8(MtProperty(this, "Joint List", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Joint List", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mJointInfo", MtProperty::TYPE_CLASS_REF, &uCnsIK::FUN_0062ea28,
                                   &uCnsIK::FUN_00634da4, MtProperty::ATTR_ARRAY, &uCnsIK::FUN_006324bc,
                                   &uCnsIK::FUN_006324c4));
@@ -334,47 +334,47 @@ void uCnsIK::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mEffectorPos", &mEffectorPos));
     list->FUN_002234b8(MtProperty(this, "mUpVectorPos", &mUpVectorPos));
     list->FUN_002234b8(MtProperty(this, "Manipulate EffectorRot", &unkCC5));
-    list->FUN_002234b8(
-        MtProperty(this, "mEffectorRot", MtProperty::TYPE_MATRIX, &uCnsIK::FUN_00630184, &uCnsIK::FUN_00630234, 0x800));
+    list->FUN_002234b8(MtProperty(this, "mEffectorRot", MtProperty::TYPE_MATRIX, &uCnsIK::FUN_00630184,
+                                  &uCnsIK::FUN_00630234, MtProperty::ATTR_800));
     list->FUN_002234b8(MtProperty(this, "mEffectorTargetModelEnable", &mEffectorTargetModelEnable));
     list->FUN_002234b8(MtProperty(this, "mUpVectorTargetModelEnable", &mUpVectorTargetModelEnable));
     list->FUN_002234b8(MtProperty(this, "mpEffectorTargetModel", MtProperty::TYPE_CLASS_REF, &uCnsIK::FUN_006327d8,
-                                  &uCnsIK::FUN_006327e0, 0x10));
+                                  &uCnsIK::FUN_006327e0, MtProperty::ATTR_10));
     list->FUN_002234b8(MtProperty(this, "mpUpVectorTargetModel", MtProperty::TYPE_CLASS_REF, &uCnsIK::FUN_0071985c,
-                                  &uCnsIK::FUN_006327f0, 0x10));
+                                  &uCnsIK::FUN_006327f0, MtProperty::ATTR_10));
     list->FUN_002234b8(
         MtProperty(this, "mEffectorTargetJointNo", MtProperty::TYPE_U32, &uCnsIK::FUN_00719864, &uCnsIK::FUN_00632800));
     list->FUN_002234b8(
         MtProperty(this, "mUpVectorTargetJointNo", MtProperty::TYPE_U32, &uCnsIK::FUN_0071986c, &uCnsIK::FUN_00632808));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
     list->FUN_002234b8(MtProperty(this, "Limit Option", MtProperty::TYPE_GROUP));
-    list->FUN_002234b8(MtProperty(this, "mEffectorLimitEnable", &mEffectorLimitEnable, 0x800));
-    list->FUN_002234b8(MtProperty(this, "mJointLimitEnable", &mJointLimitEnable, 0x800));
+    list->FUN_002234b8(MtProperty(this, "mEffectorLimitEnable", &mEffectorLimitEnable, MtProperty::ATTR_800));
+    list->FUN_002234b8(MtProperty(this, "mJointLimitEnable", &mJointLimitEnable, MtProperty::ATTR_800));
     list->FUN_002234b8(MtProperty(this, "mEffPitchMin", &mEffPitchMin));
     list->FUN_002234b8(MtProperty(this, "mEffPitchMax", &mEffPitchMax));
     list->FUN_002234b8(MtProperty(this, "mEffRotMin", &mEffRotMin));
     list->FUN_002234b8(MtProperty(this, "mEffRotMax", &mEffRotMax));
     list->FUN_002234b8(MtProperty(this, "mEffDistMin", &mEffDistMin));
     list->FUN_002234b8(MtProperty(this, "mEffDistMax", &mEffDistMax));
-    list->FUN_002234b8(MtProperty(this, "Effector Limit Mode", reinterpret_cast<s32*>(&unkB18), 0x800));
-    list->FUN_002234b8(MtProperty(this, "Joint Limit Mode", reinterpret_cast<s32*>(&unkB1C), 0x800));
+    list->FUN_002234b8(MtProperty(this, "Effector Limit Mode", reinterpret_cast<s32*>(&unkB18), MtProperty::ATTR_800));
+    list->FUN_002234b8(MtProperty(this, "Joint Limit Mode", reinterpret_cast<s32*>(&unkB1C), MtProperty::ATTR_800));
     list->FUN_002234b8(MtProperty(this, "Limit Coordinate", reinterpret_cast<s32*>(&unkB28)));
     list->FUN_002234b8(MtProperty(this, "Limit Coordinate Offset", &unkB30));
-    list->FUN_002234b8(MtProperty(this, "Effector Behavior", reinterpret_cast<s32*>(&unkB24), 0x800));
+    list->FUN_002234b8(MtProperty(this, "Effector Behavior", reinterpret_cast<s32*>(&unkB24), MtProperty::ATTR_800));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
     list->FUN_002234b8(MtProperty(this, "Collision Option", MtProperty::TYPE_GROUP));
-    list->FUN_002234b8(MtProperty(this, "mCollisionEnable", &mCollisionEnable, 0x800));
-    list->FUN_002234b8(MtProperty(this, "Collision Mode", reinterpret_cast<s32*>(&unkB20), 0x800));
-    list->FUN_002234b8(MtProperty(this, "mHeelOffset", &mHeelOffset, 0x800));
-    list->FUN_002234b8(MtProperty(this, "mHeelHeight", &mHeelHeight, 0x800));
+    list->FUN_002234b8(MtProperty(this, "mCollisionEnable", &mCollisionEnable, MtProperty::ATTR_800));
+    list->FUN_002234b8(MtProperty(this, "Collision Mode", reinterpret_cast<s32*>(&unkB20), MtProperty::ATTR_800));
+    list->FUN_002234b8(MtProperty(this, "mHeelOffset", &mHeelOffset, MtProperty::ATTR_800));
+    list->FUN_002234b8(MtProperty(this, "mHeelHeight", &mHeelHeight, MtProperty::ATTR_800));
     list->FUN_002234b8(MtProperty(this, "Fit Heel", &unkAE8));
     list->FUN_002234b8(MtProperty(this, "Ground Distance Adapt", &unkAE9));
     list->FUN_002234b8(MtProperty(this, "mFitDir", &mFitDir));
     list->FUN_002234b8(MtProperty(this, "mFitUp", &mFitUp));
-    list->FUN_002234b8(MtProperty(this, "Check Upper", &unkAEC, 0x800));
-    list->FUN_002234b8(MtProperty(this, "Check Lower", &unkAF0, 0x800));
-    list->FUN_002234b8(MtProperty(this, "Ground Level", &unkB0C, 0x800));
-    list->FUN_002234b8(MtProperty(this, "Ground Normal", &unkAF8, 0x800));
+    list->FUN_002234b8(MtProperty(this, "Check Upper", &unkAEC, MtProperty::ATTR_800));
+    list->FUN_002234b8(MtProperty(this, "Check Lower", &unkAF0, MtProperty::ATTR_800));
+    list->FUN_002234b8(MtProperty(this, "Ground Level", &unkB0C, MtProperty::ATTR_800));
+    list->FUN_002234b8(MtProperty(this, "Ground Normal", &unkAF8, MtProperty::ATTR_800));
     list->FUN_002234b8(
         MtProperty(this, "mGroundDistance", &mGroundDistance, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));

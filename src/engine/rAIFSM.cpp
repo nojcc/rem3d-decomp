@@ -273,7 +273,7 @@ void rAIFSMList::FUN_0013e738(Info* info, u32 index) {
 void rAIFSMList::vf10(MtPropertyList* list) {
     cResource::vf10(list);
     list->FUN_002234b8(MtProperty(this, "mpInfoList", MtProperty::TYPE_CLASS_REF, &rAIFSMList::FUN_0013e71c,
-                                  &rAIFSMList::FUN_0013e738, 0x400, &rAIFSMList::FUN_0013e348,
+                                  &rAIFSMList::FUN_0013e738, MtProperty::ATTR_400, &rAIFSMList::FUN_0013e348,
                                   &rAIFSMList::FUN_0013e350));
 }
 

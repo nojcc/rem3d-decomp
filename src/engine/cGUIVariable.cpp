@@ -13,8 +13,10 @@ void cGUIVarInt::vf10(MtPropertyList* list) {
 // Two instructions are in the other order.
 #ifdef NON_MATCHING
 void cGUIVarInt::vf18(MtPropertyList* list) {
-    list->FUN_002234b8(MtProperty(this, "increment", reinterpret_cast<MtProperty::Func>(&cGUIVarInt::increment), 10));
-    list->FUN_002234b8(MtProperty(this, "decrement", reinterpret_cast<MtProperty::Func>(&cGUIVarInt::decrement), 10));
+    list->FUN_002234b8(MtProperty(this, "increment", reinterpret_cast<MtProperty::Func>(&cGUIVarInt::increment),
+                                  MtProperty::ATTR_GROUP | MtProperty::ATTR_BUTTON));
+    list->FUN_002234b8(MtProperty(this, "decrement", reinterpret_cast<MtProperty::Func>(&cGUIVarInt::decrement),
+                                  MtProperty::ATTR_GROUP | MtProperty::ATTR_BUTTON));
 }
 #endif
 

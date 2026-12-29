@@ -75,8 +75,8 @@ void uCnsWaistControl::vf10(MtPropertyList* list) {
                            prop);
         list->FUN_002232e4(prop);
     }
-    list->FUN_002234b8(MtProperty(this, "uCnsWaistControl", MtProperty::TYPE_PAGE_BEGIN, 4));
-    list->FUN_002234b8(MtProperty(this, "param", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "uCnsWaistControl", MtProperty::TYPE_PAGE_BEGIN, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "param", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mRotateX", &mRotateX));
     list->FUN_002234b8(MtProperty(this, "mResource", "resource", reinterpret_cast<cResource**>(&mResource.mp), 0, 0));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
@@ -273,7 +273,7 @@ MT_NEW_INSTANCE(uCnsOffset)
 #ifdef NON_MATCHING
 void uCnsOffset::vf10(MtPropertyList* list) {
     uCnsBase::vf10(list);
-    list->FUN_002234b8(MtProperty(this, "uCnsOffset", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "uCnsOffset", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "+Rotate", &unk70));
     list->FUN_002234b8(MtProperty(this, "-Rotate", &unk74));
     list->FUN_002234b8(MtProperty(this, "+Offset", &unk78));
@@ -347,7 +347,7 @@ void uCnsOffset::vf7C(const Unk0055ca64& param) {
 #ifdef NON_MATCHING
 void uCnsRotateBase::vf10(MtPropertyList* list) {
     uCnsBase::vf10(list);
-    list->FUN_002234b8(MtProperty(this, "uCnsRotateBase", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "uCnsRotateBase", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "+Rotate", &unk70));
     list->FUN_002234b8(MtProperty(this, "-Rotate", &unk74));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
@@ -387,9 +387,9 @@ void uCnsRotateBase::vf7C(const Unk0055ca64& param) {
 #ifdef NON_MATCHING
 void uCnsBase::vf10(MtPropertyList* list) {
     uConstraint::vf10(list);
-    list->FUN_002234b8(MtProperty(this, "uCnsBase", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "uCnsBase", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mJointNo", &mJointNo));
-    list->FUN_002234b8(MtProperty(this, "mParentRotateX", &mParentRotateX, 1));
+    list->FUN_002234b8(MtProperty(this, "mParentRotateX", &mParentRotateX, MtProperty::ATTR_READ_ONLY));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }
 #endif

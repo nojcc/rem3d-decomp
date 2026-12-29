@@ -133,12 +133,12 @@ void cCollisionNode::vf10(MtPropertyList* list) {
     cObjectBase::vf10(list);
     list->FUN_002234b8(MtProperty(this, "EditDTI", MtProperty::TYPE_STRING, &cCollisionNode::FUN_006b6464,
                                   &cCollisionNode::FUN_00131404, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
-    list->FUN_002234b8(MtProperty(this, "GeometryArrayGroup", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "GeometryArrayGroup", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "GeometryArray", mGeometryArray));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
     list->FUN_002234b8(MtProperty(this, "BoundingAABBPage", MtProperty::TYPE_PAGE_BEGIN));
-    list->FUN_002234b8(MtProperty(this, "BoundingAABBGroup", MtProperty::TYPE_GROUP, 4));
-    list->FUN_002234b8(MtProperty(this, "BoundingAABB", &mBoundingAABB, 0x2000));
+    list->FUN_002234b8(MtProperty(this, "BoundingAABBGroup", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "BoundingAABB", &mBoundingAABB, MtProperty::ATTR_2000));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END));
 }
@@ -185,9 +185,9 @@ void cGeometry::vf10(MtPropertyList* list) {
                                   MtProperty::Func()));
     list->FUN_002234b8(MtProperty(this, "Active", &mbActive));
     list->FUN_002234b8(MtProperty(this, "LocalAllocate", &mbLocalAllocate, MtProperty::ATTR_READ_ONLY));
-    list->FUN_002234b8(MtProperty(this, "GeometryAABB", &mGeometryAABB, 0x2000));
-    list->FUN_002234b8(
-        MtProperty(this, "Geometry", MtProperty::TYPE_CLASS_REF, &cGeometry::getGeometry, &cGeometry::setGeometry, 4));
+    list->FUN_002234b8(MtProperty(this, "GeometryAABB", &mGeometryAABB, MtProperty::ATTR_2000));
+    list->FUN_002234b8(MtProperty(this, "Geometry", MtProperty::TYPE_CLASS_REF, &cGeometry::getGeometry,
+                                  &cGeometry::setGeometry, MtProperty::ATTR_4));
 }
 #endif
 
@@ -678,12 +678,12 @@ void cGeometryJointGroup::vf20() {
 // The constant table is laid out otherwise, and the compiler still inlines a constructor that the image calls.
 #ifdef NON_MATCHING
 void cGeometryJointGroup::vf10(MtPropertyList* list) {
-    list->FUN_002234b8(MtProperty(this, "mpMotionSequenceSupport", &mpMotionSequenceSupport, 4));
-    list->FUN_002234b8(MtProperty(this, "mpFreeObject", &mpFreeObject, 4));
+    list->FUN_002234b8(MtProperty(this, "mpMotionSequenceSupport", &mpMotionSequenceSupport, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "mpFreeObject", &mpFreeObject, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "DetailProperty", MtProperty::TYPE_PAGE_BEGIN));
     list->FUN_002234b8(MtProperty(this, "ID ", &mID, MtProperty::ATTR_READ_ONLY));
-    list->FUN_002234b8(MtProperty(this, "FreeInfo", MtProperty::TYPE_PAGE_BEGIN, 4));
-    list->FUN_002234b8(MtProperty(this, "FreeFlag", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "FreeInfo", MtProperty::TYPE_PAGE_BEGIN, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "FreeFlag", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "Free0", &mFree.mFree0));
     list->FUN_002234b8(MtProperty(this, "Free1", &mFree.mFree1));
     list->FUN_002234b8(MtProperty(this, "Free2", &mFree.mFree2));

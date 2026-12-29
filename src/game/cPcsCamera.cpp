@@ -17,25 +17,25 @@ void cPcsCamera::vf10(MtPropertyList* list) {
 
 void cPcsCamera::cPcsCameraParam::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mFuncFlag", &mFuncFlag));
-    list->FUN_002234b8(MtProperty(this, "\"ROLL R\" Param", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "\"ROLL R\" Param", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     {
         list->FUN_002234b8(MtProperty(this, "mRollR_AcNum", &mRollR_AcNum));
         list->FUN_002234b8(MtProperty(this, "mRollAngleR", &mRollAngleR));
     }
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
-    list->FUN_002234b8(MtProperty(this, "\"ROLL L\" Param", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "\"ROLL L\" Param", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     {
         list->FUN_002234b8(MtProperty(this, "mRollL_AcNum", &mRollL_AcNum));
         list->FUN_002234b8(MtProperty(this, "mRollAngleL", &mRollAngleL));
     }
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
-    list->FUN_002234b8(MtProperty(this, "\"ROLL U\" Param", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "\"ROLL U\" Param", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     {
         list->FUN_002234b8(MtProperty(this, "mRollU_AcNum", &mRollU_AcNum));
         list->FUN_002234b8(MtProperty(this, "mRollAngleU", &mRollAngleU));
     }
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
-    list->FUN_002234b8(MtProperty(this, "\"ROLL D\" Param", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "\"ROLL D\" Param", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     {
         list->FUN_002234b8(MtProperty(this, "mRollD_AcNum", &mRollD_AcNum));
         list->FUN_002234b8(MtProperty(this, "mRollAngleD", &mRollAngleD));
@@ -44,7 +44,7 @@ void cPcsCamera::cPcsCameraParam::vf10(MtPropertyList* list) {
 }
 
 void cPcsCamera::cCameraBaseParam::vf10(MtPropertyList* list) {
-    list->FUN_002234b8(MtProperty(this, "Camera Param", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Camera Param", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     {
         list->FUN_002234b8(MtProperty(this, "mFarPlane", &mFarPlane));
         list->FUN_002234b8(MtProperty(this, "mNearPlane", &mNearPlane));

@@ -113,7 +113,7 @@ void uBaseModel::FUN_001830a4(u32 flags) {
 
 void uBaseModel::vf10(MtPropertyList* list) {
     uCoord::vf10(list);
-    list->FUN_002234b8(MtProperty(this, "ModelData", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "ModelData", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mpModel", "resource",
                                   reinterpret_cast<MtProperty::GetResource>(&uBaseModel::FUN_006bc81c),
                                   reinterpret_cast<MtProperty::SetResource>(&uBaseModel::vf50)));
@@ -122,13 +122,14 @@ void uBaseModel::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "AllOff", static_cast<MtProperty::Event32>(&uBaseModel::FUN_00184104), 0, 0));
     list->FUN_002234b8(MtProperty(this, "PartsDisp", MtProperty::TYPE_BOOL, &uBaseModel::FUN_006bc768,
                                   &uBaseModel::FUN_00183024, 0, &uBaseModel::FUN_00182e44, &uBaseModel::FUN_00182ecc));
-    list->FUN_002234b8(MtProperty(this, "Lighting", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | 4));
-    list->FUN_002234b8(MtProperty(this, "mLightGroup", &mLightGroup, 0x800));
+    list->FUN_002234b8(
+        MtProperty(this, "Lighting", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "mLightGroup", &mLightGroup, MtProperty::ATTR_800));
     list->FUN_002234b8(MtProperty(this, "mLightAttr", &mLightAttr));
     list->FUN_002234b8(
         MtProperty(this, "mMaxLightNum", MtProperty::TYPE_U32, &uBaseModel::FUN_00183ae0, &uBaseModel::FUN_00183d70));
     list->FUN_002234b8(MtProperty(this, "LightReciver", &unk1B8.r));
-    list->FUN_002234b8(MtProperty(this, "Render", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | 4));
+    list->FUN_002234b8(MtProperty(this, "Render", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | MtProperty::ATTR_4));
     list->FUN_002234b8(
         MtProperty(this, "mVFCullLevel", MtProperty::TYPE_S32, &uBaseModel::FUN_006bc7a0, &uBaseModel::FUN_00183d8c));
     list->FUN_002234b8(
@@ -142,10 +143,11 @@ void uBaseModel::vf10(MtPropertyList* list) {
     list->FUN_002234b8(
         MtProperty(this, "mCacheMode", MtProperty::TYPE_U32, &uBaseModel::FUN_00182fac, &uBaseModel::FUN_00182fd4));
     list->FUN_002234b8(MtProperty(this, "mTransparency", &mTransparency));
-    list->FUN_002234b8(MtProperty(this, "Debug", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | 4));
+    list->FUN_002234b8(MtProperty(this, "Debug", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | MtProperty::ATTR_4));
     list->FUN_002234b8(
         MtProperty(this, "mDebugFlags", MtProperty::TYPE_U32, &uBaseModel::FUN_006bc788, &uBaseModel::FUN_001830a4));
-    list->FUN_002234b8(MtProperty(this, "Material", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | 4));
+    list->FUN_002234b8(
+        MtProperty(this, "Material", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mpMaterials", MtProperty::TYPE_CLASS_REF, &uBaseModel::FUN_00182e38,
                                   &uBaseModel::FUN_00182e4c, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP,
                                   &uBaseModel::FUN_006bc798, &uBaseModel::FUN_00183d6c));

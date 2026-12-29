@@ -18,11 +18,12 @@ void rEnemyParam::vf10(MtPropertyList* list) {
 void rEnemyParam::cParam::vf10(MtPropertyList* list) {
     // The labels are Shift-JIS, as the executable holds them.
     // clang-format off
-    list->FUN_002234b8(MtProperty(this, "HP", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "HP", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "HP", &mHP));
     list->FUN_002234b8(MtProperty(this, "\x93\xc1\x8e\xeaHP", &unk8)); // special HP
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
-    list->FUN_002234b8(MtProperty(this, "\x95\x94\x88\xca\x91\xcf\x8bv", MtProperty::TYPE_GROUP, 4)); // durability of body parts
+    // durability of body parts
+    list->FUN_002234b8(MtProperty(this, "\x95\x94\x88\xca\x91\xcf\x8bv", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "PartsHp1", &mPartsHp[0]));
     list->FUN_002234b8(MtProperty(this, "PartsHp2", &mPartsHp[1]));
     list->FUN_002234b8(MtProperty(this, "PartsHp3", &mPartsHp[2]));
@@ -32,7 +33,9 @@ void rEnemyParam::cParam::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "PartsHp7", &mPartsHp[6]));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
     list->FUN_002234b8(MtProperty(this, "Rank", &mRank));
-    list->FUN_002234b8(MtProperty(this, "\x95\x94\x88\xca\x91\xcf\x90\xab", MtProperty::TYPE_GROUP, 4)); // resistance of body parts
+    // resistance of body parts
+    list->FUN_002234b8(MtProperty(this, "\x95\x94\x88\xca\x91\xcf\x90\xab",
+                               MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "ParasResist1", &mParasResist[0]));
     list->FUN_002234b8(MtProperty(this, "ParasResist2", &mParasResist[1]));
     list->FUN_002234b8(MtProperty(this, "ParasResist3", &mParasResist[2]));
@@ -41,9 +44,11 @@ void rEnemyParam::cParam::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "ParasResist6", &mParasResist[5]));
     list->FUN_002234b8(MtProperty(this, "ParasResist7", &mParasResist[6]));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
-    list->FUN_002234b8(MtProperty(this, "LOD", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "LOD", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
-    list->FUN_002234b8(MtProperty(this, "\x91\xae\x90\xab\x91\xcf\x90\xab", MtProperty::TYPE_GROUP, 4)); // resistance to each kind of attack
+    // resistance to each kind of attack
+    list->FUN_002234b8(MtProperty(this, "\x91\xae\x90\xab\x91\xcf\x90\xab",
+                               MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "\x83n\x83\x93\x83h\x83K\x83\x93", &unk48)); // handgun
     list->FUN_002234b8(MtProperty(this, "\x83V\x83\x87\x83" "b\x83g\x83K\x83\x93", &unk4C)); // shotgun
     list->FUN_002234b8(MtProperty(this, "\x83X\x83i\x83" "C\x83p\x81[", &unk50)); // sniper rifle

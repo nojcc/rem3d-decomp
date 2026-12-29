@@ -8,7 +8,7 @@ void uActionIcon::cIconParam::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mType", reinterpret_cast<s32*>(&mType)));
     list->FUN_002234b8(MtProperty(this, "mIconPos", &mIconPos));
     list->FUN_002234b8(MtProperty(this, "mIconNormal", &mIconNormal));
-    list->FUN_002234b8(MtProperty(this, "mpParent", &mpParent, 0x10));
+    list->FUN_002234b8(MtProperty(this, "mpParent", &mpParent, MtProperty::ATTR_10));
     list->FUN_002234b8(MtProperty(this, "mParentNo", &mParentNo));
 }
 #endif

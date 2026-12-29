@@ -57,17 +57,19 @@ uActorModel::~uActorModel() {
 
 void uActorModel::vf10(MtPropertyList* list) {
     uModel::vf10(list);
-    list->FUN_002234b8(MtProperty(this, "Offset", MtProperty::TYPE_GROUP, 6));
+    list->FUN_002234b8(MtProperty(this, "Offset", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mOffsetPos", &mOffsetPos));
     list->FUN_002234b8(MtProperty(this, "mOffsetAngle", &mOffsetAngle));
-    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 2));
-    list->FUN_002234b8(MtProperty(this, "Montage", MtProperty::TYPE_GROUP, 6));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(
+        MtProperty(this, "Montage", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mpMontage", "resource", &mpMontage, 0, 0));
     list->FUN_002234b8(MtProperty(this, "mMontageNo", &mMontageNo));
-    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 2));
-    list->FUN_002234b8(MtProperty(this, "Constraint", MtProperty::TYPE_GROUP, 6));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(
+        MtProperty(this, "Constraint", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mConstraint", mConstraint[0], MtProperty::ATTR_ARRAY, 64));
-    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 2));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, MtProperty::ATTR_GROUP));
 }
 
 void uActorModel::vf3C() {

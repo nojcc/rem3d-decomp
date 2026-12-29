@@ -13,8 +13,8 @@ void rGeometry2Group::vf10(MtPropertyList* list) {
     cResource::vf10(list);
     list->FUN_002234b8(MtProperty(this, "mMagic", &mMagic, MtProperty::ATTR_READ_ONLY));
     list->FUN_002234b8(MtProperty(this, "mVersion", &mVersion, MtProperty::ATTR_READ_ONLY));
-    list->FUN_002234b8(
-        MtProperty(this, "mGeometryResourceArrayGroup", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | 4));
+    list->FUN_002234b8(MtProperty(this, "mGeometryResourceArrayGroup", MtProperty::TYPE_GROUP,
+                                  MtProperty::ATTR_GROUP | MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mGeometryResourceArray", mGeometryResourceArray, MtProperty::ATTR_READ_ONLY));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, MtProperty::ATTR_GROUP));
 }

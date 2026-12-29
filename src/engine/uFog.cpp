@@ -49,7 +49,8 @@ uColorFog::~uColorFog() {
 
 void uColorFog::vf10(MtPropertyList* list) {
     uFog::vf10(list);
-    list->FUN_002234b8(MtProperty(this, "DistanceFog", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | 4));
+    list->FUN_002234b8(
+        MtProperty(this, "DistanceFog", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mDistanceType", MtProperty::TYPE_U32, &uColorFog::getDistanceType,
                                   &uColorFog::setDistanceType));
     list->FUN_002234b8(
@@ -59,10 +60,11 @@ void uColorFog::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mStart", MtProperty::TYPE_F32, &uColorFog::getStart, &uColorFog::setStart));
     list->FUN_002234b8(MtProperty(this, "mEnd", MtProperty::TYPE_F32, &uColorFog::getEnd, &uColorFog::setEnd));
     list->FUN_002234b8(MtProperty(this, "mCurve", MtProperty::TYPE_HERMITE_CURVE, &uColorFog::FUN_007206f8,
-                                  &uColorFog::FUN_006ab4a4, 0x800));
-    list->FUN_002234b8(MtProperty(this, "FogColor", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | 4));
+                                  &uColorFog::FUN_006ab4a4, MtProperty::ATTR_800));
     list->FUN_002234b8(
-        MtProperty(this, "mColor", MtProperty::TYPE_VECTOR3, &uColorFog::getColor, &uColorFog::setColor, 0x800));
+        MtProperty(this, "FogColor", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "mColor", MtProperty::TYPE_VECTOR3, &uColorFog::getColor, &uColorFog::setColor,
+                                  MtProperty::ATTR_800));
 }
 
 void uColorFog::setDistanceType(u32 type) {

@@ -36,8 +36,8 @@ MtGeomLineSegment::~MtGeomLineSegment() {
 void MtGeomLineSegment::vf10(MtPropertyList* list) {
     MtGeomConvex::vf10(list);
     list->FUN_002234b8(MtProperty(this, "Single Param", MtProperty::TYPE_PAGE_BEGIN));
-    list->FUN_002234b8(MtProperty(this, "mLineSegment.p0", &mLineSegment.p0, 0x2000));
-    list->FUN_002234b8(MtProperty(this, "mLineSegment.p1", &mLineSegment.p1, 0x2000));
+    list->FUN_002234b8(MtProperty(this, "mLineSegment.p0", &mLineSegment.p0, MtProperty::ATTR_2000));
+    list->FUN_002234b8(MtProperty(this, "mLineSegment.p1", &mLineSegment.p1, MtProperty::ATTR_2000));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END));
     list->FUN_002234b8(MtProperty(this, "mLineSegment", &mLineSegment));
 }

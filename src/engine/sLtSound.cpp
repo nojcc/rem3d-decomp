@@ -30,7 +30,7 @@ void sLtSound::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "ListeningMatrix[3]", MtProperty::TYPE_MATRIX, &sLtSound::FUN_0068a640,
                                   &sLtSound::FUN_0068a704));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END));
-    list->FUN_002234b8(MtProperty(this, "Volume", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Volume", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(
         MtProperty(this, "TotalMasterVol", MtProperty::TYPE_F32, &sLtSound::FUN_0068ccec, &sLtSound::FUN_0068cdf4));
     list->FUN_002234b8(
@@ -60,23 +60,23 @@ void sLtSound::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "CategoryFilter", "resource",
                                   reinterpret_cast<MtProperty::Func>(&sLtSound::FUN_0068c80c),
                                   reinterpret_cast<MtProperty::Func>(&sLtSound::FUN_0068cb10)));
-    list->FUN_002234b8(MtProperty(this, "Request", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Request", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(
         MtProperty(this, "SeRequestKill", MtProperty::TYPE_BOOL, &sLtSound::FUN_00687df0, &sLtSound::FUN_006880a4));
     list->FUN_002234b8(
         MtProperty(this, "StreamRequestKill", MtProperty::TYPE_BOOL, &sLtSound::FUN_0068bc00, &sLtSound::FUN_0068bc90));
-    list->FUN_002234b8(
-        MtProperty(this, "SE All Stop", reinterpret_cast<MtProperty::Func>(&sLtSound::FUN_00691ac8), 0x0a));
-    list->FUN_002234b8(
-        MtProperty(this, "Stream All Stop", reinterpret_cast<MtProperty::Func>(&sLtSound::FUN_0068651c), 0x0a));
+    list->FUN_002234b8(MtProperty(this, "SE All Stop", reinterpret_cast<MtProperty::Func>(&sLtSound::FUN_00691ac8),
+                                  MtProperty::ATTR_GROUP | MtProperty::ATTR_BUTTON));
+    list->FUN_002234b8(MtProperty(this, "Stream All Stop", reinterpret_cast<MtProperty::Func>(&sLtSound::FUN_0068651c),
+                                  MtProperty::ATTR_GROUP | MtProperty::ATTR_BUTTON));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
-    list->FUN_002234b8(MtProperty(this, "Mute Dry/Wet", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Mute Dry/Wet", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(
         MtProperty(this, "Dry", MtProperty::TYPE_BOOL, &sLtSound::FUN_00683544, &sLtSound::FUN_00683554));
     list->FUN_002234b8(
         MtProperty(this, "Wet", MtProperty::TYPE_BOOL, &sLtSound::FUN_0068354c, &sLtSound::FUN_0068364c));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
-    list->FUN_002234b8(MtProperty(this, "Flanging", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Flanging", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(
         MtProperty(this, "FlangingTimer", MtProperty::TYPE_U32, &sLtSound::FUN_0071d5f0, &sLtSound::FUN_00688048));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));

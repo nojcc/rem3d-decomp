@@ -11,7 +11,7 @@ MT_NEW_INSTANCE(cSwitchParts)
 // The original's constant table starts with a zero word that nothing reads. Two addresses also take each other's
 // registers.
 void cSwitchParts::vf10(MtPropertyList* list) {
-    list->FUN_002234b8(MtProperty(this, "SwitchParts", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "SwitchParts", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(
         MtProperty(this, "mPartsSelectCrc", mPartsSelectCrc, MtProperty::ATTR_ARRAY | MtProperty::ATTR_READ_ONLY, 4));
     list->FUN_002234b8(MtProperty(this, "mSequenceSetCrc", &mSequenceSetCrc, MtProperty::ATTR_READ_ONLY));

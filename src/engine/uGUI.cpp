@@ -62,7 +62,7 @@ void uGUI::FUN_00474c04(bool dualScreen) {
 
 void uGUI::vf10(MtPropertyList* list) {
     uCoord::vf10(list);
-    list->FUN_002234b8(MtProperty(this, "GUI", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | 4));
+    list->FUN_002234b8(MtProperty(this, "GUI", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mpResource", "resource",
                                   reinterpret_cast<MtProperty::GetResource>(&uGUI::FUN_006f0938),
                                   reinterpret_cast<MtProperty::SetResource>(&uGUI::vf5C)));
@@ -399,7 +399,8 @@ void uGUIScheduler::FUN_00216d64(u32 id) {
 
 void uGUIScheduler::vf10(MtPropertyList* list) {
     uGUI::vf10(list);
-    list->FUN_002234b8(MtProperty(this, "Scheduler", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | 4));
+    list->FUN_002234b8(
+        MtProperty(this, "Scheduler", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | MtProperty::ATTR_4));
     list->FUN_002234b8(
         MtProperty(this, "FlowId", MtProperty::TYPE_U32, &uGUIScheduler::FUN_006c281c, &uGUIScheduler::FUN_00216d64));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
@@ -415,7 +416,8 @@ void uGUISubtitles::Subtitles::vf10(MtPropertyList* list) {
 
 void uGUISubtitles::vf10(MtPropertyList* list) {
     uGUI::vf10(list);
-    list->FUN_002234b8(MtProperty(this, "Subtitles Property", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | 4));
+    list->FUN_002234b8(
+        MtProperty(this, "Subtitles Property", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "MessageResourcePath", MtProperty::TYPE_STRING, &uGUISubtitles::FUN_006c2844,
                                   &uGUISubtitles::FUN_00217178));
     list->FUN_002234b8(MtProperty(this, "MessageInstanceId", MtProperty::TYPE_U32, &uGUISubtitles::FUN_006c283c,

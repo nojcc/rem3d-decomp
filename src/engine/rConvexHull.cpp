@@ -127,9 +127,9 @@ MtMatrix cGeomConvexHull::getTransform() {
 }
 
 void cGeomConvexHull::vf10(MtPropertyList* list) {
-    list->FUN_002234b8(MtProperty(this, "Resource", "resource",
-                                  reinterpret_cast<MtProperty::GetResource>(&cGeomConvexHull::getResource),
-                                  static_cast<MtProperty::SetResource>(&cGeomConvexHull::setResource), 0x10));
+    list->FUN_002234b8(MtProperty(
+        this, "Resource", "resource", reinterpret_cast<MtProperty::GetResource>(&cGeomConvexHull::getResource),
+        static_cast<MtProperty::SetResource>(&cGeomConvexHull::setResource), MtProperty::ATTR_10));
     list->FUN_002234b8(MtProperty(this, "Transform", MtProperty::TYPE_MATRIX, &cGeomConvexHull::getTransform,
                                   &cGeomConvexHull::FUN_0024d830));
 }

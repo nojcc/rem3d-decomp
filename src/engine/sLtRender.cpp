@@ -192,7 +192,7 @@ void sLtRender::vf10(MtPropertyList* list) {
     cSystem::vf10(list);
     list->FUN_002234b8(MtProperty(this, "RenderFps", MtProperty::TYPE_F32, &sLtRender::FUN_0071fe88,
                                   &sLtRender::setRenderFps, MtProperty::ATTR_READ_ONLY));
-    list->FUN_002234b8(MtProperty(this, "RenderMode", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "RenderMode", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     // The settings that are only shown share one setter; the casts give their getters one type.
     list->FUN_002234b8(MtProperty(this, "mVSync", MtProperty::TYPE_BOOL,
                                   reinterpret_cast<MtProperty::Func>(&sLtRender::FUN_007200dc),
@@ -222,7 +222,7 @@ void sLtRender::vf10(MtPropertyList* list) {
                                   reinterpret_cast<MtProperty::Func>(&sLtRender::FUN_0071ff2c),
                                   &sLtRender::FUN_006a1830, MtProperty::ATTR_READ_ONLY));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 0));
-    list->FUN_002234b8(MtProperty(this, "Config", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Config", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(
         MtProperty(this, "mVSyncEdit", MtProperty::TYPE_BOOL, &sLtRender::FUN_0071fe50, &sLtRender::setVSync));
     list->FUN_002234b8(MtProperty(this, "mUpsideToTopEdit", MtProperty::TYPE_BOOL, &sLtRender::FUN_0069e434,

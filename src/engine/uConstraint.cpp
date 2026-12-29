@@ -129,7 +129,7 @@ bool uConstraint::FUN_001d4498(uModel::Joint* joint) {
 void uConstraint::vf10(MtPropertyList* list) {
     cUnit::vf10(list);
     u16 pointerAttr = MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP | 0x10; // 0x10 is not understood
-    list->FUN_002234b8(MtProperty(this, "Constraint Info", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Constraint Info", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "Pri", MtProperty::TYPE_U32, &uConstraint::FUN_006bebac, &uConstraint::vf50));
     list->FUN_002234b8(MtProperty(this, "mID", &mID));
     list->FUN_002234b8(MtProperty(this, "mpPrevCns", reinterpret_cast<MtObject**>(&mpPrevCns), pointerAttr));
@@ -146,8 +146,8 @@ void uConstraint::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mBlendSpeed", &mBlendSpeed));
     list->FUN_002234b8(MtProperty(this, "mBlendWeight", &mBlendWeight, MtProperty::ATTR_READ_ONLY));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
-    list->FUN_002234b8(
-        MtProperty(this, "mpModel", MtProperty::TYPE_CLASS_REF, &uConstraint::vf68, &uConstraint::vf70, 0x10));
+    list->FUN_002234b8(MtProperty(this, "mpModel", MtProperty::TYPE_CLASS_REF, &uConstraint::vf68, &uConstraint::vf70,
+                                  MtProperty::ATTR_10));
 }
 
 void uConstraint::vf70(uModel* model) {

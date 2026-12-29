@@ -60,7 +60,7 @@ void cCameraBase::vf10(MtPropertyList* list) {
         MtProperty(this, "mCameraNo", MtProperty::TYPE_S32, &cCameraBase::FUN_00711f24, &cCameraBase::FUN_005b5bc0));
     list->FUN_002234b8(MtProperty(this, "mNearPlane", &mNearPlane));
     list->FUN_002234b8(MtProperty(this, "mFarPlane", &mFarPlane));
-    list->FUN_002234b8(MtProperty(this, "Depth", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | 4));
+    list->FUN_002234b8(MtProperty(this, "Depth", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mDepthRange", &mDepthRange));
     list->FUN_002234b8(MtProperty(this, "mDepthLevel", &mDepthLevel));
     list->FUN_002234b8(MtProperty(this, "mDepthBias", &mDepthBias));

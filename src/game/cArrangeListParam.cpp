@@ -36,7 +36,7 @@ void cArrangeListParam::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(
         this, "ResourceData", "resource", static_cast<MtProperty::GetResource>(&cArrangeListParam::FUN_006f4ee8),
         static_cast<MtProperty::SetResource>(&cArrangeListParam::FUN_004aaf1c), MtProperty::ATTR_GROUP));
-    list->FUN_002234b8(MtProperty(this, "mResourcePath", &mResourcePath, 1));
+    list->FUN_002234b8(MtProperty(this, "mResourcePath", &mResourcePath, MtProperty::ATTR_READ_ONLY));
     list->FUN_002234b8(MtProperty(this, "ArrangeList", MtProperty::TYPE_CLASS_REF, &cArrangeListParam::FUN_006f4f88,
                                   &cArrangeListParam::FUN_004ab404, 0, &cArrangeListParam::FUN_006f4f94,
                                   &cArrangeListParam::FUN_004ab420));
@@ -74,10 +74,10 @@ u32 cArrangeListParam::FUN_006f4f94() const {
 // The offsets into the file's constant table differ: its first 92 bytes belong to functions of another class, not
 // written yet.
 void cArrangeListParam::cArrangeList::vf10(MtPropertyList* list) {
-    list->FUN_002234b8(MtProperty(this, "mCharaName", &mCharaName, 1));
-    list->FUN_002234b8(MtProperty(this, "mCharaID", &mCharaID, 1));
-    list->FUN_002234b8(MtProperty(this, "mListNo", &mListNo, 1));
-    list->FUN_002234b8(MtProperty(this, "mDataNo", &mDataNo, 1));
+    list->FUN_002234b8(MtProperty(this, "mCharaName", &mCharaName, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "mCharaID", &mCharaID, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "mListNo", &mListNo, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "mDataNo", &mDataNo, MtProperty::ATTR_READ_ONLY));
 }
 #endif
 

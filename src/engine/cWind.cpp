@@ -198,12 +198,12 @@ f32 cWind::getDirPitchCycleAdd() const {
 }
 
 void cWind::vf10(MtPropertyList* list) {
-    list->FUN_002234b8(MtProperty(this, "Wind", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Wind", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mBaseDir", &mBaseDir));
     list->FUN_002234b8(MtProperty(this, "mWindDir", MtProperty::TYPE_VECTOR3, &cWind::getWindDir, &cWind::setWindDir,
                                   MtProperty::ATTR_READ_ONLY));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
-    list->FUN_002234b8(MtProperty(this, "WindDirPitch", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "WindDirPitch", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(
         MtProperty(this, "mDirPitchCycle", MtProperty::TYPE_F32, &cWind::getDirPitchCycle, &cWind::setDirPitchCycle));
     list->FUN_002234b8(MtProperty(this, "mDirPitchCycleAdd", MtProperty::TYPE_F32, &cWind::getDirPitchCycleAdd,
@@ -215,7 +215,7 @@ void cWind::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mDirPitchParam", MtProperty::TYPE_RANGEF, &cWind::getDirPitchParam,
                                   &cWind::setDirPitchParam));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
-    list->FUN_002234b8(MtProperty(this, "WindDirYaw", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "WindDirYaw", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(
         MtProperty(this, "mDirYawCycle", MtProperty::TYPE_F32, &cWind::getDirYawCycle, &cWind::setDirYawCycle));
     list->FUN_002234b8(MtProperty(this, "mDirYawCycleAdd", MtProperty::TYPE_F32, &cWind::getDirYawCycleAdd,
@@ -227,7 +227,7 @@ void cWind::vf10(MtPropertyList* list) {
     list->FUN_002234b8(
         MtProperty(this, "mDirYawParam", MtProperty::TYPE_RANGEF, &cWind::getDirYawParam, &cWind::setDirYawParam));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
-    list->FUN_002234b8(MtProperty(this, "WindSpeed", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "WindSpeed", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(
         MtProperty(this, "mSpeedCycle", MtProperty::TYPE_F32, &cWind::getSpeedCycle, &cWind::setSpeedCycle));
     list->FUN_002234b8(

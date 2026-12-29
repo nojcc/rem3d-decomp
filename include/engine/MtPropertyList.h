@@ -82,13 +82,20 @@ class MtProperty {
         TYPE_SEPARATOR = 0x46, // past the end of the table; a guess
         TYPE_RESOURCE = 0x80   // plus the kind of resource; a guess
     };
+    // A bit whose meaning the executable does not show is named after its value.
     enum Attr {
         ATTR_READ_ONLY = 0x01, // a guess
         ATTR_GROUP = 0x02,     // on the entries that open and close a group, and some members; a guess
-        ATTR_BUTTON = 0x08,    // a guess
-        ATTR_ARRAY = 0x20,     // a guess
-        ATTR_ACCESSOR = 0x80,  // a guess
-        ATTR_2000 = 0x2000     // its meaning is unknown
+        ATTR_4 = 0x04,
+        ATTR_BUTTON = 0x08, // a guess
+        ATTR_10 = 0x10,
+        ATTR_ARRAY = 0x20,    // a guess
+        ATTR_ACCESSOR = 0x80, // a guess
+        ATTR_100 = 0x100,
+        ATTR_200 = 0x200,
+        ATTR_400 = 0x400,
+        ATTR_800 = 0x800,
+        ATTR_2000 = 0x2000
     };
     typedef void (MtObject::*Func)();
     typedef void (MtObject::*Event32)(u32);

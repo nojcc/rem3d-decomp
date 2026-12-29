@@ -390,7 +390,7 @@ bool uMercePopokarimuThink::FUN_00531a30(f32 range) {
 // The original's constant block starts with one more zero word, which nothing left in the image reads.
 void uMercePopokarimuThink::vf10(MtPropertyList* list) {
     uMerceThink::vf10(list);
-    list->FUN_002234b8(MtProperty(this, "PopokarimuAlter", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "PopokarimuAlter", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     // Target timer
     list->FUN_002234b8(MtProperty(this, "\x83^\x81[\x83Q\x83\x62\x83g\x83^\x83\x43\x83}\x81[", &mTargetTimer));
     // Attack timer

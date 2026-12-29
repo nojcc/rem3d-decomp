@@ -31,15 +31,15 @@ void rTPSCamera::cElement::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mFront", &mFront));
     list->FUN_002234b8(MtProperty(this, "mPitchMin", &mPitchMin));
     list->FUN_002234b8(MtProperty(this, "mPitchMax", &mPitchMax));
-    list->FUN_002234b8(MtProperty(this, "Elv", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | 4));
+    list->FUN_002234b8(MtProperty(this, "Elv", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mFovElv", &mFovElv));
     list->FUN_002234b8(MtProperty(this, "mDistanceElv", &mDistanceElv));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, MtProperty::ATTR_GROUP));
-    list->FUN_002234b8(MtProperty(this, "Ntrl", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | 4));
+    list->FUN_002234b8(MtProperty(this, "Ntrl", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mFovNtrl", &mFovNtrl));
     list->FUN_002234b8(MtProperty(this, "mDistanceNtrl", &mDistanceNtrl));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, MtProperty::ATTR_GROUP));
-    list->FUN_002234b8(MtProperty(this, "Dip", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | 4));
+    list->FUN_002234b8(MtProperty(this, "Dip", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mFovDip", &mFovDip));
     list->FUN_002234b8(MtProperty(this, "mDistanceDip", &mDistanceDip));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, MtProperty::ATTR_GROUP));

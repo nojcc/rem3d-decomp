@@ -62,7 +62,7 @@ cNeckControl::~cNeckControl() {
 #ifdef NON_MATCHING
 void cNeckControl::vf10(MtPropertyList* list) {
     // Owner
-    list->FUN_002234b8(MtProperty(this, "\x83I\x81[\x83i\x81[", &mpOwner, 0x10));
+    list->FUN_002234b8(MtProperty(this, "\x83I\x81[\x83i\x81[", &mpOwner, MtProperty::ATTR_10));
     // Active
     list->FUN_002234b8(MtProperty(this, "\x83\x41\x83N\x83\x65\x83\x42\x83u", &mActive));
     // Neck control bones
@@ -92,8 +92,8 @@ void cNeckControl::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "\x83\x82\x81[\x83h", MtProperty::TYPE_U32, &cNeckControl::FUN_00500f0c,
                                   &cNeckControl::FUN_00500f14));
     // Model
-    list->FUN_002234b8(
-        MtProperty(this, "\x83\x82\x83\x66\x83\x8b", reinterpret_cast<MtObject**>(&unk10.mpModel), 0x10));
+    list->FUN_002234b8(MtProperty(this, "\x83\x82\x83\x66\x83\x8b", reinterpret_cast<MtObject**>(&unk10.mpModel),
+                                  MtProperty::ATTR_10));
     // Bone number
     list->FUN_002234b8(MtProperty(this, "\x83{\x81[\x83\x93\x94\xd4\x8d\x86", &unk10.mNo));
     // Target position

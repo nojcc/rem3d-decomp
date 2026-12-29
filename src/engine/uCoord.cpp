@@ -148,17 +148,17 @@ MtVector3 uCoord::getAngle() const {
 
 void uCoord::vf10(MtPropertyList* list) {
     cUnit::vf10(list);
-    list->FUN_002234b8(MtProperty(this, "Coord", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | 4));
-    list->FUN_002234b8(MtProperty(this, "mPos", &mPos, 0x600));
+    list->FUN_002234b8(MtProperty(this, "Coord", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "mPos", &mPos, MtProperty::ATTR_200 | MtProperty::ATTR_400));
     list->FUN_002234b8(MtProperty(this, "mAngle", MtProperty::TYPE_VECTOR3, &uCoord::getAngle, &uCoord::FUN_00638ac4,
                                   MtProperty::ATTR_GROUP));
-    list->FUN_002234b8(MtProperty(this, "mScale", &mScale, 0x600));
-    list->FUN_002234b8(MtProperty(this, "mQuat", &mQuat, 0x600));
+    list->FUN_002234b8(MtProperty(this, "mScale", &mScale, MtProperty::ATTR_200 | MtProperty::ATTR_400));
+    list->FUN_002234b8(MtProperty(this, "mQuat", &mQuat, MtProperty::ATTR_200 | MtProperty::ATTR_400));
     list->FUN_002234b8(
         MtProperty(this, "mParentFlags", MtProperty::TYPE_U32, &uCoord::getParentFlags, &uCoord::setParentFlags));
     list->FUN_002234b8(MtProperty(this, "mOrder", MtProperty::TYPE_U32, &uCoord::getOrder, &uCoord::setOrder));
     list->FUN_002234b8(MtProperty(this, "mParentNo", &mParentNo));
-    list->FUN_002234b8(MtProperty(this, "mpParent", reinterpret_cast<MtObject**>(&mpParent), 0x10));
+    list->FUN_002234b8(MtProperty(this, "mpParent", reinterpret_cast<MtObject**>(&mpParent), MtProperty::ATTR_10));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, MtProperty::ATTR_GROUP));
 }
 

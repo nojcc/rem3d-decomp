@@ -37,8 +37,9 @@ void cGUIInstMessage::vf10(MtPropertyList* list) {
     if (prop) {
         prop->mAttr |= MtProperty::ATTR_READ_ONLY;
     }
-    list->FUN_002234b8(MtProperty(this, "Message Property", MtProperty::TYPE_PAGE_BEGIN, 6));
-    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP, 6));
+    list->FUN_002234b8(
+        MtProperty(this, "Message Property", MtProperty::TYPE_PAGE_BEGIN, MtProperty::ATTR_GROUP | MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "Billboard", MtProperty::TYPE_U32, &cGUIInstMessage::FUN_006c6e24,
                                   &cGUIInstMessage::FUN_0024b9ec));
     list->FUN_002234b8(MtProperty(this, "Color", MtProperty::TYPE_COLOR, &cGUIInstMessage::FUN_006c7f1c,
@@ -75,8 +76,8 @@ void cGUIInstMessage::vf10(MtPropertyList* list) {
                                   &cGUIInstMessage::FUN_0024b43c));
     list->FUN_002234b8(MtProperty(this, "Size", static_cast<MtProperty::Type>(0x22), &cGUIInstMessage::FUN_006c6ef0,
                                   &cGUIInstMessage::FUN_0024d288));
-    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 2));
-    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END, 2));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END, MtProperty::ATTR_GROUP));
 }
 
 void cGUIInstMessage::vf28(f32 delta) {
@@ -369,12 +370,13 @@ cGUIInstText::~cGUIInstText() {
 #ifdef NON_MATCHING
 void cGUIInstText::vf10(MtPropertyList* list) {
     cGUIInstMessage::vf10(list);
-    list->FUN_002234b8(MtProperty(this, "Text Property", MtProperty::TYPE_PAGE_BEGIN, 6));
-    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP, 6));
     list->FUN_002234b8(
-        MtProperty(this, "TypingSpeed", MtProperty::TYPE_F32, &cGUIInstText::FUN_006bfbac, &cGUIInstText::vf68, 0x80));
-    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 2));
-    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END, 2));
+        MtProperty(this, "Text Property", MtProperty::TYPE_PAGE_BEGIN, MtProperty::ATTR_GROUP | MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "TypingSpeed", MtProperty::TYPE_F32, &cGUIInstText::FUN_006bfbac,
+                                  &cGUIInstText::vf68, MtProperty::ATTR_ACCESSOR));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END, MtProperty::ATTR_GROUP));
 }
 #endif
 
@@ -382,8 +384,10 @@ void cGUIInstText::vf10(MtPropertyList* list) {
 #ifdef NON_MATCHING
 void cGUIInstText::vf1C(MtPropertyList* list) {
     cGUIInstMessage::vf1C(list);
-    list->FUN_002234b8(MtProperty(this, "StayCancel", static_cast<MtProperty::Func>(&cGUIInstText::FUN_001eedb8), 0xa));
-    list->FUN_002234b8(MtProperty(this, "NextPage", static_cast<MtProperty::Func>(&cGUIInstText::FUN_001eeda4), 0xa));
+    list->FUN_002234b8(MtProperty(this, "StayCancel", static_cast<MtProperty::Func>(&cGUIInstText::FUN_001eedb8),
+                                  MtProperty::ATTR_GROUP | MtProperty::ATTR_BUTTON));
+    list->FUN_002234b8(MtProperty(this, "NextPage", static_cast<MtProperty::Func>(&cGUIInstText::FUN_001eeda4),
+                                  MtProperty::ATTR_GROUP | MtProperty::ATTR_BUTTON));
 }
 #endif
 

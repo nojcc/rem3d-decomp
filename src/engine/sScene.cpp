@@ -174,7 +174,7 @@ void* sScene::FUN_006210b0(cDraw* view, bool second) {
 
 void sScene::vf10(MtPropertyList* list) {
     cSystem::vf10(list);
-    list->FUN_002234b8(MtProperty(this, "Objects", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Objects", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mShowLightTree", &mShowLightTree));
     list->FUN_002234b8(MtProperty(this, "mShowShadowTree", &mShowShadowTree));
     list->FUN_002234b8(MtProperty(this, "mShowWindTree", &mShowWindTree));
@@ -187,7 +187,7 @@ void sScene::vf10(MtPropertyList* list) {
         MtProperty(this, "mLightSearchNum", &mLightSearchNum, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
     list->FUN_002234b8(
         MtProperty(this, "mLightSearchAvg", &mLightSearchAvg, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
-    list->FUN_002234b8(MtProperty(this, "Test", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Test", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mDebugView", &mDebugView));
     list->FUN_002234b8(MtProperty(this, "mTestParam", &mTestParam));
     list->FUN_002234b8(MtProperty(this, "mTestPosition", &mTestPosition));

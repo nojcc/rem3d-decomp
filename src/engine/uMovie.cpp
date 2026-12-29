@@ -27,7 +27,7 @@ void uMovie::Player::Decoder::FUN_00649200() {
 #endif
 
 void uMovie::vf10(MtPropertyList* list) {
-    list->FUN_002234b8(MtProperty(this, "DisplayLevel", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "DisplayLevel", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "Pass", MtProperty::TYPE_U32, &uMovie::FUN_0064b05c, &uMovie::FUN_0064b064));
     list->FUN_002234b8(MtProperty(this, "mPriority", &mPriority));
     list->FUN_002234b8(MtProperty(this, "mSamplerState", &mSamplerState));

@@ -190,12 +190,12 @@ void uEffectEmitter::vf10(MtPropertyList* list) {
                                   &uEffectEmitter::FUN_002377c4, 0, &uEffectEmitter::FUN_006c5b44,
                                   &uEffectEmitter::FUN_002356e4));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, MtProperty::ATTR_GROUP));
-    list->FUN_002234b8(MtProperty(this, "Resource", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Resource", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mpEffectList", "rEffectList",
                                   reinterpret_cast<MtProperty::GetResource>(&uEffectEmitter::getEffectList),
                                   reinterpret_cast<MtProperty::SetResource>(&uEffectEmitter::setEffectList)));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, MtProperty::ATTR_GROUP));
-    list->FUN_002234b8(MtProperty(this, "Create", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Create", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mEffectMoveLine", MtProperty::TYPE_U32, &uEffectEmitter::getEffectMoveLine,
                                   &uEffectEmitter::setEffectMoveLine));
     list->FUN_002234b8(
@@ -204,8 +204,8 @@ void uEffectEmitter::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mSyncUpdateMode", &mSyncUpdateMode));
     list->FUN_002234b8(MtProperty(this, "mTimerControlMode", &mTimerControlMode));
     list->FUN_002234b8(MtProperty(this, "mUGInvalidMode", &mUGInvalidMode));
-    list->FUN_002234b8(MtProperty(this, "mpParent", &mpParent, 0x10));
-    list->FUN_002234b8(MtProperty(this, "mpCamera", &mpCamera, 0x10));
+    list->FUN_002234b8(MtProperty(this, "mpParent", &mpParent, MtProperty::ATTR_10));
+    list->FUN_002234b8(MtProperty(this, "mpCamera", &mpCamera, MtProperty::ATTR_10));
     list->FUN_002234b8(MtProperty(this, "mParentConstType", MtProperty::TYPE_U32, &uEffectEmitter::getParentConstType,
                                   &uEffectEmitter::setParentConstType));
     list->FUN_002234b8(MtProperty(this, "mCameraConstType", MtProperty::TYPE_U32, &uEffectEmitter::getCameraConstType,
@@ -225,7 +225,7 @@ void uEffectEmitter::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mWaitFrame", MtProperty::TYPE_U32, &uEffectEmitter::getWaitFrame,
                                   &uEffectEmitter::setWaitFrame));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, MtProperty::ATTR_GROUP));
-    list->FUN_002234b8(MtProperty(this, "Control", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Control", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mChainResetFlag", &mChainResetFlag));
     list->FUN_002234b8(MtProperty(this, "mEffectTrans", &mEffectTrans));
     list->FUN_002234b8(MtProperty(this, "mEffectDrawMode", MtProperty::TYPE_U32, &uEffectEmitter::getEffectDrawMode,

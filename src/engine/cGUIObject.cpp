@@ -38,8 +38,8 @@ void cGUIObject::vf30(const MtMatrix& matrix) {
 // Not placed: the constant table of the original is one with those of other files, so the offsets into it differ.
 #ifdef NON_MATCHING
 void cGUIObject::vf10(MtPropertyList* list) {
-    list->FUN_002234b8(MtProperty(this, "Object Property", MtProperty::TYPE_PAGE_BEGIN, 4));
-    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Object Property", MtProperty::TYPE_PAGE_BEGIN, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mId", &mId, MtProperty::ATTR_READ_ONLY));
     list->FUN_002234b8(
         MtProperty(this, "Visible", MtProperty::TYPE_BOOL, &cGUIObject::isVisible, &cGUIObject::setVisible));

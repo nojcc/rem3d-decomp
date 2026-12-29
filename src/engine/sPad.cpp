@@ -279,7 +279,7 @@ void sPad::Pad::FUN_00472ebc(u16 time) {
 void sPad::Pad::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "detect", reinterpret_cast<MtProperty::Func>(&Pad::FUN_004739dc),
                                   MtProperty::ATTR_GROUP | MtProperty::ATTR_BUTTON));
-    list->FUN_002234b8(MtProperty(this, "Info", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Info", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "Be_flag", &mInfo.Be_flag, MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "Rno", &mInfo.Rno, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "Pad_no", &mInfo.Pad_no, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
@@ -291,14 +291,14 @@ void sPad::Pad::vf10(MtPropertyList* list) {
     list->FUN_002234b8(
         MtProperty(this, "Input_attr", &mInfo.Input_attr, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
-    list->FUN_002234b8(MtProperty(this, "Clamp", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Clamp", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "Clamp_mode", MtProperty::TYPE_U8, &Pad::FUN_006f07cc, &Pad::FUN_004739c0));
     list->FUN_002234b8(MtProperty(this, "Clamp_min", MtProperty::TYPE_S16, &Pad::FUN_006f07c0, &Pad::FUN_004739a8));
     list->FUN_002234b8(MtProperty(this, "Clamp_max", MtProperty::TYPE_S16, &Pad::FUN_006f07b4, &Pad::FUN_00473990));
     list->FUN_002234b8(MtProperty(this, "Clamp_Init", reinterpret_cast<MtProperty::Func>(&Pad::FUN_00473960),
                                   MtProperty::ATTR_GROUP | MtProperty::ATTR_BUTTON));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
-    list->FUN_002234b8(MtProperty(this, "State", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "State", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "On", &mState.On, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "Old", &mState.Old, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "Trg", &mState.Trg, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
@@ -314,7 +314,7 @@ void sPad::Pad::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "Tx", &mState.Tx, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "Ty", &mState.Ty, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
-    list->FUN_002234b8(MtProperty(this, "Repeat", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Repeat", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(
         MtProperty(this, "RepeatStartTime", MtProperty::TYPE_U16, &Pad::FUN_006f07ac, &Pad::FUN_00473938));
     list->FUN_002234b8(MtProperty(this, "RepeatTime", MtProperty::TYPE_U16, &Pad::FUN_006f0798, &Pad::FUN_00472ebc));
@@ -416,11 +416,11 @@ void sPad::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mDeltaTime", &mDeltaTime, MtProperty::ATTR_READ_ONLY));
     list->FUN_002234b8(MtProperty(this, "mTouchAdjustOffset", &mTouchAdjustOffset));
     list->FUN_002234b8(MtProperty(this, "mTouchAdjustBias", &mTouchAdjustBias));
-    list->FUN_002234b8(MtProperty(this, "Config", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Config", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mAccUsed", MtProperty::TYPE_BOOL, &sPad::FUN_006f08f0, &sPad::FUN_00472890));
     list->FUN_002234b8(MtProperty(this, "mGyroUsed", MtProperty::TYPE_BOOL, &sPad::FUN_006f0788, &sPad::FUN_004728fc));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
-    list->FUN_002234b8(MtProperty(this, "mPad", mPad[0], MtProperty::ATTR_ARRAY | 0x100, PAD_NUM));
+    list->FUN_002234b8(MtProperty(this, "mPad", mPad[0], MtProperty::ATTR_ARRAY | MtProperty::ATTR_100, PAD_NUM));
     list->FUN_002234b8(MtProperty(this, "mpAccReader", reinterpret_cast<MtObject**>(&mpAccReader)));
     list->FUN_002234b8(MtProperty(this, "mpGyroReader", reinterpret_cast<MtObject**>(&mpGyroReader)));
     list->FUN_002234b8(MtProperty(this, "mActive", &mActive, MtProperty::ATTR_GROUP));

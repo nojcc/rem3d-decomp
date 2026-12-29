@@ -16,7 +16,7 @@ MtObject* Protocol::MyDTI::newInstance() const {
 }
 
 void Protocol::vf10(MtPropertyList* list) {
-    list->FUN_002234b8(MtProperty(this, "Protocol", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "Protocol", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mId", &mId, MtProperty::ATTR_READ_ONLY));
     list->FUN_002234b8(MtProperty(this, "mMode", &mMode, MtProperty::ATTR_READ_ONLY));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
@@ -26,7 +26,7 @@ MT_NEW_INSTANCE(ProtocolUnrel)
 
 void ProtocolUnrel::vf10(MtPropertyList* list) {
     Protocol::vf10(list);
-    list->FUN_002234b8(MtProperty(this, "ProtocolUnrel", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "ProtocolUnrel", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mpQueue", reinterpret_cast<MtObject**>(mpQueue), MtProperty::ATTR_ARRAY, 8));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }
@@ -231,7 +231,7 @@ void ProtocolHybrid::Queue::vf10(MtPropertyList* list) {
 
 void ProtocolBroadcast::vf10(MtPropertyList* list) {
     Protocol::vf10(list);
-    list->FUN_002234b8(MtProperty(this, "ProtocolBroadcast", MtProperty::TYPE_GROUP, 4));
+    list->FUN_002234b8(MtProperty(this, "ProtocolBroadcast", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mpQueue", reinterpret_cast<MtObject**>(&mpQueue)));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }
