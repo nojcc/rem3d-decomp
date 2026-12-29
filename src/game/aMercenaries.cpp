@@ -15,11 +15,11 @@ MtObject* aMercenaries::MyDTI::newInstance() const {
 }
 
 #ifdef NON_MATCHING
-// 8 words off (19 words for 20): the original computes mFlowStateManager's address from this again for the
+// 8 words off (19 words for 20): the original computes mStateManager's address from this again for the
 // store of unk14.
 aMercenaries::aMercenaries() : unk1A4(0), unk1A8(0) {
-    mFlowStateManager.FUN_004e43fc(DAT_008ab7f0, 7);
-    mFlowStateManager.unk14 = dtiOf<cMerceStageStateParam>();
+    mStateManager.FUN_004e43fc(DAT_008ab7f0, 7);
+    mStateManager.unk14 = dtiOf<cMerceStageStateParam>();
 }
 #endif
 

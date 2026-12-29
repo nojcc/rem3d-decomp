@@ -36,7 +36,7 @@ aStageBase::aStageBase() : unk4C(0), unkA8(0), unkAC(0), unkB2(false), unkB4(0.0
         unk84[i] = 0;
     }
     unkA4 = 0;
-    mFlowStateManager.FUN_004e43fc(DAT_008ab5a0, 4);
+    mStateManager.FUN_004e43fc(DAT_008ab5a0, 4);
     unkB0 = false;
     unkB1 = false;
     unkB8.reset();

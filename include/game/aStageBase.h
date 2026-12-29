@@ -28,7 +28,7 @@ class cFlowManageArea : public cArea {
     virtual void vf20();
     virtual void vf24();
 
-    cFlowStateManager mFlowStateManager; // the name is the property label's
+    cFlowStateManager mStateManager;
 };
 
 // A stage: loads its archives, puts its layouts to work and runs the game's systems for them.
