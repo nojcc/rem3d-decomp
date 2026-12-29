@@ -30,7 +30,7 @@ void cSwitchParts::FUN_003f0154(u32 crc) {
     }
 }
 
-// The original stores the zeros through other registers, and the array's from a copy of the zero.
+// 003f03ac. The original stores the zeros through other registers, and the array's from a copy of the zero.
 cSwitchParts::cSwitchParts() : mpModel(0), unk08(0), mSequenceSetCrc(0) {
     for (u32 i = 0; i < 4; i++) {
         mPartsSetCrc[i] = 0;

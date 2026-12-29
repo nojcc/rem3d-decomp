@@ -3,6 +3,7 @@
 
 namespace mercs {
 
+// 00542ed0.
 #ifdef NON_MATCHING
 void cMajiniStateDamageSlidJump::vf18(uCharaBase* chara, u32 arg, const void* param) {
     uMajini* majini = static_cast<uMajini*>(chara);

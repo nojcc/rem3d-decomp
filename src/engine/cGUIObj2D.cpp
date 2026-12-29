@@ -86,8 +86,8 @@ void cGUIObj2D::setControlPoint(u32 point) {
     }
 }
 
-// The original saves lr alone, which it would do only with cGUIObject's constructor in the same file, and yet
-// calls that constructor.
+// 00697310. The original saves lr alone, which it would do only with cGUIObject's constructor in the
+// same file, and yet calls that constructor.
 #ifdef NON_MATCHING
 cGUIObj2D::cGUIObj2D() : mPos(0.0f, 0.0f, 0.0f, 1.0f), mRotation(0.0f, 0.0f, 0.0f, 0.0f), mControlPoint(0) {
 }

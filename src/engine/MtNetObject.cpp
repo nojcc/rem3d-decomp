@@ -4,6 +4,7 @@
 #ifdef NON_MATCHING
 MT_NEW_INSTANCE(MtNetObject)
 
+// 001c7480.
 MtNetObject::MtNetObject() : mIsThreadSafe(true), mLockCount(0) {
     MtMemclr(&mFatal, sizeof(mFatal));
 }

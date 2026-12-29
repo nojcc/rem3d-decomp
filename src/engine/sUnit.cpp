@@ -418,6 +418,7 @@ static inline const char* getGroupName(u32 no) {
     return "undefined";
 }
 
+// 0060aea4.
 sUnit::sUnit(u32 moveLineNum, u32 unitGroupNum) {
     mpInstance = this;
     unk618 = 0;

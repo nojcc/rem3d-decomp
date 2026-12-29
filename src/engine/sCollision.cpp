@@ -90,7 +90,7 @@ void sCollision::FUN_00152430(f32 angle) {
 }
 
 #ifdef NON_MATCHING
-// The original reads attr once, before it masks mask.
+// 00154080. The original reads attr once, before it masks mask.
 bool sCollision::vf2C(u32 mask, const u32& attr) {
     u32 bits = mask & ATTRIBUTE_BITS;
     u32 value = attr & ATTRIBUTE_BITS;
@@ -207,7 +207,7 @@ u32 sCollision::FUN_00174298() {
 }
 
 #ifdef NON_MATCHING
-// One word short: the original calls FUN_0080aa64 and returns after it.
+// 0017afe4. One word short: the original calls FUN_0080aa64 and returns after it.
 void sCollision::vf1C() {
     bool locked = false;
     if (mUpdateLock) {

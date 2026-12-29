@@ -4,7 +4,7 @@
 namespace mercs {
 
 #ifdef NON_MATCHING
-// The original keeps the zero in r6 and arg in r7; this code has them the other way round.
+// 005556f8. The original keeps the zero in r6 and arg in r7; this code has them the other way round.
 void cMercePunisherStateAtkHangTate::vf18(uCharaBase* chara, u32 arg, const void* param) {
     uMercePunisher* enemy = static_cast<uMercePunisher*>(chara);
     Unk00583a80* drawer = enemy->unk1384;

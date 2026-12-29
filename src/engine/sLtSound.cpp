@@ -14,6 +14,7 @@ void sLtSound::CategoryFilter::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mQ", &mQ));
 }
 
+// 00686cc0.
 void sLtSound::vf10(MtPropertyList* list) {
     cSystem::vf10(list);
     list->FUN_002234b8(MtProperty(this, "Listener0", MtProperty::TYPE_PAGE_BEGIN));
