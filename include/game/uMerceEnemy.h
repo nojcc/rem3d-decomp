@@ -17,6 +17,11 @@ struct UnkWallHit {
 class uMerceEnemy : public uEnemyBase {
     MT_CLASS(uMerceEnemy)
 
+    static const u32 ATTACK_NUM = 60; // the attack numbers that may have a part; the name is ours
+
+    uMerceEnemy();
+    virtual ~uMerceEnemy();
+
     virtual void vfC0();
     virtual void vfC4() {
     } // empty here; uMajini's vtable has a function
@@ -67,6 +72,9 @@ class uMerceEnemy : public uEnemyBase {
     void FUN_004fb998();
     void FUN_004f9c58();
     void FUN_004f9cec(u32 arg1, u32 arg2, bool flag);
+    void FUN_004ef214(f32 value);                       // sets mMaxVitality to the value without its fraction
+    void FUN_004f8f6c(const Unk00498bf0& hit, u32 arg); // probably keeps what kind of damage the hit does
+    void FUN_004faa68();
     void setUnk1194(u32 value) {
         u32 old = unk1194;
         unk1198 = old;

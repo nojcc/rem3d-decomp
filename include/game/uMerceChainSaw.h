@@ -7,12 +7,21 @@
 
 namespace mercs {
 
+// Probably the parts of its motions, by attack number.
+extern u32 DAT_0081456c[10];
+
 class uMerceChainSaw : public uMerceEnemy {
     MT_CLASS(uMerceChainSaw)
 
+    uMerceChainSaw();
+    virtual ~uMerceChainSaw();
+    virtual bool vfD0(const Unk00498bf0& hit);
+    virtual f32 vfD8(const Unk00498bf0& hit, f32 value);
     virtual u32 vf114();
     virtual u32 vf118();
     virtual u32 vf11C();
+    virtual void vf120() {
+    } // removed from every vtable in the image
 
     f32 unk1384; // probably how long it plays dead
     s16 unk1388;
@@ -37,6 +46,21 @@ class uMerceChainSaw : public uMerceEnemy {
     cNeckControl unk13E0;
     u32 unk14D8;
     cCharaEffect::Handle unk14DC;
+};
+
+class uMerceChainSawRed : public uMerceChainSaw {
+    MT_CLASS(uMerceChainSawRed)
+
+    uMerceChainSawRed() {
+    }
+};
+
+class uMerceBigChainSaw : public uMerceChainSaw {
+    MT_CLASS(uMerceBigChainSaw)
+
+    uMerceBigChainSaw() {
+        unk13A8 = 1.25f;
+    }
 };
 
 } // namespace mercs
