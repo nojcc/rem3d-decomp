@@ -1572,7 +1572,7 @@ address,name,unit
 004d8560,_ZN5mercs10aStageBase4vf38Ev,src/game/aStageBase
 004d874c,_ZN5mercs10aStageBase4vf3CEv,src/game/aStageBase
 004d8dc0,_ZN5mercs10aStageBaseD0Ev,src/game/aStageBase
-004d8e48,_ZN5mercs12aMercenariesD1Ev,src/game/aMercenaries
+004d8e48,_ZN5mercs12aMercenariesD2Ev,src/game/aMercenaries
 004d8e4c,_ZN5mercs10aStageBaseD1Ev,src/game/aStageBase
 004df9b8,_ZN5mercs20cMerceTitleDemoState4vf20EPNS_17cFlowStateManagerE,src/game/cMerceTitleState
 004dfb10,_ZN5mercs20cMerceTitleDemoState5MyDTID1Ev,src/game/cMerceTitleState

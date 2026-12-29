@@ -34,12 +34,8 @@ class aMercenaries : public aStageBase {
     virtual void vf34();
     virtual void vf38();
     virtual void vf3C();
-    virtual const char* vf4C() const {
-        return 0;
-    }
-    virtual s32 vf50() const { // probably the stage's number
-        return 0;
-    }
+    virtual const char* vf4C() const = 0;
+    virtual s32 vf50() const = 0; // probably the stage's number
 
     cResource* unk1A4;
     u8 unk1A8;
