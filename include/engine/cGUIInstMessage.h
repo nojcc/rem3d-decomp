@@ -4,6 +4,7 @@
 #include "engine/MtFloat2.h"
 #include "engine/MtRect.h"
 #include "engine/cGUIInstNull.h"
+#include "engine/sGUI.h"
 
 class rGUIFont;
 struct cGUITextState;
@@ -44,19 +45,6 @@ class Unk002f6840 {
     f32 unk14;
     char unk18[0x54];
 };
-
-// Holds the default fonts and takes back laid out texts. Probably the GUI's system.
-class Unk008be7b8 {
-  public:
-    void FUN_004717f8(cGUITextNode** text); // frees the steps
-    rGUIFont* FUN_00472344(u32 no);         // one of eight default fonts
-    static Unk008be7b8* getInstance();
-};
-
-extern Unk008be7b8* DAT_008be7b8;
-inline Unk008be7b8* Unk008be7b8::getInstance() {
-    return DAT_008be7b8;
-}
 
 // What the instance's unk4C points at.
 class Unk006f0334 {

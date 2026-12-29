@@ -20,7 +20,7 @@ cGUIInstMessage::cGUIInstMessage()
 // its table while its vf10 does not match.
 #ifdef NON_MATCHING
 cGUIInstMessage::~cGUIInstMessage() {
-    Unk008be7b8::getInstance()->FUN_004717f8(&mpText);
+    sGUI::getInstance()->FUN_004717f8(&mpText);
 }
 #endif
 
@@ -86,7 +86,7 @@ void cGUIInstMessage::vf28(f32 delta) {
 }
 
 void cGUIInstMessage::vf50(const char* text, u32 arg) {
-    Unk008be7b8::getInstance()->FUN_004717f8(&mpText);
+    sGUI::getInstance()->FUN_004717f8(&mpText);
     if (text) {
         Unk002f6840 layout(this);
         MtSize size = mFontSize;
@@ -154,7 +154,7 @@ void cGUIInstMessage::vf60(Draw* context, cGUITextState* state, const cGUITextNo
 
 rGUIFont* cGUIInstMessage::FUN_0024d254(u32 no) {
     if (!unk4C) {
-        return DAT_008be7b8->FUN_00472344(no);
+        return sGUI::mpInstance->FUN_00472344(no);
     }
     Unk006f0334::Font* font = unk4C->FUN_006f0334(no);
     return font ? font->mpFont : 0;
@@ -476,7 +476,7 @@ void cGUIInstText::FUN_001ee948() {
 }
 
 void cGUIInstText::vf50(const char* text, u32 arg) {
-    Unk008be7b8::getInstance()->FUN_004717f8(&mpText);
+    sGUI::getInstance()->FUN_004717f8(&mpText);
     if (text) {
         Unk002f6840 layout(this);
         MtSize size = mFontSize;

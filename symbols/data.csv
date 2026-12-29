@@ -959,7 +959,7 @@ vaddr,name,unit
 008be7a4,_ZN5sArea10mpInstanceE,
 008be7a8,DAT_008be7a8,
 008be7b4,_ZN7sEffect10mpInstanceE,
-008be7b8,DAT_008be7b8,
+008be7b8,_ZN4sGUI10mpInstanceE,
 008be7d0,_ZN14sLtGpuParticle10mpInstanceE,
 008be7d4,_ZN12sLtPrimitive10mpInstanceE,
 008be7d8,_ZN9sLtRender10mpInstanceE,
