@@ -1,4 +1,5 @@
 vaddr,name,mangled
+00100e7c,FUN_00100e7c,FUN_00100e7c
 00101b18,qsort,qsort
 00101e48,strncmp,strncmp
 00102110,__aeabi_memset,__aeabi_memset
@@ -1096,6 +1097,9 @@ vaddr,name,mangled
 0025800c,cAIConditionTree::cAIConditionTree,_ZN16cAIConditionTreeC1Ev
 002581e0,cAIConditionTree::~cAIConditionTree,_ZN16cAIConditionTreeD1Ev
 0025e010,cParticleManager::MyDTI::~MyDTI,_ZN16cParticleManager5MyDTID1Ev
+0025eb64,cRemoteProcedure::FUN_0025eb64,_ZN16cRemoteProcedure12FUN_0025eb64EjRK8MtString
+0025ee78,cRemoteProcedure::cRemoteProcedure,_ZN16cRemoteProcedureC1Ev
+0025f11c,cRemoteProcedure::operator new,_ZN16cRemoteProcedurenwEjj
 00266520,uMultiBlurFilter::FUN_00266520,_ZN16uMultiBlurFilter12FUN_00266520EPKN12uMultiFilter4PassEP9cResource
 00267658,Unk00267658::Unk00267658,_ZN11Unk00267658C1Ev
 002676a4,MtGeomLineSegment::vf10,_ZN17MtGeomLineSegment4vf10EP14MtPropertyList
@@ -1741,6 +1745,7 @@ vaddr,name,mangled
 00488c78,cArea::MyDTI::~MyDTI,_ZN5cArea5MyDTID1Ev
 00488c80,cArea::vf24,_ZN5cArea4vf24Ev
 00488c84,cArea::vf2C,_ZN5cArea4vf2CEv
+00488c9c,cArea::cArea,_ZN5cAreaC1Ev
 00488cf8,cArea::~cArea,_ZN5cAreaD0Ev
 00488d34,cArea::~cArea,_ZN5cAreaD1Ev
 00489920,cDraw::FUN_00489920,_ZN5cDraw12FUN_00489920Ev
@@ -1834,8 +1839,24 @@ vaddr,name,mangled
 004ab1a4,mercs::cArrangeListParam::cArrangeList::MyDTI::~MyDTI,_ZN5mercs17cArrangeListParam12cArrangeList5MyDTID1Ev
 004ab1a8,mercs::cArrangeListParam::cArrangeList::~cArrangeList,_ZN5mercs17cArrangeListParam12cArrangeListD0Ev
 004ab404,mercs::cArrangeListParam::FUN_004ab404,_ZN5mercs17cArrangeListParam12FUN_004ab404EPNS0_12cArrangeListEi
+004b2f70,mercs::Unk004b3048::FUN_004b2f70,_ZN5mercs11Unk004b304812FUN_004b2f70Ev
+004b3048,mercs::Unk004b3048::FUN_004b3048,_ZN5mercs11Unk004b304812FUN_004b3048Ev
 004ba594,mercs::Unk004ba594::FUN_004ba594,_ZN5mercs11Unk004ba59412FUN_004ba594Ev
 004ba620,mercs::cOptionMerceParameter::FUN_004ba620,_ZN5mercs21cOptionMerceParameter12FUN_004ba620Eb
+004d7328,mercs::aStageBase::vf28,_ZN5mercs10aStageBase4vf28Ev
+004d7490,mercs::aStageBase::FUN_004d7490,_ZN5mercs10aStageBase12FUN_004d7490Ev
+004d7f4c,mercs::aStageBase::FUN_004d7f4c,_ZN5mercs10aStageBase12FUN_004d7f4cEv
+004d8024,mercs::aStageBase::vf1C,_ZN5mercs10aStageBase4vf1CEv
+004d804c,mercs::aStageBase::vf18,_ZN5mercs10aStageBase4vf18Ev
+004d83c0,mercs::aStageBase::vf20,_ZN5mercs10aStageBase4vf20Ev
+004d8554,mercs::aStageBase::vf34,_ZN5mercs10aStageBase4vf34Ev
+004d8558,mercs::aStageBase::vf30,_ZN5mercs10aStageBase4vf30Ev
+004d8560,mercs::aStageBase::vf38,_ZN5mercs10aStageBase4vf38Ev
+004d8564,mercs::aStageBase::FUN_004d8564,_ZN5mercs10aStageBase12FUN_004d8564Ev
+004d874c,mercs::aStageBase::vf3C,_ZN5mercs10aStageBase4vf3CEv
+004d8750,mercs::aStageBase::FUN_004d8750,_ZN5mercs10aStageBase12FUN_004d8750Ev
+004d8dc0,mercs::aStageBase::~aStageBase,_ZN5mercs10aStageBaseD0Ev
+004d8e4c,mercs::aStageBase::~aStageBase,_ZN5mercs10aStageBaseD1Ev
 004df9b8,mercs::cMerceTitleDemoState::vf20,_ZN5mercs20cMerceTitleDemoState4vf20EPNS_17cFlowStateManagerE
 004dfb10,mercs::cMerceTitleDemoState::MyDTI::~MyDTI,_ZN5mercs20cMerceTitleDemoState5MyDTID1Ev
 004dfb5c,mercs::cMerceTitleDemoState::vf24,_ZN5mercs20cMerceTitleDemoState4vf24EPNS_17cFlowStateManagerE
@@ -1895,7 +1916,12 @@ vaddr,name,mangled
 004e2c60,mercs::cFlowStateBase::vf24,_ZN5mercs14cFlowStateBase4vf24EPNS_17cFlowStateManagerE
 004e2c64,mercs::cFlowStateBase::cFlowStateBase,_ZN5mercs14cFlowStateBaseC2Ev
 004e2ca8,mercs::cFlowStateBase::~cFlowStateBase,_ZN5mercs14cFlowStateBaseD2Ev
+004e3878,mercs::cFlowManageArea::vf10,_ZN5mercs15cFlowManageArea4vf10EP14MtPropertyList
+004e3944,mercs::cFlowManageArea::vf20,_ZN5mercs15cFlowManageArea4vf20Ev
 004e3980,mercs::cFlowManageArea::MyDTI::~MyDTI,_ZN5mercs15cFlowManageArea5MyDTID1Ev
+004e3984,mercs::cFlowManageArea::cFlowManageArea,_ZN5mercs15cFlowManageAreaC1Ev
+004e39a8,mercs::cFlowManageArea::~cFlowManageArea,_ZN5mercs15cFlowManageAreaD0Ev
+004e39e8,mercs::cFlowManageArea::~cFlowManageArea,_ZN5mercs15cFlowManageAreaD1Ev
 004e3a48,mercs::cFlowStateManager::FUN_004e3a48,_ZN5mercs17cFlowStateManager12FUN_004e3a48EPKPK5MtDTIj
 004e3bf0,mercs::cFlowStateManager::vf10,_ZN5mercs17cFlowStateManager4vf10EP14MtPropertyList
 004e4034,mercs::cFlowStateManager::FUN_004e4034,_ZN5mercs17cFlowStateManager12FUN_004e4034Ev
@@ -1906,8 +1932,10 @@ vaddr,name,mangled
 004e4064,mercs::cFlowStateManager::FUN_004e4064,_ZN5mercs17cFlowStateManager12FUN_004e4064Ej
 004e4068,mercs::cFlowStateManager::FUN_004e4068,_ZN5mercs17cFlowStateManager12FUN_004e4068Ev
 004e4084,mercs::cFlowStateManager::FUN_004e4084,_ZN5mercs17cFlowStateManager12FUN_004e4084EPNS_14cFlowStateBaseE
+004e4088,mercs::cFlowManageArea::vf1C,_ZN5mercs15cFlowManageArea4vf1CEv
 004e4090,mercs::cFlowStateManager::vf18,_ZN5mercs17cFlowStateManager4vf18Ev
 004e4138,mercs::cFlowStateManager::vf1C,_ZN5mercs17cFlowStateManager4vf1CEv
+004e4184,mercs::cFlowManageArea::vf24,_ZN5mercs15cFlowManageArea4vf24Ev
 004e419c,mercs::cFlowStateManager::vf20,_ZN5mercs17cFlowStateManager4vf20Ev
 004e41e8,mercs::cMerceTitleSystemCheckState::vf20,_ZN5mercs27cMerceTitleSystemCheckState4vf20EPNS_17cFlowStateManagerE
 004e4200,mercs::cFlowStateManager::FUN_004e4200,_ZN5mercs17cFlowStateManager12FUN_004e4200Ev
@@ -2906,6 +2934,7 @@ vaddr,name,mangled
 005b972c,mercs::rCameraBase::rCameraBase,_ZN5mercs11rCameraBaseC2Ev
 005b9764,mercs::rCameraBase::~rCameraBase,_ZN5mercs11rCameraBaseD0Ev
 005b9790,mercs::rCameraBase::~rCameraBase,_ZN5mercs11rCameraBaseD2Ev
+005b9a1c,mercs::sGameCamera::FUN_005b9a1c,_ZN5mercs11sGameCamera12FUN_005b9a1cEv
 005bb19c,mercs::rScopeCamera::vf44,_ZN5mercs12rScopeCamera4vf44EP14MtPropertyList
 005bb2d0,mercs::rScopeCamera::vf2C,_ZN5mercs12rScopeCamera4vf2CER8MtStream
 005bb4d4,mercs::rScopeCamera::MyDTI::~MyDTI,_ZN5mercs12rScopeCamera5MyDTID1Ev
@@ -3022,6 +3051,7 @@ vaddr,name,mangled
 005e2914,mercs::sDuoManager::FUN_005e2914,_ZN5mercs11sDuoManager12FUN_005e2914Ev
 005e2948,mercs::sDuoManager::FUN_005e2948,_ZN5mercs11sDuoManager12FUN_005e2948Ev
 005e2e24,mercs::sNetworkManage::FUN_005e2e24,_ZN5mercs14sNetworkManage12FUN_005e2e24Ev
+005e37fc,mercs::sNetworkManage::FUN_005e37fc,_ZN5mercs14sNetworkManage12FUN_005e37fcEv
 005e3a20,mercs::cSessionListener::vf18,_ZN5mercs16cSessionListener4vf18Ev
 005e3a54,mercs::cSessionListener::vf4C,_ZN5mercs16cSessionListener4vf4CEv
 005e3a74,mercs::cSessionListener::vf48,_ZN5mercs16cSessionListener4vf48Ev
@@ -4685,6 +4715,8 @@ vaddr,name,mangled
 006f4f88,mercs::cArrangeListParam::FUN_006f4f88,_ZNK5mercs17cArrangeListParam12FUN_006f4f88Ei
 006f4f94,mercs::cArrangeListParam::FUN_006f4f94,_ZNK5mercs17cArrangeListParam12FUN_006f4f94Ev
 006f5020,mercs::cArrangeListParam::getDTI,_ZNK5mercs17cArrangeListParam6getDTIEv
+006f98c0,mercs::aStageBase::vf40,_ZNK5mercs10aStageBase4vf40Ev
+006f98d0,mercs::aStageBase::getDTI,_ZNK5mercs10aStageBase6getDTIEv
 006fa640,mercs::cMerceTitleDemoState::MyDTI::newInstance,_ZNK5mercs20cMerceTitleDemoState5MyDTI11newInstanceEv
 006fa688,mercs::cMerceTitleDemoState::getDTI,_ZNK5mercs20cMerceTitleDemoState6getDTIEv
 006fa694,mercs::cMerceTitleInitState::MyDTI::newInstance,_ZNK5mercs20cMerceTitleInitState5MyDTI11newInstanceEv
@@ -4709,8 +4741,10 @@ vaddr,name,mangled
 006faa10,mercs::cMerceTitleGoreWarningState::getDTI,_ZNK5mercs27cMerceTitleGoreWarningState6getDTIEv
 006faa1c,mercs::cMerceTitleSystemCheckState::MyDTI::newInstance,_ZNK5mercs27cMerceTitleSystemCheckState5MyDTI11newInstanceEv
 006faa64,mercs::cMerceTitleSystemCheckState::getDTI,_ZNK5mercs27cMerceTitleSystemCheckState6getDTIEv
+006fac40,mercs::cFlowManageArea::getDTI,_ZNK5mercs15cFlowManageArea6getDTIEv
 006fac98,mercs::cFlowStateManager::MyDTI::newInstance,_ZNK5mercs17cFlowStateManager5MyDTI11newInstanceEv
 006fad14,mercs::cFlowStateManager::getDTI,_ZNK5mercs17cFlowStateManager6getDTIEv
+006fadd4,mercs::aS000::vf40,_ZNK5mercs5aS0004vf40Ev
 006fc168,mercs::Unk004e9718::FUN_006fc168,_ZNK5mercs11Unk004e971812FUN_006fc168Ei
 006fc1ac,mercs::uFade::MyDTI::newInstance,_ZNK5mercs5uFade5MyDTI11newInstanceEv
 006fc234,mercs::uFade::getDTI,_ZNK5mercs5uFade6getDTIEv

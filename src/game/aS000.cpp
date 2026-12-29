@@ -2,7 +2,7 @@
 
 namespace mercs {
 
-s32 aS000::FUN_006fadd4() {
+const char* aS000::vf40() const {
     return DAT_008ab860;
 }
 

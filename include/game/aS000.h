@@ -3,14 +3,14 @@
 
 #include "game/aStageBase.h"
 
-extern s32 DAT_008ab860;
+extern const char* DAT_008ab860; // the path of its archive
 
 namespace mercs {
 
 class aS000 : public aStageBase {
     MT_CLASS(aS000)
 
-    s32 FUN_006fadd4(); // slot 16 of the vtable
+    virtual const char* vf40() const;
 };
 
 } // namespace mercs
