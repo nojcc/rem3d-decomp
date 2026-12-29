@@ -9,19 +9,14 @@ namespace mercs {
 class cSkillManager;
 class uCameraManage;
 
-// Probably what is asked whether a sequence has been reached; its class is unknown.
-class Unk0070d894 {
-  public:
-    bool FUN_0070d894(u32 no) const;
-    bool FUN_0070d968() const;
-};
-
 class uPlayer : public uCharaBase {
     MT_CLASS(uPlayer)
 
     uCameraManage* FUN_005861c4(); // the camera it is seen through
     void FUN_00588f94(u32 arg);
     bool FUN_0058322c();
+    bool FUN_0070d894(u32 no) const; // probably whether it may begin an action, of two kinds
+    bool FUN_0070d968() const;
 
     char unkD34[0x14];
     u8 unkD48;

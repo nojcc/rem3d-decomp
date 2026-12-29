@@ -94,7 +94,7 @@ static inline void notifyHit(uLadder* ladder, s32 no) {
 // The image keeps the address of unkD68 in a register through the loop of notifyHit.
 void StandState::vf2C(uCharaBase* chara) {
     uLadder* ladder = static_cast<uLadder*>(chara);
-    Unk0070d894* sequence = FUN_005a5bf4();
+    uPlayer* player = FUN_005a5bf4();
     FUN_0059c898(ladder);
     FUN_0059c674(ladder);
     ladder->unkDBC = 5;
@@ -105,7 +105,7 @@ void StandState::vf2C(uCharaBase* chara) {
     if (ladder->unkDB8) {
         return;
     }
-    if (ladder->unkD68->FUN_005eb714(1) && sequence->FUN_0070d894(0)) {
+    if (ladder->unkD68->FUN_005eb714(1) && player->FUN_0070d894(0)) {
         if (unk50) {
             ladder->unkD6C->unk8C->FUN_0049ad10(85, true);
             ladder->unkD6C->setUnk0C(265);
@@ -116,7 +116,7 @@ void StandState::vf2C(uCharaBase* chara) {
         return;
     }
     FUN_005a6fcc(ladder, false);
-    if (ladder->unkD68->FUN_005eb714(2) && sequence->FUN_0070d894(0)) {
+    if (ladder->unkD68->FUN_005eb714(2) && player->FUN_0070d894(0)) {
         if (!unk50) {
             ladder->unkD6C->setUnk0C(263);
             ladder->unkD6C->unk8C->FUN_0049ad10(75, true);
@@ -215,9 +215,9 @@ void DownState::vf20(uCharaBase* chara) {
 
 void DownState::vf24(uCharaBase* chara) {
     uLadder* ladder = static_cast<uLadder*>(chara);
-    Unk0070d894* sequence = FUN_005a5bf4();
+    uPlayer* player = FUN_005a5bf4();
     if (ladder->unkD70 == 2) {
-        if (ladder->unkDBC == 0 && sequence->FUN_0070d894(0)) {
+        if (ladder->unkDBC == 0 && player->FUN_0070d894(0)) {
             u32 no = sNetworkManage::getInstance()->FUN_005e2e24();
             LadderMove_NetParam param(no);
             ladder->mStateManager->FUN_00518514(1, 0, &param);
@@ -239,10 +239,10 @@ void DownState::vf28(uCharaBase* chara) {
 // The image keeps the address of unkD68 in a register through the loop of notifyHit.
 void DownState::vf2C(uCharaBase* chara) {
     uLadder* ladder = static_cast<uLadder*>(chara);
-    Unk0070d894* sequence = FUN_005a5bf4();
+    uPlayer* player = FUN_005a5bf4();
     bool hit = ladder->unkD68->FUN_005eb714(0);
     ladder->unkDBC = 5;
-    if (hit && sequence->FUN_0070d894(0)) {
+    if (hit && player->FUN_0070d894(0)) {
         FUN_005a6fcc(ladder, true);
         ladder->unkDBC = 0;
     } else {

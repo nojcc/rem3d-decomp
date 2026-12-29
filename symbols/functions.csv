@@ -5807,7 +5807,7 @@ vaddr,name,mangled
 0070c160,mercs::FlyOut::MyDTI::newInstance,_ZNK5mercs6FlyOut5MyDTI11newInstanceEv
 0070c1b0,mercs::FlyOut::getDTI,_ZNK5mercs6FlyOut6getDTIEv
 0070c1bc,mercs::ClimbOver::MyDTI::newInstance,_ZNK5mercs9ClimbOver5MyDTI11newInstanceEv
-0070d894,mercs::Unk0070d894::FUN_0070d894,_ZNK5mercs11Unk0070d89412FUN_0070d894Ej
+0070d894,mercs::uPlayer::FUN_0070d894,_ZNK5mercs7uPlayer12FUN_0070d894Ej
 0070dd3c,mercs::uCharaBase::FUN_0070dd3c,_ZNK5mercs10uCharaBase12FUN_0070dd3cEv
 0070e3dc,mercs::cItemPack::MyDTI::newInstance,_ZNK5mercs9cItemPack5MyDTI11newInstanceEv
 0070e450,mercs::cItemPack::getDTI,_ZNK5mercs9cItemPack6getDTIEv
