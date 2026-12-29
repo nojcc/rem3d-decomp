@@ -15,7 +15,7 @@ cGUIObject::cGUIObject()
 }
 
 cGUIObject::~cGUIObject() {
-    void* tracks = mpUnk64;
+    Unk64* tracks = mpUnk64;
     if (tracks) {
         DTI.getAllocator()->memFree(tracks);
         mpUnk64 = 0;
