@@ -9,6 +9,7 @@
 namespace mercs {
 
 class cEventCollision;
+class uCameraManage;
 
 // Probably what is asked whether a sequence has been reached; its class is unknown.
 class Unk0070d894 {
@@ -20,6 +21,7 @@ class Unk0070d894 {
 class uPlayer : public uCharaBase {
     MT_CLASS(uPlayer)
 
+    uCameraManage* FUN_005861c4(); // the camera it is seen through
     void FUN_00588f94(u32 arg);
     bool FUN_0058322c();
     bool FUN_0059f15c(s32 id); // probably whether the ID is not one of a certain kind

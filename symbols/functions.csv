@@ -2620,7 +2620,7 @@ vaddr,name,mangled
 0056e230,mercs::ClimbOver::vf2C,_ZN5mercs9ClimbOver4vf2CEPNS_10uCharaBaseE
 00572fec,mercs::sPlayer::FUN_00572fec,_ZN5mercs7sPlayer12FUN_00572fecEP8MtObject
 0058322c,mercs::uPlayer::FUN_0058322c,_ZN5mercs7uPlayer12FUN_0058322cEv
-005861c4,mercs::Unk005861c4::FUN_005861c4,_ZN5mercs11Unk005861c412FUN_005861c4Ev
+005861c4,mercs::uPlayer::FUN_005861c4,_ZN5mercs7uPlayer12FUN_005861c4Ev
 0058789c,mercs::uCharaBase::FUN_0058789c,_ZN5mercs10uCharaBase12FUN_0058789cEv
 00588f94,mercs::uPlayer::FUN_00588f94,_ZN5mercs7uPlayer12FUN_00588f94Ej
 00598a58,mercs::OM_NetParam::OM_NetParam,_ZN5mercs11OM_NetParamC1Ev

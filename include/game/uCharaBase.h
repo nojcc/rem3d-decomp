@@ -79,6 +79,14 @@ class uCharaBase : public uGameModel {
     u32 FUN_006fc83c() const;
     bool FUN_006fc884() const; // probably whether its time stands still
 
+    // The names are ours.
+    bool isFlag(u32 bit) const {
+        return (unkCB0 & bit) != 0;
+    }
+    bool isUnkCB0() const {
+        return isFlag(1);
+    }
+
     char unkC9C[0x14];
     u32 unkCB0; // probably flags
     char unkCB4[8];

@@ -20,7 +20,7 @@ void OpeningState::vf30(uCharaBase* chara) {
     for (sPlayer::Iterator it = sPlayer::getInstance()->unk18.begin(); it != sPlayer::getInstance()->unk18.end();
          it.mpNode = it.mpNode->mpNext) {
         if ((it.mpNode->mpObject->getDTI()->mID & 0xf00f0000) == 0x80010000) {
-            uPlayer* player = static_cast<uPlayer*>(static_cast<MtObject*>(it.mpNode->mpObject));
+            uPlayer* player = it.mpNode->mpObject;
             player->unk04_10 |= 2; // Draw
             player->unkDDC->FUN_004fed24(1);
         }

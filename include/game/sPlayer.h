@@ -6,32 +6,17 @@
 
 namespace mercs {
 
-class uCameraManage;
-
-// The element of sPlayer's list: probably a player. Its name, after its method, and the accessors' names are ours.
-struct Unk005861c4 : public MtObject {
-    uCameraManage* FUN_005861c4(); // the camera it is seen through
-
-    bool isFlag(u32 bit) const {
-        return (unkCB0 & bit) != 0;
-    }
-    bool isUnkCB0() const {
-        return isFlag(1);
-    }
-
-    char unk04[0xcac];
-    u32 unkCB0;
-};
+class uPlayer;
 
 class sPlayer : public MtSingleton<sPlayer> {
     MT_CLASS(sPlayer)
 
-    // The names of the list's types are ours.
+    // The names of the list's types are ours. A player's node lies in it at 0xd34.
     struct Node {
         char unk00[8];
         Node* mpNext;
         char unk0C[4];
-        Unk005861c4* mpObject;
+        uPlayer* mpObject;
     };
 
     struct Iterator {

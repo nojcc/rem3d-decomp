@@ -4,7 +4,7 @@
 #include "game/FrameTime.h"
 #include "game/getPosition.h"
 #include "game/Unk004fca88.h"
-#include "game/sPlayer.h"
+#include "game/uPlayer.h"
 #include "game/uCameraManage.h"
 #include "game/uMerceChainSaw.h"
 
@@ -690,7 +690,7 @@ void cMerceChainSawStateAtkCutDown::vf2C(uCharaBase* chara) {
                 enemy->FUN_004fa7a0(0, other->FUN_0070dd3c() ? 3 : 1, 0);
                 if (enemy->unk1194 & 0x200000) {
                     // the player's camera, by the method they share
-                    uCameraManage* camera = reinterpret_cast<Unk005861c4*>(other)->FUN_005861c4();
+                    uCameraManage* camera = static_cast<uPlayer*>(other)->FUN_005861c4();
                     if (++camera->unk190 >= 4) {
                         camera->unk190 = 3;
                     }

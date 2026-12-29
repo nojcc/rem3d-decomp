@@ -1,5 +1,6 @@
 #include "game/uCameraManage.h"
 #include "game/sPlayer.h"
+#include "game/uPlayer.h"
 #include "nex/Unk0039b810.h"
 
 namespace mercs {
@@ -10,7 +11,7 @@ uCameraManage::MyDTI uCameraManage::DTI("uCameraManage", dtiOf<uCamera>(), sizeo
 void uCameraManage::vf20() {
     sPlayer::List& list = sPlayer::getInstance()->unk18;
     for (sPlayer::Iterator it = list.begin(); it != list.end(); it.mpNode = it.mpNode->mpNext) {
-        Unk005861c4* player = it.mpNode->mpObject;
+        uPlayer* player = it.mpNode->mpObject;
         if (player->isUnkCB0()) {
             uCameraManage* camera = player->FUN_005861c4();
             if (camera != this && !camera->isMove()) {
