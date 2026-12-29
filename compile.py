@@ -21,6 +21,7 @@ sys.path.insert(0, str(HERE / "tools"))
 
 import compiler  # noqa: E402
 import link  # noqa: E402
+import unplaced  # noqa: E402
 from layout import Layout  # noqa: E402
 from project import BuildError, Project  # noqa: E402
 
@@ -50,7 +51,8 @@ def build(args):
     original = None if args.objects else project.original()
     all_units = compiler.units(project)
     project.build.mkdir(parents=True, exist_ok=True)
-    (project.build / "report.json").unlink(missing_ok=True)  # only a build that passed leaves one
+    for name in ("report.json", "unplaced.json"):  # only a build that passed leaves them
+        (project.build / name).unlink(missing_ok=True)
     compiled, total = compiler.compile_all(project, all_units, args.jobs)
     print("compiled %d of %d objects, the rest current" % (compiled, total))
     layout = Layout(project, symbols.Names(project.root), project.functions(), all_units, original)
@@ -81,6 +83,7 @@ def build(args):
     if project.config.get("elsewhere"):
         print("elsewhere: %d copies accepted with two ldr for an ldrd" % layout.far_copies)
     report(layout)
+    unplaced.write(layout, original)
     print("build/us/code.bin: OK")
 
 

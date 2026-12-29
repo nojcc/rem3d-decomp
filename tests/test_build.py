@@ -3,6 +3,7 @@
 No game data is used. Needs wibo (run in the build image) and the compiler in tools_cache/.
 """
 
+import collections
 import hashlib
 import json
 import shutil
@@ -10,6 +11,7 @@ import struct
 from pathlib import Path
 from types import SimpleNamespace
 
+import absent_functions
 import armlink
 import compiler
 import elsewhere
@@ -902,3 +904,127 @@ def test_generated_helper(game, compile_module):
     game.edit("symbols/functions.csv", "<Func1>@src/game/rights", "<Func2>@src/game/rights")
     with pytest.raises(BuildError, match="<Func2>@src/game/rights: src/game/rights has no such function"):
         game.run(compile_module)
+
+
+def absent(game, compile_module):
+    """The findings of absent_functions.py for a build of the made-up game, as (symbol, kind) with their number."""
+    game.run(compile_module)
+    return collections.Counter((f.symbol, f.kind) for f in absent_functions.find(game.root))
+
+
+def new_findings(game, compile_module, before):
+    return dict(absent(game, compile_module) - before)
+
+
+def base_table(game, slots):
+    """Put a vtable into the original: two zero words, then these slots, then a word that ends it."""
+    data = bytearray(game.original)
+    table = DATA["_ZTV4Base"] - 0x100000
+    struct.pack_into("<%dI" % (len(slots) + 3), data, table, 0, 0, *slots, 1)
+    game.set_original(bytes(data))
+
+
+@needs_compiler
+def test_body_of_a_pure_virtual(game, compile_module):
+    pure = 0x102600
+    game.describe({"__cxa_pure_virtual": pure})
+    game.make_original(compile_module)
+    game.original = (game.root / "orig" / "us" / "code.bin").read_bytes()
+    base_table(game, [game.functions["_ZN4BaseD1Ev"], game.functions["_ZN4BaseD0Ev"], 0, pure, pure])
+    old = "    virtual int get();\n"
+    bodies = "    virtual const char* name() const {\n        return 0;\n    }\n"
+    bodies += "    virtual int number() const {\n        return 0;\n    }\n"
+    game.edit("include/types.h", old, old + bodies)
+    found = absent(game, compile_module)
+    assert found["Base::name", "pure-slot"] == found["Base::number", "pure-slot"] == 1
+    game.edit(
+        "include/types.h", bodies, "    virtual const char* name() const = 0;\n    virtual int number() const = 0;\n"
+    )
+    assert not any(kind == "pure-slot" for _, kind in absent(game, compile_module))
+
+
+@needs_compiler
+def test_invented_function(game, compile_module):
+    before = absent(game, compile_module)
+    game.edit("src/game/second.cpp", "int again() {", "int invented() {\n    return 3;\n}\nint again() {")
+    with pytest.raises(BuildError, match="_Z8inventedv has no address and nothing calls it"):
+        game.run(compile_module)
+    game.edit("src/game/second.cpp", "int invented() {", "#ifdef NON_MATCHING\nint invented() {")
+    game.edit("src/game/second.cpp", "int again() {", "#endif\nint again() {")
+    assert new_findings(game, compile_module, before) == {("invented", "nonmatching-address"): 1}
+    address = "// %08x.\n#ifdef NON_MATCHING\n" % game.functions["_Z5againv"]
+    game.edit("src/game/second.cpp", "#ifdef NON_MATCHING\n", address)
+    assert new_findings(game, compile_module, before) == {}
+
+
+@needs_compiler
+@pytest.mark.parametrize("namespace", ["", "mercs", "app", "nothing"])
+def test_invented_function_of_no_class(game, compile_module, namespace):
+    """A free function, in a namespace or in none, is named with its file and line."""
+    body = "int invented() {\n    return 3;\n}\n"
+    if namespace:
+        body = "namespace %s {\n%s} // namespace %s\n" % (namespace, body, namespace)
+    game.edit("src/game/second.cpp", "int again() {", "#ifdef NON_MATCHING\n%s#endif\nint again() {" % body)
+    game.run(compile_module)
+    name = namespace + "::invented" if namespace else "invented"
+    (finding,) = [f for f in absent_functions.find(game.root) if f.symbol == name]
+    source = (game.root / "src" / "game" / "second.cpp").read_text().splitlines()
+    assert (finding.file, source[finding.line - 1]) == ("src/game/second.cpp", "int invented() {")
+    assert absent_functions.main(["--root", str(game.root)]) == 1
+
+
+@pytest.mark.parametrize(
+    "printed, name, parts",
+    [
+        ("invented(int)", "invented", ("", "invented")),
+        ("(anonymous namespace)::f(int)", "(anonymous namespace)::f", ("(anonymous namespace)", "f")),
+        ("A::operator<(A const&)", "A::operator<", ("A", "operator<")),
+        ("A::operator()(int)", "A::operator()", ("A", "operator()")),
+        ("B<a::C>::operator->() const", "B<a::C>::operator->", ("B<a::C>", "operator->")),
+        ("void n::f<int>(int)", "n::f<int>", ("n", "f<int>")),
+        ("A::operator unsigned int()", "A::operator unsigned int", ("A", "operator unsigned int")),
+    ],
+)
+def test_names_from_the_demangler(printed, name, parts):
+    assert absent_functions._without_parameters(printed) == name
+    assert absent_functions.split(name) == parts
+
+
+@needs_compiler
+def test_invented_inline_copy(game, compile_module):
+    before = absent(game, compile_module)
+    inline = "struct Extra {\n    __declspec(noinline) int invented() {\n        return gShared;\n    }\n};\n"
+    game.edit("include/types.h", "extern int gUnrelated;\n", "extern int gUnrelated;\n" + inline)
+    game.edit("src/game/first.cpp", "    return a * 1234;", "    return a * 1234 + Extra().invented();")
+    assert new_findings(game, compile_module, before) == {("Extra::invented", "no-slot"): 1}
+    assert absent_functions.main(["--root", str(game.root)]) == 1
+
+
+@needs_compiler
+def test_invented_virtual_in_an_unfound_table(game, compile_module):
+    """One more virtual at the end of a class whose table is not found in the original."""
+    loose = "struct Loose {\n    virtual ~Loose();\n    virtual void first() {}\n};\n"
+    game.edit("include/types.h", "extern int gUnrelated;\n", "extern int gUnrelated;\n" + loose)
+    game.edit("src/game/second.cpp", "Empty::~Empty() {}", "Empty::~Empty() {}\nLoose::~Loose() {}")
+    before = absent(game, compile_module)
+    assert before["Loose", "unchecked-slot-body"] == 1
+    game.edit("include/types.h", "void first() {}\n", "void first() {}\n    virtual void extra() {}\n")
+    assert new_findings(game, compile_module, before) == {("Loose", "unchecked-slot-body"): 1}
+    assert absent_functions.main(["--root", str(game.root)]) == 1
+
+
+@needs_compiler
+def test_invented_virtual_in_a_removed_slot(game, compile_module):
+    """The old form of a class: its table has the slot, as zero, and a body fills it."""
+    data = bytearray(game.original)
+    table = DATA["_ZTV4Base"]
+    following = table + 8 + 4 * 4  # the next table's two zero words; data holds its first slot's address
+    slots = [game.functions[name] for name in ("_ZN4BaseD1Ev", "_ZN4BaseD0Ev", "_ZN4Base3getEv")] + [0]
+    struct.pack_into("<6I", data, table - 0x100000, 0, 0, *slots)
+    struct.pack_into("<3I", data, following - 0x100000, 0, 0, game.functions["_ZN4BaseD1Ev"])
+    struct.pack_into("<I", data, 0x106800 - 0x100000, following + 8)
+    game.set_original(bytes(data))
+    game.edit("include/types.h", "    virtual int get();\n", "    virtual int get();\n    virtual void extra();\n")
+    before = absent(game, compile_module)
+    game.edit("include/types.h", "virtual void extra();", "virtual void extra() {}")
+    assert new_findings(game, compile_module, before) == {("Base", "removed-slot"): 1}

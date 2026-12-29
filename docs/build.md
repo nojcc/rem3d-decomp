@@ -61,6 +61,15 @@ its first slot is named as that class's `MyDTI` destructor, and such a name is n
 
 Code under `#ifdef NON_MATCHING` is compiled with its file but never placed or counted.
 
+## Functions the original does not have
+
+A function without an address is compared with nothing, so it could be one that the original does not have. The build
+lists each such case that nothing else accounts for (`build/us/unplaced.json`), and
+`tools/checks/absent_functions.py`, part of `tools/check.py`, fails on every one that `config/us/exceptions.json` does
+not list under `absent-functions`: a body where the original has `__cxa_pure_virtual` or zero, an override where the
+original has the same function as other classes, a vtable that cannot be found, a copy of an inline function that only
+`NON_MATCHING` code keeps, and so on. The script describes the kinds and what it cannot see.
+
 ## Functions linked from another file
 
 The original linker kept one copy of an inline function. If that copy came from a file that is not built from source

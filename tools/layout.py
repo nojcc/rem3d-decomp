@@ -316,6 +316,7 @@ class Layout:
         self.assignments = {}  # undefined name -> address
         self.string_references = []  # (section, offset, the string with its terminator)
         self.vtables_checked = self.vtables_unchecked = self.destructors_checked = 0
+        self.tables = []  # what _check_vtables saw, for unplaced.py
         self._resolve()
         self._check_copies()
         self._choose_units()
@@ -428,7 +429,7 @@ class Layout:
             if not section.name.startswith(VTABLE):
                 continue
             obj = section.obj
-            slots, plain = {}, True  # offset in the section -> (name, address or None)
+            slots, plain = {}, True  # offset in the section -> (name, its section or None, address or None)
             for offset, typ, k in obj.relocations.get(section.index, []):
                 if typ == R_ARM_NONE:
                     continue
@@ -437,7 +438,7 @@ class Layout:
                 address = target.address if target is not None else None
                 if address is None:
                     address = self.names.lookup(y["name"], obj.unit.name)
-                slots[offset] = y["name"], address
+                slots[offset] = y["name"], target, address
             # A table with a part for another base has a word there that is no function: its length is not compared.
             data = obj.elf.data(section.index)
             for offset in range(0, section.size, 4):
@@ -445,9 +446,10 @@ class Layout:
             start = section.address
             if start is None:
                 own = own_functions(section.label)
-                found = {(o - 8) // 4: a for o, (name, a) in slots.items() if name in own and a is not None}
+                found = {(o - 8) // 4: a for o, (name, _, a) in slots.items() if name in own and a is not None}
                 start = vtables.find(found) if found else None
             count = vtables.slot_count(start) if start is not None else None
+            self.tables.append(dict(section=section, start=start, counted=count is not None and plain, slots=slots))
             if count is None or not plain:
                 self.vtables_unchecked += 1
             else:
@@ -455,7 +457,7 @@ class Layout:
                 check_length(obj.unit.name, section.label, section.size // 4 - 2, count)
             if start is None:
                 continue
-            for offset, (name, address) in slots.items():
+            for offset, (name, _, address) in slots.items():
                 if address is None:
                     continue
                 (slot,) = struct.unpack_from("<I", original, start - self.project.base + offset)
