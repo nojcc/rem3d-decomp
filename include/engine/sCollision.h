@@ -11,6 +11,8 @@
 #include "engine/MtSingleton.h"
 #include "engine/MtVector.h"
 #include "engine/Unk00267658.h"
+#include "engine/cResource.h"
+#include "engine/cScrCommonFilter.h"
 #include "engine/cDynamicBVHCollision.h"
 #include "engine/cSystem.h"
 
@@ -29,6 +31,11 @@ class sCollision : public cSystem {
     // An array of the things the system tests.
     class cColArray : public MtCollisionUtil::MtArrayCustom {
         MT_CLASS(cColArray)
+
+        cColArray() {
+            mAutoDelete = true;
+        }
+        virtual ~cColArray();
     };
 
     // The registered static and moving meshes, with a tree of boxes over them for each thread.
@@ -87,15 +94,93 @@ class sCollision : public cSystem {
     class cSbcSkinMesh : public MtObject {
         MT_CLASS(cSbcSkinMesh)
 
+        cSbcSkinMesh() : unk58(false) {
+            unk04 = true;
+            unk6C = false;
+        }
+        virtual ~cSbcSkinMesh();
+        virtual void vf10(MtPropertyList* list);
+
         void FUN_0014f534();
 
-        char unk04[0x6c];
+        bool unk04;
+        cDynamicBVHCollision unk08;
+        MtArray unk58;
+        bool unk6C;
     };
 
     class cSbcHeightField : public MtObject {
         MT_CLASS(cSbcHeightField)
 
-        char unk04[0x14];
+        // Layout from the factory and the destructor.
+        class cHeightField : public MtObject {
+            MT_CLASS(cHeightField)
+
+            cHeightField() {
+                unk04 = true;
+                unk18 = 0;
+            }
+            virtual ~cHeightField();
+            virtual void vf10(MtPropertyList* list);
+
+            bool unk04;
+            nCollision::cScrCommonFilter unk08;
+            cResource* unk18; // released when this is deleted
+        };
+
+        cSbcHeightField() {
+        }
+        virtual ~cSbcHeightField();
+        virtual void vf10(MtPropertyList* list);
+
+        MtArray unk04; // owns its elements
+    };
+
+    // What is reserved for the next update: probably sbcs to register, move and reset. Layout from the factory and
+    // the destructor for the first, only the sizes for the other four.
+    class cSbcRegistReserveInfo : public MtObject {
+        MT_CLASS(cSbcRegistReserveInfo)
+
+        cSbcRegistReserveInfo() : unk04(0), unk08(0), unk0C(0xffffffff), unk10(false) {
+        }
+        virtual ~cSbcRegistReserveInfo();
+
+        cResource* unk04; // released when this is deleted
+        u32 unk08;
+        u32 unk0C;
+        bool unk10;
+    };
+
+    class cSbcMoveReserveInfo : public MtObject {
+        MT_CLASS(cSbcMoveReserveInfo)
+
+        virtual ~cSbcMoveReserveInfo();
+
+        char unk04[0x4c];
+    };
+
+    class cSbcMoveReserveInfoAll : public MtObject {
+        MT_CLASS(cSbcMoveReserveInfoAll)
+
+        virtual ~cSbcMoveReserveInfoAll();
+
+        char unk04[0x4c];
+    };
+
+    class cSbcMoveResetReserveInfo : public MtObject {
+        MT_CLASS(cSbcMoveResetReserveInfo)
+
+        virtual ~cSbcMoveResetReserveInfo();
+
+        char unk04[0x8];
+    };
+
+    class cSbcMoveResetReserveInfoAll : public MtObject {
+        MT_CLASS(cSbcMoveResetReserveInfoAll)
+
+        virtual ~cSbcMoveResetReserveInfoAll();
+
+        char unk04[0x4];
     };
 
     // Probably collides the nodes of one user with the others. Layout from the factory.

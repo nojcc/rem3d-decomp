@@ -7,6 +7,9 @@
 class cDynamicBVHCollision : public MtObject {
     MT_CLASS(cDynamicBVHCollision)
 
+    cDynamicBVHCollision();
+    virtual ~cDynamicBVHCollision();
+
     char unk04[0x4c];
 };
 

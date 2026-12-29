@@ -4,6 +4,11 @@
 
 #include <math.h>
 
+MT_NEW_INSTANCE(sCollision::cColArray)
+
+sCollision::cColArray::~cColArray() {
+}
+
 u32 sCollision::FUN_0014cdc8() {
     return mSbcArray.mLength;
 }
