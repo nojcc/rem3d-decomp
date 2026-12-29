@@ -1,6 +1,7 @@
 #include "game/uMercePopokarimuThink.h"
 #include "engine/sMain.h"
 #include "game/FrameTime.h"
+#include "game/classId.h"
 #include "game/getPosition.h"
 #include "game/cMercePopokarimuState.h"
 #include "game/cCharaStateManager.h"
@@ -555,7 +556,7 @@ uMercePopokarimuThink::uMercePopokarimuThink(uCharaBase* chara) : unk94(false) {
     if (chara) {
         unk38 = chara;
         unk34 = chara->unkCC0;
-        if (chara->FUN_006fc83c() == 0x80030300) {
+        if (chara->FUN_006fc83c() == ID_MERCE_POPOKARIMU) {
             unk68 = static_cast<uMercePopokarimu*>(chara);
         }
     }

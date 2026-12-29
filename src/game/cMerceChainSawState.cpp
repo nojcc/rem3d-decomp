@@ -2,6 +2,7 @@
 #include "engine/MtMath.h"
 #include "game/FrameTime.h"
 #include "game/Unk004e6120.h"
+#include "game/classId.h"
 #include "game/getPosition.h"
 #include "game/Unk004fca88.h"
 #include "game/sNetworkManage.h"
@@ -808,7 +809,7 @@ void cMerceChainSawStateJump::vf30(uCharaBase* chara) {
     chara->mStageAdj->setUnk04(true);
     chara->mStageAdj->unk70 = true;
     chara->mSkipModel->unk04 = true;
-    if (chara->FUN_006fc83c() == 0x80030270) {
+    if (chara->FUN_006fc83c() == ID_MERCE_BIG_CHAIN_SAW) {
         chara->mNullTransScale = DAT_008edac0;
     }
 }
@@ -830,7 +831,7 @@ void cMerceChainSawStateJump::vf18(uCharaBase* chara, u32 arg, const void* param
     enemy->mStageAdj->setUnk130(true);
     unk64 = enemy->mPos.y;
     enemy->mSkipModel->reset();
-    if (enemy->FUN_006fc83c() == 0x80030270) {
+    if (enemy->FUN_006fc83c() == ID_MERCE_BIG_CHAIN_SAW) {
         setEach(enemy->mNullTransScale, 0.8307693f);
     }
 }
@@ -915,7 +916,7 @@ void cMerceChainSawStateOver1m::vf18(uCharaBase* chara, u32 arg, const void* par
     enemy->mMotion[0].mAttr |= 0x1009;
     enemy->mSkipModel->reset();
     f32 scale = 0.9259259f;
-    if (enemy->FUN_006fc83c() == 0x80030270) {
+    if (enemy->FUN_006fc83c() == ID_MERCE_BIG_CHAIN_SAW) {
         scale = 0.7692308f;
     }
     setEach(enemy->mNullTransScale, scale);

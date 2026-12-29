@@ -9,6 +9,10 @@ namespace mercs {
 // enumerators' names are ours, made from the class names. ID_NONE is no registration's: it stands for no item.
 enum ClassId {
     ID_NONE = 0x80000000,
+    ID_MERCE_CHAIN_SAW = 0x80030210,
+    ID_MERCE_CHAIN_SAW_RED = 0x80030220,
+    ID_MERCE_BIG_CHAIN_SAW = 0x80030270,
+    ID_MERCE_POPOKARIMU = 0x80030300,
     ID_IT_GREEN_PLANT = 0x80040100,
     ID_IT_GREEN_HERB = 0x80040101,
     ID_IT_BULLET_HDG = 0x80040200,

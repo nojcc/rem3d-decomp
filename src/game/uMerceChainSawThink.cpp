@@ -4,6 +4,7 @@
 #include "game/Unk004e6120.h"
 #include "game/Unk004fca88.h"
 #include "game/cMerceChainSawStateNet.h"
+#include "game/classId.h"
 #include "game/getPosition.h"
 #include "game/uMerceChainSaw.h"
 #include "game/uPlayer.h"
@@ -295,7 +296,7 @@ bool uMerceChainSawThink::FUN_0051ef3c(u32 arg) {
 // the constants and of the difference of the positions and the way the zero vector is stored differ too.
 void uMerceChainSawThink::FUN_0051f17c() {
     unk48 += toSeconds(unk68->mDeltaTime);
-    if (unk68->mpTarget && (unk68->mpTarget->getDTI()->mID & 0xf00f0000) == 0x80010000) {
+    if (unk68->mpTarget && isPlayerId(unk68->mpTarget->getDTI()->mID)) {
         if (uPlayer* target = static_cast<uPlayer*>(unk68->mpTarget)) {
             if (target->unkD48 != 2) {
                 unkA4 = 0.0f;
@@ -487,8 +488,8 @@ uMerceChainSawThink::uMerceChainSawThink(uCharaBase* chara)
     if (chara) {
         unk38 = chara;
         unk34 = chara->unkCC0;
-        if (chara->FUN_006fc83c() == 0x80030210 || chara->FUN_006fc83c() == 0x80030220 ||
-            chara->FUN_006fc83c() == 0x80030270) {
+        if (chara->FUN_006fc83c() == ID_MERCE_CHAIN_SAW || chara->FUN_006fc83c() == ID_MERCE_CHAIN_SAW_RED ||
+            chara->FUN_006fc83c() == ID_MERCE_BIG_CHAIN_SAW) {
             unk68 = static_cast<uMerceChainSaw*>(chara);
         }
     }
