@@ -185,7 +185,7 @@ Texture::~Texture() {
                 unk18 = 0;
             } else if (unk18) {
                 if (mAllocTarget == 1 || mAllocTarget == 4 || mAllocTarget == 7 || mAllocTarget == 8) {
-                    FUN_005fb1b0(reinterpret_cast<u32>(unk18), unk2028);
+                    FUN_005fb1b0(unk18, unk2028);
                 }
             }
         case 5:
@@ -207,7 +207,7 @@ Texture::~Texture() {
                 Unk008be748::getInstance()->FUN_005f8a54(1, 1, unk18);
                 break;
             default:
-                FUN_005fb1b0(reinterpret_cast<u32>(unk18), unk2028);
+                FUN_005fb1b0(unk18, unk2028);
                 break;
         }
         unk18 = 0;

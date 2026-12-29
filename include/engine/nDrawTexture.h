@@ -25,8 +25,8 @@ class Unk008be748 {
 void FUN_00798a58(s32 count, u32* names);
 void FUN_007987e4(s32 count, u32* names);
 void FUN_00798cc0(s32 count, u32* names);
-void FUN_00797650(u32 target, u32 name); // probably binds a name of the graphics library
-void FUN_005fb1b0(u32 name, u32 arg1);
+void FUN_00797650(u32 target, u32 name);                          // probably binds a name of the graphics library
+void FUN_005fb1b0(void* memory, u32 kind);                        // frees an image's memory
 void FUN_00799890(s32 count, u32* names);                         // probably makes names
 void FUN_00797508(u32 target, u32 name);                          // probably binds one
 void FUN_0079d418(u32 target, u32 format, u32 width, u32 height); // probably gives it memory
