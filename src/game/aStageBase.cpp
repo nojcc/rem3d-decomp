@@ -105,6 +105,9 @@ static inline void unkEnd(uScheduler*& unit) {
     }
 }
 
+#ifdef NON_MATCHING
+// Two words differ, at +0x90 and +0x94: the original loads sUnit's pointer and then unk84[i] for the call of
+// FUN_0060abd4; here the argument is loaded first, the same two instructions in the other order.
 void aStageBase::FUN_004d7f4c() {
     for (u32 i = 0; i < 8; i++) {
         if (unk64[i]) {
@@ -113,14 +116,14 @@ void aStageBase::FUN_004d7f4c() {
             if (unk84[i]) {
                 unk84[i]->unk04_10 |= 8;
                 unk84[i]->FUN_0018b2bc(unk64[i]);
-                sUnit* units = sUnit::mpInstance;
-                units->FUN_0060abd4(2, unk84[i], 0);
+                sUnit::mpInstance->FUN_0060abd4(2, unk84[i], 0);
                 unk84[i]->vf20();
                 unk84[i]->unk04_10 &= ~1;
             }
         }
     }
 }
+#endif
 
 #ifdef NON_MATCHING
 // The original loads and clears each pointer at its offset from the entry's address; here each pointer's own address is
