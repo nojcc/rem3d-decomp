@@ -22,6 +22,8 @@ class sLtSound : public cSystem {
     class CategoryFilter : public MtObject {
         MT_CLASS(CategoryFilter)
 
+        CategoryFilter() : mEnable(false), mType(0), mFreq(2000), mGain(0.0f), mQ(0.7f) {
+        }
         virtual ~CategoryFilter();
         virtual void vf10(MtPropertyList* list);
 
@@ -137,54 +139,66 @@ class sLtSound : public cSystem {
     static f32 toDecibels(f32 gain) {
         return gain <= 0.001f ? -60.0f : log10f(gain) * 20.0f;
     }
+    // The master volumes' own two: they reach from -96 dB up to +6 dB, the most a master volume is kept at.
+    static f32 toMasterGain(f32 db) {
+        return db <= -96.0f ? 0.0f : powf(10.0f, db * 0.05f);
+    }
+    static f32 toMasterDecibels(f32 gain) {
+        return gain == 0.0f ? -96.0f : log10f(gain) * 20.0f;
+    }
 
     // The property functions.
-    MtMatrix FUN_0068a610() const;
+    MtMatrix FUN_0068a610();
     void FUN_006894b4(const MtMatrix& value);
-    MtMatrix FUN_0068a620() const;
+    MtMatrix FUN_0068a620();
     void FUN_0068a6f4(const MtMatrix& value);
-    MtMatrix FUN_0068a630() const;
+    MtMatrix FUN_0068a630();
     void FUN_0068a6fc(const MtMatrix& value);
-    MtMatrix FUN_0068a640() const;
+    MtMatrix FUN_0068a640();
     void FUN_0068a704(const MtMatrix& value);
-    f32 FUN_0068ccec() const;
+    f32 FUN_0068ccec();
     void FUN_0068cdf4(f32 value);
-    f32 FUN_0068c6f4() const;
+    f32 FUN_0068c6f4();
     void FUN_0068c748(f32 value);
-    f32 FUN_0068c7c8() const;
+    f32 FUN_0068c7c8();
     void FUN_0068ca90(f32 value);
-    f32 FUN_0068c818() const;
+    f32 FUN_0068c818();
     void FUN_0068cb50(f32 value);
-    f32 FUN_0068cd30() const;
+    f32 FUN_0068cd30();
     void FUN_0068ce74(f32 value);
-    f32 FUN_0068cef4() const;
+    f32 FUN_0068cef4();
     void FUN_0068cf8c(f32 value);
-    f32 FUN_0068cca8() const;
+    f32 FUN_0068cca8();
     void FUN_0068cd74(f32 value);
-    bool FUN_00687de4() const;
+    s8 FUN_00687de4();
     void FUN_0068803c(bool value);
-    MtObject* FUN_0071d5fc() const;
-    void FUN_00688108(MtObject* value);
-    MtObject* FUN_0071d71c() const;
-    void FUN_0068c664(MtObject* value);
-    MtObject* FUN_006891f0() const;
-    void FUN_0068923c(MtObject* value);
-    MtObject* FUN_0068c80c() const;
-    void FUN_0068cb10(MtObject* value);
-    bool FUN_00687df0() const;
+    cResource* FUN_0071d5fc() const;
+    void FUN_00688108(cResource* value);
+    cResource* FUN_0071d71c() const;
+    void FUN_0068c664(cResource* value);
+    cResource* FUN_006891f0();
+    void FUN_0068923c(cResource* value);
+    cResource* FUN_0068c80c();
+    void FUN_0068cb10(cResource* value);
+    void FUN_006891fc(cResource* value); // the same as FUN_0068cb10
+    bool FUN_00687df0();
     void FUN_006880a4(bool value);
-    bool FUN_0068bc00() const;
+    bool FUN_0068bc00();
     void FUN_0068bc90(bool value);
     void FUN_00691ac8();
     void FUN_0068651c();
-    bool FUN_00683544() const;
+    bool FUN_00683544();
     void FUN_00683554(bool value);
-    bool FUN_0068354c() const;
+    bool FUN_0068354c();
     void FUN_0068364c(bool value);
     u32 FUN_0071d5f0() const;
     void FUN_00688048(u32 value);
 
     void FUN_0068f400(u32 no, bool enable);
+    // The listening matrix of a listener, and setting it.
+    MtMatrix FUN_0071d684(u32 no) const;
+    void FUN_006894bc(const MtMatrix& value, u32 no); // not written
+    void FUN_0068c738(const MtMatrix& value);         // sets that of the listener mListenerNo
     // Probably removes a task that runs on the object.
     void FUN_0068d00c(MtObject* object, void (MtObject::*task)()); // not written
     void FUN_006893a4(f32 value, bool arg);                        // not written
@@ -208,8 +222,7 @@ class sLtSound : public cSystem {
     void FUN_00691824(cResource* se, u32 id, MtObject* owner, uModel* model, s32 joint, u32 unk0,
                       u32 unk1); // not written
     // At a position.
-    void FUN_006918d8(cResource* se, u32 id, MtObject* owner, const MtVector3* pos, u32 unk0,
-                      u32 unk1); // not written
+    void FUN_006918d8(cResource* se, u32 id, MtObject* owner, const MtVector3* pos, u32 unk0, u32 unk1); // not written
 
     char unk14[0x7bc4];
     Request mRequest[REQUEST_COUNT];

@@ -1099,6 +1099,7 @@ vaddr,name,unit
 0089baf0,_ZTVN8nNetwork6MemberE,
 0089bcb8,_ZTVN8nNetwork8Protocol5MyDTIE,
 0089c398,_ZTVN8sLtSound14CategoryFilter5MyDTIE,
+0089c3ac,_ZTVN8sLtSound14CategoryFilterE,
 0089c3ec,_ZTVN8sLtSound5MyDTIE,
 0089c420,_ZTVN8sLtSound6Reverb5MyDTIE,
 0089c434,_ZTVN8sLtSound6ReverbE,

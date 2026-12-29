@@ -55,4 +55,13 @@ template <class T> inline void releaseResource(T*& resource) {
     }
 }
 
+// Releases what a pointer holds and makes it hold another resource, adding a reference. The name is ours.
+template <class T, class U> inline void setResource(T*& resource, U* value) {
+    releaseResource(resource);
+    resource = value;
+    if (resource) {
+        resource->FUN_00697924();
+    }
+}
+
 #endif

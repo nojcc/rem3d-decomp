@@ -1,4 +1,5 @@
 #include "engine/sLtSound.h"
+#include "engine/uModel.h"
 
 sLtSound::CategoryFilter::~CategoryFilter() {
 }
@@ -83,6 +84,19 @@ void sLtSound::vf10(MtPropertyList* list) {
 }
 #endif
 
+static const f32 MASTER_MAX_GAIN = 1.9953f; // +6 dB
+
+// Keeps a master volume, given in decibels, as a gain within its limits. The name is ours.
+template <f32 sLtSound::* volume> static inline void setMasterVolume(sLtSound* sound, f32 value) {
+    sound->*volume = sLtSound::toMasterGain(value);
+    if (sound->*volume < 0.0f) {
+        sound->*volume = 0.0f;
+    } else {
+        sound->*volume = sound->*volume > MASTER_MAX_GAIN ? MASTER_MAX_GAIN : sound->*volume;
+    }
+}
+
+MT_NEW_INSTANCE(sLtSound::CategoryFilter)
 MT_NEW_INSTANCE(sLtSound::Reverb)
 
 sLtSound::CategoryFilter::MyDTI sLtSound::CategoryFilter::DTI("sLtSound::CategoryFilter", dtiOf<MtObject>(),
@@ -245,4 +259,210 @@ u32 sLtSound::Reverb::getInitialDelay() const {
 
 s8 sLtSound::Reverb::isEnable() const {
     return mEnable;
+}
+
+bool sLtSound::FUN_00683544() {
+    return false;
+}
+
+bool sLtSound::FUN_0068354c() {
+    return false;
+}
+
+bool sLtSound::FUN_00687df0() {
+    return false;
+}
+
+bool sLtSound::FUN_0068bc00() {
+    return false;
+}
+
+void sLtSound::FUN_00683554(bool value) {
+}
+
+void sLtSound::FUN_0068364c(bool value) {
+}
+
+void sLtSound::FUN_006880a4(bool value) {
+}
+
+void sLtSound::FUN_0068bc90(bool value) {
+}
+
+s8 sLtSound::FUN_00687de4() {
+    return mCorrectVolume;
+}
+
+void sLtSound::FUN_0068803c(bool value) {
+    mCorrectVolume = value;
+}
+
+u32 sLtSound::FUN_0071d5f0() const {
+    return mFlangingTimer;
+}
+
+void sLtSound::FUN_00688048(u32 value) {
+    mFlangingTimer = value;
+}
+
+cResource* sLtSound::FUN_0071d5fc() const {
+    return mpCurveSet;
+}
+
+cResource* sLtSound::FUN_0071d71c() const {
+    return mpDirectionalSet;
+}
+
+cResource* sLtSound::FUN_006891f0() {
+    return mpReverb;
+}
+
+cResource* sLtSound::FUN_0068c80c() {
+    return mpCategoryFilter;
+}
+
+// These two are written out: through setResource the member's address is formed once, and here it is not.
+void sLtSound::FUN_00688108(cResource* value) {
+    if (mpCurveSet) {
+        mpCurveSet->FUN_00697960();
+        mpCurveSet = 0;
+    }
+    mpCurveSet = value;
+    if (mpCurveSet) {
+        mpCurveSet->FUN_00697924();
+    }
+}
+
+void sLtSound::FUN_0068c664(cResource* value) {
+    if (mpDirectionalSet) {
+        mpDirectionalSet->FUN_00697960();
+        mpDirectionalSet = 0;
+    }
+    mpDirectionalSet = value;
+    if (mpDirectionalSet) {
+        mpDirectionalSet->FUN_00697924();
+    }
+}
+
+void sLtSound::FUN_0068923c(cResource* value) {
+    setResource(mpReverb, value);
+}
+
+void sLtSound::FUN_0068cb10(cResource* value) {
+    setResource(mpCategoryFilter, value);
+}
+
+void sLtSound::FUN_006891fc(cResource* value) {
+    setResource(mpCategoryFilter, value);
+}
+
+f32 sLtSound::FUN_0068ccec() {
+    return toMasterDecibels(mTotalMasterVol);
+}
+
+void sLtSound::FUN_0068cdf4(f32 value) {
+    setMasterVolume<&sLtSound::mTotalMasterVol>(this, value);
+}
+
+f32 sLtSound::FUN_0068c6f4() {
+    return toMasterDecibels(mSeMasterVol);
+}
+
+void sLtSound::FUN_0068c748(f32 value) {
+    setMasterVolume<&sLtSound::mSeMasterVol>(this, value);
+}
+
+f32 sLtSound::FUN_0068c7c8() {
+    return toMasterDecibels(mBgmMasterVol);
+}
+
+void sLtSound::FUN_0068ca90(f32 value) {
+    setMasterVolume<&sLtSound::mBgmMasterVol>(this, value);
+}
+
+f32 sLtSound::FUN_0068c818() {
+    return toMasterDecibels(mEnvMasterVol);
+}
+
+void sLtSound::FUN_0068cb50(f32 value) {
+    setMasterVolume<&sLtSound::mEnvMasterVol>(this, value);
+}
+
+f32 sLtSound::FUN_0068cd30() {
+    return toMasterDecibels(mVoiceMasterVol);
+}
+
+void sLtSound::FUN_0068ce74(f32 value) {
+    setMasterVolume<&sLtSound::mVoiceMasterVol>(this, value);
+}
+
+f32 sLtSound::FUN_0068cef4() {
+    return toMasterDecibels(mSystemMasterVol);
+}
+
+void sLtSound::FUN_0068cf8c(f32 value) {
+    setMasterVolume<&sLtSound::mSystemMasterVol>(this, value);
+}
+
+f32 sLtSound::FUN_0068cca8() {
+    return toMasterDecibels(mEventMasterVol);
+}
+
+void sLtSound::FUN_0068cd74(f32 value) {
+    setMasterVolume<&sLtSound::mEventMasterVol>(this, value);
+}
+
+MtMatrix sLtSound::FUN_0071d684(u32 no) const {
+    return mListener[no].mMatrix;
+}
+
+#ifdef NON_MATCHING
+// The original calls FUN_0071d684 and returns; here it is a tail call.
+MtMatrix sLtSound::FUN_0068a610() {
+    return FUN_0071d684(0);
+}
+#endif
+
+#ifdef NON_MATCHING
+// The original runs on into FUN_006894bc, which follows it; here it branches there.
+void sLtSound::FUN_006894b4(const MtMatrix& value) {
+    FUN_006894bc(value, 0);
+}
+#endif
+
+#ifdef NON_MATCHING
+// The original calls FUN_0071d684 and returns; here it is a tail call.
+MtMatrix sLtSound::FUN_0068a620() {
+    return FUN_0071d684(1);
+}
+#endif
+
+void sLtSound::FUN_0068a6f4(const MtMatrix& value) {
+    FUN_006894bc(value, 1);
+}
+
+#ifdef NON_MATCHING
+// The original calls FUN_0071d684 and returns; here it is a tail call.
+MtMatrix sLtSound::FUN_0068a630() {
+    return FUN_0071d684(2);
+}
+#endif
+
+void sLtSound::FUN_0068a6fc(const MtMatrix& value) {
+    FUN_006894bc(value, 2);
+}
+
+#ifdef NON_MATCHING
+// The original calls FUN_0071d684 and returns; here it is a tail call.
+MtMatrix sLtSound::FUN_0068a640() {
+    return FUN_0071d684(3);
+}
+#endif
+
+void sLtSound::FUN_0068a704(const MtMatrix& value) {
+    FUN_006894bc(value, 3);
+}
+
+void sLtSound::FUN_0068c738(const MtMatrix& value) {
+    FUN_006894bc(value, mListenerNo);
 }
