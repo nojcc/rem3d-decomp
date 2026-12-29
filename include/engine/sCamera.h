@@ -2,6 +2,7 @@
 #define ENGINE_S_CAMERA_H
 
 #include "engine/MtColor.h"
+#include "engine/MtMath.h"
 #include "engine/MtVector.h"
 #include "engine/cSystem.h"
 
@@ -14,9 +15,24 @@ class sCamera : public cSystem {
     class Viewport : public MtObject {
         MT_CLASS(Viewport)
 
+        // Probably sets the depth of field, keeping each value at or above its least. It has no address: the name is
+        // ours.
+        void setDepth(f32 range, f32 level) {
+            unk188 = MtMax(1.0f, range);
+            unk18C = MtMax(0.00001f, level);
+        }
+
         uCamera* mpCamera;
-        char unk08[0x190];
+        char unk08[0x180];
+        f32 unk188;
+        f32 unk18C;
+        char unk190[8];
     };
+
+    // It has no address: the name is ours.
+    Viewport& getViewport(u32 no) {
+        return mViewport[no];
+    }
 
     char unk14[0x14];
     Viewport mViewport[8];
@@ -29,5 +45,6 @@ class sCamera : public cSystem {
 };
 
 extern sCamera* DAT_008be7a8;
+extern u32 DAT_008aba40; // probably the number of the viewport drawn now, in its low byte
 
 #endif
