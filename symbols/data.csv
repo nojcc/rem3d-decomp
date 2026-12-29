@@ -1,6 +1,7 @@
 vaddr,name,unit
 00100000,__dso_handle,
 0072f220,__sti___7_nAI_cpp,src/engine/nAI
+0072f414,__sti___7_rAI_cpp,src/engine/rAI
 007301a0,__sti___8_uGUI_cpp,src/engine/uGUI
 00733ef4,__sti___9_cArea_cpp,src/engine/cArea
 00734114,__sti___9_cPrim_cpp,src/engine/cPrim
@@ -203,6 +204,7 @@ vaddr,name,unit
 008401c8,.constdata,src/engine/nDrawTexture
 00840268,DAT_00840268,
 00840484,.constdata,src/engine/nNetworkProtocol
+008407d8,.constdata,src/engine/rAI
 00840918,.constdata,src/engine/rAIPathBase
 00840b10,.constdata,src/engine/rCnsIK
 00840bb0,.constdata,src/engine/rCnsMatrix
@@ -354,6 +356,7 @@ vaddr,name,unit
 0085d968,_ZTV23cAIUserProcessReference,
 0085dac8,_ZTV26cGUIFontFilterTextureBlend,
 0085db90,_ZTV30cGUIFontFilterGradationOverlay,
+0085dc10,_ZTV3rAI,
 0085dd9c,_ZTV4sPad,
 0085ddcc,_ZTV4uFog,
 0085de18,_ZTV4uGUI,
@@ -601,6 +604,11 @@ vaddr,name,unit
 008789e8,_ZTVN3nAI19TaskPerformanceInfoE,
 00878a08,_ZTVN3nAI8EnumProp5MyDTIE,
 00878a1c,_ZTVN3nAI8EnumPropE,
+00878a3c,_ZTVN3rAI19TaskPerformanceInfo3LOD5MyDTIE,
+00878a50,_ZTVN3rAI19TaskPerformanceInfo3LODE,
+00878a70,_ZTVN3rAI19TaskPerformanceInfo5MyDTIE,
+00878a84,_ZTVN3rAI19TaskPerformanceInfoE,
+00878aa4,_ZTVN3rAI5MyDTIE,
 00878ca0,_ZTVN4nHID11CameraParamE,
 00878d08,_ZTVN4nHID17StereoCameraParamE,
 00878dd8,_ZTVN4nYuv11EncodeParamE,
@@ -1481,6 +1489,9 @@ vaddr,name,unit
 009176a8,_ZN8nNetwork17ProtocolBroadcast3DTIE,
 009176cc,_ZN8nNetwork17ProtocolBroadcast5Queue3DTIE,
 00917738,_ZN8nNetwork9QueueBase3DTIE,
+009179e4,_ZN3rAI3DTIE,
+00917a08,_ZN3rAI19TaskPerformanceInfo3DTIE,
+00917a2c,_ZN3rAI19TaskPerformanceInfo3LOD3DTIE,
 00917c24,_ZN11rAIPathBase13HierarchyArea3DTIE,
 00917cb4,_ZN16rAIWayPointGraph4Link3DTIE,
 00917cfc,_ZN6rCnsIK3DTIE,
