@@ -8,6 +8,8 @@
 class MtFile : public MtObject {
     MT_CLASS(MtFile)
 
+    // With a path it also opens the file. In the mode, bit 0 asks to read and bit 1 to write.
+    MtFile(const char* path = 0, u32 mode = 0);
     virtual ~MtFile();
     virtual void vf18();
     virtual void vf1C();                   // closes it

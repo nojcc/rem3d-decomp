@@ -19,15 +19,6 @@ class Unk0091bd2c {
 
 extern MtAllocator* DAT_008be728;
 
-// Probably the player's thread or one of its queues: built in place at 4 of the player and ended with it.
-class Unk00611944 {
-  public:
-    Unk00611944(u32 unk0, u32 unk1);
-    ~Unk00611944();
-
-    char unk00[0x134];
-};
-
 // A kernel handle that is closed with its owner. The type and its member's name are ours.
 struct OwnedHandle {
     OwnedHandle() : value(0) {
@@ -186,7 +177,7 @@ class uMovie : public cUnit {
         }
 
         // The names of the members are not known.
-        Unk00611944 unk04;
+        MtFile unk04;
         MtStream* unk138; // the movie's file
         u8* unk13C;       // the packet's buffer
         u32 unk140;
