@@ -40,7 +40,7 @@ void cDraw::FUN_0048df98(u32 hash, u32 value) {
     mState.unk90 = mState.unk98->unk4C;
     mState.unk94 = mState.unk98->unk50;
     mState.unk88 = (mState.unk98->unk0 & 0x80000000) ? mState.unkE0 : DAT_00840084;
-    mState.unk84 = (mState.unk98->unk0 & 0x40000000) ? mState.unkE4 : static_cast<const void*>(&DAT_00840058);
+    mState.unk84 = (mState.unk98->unk0 & 0x40000000) ? mState.unkE4 : &DAT_00840058;
     mState.mDirty |= 1;
 }
 

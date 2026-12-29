@@ -8,6 +8,8 @@
 #include "engine/rEffect2D.h"
 #include "engine/uCoord.h"
 
+class cPrim;
+
 // The parameters of a particle that FUN_006ae6a8 reads; which field depends on the particle's type.
 struct Unk006ae6a8 {
     struct Info {
@@ -56,7 +58,7 @@ class uEffect2D : public uCoord {
         void FUN_003055d0();
         void FUN_00311304();
         // Probably draws; the arguments are the context, its primitives, the alpha, zero and a temporary buffer.
-        void FUN_00310d78(cDraw* context, void* primitives, s32 alpha, u32 arg, void* buffer);
+        void FUN_00310d78(cDraw* context, cPrim* primitives, s32 alpha, u32 arg, void* buffer);
 
         char unk00[0x8c];
         u32 unk8C_0 : 31;

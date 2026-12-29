@@ -1177,7 +1177,7 @@ vaddr,name,mangled
 0030399c,cGUIInstAnimVariable::~cGUIInstAnimVariable,_ZN20cGUIInstAnimVariableD0Ev
 00303a50,uEffect2D::Generator::FUN_00303a50,_ZN9uEffect2D9Generator12FUN_00303a50Ev
 003055d0,uEffect2D::Generator::FUN_003055d0,_ZN9uEffect2D9Generator12FUN_003055d0Ev
-00310d78,uEffect2D::Generator::FUN_00310d78,_ZN9uEffect2D9Generator12FUN_00310d78EP5cDrawPvijS3_
+00310d78,uEffect2D::Generator::FUN_00310d78,_ZN9uEffect2D9Generator12FUN_00310d78EP5cDrawP5cPrimijPv
 00311304,uEffect2D::Generator::FUN_00311304,_ZN9uEffect2D9Generator12FUN_00311304Ev
 00312f6c,MtGeomLineSweptSphere::~MtGeomLineSweptSphere,_ZN21MtGeomLineSweptSphereD0Ev
 00312fcc,cGUIFontFilterShading::vf10,_ZN21cGUIFontFilterShading4vf10EP14MtPropertyList
@@ -1730,7 +1730,7 @@ vaddr,name,mangled
 00492364,sLtPrimitive::vf54,_ZN12sLtPrimitive4vf54Ev
 0049236c,cPrim::FUN_0049236c,_ZN5cPrim12FUN_0049236cEv
 004923d4,cPrim::FUN_004923d4,_ZN5cPrim12FUN_004923d4EP5cDraw
-004925e0,cPrim::FUN_004925e0,_ZN5cPrim12FUN_004925e0EPv
+004925e0,cPrim::FUN_004925e0,_ZN5cPrim12FUN_004925e0EPN12cPrimTagList9SortEntryE
 00492828,cPrim::cPrim,_ZN5cPrimC1Ev
 00492968,cPrim::~cPrim,_ZN5cPrimD0Ev
 004929e4,cPrim::operator new,_ZN5cPrimnwEjj

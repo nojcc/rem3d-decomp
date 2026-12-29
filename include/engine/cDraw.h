@@ -7,6 +7,8 @@
 #include "engine/nDrawResource.h"
 #include "engine/sLtShader.h"
 
+struct Unk006ab59c; // what the fogs hand over
+
 namespace nDraw {
 class SamplerState;
 }
@@ -31,13 +33,6 @@ class cDraw : public MtObject {
         u32 unk50;
     };
 
-    // A command of the view: what it is sorted by, and its block.
-    struct Command {
-        u32 unk0_0 : 27;
-        u32 unk0_27 : 5; // probably the layer
-        void* unk4;
-    };
-
     // The head of a command's block.
     struct Block {
         u32 unk0_0 : 24;
@@ -50,6 +45,13 @@ class cDraw : public MtObject {
 
     // What FUN_0048d374 looks a blend state up in; probably.
     struct Unk1FC;
+
+    // A command of the view: what it is sorted by, and its block.
+    struct Command {
+        u32 unk0_0 : 27;
+        u32 unk0_27 : 5; // probably the layer
+        Block* unk4;
+    };
 
     // The numbers of the states whose values are read or written here.
     enum {
@@ -76,7 +78,7 @@ class cDraw : public MtObject {
         u32 unk5C;
         char unk60[0x20];
         u32 mDirty; // bit 0: something a command needs has changed
-        const void* unk84;
+        const Unk006ab59c* unk84;
         const void* unk88;
         u32 unk8C;
         u32 unk90;
@@ -96,7 +98,7 @@ class cDraw : public MtObject {
         u32 unkD8; // the hash of the state that is set
         const Unk1FC* unkDC;
         const void* unkE0;
-        const void* unkE4;
+        const Unk006ab59c* unkE4;
         char unkE8[0x20];
         // The value of each state, which the low 12 bits of a state's name index. What a value is depends on the state.
         u32 unk108[STATE_NUM];
@@ -149,7 +151,7 @@ class cDraw : public MtObject {
         }
     }
     // Takes what the fogs hand over; probably.
-    void setUnkE4(const void* p) {
+    void setUnkE4(const Unk006ab59c* p) {
         mState.unkE4 = p;
         if (mState.unk84 != p) {
             mState.unk84 = p;

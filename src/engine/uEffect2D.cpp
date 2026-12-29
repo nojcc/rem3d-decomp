@@ -618,7 +618,7 @@ void uEffect2D::vf2C(cDraw* context) {
     if (!alpha) {
         return;
     }
-    void* primitives = sLtPrimitive::getInstance()->FUN_001f7714(context, unkF2, this);
+    cPrim* primitives = sLtPrimitive::getInstance()->FUN_001f7714(context, unkF2, this);
     void* buffer = 0;
     if (unk108) {
         buffer = sEffect::getInstance()->FUN_0065e38c(context->unk48, unk108);

@@ -83,11 +83,11 @@ class cPrim : public cPrimObj {
         unk60 = reinterpret_cast<u32>(owner) >> 8;
     }
 
-    cPrimTagList::Result FUN_004922d4(); // probably: pop
-    cPrimTagList::Result FUN_00492314(); // probably: push
-    void FUN_0049236c();                 // probably: reset
-    void FUN_004923d4(cDraw* context);   // probably: begin
-    void FUN_004925e0(void* work);       // probably: sort
+    cPrimTagList::Result FUN_004922d4();              // probably: pop
+    cPrimTagList::Result FUN_00492314();              // probably: push
+    void FUN_0049236c();                              // probably: reset
+    void FUN_004923d4(cDraw* context);                // probably: begin
+    void FUN_004925e0(cPrimTagList::SortEntry* work); // probably: sort
 
     cPrimTagList* mpTagList;
     cPrimBuffer* mpBuffer;
