@@ -529,7 +529,7 @@ address,name,unit
 001ee10c,_ZN12cGUIInstNull12FUN_001ee10cEf,src/engine/cGUIInstance
 001ee14c,_ZN12cGUIInstNull12FUN_001ee14cEf,src/engine/cGUIInstance
 001ee260,_ZN12cGUIInstNullD0Ev,src/engine/cGUIInstance
-001ee2bc,_ZN12cGUIInstRoot4vf38ERK8MtMatrixPKi,src/engine/cGUIInstance
+001ee2bc,_ZN12cGUIInstRoot4vf38ERK8MtMatrixRK6MtRect,src/engine/cGUIInstance
 001ee884,_ZN12cGUIInstRoot4vf30EP4Draw,src/engine/cGUIInstance
 001ee888,_ZN12cGUIInstRoot4vf28Ef,src/engine/cGUIInstance
 001ee8b4,_ZN12cGUIInstRootD0Ev,src/engine/cGUIInstance
@@ -778,7 +778,7 @@ address,name,unit
 002679e8,_ZN17MtGeomLineSegment4vf18ER11Unk002223f4,src/engine/MtGeomLineSegment
 00267c48,_ZN17MtGeomLineSegmentD0Ev,src/engine/MtGeomLineSegment
 00267f98,_ZN17cAIFSMNodeProcessD0Ev,src/engine/rAIFSM
-002686cc,_ZN17cGUIInstAnimation4vf38ERK8MtMatrixPKi,src/engine/cGUIInstance
+002686cc,_ZN17cGUIInstAnimation4vf38ERK8MtMatrixRK6MtRect,src/engine/cGUIInstance
 00268770,_ZN17cGUIInstAnimation12FUN_00268770Efb,src/engine/cGUIInstance
 002687fc,_ZN17cGUIInstAnimation12FUN_002687fcEj,src/engine/cGUIInstance
 00268814,_ZN17cGUIInstAnimation12FUN_00268814Ej,src/engine/cGUIInstance

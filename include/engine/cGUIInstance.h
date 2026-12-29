@@ -3,6 +3,8 @@
 
 #include "engine/MtMatrix.h"
 #include "engine/MtObject.h"
+#include "engine/MtRect.h"
+#include "engine/MtRect.h"
 
 class Unk006f0944;
 class Unk006f0334;
@@ -31,7 +33,7 @@ class cGUIInstance : public MtObject {
     virtual void vf2C(Draw* context);
     virtual void vf30(Draw* context) = 0;
     virtual void vf34(Draw* context);
-    virtual void vf38(const MtMatrix& matrix, const s32* rect) = 0;
+    virtual void vf38(const MtMatrix& matrix, const MtRect& rect) = 0;
     virtual void vf3C() const;              // const, as the link order of cGUIInstMessage's shows
     virtual void* vf40(u32 size);           // allocates
     virtual void vf44(void* p);             // frees
@@ -52,12 +54,12 @@ class cGUIInstance : public MtObject {
     u32 FUN_006bfc40() const;
     void FUN_001ef40c(u32 value);
 
-    bool FUN_006c061c() const;                                  // mFlag's bit 3
-    void FUN_001ef444();                                        // sets the parents of all descendants
-    cGUIInstance* FUN_001ef9bc(u32 id);                         // this instance or a descendant with the id
-    void FUN_001eff64(cGUIInstance* child);                     // adds a child
-    void FUN_001ef4a4(const MtMatrix& matrix, const s32* rect); // vf38 on this and its descendants
-    void FUN_001efe7c(f32 delta);                               // vf28 likewise
+    bool FUN_006c061c() const;                                     // mFlag's bit 3
+    void FUN_001ef444();                                           // sets the parents of all descendants
+    cGUIInstance* FUN_001ef9bc(u32 id);                            // this instance or a descendant with the id
+    void FUN_001eff64(cGUIInstance* child);                        // adds a child
+    void FUN_001ef4a4(const MtMatrix& matrix, const MtRect& rect); // vf38 on this and its descendants
+    void FUN_001efe7c(f32 delta);                                  // vf28 likewise
 
     // A helper; the name is ours. Bit 19 is set while a walk over the tree is inside this instance.
     bool isVisited() const {

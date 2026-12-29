@@ -21,7 +21,7 @@ class cGUIInstAnimation : public cGUIInstNull {
     virtual void vf2C(Draw* context);
     virtual void vf30(Draw* context);
     virtual void vf34(Draw* context);
-    virtual void vf38(const MtMatrix& matrix, const s32* rect);
+    virtual void vf38(const MtMatrix& matrix, const MtRect& rect);
     virtual void FUN_00269060();       // moves to frame 0
     virtual bool FUN_006cb3cc() const; // probably whether the animation has ended
 

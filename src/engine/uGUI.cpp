@@ -231,10 +231,11 @@ void uGUI::FUN_0047591c(f32 delta) {
                 vf44();
                 vf48();
             }
-            unkF4->FUN_001ef4a4(DAT_008edb80, &rect.l);
+            unkF4->FUN_001ef4a4(DAT_008edb80, rect);
         } else {
             if (mpResource && (mFlag & 0x4)) {
-                *reinterpret_cast<MtSize*>(&rect.r) = mpResource->unk70;
+                rect.r = mpResource->unk70.w;
+                rect.b = mpResource->unk70.h;
             } else {
                 rect.r = sLtRender::mpInstance->unk6c28;
                 rect.b = sLtRender::mpInstance->unk6c2c;
@@ -244,7 +245,7 @@ void uGUI::FUN_0047591c(f32 delta) {
             if (render->unk6c30 && render->isUpsideToTop() && !isFlag400()) {
                 matrix = &DAT_00917548;
             }
-            unkF4->FUN_001ef4a4(*matrix, &rect.l);
+            unkF4->FUN_001ef4a4(*matrix, rect);
         }
     }
 }

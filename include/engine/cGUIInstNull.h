@@ -15,7 +15,7 @@ class cGUIInstNull : public cGUIInstance {
     virtual void vf2C(Draw* context);
     virtual void vf30(Draw* context);
     virtual void vf34(Draw* context);
-    virtual void vf38(const MtMatrix& matrix, const s32* rect);
+    virtual void vf38(const MtMatrix& matrix, const MtRect& rect);
 
     u32 getDrawPass() const;
     void setDrawPass(u32 pass);

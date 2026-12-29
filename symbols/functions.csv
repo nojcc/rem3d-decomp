@@ -729,7 +729,7 @@ vaddr,name,mangled
 001e1910,Unk001e1910::FUN_001e1910,_ZN11Unk001e191012FUN_001e1910Ev
 001e6d3c,Unk001e6d3c::FUN_001e6d3c,_ZN11Unk001e6d3c12FUN_001e6d3cER8MtStreamjP8MtObjectj
 001eb41c,uEffect::Unk1F4::~Unk1F4,_ZN7uEffect6Unk1F4D1Ev
-001ec8b8,cGUIInstNull::vf38,_ZN12cGUIInstNull4vf38ERK8MtMatrixPKi
+001ec8b8,cGUIInstNull::vf38,_ZN12cGUIInstNull4vf38ERK8MtMatrixRK6MtRect
 001ed274,cGUIInstNull::setDrawPass,_ZN12cGUIInstNull11setDrawPassEj
 001ed28c,cGUIInstNull::FUN_001ed28c,_ZN12cGUIInstNull12FUN_001ed28cERK9MtVector4
 001ed300,cGUIInstNull::setAlignment,_ZN12cGUIInstNull12setAlignmentEj
@@ -756,7 +756,7 @@ vaddr,name,mangled
 001ee14c,cGUIInstNull::FUN_001ee14c,_ZN12cGUIInstNull12FUN_001ee14cEf
 001ee18c,cGUIInstNull::cGUIInstNull,_ZN12cGUIInstNullC1Ev
 001ee260,cGUIInstNull::~cGUIInstNull,_ZN12cGUIInstNullD0Ev
-001ee2bc,cGUIInstRoot::vf38,_ZN12cGUIInstRoot4vf38ERK8MtMatrixPKi
+001ee2bc,cGUIInstRoot::vf38,_ZN12cGUIInstRoot4vf38ERK8MtMatrixRK6MtRect
 001ee884,cGUIInstRoot::vf30,_ZN12cGUIInstRoot4vf30EP4Draw
 001ee888,cGUIInstRoot::vf28,_ZN12cGUIInstRoot4vf28Ef
 001ee890,cGUIInstRoot::cGUIInstRoot,_ZN12cGUIInstRootC1Ev
@@ -779,7 +779,7 @@ vaddr,name,mangled
 001ef444,cGUIInstance::FUN_001ef444,_ZN12cGUIInstance12FUN_001ef444Ev
 001ef474,cGUIInstance::FUN_001ef474,_ZN12cGUIInstance12FUN_001ef474Eb
 001ef48c,cGUIInstance::FUN_001ef48c,_ZN12cGUIInstance12FUN_001ef48cEb
-001ef4a4,cGUIInstance::FUN_001ef4a4,_ZN12cGUIInstance12FUN_001ef4a4ERK8MtMatrixPKi
+001ef4a4,cGUIInstance::FUN_001ef4a4,_ZN12cGUIInstance12FUN_001ef4a4ERK8MtMatrixRK6MtRect
 001ef5d0,cGUIInstance::vf48,_ZN12cGUIInstance4vf48EPKv
 001ef5d4,cGUIInstance::vf4C,_ZN12cGUIInstance4vf4CEPS_
 001ef9a4,cGUIInstance::FUN_001ef9a4,_ZN12cGUIInstance12FUN_001ef9a4Eb
@@ -1086,7 +1086,7 @@ vaddr,name,mangled
 00267e60,cAIFSMNodeProcess::MyDTI::~MyDTI,_ZN17cAIFSMNodeProcess5MyDTID1Ev
 00267e64,cAIFSMNodeProcess::cAIFSMNodeProcess,_ZN17cAIFSMNodeProcessC1EPKc
 00267f98,cAIFSMNodeProcess::~cAIFSMNodeProcess,_ZN17cAIFSMNodeProcessD0Ev
-002686cc,cGUIInstAnimation::vf38,_ZN17cGUIInstAnimation4vf38ERK8MtMatrixPKi
+002686cc,cGUIInstAnimation::vf38,_ZN17cGUIInstAnimation4vf38ERK8MtMatrixRK6MtRect
 00268770,cGUIInstAnimation::FUN_00268770,_ZN17cGUIInstAnimation12FUN_00268770Efb
 002687fc,cGUIInstAnimation::FUN_002687fc,_ZN17cGUIInstAnimation12FUN_002687fcEj
 00268814,cGUIInstAnimation::FUN_00268814,_ZN17cGUIInstAnimation12FUN_00268814Ej

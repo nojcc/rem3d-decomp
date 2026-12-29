@@ -17,7 +17,7 @@ cGUIInstRoot::cGUIInstRoot() {
 }
 #endif
 
-void cGUIInstRoot::vf38(const MtMatrix& matrix, const s32* rect) {
+void cGUIInstRoot::vf38(const MtMatrix& matrix, const MtRect& rect) {
     if (mFlag & FLAG_DIRTY) {
         mMatrix = matrix;
     }
@@ -255,7 +255,7 @@ void cGUIInstance::FUN_001efe7c(f32 delta) {
 
 // The original calls vf38 in two places.
 #ifdef NON_MATCHING
-void cGUIInstance::FUN_001ef4a4(const MtMatrix& matrix, const s32* rect) {
+void cGUIInstance::FUN_001ef4a4(const MtMatrix& matrix, const MtRect& rect) {
     cGUIInstance* instance = this;
     cGUIInstance* parent = mpParent;
     bool done = false;
@@ -647,7 +647,7 @@ cGUIInstAnimation::~cGUIInstAnimation() {
     }
 }
 
-void cGUIInstAnimation::vf38(const MtMatrix& matrix, const s32* rect) {
+void cGUIInstAnimation::vf38(const MtMatrix& matrix, const MtRect& rect) {
     cGUIInstNull::vf38(matrix, rect);
     if (mpObject) {
         if (isDirty() || isMatrixChanged(mpObject)) {

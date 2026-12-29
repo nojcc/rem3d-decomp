@@ -11,7 +11,7 @@ class cGUIInstRoot : public cGUIInstance {
     }
     virtual void vf28(f32 delta);
     virtual void vf30(Draw* context);
-    virtual void vf38(const MtMatrix& matrix, const s32* rect);
+    virtual void vf38(const MtMatrix& matrix, const MtRect& rect);
 };
 
 #endif
