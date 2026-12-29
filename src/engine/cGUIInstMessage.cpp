@@ -1,5 +1,6 @@
 #include "engine/MtPropertyList.h"
 #include "engine/cGUIInstText.h"
+#include "engine/cGUIFontFilter.h"
 #include "engine/Draw.h"
 
 cGUIInstMessage::MyDTI cGUIInstMessage::DTI("cGUIInstMessage", dtiOf<cGUIInstNull>(), sizeof(cGUIInstMessage));
@@ -101,7 +102,7 @@ void cGUIInstMessage::vf54(Draw* context, cGUITextState* state) {
     for (const cGUITextNode* node = mpText; node; node = node->mpNext) {
         switch (node->mType) {
             case 0:
-                vf58(context, state, &node->u.mColor);
+                vf58(context, state, &node->u.mpFont);
                 break;
             case 2:
                 vf5C(context, state, node);
@@ -126,16 +127,16 @@ void cGUIInstMessage::vf54(Draw* context, cGUITextState* state) {
                 vf60(context, state, node);
                 break;
             case 1:
-                state->mOffset[0] = node->u.mOffset[0];
-                state->mOffset[1] = node->u.mOffset[1];
+                state->mSize[0] = node->u.mSize[0];
+                state->mSize[1] = node->u.mSize[1];
                 break;
         }
     }
 }
 
-void cGUIInstMessage::vf58(Draw* context, cGUITextState* state, const u32* color) {
-    if (state->mColor != *color) {
-        state->mColor = *color;
+void cGUIInstMessage::vf58(Draw* context, cGUITextState* state, rGUIFont* const* font) {
+    if (state->mpFont != *font) {
+        state->mpFont = *font;
     }
 }
 
@@ -144,14 +145,14 @@ void cGUIInstMessage::vf5C(Draw* context, cGUITextState* state, const cGUITextNo
 }
 
 void cGUIInstMessage::vf60(Draw* context, cGUITextState* state, const cGUITextNode* node) {
-    state->unk10 = node->unk08;
-    state->unk0C = node->u.mWidth;
-    if (state->unk04) {
-        state->unk04->vf1C(context, state);
+    state->mHeight = node->unk08;
+    state->mTop = node->u.mTop;
+    if (state->mpFilter) {
+        state->mpFilter->vf1C(*context, *state);
     }
 }
 
-void* cGUIInstMessage::FUN_0024d254(u32 no) {
+rGUIFont* cGUIInstMessage::FUN_0024d254(u32 no) {
     if (!unk4C) {
         return DAT_008be7b8->FUN_00472344(no);
     }
@@ -563,7 +564,7 @@ void cGUIInstText::vf54(Draw* context, cGUITextState* state) {
     for (const cGUITextNode* node = unk110; node != unk114; node = node->mpNext) {
         switch (node->mType) {
             case 0:
-                vf58(context, state, &node->u.mColor);
+                vf58(context, state, &node->u.mpFont);
                 break;
             case 2:
                 vf5C(context, state, node);
@@ -588,8 +589,8 @@ void cGUIInstText::vf54(Draw* context, cGUITextState* state) {
                 vf60(context, state, node);
                 break;
             case 1:
-                state->mOffset[0] = node->u.mOffset[0];
-                state->mOffset[1] = node->u.mOffset[1];
+                state->mSize[0] = node->u.mSize[0];
+                state->mSize[1] = node->u.mSize[1];
                 break;
             case 17:
                 vf70(context, state, node->unk18);

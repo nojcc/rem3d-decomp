@@ -31,7 +31,7 @@ void cGUIFontFilterShadow::vf18(MtPropertyList* list) {
 
 // The instructions that put the colour together are in another order.
 #ifdef NON_MATCHING
-void cGUIFontFilterShadow::vf24(const Draw& draw, const DrawInfo& info, const Vertex& letter) {
+void cGUIFontFilterShadow::vf24(const Draw& draw, const cGUITextState& state, const Vertex& letter) {
     Vertex* vertex = static_cast<Vertex*>(draw.mpDraw->FUN_0048fb9c(1, sizeof(Vertex)));
     if (vertex) {
         MtColor shadow = mColor;
@@ -40,9 +40,9 @@ void cGUIFontFilterShadow::vf24(const Draw& draw, const DrawInfo& info, const Ve
         *vertex = letter;
         f32 scaleX = 1.0f;
         f32 scaleY = 1.0f;
-        if (info.mSize > 0.0f) {
-            scaleX = info.mSize / info.mpFont->mSize;
-            scaleY = info.mSize / info.mpFont->mSize;
+        if (state.mSize[0] > 0.0f) {
+            scaleX = state.mSize[0] / state.mpFont->mSize;
+            scaleY = state.mSize[0] / state.mpFont->mSize;
         }
         f32 x = mOffsetX * scaleX;
         f32 y = mOffsetY * scaleY;
@@ -177,7 +177,7 @@ cResource* cGUIFontFilterTextureBlend::getTexture() {
     return mTexture.mp;
 }
 
-void cGUIFontFilterGradationOverlay::vf24(const Draw& draw, const DrawInfo& info, const Vertex& letter) {
+void cGUIFontFilterGradationOverlay::vf24(const Draw& draw, const cGUITextState& state, const Vertex& letter) {
     if (mTexture.mp) {
         Vertex* vertex = static_cast<Vertex*>(draw.mpDraw->FUN_0048fb9c(1, sizeof(Vertex)));
         if (vertex) {
@@ -190,7 +190,7 @@ bool cGUIFontFilterGradationOverlay::vf2C() const {
     return mTexture.mp == 0;
 }
 
-void cGUIFontFilterTextureBlend::vf24(const Draw& draw, const DrawInfo& info, const Vertex& letter) {
+void cGUIFontFilterTextureBlend::vf24(const Draw& draw, const cGUITextState& state, const Vertex& letter) {
     if (mTexture.mp) {
         Vertex* vertex = static_cast<Vertex*>(draw.mpDraw->FUN_0048fb9c(1, sizeof(Vertex)));
         if (vertex) {
@@ -203,7 +203,7 @@ bool cGUIFontFilterTextureBlend::vf2C() const {
     return mTexture.mp == 0;
 }
 
-void cGUIFontFilterShading::vf24(const Draw& draw, const DrawInfo& info, const Vertex& letter) {
+void cGUIFontFilterShading::vf24(const Draw& draw, const cGUITextState& state, const Vertex& letter) {
 }
 
 void cGUIFontFilterGradationOverlay::vf28(Draw& draw) {
@@ -277,25 +277,25 @@ void cGUIFontFilterTextureBlend::vf20(Draw& draw) {
 
 // The original copies the constants two at a time in a loop, where this copies them all at once.
 #ifdef NON_MATCHING
-void cGUIFontFilterGradationOverlay::vf1C(Draw& draw, const DrawInfo& info) {
-    if (mTexture.mp && info.mHeight != 0.0f) {
+void cGUIFontFilterGradationOverlay::vf1C(Draw& draw, const cGUITextState& state) {
+    if (mTexture.mp && state.mHeight != 0.0f) {
         cDraw* buffer = draw.mpDraw;
         flush(draw);
         buffer->mFlag |= 2;
         f32* constants = buffer->allocConstants();
         if (constants) {
             f32 values[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
-            f32 bottom = info.mTop + info.mHeight;
+            f32 bottom = state.mTop + state.mHeight;
             values[2] = draw.unk0C_0 ? -bottom : bottom;
             f32 sign = draw.unk0C_0 ? -1.0f : 1.0f;
-            values[3] = sign / info.mHeight;
+            values[3] = sign / state.mHeight;
             copy4(constants, values);
             buffer->mFlag &= ~2;
         }
     }
 }
 
-void cGUIFontFilterTextureBlend::vf1C(Draw& draw, const DrawInfo& info) {
+void cGUIFontFilterTextureBlend::vf1C(Draw& draw, const cGUITextState& state) {
     if (mTexture.mp && mType == 0) {
         cDraw* buffer = draw.mpDraw;
         flush(draw);
@@ -308,7 +308,7 @@ void cGUIFontFilterTextureBlend::vf1C(Draw& draw, const DrawInfo& info) {
             values[3] = draw.unk0C_0 ? -height : height;
             copy4(constants, values);
             values[0] = 0.0f;
-            values[1] = draw.unk0C_0 ? -info.mTop : info.mTop;
+            values[1] = draw.unk0C_0 ? -state.mTop : state.mTop;
             copy4(constants + 4, values);
             buffer->mFlag &= ~2;
         }

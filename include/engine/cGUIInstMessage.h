@@ -4,6 +4,9 @@
 #include "engine/MtRect.h"
 #include "engine/cGUIInstNull.h"
 
+class rGUIFont;
+struct cGUITextState;
+
 // The names of this file's helper types and of their members are ours.
 
 // One step of a laid out text. The steps make a list.
@@ -12,38 +15,17 @@ struct cGUITextNode {
     u32 mFlag : 8;
     u32 : 16;
     u32 unk04;
-    f32 unk08;
+    f32 unk08; // of type 16, probably the height of a line
     cGUITextNode* mpNext;
     union {
-        u32 mColor;     // of type 0
-        u32 mTime;      // of types 9 and 12
-        f32 mWidth;     // of type 16
-        f32 mInterval;  // of type 3
-        f32 mOffset[2]; // of type 1
+        rGUIFont* mpFont; // of type 0
+        u32 mColor;       // of type 2
+        u32 mTime;        // of types 9 and 12
+        f32 mTop;         // of type 16
+        f32 mInterval;    // of type 3
+        f32 mSize[2];     // of type 1
     } u;
     u32 unk18; // of type 17
-};
-
-// What drawing a text carries from one step to the next.
-struct cGUITextState {
-    struct Target {
-        virtual void vf00();
-        virtual void vf04();
-        virtual void vf08();
-        virtual void vf0C();
-        virtual void vf10();
-        virtual void vf14();
-        virtual void vf18();
-        virtual void vf1C(Draw* context, void* state); // probably what the step changes
-    };
-
-    u32 mColor;
-    Target* unk04;
-    u32 unk08;
-    f32 unk0C;
-    f32 unk10;
-    u32 unk14;
-    f32 mOffset[2];
 };
 
 // Lays a text out; lives on the stack while it does.
@@ -51,7 +33,7 @@ class Unk002f6840 {
   public:
     explicit Unk002f6840(const MtObject* instance);
     ~Unk002f6840();
-    void FUN_002f473c(void* font);
+    void FUN_002f473c(rGUIFont* font);
     void FUN_002f47d4(f32 width, f32 height);
     void FUN_002f4e40(f32 value);
     cGUITextNode* FUN_002f654c(const char* text, u32 arg);
@@ -66,7 +48,7 @@ class Unk002f6840 {
 class Unk008be7b8 {
   public:
     void FUN_004717f8(cGUITextNode** text); // frees the steps
-    void* FUN_00472344(u32 no);             // one of eight default fonts
+    rGUIFont* FUN_00472344(u32 no);         // one of eight default fonts
     static Unk008be7b8* getInstance();
 };
 
@@ -80,7 +62,7 @@ class Unk006f0334 {
   public:
     struct Font {
         u32 unk00;
-        void* mpFont;
+        rGUIFont* mpFont;
     };
 
     Font* FUN_006f0334(u32 no);
@@ -105,7 +87,7 @@ class cGUIInstMessage : public cGUIInstNull {
     virtual void vf3C() const;
     virtual void vf50(const char* text, u32 arg); // lays the text out
     virtual void vf54(Draw* context, cGUITextState* state);
-    virtual void vf58(Draw* context, cGUITextState* state, const u32* color);
+    virtual void vf58(Draw* context, cGUITextState* state, rGUIFont* const* font);
     virtual void vf5C(Draw* context, cGUITextState* state, const cGUITextNode* node);
     virtual void vf60(Draw* context, cGUITextState* state, const cGUITextNode* node);
     virtual void vf64(Draw* context, cGUITextState* state, const cGUITextNode* node);
@@ -148,7 +130,7 @@ class cGUIInstMessage : public cGUIInstNull {
     cGUIMessagePoint FUN_006c6ef0() const;
     void FUN_0024d288(const cGUIMessagePoint& point);
 
-    void* FUN_0024d254(u32 no); // the font of a number
+    rGUIFont* FUN_0024d254(u32 no); // the font of a number
 
     enum { TEXT_AUTO_WRAP = 1, TEXT_ANALYZE_TAG = 2, TEXT_AUTO_SCALE = 4, TEXT_MONOSPACE = 8, TEXT_USE_RUBY = 0x10 };
 
