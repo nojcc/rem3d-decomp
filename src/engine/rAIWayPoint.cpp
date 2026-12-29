@@ -27,17 +27,17 @@ void rAIWayPoint::Link::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mID", &mID));
     list->FUN_002234b8(MtProperty(this, "mNumberOfAttribute", &mNumberOfAttribute));
     list->FUN_002234b8(MtProperty(this, "mpAttribute", MtProperty::TYPE_U32, &Link::getAttribute, &Link::setAttribute,
-                                  0, &Link::getNumberOfAttribute, &Link::setNumberOfAttribute));
+                                  0, &Link::FUN_001cc7a8, &Link::FUN_001cc7b0));
     list->FUN_002234b8(MtProperty(this, "mCost", &mCost));
     list->FUN_002234b8(MtProperty(this, "mSize", &mSize));
     list->FUN_002234b8(MtProperty(this, "mHeight", &mHeight));
 }
 
-u32 rAIWayPoint::Link::getNumberOfAttribute() {
+u32 rAIWayPoint::Link::FUN_001cc7a8() {
     return mNumberOfAttribute;
 }
 
-void rAIWayPoint::Link::setNumberOfAttribute(u32 num) {
+void rAIWayPoint::Link::FUN_001cc7b0(u32 num) {
     if (mpAttribute) {
         DTI.getAllocator()->memFree(mpAttribute);
         mpAttribute = 0;
@@ -109,21 +109,21 @@ void rAIWayPoint::Node::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mNumberOfExpData", &mNumberOfExpData, MtProperty::ATTR_READ_ONLY));
     list->FUN_002234b8(MtProperty(this, "mPos", &mPos, MtProperty::ATTR_READ_ONLY));
     list->FUN_002234b8(MtProperty(this, "mpAttribute", MtProperty::TYPE_U32, &Node::getAttribute, &Node::setAttribute,
-                                  0, &Node::getNumberOfAttribute, &Node::setNumberOfAttribute));
+                                  0, &Node::FUN_001ccefc, &Node::FUN_001ccf04));
     list->FUN_002234b8(MtProperty(this, "mpLink", MtProperty::TYPE_CLASS, &Node::getLink, &Node::setLink, 0,
-                                  &Node::getNumberOfLink, &Node::setNumberOfLink));
+                                  &Node::FUN_001ccdbc, &Node::FUN_001ccdc4));
     list->FUN_002234b8(MtProperty(this, "mpExpData", MtProperty::TYPE_U32, &Node::getExpData, &Node::setExpData, 0,
-                                  &Node::getNumberOfExpData, &Node::setNumberOfExpData));
+                                  &Node::FUN_001cce7c, &Node::FUN_001cce84));
     list->FUN_002234b8(MtProperty(this, "mType", &mType));
     list->FUN_002234b8(
         MtProperty(this, "mpGeometry", MtProperty::TYPE_CLASS_REF, &Node::getGeometry, &Node::setGeometry));
 }
 
-u32 rAIWayPoint::Node::getNumberOfLink() {
+u32 rAIWayPoint::Node::FUN_001ccdbc() {
     return mNumberOfLink;
 }
 
-void rAIWayPoint::Node::setNumberOfLink(u32 num) {
+void rAIWayPoint::Node::FUN_001ccdc4(u32 num) {
     if (mpLink) {
         delete[] mpLink;
         mpLink = 0;
@@ -134,11 +134,11 @@ void rAIWayPoint::Node::setNumberOfLink(u32 num) {
     mNumberOfLink = num;
 }
 
-u32 rAIWayPoint::Node::getNumberOfExpData() {
+u32 rAIWayPoint::Node::FUN_001cce7c() {
     return mNumberOfExpData;
 }
 
-void rAIWayPoint::Node::setNumberOfExpData(u32 num) {
+void rAIWayPoint::Node::FUN_001cce84(u32 num) {
     if (mpExpData) {
         DTI.getAllocator()->memFree(mpExpData);
         mpExpData = 0;
@@ -150,11 +150,11 @@ void rAIWayPoint::Node::setNumberOfExpData(u32 num) {
     mNumberOfExpData = num;
 }
 
-u32 rAIWayPoint::Node::getNumberOfAttribute() {
+u32 rAIWayPoint::Node::FUN_001ccefc() {
     return mNumberOfAttribute;
 }
 
-void rAIWayPoint::Node::setNumberOfAttribute(u32 num) {
+void rAIWayPoint::Node::FUN_001ccf04(u32 num) {
     if (mpAttribute) {
         DTI.getAllocator()->memFree(mpAttribute);
         mpAttribute = 0;
@@ -179,7 +179,7 @@ rAIWayPoint::Link* rAIWayPoint::Node::getLink(u32 i) {
 void rAIWayPoint::Node::setLink(Link* link, u32 i) {
     if (i < mNumberOfLink) {
         mpLink[i].mID = link->mID;
-        mpLink[i].setNumberOfAttribute(link->mNumberOfAttribute);
+        mpLink[i].FUN_001cc7b0(link->mNumberOfAttribute);
         for (u32 n = 0; n < link->mNumberOfAttribute; n++) {
             mpLink[i].setAttribute(link->getAttribute(n), n);
         }
@@ -212,7 +212,7 @@ void rAIWayPoint::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mCoreHeader.expansion", &mCoreHeader.expansion));
 }
 
-const char* rAIWayPoint::getExt() const {
+const char* rAIWayPoint::vf1C() const {
     return "way";
 }
 

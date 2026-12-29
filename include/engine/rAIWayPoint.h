@@ -22,8 +22,9 @@ class rAIWayPoint : public cResource {
 
         u32 getAttribute(u32 i);
         void setAttribute(u32 attribute, u32 i);
-        u32 getNumberOfAttribute();
-        void setNumberOfAttribute(u32 num);
+        // The count getter and setter of the property mpAttribute.
+        u32 FUN_001cc7a8();
+        void FUN_001cc7b0(u32 num);
 
         u8 unk4; // set when mpAttribute is not the link's own
         u8 mNumberOfAttribute;
@@ -59,12 +60,13 @@ class rAIWayPoint : public cResource {
         void setGeometry(MtObject* geometry);
         u32 getAttribute(u32 i);
         void setAttribute(u32 attribute, u32 i);
-        u32 getNumberOfLink();
-        void setNumberOfLink(u32 num);
-        u32 getNumberOfExpData();
-        void setNumberOfExpData(u32 num);
-        u32 getNumberOfAttribute();
-        void setNumberOfAttribute(u32 num);
+        // The count getter and setter of each of the properties mpLink, mpExpData and mpAttribute.
+        u32 FUN_001ccdbc();
+        void FUN_001ccdc4(u32 num);
+        u32 FUN_001cce7c();
+        void FUN_001cce84(u32 num);
+        u32 FUN_001ccefc();
+        void FUN_001ccf04(u32 num);
         Link* getLink(u32 i);
         void setLink(Link* link, u32 i);
 
@@ -97,7 +99,7 @@ class rAIWayPoint : public cResource {
     }
     virtual ~rAIWayPoint();
     virtual void vf10(MtPropertyList* list);
-    virtual const char* getExt() const;
+    virtual const char* vf1C() const;
     virtual bool vf2C(MtStream& stream);
 
     // mCoreHeader, in the engine's names.

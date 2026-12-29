@@ -16,7 +16,7 @@ class rSwitchParts : public cResource {
     }
     virtual ~rSwitchParts();
     virtual void vf10(MtPropertyList* list);
-    virtual const char* getExt() const {
+    virtual const char* vf1C() const {
         return "swp";
     }
     virtual bool vf2C(MtStream& stream); // loads the sets

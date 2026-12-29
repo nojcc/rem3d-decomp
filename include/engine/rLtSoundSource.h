@@ -158,7 +158,7 @@ class rLtSoundSourceADPCM : public rLtSoundSource {
         mIsArranged = false;
     }
     virtual ~rLtSoundSourceADPCM();
-    virtual const char* getExt() const {
+    virtual const char* vf1C() const {
         return "mca";
     }
     virtual bool vf44();

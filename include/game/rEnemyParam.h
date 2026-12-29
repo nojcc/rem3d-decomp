@@ -56,7 +56,7 @@ class rEnemyParam : public cResource {
     rEnemyParam();
     virtual ~rEnemyParam();
     virtual void vf10(MtPropertyList* list);
-    virtual const char* getExt() const;
+    virtual const char* vf1C() const;
     virtual bool vf2C(MtStream& stream);
 
     s32 magic;

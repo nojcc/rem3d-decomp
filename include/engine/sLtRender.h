@@ -50,11 +50,11 @@ class sLtRender : public cSystem {
     void setRenderFps(f32 fps);
     void FUN_0069bc08(nDraw::Resource* object); // probably keeps an object until the frame has been drawn
     bool FUN_0069bc48();
-    void setRenderSkip(bool enable);
-    void setULCDEnable(bool enable);
+    void FUN_0069bc68(bool enable); // the setter of the property mRenderSkipEdit
+    void FUN_0069bcf0(bool enable); // the setter of the property mULCDEnableEdit
     static void FUN_0069bd0c(u32 id);
     void setProfileRFPS(bool enable);
-    void setUpsideToTop(bool enable);
+    void FUN_0069e124(bool enable); // the setter of the property mUpsideToTopEdit
     u8* FUN_0069e140(u32 num, u32* got);
     u16* FUN_0069e310(u32 num, u32* got);
     bool FUN_0069e434();
@@ -66,11 +66,11 @@ class sLtRender : public cSystem {
     void FUN_0069ee94(MtObject* object); // probably forgets an object that it kept
     bool FUN_0069ea34(u32 display);
     static void FUN_0069ec6c();
-    void setParallelRendering(bool enable);
-    void setTripleBufferRenderWait(bool enable);
+    void FUN_0069efa0(bool enable); // the setter of the property mParallelRenderingEdit
+    void FUN_0069fa90(bool enable); // the setter of the property mTripleBufferRenderWaitEdit
     void FUN_0069faac(u32 value);
-    void setVSync(bool enable);
-    void setYFlip(bool enable);
+    void FUN_006a1698(bool enable); // the setter of the property mVSyncEdit
+    void FUN_006a16b4(bool enable); // the setter of the property mYFlipEdit
     void FUN_006a1830(bool enable); // does nothing: the setter of the settings that are only shown
 
     // The settings that the properties show. These are inline in the original too.

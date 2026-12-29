@@ -35,7 +35,7 @@ bool rFPSCamera::vf2C(MtStream& stream) {
     return true;
 }
 
-const char* rFPSCamera::getExt() const {
+const char* rFPSCamera::vf1C() const {
     return "fcm";
 }
 

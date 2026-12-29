@@ -34,7 +34,7 @@ class rScopeCamera : public rCameraBase {
         mAttr = 0x12;
     }
     virtual ~rScopeCamera();
-    virtual const char* getExt() const;
+    virtual const char* vf1C() const;
     virtual bool vf2C(MtStream& stream);
     virtual void vf44(MtPropertyList* list);
 

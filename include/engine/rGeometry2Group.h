@@ -13,7 +13,7 @@ class rGeometry2Group : public cResource {
     }
     virtual ~rGeometry2Group();
     virtual void vf10(MtPropertyList* list);
-    virtual const char* getExt() const {
+    virtual const char* vf1C() const {
         return "geog";
     }
     virtual bool vf2C(MtStream& stream);

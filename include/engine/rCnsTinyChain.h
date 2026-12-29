@@ -40,7 +40,7 @@ class rCnsTinyChain : public rConstraint {
     virtual void vf10(MtPropertyList* list) {
         rConstraint::vf10(list);
     }
-    virtual const char* getExt() const {
+    virtual const char* vf1C() const {
         return "ctc";
     }
     virtual bool vf2C(MtStream& stream);

@@ -55,7 +55,7 @@ void sArea::FUN_006076f4(const MtDTI* dti) {
 void sArea::vf10(MtPropertyList* list) {
     cSystem::vf10(list);
     list->FUN_002234b8(MtProperty(this, "mpArea", MtProperty::TYPE_CLASS_REF, &sArea::getArea, &sArea::setArea, 0,
-                                  &sArea::getAreaNum, &sArea::FUN_00607634));
+                                  &sArea::FUN_00718554, &sArea::FUN_00607634));
     list->FUN_002234b8(MtProperty(this, "mAreaPt", &mAreaPt, MtProperty::ATTR_READ_ONLY));
 }
 #endif

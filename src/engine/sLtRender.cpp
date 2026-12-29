@@ -13,7 +13,7 @@ bool sLtRender::FUN_0069bc48() {
     return false;
 }
 
-void sLtRender::setRenderSkip(bool enable) {
+void sLtRender::FUN_0069bc68(bool enable) {
     if (enable) {
         mEditSettings.mRenderSkip = 1;
     } else {
@@ -21,7 +21,7 @@ void sLtRender::setRenderSkip(bool enable) {
     }
 }
 
-void sLtRender::setULCDEnable(bool enable) {
+void sLtRender::FUN_0069bcf0(bool enable) {
     if (enable) {
         mEditSettings.mULCDEnable = 1;
     } else {
@@ -37,7 +37,7 @@ void sLtRender::setProfileRFPS(bool enable) {
     }
 }
 
-void sLtRender::setUpsideToTop(bool enable) {
+void sLtRender::FUN_0069e124(bool enable) {
     if (enable) {
         mEditSettings.mUpsideToTop = 1;
     } else {
@@ -141,7 +141,7 @@ bool sLtRender::FUN_0069ea34(u32 display) {
     return false;
 }
 
-void sLtRender::setParallelRendering(bool enable) {
+void sLtRender::FUN_0069efa0(bool enable) {
     if (enable) {
         mEditSettings.mParallelRendering = 1;
     } else {
@@ -149,7 +149,7 @@ void sLtRender::setParallelRendering(bool enable) {
     }
 }
 
-void sLtRender::setTripleBufferRenderWait(bool enable) {
+void sLtRender::FUN_0069fa90(bool enable) {
     if (enable) {
         mEditSettings.mTripleBufferRenderWait = 1;
     } else {
@@ -167,7 +167,7 @@ void sLtRender::vf18() {
     unk6bbc = 0;
 }
 
-void sLtRender::setVSync(bool enable) {
+void sLtRender::FUN_006a1698(bool enable) {
     if (enable) {
         mEditSettings.mVSync = 1;
     } else {
@@ -175,7 +175,7 @@ void sLtRender::setVSync(bool enable) {
     }
 }
 
-void sLtRender::setYFlip(bool enable) {
+void sLtRender::FUN_006a16b4(bool enable) {
     if (enable) {
         mEditSettings.mYFlip = 1;
     } else {
@@ -222,19 +222,19 @@ void sLtRender::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 0));
     list->FUN_002234b8(MtProperty(this, "Config", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(
-        MtProperty(this, "mVSyncEdit", MtProperty::TYPE_BOOL, &sLtRender::FUN_0071fe50, &sLtRender::setVSync));
+        MtProperty(this, "mVSyncEdit", MtProperty::TYPE_BOOL, &sLtRender::FUN_0071fe50, &sLtRender::FUN_006a1698));
     list->FUN_002234b8(MtProperty(this, "mUpsideToTopEdit", MtProperty::TYPE_BOOL, &sLtRender::FUN_0069e434,
-                                  &sLtRender::setUpsideToTop));
+                                  &sLtRender::FUN_0069e124));
     list->FUN_002234b8(
-        MtProperty(this, "mYFlipEdit", MtProperty::TYPE_BOOL, &sLtRender::FUN_0071fe60, &sLtRender::setYFlip));
+        MtProperty(this, "mYFlipEdit", MtProperty::TYPE_BOOL, &sLtRender::FUN_0071fe60, &sLtRender::FUN_006a16b4));
     list->FUN_002234b8(MtProperty(this, "mParallelRenderingEdit", MtProperty::TYPE_BOOL, &sLtRender::FUN_0071ffcc,
-                                  &sLtRender::setParallelRendering));
+                                  &sLtRender::FUN_0069efa0));
     list->FUN_002234b8(MtProperty(this, "mTripleBufferRenderWaitEdit", MtProperty::TYPE_BOOL, &sLtRender::FUN_0071fff4,
-                                  &sLtRender::setTripleBufferRenderWait));
-    list->FUN_002234b8(MtProperty(this, "mRenderSkipEdit", MtProperty::TYPE_BOOL, &sLtRender::FUN_0071ff68,
-                                  &sLtRender::setRenderSkip));
-    list->FUN_002234b8(MtProperty(this, "mULCDEnableEdit", MtProperty::TYPE_BOOL, &sLtRender::FUN_0071ff7c,
-                                  &sLtRender::setULCDEnable));
+                                  &sLtRender::FUN_0069fa90));
+    list->FUN_002234b8(
+        MtProperty(this, "mRenderSkipEdit", MtProperty::TYPE_BOOL, &sLtRender::FUN_0071ff68, &sLtRender::FUN_0069bc68));
+    list->FUN_002234b8(
+        MtProperty(this, "mULCDEnableEdit", MtProperty::TYPE_BOOL, &sLtRender::FUN_0071ff7c, &sLtRender::FUN_0069bcf0));
     list->FUN_002234b8(MtProperty(this, "mDitherDisplay0", MtProperty::TYPE_BOOL, &sLtRender::FUN_0071ff90,
                                   &sLtRender::setDitherDisplay0));
     list->FUN_002234b8(MtProperty(this, "mDitherDisplay1", MtProperty::TYPE_BOOL, &sLtRender::FUN_0071ffa4,

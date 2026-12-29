@@ -13,7 +13,7 @@ class cResource : public MtObject {
     virtual ~cResource();
     virtual void vf10(MtPropertyList* list);
     virtual void vf18();
-    virtual const char* getExt() const; // the file's extension
+    virtual const char* vf1C() const; // the file's extension
     virtual void vf20();
     virtual bool vf24(); // probably fills it with default contents
     virtual void vf28();

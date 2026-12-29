@@ -30,7 +30,7 @@ class rSkillParam : public cResource {
     }
     virtual ~rSkillParam();
     virtual void vf10(MtPropertyList* list);
-    virtual const char* getExt() const;
+    virtual const char* vf1C() const;
     virtual bool vf24(); // makes thirty empty entries
     virtual bool vf2C(MtStream& stream);
     // The three slots are empty in the image.

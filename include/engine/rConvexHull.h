@@ -28,7 +28,7 @@ class rConvexHull : public cResource {
     }
     virtual ~rConvexHull();
     virtual void vf10(MtPropertyList* list);
-    virtual const char* getExt() const {
+    virtual const char* vf1C() const {
         return "hul";
     }
     virtual bool vf2C(MtStream& stream);

@@ -28,7 +28,7 @@ class rAIFSMList : public cResource {
     }
     virtual ~rAIFSMList();
     virtual void vf10(MtPropertyList* list);
-    virtual const char* getExt() const;
+    virtual const char* vf1C() const;
     virtual bool vf2C(MtStream& stream);
     virtual void vf40(); // called once the resource has been read
 

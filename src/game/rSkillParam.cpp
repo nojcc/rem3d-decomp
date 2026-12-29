@@ -52,7 +52,7 @@ void rSkillParam::vf10(MtPropertyList* list) {
     cResource::vf10(list);
 }
 
-const char* rSkillParam::getExt() const {
+const char* rSkillParam::vf1C() const {
     return "skp";
 }
 

@@ -97,7 +97,7 @@ class rGeometry2 : public cResource {
     }
     virtual ~rGeometry2();
     virtual void vf10(MtPropertyList* list);
-    virtual const char* getExt() const {
+    virtual const char* vf1C() const {
         return "geo2";
     }
     virtual bool vf2C(MtStream& stream);

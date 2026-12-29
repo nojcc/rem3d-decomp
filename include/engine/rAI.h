@@ -66,7 +66,7 @@ class rAI : public cResource {
     }
     virtual ~rAI();
     virtual void vf10(MtPropertyList* list);
-    virtual const char* getExt() const {
+    virtual const char* vf1C() const {
         return "ais";
     }
     virtual bool vf2C(MtStream& stream);

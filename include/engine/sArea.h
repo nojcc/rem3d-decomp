@@ -38,7 +38,8 @@ class sArea : public cSystem {
     virtual void vf2C(const MtDTI* dti); // probably requests an area
 
     void FUN_00607634(u32 num); // the setter vf10 gives for the length of mpArea
-    u32 getAreaNum() const {
+    // The count getter of the property mpArea.
+    u32 FUN_00718554() const {
         return 8;
     }
     cArea* getArea(u32 no) const {

@@ -37,7 +37,7 @@ bool rScopeCamera::vf2C(MtStream& stream) {
     return true;
 }
 
-const char* rScopeCamera::getExt() const {
+const char* rScopeCamera::vf1C() const {
     return "scm";
 }
 

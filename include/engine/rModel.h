@@ -46,7 +46,7 @@ class rModel : public cResource {
     }
     virtual ~rModel();
     virtual void vf10(MtPropertyList* list);
-    virtual const char* getExt() const {
+    virtual const char* vf1C() const {
         return "mod";
     }
     // Slots the vtable has; nothing is known of vf44.

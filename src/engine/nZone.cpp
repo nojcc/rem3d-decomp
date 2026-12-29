@@ -827,11 +827,11 @@ s32 Grid::Cell::getLayoutIDList(u32 index) const {
     return mpLayoutIDList[index];
 }
 
-u32 Grid::Cell::getLayoutIDListNum() const {
+u32 Grid::Cell::FUN_007183cc() const {
     return mLayoutIDNum;
 }
 
-void Grid::Cell::setLayoutIDListNum(u32 num) {
+void Grid::Cell::FUN_00606c38(u32 num) {
     clear();
     if (num) {
         mpLayoutIDList = static_cast<s32*>(DTI.getAllocator()->memAlloc(num * sizeof(s32), 16));

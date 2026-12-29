@@ -289,7 +289,7 @@ class Grid : public MtObject {
 
         // Copies the other cell's list. No address: the compiler puts it inline.
         Cell& operator=(const Cell& other) {
-            setLayoutIDListNum(other.mLayoutIDNum);
+            FUN_00606c38(other.mLayoutIDNum);
             for (u32 i = 0; i < mLayoutIDNum; ++i) {
                 mpLayoutIDList[i] = other.mpLayoutIDList[i];
             }
@@ -305,9 +305,9 @@ class Grid : public MtObject {
         }
         s32 getLayoutIDList(u32 index) const;
         void setLayoutIDList(s32 id, u32 index);
-        u32 getLayoutIDListNum() const;
-        // Makes a list of num empty places.
-        void setLayoutIDListNum(u32 num);
+        u32 FUN_007183cc() const; // the count getter of the property mLayoutIDList
+        // Its count setter: makes a list of num empty places.
+        void FUN_00606c38(u32 num);
 
         s32* mpLayoutIDList;
         u32 mLayoutIDNum;

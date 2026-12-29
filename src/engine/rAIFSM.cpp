@@ -191,7 +191,7 @@ rAIFSM::~rAIFSM() {
     releaseResource(mpConditionTree);
 }
 
-const char* rAIFSM::getExt() const {
+const char* rAIFSM::vf1C() const {
     return "fsm";
 }
 
@@ -239,7 +239,7 @@ rAIFSMList::~rAIFSMList() {
 }
 #endif
 
-const char* rAIFSMList::getExt() const {
+const char* rAIFSMList::vf1C() const {
     return "fsl";
 }
 

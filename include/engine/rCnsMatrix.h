@@ -13,7 +13,7 @@ class rCnsMatrix : public rConstraint {
         mMat = DAT_008edb80;
     }
     virtual void vf10(MtPropertyList* list);
-    virtual const char* getExt() const {
+    virtual const char* vf1C() const {
         return "mtx";
     }
     virtual bool vf2C(MtStream& stream);
