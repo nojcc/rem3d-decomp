@@ -1,5 +1,6 @@
 #include "engine/cAIUserProcessContainer.h"
 #include "engine/MtPropertyList.h"
+#include "engine/cAIUserProcess.h"
 #include "engine/cAIUserProcessCallback.h"
 #include "engine/cAIUserProcessReference.h"
 
@@ -62,14 +63,14 @@ void cAIUserProcess::vf10(MtPropertyList* list) {
 }
 #endif
 
-bool cAIUserProcess::FUN_00225f40(MtObject* object, void* parameter, void* core) {
+bool cAIUserProcess::FUN_00225f40(MtObject* object, MtObject* parameter, cAIFSM::Core* core) {
     if (!vf1C(object, parameter, core)) {
         return false;
     }
     return vf18(object, parameter, core);
 }
 
-bool cAIUserProcess::vf1C(MtObject* object, void* parameter, void* core) {
+bool cAIUserProcess::vf1C(MtObject* object, MtObject* parameter, cAIFSM::Core* core) {
     if (!object && unk08) {
         return false;
     }
@@ -79,7 +80,7 @@ bool cAIUserProcess::vf1C(MtObject* object, void* parameter, void* core) {
     return true;
 }
 
-bool cAIUserProcess::vf18(MtObject* object, void* parameter, void* core) {
+bool cAIUserProcess::vf18(MtObject* object, MtObject* parameter, cAIFSM::Core* core) {
     return false;
 }
 
@@ -87,7 +88,7 @@ void cAIUserProcessCallback::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mName", &mName));
 }
 
-bool cAIUserProcessCallback::vf18(MtObject* object, void* parameter, void* core) {
+bool cAIUserProcessCallback::vf18(MtObject* object, MtObject* parameter, cAIFSM::Core* core) {
     if (mpFunction) {
         return (object->*mpFunction)(parameter, core);
     }

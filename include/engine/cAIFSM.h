@@ -6,6 +6,8 @@
 #include "engine/cAIUserProcessContainer.h"
 #include "engine/rAIFSM.h"
 
+class cAIUserProcess;
+
 class cAIFSM : public cAIObject {
     MT_CLASS(cAIFSM)
 

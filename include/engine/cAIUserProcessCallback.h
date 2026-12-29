@@ -6,12 +6,11 @@
 class cAIUserProcessCallback : public cAIUserProcess {
     MT_CLASS(cAIUserProcessCallback)
 
-    // The types of the function's arguments are not known.
-    typedef bool (MtObject::*Function)(void* parameter, void* core);
+    typedef bool (MtObject::*Function)(MtObject* parameter, cAIFSM::Core* core);
 
     cAIUserProcessCallback(const char* name = 0, u32 value08 = 0, Function function = 0, u32 value0C = 0);
     virtual void vf10(MtPropertyList* list);
-    virtual bool vf18(MtObject* object, void* parameter, void* core);
+    virtual bool vf18(MtObject* object, MtObject* parameter, cAIFSM::Core* core);
 
     Function mpFunction;
 };

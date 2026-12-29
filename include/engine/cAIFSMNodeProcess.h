@@ -1,8 +1,9 @@
 #ifndef ENGINE_C_AI_FSM_NODE_PROCESS_H
 #define ENGINE_C_AI_FSM_NODE_PROCESS_H
 
-#include "engine/cAIUserProcess.h"
 #include "engine/cAIUserProcessReference.h"
+
+class cAIUserProcess;
 
 // What a node runs: the functions of a container, found by their names.
 class cAIFSMNodeProcess : public cAIUserProcessReference {

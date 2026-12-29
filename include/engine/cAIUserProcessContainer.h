@@ -3,7 +3,8 @@
 
 #include "engine/MtString.h"
 #include "engine/cAIObject.h"
-#include "engine/cAIUserProcess.h"
+
+class cAIUserProcess;
 
 class cAIUserProcessContainer : public cAIObject {
     MT_CLASS(cAIUserProcessContainer)

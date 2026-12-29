@@ -1,5 +1,6 @@
 #include "engine/cAIFSM.h"
 #include "engine/cAIFSMData.h"
+#include "engine/cAIUserProcess.h"
 #include "engine/sMain.h"
 #include "engine/MtNew.h"
 #include "engine/MtPropertyList.h"
