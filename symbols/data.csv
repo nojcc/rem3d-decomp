@@ -805,6 +805,7 @@ vaddr,name,unit
 00896fc0,_ZTVN5mercs12rScopeCamera8cElementE,
 00896fe8,_ZTVN5mercs12rScopeCameraE,
 008970b4,_ZTVN5mercs13uCameraManage5MyDTIE,
+008970c8,_ZTVN5mercs13uCameraManageE,
 008971f8,_ZTVN5mercs18cCameraControlInfo5MyDTIE,
 0089720c,_ZTVN5mercs18cCameraControlInfoE,
 0089758c,_ZTVN5mercs16rEffectParamList11EffectParamE,
@@ -968,6 +969,7 @@ vaddr,name,unit
 008b6568,DAT_008b6568,
 008b6584,DAT_008b6584,
 008b6588,DAT_008b6588,
+008be5b0,DAT_008be5b0,
 008be710,DAT_008be710,
 008be728,DAT_008be728,
 008be72c,.data,src/engine/cArea

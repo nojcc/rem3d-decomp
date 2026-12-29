@@ -691,8 +691,8 @@ void cMerceChainSawStateAtkCutDown::vf2C(uCharaBase* chara) {
                 if (enemy->unk1194 & 0x200000) {
                     // the player's camera, by the method they share
                     uCameraManage* camera = static_cast<uPlayer*>(other)->FUN_005861c4();
-                    if (++camera->unk190 >= 4) {
-                        camera->unk190 = 3;
+                    if (++camera->mCruelType >= 4) {
+                        camera->mCruelType = 3;
                     }
                 }
                 FUN_0050c860(2);
