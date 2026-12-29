@@ -203,19 +203,6 @@ f32 sEffect::getForcePower() const {
     return mForcePower;
 }
 
-// A distance's two ends as a least value and a range, whichever end is the smaller. The name is ours.
-static inline MtRange makeRange(f32 low, f32 high) {
-    MtRange range;
-    if (low < high) {
-        range.low = low;
-        range.width = high - low;
-    } else {
-        range.low = high;
-        range.width = low - high;
-    }
-    return range;
-}
-
 MtRange sEffect::FUN_0071a8e8() const {
     return makeRange(mLodDist[LOD_HHM].low, mLodDist[LOD_HHM].high);
 }

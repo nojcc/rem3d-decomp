@@ -48,6 +48,19 @@ struct MtRange {
     }
 };
 
+// Two ends as a least value and a range, whichever end is the smaller. The name is ours.
+inline MtRange makeRange(f32 low, f32 high) {
+    MtRange range;
+    if (low < high) {
+        range.low = low;
+        range.width = high - low;
+    } else {
+        range.low = high;
+        range.width = low - high;
+    }
+    return range;
+}
+
 // The length of the vector (x, y, z).
 inline f32 MtLength(f32 x, f32 y, f32 z) {
     return sqrtf(x * x + y * y + z * z);
