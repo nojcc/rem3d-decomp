@@ -1,5 +1,5 @@
-#ifndef GAME_UNK_008D58D8_H
-#define GAME_UNK_008D58D8_H
+#ifndef GAME_S_DUO_MANAGER_H
+#define GAME_S_DUO_MANAGER_H
 
 #include "engine/MtNetObject.h"
 #include "engine/MtSingleton.h"
@@ -8,8 +8,8 @@ namespace mercs {
 
 // Probably keeps a list of objects to pass a session's events to: its functions have the arguments of
 // nNetwork::SessionListener's.
-class Unk008d58d8 {
-    MT_SINGLETON(Unk008d58d8)
+class sDuoManager : public MtSingleton<sDuoManager> {
+    MT_CLASS(sDuoManager)
 
     void FUN_005e0604();
     void FUN_005e07e0();
@@ -23,6 +23,8 @@ class Unk008d58d8 {
     void FUN_005e1f40(bool succeeded, const MtNetObject::Fatal* error);
     void FUN_005e2914();
     void FUN_005e2948();
+
+    char unk18[0x84];
 };
 
 } // namespace mercs
