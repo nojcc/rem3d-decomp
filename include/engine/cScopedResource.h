@@ -15,6 +15,12 @@ template <class T> class cScopedResource : public MtObject {
 
     cScopedResource() : mp(0) {
     }
+    // Holds the resource, with a reference added.
+    explicit cScopedResource(T* resource) : mp(resource) {
+        if (mp) {
+            mp->FUN_00697924();
+        }
+    }
     virtual ~cScopedResource() {
         releaseResource(mp);
     }
@@ -29,6 +35,11 @@ template <class T> class cScopedResource : public MtObject {
     void FUN_007fd758() const {
     }
 };
+
+namespace mercs {
+// Room for a holder of any resource, from the holders' allocator. What it is called is not known.
+cScopedResource<cResource>* FUN_005e4a9c(u32 size, u32 align);
+} // namespace mercs
 
 // Makes one of an array of holders hold a resource, releasing the one it held. The name is ours.
 template <class T> inline void setHeldResource(cScopedResource<T>* holders, u32 no, cResource* resource) {

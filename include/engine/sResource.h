@@ -4,6 +4,7 @@
 #include "engine/cResource.h"
 #include "engine/MtString.h"
 #include "engine/Unk0089b074.h"
+#include "engine/MtSingleton.h"
 #include "engine/cSystem.h"
 
 class MtStream;
@@ -87,11 +88,12 @@ class sResource : public cSystem {
     };
 
     // The names of the members are ours.
-    static MtAllocator* FUN_006a36f4();                // the class's allocator
-    void FUN_006a33e4();                               // what the button "Build Archive" calls
-    void FUN_006a39d0(cResource* resource, u32 probe); // takes a resource out of the table by its ID
-    void FUN_006a478c(rVramLoadList* list);            // adds to the lists
-    void FUN_006a4aa0(rVramLoadList* list);            // takes out of them
+    cResource* FUN_005e5374(const MtDTI& dti, u32 mode); // probably loads the resource a class is made with
+    static MtAllocator* FUN_006a36f4();                  // the class's allocator
+    void FUN_006a33e4();                                 // what the button "Build Archive" calls
+    void FUN_006a39d0(cResource* resource, u32 probe);   // takes a resource out of the table by its ID
+    void FUN_006a478c(rVramLoadList* list);              // adds to the lists
+    void FUN_006a4aa0(rVramLoadList* list);              // takes out of them
     void FUN_006a4a18(); // probably, on the thread that loads, waits while another has asked it to stop
     void FUN_006a4b30(); // probably lets loading go on
     void FUN_006a4b44(u32 value);
@@ -127,7 +129,7 @@ class sResource : public cSystem {
         return 0;
     }
 
-    static sResource* mpInstance;
+    MT_PLAIN_SINGLETON(sResource)
 
     // Where a member has a property, the name is the property's.
     TypeInfo mTypeInfo[1024];

@@ -74,6 +74,7 @@ class sItem : public cSystem, public Unk00899720<sItem> {
     virtual uWeapon* vf2C(u32 no);              // one of unk40
 
     void FUN_0055cfe4();
+    void FUN_0055f240(); // loads what the items and weapons are made with
     // Shoots an arrow from the owner's bow.
     uWeapon* FUN_0055e670(uCharaBase* owner, uWeapon* bow);
     uWeapon* FUN_0055ecf8(uCharaBase* owner, uWeapon* weapon);

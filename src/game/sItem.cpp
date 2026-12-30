@@ -1,6 +1,9 @@
 // The game's items.
 #include "game/sItem.h"
+#include <new>
 #include "game/classId.h"
+#include "game/uItGreenHerb.h"
+#include "game/uWpArrow.h"
 #include "game/uWpBullet.h"
 #include "game/uWpGndFlash.h"
 #include "game/uWpGndFlashEm.h"
@@ -16,8 +19,13 @@
 #include "game/uPlayer.h"
 #include "engine/MtDTI.h"
 #include "engine/sUnit.h"
+#include "engine/sResource.h"
+#include "engine/rArchive.h"
+#include "engine/cScopedResource.h"
 #include "game/sNetworkManage.h"
 #include "game/Unk005d224c.h"
+
+extern template class cScopedResource<cResource>;
 
 namespace mercs {
 
@@ -449,6 +457,34 @@ s32 sItem::UnkE4::FUN_0055fa24(uCharaBase* owner) {
     }
     return num;
 }
+
+// Loads what the items and weapons are made with, and holds it.
+// NON_MATCHING: the original allocates a holder as by an operator new of the holder's class that takes an alignment,
+// and tests the resource again as it builds the holder. Under that name the function would not lie where the original
+// has it, so it is called here by its address. 48 words differ, of 205 in the original and 207 here.
+#ifdef NON_MATCHING
+void sItem::FUN_0055f240() {
+    MtDTI classes[6] = {
+        uItGreenHerb::DTI, uWpBullet::DTI, uWpArrow::DTI, uWpGndHand::DTI, uWpGndFlash::DTI, uWpMine::DTI,
+    };
+    unk208.deleteAll();
+    cScopedResource<cResource>* holder;
+    for (u32 i = 0; i < 6; i++) {
+        cResource* resource = sResource::getInstance()->FUN_005e5374(classes[i], 1);
+        if (resource) {
+            holder = ::new (FUN_005e4a9c(sizeof(cScopedResource<cResource>), 16)) cScopedResource<cResource>(resource);
+            if (holder) {
+                resource->FUN_00697960();
+                unk208.push(holder);
+            }
+        }
+    }
+    cResource* resource = sResource::getInstance()->vf30(rArchive::DTI, "archive\\WeaponExplode", 1);
+    holder = ::new (FUN_005e4a9c(sizeof(cScopedResource<cResource>), 16)) cScopedResource<cResource>(resource);
+    resource->FUN_00697960();
+    unk208.push(holder);
+}
+#endif
 
 void sItem::UnkE4::FUN_0055f698() {
     FUN_005601d0();
