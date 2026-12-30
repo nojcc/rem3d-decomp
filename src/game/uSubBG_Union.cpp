@@ -6,8 +6,9 @@
 namespace mercs {
 
 #ifdef NON_MATCHING
-// 004bbbc0. Differs in two calls: the original has cPrimBuffer::FUN_001ca3a0 in place, and it asks for the depth and
-// checks its sign. Registers and stack slots differ with them.
+// 004bbbc0. Differs: the original has cPrimBuffer::FUN_001ca3a0 in place, and it asks for the depth and checks its
+// sign: the linker put the callee's "mov r0, #0" in place of the call, so which function it is cannot be told.
+// Registers and stack slots differ with them.
 void uSubBG_Union::vf2C(cDraw* context) {
     rTexture* texture = mpTexture;
     if (!texture) {
