@@ -92,14 +92,28 @@ class sResource : public cSystem {
     void FUN_006a4a18(); // probably, on the thread that loads, waits while another has asked it to stop
     void FUN_006a4b30(); // probably lets loading go on
     void FUN_006a4b44(u32 value);
-    void FUN_006a4b58();                    // probably stops loading, waiting until it has stopped
-    void FUN_006a4cac(cResource* resource); // adds a reference
+    void FUN_006a4b58();                        // probably stops loading, waiting until it has stopped
+    void FUN_006a4cac(cResource* resource);     // adds a reference
+    bool FUN_006a4bdc(u64 id);                  // whether one of the lists has the ID
+    cResource* FUN_006a5a00(u64 id, u32 probe); // the resource in the table that has the ID
     // Whether something is being loaded, probably. The name is ours.
     bool isLoading() {
         FUN_0064eee4();
         bool loading = unkD0BC || unkD074;
         FUN_0064ef7c();
         return loading;
+    }
+
+    // What is kept of a class of resources, or zero. The name is ours.
+    TypeInfo* findTypeInfo(const MtDTI* dti) {
+        u32 i = 0;
+        while (i < mTypeNum) {
+            if (mTypeInfo[i].mpDTI == dti) {
+                return &mTypeInfo[i];
+            }
+            ++i;
+        }
+        return 0;
     }
 
     static sResource* mpInstance;

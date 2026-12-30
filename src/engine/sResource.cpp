@@ -2,6 +2,7 @@
 
 #include "engine/MtPropertyList.h"
 #include "engine/rArchive.h"
+#include "engine/rVramLoadList.h"
 #include "sdk/svc.h"
 #include <stdio.h>
 #include <string.h>
@@ -43,6 +44,32 @@ void sResource::RemoteInfo::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mFolderName", MtProperty::TYPE_CSTRING, &sResource::RemoteInfo::getFolderName,
                                   &sResource::RemoteInfo::setFolderName));
 }
+
+// 006a3634. Not matched: the original keeps the count in r3 and the address of the entry in r2 in the search, here the
+// two are exchanged, and it puts the path in place before the mode for the call.
+#ifdef NON_MATCHING
+cResource* FUN_006a3634(sResource* resources, cResource* resource, u32 mode) {
+    if (resource && (resource->mAttr & 8)) {
+        const MtDTI* dti = resource->getDTI()->mpParent;
+        for (;;) {
+            if (!dti) {
+                return 0;
+            }
+            if (!(dti->mAttr & 1)) {
+                break;
+            }
+            dti = dti->mpParent;
+        }
+        sResource::TypeInfo* info = resources->findTypeInfo(dti);
+        if (info && (info->mAttr & 0x10)) {
+            if (cResource* other = resources->vf30(*dti, resource->mPath, mode)) {
+                return other;
+            }
+        }
+    }
+    return 0;
+}
+#endif
 
 MtAllocator* sResource::FUN_006a36f4() {
     return DTI.FUN_008048e0();
@@ -159,6 +186,34 @@ void sResource::FUN_006a4cac(cResource* resource) {
     FUN_0064eee4();
     ++resource->mRefCount;
     FUN_0064ef7c();
+}
+
+bool sResource::FUN_006a4bdc(u64 id) {
+    bool found = false;
+    FUN_0064eee4();
+    for (VramLoadNode* node = mpVramLoadTop; node; node = node->mpNext) {
+        for (u32 i = 0; i < node->mpList->getNum(); ++i) {
+            if (node->mpList->FUN_0020a398(id)) {
+                found = true;
+            }
+        }
+    }
+    FUN_0064ef7c();
+    return found;
+}
+
+cResource* sResource::FUN_006a5a00(u64 id, u32 probe) {
+    cResource** slot = mpResources[static_cast<u32>(id >> probe) & 0x7ff];
+    for (int i = 0; i < 4; ++i) {
+        cResource* resource = slot[i];
+        if (resource && resource->mID == id) {
+            return resource;
+        }
+    }
+    if (probe < 16) {
+        return FUN_006a5a00(id, probe + 1);
+    }
+    return 0;
 }
 
 void sResource::TypeInfo::vf10(MtPropertyList* list) {

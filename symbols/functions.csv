@@ -1047,6 +1047,7 @@ vaddr,name,mangled
 00209788,rCnsTinyChain::MyDTI::~MyDTI,_ZN13rCnsTinyChain5MyDTID1Ev
 0020978c,rCnsTinyChain::vf3C,_ZN13rCnsTinyChain4vf3CEv
 00209814,rCnsTinyChain::~rCnsTinyChain,_ZN13rCnsTinyChainD0Ev
+0020a398,rVramLoadList::FUN_0020a398,_ZN13rVramLoadList12FUN_0020a398Ey
 0020cedc,uCnsTinyChain::cChainNode::FUN_0020cedc,_ZN13uCnsTinyChain10cChainNode12FUN_0020cedcEv
 00216bd8,uGUIScheduler::vf5C,_ZN13uGUIScheduler4vf5CEP9cResource
 00216c1c,uGUIScheduler::vf10,_ZN13uGUIScheduler4vf10EP14MtPropertyList
@@ -5224,6 +5225,7 @@ vaddr,name,mangled
 006a4b30,sResource::FUN_006a4b30,_ZN9sResource12FUN_006a4b30Ev
 006a4b44,sResource::FUN_006a4b44,_ZN9sResource12FUN_006a4b44Ej
 006a4b58,sResource::FUN_006a4b58,_ZN9sResource12FUN_006a4b58Ev
+006a4bdc,sResource::FUN_006a4bdc,_ZN9sResource12FUN_006a4bdcEy
 006a4c74,sResource::vf1C,_ZN9sResource4vf1CEv
 006a4c78,sResource::MyDTI::~MyDTI,_ZN9sResource5MyDTID1Ev
 006a4c7c,sResource::vf18,_ZN9sResource4vf18Ev
@@ -5236,6 +5238,7 @@ vaddr,name,mangled
 006a59b0,sResource::TypeInfo::setSuper,_ZN9sResource8TypeInfo8setSuperEPKc
 006a59d4,sResource::TypeInfo::~TypeInfo,_ZN9sResource8TypeInfoD0Ev
 006a59fc,sResource::TypeInfo::~TypeInfo,_ZN9sResource8TypeInfoD1Ev
+006a5a00,sResource::FUN_006a5a00,_ZN9sResource12FUN_006a5a00Eyj
 006a5e60,sResource::sResource,_ZN9sResourceC1Ejj
 006a9db4,uCnsGroup::vf80,_ZN9uCnsGroup4vf80Ej
 006a9e10,uCnsGroup::FUN_006a9e10,_ZN9uCnsGroup12FUN_006a9e10Ev

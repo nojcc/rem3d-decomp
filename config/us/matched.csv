@@ -795,6 +795,7 @@ address,name,unit
 00209788,_ZN13rCnsTinyChain5MyDTID1Ev,src/engine/rCnsTinyChain
 0020978c,_ZN13rCnsTinyChain4vf3CEv,src/engine/rCnsTinyChain
 00209814,_ZN13rCnsTinyChainD0Ev,src/engine/rCnsTinyChain
+0020a398,_ZN13rVramLoadList12FUN_0020a398Ey,src/engine/rVramLoadList
 0020cedc,_ZN13uCnsTinyChain10cChainNode12FUN_0020cedcEv,src/engine/uCnsTinyChain
 00216bd8,_ZN13uGUIScheduler4vf5CEP9cResource,src/engine/uGUI
 00216c1c,_ZN13uGUIScheduler4vf10EP14MtPropertyList,src/engine/uGUI
@@ -3980,6 +3981,7 @@ address,name,unit
 006a4b30,_ZN9sResource12FUN_006a4b30Ev,src/engine/sResource
 006a4b44,_ZN9sResource12FUN_006a4b44Ej,src/engine/sResource
 006a4b58,_ZN9sResource12FUN_006a4b58Ev,src/engine/sResource
+006a4bdc,_ZN9sResource12FUN_006a4bdcEy,src/engine/sResource
 006a4c74,_ZN9sResource4vf1CEv,src/engine/sResource
 006a4c78,_ZN9sResource5MyDTID1Ev,src/engine/sResource
 006a4c7c,_ZN9sResource4vf18Ev,src/engine/sResource
@@ -3992,6 +3994,7 @@ address,name,unit
 006a59b0,_ZN9sResource8TypeInfo8setSuperEPKc,src/engine/sResource
 006a59d4,_ZN9sResource8TypeInfoD0Ev,src/engine/sResource
 006a59fc,_ZN9sResource8TypeInfoD1Ev,src/engine/sResource
+006a5a00,_ZN9sResource12FUN_006a5a00Eyj,src/engine/sResource
 006a9db4,_ZN9uCnsGroup4vf80Ej,src/engine/uCnsGroup
 006a9e10,_ZN9uCnsGroup12FUN_006a9e10Ev,src/engine/uCnsGroup
 006a9e18,_ZN9uCnsGroup4vf64Ev,src/engine/uCnsGroup
