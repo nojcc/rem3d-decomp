@@ -645,3 +645,11 @@ void sCollision::vf28() {
     unk4748.FUN_0017d578();
     unk4748.FUN_0017d4d4();
 }
+
+void sCollision::FUN_0014f0bc(MtObject* object) {
+    unk46C0.FUN_0014f0c8(object);
+}
+
+void sCollision::FUN_0014f1b4(MtObject* object) {
+    unk46C0.FUN_0014f1c0(object);
+}

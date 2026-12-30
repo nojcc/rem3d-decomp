@@ -236,6 +236,10 @@ vaddr,name,mangled
 0014eec8,sCollision::TriangleInfo::TriangleInfo,_ZN10sCollision12TriangleInfoC1Ev
 0014ef2c,sCollision::TriangleInfo::~TriangleInfo,_ZN10sCollision12TriangleInfoD0Ev
 0014efa4,sCollision::TriangleInfo::~TriangleInfo,_ZN10sCollision12TriangleInfoD1Ev
+0014f0bc,sCollision::FUN_0014f0bc,_ZN10sCollision12FUN_0014f0bcEP8MtObject
+0014f0c8,sCollision::cSbcSkinMesh::FUN_0014f0c8,_ZN10sCollision12cSbcSkinMesh12FUN_0014f0c8EP8MtObject
+0014f1b4,sCollision::FUN_0014f1b4,_ZN10sCollision12FUN_0014f1b4EP8MtObject
+0014f1c0,sCollision::cSbcSkinMesh::FUN_0014f1c0,_ZN10sCollision12cSbcSkinMesh12FUN_0014f1c0EP8MtObject
 0014f2b4,sCollision::cSbcSkinMesh::vf10,_ZN10sCollision12cSbcSkinMesh4vf10EP14MtPropertyList
 0014f74c,sCollision::cSbcSkinMesh::~cSbcSkinMesh,_ZN10sCollision12cSbcSkinMeshD0Ev
 0014f778,sCollision::cSbcSkinMesh::~cSbcSkinMesh,_ZN10sCollision12cSbcSkinMeshD1Ev

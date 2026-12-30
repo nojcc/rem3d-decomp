@@ -373,6 +373,9 @@ class sCollision : public cSystem {
 
         void FUN_0014f534();
         void FUN_003013dc(); // empties its tree
+        // These take a uDynamicSbc into the list and out again; nothing happens for another object.
+        void FUN_0014f0c8(MtObject* object);
+        void FUN_0014f1c0(MtObject* object);
         void setUnk6C() {
             unk6C = true;
         }
@@ -845,6 +848,9 @@ class sCollision : public cSystem {
     void FUN_001523a4();
     void FUN_001523e8(u32 index, u32 parts, bool value);
     void FUN_0015242c();
+    // Call FUN_0014f0c8 and FUN_0014f1c0 of the skinned meshes.
+    void FUN_0014f0bc(MtObject* object);
+    void FUN_0014f1b4(MtObject* object);
     void FUN_00152430(f32 angle); // sets the slope angle
     // Probably moves a sphere or a capsule from prev to pos against the sbcs; hit says what was met and pos where
     // it ends.

@@ -1953,6 +1953,7 @@ vaddr,name,unit
 00918398,_ZN9uCnsGroup5cNode3DTIE,
 009183bc,_ZN9uCnsGroup6cGroup3DTIE,
 009183e0,_ZN9uCnsGroup9cCnsChild3DTIE,
+00918404,_ZN11uDynamicSbc3DTIE,
 00918428,_ZN9uEffect2D3DTIE,
 0091844c,_ZN14uEffectEmitter3DTIE,
 009184b8,_ZN12uGrassEffect3DTIE,
