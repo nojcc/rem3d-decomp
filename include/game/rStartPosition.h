@@ -34,6 +34,8 @@ class rStartPosition : public cResource {
     virtual ~rStartPosition();
     virtual void vf10(MtPropertyList* list);
 
+    PointData* FUN_005d9ce4(u32 no); // the start of that number, or 0
+
     MtArray mPointArray;
 };
 
