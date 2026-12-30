@@ -38,8 +38,8 @@ class uLaserSight : public uWeapon {
     MtVector3 unk1050; // probably which way the ray goes
     f32 unk1060;
     MtVector3 unk1068;
-    u32 unk1078;
-    bool unk107C;
+    uCoord* unk1078; // probably whose hands it is in
+    bool unk107C;    // probably whether that is a character
     bool unk107D;
     char unk107E[2];
 };

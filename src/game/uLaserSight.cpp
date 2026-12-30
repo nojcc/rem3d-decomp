@@ -1,6 +1,8 @@
 // The sight of a weapon.
 #include "game/uLaserSight.h"
 #include "game/cFightCollision.h"
+#include "game/cObjectAdjust.h"
+#include "game/cStageAdjust.h"
 #include "game/classId.h"
 #include "engine/MtGeomCapsule.h"
 #include "engine/MtIntersect.h"
@@ -10,6 +12,8 @@
 #include "engine/MtPropertyList.h"
 #include "engine/MtSphere.h"
 #include "engine/sCollision.h"
+#include "engine/sCamera.h"
+#include "engine/uCamera.h"
 
 namespace mercs {
 
@@ -151,9 +155,63 @@ void uLaserSight::vf18() {
         part->unkF8 = unk100C ? 5 : 0x10e;
     }
     mAttackCollision->FUN_005ed954(false);
-    unk1078 = 0;
+    unk1078 = nullptr;
     unk107C = false;
     unk107D = false;
+}
+#endif
+
+// NON_MATCHING: the original measures the beam from registers where this goes through memory, and puts the two
+// ways of making the direction a unit vector in another order. 288 words against 267.
+#ifdef NON_MATCHING
+void uLaserSight::vf24() {
+    uWeapon::vf24();
+    if (mAttackCollision->unk18) {
+        unk1068 = DAT_008edab0;
+        Unk005ed758* part = mAttackCollision->FUN_005ed758(0);
+        if (part && part->FUN_005e5688(0)) {
+            unk1040 = part->FUN_005e56c0(0);
+            unk1060 = (unk1040 - unk1020).length();
+            part->FUN_005e592c();
+            const uCamera* camera = DAT_008be7a8->getViewport(0).mpCamera;
+            if (camera) {
+                unk1068 = camera->getTargetPos() - camera->getCameraPos();
+                if (camera->getCameraPos() != camera->getTargetPos()) {
+                    unk1068 *= 1.0f / unk1068.length();
+                } else {
+                    unk1068 = unk1068.getNormalized();
+                }
+            }
+        }
+    }
+    if (unk1078 && !(unk1078->mBeFlag == 2 || unk1078->mBeFlag == 1)) {
+        unk1078 = nullptr;
+    }
+    if (mpParent) {
+        uCoord* owner = mpParent->mpParent;
+        if (owner != unk1078) {
+            unk1078 = owner;
+            u32 id = owner->getDTI()->mID;
+            unk107C = isPlayerId(id) || isEnemyId(id);
+            if (!unk107C) {
+                unk107D = false;
+                return;
+            }
+            uCharaBase* chara = static_cast<uCharaBase*>(unk1078);
+            if (isPlayerId(chara->FUN_006fc83c())) {
+                unk107D = chara->unkCC0 == 1;
+            }
+        }
+        if (unk107C) {
+            uCharaBase* chara = static_cast<uCharaBase*>(unk1078);
+            if (chara->unkCE8) {
+                unk1010 += chara->mObjectAdj->getUnk48() + chara->mStageAdj->getUnk30();
+                unk1020 += chara->mObjectAdj->getUnk48() + chara->mStageAdj->getUnk30();
+                unk1030 += chara->mObjectAdj->getUnk48() + chara->mStageAdj->getUnk30();
+                unk1040 += chara->mObjectAdj->getUnk48() + chara->mStageAdj->getUnk30();
+            }
+        }
+    }
 }
 #endif
 

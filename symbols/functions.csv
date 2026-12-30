@@ -2991,6 +2991,7 @@ vaddr,name,mangled
 004f7214,mercs::uLaserSight::MyDTI::~MyDTI,_ZN5mercs11uLaserSight5MyDTID1Ev
 004f7218,mercs::uLaserSight::vf18,_ZN5mercs11uLaserSight4vf18Ev
 004f7340,mercs::uLaserSight::vf8C,_ZN5mercs11uLaserSight4vf8CEv
+004f74a8,mercs::uLaserSight::vf24,_ZN5mercs11uLaserSight4vf24Ev
 004f78d4,mercs::uLaserSight::FUN_004f78d4,_ZN5mercs11uLaserSight12FUN_004f78d4EPNS_10uCharaBaseE
 004f78e0,mercs::uLaserSight::FUN_004f78e0,_ZN5mercs11uLaserSight12FUN_004f78e0EPNS_7uWeaponE
 004f7918,mercs::uLaserSight::uLaserSight,_ZN5mercs11uLaserSightC1Ev
@@ -4240,6 +4241,7 @@ vaddr,name,mangled
 00591ef4,mercs::uWeapon::vf8C,_ZN5mercs7uWeapon4vf8CEv
 0059379c,mercs::uWeapon::vf90,_ZN5mercs7uWeapon4vf90Ev
 005937b8,mercs::uWeapon::FUN_005937b8,_ZN5mercs7uWeapon12FUN_005937b8ERK9MtVector3j
+00594020,mercs::uWeapon::vf24,_ZN5mercs7uWeapon4vf24Ev
 00596e28,mercs::uWeapon::uWeapon,_ZN5mercs7uWeaponC1Ev
 005970f0,mercs::uWeapon::~uWeapon,_ZN5mercs7uWeaponD0Ev
 005971c8,mercs::uWeapon::~uWeapon,_ZN5mercs7uWeaponD1Ev
@@ -4676,6 +4678,7 @@ vaddr,name,mangled
 005e5374,sResource::FUN_005e5374,_ZN9sResource12FUN_005e5374ERK5MtDTIj
 005e5688,mercs::Unk005ed758::FUN_005e5688,_ZN5mercs11Unk005ed75812FUN_005e5688Ei
 005e56c0,mercs::Unk005ed758::FUN_005e56c0,_ZN5mercs11Unk005ed75812FUN_005e56c0Ei
+005e592c,mercs::Unk005ed758::FUN_005e592c,_ZN5mercs11Unk005ed75812FUN_005e592cEv
 005e6e2c,mercs::cStageAdjust::FUN_005e6e2c,_ZN5mercs12cStageAdjust12FUN_005e6e2cEv
 005e6eb8,mercs::cStageAdjust::FUN_005e6eb8,_ZN5mercs12cStageAdjust12FUN_005e6eb8EP9MtVector3
 005e7a00,mercs::cStageAdjust::FUN_005e7a00,_ZN5mercs12cStageAdjust12FUN_005e7a00Ej

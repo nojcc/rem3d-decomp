@@ -24,6 +24,7 @@ struct Unk005ed758 {
     void FUN_005e5a20(const rAttackParam::AttackParam* attack);
     Unk005e5688* FUN_005e5688(s32 no); // probably the no-th of 16 that it holds
     MtVector3 FUN_005e56c0(s32 no);    // probably where that hit is
+    void FUN_005e592c();
 
     char unk00[0x90];
     uCharaBase* unk90; // probably who it belongs to
