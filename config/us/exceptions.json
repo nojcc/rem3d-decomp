@@ -430,6 +430,7 @@
     {"file": "src/engine/nNetworkProtocol.cpp", "symbol": "nNetwork::PacketQueue<nNetwork::ProtocolBroadcast::Header>::vf10", "kind": "unplaced-slot", "reason": "The template's property list is not matched yet, so its copies are not placed; see its comment."},
     {"file": "src/engine/nNetworkProtocol.cpp", "symbol": "nNetwork::PacketQueue<nNetwork::ProtocolHybrid::Header>::vf10", "kind": "unplaced-slot", "reason": "The template's property list is not matched yet, so its copies are not placed; see its comment."},
     {"file": "src/engine/nNetworkProtocol.cpp", "symbol": "nNetwork::PacketQueue<nNetwork::ProtocolUnrel::Header>::vf10", "kind": "unplaced-slot", "reason": "The template's property list is not matched yet, so its copies are not placed; see its comment."},
-    {"file": "src/engine/sAI.cpp", "symbol": "sAI::vf1C", "kind": "unplaced-slot", "reason": "Written and not matched, and built outside NON_MATCHING without a row because the file's table of constants starts with what it reads. The original's function is 004682c8."}
+    {"file": "src/engine/sAI.cpp", "symbol": "sAI::vf1C", "kind": "unplaced-slot", "reason": "Written and not matched, and built outside NON_MATCHING without a row because the file's table of constants starts with what it reads. The original's function is 004682c8."},
+    {"file": "src/engine/cGridCollision.cpp", "symbol": "cGridCollision::queryList", "kind": "no-slot", "reason": "A private inline member, with a name of ours, that only NON_MATCHING code keeps out of line. The image has the walk in place in every function that makes it."}
   ]
 }

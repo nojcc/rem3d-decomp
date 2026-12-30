@@ -1459,8 +1459,20 @@ vaddr,name,mangled
 00228fbc,cGUIObjTexture::FUN_00228fbc,_ZN14cGUIObjTexture12FUN_00228fbcEj
 00229240,cGUIObjTexture::FUN_00229240,_ZN14cGUIObjTexture12FUN_00229240ERK8MtFloat4
 002292b0,cGUIObjTexture::FUN_002292b0,_ZN14cGUIObjTexture12FUN_002292b0Ej
+0022a270,cGridCollision::FUN_0022a270,_ZN14cGridCollision12FUN_0022a270EPK10MtGeometryPS_MS_FjiijPK12TriangleCallPK13TriangleStampES6_jb
+0022aeb0,cGridCollision::vf10,_ZN14cGridCollision4vf10EP14MtPropertyList
+0022b3bc,cGridCollision::FUN_0022b3bc,_ZN14cGridCollision12FUN_0022b3bcEPK10MtGeometryPS_MS_FjiijPK12TriangleCallPK13TriangleStampES6_j
+0022c700,cGridCollision::FUN_0022c700,_ZN14cGridCollision12FUN_0022c700EiiPj
+0022c7a8,cGridCollision::FUN_0022c7a8,_ZN14cGridCollision12FUN_0022c7a8EiiPt
+0022cd10,cGridCollision::FUN_0022cd10,_ZN14cGridCollision12FUN_0022cd10EPKNS_5RangeEj
+0022cd58,cGridCollision::FUN_0022cd58,_ZN14cGridCollision12FUN_0022cd58EiijPK12TriangleCallPK13TriangleStamp
+0022d0c0,cGridCollision::FUN_0022d0c0,_ZN14cGridCollision12FUN_0022d0c0EiiPKNS_5QueryE
+0022d908,cGridCollision::FUN_0022d908,_ZN14cGridCollision12FUN_0022d908EiiPKNS_5QueryE
 0022e738,cGridCollision::FUN_0022e738,_ZN14cGridCollision12FUN_0022e738ER11Unk001de250
+0022e74c,cGridCollision::FUN_0022e74c,_ZN14cGridCollision12FUN_0022e74cEv
 0022ebf4,cGridCollision::cGridCollision,_ZN14cGridCollisionC1Ev
+0022ecb4,cGridCollision::~cGridCollision,_ZN14cGridCollisionD0Ev
+0022ecf0,cGridCollision::~cGridCollision,_ZN14cGridCollisionD1Ev
 0022ed14,cGridCollision::operator new,_ZN14cGridCollisionnwEjj
 0022f544,cPrimTexHandle::FUN_0022f544,_ZN14cPrimTexHandle12FUN_0022f544Ev
 0022f5b8,cPrimTexHandle::MyDTI::~MyDTI,_ZN14cPrimTexHandle5MyDTID1Ev
@@ -1610,6 +1622,7 @@ vaddr,name,mangled
 00240db0,MtCollisionUtil::MtArrayCustom::vf10,_ZN15MtCollisionUtil13MtArrayCustom4vf10EP14MtPropertyList
 0024135c,sCollision::cColArray::~cColArray,_ZN10sCollision9cColArrayD1Ev
 00241360,MtCollisionUtil::MtArrayCustom::~MtArrayCustom,_ZN15MtCollisionUtil13MtArrayCustomD1Ev
+00243a98,Unk007ce528<unsigned int>::~Unk007ce528,_ZN11Unk007ce528IjED1Ev
 00245420,MtHeapAllocator::vf10,_ZN15MtHeapAllocator4vf10EP14MtPropertyList
 002454e8,MtHeapAllocator::MyDTI::~MyDTI,_ZN15MtHeapAllocator5MyDTID1Ev
 002454ec,MtHeapAllocator::memFree,_ZN15MtHeapAllocator7memFreeEPv
@@ -7101,6 +7114,8 @@ vaddr,name,mangled
 006c4a9c,cGUIObjTexture::FUN_006c4a9c,_ZNK14cGUIObjTexture12FUN_006c4a9cEv
 006c4ab0,cGUIObjTexture::FUN_006c4ab0,_ZNK14cGUIObjTexture12FUN_006c4ab0Ev
 006c4abc,cGUIObjTexture::MyDTI::newInstance,_ZNK14cGUIObjTexture5MyDTI11newInstanceEv
+006c4b54,cGridCollision::MyDTI::newInstance,_ZNK14cGridCollision5MyDTI11newInstanceEv
+006c4b94,cGridCollision::getDTI,_ZNK14cGridCollision6getDTIEv
 006c4cf4,cPrimTexHandle::MyDTI::newInstance,_ZNK14cPrimTexHandle5MyDTI11newInstanceEv
 006c4d58,cPrimTexHandle::getDTI,_ZNK14cPrimTexHandle6getDTIEv
 006c543c,rGrass2Setting::MyDTI::newInstance,_ZNK14rGrass2Setting5MyDTI11newInstanceEv
@@ -8797,6 +8812,10 @@ vaddr,name,mangled
 007ce428,Unk007ce378<sCollision::cSbcMoveResetReserveInfoAll>::~Unk007ce378,_ZN11Unk007ce378IN10sCollision27cSbcMoveResetReserveInfoAllEED1Ev
 007ce478,Unk007ce378<unsigned int>::vf08,_ZN11Unk007ce378IjE4vf08Ev
 007ce4d8,Unk007ce378<unsigned int>::~Unk007ce378,_ZN11Unk007ce378IjED1Ev
+007ce528,Unk007ce528<unsigned int>::vf08,_ZN11Unk007ce528IjE4vf08Ev
+007ce568,Unk007ce528<unsigned int>::Unk007ce528,_ZN11Unk007ce528IjEC1Ev
+007ce588,Unk007ce528<unsigned short>::vf08,_ZN11Unk007ce528ItE4vf08Ev
+007ce5c8,Unk007ce528<unsigned short>::Unk007ce528,_ZN11Unk007ce528ItEC1Ev
 007d7fa8,app::OwnedPtr<app::cFlowStateBase>::~OwnedPtr,_ZN3app8OwnedPtrINS_14cFlowStateBaseEED1Ev
 007d8014,app::Unk007d8014::~Unk007d8014,_ZN3app11Unk007d8014D1Ev
 007da4f4,"__rw::__rb_tree<MtString, MtString, __rw::__ident<MtString, MtString>, std::less<MtString>, MtStlAllocator<MtString> >::erase",_ZN4__rw9__rb_treeI8MtStringS1_NS_7__identIS1_S1_EESt4lessIS1_E14MtStlAllocatorIS1_EE5eraseENS_14__rw_tree_iterIS1_iPS1_RS1_NS_17__rw_rb_tree_nodeIS7_S1_S1_S3_EEEESE_

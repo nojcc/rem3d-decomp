@@ -144,7 +144,6 @@ class rCollision : public cResource {
     PartsInfo* FUN_0016b938(u32 no);
     Vertex* FUN_0016d768(u32 no); // the first vertex of the part at no
     // Gives func, a test of owner, the triangles of the part at index that shape reaches; true if one said so.
-    typedef bool (sCollision::*TriangleFunc)(Unk0014c964& work, u32 index, u32 flag);
     bool FUN_00140400(u32 index, MtGeometry* shape, sCollision* owner, TriangleFunc func, Unk0014c964& work,
                       u32 thread);
 

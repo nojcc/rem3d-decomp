@@ -12,13 +12,14 @@
 #include "engine/MtSingleton.h"
 #include "engine/MtVector.h"
 #include "engine/Unk00267658.h"
-#include "engine/cResource.h"
-#include "engine/rCollision.h"
-#include "engine/cScrCommonFilter.h"
+#include "engine/ValueList.h"
 #include "engine/cCollisionNode.h"
 #include "engine/cDynamicBVHCollision.h"
+#include "engine/cResource.h"
 #include "engine/cScrCollisionMoveMatrix.h"
+#include "engine/cScrCommonFilter.h"
 #include "engine/cSystem.h"
+#include "engine/rCollision.h"
 #include <float.h>
 #include <string.h>
 
@@ -90,20 +91,18 @@ template <class T> class Unk007ce190 {
 };
 
 // This one holds values, in memory that it takes and frees itself.
-template <class T> class Unk007ce378 {
+template <class T> class Unk007ce378 : public ValueList<T> {
   public:
     virtual ~Unk007ce378() {
         vf08();
     }
     // Probably empties the list.
     virtual void vf08() {
-        if (mpArray) {
-            DAT_008ee120[4]->memFree(mpArray);
-            mpArray = 0;
-        }
-        mNum = 0;
-        mCapacity = 0;
+        this->clear();
     }
+
+    using ValueList<T>::mNum;
+    using ValueList<T>::mpArray;
 
     T* get(u32 index) {
         return &mpArray[index];
@@ -111,10 +110,6 @@ template <class T> class Unk007ce378 {
     void setNum(u32 num) {
         mNum = num;
     }
-
-    u32 mNum;
-    u32 mCapacity;
-    T* mpArray;
 };
 
 // Collision between the objects of the game. The translated names of members are those of the property labels.
@@ -947,7 +942,7 @@ class sCollision : public cSystem {
     // What FUN_001747e0 does for one class of shape. The name is ours.
     template <class T> bool testPart(T* shape, Sbc* sbc, u32 index, Unk0014c964& work, u32 thread);
     // Probably tests the triangle at index of the part that work is at.
-    bool FUN_00163c04(Unk0014c964& work, u32 index, u32 flag);
+    bool FUN_00163c04(Unk0014c964& work, u32 index, const TriangleStamp* stamp);
     void FUN_001540c0();
     f32 FUN_00156104(); // the ceiling angle
     // What a surface is, from the y of its normal and how it is asked for: probably 1 for ground, 2 for slope, 4 for
