@@ -65,6 +65,29 @@ void sResource::FUN_006a39d0(cResource* resource, u32 probe) {
     }
 }
 
+// 006a478c. Not matched: the original branches around the part that links the node to the one that was first; here
+// those instructions are conditional.
+#ifdef NON_MATCHING
+void sResource::FUN_006a478c(rVramLoadList* list) {
+    if (!list) {
+        return;
+    }
+    FUN_0064eee4();
+    VramLoadNode* node = mppVramLoadFree[mVramLoadNum];
+    node->mpList = list;
+    ++mVramLoadNum;
+    node->mpPrev = 0;
+    if (!mpVramLoadTop) {
+        node->mpNext = 0;
+    } else {
+        node->mpNext = mpVramLoadTop;
+        mpVramLoadTop->mpPrev = node;
+    }
+    mpVramLoadTop = node;
+    FUN_0064ef7c();
+}
+#endif
+
 // 006a4a18. Not matched: it reads the thread handle from the file's constant table, which also holds the pointers
 // that the vf10 functions of this file use, and those are not written.
 #ifdef NON_MATCHING
@@ -84,6 +107,29 @@ void sResource::FUN_006a4a18() {
     }
 }
 #endif
+
+void sResource::FUN_006a4aa0(rVramLoadList* list) {
+    if (!list) {
+        return;
+    }
+    FUN_0064eee4();
+    for (VramLoadNode* node = mpVramLoadTop; node; node = node->mpNext) {
+        if (node->mpList == list) {
+            --mVramLoadNum;
+            if (node->mpPrev) {
+                node->mpPrev->mpNext = node->mpNext;
+            } else {
+                mpVramLoadTop = node->mpNext;
+            }
+            if (node->mpNext) {
+                node->mpNext->mpPrev = node->mpPrev;
+            }
+            mppVramLoadFree[mVramLoadNum] = node;
+            break;
+        }
+    }
+    FUN_0064ef7c();
+}
 
 void sResource::FUN_006a4b30() {
     unkC05C = false;

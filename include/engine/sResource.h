@@ -4,6 +4,8 @@
 #include "engine/cResource.h"
 #include "engine/cSystem.h"
 
+class rVramLoadList;
+
 // Loads and keeps the resources.
 class sResource : public cSystem {
     MT_CLASS(sResource)
@@ -62,11 +64,18 @@ class sResource : public cSystem {
         u32 unk8C; // the length of mFolderName
     };
 
-    struct VramLoadNode;
+    // A link in the list of the lists of resources to load into video memory. The names are ours.
+    struct VramLoadNode {
+        rVramLoadList* mpList;
+        VramLoadNode* mpNext;
+        VramLoadNode* mpPrev;
+    };
 
     // The names of the members are ours.
     static MtAllocator* FUN_006a36f4();                // the class's allocator
     void FUN_006a39d0(cResource* resource, u32 probe); // takes a resource out of the table by its ID
+    void FUN_006a478c(rVramLoadList* list);            // adds to the lists
+    void FUN_006a4aa0(rVramLoadList* list);            // takes out of them
     void FUN_006a4a18(); // probably, on the thread that loads, waits while another has asked it to stop
     void FUN_006a4b30(); // probably lets loading go on
     void FUN_006a4b44(u32 value);

@@ -5086,6 +5086,7 @@ vaddr,name,mangled
 006a2b18,sResource::RemoteInfo::~RemoteInfo,_ZN9sResource10RemoteInfoD0Ev
 006a36f4,sResource::FUN_006a36f4,_ZN9sResource12FUN_006a36f4Ev
 006a39d0,sResource::FUN_006a39d0,_ZN9sResource12FUN_006a39d0EP9cResourcej
+006a4aa0,sResource::FUN_006a4aa0,_ZN9sResource12FUN_006a4aa0EP13rVramLoadList
 006a4b30,sResource::FUN_006a4b30,_ZN9sResource12FUN_006a4b30Ev
 006a4b44,sResource::FUN_006a4b44,_ZN9sResource12FUN_006a4b44Ej
 006a4b58,sResource::FUN_006a4b58,_ZN9sResource12FUN_006a4b58Ev

@@ -3893,6 +3893,7 @@ address,name,unit
 006a2b18,_ZN9sResource10RemoteInfoD0Ev,src/engine/sResource
 006a36f4,_ZN9sResource12FUN_006a36f4Ev,src/engine/sResource
 006a39d0,_ZN9sResource12FUN_006a39d0EP9cResourcej,src/engine/sResource
+006a4aa0,_ZN9sResource12FUN_006a4aa0EP13rVramLoadList,src/engine/sResource
 006a4b30,_ZN9sResource12FUN_006a4b30Ev,src/engine/sResource
 006a4b44,_ZN9sResource12FUN_006a4b44Ej,src/engine/sResource
 006a4b58,_ZN9sResource12FUN_006a4b58Ev,src/engine/sResource
