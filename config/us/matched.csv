@@ -2435,6 +2435,7 @@ address,name,unit
 00530230,_ZN5mercs21uMerceGatlinggunThink4vf54Ev,src/game/uMerceGatlinggunThink
 00530234,_ZN5mercs21uMerceGatlinggunThink12FUN_00530234Ev,src/game/uMerceGatlinggunThink
 005303c4,_ZN5mercs21uMerceGatlinggunThink4vf80ERj,src/game/uMerceGatlinggunThink
+0053042c,_ZN5mercs21uMerceGatlinggunThink4vf4CEjjPKv,src/game/uMerceGatlinggunThink
 005306e4,_ZN5mercs21uMerceGatlinggunThink12FUN_005306e4Ev,src/game/uMerceGatlinggunThink
 00530864,_ZN5mercs21uMerceGatlinggunThink4vf10EP14MtPropertyList,src/game/uMerceGatlinggunThink
 00530868,_ZN5mercs21uMerceGatlinggunThink4vf70Ev,src/game/uMerceGatlinggunThink
@@ -2442,6 +2443,7 @@ address,name,unit
 00530c3c,_ZN5mercs21uMerceGatlinggunThink4vf78Ev,src/game/uMerceGatlinggunThink
 00530c40,_ZN5mercs21uMerceGatlinggunThink4vf7CEj,src/game/uMerceGatlinggunThink
 00530c68,_ZN5mercs21uMerceGatlinggunThink12FUN_00530c68Ev,src/game/uMerceGatlinggunThink
+00530f08,_ZN5mercs21uMerceGatlinggunThink5MyDTID1Ev,src/game/uMerceGatlinggunThink
 00530fd4,_ZN5mercs21uMerceGatlinggunThink4vf68Ev,src/game/uMerceGatlinggunThink
 00531050,_ZN5mercs21uMerceGatlinggunThinkD0Ev,src/game/uMerceGatlinggunThink
 005312b0,_ZN5mercs21uMercePopokarimuThink4vf58Ev,src/game/uMercePopokarimuThink
@@ -6248,6 +6250,7 @@ address,name,unit
 007805b8,__sti___22_cPrimBufferManager_cpp,src/engine/cPrimBufferManager
 00785680,__sti___23_uColorCorrectFilter_cpp,src/engine/uColorCorrectFilter
 0078ba90,__sti___25_cPrimTexHandleManager_cpp,src/engine/cPrimTexHandleManager
+0078cafc,__sti___25_uMerceGatlinggunThink_cpp,src/game/uMerceGatlinggunThink
 00790880,_tr_align,src/zlib/1.2.1/trees
 00790b60,_tr_flush_block,src/zlib/1.2.1/trees
 0079120c,_tr_init,src/zlib/1.2.1/trees

@@ -7586,6 +7586,7 @@ vaddr,name,mangled
 007643ec,__sti___18_rSoundSequence_cpp,__sti___18_rSoundSequence_cpp
 00766528,__sti___18_uSoundSequence_cpp,__sti___18_uSoundSequence_cpp
 007885d0,__sti___24_uMerceBuiKichwaThink_cpp,__sti___24_uMerceBuiKichwaThink_cpp
+0078cafc,__sti___25_uMerceGatlinggunThink_cpp,__sti___25_uMerceGatlinggunThink_cpp
 00790880,_tr_align,
 00790b60,_tr_flush_block,
 0079120c,_tr_init,

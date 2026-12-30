@@ -3,15 +3,22 @@
 #include "engine/MtMath.h"
 #include "engine/MtNullptr.h"
 #include "engine/Unk0066de50.h"
+#include "game/FrameTime.h"
+#include "game/Unk004e6120.h"
 #include "game/cCharaStateManager.h"
 #include "game/cFightCollision.h"
+#include "game/cGameFlags.h"
+#include "game/cMerceGatlinggunStateNet.h"
 #include "game/classId.h"
-#include "game/FrameTime.h"
 #include "game/getPosition.h"
-#include "game/Unk004e6120.h"
+#include "game/sEnemy.h"
 #include "game/uPlayer.h"
+#include "nex/Unk0039b810.h"
 
 namespace mercs {
+
+uMerceGatlinggunThink::MyDTI uMerceGatlinggunThink::DTI("uMerceGatlinggunThink", dtiOf<uMerceThink>(),
+                                                        sizeof(uMerceGatlinggunThink), 0, 0, 0, 1);
 
 #ifdef NON_MATCHING
 // The original makes the zero of unk68 before it stores the address of the table of virtual functions, so the
@@ -31,6 +38,78 @@ MT_NEW_INSTANCE(uMerceGatlinggunThink)
 #endif
 
 uMerceGatlinggunThink::~uMerceGatlinggunThink() {
+}
+
+void uMerceGatlinggunThink::vf4C(u32 no, u32 arg, const void* param) {
+    unk48 = 0.0f;
+    if (Unk008d5820::getInstance()->find(cGameFlags<Enemy>::DTI)->vf28(0)) {
+        switch (no) {
+            case 21:
+            case 22:
+            case 23:
+            case 24:
+            case 25:
+            case 26:
+            case 27:
+            case 28:
+            case 29:
+            case 30:
+            case 31:
+            case 32:
+            case 33:
+            case 34:
+                break;
+            default:
+                no = 0;
+                break;
+        }
+    }
+    u32 next = FUN_0052ee00(no);
+    switch (next) {
+        case 0:
+        case 1:
+            uMerceThink::vf4C(next, 0, nullptr);
+            break;
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+        case 10:
+        case 11:
+        case 12:
+        case 13:
+        case 14: {
+            cMerceGatlinggunStateBaseNet net;
+            MtVector3 pos = unk68->getUnk1128();
+            net.unk04.FUN_0054eafc(pos);
+            net.unk0A.set(unk68->unk1124);
+            net.unk0C = unk9C;
+            uMerceThink::vf4C(next, 0, &net);
+            break;
+        }
+        case 21:
+        case 22:
+        case 23:
+        case 24:
+        case 25:
+        case 26:
+        case 27:
+        case 28: {
+            cMerceGatlinggunStateDamageNet net;
+            net.unk04 = unk68->unk14D0 & 0xf;
+            net.unk05 = unk68->unk14D4 & 0xf;
+            net.unk06 = unk68->unk14D8;
+            uMerceThink::vf4C(next, 0, &net);
+            break;
+        }
+        default:
+            uMerceThink::vf4C(next, 0, nullptr);
+            break;
+    }
 }
 
 #ifdef NON_MATCHING

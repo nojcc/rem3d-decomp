@@ -24,6 +24,17 @@ class cMerceGatlinggunStateBaseNet : public MtObject {
     bool unk0C;
 };
 
+// What the damage state is entered with.
+class cMerceGatlinggunStateDamageNet : public MtObject {
+    MT_CLASS(cMerceGatlinggunStateDamageNet)
+
+    virtual void vf10(MtPropertyList* list);
+
+    u8 unk04; // probably how he was hit
+    u8 unk05; // probably the players who have to be told
+    u8 unk06;
+};
+
 } // namespace mercs
 
 #endif
