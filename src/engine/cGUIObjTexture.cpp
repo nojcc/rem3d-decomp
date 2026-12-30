@@ -1,5 +1,7 @@
 #include "engine/cGUIObjTexture.h"
 
+MT_NEW_INSTANCE(cGUIObjTexture)
+
 void cGUIObjTexture::FUN_00228fbc(u32 no) {
     if (!unk78) {
         mTexture = -1;

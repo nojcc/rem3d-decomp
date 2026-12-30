@@ -6846,6 +6846,7 @@ vaddr,name,mangled
 006c4a94,cGUIObjTexture::FUN_006c4a94,_ZNK14cGUIObjTexture12FUN_006c4a94Ev
 006c4a9c,cGUIObjTexture::FUN_006c4a9c,_ZNK14cGUIObjTexture12FUN_006c4a9cEv
 006c4ab0,cGUIObjTexture::FUN_006c4ab0,_ZNK14cGUIObjTexture12FUN_006c4ab0Ev
+006c4abc,cGUIObjTexture::MyDTI::newInstance,_ZNK14cGUIObjTexture5MyDTI11newInstanceEv
 006c4cf4,cPrimTexHandle::MyDTI::newInstance,_ZNK14cPrimTexHandle5MyDTI11newInstanceEv
 006c4d58,cPrimTexHandle::getDTI,_ZNK14cPrimTexHandle6getDTIEv
 006c54c4,rLtSoundReverb::cSoundReverbData::MyDTI::newInstance,_ZNK14rLtSoundReverb16cSoundReverbData5MyDTI11newInstanceEv

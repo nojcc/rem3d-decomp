@@ -10,6 +10,8 @@
 class cGUIObjTexture : public cGUIObjPolygon {
     MT_CLASS(cGUIObjTexture)
 
+    cGUIObjTexture() : mTexture(0xffffffff), unkC8(0), mSamplerState(0), mTextureRect(0.0f, 0.0f, 32.0f, 32.0f) {
+    }
     virtual void vf10(MtPropertyList* list);
     virtual void vf28(Draw* context);
 
