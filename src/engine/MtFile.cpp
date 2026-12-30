@@ -30,7 +30,7 @@ inline void MtFileHandle::close() {
 
 // Turns a result of the SDK into an error. The name is ours.
 static inline s32 getError(s32 result, u32 device) {
-    return device < 4 ? MtFile::FUN_0060f81c(result, device) : -12;
+    return device < 4 ? MtFile::translateNativeError(result, device) : -12;
 }
 
 MT_NEW_INSTANCE(MtFile)
@@ -133,7 +133,7 @@ s32 MtFile::FUN_0060f4b0(u32 size) {
     if (mpHandle) {
         s32 result = mpHandle->vf3C(size);
         if (mDevice < 4) {
-            return FUN_0060f81c(result, mDevice);
+            return translateNativeError(result, mDevice);
         }
     }
     return -12;

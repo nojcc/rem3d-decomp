@@ -4636,7 +4636,7 @@ vaddr,name,mangled
 0060f4f0,MtFile::ReaderThread::vf18,_ZN6MtFile12ReaderThread4vf18EPS_
 0060f4f8,MtFile::FUN_0060f4f8,_ZN6MtFile12FUN_0060f4f8Ev
 0060f75c,MtFile::vf48,_ZN6MtFile4vf48Ev
-0060f81c,MtFile::FUN_0060f81c,_ZN6MtFile12FUN_0060f81cEij
+0060f81c,MtFile::translateNativeError,_ZN6MtFile20translateNativeErrorEij
 006101ec,MtFile::vf18,_ZN6MtFile4vf18EPKcj
 00610250,MtFile::vf20,_ZN6MtFile4vf20EPvj
 00610288,MtFile::vf30,_ZN6MtFile4vf30Eij

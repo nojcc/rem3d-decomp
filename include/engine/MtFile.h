@@ -65,7 +65,7 @@ class MtFile : public MtObject {
     // Probably copies a file and returns an error.
     static s32 FUN_00610848(const char* from, const char* to);
     // Probably turns a result of the SDK into an error of its own, by the device.
-    static s32 FUN_0060f81c(s32 result, u32 device);
+    static s32 translateNativeError(s32 result, u32 device);
 
     s32 FUN_0060f4b0(u32 size); // probably sets the length, and returns an error
     void FUN_0060f4f8();        // what the thread that reads does
