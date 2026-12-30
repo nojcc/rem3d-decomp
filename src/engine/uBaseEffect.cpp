@@ -124,6 +124,13 @@ void uBaseEffect::setCullingGroup(u32 group) {
     mCullingGroup = group;
 }
 
+void uBaseEffect::FUN_001d1800(const MtVector3& dir, uCoord* parent, s32 parentNo, const MtVector3& ofs, u32 order,
+                               u32 axisType) {
+    FUN_001d18d8(DAT_008edca0, parent, parentNo, ofs, order);
+    mAxisType = axisType;
+    setDir(dir);
+}
+
 void uBaseEffect::vf50(uCoord* parent) {
     mpParent = parent;
     unk118_25 = 0;
@@ -263,6 +270,12 @@ void uBaseEffect::setTimer(u32 timer) {
     if (mFlag & 0x40) {
         mTimer = timer;
     }
+}
+
+void uBaseEffect::FUN_001d3e14(const MtVector3& dir, const MtVector3& pos, u32 order, u32 axisType) {
+    FUN_001d0e08(DAT_008edca0, pos, order);
+    mAxisType = axisType;
+    setDir(dir);
 }
 
 void uBaseEffect::setKillNo(u32 no) {

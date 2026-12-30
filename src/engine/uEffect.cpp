@@ -586,6 +586,39 @@ void uEffect::vf9C() {
     }
 }
 
+void uEffect::FUN_006674cc(rEffectList* list, u32 group, u32 material, const MtQuaternion& quat, uCoord* parent,
+                           s32 parentNo, const MtVector3& ofs, u32 order) {
+    FUN_001d18d8(quat, parent, parentNo, ofs, order);
+    FUN_006647c4(list, group, material);
+    mAxisType = 6;
+}
+
+void uEffect::FUN_00667550(rEffectList* list, u32 group, u32 material, const MtQuaternion& quat, const MtVector3& pos,
+                           u32 order) {
+    FUN_001d0e08(quat, pos, order);
+    FUN_006647c4(list, group, material);
+    mAxisType = 6;
+}
+
+void uEffect::FUN_006675b8(rEffectList* list, u32 group, u32 material, const MtMatrix& mat, const MtVector3& scale,
+                           u32 order) {
+    FUN_001d1044(mat, scale, order);
+    FUN_006647c4(list, group, material);
+    mAxisType = 6;
+}
+
+void uEffect::FUN_00667620(rEffectList* list, u32 group, u32 material, const MtVector3& dir, uCoord* parent,
+                           s32 parentNo, const MtVector3& ofs, u32 order, u32 axisType) {
+    FUN_001d1800(dir, parent, parentNo, ofs, order, axisType);
+    FUN_006647c4(list, group, material);
+}
+
+void uEffect::FUN_006676a0(rEffectList* list, u32 group, u32 material, const MtVector3& dir, const MtVector3& pos,
+                           u32 order, u32 axisType) {
+    FUN_001d3e14(dir, pos, order, axisType);
+    FUN_006647c4(list, group, material);
+}
+
 #ifdef NON_MATCHING
 // Not matching: the image calls FUN_00661d9c, which the compiler here inlines.
 void uEffect::vf6C() {

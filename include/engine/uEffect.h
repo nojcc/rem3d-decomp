@@ -140,6 +140,17 @@ class uEffect : public uBaseEffect {
     // These two store what the effect is set up with and then call setEffectList.
     void FUN_006647c4(rEffectList* list, u32 group, u32 material);
     void FUN_006647ec(rEffectList* list, u32 group, u32 material, uEffect* a, s32 b, f32 c);
+    // These set up a new effect's place and then call FUN_006647c4.
+    void FUN_006674cc(rEffectList* list, u32 group, u32 material, const MtQuaternion& quat, uCoord* parent,
+                      s32 parentNo, const MtVector3& ofs, u32 order);
+    void FUN_00667550(rEffectList* list, u32 group, u32 material, const MtQuaternion& quat, const MtVector3& pos,
+                      u32 order);
+    void FUN_006675b8(rEffectList* list, u32 group, u32 material, const MtMatrix& mat, const MtVector3& scale,
+                      u32 order);
+    void FUN_00667620(rEffectList* list, u32 group, u32 material, const MtVector3& dir, uCoord* parent, s32 parentNo,
+                      const MtVector3& ofs, u32 order, u32 axisType);
+    void FUN_006676a0(rEffectList* list, u32 group, u32 material, const MtVector3& dir, const MtVector3& pos, u32 order,
+                      u32 axisType);
     void FUN_0066418c(bool on, u32 no); // the setter of "Group"
     void FUN_00664ce8(bool on, u32 no); // the setter of "Material"
     void FUN_00665b04(bool mode);       // the setter of "ConstUpdateMode"

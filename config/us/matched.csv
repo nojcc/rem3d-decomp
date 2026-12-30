@@ -535,6 +535,7 @@ address,name,unit
 001d1770,_ZN11uBaseEffect14setRestartFlagEb,src/engine/uBaseEffect
 001d17c8,_ZN11uBaseEffect15setBoundaryTypeEj,src/engine/uBaseEffect
 001d17e4,_ZN11uBaseEffect15setCullingGroupEj,src/engine/uBaseEffect
+001d1800,_ZN11uBaseEffect12FUN_001d1800ERK9MtVector3P6uCoordiS2_jj,src/engine/uBaseEffect
 001d186c,_ZN11uBaseEffect4vf50EP6uCoord,src/engine/uBaseEffect
 001d1880,_ZN11uBaseEffect15setFilterVolumeEj,src/engine/uBaseEffect
 001d189c,_ZN11uBaseEffect15setRelationTypeEj,src/engine/uBaseEffect
@@ -554,6 +555,7 @@ address,name,unit
 001d3dbc,_ZN11uBaseEffect12FUN_001d3dbcEv,src/engine/uBaseEffect
 001d3e00,_ZN11uBaseEffect4vf68Ev,src/engine/uBaseEffect
 001d3e04,_ZN11uBaseEffect8setTimerEj,src/engine/uBaseEffect
+001d3e14,_ZN11uBaseEffect12FUN_001d3e14ERK9MtVector3S2_jj,src/engine/uBaseEffect
 001d3e58,_ZN11uBaseEffect9setKillNoEj,src/engine/uBaseEffect
 001d3e64,_ZN11uBaseEffect4vf40EP6uCoordi,src/engine/uBaseEffect
 001d410c,_ZN11uBaseEffectD0Ev,src/engine/uBaseEffect
@@ -3444,6 +3446,11 @@ address,name,unit
 00667414,_ZN7uEffect4vf70Ev,src/engine/uEffect
 00667450,_ZN7uEffect4vf78Ev,src/engine/uEffect
 0066747c,_ZN7uEffect4vf68Ev,src/engine/uEffect
+006674cc,_ZN7uEffect12FUN_006674ccEP11rEffectListjjRK12MtQuaternionP6uCoordiRK9MtVector3j,src/engine/uEffect
+00667550,_ZN7uEffect12FUN_00667550EP11rEffectListjjRK12MtQuaternionRK9MtVector3j,src/engine/uEffect
+006675b8,_ZN7uEffect12FUN_006675b8EP11rEffectListjjRK8MtMatrixRK9MtVector3j,src/engine/uEffect
+00667620,_ZN7uEffect12FUN_00667620EP11rEffectListjjRK9MtVector3P6uCoordiS4_jj,src/engine/uEffect
+006676a0,_ZN7uEffect12FUN_006676a0EP11rEffectListjjRK9MtVector3S4_jj,src/engine/uEffect
 00667f8c,_ZN7uEffect4vf40EP6uCoordi,src/engine/uEffect
 00667fb0,_ZN7uEffect4vf9CEv,src/engine/uEffect
 00668048,_ZN7uEffectC1Ev,src/engine/uEffect
