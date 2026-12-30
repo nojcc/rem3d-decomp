@@ -181,6 +181,7 @@ vaddr,name,unit
 008388e0,.constdata,src/engine/rSoundAttributeSe
 00838920,.constdata,src/engine/rSoundMotionSe
 00838a38,.constdata,src/engine/uSoundSe
+00838ab8,.constdata,src/engine/uSoundStream
 00838b28,.constdata,src/engine/cAIFSM
 00838bf8,.constdata,src/engine/cAIPathTrace
 00838d7c,.constdata,src/engine/cAIUserProcessContainer
@@ -391,6 +392,7 @@ vaddr,name,unit
 0085a150,_ZTV12rLtSoundBank,
 0085a1f0,_ZTV12sLtPrimitive,
 0085a38c,_ZTV12uPointShadow,
+0085a3e0,_ZTV12uSoundStream,
 0085a468,_ZTV13MtGeomCapsule,
 0085a550,_ZTV13MtGeomPlaneXZ,
 0085a6a8,_ZTV13MtPerformance,
@@ -638,6 +640,7 @@ vaddr,name,unit
 00861008,_ZTVN12rLtSoundBank5MyDTIE,
 0086106c,_ZTVN12uGrassEffect5MyDTIE,
 00861094,_ZTVN12uOrthoCamera5MyDTIE,
+008610bc,_ZTVN12uSoundStream5MyDTIE,
 008611c8,_ZTVN13cParticleNode5MyDTIE,
 00861204,_ZTVN13rCnsTinyChain5MyDTIE,
 008612b0,_ZTVN13uCnsTinyChain10cChainNode5MyDTIE,
@@ -1823,6 +1826,7 @@ vaddr,name,unit
 0090df10,_ZN14rSoundMotionSe3DTIE,
 0090df34,_ZN14rSoundMotionSe18cSoundMotionSeData3DTIE,
 0090df7c,_ZN8uSoundSe3DTIE,
+0090dfa0,_ZN12uSoundStream3DTIE,
 0090dfc4,_ZN10cAIFSMData3DTIE,
 0090dfe8,_ZN10cAIFSMData7Cluster3DTIE,
 0090e00c,_ZN10cAIFSMData4Core3DTIE,

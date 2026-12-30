@@ -827,6 +827,16 @@ address,name,unit
 001fa994,_ZN12uPointShadow5MyDTID1Ev,src/engine/uShadow
 001fa998,_ZN12uPointShadow4vf44EP5cDraw,src/engine/uShadow
 001fada8,_ZN12uPointShadowD0Ev,src/engine/uShadow
+001fadd4,_ZN12uSoundStream4vf54EP9cResourcejP8MtObject,src/engine/uSoundStream
+001fae18,_ZN12uSoundStream4vf5CEP9cResourcejP8MtObjectP6uModeli,src/engine/uSoundStream
+001fae6c,_ZN12uSoundStream4vf58EP9cResourcejP8MtObjectRK9MtVector3,src/engine/uSoundStream
+001faec0,_ZN12uSoundStream4vf10EP14MtPropertyList,src/engine/uSoundStream
+001fb464,_ZN12uSoundStream4vf4CEP9cResourcejP8MtObjectf,src/engine/uSoundStream
+001fb4ac,_ZN12uSoundStream4vf48EP9cResourcejP8MtObjectf,src/engine/uSoundStream
+001fb4e8,_ZN12uSoundStream4vf20Ev,src/engine/uSoundStream
+001fb710,_ZN12uSoundStream5MyDTID1Ev,src/engine/uSoundStream
+001fb7bc,_ZN12uSoundStreamD0Ev,src/engine/uSoundStream
+001fb828,_ZN12uSoundStreamD1Ev,src/engine/uSoundStream
 001fbc48,_ZN13MtGeomCapsule4vf10EP14MtPropertyList,src/engine/MtGeomCapsule
 001fbfcc,_ZN13MtGeomCapsule4vf30ERK10MtGeometry,src/engine/MtGeomCapsule
 001fc01c,_ZN13MtGeomCapsule4vf18ER11Unk002223f4,src/engine/MtGeomCapsule
@@ -4937,6 +4947,8 @@ address,name,unit
 006c0e14,_ZNK12uCuboidLight5MyDTI11newInstanceEv,src/engine/uLight
 006c0f2c,_ZNK12uPointShadow5MyDTI11newInstanceEv,src/engine/uShadow
 006c0fb4,_ZNK12uPointShadow6getDTIEv,src/engine/uShadow
+006c0fc0,_ZNK12uSoundStream5MyDTI11newInstanceEv,src/engine/uSoundStream
+006c1098,_ZNK12uSoundStream6getDTIEv,src/engine/uSoundStream
 006c1124,_ZNK13MtGeomCapsule4vf78ERK6MtAABBP8MtRayHit,src/engine/MtGeomCapsule
 006c113c,_ZNK13MtGeomCapsule4vf70ERK8MtSphereP8MtRayHit,src/engine/MtGeomCapsule
 006c1148,_ZNK13MtGeomCapsule4vf84ERK9MtPlaneXZP8MtRayHit,src/engine/MtGeomCapsule
@@ -6461,6 +6473,7 @@ address,name,unit
 00759eac,__sti___16_uGrassEffect_cpp,src/engine/uGrassEffect
 00759fd0,__sti___16_uModelMotion_cpp,src/engine/uModelMotion
 0075a040,__sti___16_uOrthoCamera_cpp,src/engine/uOrthoCamera
+0075a220,__sti___16_uSoundStream_cpp,src/engine/uSoundStream
 0075df18,__sti___17_cParticleNode_cpp,src/engine/cParticleNode
 0075e5e0,__sti___17_nDrawResource_cpp,src/engine/nDrawResource
 0075e8e8,__sti___17_rCnsTinyChain_cpp,src/engine/rCnsTinyChain
