@@ -1,6 +1,7 @@
 #include "engine/uColorCorrectFilter.h"
 #include "engine/MtPropertyList.h"
 
+MT_NEW_INSTANCE(uColorCorrectFilter)
 MT_NEW_INSTANCE(uColorCorrectFilter::Corrector)
 
 uColorCorrectFilter::Corrector::MyDTI uColorCorrectFilter::Corrector::DTI("uColorCorrectFilter::Corrector",
@@ -71,6 +72,70 @@ uColorCorrectFilter::Corrector::~Corrector() {
 
 bool uColorCorrectFilter::Corrector::isEnable() const {
     return mEnable && mType != 0;
+}
+
+uColorCorrectFilter::uColorCorrectFilter() {
+    mPriority = 26000;
+    mToneCurveR = DAT_008b6560;
+    mToneCurveG = DAT_008b6560;
+    mToneCurveB = DAT_008b6560;
+    mGamma = DAT_008edac0;
+    unk360 = 0;
+    unk364 = 0;
+    unk36c = 0;
+    unk368 = false;
+    unk369 = false;
+}
+
+uColorCorrectFilter::~uColorCorrectFilter() {
+}
+
+u32 uColorCorrectFilter::FUN_002f71bc() {
+    return unk360 > unk364 ? unk360 : unk364;
+}
+
+void uColorCorrectFilter::FUN_002f71e0(u32 precision) {
+}
+
+MtEaseCurve uColorCorrectFilter::FUN_002f71d4() {
+    return mToneCurveR;
+}
+
+void uColorCorrectFilter::FUN_002f71e4(const MtEaseCurve& curve) {
+    if (mToneCurveR != curve || mToneCurveG != curve || mToneCurveB != curve) {
+        mToneCurveR = curve;
+        mToneCurveG = curve;
+        mToneCurveB = curve;
+        FUN_002f7ad8(mToneCurveR, mToneCurveG, mToneCurveB);
+    }
+}
+
+void uColorCorrectFilter::FUN_002f943c(const MtVector3& gamma) {
+    if (mGamma != gamma) {
+        mGamma = gamma;
+        FUN_002f8110();
+    }
+}
+
+void uColorCorrectFilter::FUN_002f7274(const MtEaseCurve& curve) {
+    if (mToneCurveB != curve) {
+        mToneCurveB = curve;
+        FUN_002f7ad8(mToneCurveR, mToneCurveG, mToneCurveB);
+    }
+}
+
+void uColorCorrectFilter::FUN_002f72b8(const MtEaseCurve& curve) {
+    if (mToneCurveG != curve) {
+        mToneCurveG = curve;
+        FUN_002f7ad8(mToneCurveR, mToneCurveG, mToneCurveB);
+    }
+}
+
+void uColorCorrectFilter::FUN_002f72fc(const MtEaseCurve& curve) {
+    if (mToneCurveR != curve) {
+        mToneCurveR = curve;
+        FUN_002f7ad8(mToneCurveR, mToneCurveG, mToneCurveB);
+    }
 }
 
 void uColorCorrectFilter::vf10(MtPropertyList* list) {
