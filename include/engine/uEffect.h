@@ -113,6 +113,7 @@ class uEffect : public uBaseEffect {
     virtual bool vfD8(cParticleGenerator* generator, Unk0029262c* particle);
     // The frame at which an animation of values is read for a particle.
     u32 FUN_0071ac28(const Unk0065197c* record, cParticleGenerator* generator, Unk0029262c* particle) const;
+    u32 FUN_0071abcc(const Unk0065197c* record, cParticleGenerator* generator) const; // the same, with no particle
     virtual void vfDC();
     virtual void vfE0();
     // Hooks of a particle generator: one particle's start, its step, and the drawing of them all.
