@@ -694,3 +694,26 @@ u32 sCollision::FUN_00160c3c(u32 type, f32 normalY) {
     }
     return 2;
 }
+
+Unk0017b300::Unk98* Unk0017b300::FUN_006bab4c() {
+    return &unk98;
+}
+
+bool Unk0017b300::FUN_006bab54() const {
+    return unk70 == 1;
+}
+
+bool Unk0017b300::FUN_006bab6c() const {
+    return unk70 == 2;
+}
+
+MtVector3* Unk0017b300::FUN_006bab88() {
+    return &unkA8;
+}
+
+bool Unk0017b300::FUN_006bab90(sCollision::SbcInfo& info) const {
+    if (!unk24) {
+        return true;
+    }
+    return (unk24->*unk28)(info, unk30);
+}

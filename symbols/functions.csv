@@ -5886,6 +5886,11 @@ vaddr,name,mangled
 006baa68,sCollision::Sbc::Parts::FUN_006baa68,_ZNK10sCollision3Sbc5Parts12FUN_006baa68Ev
 006baa70,sCollision::Sbc::Parts::FUN_006baa70,_ZNK10sCollision3Sbc5Parts12FUN_006baa70Ev
 006baa84,sCollision::Sbc::FUN_006baa84,_ZNK10sCollision3Sbc12FUN_006baa84Ev
+006bab4c,Unk0017b300::FUN_006bab4c,_ZN11Unk0017b30012FUN_006bab4cEv
+006bab54,Unk0017b300::FUN_006bab54,_ZNK11Unk0017b30012FUN_006bab54Ev
+006bab6c,Unk0017b300::FUN_006bab6c,_ZNK11Unk0017b30012FUN_006bab6cEv
+006bab88,Unk0017b300::FUN_006bab88,_ZN11Unk0017b30012FUN_006bab88Ev
+006bab90,Unk0017b300::FUN_006bab90,_ZNK11Unk0017b30012FUN_006bab90ERN10sCollision7SbcInfoE
 006bb9d0,sCollision::SbcInfo::MyDTI::newInstance,_ZNK10sCollision7SbcInfo5MyDTI11newInstanceEv
 006bba58,sCollision::SbcInfo::getDTI,_ZNK10sCollision7SbcInfo6getDTIEv
 006bbb58,sCollision::Collider::cNodeListArray::MyDTI::newInstance,_ZNK10sCollision8Collider14cNodeListArray5MyDTI11newInstanceEv

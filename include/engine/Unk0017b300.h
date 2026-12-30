@@ -29,6 +29,12 @@ struct Unk0017b300 {
     void FUN_0017b0b4(u32 value, u32 other, bool first, bool second);
     void FUN_0017b0cc(bool value, f32 length);
     void FUN_0017b128(f32 length, f32 radius);
+    Unk98* FUN_006bab4c();
+    bool FUN_006bab54() const; // whether unk70 is 1
+    bool FUN_006bab6c() const; // whether unk70 is 2
+    MtVector3* FUN_006bab88();
+    // Calls unk28 on unk24. Without an object the answer is yes.
+    bool FUN_006bab90(sCollision::SbcInfo& info) const;
 
     u32 unk00; // "CollisionType"
     u32 unk04; // "CollisionCheckGroupBit"
