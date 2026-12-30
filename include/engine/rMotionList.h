@@ -13,7 +13,7 @@ class rMotionList : public cResource {
         s32 frames;
     };
     struct Sequence {
-        char unk00[0x24];
+        u16 unk00[0x12]; // probably the numbers that the bits of the values stand for
         u16 unk24;
         char unk26[0x1a];
         s32 mKeyNum;

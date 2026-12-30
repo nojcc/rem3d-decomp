@@ -236,6 +236,13 @@ class uModel : public uBaseModel {
     Motion* getMotion(s8 no) {
         return &mMotion[no];
     }
+    // The values the sequence of that number has reached on a motion, and the sequence itself. The names are ours.
+    u32 getSequenceValue(s8 motion, u32 no) {
+        return getMotion(motion)->mSequence[no];
+    }
+    const rMotionList::Sequence* getSequence(s8 motion, u32 no) {
+        return getMotion(motion)->mpSequence[no];
+    }
 
     Joint& jointAt(u32 index) const { // the name is ours
         return unk25C[index];
