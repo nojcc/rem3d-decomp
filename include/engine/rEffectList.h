@@ -75,7 +75,7 @@ class rEffectList : public cResource {
         u32 unk00_24 : 8;
         u32 unk04; // flags
         u32 unk08;
-        char unk0C[4];
+        u32 unk0C;
         f32 unk10;
         u32 unk14_0 : 16;
         u32 unk14_16 : 8; // a number and the range above it

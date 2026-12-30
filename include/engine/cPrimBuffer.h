@@ -34,8 +34,22 @@ class cPrimBuffer : public cPrimObj {
             u8 mFlip;
         };
 
+        // The vertex of a sprite, one point for the whole picture.
+        struct Sprite {
+            f32 x, y, z;
+            u32 mColor;
+            u16 mU, mV;
+            u32 unk14 : 16;
+            u32 mFlip : 16;
+            u16 mAngle; // a full turn is 0x10000
+            u16 mWidth;
+            u16 mHeight;
+            u16 mTexSize; // the picture's size in eighths, the width in the high byte
+        };
+
         Head head;
         Rect rect;
+        Sprite sprite;
     };
 
     enum Result {

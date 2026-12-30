@@ -1,6 +1,7 @@
 #include "engine/uSimpleEffect.h"
 
 #include "engine/MtPropertyList.h"
+#include "engine/cPrim.h"
 #include "engine/cDraw.h"
 #include "engine/rEffectAnim.h"
 #include "engine/rVertices.h"
@@ -458,6 +459,27 @@ bool uSimpleEffect::FUN_006c29c0(cDraw* context, const Particle* particle, const
 // Not matching: the compiler here gives the loads of the two vectors other registers (10 words).
 MtVector3 uSimpleEffect::FUN_006c2a68() const {
     return mOfsInvalidMode ? mPos : mPos + MtVector3(unk1BC->unk20.x, unk1BC->unk20.y, unk1BC->unk20.z);
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0021cfb4. Differs: the original calls FUN_006c2a68 and FUN_006c29c0, which are put in place here while this is
+// the only drawing function of the file, and has cPrimBuffer::FUN_001ca3a0 in place, where this calls it. The frame
+// is looked up and the depth along the view is summed in other registers, and the tag sits elsewhere on the stack.
+void uSimpleEffect::FUN_0021cfb4(cDraw* context, cPrim* prim) {
+    const rEffectAnim* anim = unk1B0->unk14;
+    u32 param = unk1B8->unk0C;
+    MtVector3 offset = FUN_006c2a68();
+    for (Particle* particle = mpParticle; particle; particle = particle->mpNext) {
+        MtVector3 pos = particle->mPos + offset;
+        if (!FUN_006c29c0(context, particle, pos)) {
+            continue;
+        }
+        const rEffectAnim::Frame* frame = anim ? anim->getFrame(particle->unk2A, static_cast<u32>(particle->unk40)) : 0;
+        prim->drawSprite(pos, particle->unk60, particle->unk64, frame->mRect,
+                         static_cast<s16>(particle->unk50[2] * (32768.0f / MT_PI)), param, particle->unk44,
+                         particle->unk38);
+    }
 }
 #endif
 

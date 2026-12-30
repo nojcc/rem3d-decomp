@@ -6,13 +6,14 @@
 #include "engine/cPrimTagList.h"
 #include "engine/MtColor.h"
 #include "engine/MtMath.h"
+#include "engine/MtMatrix.h"
 #include "engine/MtVector.h"
 #include "engine/cPrimTexHandle.h"
+#include "engine/cDraw.h"
 #include "engine/nPrim.h"
+#include "engine/sCamera.h"
 
 #include <string.h>
-
-class cDraw;
 
 extern const cPrimTagList::Tag::Head DAT_008be768; // probably the head a plain primitive starts with
 
@@ -102,6 +103,64 @@ class cPrim : public cPrimObj {
         addRect(z, x, y, width, height, 0, 0, 0, 0, false, 0, color, head, depth);
     }
 
+    // How far into the view a point is, which primitives are sorted by: along the view for the two kinds that are
+    // drawn in space, otherwise against the plane, times scale. The name is ours.
+    s32 getDepth(const MtVector3& pos, f32 scale) const {
+        cDraw* context = getContext();
+        if (unk5C == 6 || unk5C == 10) {
+            const MtMatrix* view = context->FUN_00489930();
+            MtVector3 world = pos + context->unkE0;
+            f32 z = view->v[0].z * world.x + view->v[1].z * world.y + view->v[2].z * world.z + view->v[3].z;
+            s32 depth = MtMax(0, MtMin(static_cast<s32>(-z), 0x7fff));
+            return 0x7fff - ((0x7fff - depth) & 0xfffff);
+        }
+        return nPrim::FUN_00602adc(pos, unk40, scale);
+    }
+
+    // Draws a picture, turned, at a point of the world. uv is the part of the texture that is drawn. The name is ours.
+    void drawSprite(const MtVector3& pos, f32 width, f32 height, nPrim::TexRect uv, s16 angle, u32 param,
+                    const MtColor& color, const cPrimTagList::Tag::Head& head, s32 depth = DAT_0083997c) {
+        if (!(color.rgba & 0xff000000)) {
+            return;
+        }
+        if (depth == DAT_0083997c) {
+            depth = getDepth(pos, 1.0f);
+        }
+        if (depth < 0) {
+            return;
+        }
+        depth = MtMin(depth, DAT_00839978);
+        cPrimTagList::Tag::Head tagHead = head;
+        tagHead.bits.mTexture = unk68;
+        u32 base = 0;
+        u32 index = 0;
+        cPrimBuffer::Element* elements = mpBuffer->lock(2, &base, &index);
+        if (!elements) {
+            return;
+        }
+        memset(&elements[0], 0, sizeof(cPrimBuffer::Element));
+        elements[0].head.unk16 = 10;
+        cPrimBuffer::Element::Sprite& vertex = elements[1].sprite;
+        MtVector3 world = pos + DAT_008be7a8->unkD18;
+        vertex.x = world.x;
+        vertex.y = world.y;
+        vertex.z = world.z;
+        vertex.mColor = color.rgba;
+        vertex.mU = uv.x;
+        vertex.mV = uv.y;
+        vertex.unk14 = param;
+        vertex.mFlip = getFlip(tagHead);
+        vertex.mAngle = angle;
+        vertex.mWidth = static_cast<u32>(width);
+        vertex.mHeight = static_cast<u32>(height);
+        vertex.mTexSize = ((uv.w >> 3) << 8) + (uv.h >> 3);
+        if (mpBuffer->FUN_001ca3a0(2) != cPrimBuffer::RESULT_OK) {
+            return;
+        }
+        tagHead.bits4.unk4_22 = 0;
+        add(tagHead, 4, depth, base, index);
+    }
+
     // Takes the texture the next primitives use. The name is ours.
     void setTexture(const rTexture* texture) {
         unk54.unk0 = 1;
@@ -187,10 +246,11 @@ class cPrim : public cPrimObj {
         if (textured) {
             tagHead.bits4.unk4_22 = 1;
         }
-        add(tagHead, depth, base, index);
+        add(tagHead, 13, depth, base, index);
     }
+
     // Adds the tag of the two elements just written. The name is ours.
-    void add(const cPrimTagList::Tag::Head& head, s32 depth, u32 base, u32 index) {
+    void add(const cPrimTagList::Tag::Head& head, u32 kind, s32 depth, u32 base, u32 index) {
         cPrimTagList::Tag tag;
         cPrimTagList::Tag::Key key = { 0, 0, 0 };
         key.mDepth = depth;
@@ -199,7 +259,7 @@ class cPrim : public cPrimObj {
         tag.mKey = key;
         tag.unk0C = 2;
         tag.unk00 = head;
-        tag.unk00.bits.mKind = 13;
+        tag.unk00.bits.mKind = kind;
         tag.unk10 = 2;
         tag.unk14 = base;
         tag.unk18 = index;

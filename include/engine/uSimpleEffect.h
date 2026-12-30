@@ -7,6 +7,7 @@
 #include "engine/uBaseEffect.h"
 
 class cDraw;
+class cPrim;
 class rVertices;
 
 // An effect whose particles are kept in one list. The property labels give the names of mpVertices, mListNo,
@@ -100,6 +101,9 @@ class uSimpleEffect : public uBaseEffect {
     Particle* FUN_0021a97c();              // adds a particle to the list
     void FUN_0021bae4(Particle* particle); // the sizes of the particles of type 2
     void FUN_0021d400(Particle* particle); // the sizes of the particles of type 20
+
+    // Draws the particles as turned pictures.
+    void FUN_0021cfb4(cDraw* context, cPrim* prim);
 
     // Whether a particle that would be drawn at pos is worth drawing.
     bool FUN_006c29c0(cDraw* context, const Particle* particle, const MtVector3& pos) const;
