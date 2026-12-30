@@ -40,8 +40,8 @@ rVertices* uSimpleEffect::getVertices() {
 }
 
 #ifdef NON_MATCHING
-// Not matching: the compiler here keeps the unit, the particle and others in other registers, and places the
-// loads of the frame and of the address of the primitive head differently.
+// Not matching: the original stores unk30 from a copy of the frame (one instruction more), loads the flags for
+// FUN_001d1788 later and keeps the unit, the particle and others in other registers.
 void uSimpleEffect::FUN_00219678(Particle* particle) {
     particle->unk24_24 = 1;
     const rEffectList::ParticleParam* param = unk1B8;
@@ -64,8 +64,7 @@ void uSimpleEffect::FUN_00219678(Particle* particle) {
     particle->unk34 = MtFmod(step, static_cast<u32>(particle->unk2C));
     particle->unk40 = frame;
     const cPrimTagList::Tag::Head& head = FUN_001d1788(unk1B8->unk00_24, flags, unk1CC);
-    particle->unk38 = head;
-    particle->unk38.bits.unk0High = 0;
+    particle->unk38.set(head);
     particle->unk38.bits.unk0_26 = unk1B8->unk18_12;
     particle->unk24_0 = 0x100;
     particle->unk44 = FUN_001d142c(unk1B8->unk48, unk1B8->unk40_0, &unk1D8);
@@ -78,7 +77,7 @@ void uSimpleEffect::FUN_00219678(Particle* particle) {
         const rEffectList::ParticleParam* life = unk1B8;
         if (life->unk14_24) {
             u32 value3 = DAT_008b6588[++unk1D8 & 0xfff];
-            particle->unk24_16 = life->unk14_16 + value3 % (life->unk14_24 + 1);
+            particle->unk24_16 = life->unk14_16 + value3 % life->unk14_24;
         } else {
             particle->unk24_16 = life->unk14_16;
         }
