@@ -2413,6 +2413,7 @@ address,name,unit
 004a6b84,_ZN5mercs10cFsmAction4vf18Ev,src/game/cFsmAction
 004a6cd4,_ZN5mercs10cFsmActionD0Ev,src/game/cFsmAction
 004a6d78,_ZN5mercs10cFsmActionD1Ev,src/game/cFsmAction
+004a7878,_ZN5mercs11sFsmManager12FUN_004a7878Ej,src/game/sFsmManager
 004aaf1c,_ZN5mercs17cArrangeListParam12FUN_004aaf1cEP9cResource,src/game/cArrangeListParam
 004ab1a4,_ZN5mercs17cArrangeListParam12cArrangeList5MyDTID1Ev,src/game/cArrangeListParam
 004ab1a8,_ZN5mercs17cArrangeListParam12cArrangeListD0Ev,src/game/cArrangeListParam

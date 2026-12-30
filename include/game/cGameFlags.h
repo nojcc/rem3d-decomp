@@ -25,6 +25,12 @@ class cFlagsInterface : public MtObject {
     virtual void vf20();
     virtual void vf24();
     virtual bool vf28(u32 no); // probably whether flag no is set
+    virtual void vf2C();
+    virtual u32 vf30(); // probably the number of flags
+    virtual void vf34();
+    virtual void vf38();
+    virtual void vf3C();
+    virtual u32* vf40(u32 no); // where flag no's value is kept
 
     char unk04[8];
 };
