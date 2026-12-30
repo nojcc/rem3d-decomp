@@ -724,7 +724,9 @@ class sCollision : public cSystem {
         ScrColInfoBasic();
         virtual ~ScrColInfoBasic();
 
-        char unkE0[0x88];
+        char unkE0[0x10];
+        MtVector3 unkF0[6];
+        char unk150[0x18];
     };
 
     class ScrColInfoFind : public ScrColInfoBasic {

@@ -207,6 +207,7 @@ address,name,unit
 00152374,_ZN10sCollision12FUN_00152374EP10rCollisionjhjj,src/engine/sCollision
 0015242c,_ZN10sCollision12FUN_0015242cEv,src/engine/sCollision
 00152430,_ZN10sCollision12FUN_00152430Ef,src/engine/sCollision
+001530cc,_ZN10sCollision15ScrColInfoBasicC1Ev,src/engine/sCollisionScrColInfo
 00153130,_ZN10sCollision15ScrColInfoBasicD0Ev,src/engine/sCollisionScrColInfo
 00153168,_ZN10sCollision15ScrColInfoBasicD1Ev,src/engine/sCollisionScrColInfo
 00153188,_ZN10sCollision15ScrColInfoFind4D0Ev,src/engine/sCollisionScrColInfo

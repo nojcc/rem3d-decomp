@@ -13,6 +13,9 @@ MT_NEW_INSTANCE(sCollision::ScrColInfoPreTraverse)
 sCollision::ScrColInfoBasicBase::~ScrColInfoBasicBase() {
 }
 
+sCollision::ScrColInfoBasic::ScrColInfoBasic() {
+}
+
 sCollision::ScrColInfoBasic::~ScrColInfoBasic() {
 }
 
