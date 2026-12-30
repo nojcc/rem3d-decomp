@@ -2,7 +2,10 @@
 
 #include "engine/MtPropertyList.h"
 
+cPrimTagList::MyDTI cPrimTagList::DTI("cPrimTagList", dtiOf<cPrimObj>(), sizeof(cPrimTagList));
+
 MT_NEW_INSTANCE(cPrimTagList)
+MT_ALIGNED_NEW(cPrimTagList)
 
 void cPrimTagList::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mTagSize", &mTagSize, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));

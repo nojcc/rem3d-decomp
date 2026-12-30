@@ -53,6 +53,7 @@ vaddr,name,unit
 00751b54,__sti___16_PlayerStates_cpp,src/game/PlayerStates
 00755458,__sti___16_cNeckControl_cpp,src/game/cNeckControl
 00755590,__sti___16_cNeckControl_cpp,src/demo/cNeckControl
+007572d8,__sti___16_cPrimTagList_cpp,src/engine/cPrimTagList
 00757348,__sti___16_cPulleyState_cpp,src/game/cPulleyState
 00758480,__sti___16_rAttackParam_cpp,src/game/rAttackParam
 00758560,__sti___16_rAttackParam_cpp,src/demo/rAttackParam
@@ -661,6 +662,7 @@ vaddr,name,unit
 00860f0c,_ZTVN12cAIPathTrace10TracePoint5MyDTIE,
 00860f20,_ZTVN12cAIPathTrace10TracePointE,
 00860f7c,_ZTVN12cGUIInstText5MyDTIE,
+00860fcc,_ZTVN12cPrimTagList5MyDTIE,
 00861008,_ZTVN12rLtSoundBank5MyDTIE,
 0086106c,_ZTVN12uGrassEffect5MyDTIE,
 00861094,_ZTVN12uOrthoCamera5MyDTIE,

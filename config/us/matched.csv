@@ -834,6 +834,7 @@ address,name,unit
 001f05a0,_ZN12cPrimTagList12FUN_001f05a0Ev,src/engine/cPrimTagList
 001f05d4,_ZN12cPrimTagListC1Ev,src/engine/cPrimTagList
 001f0608,_ZN12cPrimTagListD0Ev,src/engine/cPrimTagList
+001f0630,_ZN12cPrimTagListnwEjj,src/engine/cPrimTagList
 001f4c98,_ZN12rLtSoundBank5MyDTID1Ev,src/engine/rLtSoundBank
 001f4c9c,_ZN12rLtSoundBank12FUN_001f4c9cEv,src/engine/rLtSoundBank
 001f5e04,_ZN12sLtPrimitive4vf10EP14MtPropertyList,src/engine/sLtPrimitive
@@ -6802,6 +6803,7 @@ address,name,unit
 00751b54,__sti___16_PlayerStates_cpp,src/game/PlayerStates
 00755458,__sti___16_cNeckControl_cpp,src/game/cNeckControl
 00755590,__sti___16_cNeckControl_cpp,src/demo/cNeckControl
+007572d8,__sti___16_cPrimTagList_cpp,src/engine/cPrimTagList
 00757348,__sti___16_cPulleyState_cpp,src/game/cPulleyState
 00757ed0,__sti___16_nDrawTexture_cpp,src/engine/nDrawTexture
 00758480,__sti___16_rAttackParam_cpp,src/game/rAttackParam
