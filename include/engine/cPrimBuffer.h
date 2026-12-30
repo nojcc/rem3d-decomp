@@ -7,9 +7,35 @@
 class cPrimBuffer : public cPrimObj {
     MT_CLASS(cPrimBuffer)
 
-    // One element of the memory, 32 bytes.
-    struct Element {
-        u32 unk0[8];
+    // One element of the memory, 32 bytes, in one of the forms the primitives write. The names are ours.
+    union Element {
+        // The element before the vertices of a primitive.
+        struct Head {
+            char unk00[0x16];
+            u16 unk16;
+            u16 mWidth;
+            u16 mHeight;
+            char unk1C[2];
+            u8 unk1E;
+            u8 unk1F;
+        };
+
+        // The vertex of a rectangle.
+        struct Rect {
+            f32 x, y, z;
+            u32 mColor;
+            u16 mU, mV;
+            u16 unk14;
+            char unk16[2];
+            u16 mTexWidth;
+            u16 mTexHeight;
+            char unk1C[2];
+            u8 unk1E;
+            u8 mFlip;
+        };
+
+        Head head;
+        Rect rect;
     };
 
     enum Result {
@@ -21,6 +47,22 @@ class cPrimBuffer : public cPrimObj {
     virtual ~cPrimBuffer() {
     }
     virtual void vf10(MtPropertyList* list);
+
+    // Room for num elements, or 0: where the buffer's block is and which element of it is the first go to base and
+    // index. The elements are taken by FUN_001ca3a0. The name is ours.
+    Element* lock(u32 num, u32* base, u32* index) {
+        Element* elements = 0;
+        if (!unk08 || unk0C < num) {
+            FUN_001ca3ec(0x20000);
+        }
+        if (unk08) {
+            *base = unk14;
+            *index = unk10;
+            elements = unk08;
+            unk04 = num;
+        }
+        return elements;
+    }
 
     void FUN_001ca380();           // probably: reset
     void FUN_001ca3ec(u32 num);    // probably: asks for num elements

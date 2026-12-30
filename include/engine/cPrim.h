@@ -1,14 +1,19 @@
 #ifndef ENGINE_C_PRIM_H
 #define ENGINE_C_PRIM_H
 
+#include "engine/Unk0023505c.h"
 #include "engine/cPrimBuffer.h"
 #include "engine/cPrimTagList.h"
+#include "engine/MtColor.h"
+#include "engine/MtMath.h"
 #include "engine/MtVector.h"
 #include "engine/cPrimTexHandle.h"
 
 #include <string.h>
 
 class cDraw;
+
+extern const cPrimTagList::Tag::Head DAT_008be768; // probably the head a plain primitive starts with
 
 // Probably what primitives are drawn through. The names of the nested types, of the inline helpers and of the
 // unknown members are ours.
@@ -40,6 +45,12 @@ class cPrim : public cPrimObj {
         u32 unk0C;
     };
 
+    // A rectangle of a texture, in its texels. The name is ours.
+    struct TexRect {
+        TexRect(u16 x, u16 y, u16 w, u16 h) : x(x), y(y), w(w), h(h) {
+        }
+        u16 x, y, w, h;
+    };
     struct Block {
         Block() {
             memset(this, 0, sizeof(*this));
@@ -90,6 +101,12 @@ class cPrim : public cPrimObj {
     void FUN_004923d4(cDraw* context);                // probably: begin
     void FUN_004925e0(cPrimTagList::SortEntry* work); // probably: sort
 
+    // Draws a rectangle of one colour. The name is ours.
+    void fillRect(f32 z, f32 x, f32 y, const MtColor& color, u16 width, u16 height, const cPrimTagList::Tag::Head& head,
+                  s32 depth = DAT_0083997c) {
+        addRect(z, x, y, width, height, 0, 0, 0, 0, false, 0, color, head, depth);
+    }
+
     // Takes the texture the next primitives use. The name is ours.
     void setTexture(const rTexture* texture) {
         unk54.unk0 = 1;
@@ -97,11 +114,104 @@ class cPrim : public cPrimObj {
         unk68 = unk208.find(unk54);
     }
 
+    // A rectangle with a texture: uv is the part of the texture that is drawn.
+    void drawRect(f32 z, f32 x, f32 y, const MtVector2& size, const TexRect& uv, const MtColor& color,
+                  const cPrimTagList::Tag::Head& head, s32 depth) {
+        addRect(z, x, y, size.x, size.y, uv.x, uv.y, uv.w, uv.h, true, unk68, color, head, depth);
+    }
+
     // What the primitives being made are drawn with. The name is ours.
     cDraw* getContext() const {
         return unk0C[unk3C].unk4;
     }
 
+  private:
+    // The depth of what is drawn flat at z. The original calls one of its functions that only return 0 here, and
+    // which one cannot be told: its one instruction stands in place of the call. The name is ours.
+    static s32 getFlatDepth(const MtVector4& plane, f32 z) {
+        return 0;
+    }
+    // The mirroring the head asks for. The name is ours.
+    static u32 getFlip(const cPrimTagList::Tag::Head& head) {
+        u32 flip = 0;
+        if (head.bits4.mFlipU) {
+            flip = 1;
+        }
+        if (head.bits4.mFlipV) {
+            flip |= 2;
+        }
+        if (head.bits4.mFlipDiagonal) {
+            flip |= 4;
+        }
+        return flip;
+    }
+    // What the two rectangles are written by. u, v, w and h are the part of the texture that is drawn, and textured
+    // is set for the one that has a texture. The name is ours.
+    void addRect(f32 z, f32 x, f32 y, u16 width, u16 height, u16 u, u16 v, u16 w, u16 h, bool textured, u32 texture,
+                 const MtColor& color, const cPrimTagList::Tag::Head& head, s32 depth) {
+        if (!(color.rgba & 0xff000000)) {
+            return;
+        }
+        if (depth == DAT_0083997c) {
+            depth = getFlatDepth(unk40, z);
+        }
+        if (depth < 0) {
+            return;
+        }
+        cPrimTagList::Tag::Head tagHead = head;
+        tagHead.bits.mTexture = texture;
+        depth = MtMin(depth, DAT_00839978);
+        u32 base = 0;
+        u32 index = 0;
+        cPrimBuffer::Element* elements = mpBuffer->lock(2, &base, &index);
+        if (!elements) {
+            return;
+        }
+        memset(&elements[0], 0, sizeof(cPrimBuffer::Element));
+        cPrimBuffer::Element::Head& first = elements[0].head;
+        first.unk1F = 10;
+        first.mWidth = width;
+        first.mHeight = height;
+        first.unk1E = tagHead.bits.unk0_30;
+        first.unk16 = 256;
+        cPrimBuffer::Element::Rect& vertex = elements[1].rect;
+        vertex.x = x;
+        vertex.y = y;
+        vertex.z = z;
+        vertex.mColor = color.rgba;
+        vertex.mU = u;
+        vertex.mV = v;
+        vertex.unk14 = 0;
+        vertex.mFlip = getFlip(tagHead);
+        vertex.mTexWidth = w;
+        vertex.mTexHeight = h;
+        vertex.unk1E = tagHead.bits.unk0_30;
+        if (mpBuffer->FUN_001ca3a0(2) != cPrimBuffer::RESULT_OK) {
+            return;
+        }
+        if (textured) {
+            tagHead.bits4.unk4_22 = 1;
+        }
+        add(tagHead, depth, base, index);
+    }
+    // Adds the tag of the two elements just written. The name is ours.
+    void add(const cPrimTagList::Tag::Head& head, s32 depth, u32 base, u32 index) {
+        cPrimTagList::Tag tag;
+        cPrimTagList::Tag::Key key = { 0, 0, 0 };
+        key.mDepth = depth;
+        key.mType = unk5C;
+        key.mPriority = unk60;
+        tag.mKey = key;
+        tag.unk0C = 2;
+        tag.unk00 = head;
+        tag.unk00.bits.mKind = 13;
+        tag.unk10 = 2;
+        tag.unk14 = base;
+        tag.unk18 = index;
+        mpTagList->FUN_001f04cc(&tag);
+    }
+
+  public:
     cPrimTagList* mpTagList;
     cPrimBuffer* mpBuffer;
     Saved unk0C[6];

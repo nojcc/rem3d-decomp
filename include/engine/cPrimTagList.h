@@ -21,19 +21,39 @@ class cPrimTagList : public cPrimObj {
             union {
                 u32 unk0; // the first word as a whole
                 struct {
-                    u32 unk0_0 : 26;
+                    u32 mKind : 5; // the primitive
+                    u32 unk0_5 : 11;
+                    u32 mTexture : 10; // the number cPrimTexHandle gave it
                     u32 unk0_26 : 4;
                     u32 unk0_30 : 1;
                     u32 unk0High : 1; // cleared on the way in
                 } bits;
             };
-            u32 unk4;
+            union {
+                u32 unk4; // the second word as a whole
+                struct {
+                    u32 unk4_0 : 13;
+                    u32 mFlipU : 1;
+                    u32 mFlipV : 1;
+                    u32 mFlipDiagonal : 1;
+                    u32 unk4_16 : 6;
+                    u32 unk4_22 : 1; // probably tells the form of the vertices
+                    u32 unk4_23 : 9;
+                } bits4;
+            };
 
             // The words with the bit that is cleared on the way in. The name is ours.
             void set(const Head& head) {
                 *this = head;
                 bits.unk0High = 0;
             }
+        };
+
+        // What the tags are sorted by.
+        struct Key {
+            u32 mPriority : 12;
+            u32 mDepth : 15;
+            u32 mType : 5;
         };
 
         void set(const Tag& tag) {
@@ -47,7 +67,10 @@ class cPrimTagList : public cPrimObj {
         }
 
         Head unk00;
-        u32 unk08; // probably the sort key
+        union {
+            u32 unk08; // probably the sort key
+            Key mKey;
+        };
         u32 unk0C;
         u32 unk10;
         u32 unk14;
@@ -99,10 +122,19 @@ class cPrimTagList : public cPrimObj {
     }
     virtual void vf10(MtPropertyList* list);
 
-    Result FUN_001f0438();                // back to the last saved position
-    Result FUN_001f0480();                // saves the position
-    Result FUN_001f04cc(const Tag* tags); // adds one tag
-    void FUN_001f05a0();                  // empties the list
+    Result FUN_001f0438();                 // back to the last saved position
+    Result FUN_001f0480();                 // saves the position
+    Result FUN_001f04cc(const Tag* tags) { // adds one tag
+        if (unk80 + 1 <= mTagSize) {
+            Mark& mark = unk04[unk64 - 1];
+            add(tags, 1);
+            unk80++;
+            mark.unk8++;
+            return RESULT_OK;
+        }
+        return RESULT_NO_SPACE;
+    }
+    void FUN_001f05a0(); // empties the list
 
     Mark unk04[6];
     u32 unk64; // the number of saved positions

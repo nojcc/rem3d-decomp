@@ -1112,7 +1112,6 @@ vaddr,name,mangled
 001f0438,cPrimTagList::FUN_001f0438,_ZN12cPrimTagList12FUN_001f0438Ev
 001f0480,cPrimTagList::FUN_001f0480,_ZN12cPrimTagList12FUN_001f0480Ev
 001f04c8,cPrimTagList::MyDTI::~MyDTI,_ZN12cPrimTagList5MyDTID1Ev
-001f04cc,cPrimTagList::FUN_001f04cc,_ZN12cPrimTagList12FUN_001f04ccEPKNS_3TagE
 001f05a0,cPrimTagList::FUN_001f05a0,_ZN12cPrimTagList12FUN_001f05a0Ev
 001f05d4,cPrimTagList::cPrimTagList,_ZN12cPrimTagListC1Ev
 001f0608,cPrimTagList::~cPrimTagList,_ZN12cPrimTagListD0Ev
@@ -2842,6 +2841,7 @@ vaddr,name,mangled
 004ba594,mercs::Unk004ba594::FUN_004ba594,_ZN5mercs11Unk004ba59412FUN_004ba594Ev
 004ba620,mercs::cOptionMerceParameter::FUN_004ba620,_ZN5mercs21cOptionMerceParameter12FUN_004ba620Eb
 004bbb90,mercs::FUN_004bbb90,_ZN5mercs12FUN_004bbb90Ev
+004bbbc0,mercs::uSubBG_Union::vf2C,_ZN5mercs12uSubBG_Union4vf2CEP5cDraw
 004d1e88,mercs::uBioGUI::vf7C,_ZN5mercs7uBioGUI4vf7CEP11Unk006f0994S2_
 004d1f64,mercs::uBioGUI::FUN_004d1f64,_ZN5mercs7uBioGUI12FUN_004d1f64EP12cGUIInstanceb
 004d1fdc,mercs::uBioGUI::FUN_004d1fdc,_ZN5mercs7uBioGUI12FUN_004d1fdcEji

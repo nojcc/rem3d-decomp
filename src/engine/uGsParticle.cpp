@@ -1,3 +1,4 @@
+#include "engine/cPrim.h"
 #include "engine/MtMath.h"
 #include "engine/sLtGpuParticle.h"
 #include "engine/sMain.h"

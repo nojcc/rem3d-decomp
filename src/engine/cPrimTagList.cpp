@@ -32,20 +32,6 @@ cPrimTagList::Result cPrimTagList::FUN_001f0480() {
     return RESULT_FULL;
 }
 
-#ifdef NON_MATCHING
-// 001f04cc. Differs in register allocation and in the order of the last instructions.
-cPrimTagList::Result cPrimTagList::FUN_001f04cc(const Tag* tags) {
-    if (unk80 + 1 <= mTagSize) {
-        Mark& mark = unk04[unk64 - 1];
-        add(tags, 1);
-        unk80++;
-        mark.unk8++;
-        return RESULT_OK;
-    }
-    return RESULT_NO_SPACE;
-}
-#endif
-
 void cPrimTagList::FUN_001f05a0() {
     unk80 = 0;
     unk74 = unk68;
