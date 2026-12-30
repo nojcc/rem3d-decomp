@@ -22,10 +22,56 @@
 struct Unk00152a88;
 struct Unk0017b300;
 
+void FUN_00202c9c(); // frees the memory at a global pointer, if there is any
+
 extern const u32 DAT_0083f974;
 extern const u32 DAT_0083fc30;
 extern const u32 DAT_00839eec; // the version of a collision file
 extern const u32 DAT_00840c18;
+
+// Six lists that sCollision has one of each. Their destructors free the array at 0xc and set the two words before it
+// to zero; each has its own vtable and destructor, and what the arrays hold is not known.
+class Unk007ce190 {
+  public:
+    virtual ~Unk007ce190();
+
+    char unk04[0xc];
+};
+
+class Unk007ce378 {
+  public:
+    virtual ~Unk007ce378();
+
+    char unk04[0xc];
+};
+
+class Unk007ce230 {
+  public:
+    virtual ~Unk007ce230();
+
+    char unk04[0xc];
+};
+
+class Unk007ce4d8 {
+  public:
+    virtual ~Unk007ce4d8();
+
+    char unk04[0xc];
+};
+
+class Unk007ce2d0 {
+  public:
+    virtual ~Unk007ce2d0();
+
+    char unk04[0xc];
+};
+
+class Unk007ce428 {
+  public:
+    virtual ~Unk007ce428();
+
+    char unk04[0xc];
+};
 
 // Collision between the objects of the game. The translated names of members are those of the property labels.
 class sCollision : public cSystem {
@@ -139,6 +185,8 @@ class sCollision : public cSystem {
     // Only the size is known.
     class SbcObject : public MtObject {
         MT_CLASS(SbcObject)
+
+        virtual ~SbcObject();
 
         void FUN_00180004();
 
@@ -271,6 +319,27 @@ class sCollision : public cSystem {
         u32 unk28;
         char unk2C[0x3];
         u8 unk2F;
+    };
+
+    // Two buffers from one allocator, behind a lock. Only the destructor says so.
+    class Unk500C {
+      public:
+        ~Unk500C() {
+            if (unk0C) {
+                unk14->memFree(unk0C);
+                unk0C = 0;
+            }
+            if (unk10) {
+                unk14->memFree(unk10);
+                unk10 = 0;
+            }
+        }
+
+        Unk00267658 unk00;
+        u8* unk0C;
+        u8* unk10;
+        MtAllocator* unk14;
+        char unk18[0xc];
     };
 
     // Only the size is known.
@@ -529,6 +598,9 @@ class sCollision : public cSystem {
     virtual void vf28();
     // Probably whether an attribute passes a mask; with bit 30 of attr the bits of mask are inverted.
     virtual bool vf2C(u32 mask, const u32& attr);
+    // The original has zero in the slots of vf30 and vf34: nothing is known of their bodies.
+    virtual void vf30();
+    virtual void vf34();
 
     u32 FUN_0014cdc8();  // the number of sbcs
     void FUN_0014cdd0(); // probably enters the critical section
@@ -623,10 +695,21 @@ class sCollision : public cSystem {
     MtGeomTriangle unk4BD0[6];
     MtGeomLineSegment unk4D50[6];
     MtGeomAABB unk4E70[6];
-    char unk4F90[0x78]; // six arrays, each followed by a number
-    f32 unk5008;        // a length, kept squared
-    Unk00267658 unk500C;
-    char unk5018[0x18];
+    // Six arrays of one object, each followed by a number.
+    Unk007ce190 unk4F90[1];
+    u32 unk4FA0;
+    Unk007ce378 unk4FA4[1];
+    u32 unk4FB4;
+    Unk007ce230 unk4FB8[1];
+    u32 unk4FC8;
+    Unk007ce4d8 unk4FCC[1];
+    u32 unk4FDC;
+    Unk007ce2d0 unk4FE0[1];
+    u32 unk4FF0;
+    Unk007ce428 unk4FF4[1];
+    u32 unk5004;
+    f32 unk5008; // a length, kept squared
+    Unk500C unk500C;
     MtVector3 unk5030;
 };
 

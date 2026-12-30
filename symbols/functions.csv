@@ -14,6 +14,7 @@ vaddr,name,mangled
 001254e4,FUN_001254e4,_Z12FUN_001254e4Px
 00125cd0,FUN_00125cd0,_Z12FUN_00125cd0Pc
 0012669c,MtGeomAABB::vf30,_ZN10MtGeomAABB4vf30ERK10MtGeometry
+001267b0,MtGeomAABB::~MtGeomAABB,_ZN10MtGeomAABBD1Ev
 00126ad4,MtGeomLine::vf30,_ZN10MtGeomLine4vf30ERK10MtGeometry
 00126b84,MtGeomRayY::vf10,_ZN10MtGeomRayY4vf10EP14MtPropertyList
 00126cc8,MtGeomRayY::vf30,_ZN10MtGeomRayY4vf30ERK10MtGeometry
@@ -218,6 +219,7 @@ vaddr,name,mangled
 0014d594,sCollision::cSbcArrayBP::cDBVTMaster::~cDBVTMaster,_ZN10sCollision11cSbcArrayBP11cDBVTMasterD0Ev
 0014d674,sCollision::cSbcArrayBP::vf10,_ZN10sCollision11cSbcArrayBP4vf10EP14MtPropertyList
 0014e6f8,sCollision::cSbcArrayBP::vf18,_ZN10sCollision11cSbcArrayBP4vf18EP8MtObjectj
+0014e850,sCollision::cSbcArrayBP::~cSbcArrayBP,_ZN10sCollision11cSbcArrayBPD1Ev
 0014eec8,sCollision::TriangleInfo::TriangleInfo,_ZN10sCollision12TriangleInfoC1Ev
 0014ef2c,sCollision::TriangleInfo::~TriangleInfo,_ZN10sCollision12TriangleInfoD0Ev
 0014efa4,sCollision::TriangleInfo::~TriangleInfo,_ZN10sCollision12TriangleInfoD1Ev
@@ -286,10 +288,14 @@ vaddr,name,mangled
 0017bf78,sCollision::Collider::vf10,_ZN10sCollision8Collider4vf10EP14MtPropertyList
 0017d4b4,sCollision::vf28,_ZN10sCollision4vf28Ev
 0017d70c,sCollision::FUN_0017d70c,_ZN10sCollision12FUN_0017d70cEPN10nCollision20cCollisionNodeObjectEj
+0017d8d0,sCollision::Collider::~Collider,_ZN10sCollision8ColliderD1Ev
 0017d8ec,sCollision::NodeList::vf10,_ZN10sCollision8NodeList4vf10EP14MtPropertyList
 0017f444,sCollision::NodeList::NodeList,_ZN10sCollision8NodeListC1Ev
+00180110,sCollision::SbcObject::~SbcObject,_ZN10sCollision9SbcObjectD1Ev
 00180228,sCollision::cColArray::cColArray,_ZN10sCollision9cColArrayC1Ev
 00180258,sCollision::cColArray::~cColArray,_ZN10sCollision9cColArrayD0Ev
+00180ca8,sCollision::~sCollision,_ZN10sCollisionD0Ev
+00180cd4,sCollision::~sCollision,_ZN10sCollisionD1Ev
 0018180c,sVibration::VibrateSlot::VibrateSlot,_ZN10sVibration11VibrateSlotC1Ev
 0018185c,sVibration::VibrateSlot::~VibrateSlot,_ZN10sVibration11VibrateSlotD1Ev
 00181890,sVibration::FUN_00181890,_ZN10sVibration12FUN_00181890Ev
@@ -847,6 +853,7 @@ vaddr,name,mangled
 001df280,MtGeomSphere::vf18,_ZN12MtGeomSphere4vf18ER11Unk002223f4
 001df2e4,MtGeomSphere::vf2C,_ZN12MtGeomSphere4vf2CERK10MtGeometryRK8MtMatrix
 001df438,MtGeomSphere::~MtGeomSphere,_ZN12MtGeomSphereD0Ev
+001df460,MtGeomSphere::~MtGeomSphere,_ZN12MtGeomSphereD1Ev
 001e1910,Unk001e1910::FUN_001e1910,_ZN11Unk001e191012FUN_001e1910Ev
 001e6d3c,Unk001e6d3c::FUN_001e6d3c,_ZN11Unk001e6d3c12FUN_001e6d3cER8MtStreamjP8MtObjectj
 001eb41c,uEffect::Unk1F4::~Unk1F4,_ZN7uEffect6Unk1F4D1Ev
@@ -966,6 +973,7 @@ vaddr,name,mangled
 001fc01c,MtGeomCapsule::vf18,_ZN13MtGeomCapsule4vf18ER11Unk002223f4
 001fc08c,MtGeomCapsule::vf2C,_ZN13MtGeomCapsule4vf2CERK10MtGeometryRK8MtMatrix
 001fc2c0,MtGeomCapsule::~MtGeomCapsule,_ZN13MtGeomCapsuleD0Ev
+001fc2e8,MtGeomCapsule::~MtGeomCapsule,_ZN13MtGeomCapsuleD1Ev
 001fc324,MtGeomPlaneXZ::vf10,_ZN13MtGeomPlaneXZ4vf10EP14MtPropertyList
 001fc3ec,MtGeomPlaneXZ::vf30,_ZN13MtGeomPlaneXZ4vf30ERK10MtGeometry
 001fc3fc,MtGeomPlaneXZ::~MtGeomPlaneXZ,_ZN13MtGeomPlaneXZD0Ev
@@ -1039,6 +1047,7 @@ vaddr,name,mangled
 002223f4,MtGeomTriangle::vf18,_ZN14MtGeomTriangle4vf18ER11Unk002223f4
 0022246c,MtGeomTriangle::vf2C,_ZN14MtGeomTriangle4vf2CERK10MtGeometryRK8MtMatrix
 00222698,MtGeomTriangle::~MtGeomTriangle,_ZN14MtGeomTriangleD0Ev
+002226c0,MtGeomTriangle::~MtGeomTriangle,_ZN14MtGeomTriangleD1Ev
 0022296c,MtMemoryStream::vf18,_ZN14MtMemoryStream4vf18Ev
 00222998,MtMemoryStream::vf1C,_ZN14MtMemoryStream4vf1CEv
 002229b4,MtMemoryStream::vf28,_ZN14MtMemoryStream4vf28Ev
@@ -1270,6 +1279,7 @@ vaddr,name,mangled
 002679e8,MtGeomLineSegment::vf18,_ZN17MtGeomLineSegment4vf18ER11Unk002223f4
 00267a44,MtGeomLineSegment::vf2C,_ZN17MtGeomLineSegment4vf2CERK10MtGeometryRK8MtMatrix
 00267c48,MtGeomLineSegment::~MtGeomLineSegment,_ZN17MtGeomLineSegmentD0Ev
+00267c70,MtGeomLineSegment::~MtGeomLineSegment,_ZN17MtGeomLineSegmentD1Ev
 00267d20,cAIFSMNodeProcess::vf10,_ZN17cAIFSMNodeProcess4vf10EP14MtPropertyList
 00267e60,cAIFSMNodeProcess::MyDTI::~MyDTI,_ZN17cAIFSMNodeProcess5MyDTID1Ev
 00267e64,cAIFSMNodeProcess::cAIFSMNodeProcess,_ZN17cAIFSMNodeProcessC1EPKc
@@ -4628,6 +4638,7 @@ vaddr,name,mangled
 006952e0,MtGeomOBB::vf18,_ZN9MtGeomOBB4vf18ER11Unk002223f4
 00695350,MtGeomOBB::vf2C,_ZN9MtGeomOBB4vf2CERK10MtGeometryRK8MtMatrix
 006956a8,MtGeomOBB::~MtGeomOBB,_ZN9MtGeomOBBD0Ev
+006956d0,MtGeomOBB::~MtGeomOBB,_ZN9MtGeomOBBD1Ev
 0069570c,MtGeomRay::vf10,_ZN9MtGeomRay4vf10EP14MtPropertyList
 006959f4,MtGeomRay::vf30,_ZN9MtGeomRay4vf30ERK10MtGeometry
 00695a44,MtGeomRay::~MtGeomRay,_ZN9MtGeomRayD0Ev
@@ -6719,6 +6730,12 @@ vaddr,name,mangled
 007b14e8,uGsParticle::FUN_007b147c<1>,_ZN11uGsParticle12FUN_007b147cILj1EEEvRK7MtColor
 007b1554,uGsParticle::FUN_007b147c<2>,_ZN11uGsParticle12FUN_007b147cILj2EEEvRK7MtColor
 007b15c0,uGsParticle::FUN_007b147c<3>,_ZN11uGsParticle12FUN_007b147cILj3EEEvRK7MtColor
+007ce190,Unk007ce190::~Unk007ce190,_ZN11Unk007ce190D1Ev
+007ce230,Unk007ce230::~Unk007ce230,_ZN11Unk007ce230D1Ev
+007ce2d0,Unk007ce2d0::~Unk007ce2d0,_ZN11Unk007ce2d0D1Ev
+007ce378,Unk007ce378::~Unk007ce378,_ZN11Unk007ce378D1Ev
+007ce428,Unk007ce428::~Unk007ce428,_ZN11Unk007ce428D1Ev
+007ce4d8,Unk007ce4d8::~Unk007ce4d8,_ZN11Unk007ce4d8D1Ev
 007d7fa8,app::OwnedPtr<app::cFlowStateBase>::~OwnedPtr,_ZN3app8OwnedPtrINS_14cFlowStateBaseEED1Ev
 007d8014,app::Unk007d8014::~Unk007d8014,_ZN3app11Unk007d8014D1Ev
 007f8320,mercs::OwnedPtr<mercs::cFlowStateBase>::~OwnedPtr,_ZN5mercs8OwnedPtrINS_14cFlowStateBaseEED1Ev

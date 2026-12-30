@@ -395,6 +395,22 @@ void sCollision::FUN_0017b60c(Sbc* sbc, u32 index) {
     mSbcArray.mpArray[index] = sbc;
 }
 
+sCollision::~sCollision() {
+    FUN_0015e7f4();
+    mpInstance = 0;
+    if (mSbcArray.mAutoDelete) {
+        MtObject** sbcs = mSbcArray.mpArray;
+        for (u32 i = 0, num = mSbcArray.mLength; i < num; i++) {
+            if (sbcs[i]) {
+                delete sbcs[i];
+                sbcs[i] = 0;
+            }
+        }
+    }
+    mSbcArray.release();
+    FUN_00202c9c();
+}
+
 void sCollision::vf18() {
     FUN_0015e7f4();
     unk4748.FUN_0017c674(0, 0, 0);

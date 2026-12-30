@@ -1,6 +1,12 @@
 {
   "layouts": [
     {"file": "include/engine/Unk0017b300.h", "symbol": "Unk0017b300::Unk98", "kind": "layout", "reason": "Four words of a collision test's parameters that are copied together; what they hold is not known, so they are not taken for one of the other types of this shape."},
+    {"file": "include/engine/sCollision.h", "symbol": "Unk007ce190", "kind": "layout", "reason": "One of six lists that sCollision has one of each. They have the same shape, but each has its own vtable and destructor."},
+    {"file": "include/engine/sCollision.h", "symbol": "Unk007ce230", "kind": "layout", "reason": "One of six lists that sCollision has one of each. They have the same shape, but each has its own vtable and destructor."},
+    {"file": "include/engine/sCollision.h", "symbol": "Unk007ce2d0", "kind": "layout", "reason": "One of six lists that sCollision has one of each. They have the same shape, but each has its own vtable and destructor."},
+    {"file": "include/engine/sCollision.h", "symbol": "Unk007ce378", "kind": "layout", "reason": "One of six lists that sCollision has one of each. They have the same shape, but each has its own vtable and destructor."},
+    {"file": "include/engine/sCollision.h", "symbol": "Unk007ce428", "kind": "layout", "reason": "One of six lists that sCollision has one of each. They have the same shape, but each has its own vtable and destructor."},
+    {"file": "include/engine/sCollision.h", "symbol": "Unk007ce4d8", "kind": "layout", "reason": "One of six lists that sCollision has one of each. They have the same shape, but each has its own vtable and destructor."},
     {"file": "include/engine/rCollision.h", "symbol": "rCollision::Material", "kind": "layout", "reason": "A material of a collision file: the attribute word the loader changes and seven words nothing here names. Only its shape is shared with the other types."},
     {"file": "include/engine/Unk0066def8.h", "symbol": "Unk0066def8", "kind": "layout", "reason": "The executable constructs these with an empty constructor of their own at 0x66def8, so they are not the vector types, whose constructors are inline."},
     {"file": "include/engine/rGUI.h", "symbol": "rGUI::Font", "kind": "layout", "reason": "A record of a layout's loaded table of fonts: a number, the font and a third word. sLtPrimitive's list is what it hands to its draw function."},

@@ -2,6 +2,7 @@ address,name,unit
 00123e24,<Func1>,src/game/cFlowStateManager
 00123e30,<Func1>,src/demo/cFlowStateManager
 0012669c,_ZN10MtGeomAABB4vf30ERK10MtGeometry,src/engine/MtGeomAABB
+001267b0,_ZN10MtGeomAABBD1Ev,src/engine/sCollision
 00126ad4,_ZN10MtGeomLine4vf30ERK10MtGeometry,src/engine/MtGeomLine
 00126b84,_ZN10MtGeomRayY4vf10EP14MtPropertyList,src/engine/MtGeomRay
 00126cc8,_ZN10MtGeomRayY4vf30ERK10MtGeometry,src/engine/MtGeomRay
@@ -248,6 +249,8 @@ address,name,unit
 0017d4b4,_ZN10sCollision4vf28Ev,src/engine/sCollision
 00180228,_ZN10sCollision9cColArrayC1Ev,src/engine/sCollision
 00180258,_ZN10sCollision9cColArrayD0Ev,src/engine/sCollision
+00180ca8,_ZN10sCollisionD0Ev,src/engine/sCollision
+00180cd4,_ZN10sCollisionD1Ev,src/engine/sCollision
 0018185c,_ZN10sVibration11VibrateSlotD1Ev,src/engine/sVibration
 00181890,_ZN10sVibration12FUN_00181890Ev,src/engine/sVibration
 001818ec,_ZN10sVibration12FUN_001818ecEj,src/engine/sVibration
@@ -623,6 +626,7 @@ address,name,unit
 001df26c,_ZN12MtGeomSphere4vf30ERK10MtGeometry,src/engine/MtGeomSphere
 001df280,_ZN12MtGeomSphere4vf18ER11Unk002223f4,src/engine/MtGeomSphere
 001df438,_ZN12MtGeomSphereD0Ev,src/engine/MtGeomSphere
+001df460,_ZN12MtGeomSphereD1Ev,src/engine/MtGeomSphere
 001ed274,_ZN12cGUIInstNull11setDrawPassEj,src/engine/cGUIInstance
 001ed28c,_ZN12cGUIInstNull12FUN_001ed28cERK9MtVector4,src/engine/cGUIInstance
 001ed300,_ZN12cGUIInstNull12setAlignmentEj,src/engine/cGUIInstance
@@ -713,6 +717,7 @@ address,name,unit
 001fbfcc,_ZN13MtGeomCapsule4vf30ERK10MtGeometry,src/engine/MtGeomCapsule
 001fc01c,_ZN13MtGeomCapsule4vf18ER11Unk002223f4,src/engine/MtGeomCapsule
 001fc2c0,_ZN13MtGeomCapsuleD0Ev,src/engine/MtGeomCapsule
+001fc2e8,_ZN13MtGeomCapsuleD1Ev,src/engine/MtGeomCapsule
 001fc324,_ZN13MtGeomPlaneXZ4vf10EP14MtPropertyList,src/engine/MtGeomPlane
 001fc3ec,_ZN13MtGeomPlaneXZ4vf30ERK10MtGeometry,src/engine/MtGeomPlane
 001fc3fc,_ZN13MtGeomPlaneXZD0Ev,src/engine/MtGeomPlane
@@ -774,6 +779,7 @@ address,name,unit
 0022238c,_ZN14MtGeomTriangle4vf30ERK10MtGeometry,src/engine/MtGeomTriangle
 002223f4,_ZN14MtGeomTriangle4vf18ER11Unk002223f4,src/engine/MtGeomTriangle
 00222698,_ZN14MtGeomTriangleD0Ev,src/engine/MtGeomTriangle
+002226c0,_ZN14MtGeomTriangleD1Ev,src/engine/MtGeomTriangle
 0022296c,_ZN14MtMemoryStream4vf18Ev,src/engine/MtMemoryStream
 00222998,_ZN14MtMemoryStream4vf1CEv,src/engine/MtMemoryStream
 002229b4,_ZN14MtMemoryStream4vf28Ev,src/engine/MtMemoryStream
@@ -927,6 +933,7 @@ address,name,unit
 0026799c,_ZN17MtGeomLineSegment4vf30ERK10MtGeometry,src/engine/MtGeomLineSegment
 002679e8,_ZN17MtGeomLineSegment4vf18ER11Unk002223f4,src/engine/MtGeomLineSegment
 00267c48,_ZN17MtGeomLineSegmentD0Ev,src/engine/MtGeomLineSegment
+00267c70,_ZN17MtGeomLineSegmentD1Ev,src/engine/MtGeomLineSegment
 00267f98,_ZN17cAIFSMNodeProcessD0Ev,src/engine/rAIFSM
 002686cc,_ZN17cGUIInstAnimation4vf38ERK8MtMatrixRK6MtRect,src/engine/cGUIInstance
 00268770,_ZN17cGUIInstAnimation12FUN_00268770Efb,src/engine/cGUIInstance
@@ -3516,6 +3523,7 @@ address,name,unit
 00695230,_ZN9MtGeomOBB4vf30ERK10MtGeometry,src/engine/MtGeomOBB
 006952e0,_ZN9MtGeomOBB4vf18ER11Unk002223f4,src/engine/MtGeomOBB
 006956a8,_ZN9MtGeomOBBD0Ev,src/engine/MtGeomOBB
+006956d0,_ZN9MtGeomOBBD1Ev,src/engine/MtGeomOBB
 0069570c,_ZN9MtGeomRay4vf10EP14MtPropertyList,src/engine/MtGeomRay
 006959f4,_ZN9MtGeomRay4vf30ERK10MtGeometry,src/engine/MtGeomRay
 00695a44,_ZN9MtGeomRayD0Ev,src/engine/MtGeomRay
