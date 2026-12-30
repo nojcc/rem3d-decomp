@@ -29,6 +29,8 @@ extern const char DAT_00814e44[];
 
 namespace mercs {
 
+extern template class Unk00899720<sItem>;
+
 MT_NEW_INSTANCE(uItem)
 
 uItem::cNetSyncData::~cNetSyncData() {

@@ -21,6 +21,7 @@
 
 namespace mercs {
 
+extern template class Unk00899720<sItem>;
 extern template Unk00899464<uItem>::Iterator Unk00899464<uItem>::sNone;
 
 enum {

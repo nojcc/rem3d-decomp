@@ -23,6 +23,8 @@
 
 namespace mercs {
 
+extern template class Unk00899720<sItem>;
+
 // Values for each rank.
 extern const u32 DAT_00813b7c[];
 extern const u32 DAT_00813ba8[];

@@ -2,29 +2,21 @@
 #define GAME_S_ITEM_H
 
 #include "engine/MtArray.h"
-#include "engine/MtSingleton.h"
 #include "engine/cRemoteProcedure.h"
 #include "game/Owned.h"
 #include "game/Unk00899464.h"
+#include "game/Unk00899720.h"
 #include "game/rItemParam.h"
 #include "game/uWeapon.h"
 
 namespace mercs {
-
-// The base of sItem after cSystem: probably keeps the one instance, as MtSingleton does. Its name is not known.
-class Unk00899730 {
-  public:
-    virtual ~Unk00899730();
-
-    u32 unk04;
-};
 
 enum {
     ITEM_LIGHT_GROUP = 0x8008 // what the items put out are given; the name is ours
 };
 
 // The game's items. Only the members used are declared.
-class sItem : public cSystem, public Unk00899730 {
+class sItem : public cSystem, public Unk00899720<sItem> {
     MT_CLASS(sItem)
 
     // Weapons made ahead of their use, a set of each class for each of two sides. The name is ours.
@@ -57,8 +49,7 @@ class sItem : public cSystem, public Unk00899730 {
         virtual bool vf28(cRemoteCall* call, u32 arg1, u32 arg2);
     };
 
-    MT_SINGLETON(sItem)
-
+  public:
     virtual ~sItem();
     virtual void vf10(MtPropertyList* list);
     virtual bool vf28(u32 no, uWeapon* weapon); // sets one of unk40

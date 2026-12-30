@@ -7,6 +7,8 @@ extern template class MtSingleton<mercs::Unk004e9718>;
 
 namespace mercs {
 
+extern template class Unk00899720<sItem>;
+
 MT_NEW_INSTANCE(aS000)
 
 aS000::~aS000() {

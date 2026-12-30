@@ -57,6 +57,8 @@ extern const s32 DAT_008150a0;
 
 namespace mercs {
 
+extern template class Unk00899720<sItem>;
+
 extern const f32 DAT_008b47f0[]; // probably an offset
 
 MtObject* uPlayer::MyDTI::newInstance() const {
@@ -242,20 +244,20 @@ void uPlayer::FUN_005879cc() {
             MtVector3 dir0;
             MtVector3 dir1;
             FUN_0051b2b8(weapon, 0, &pos0, &dir0);
-            sItem::mpInstance->FUN_005607b0(this, weapon, &pos0, &dir0);
+            sItem::getInstance()->FUN_005607b0(this, weapon, &pos0, &dir0);
             FUN_0051b2b8(weapon, 1, &pos1, &dir1);
-            sItem::mpInstance->FUN_005607b0(this, weapon, &pos1, &dir1);
+            sItem::getInstance()->FUN_005607b0(this, weapon, &pos1, &dir1);
         } else {
-            sItem::mpInstance->FUN_005607b0(this, weapon, &pos, &dir);
+            sItem::getInstance()->FUN_005607b0(this, weapon, &pos, &dir);
         }
     } else if (!(flags & 8)) {
         if (flags & 0x1000) {
-            sItem::mpInstance->FUN_0055e670(this, weapon);
+            sItem::getInstance()->FUN_0055e670(this, weapon);
         } else {
             if (isSpread) {
                 pos = muzzle + dir * (1.0f / dir.length() * 100.0f);
             }
-            sItem::mpInstance->FUN_00560aa4(this, weapon, &pos, &dir);
+            sItem::getInstance()->FUN_00560aa4(this, weapon, &pos, &dir);
         }
     }
 
@@ -267,7 +269,7 @@ void uPlayer::FUN_005879cc() {
                         MT_DEG_TO_RAD;
             dir = unkDE0->FUN_004f5f3c(off * (fabsf(cosf(angle) * 0.5f) + 0.7f), angle);
             pos = muzzle + dir * (1.0f / dir.length() * 100.0f);
-            sItem::mpInstance->FUN_00560aa4(this, weapon, &pos, &dir);
+            sItem::getInstance()->FUN_00560aa4(this, weapon, &pos, &dir);
         }
     }
 
