@@ -1072,6 +1072,11 @@ address,name,unit
 0024ed54,_ZN15rGeometry2Group4vf3CEv,src/engine/rGeometry2Group
 0024edd0,_ZN15rGeometry2GroupD0Ev,src/engine/rGeometry2Group
 0024edfc,_ZN15rGeometry2GroupD1Ev,src/engine/rGeometry2Group
+0024ef08,_ZN15rLtSoundRequest12FUN_0024ef08Ev,src/engine/rLtSoundRequest
+0024f1e8,_ZN15rLtSoundRequest4vf2CER8MtStream,src/engine/rLtSoundRequest
+0024f344,_ZN15rLtSoundRequest5MyDTID1Ev,src/engine/rLtSoundRequest
+0024f348,_ZN15rLtSoundRequestD0Ev,src/engine/rLtSoundRequest
+0024f374,_ZN15rLtSoundRequestD1Ev,src/engine/rLtSoundRequest
 0024f5dc,_ZN15rNavigationMesh4vf10EP14MtPropertyList,src/engine/rNavigationMesh
 00250904,_ZN15rNavigationMesh8nodeData4vf10EP14MtPropertyList,src/engine/rNavigationMesh
 00250a60,_ZN15rNavigationMesh8nodeData12FUN_00250a60Ej,src/engine/rNavigationMesh
@@ -4901,6 +4906,9 @@ address,name,unit
 006c8850,_ZNK15cPrimTagManager6getDTIEv,src/engine/cPrimTagManager
 006c8934,_ZNK15rGeometry2Group6getDTIEv,src/engine/rGeometry2Group
 006c8940,_ZNK15rGeometry2Group4vf1CEv,src/engine/rGeometry2Group
+006c8a5c,_ZNK15rLtSoundRequest5MyDTI11newInstanceEv,src/engine/rLtSoundRequest
+006c8ae0,_ZNK15rLtSoundRequest6getDTIEv,src/engine/rLtSoundRequest
+006c8aec,_ZNK15rLtSoundRequest4vf1CEv,src/engine/rLtSoundRequest
 006c8b9c,_ZNK15rNavigationMesh8nodeData5MyDTI11newInstanceEv,src/engine/rNavigationMesh
 006c8c44,_ZNK15rNavigationMesh8nodeData6getDTIEv,src/engine/rNavigationMesh
 006c8d04,_ZNK15uCnsJointOffset5MyDTI11newInstanceEv,src/engine/uCnsJointOffset
@@ -6255,6 +6263,7 @@ address,name,unit
 00769274,__sti___19_rEventCollision_cpp,src/game/rEventCollision
 00769384,__sti___19_rEventCollision_cpp,src/demo/rEventCollision
 00769494,__sti___19_rGeometry2Group_cpp,src/engine/rGeometry2Group
+00769504,__sti___19_rLtSoundRequest_cpp,src/engine/rLtSoundRequest
 00769e6c,__sti___19_uCnsJointOffset_cpp,src/engine/uCnsJointOffset
 00776418,__sti___20_cParticleManager_cpp,src/engine/cParticleManager
 007799dc,__sti___20_rCollisionAdjust_cpp,src/game/rCollisionAdjust

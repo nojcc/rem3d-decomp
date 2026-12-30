@@ -107,6 +107,7 @@
     {"file": "include/engine/sLtSound.h", "symbol": "sLtSound::SettingTarget", "kind": "layout", "reason": "Which kind of effect a setting is for and which one of them; both numbers head the settings of a reverb and of a category filter, and are no point or size."}
   ],
   "offsets": [
+    {"file": "src/engine/rLtSoundRequest.cpp", "symbol": "rLtSoundRequest::vf2C", "kind": "reinterpret-cast", "count": 2, "reason": "The file's bytes are kept as one block: the header starts it, and the offset the header stores to the table of paths is counted in bytes from its start."},
     {"file": "src/engine/uEffect.cpp", "symbol": "uEffect::FUN_006649a0", "kind": "reinterpret-cast", "reason": "One block of raw memory holds the joints and after them the generators' buffers."},
     {"file": "include/engine/MtGeomAABB4.h", "symbol": "MtAABB4::maxOf", "kind": "member-address-as-array", "reason": "The four lanes x, y, z, w of an MtLane4 are walked by axis number as an array from x."},
     {"file": "include/engine/MtGeomAABB4.h", "symbol": "MtAABB4::minOf", "kind": "member-address-as-array", "reason": "The four lanes x, y, z, w of an MtLane4 are walked by axis number as an array from x."},

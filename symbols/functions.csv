@@ -1402,6 +1402,12 @@ vaddr,name,mangled
 0024ed54,rGeometry2Group::vf3C,_ZN15rGeometry2Group4vf3CEv
 0024edd0,rGeometry2Group::~rGeometry2Group,_ZN15rGeometry2GroupD0Ev
 0024edfc,rGeometry2Group::~rGeometry2Group,_ZN15rGeometry2GroupD1Ev
+0024ef08,rLtSoundRequest::FUN_0024ef08,_ZN15rLtSoundRequest12FUN_0024ef08Ev
+0024f064,rLtSoundRequest::FUN_0024f064,_ZN15rLtSoundRequest12FUN_0024f064Ev
+0024f1e8,rLtSoundRequest::vf2C,_ZN15rLtSoundRequest4vf2CER8MtStream
+0024f344,rLtSoundRequest::MyDTI::~MyDTI,_ZN15rLtSoundRequest5MyDTID1Ev
+0024f348,rLtSoundRequest::~rLtSoundRequest,_ZN15rLtSoundRequestD0Ev
+0024f374,rLtSoundRequest::~rLtSoundRequest,_ZN15rLtSoundRequestD1Ev
 0024f560,rNavigationMesh::FUN_0024f560,_ZN15rNavigationMesh12FUN_0024f560Ej
 0024f570,rNavigationMesh::FUN_0024f570,_ZN15rNavigationMesh12FUN_0024f570EP8MtObjectj
 0024f5dc,rNavigationMesh::vf10,_ZN15rNavigationMesh4vf10EP14MtPropertyList
@@ -6232,6 +6238,9 @@ vaddr,name,mangled
 006c8850,cPrimTagManager::getDTI,_ZNK15cPrimTagManager6getDTIEv
 006c8934,rGeometry2Group::getDTI,_ZNK15rGeometry2Group6getDTIEv
 006c8940,rGeometry2Group::vf1C,_ZNK15rGeometry2Group4vf1CEv
+006c8a5c,rLtSoundRequest::MyDTI::newInstance,_ZNK15rLtSoundRequest5MyDTI11newInstanceEv
+006c8ae0,rLtSoundRequest::getDTI,_ZNK15rLtSoundRequest6getDTIEv
+006c8aec,rLtSoundRequest::vf1C,_ZNK15rLtSoundRequest4vf1CEv
 006c8b9c,rNavigationMesh::nodeData::MyDTI::newInstance,_ZNK15rNavigationMesh8nodeData5MyDTI11newInstanceEv
 006c8c44,rNavigationMesh::nodeData::getDTI,_ZNK15rNavigationMesh8nodeData6getDTIEv
 006c8d04,uCnsJointOffset::MyDTI::newInstance,_ZNK15uCnsJointOffset5MyDTI11newInstanceEv
@@ -7613,6 +7622,7 @@ vaddr,name,mangled
 007642b0,__sti___18_rLtSoundSource_cpp,__sti___18_rLtSoundSource_cpp
 007643ec,__sti___18_rSoundSequence_cpp,__sti___18_rSoundSequence_cpp
 00766528,__sti___18_uSoundSequence_cpp,__sti___18_uSoundSequence_cpp
+00769504,__sti___19_rLtSoundRequest_cpp,__sti___19_rLtSoundRequest_cpp
 007885d0,__sti___24_uMerceBuiKichwaThink_cpp,__sti___24_uMerceBuiKichwaThink_cpp
 0078cafc,__sti___25_uMerceGatlinggunThink_cpp,__sti___25_uMerceGatlinggunThink_cpp
 00790880,_tr_align,
