@@ -26,6 +26,8 @@ class uMerceEnemy : public uEnemyBase {
     uMerceEnemy();
     virtual ~uMerceEnemy();
 
+    virtual void vf7C();
+    virtual f32 vf98(const Unk00498bf0& hit);
     virtual void vfC0();
     // The original has zero in the slots of vfC4, vfCC, vfE4, vfE8, vfEC and vfF0: nothing is known of their bodies.
     virtual void vfC4(); // uMajini's vtable has a function here
