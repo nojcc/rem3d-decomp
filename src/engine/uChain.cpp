@@ -427,6 +427,54 @@ void uChain::FUN_0062a1c4(bool value) {
     }
 }
 
+// NON_MATCHING: every step is the original's, but the original keeps the address of the chain's first joint on the
+// stack and uses one more double register in the copy of the other joint's matrix, so the registers differ throughout;
+// 5 words shorter.
+#ifdef NON_MATCHING
+void uChain::FUN_00629b64(u32 no) {
+    const Unk006248ec::Info& info = mpChain->mpChainInfo[no];
+    Unk00613eac* state = mpNodes[no];
+    const Unk006248ec::Node* node = info.getNodes();
+    for (u32 i = 0; i < info.mNodeNum; i++) {
+        if (!(node[i].unk00 & 1)) {
+            MtVector3 force(0.0f, node[i].unk30 * info.unk10 * -mCP.mGravity, 0.0f);
+            for (u32 j = 0; j < node[i].unk06; j++) {
+                const Unk00613eac& other = mpNodes[no][state[i].unk110[j]];
+                MtVector3 way = other.unk60 - state[i].unk60;
+                f32 stretch;
+                f32 distSq = way.lengthSq();
+                if (distSq > FLT_EPSILON) {
+                    f32 dist = sqrtf(distSq);
+                    way *= 1.0f / dist;
+                    stretch = dist - state[i].unkF0[j];
+                } else {
+                    stretch = 0.0f;
+                    way = state[i].unkB0[j];
+                }
+                if (state[i].unk120[j] == 8 && mCP.mLooseRange > FLT_EPSILON) {
+                    if (state[i].unkF0[j] * mCP.mLooseRange > fabsf(stretch)) {
+                        stretch = 0.0f;
+                    } else if (stretch <= 0.0f) {
+                        stretch += mCP.mLooseRange * state[i].unkF0[j];
+                    } else {
+                        stretch -= mCP.mLooseRange * state[i].unkF0[j];
+                    }
+                }
+                force += way * stretch * node[i].unk1C;
+                if (state[i].unk120[j] == 4) {
+                    MtMatrix turn = other.unk00;
+                    MtVector3 back = -rotate(state[i].unkB0[j], turn) * state[i].unk100[j];
+                    MtVector3 to = other.unk60 + back;
+                    force += (to - state[i].unk60) * (node[i].unk4C * mCP.mBendRegistRatio);
+                }
+                force -= (state[i].unk50 - other.unk50) * node[i].unk2C;
+            }
+            state[i].unk80 = force + state[i].unk90;
+        }
+    }
+}
+#endif
+
 // NON_MATCHING: every step is the original's, but the original keeps one more register in its loops, so the registers
 // differ throughout, and a few loads and the last additions of the speed come in another order.
 #ifdef NON_MATCHING

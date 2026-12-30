@@ -22,14 +22,16 @@ class Unk006248ec : public cResource {
         u16 mJointNo;
         u8 unk06;
         char unk07[0x15];
-        f32 unk1C; // probably how far the joint is carried along with the model
-        char unk20[0x10];
+        f32 unk1C; // probably how stiff the joint is
+        char unk20[0xC];
+        f32 unk2C; // probably how much the joint's links slow it
         f32 unk30; // probably the joint's weight
         char unk34[0x4];
         f32 unk38; // probably how thick the joint is
         char unk3C[0xC];
         f32 unk48; // probably how much of its speed the joint loses
-        char unk4C[0x10];
+        f32 unk4C; // probably how hard the joint resists bending
+        char unk50[0xC];
     };
 
     // A chain.
@@ -112,12 +114,20 @@ class uChain : public uJointAnimator {
         Unk00613eac();
 
         MtMatrix unk00; // the unit matrix at first
-        char unk40[0x20];
+        char unk40[0x10];
+        MtVector3 unk50; // probably its speed
         MtVector3 unk60; // probably where the joint is
         char unk70[0x10];
-        MtVector3 unk80; // probably the joint's speed
-        MtVector3 unk90; // probably a speed still to be added
-        char unkA0[0xA0];
+        MtVector3 unk80; // probably what the joint is pushed by
+        MtVector3 unk90; // probably a push still to be added
+        char unkA0[0x10];
+        // The joint's links to others of its chain.
+        MtVector3 unkB0[4]; // probably the way to the other at rest
+        f32 unkF0[4];       // probably how long the link is at rest
+        f32 unk100[4];      // probably the same, for bending
+        u32 unk110[4];      // the other joint of the chain
+        u32 unk120[4];      // the kind of link
+        char unk130[0x10];
     };
 
     // Probably a shape of mpCollision at work. Named after its constructor.
@@ -178,7 +188,8 @@ class uChain : public uJointAnimator {
     void FUN_00624fb0();
     void FUN_006273b4();
     void updateBounds();       // the name is ours
-    void FUN_00629edc(u32 no); // gives the joints of a chain their speed
+    void FUN_00629b64(u32 no); // adds up what pushes the joints of a chain
+    void FUN_00629edc(u32 no); // pushes the joints of a chain outwards
     void FUN_0062a210();
     void FUN_0062b26c();        // makes mpColliderNode
     void FUN_0062b3b0();        // the event "Restart"
