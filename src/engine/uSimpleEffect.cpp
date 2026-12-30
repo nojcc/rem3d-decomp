@@ -6,6 +6,11 @@
 #include "engine/rVertices.h"
 #include "engine/sEffect.h"
 
+struct rVertices::Vertex {
+    MtFloat3 unk00; // where a particle is put
+    u32 unk0C;
+};
+
 MT_NEW_INSTANCE(uSimpleEffect)
 
 uSimpleEffect::~uSimpleEffect() {
@@ -38,6 +43,31 @@ void uSimpleEffect::setOfsInvalidMode(bool mode) {
 rVertices* uSimpleEffect::getVertices() {
     return mpVertices;
 }
+
+#ifdef NON_MATCHING
+// Not matching: the compiler here puts the whole of FUN_0021a97c in the loop, where the original calls it.
+void uSimpleEffect::setVertices(rVertices* vertices) {
+    deleteParticles();
+    setResource(mpVertices, vertices);
+    if (mpVertices) {
+        for (u32 i = 0, num = mpVertices->mVertexNum; i < num; i++) {
+            const MtFloat3& point = mpVertices->mpVertex[i].unk00;
+            MtVector3 pos(point.x, point.y, point.z);
+            Particle* particle = FUN_0021a97c();
+            if (!particle) {
+                return;
+            }
+            particle->mPos = pos;
+            if (particle->mNo == 0xffffffff) {
+                return;
+            }
+        }
+        if (!mpEffectList) {
+            unk1C4_28 = 1;
+        }
+    }
+}
+#endif
 
 #ifdef NON_MATCHING
 // Not matching: the load from the table of offsets has its two registers the other way round (1 word).
