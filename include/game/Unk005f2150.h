@@ -9,8 +9,7 @@
 namespace mercs {
 
 // A value on its way from one to another over a time, along a curve. The names are ours; the type's is after the
-// curve it holds until another is set. The image also holds getValue() out of line, at 0x7f91cc for f32 and at
-// 0x7f9078 for MtVector3.
+// curve it holds until another is set.
 template <class T> struct Unk005f2150 {
     // Sets it off.
     void start(const T& from, const T& to, f32 length, f32 (*curve)(f32)) {
@@ -38,18 +37,21 @@ template <class T> struct Unk005f2150 {
         }
         return rate;
     }
-    T getValue() const {
-        f32 rate = getRate();
-        T value = mTo - mFrom;
-        value *= mTimer.unk08(rate);
-        value += mFrom;
-        return value;
-    }
+    T getValue() const;
 
     T mFrom;
     T mTo;
     UnkCallback mTimer; // the time passed, the length and the curve
 };
+
+// Outside the class, so that the copies the image holds out of line can be instantiated.
+template <class T> T Unk005f2150<T>::getValue() const {
+    f32 rate = getRate();
+    T value = mTo - mFrom;
+    value *= mTimer.unk08(rate);
+    value += mFrom;
+    return value;
+}
 
 } // namespace mercs
 
