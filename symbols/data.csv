@@ -193,6 +193,8 @@ vaddr,name,unit
 00839980,.constdata,src/engine/nPrim
 00839c10,.constdata,src/engine/rAIFSM
 00839ef0,.constdata,src/engine/rConstraint
+0083a05c,.constdata,src/engine/rLtSoundCategoryFilter
+0083a094,.constdata,src/engine/rLtSoundReverb
 0083a0cc,.constdata,src/engine/rLtSoundSource
 0083a1a8,.constdata,src/engine/sAI
 0083a568,.constdata,src/engine/sCollision
@@ -203,6 +205,20 @@ vaddr,name,unit
 0083b4dc,.constdata,src/engine/sLtPrimitive
 0083bb4c,.constdata,src/engine/sLtRender
 0083bd18,.constdata,src/engine/sLtSound
+0083c180,DAT_0083c180,
+0083c184,DAT_0083c184,
+0083c188,DAT_0083c188,
+0083c18c,DAT_0083c18c,
+0083c190,DAT_0083c190,
+0083c194,DAT_0083c194,
+0083c198,DAT_0083c198,
+0083c19c,DAT_0083c19c,
+0083c1a0,DAT_0083c1a0,
+0083c1a4,DAT_0083c1a4,
+0083c1a8,DAT_0083c1a8,
+0083c1ac,DAT_0083c1ac,
+0083c1b0,DAT_0083c1b0,
+0083c1b4,DAT_0083c1b4,
 0083c1b8,.constdata,src/engine/sMain
 0083c274,.constdata,src/engine/sMouse
 0083c354,.constdata,src/engine/sPad
@@ -390,6 +406,7 @@ vaddr,name,unit
 0085b160,_ZTV14cAITaskJobPrim,
 0085b180,_ZTV14cAIUserProcess,
 0085b2c4,_ZTV14cPrimTexHandle,
+0085b3bc,_ZTV14rLtSoundReverb,
 0085b404,_ZTV14rLtSoundSource,
 0085b564,_ZTV14rSoundSequence,
 0085b5e4,_ZTV14uEffectEmitter,
@@ -427,6 +444,7 @@ vaddr,name,unit
 0085d6ac,_ZTV21cPrimTexHandleManager,
 0085d808,_ZTV22cAIFSMProcessContainer,
 0085d828,_ZTV22cAIUserProcessCallback,
+0085d8d0,_ZTV22rLtSoundCategoryFilter,
 0085d948,_ZTV23cAIUserProcessContainer,
 0085d968,_ZTV23cAIUserProcessReference,
 0085dac8,_ZTV26cGUIFontFilterTextureBlend,
@@ -621,6 +639,9 @@ vaddr,name,unit
 008613f4,_ZTVN13uSimpleEffect8ParticleE,
 008614cc,_ZTVN14cAITaskJobPrim5MyDTIE,
 00861558,_ZTVN14cPrimTexHandle5MyDTIE,
+008616b8,_ZTVN14rLtSoundReverb16cSoundReverbData5MyDTIE,
+008616cc,_ZTVN14rLtSoundReverb16cSoundReverbDataE,
+008616f0,_ZTVN14rLtSoundReverb5MyDTIE,
 00861704,_ZTVN14rLtSoundSource5MyDTIE,
 00861718,_ZTVN14rLtSoundSource11Unk00861720E,
 008617e8,_ZTVN14rSoundSequence5MyDTIE,
@@ -655,6 +676,9 @@ vaddr,name,unit
 00862b8c,_ZTVN19uColorCorrectFilter9Corrector5MyDTIE,
 00862ba0,_ZTVN19uColorCorrectFilter9CorrectorE,
 00862df4,_ZTVN21cPrimTexHandleManager5MyDTIE,
+00862ec8,_ZTVN22rLtSoundCategoryFilter19cCategoryFilterData5MyDTIE,
+00862edc,_ZTVN22rLtSoundCategoryFilter19cCategoryFilterDataE,
+00862f00,_ZTVN22rLtSoundCategoryFilter5MyDTIE,
 00863134,_ZTVN26rSoundSequenceIntermediate5MyDTIE,
 008675f0,_ZTVN3app11sGameConfig5MyDTIE,
 00867604,_ZTVN3app11sGameConfig8cControl5MyDTIE,
@@ -1832,7 +1856,11 @@ vaddr,name,unit
 0090f278,_ZN10rCollision3DTIE,
 0090f29c,_ZN11rConstraint3DTIE,
 0090f3e0,_ZN12rLtSoundBank3DTIE,
+0090f404,_ZN22rLtSoundCategoryFilter3DTIE,
+0090f428,_ZN22rLtSoundCategoryFilter19cCategoryFilterData3DTIE,
 0090f44c,_ZN15rLtSoundRequest3DTIE,
+0090f470,_ZN14rLtSoundReverb3DTIE,
+0090f494,_ZN14rLtSoundReverb16cSoundReverbData3DTIE,
 0090f4b8,_ZN14rLtSoundSource3DTIE,
 0090f4dc,_ZN19rLtSoundSourceADPCM3DTIE,
 0090f548,_ZN6rModel3DTIE,

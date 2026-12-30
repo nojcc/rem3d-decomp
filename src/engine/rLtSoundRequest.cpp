@@ -53,7 +53,7 @@ void rLtSoundRequest::FUN_0024f064() {
     mpIdTable = static_cast<u16*>(DTI.FUN_008048e0()->memAlloc(size, 16));
     memset(mpIdTable, -1, mIdNum * sizeof(u16));
     for (u32 i = 0; i < mRequestNum; i++) {
-        if (mpRequest[i].mId != NO_ID) {
+        if (mpRequest[i].mId != LT_SOUND_NO_ID) {
             mpIdTable[mpRequest[i].mId] = i;
         }
     }

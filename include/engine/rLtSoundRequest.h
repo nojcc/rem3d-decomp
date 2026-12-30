@@ -1,6 +1,7 @@
 #ifndef ENGINE_R_LT_SOUND_REQUEST_H
 #define ENGINE_R_LT_SOUND_REQUEST_H
 
+#include "engine/LtSoundFile.h"
 #include "engine/MtArray.h"
 #include "engine/MtNullptr.h"
 #include "engine/cResource.h"
@@ -12,7 +13,7 @@ class rLtSoundRequest : public cResource {
 
     // A sound, as the file has it. Most of it is unknown. The name is ours, as are those of the members.
     struct Request {
-        u16 mId; // NO_ID if it cannot be asked for by a number
+        u16 mId; // LT_SOUND_NO_ID if it cannot be asked for by a number
         char unk02[0x52];
         s32 mBankNo;          // which of the file's paths is the bank's, -1 for none
         rLtSoundBank* mpBank; // the bank, once loaded
@@ -26,8 +27,6 @@ class rLtSoundRequest : public cResource {
         u32 mPathTable; // where the offsets of the banks' paths are in the file
         Request mRequests[1];
     };
-
-    static const u16 NO_ID = 0xffff;
 
     rLtSoundRequest() : mBanks(false) {
         mAttr = 18;
