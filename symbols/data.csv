@@ -929,6 +929,7 @@ vaddr,name,unit
 0089185c,_ZTVN5mercs6FlyOutE,
 00891898,_ZTVN5mercs9ClimbOver5MyDTIE,
 008918ac,_ZTVN5mercs9ClimbOverE,
+00892310,_ZTVN5mercs7uWeaponE,
 00892c50,_ZTVN5mercs9cItemPack5MyDTIE,
 00892c64,_ZTVN5mercs9cItemPackE,
 00893f34,_ZTVN5mercs10StandState5MyDTIE,

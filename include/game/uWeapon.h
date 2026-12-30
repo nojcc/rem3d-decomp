@@ -3,6 +3,7 @@
 
 #include "game/cCameraControlInfo.h"
 #include "game/cCharaEffect.h"
+#include "game/cEventCollision.h"
 #include "game/uItem.h"
 
 namespace mercs {
@@ -28,7 +29,17 @@ class uWeapon : public uItem {
         cCameraControlInfo unk88;
     };
 
+    // Three vectors and what follows them, cleared as one by the constructor. The name is ours.
+    class UnkEB0 {
+      public:
+        MtVector3 unk00;
+        MtVector3 unk10;
+        MtVector3 unk20;
+        char unk30[0x18];
+    };
+
     uWeapon();
+    virtual ~uWeapon();
     virtual void vf2C(cDraw* context);
     virtual void vf10(MtPropertyList* list);
     virtual void vf24();
@@ -85,21 +96,41 @@ class uWeapon : public uItem {
     void FUN_0058e6c4(uCharaBase* owner); // probably makes it the owner's
     void FUN_0058f55c(uCharaBase* owner, uWeapon* weapon, const MtVector3* pos, const MtVector3* dir, u32 arg);
 
-    u32 unkE2C; // cleared by the constructor
-    u32 unkE30; // flags
-    u32 unkE34; // flags
-    char unkE38[0x25];
+    OwnedPtr<cRemoteProcedure> unkE2C; // probably its cNetSyncData
+    u32 unkE30;                        // flags
+    u32 unkE34;                        // flags
+    u8 unkE38;
+    u8 unkE39;
+    f32 unkE3C;
+    MtVector3 unkE40;
+    f32 unkE50;
+    u32 unkE54;
+    u32 unkE58;
+    u8 unkE5C;
     u8 unkE5D; // probably set for one that never runs out
-    char unkE5E[0xae];
+    f32 unkE60;
+    char unkE64[0x44];
+    f32 unkEA8;
+    u8 unkEAC;
+    UnkEB0 unkEB0;
+    MtVector3 unkEF8;
+    u32 unkF08;
     u8 unkF0C; // set when a player sets up the attacks of a knife
-    char unkF0D[0x43];
+    MtMatrix unkF10;
     Unk005e535c unkF50; // a timer
-    char unkF60[0x20];
+    Unk005e535c unkF60;
+    Unk005e535c unkF70;
     cCharaEffect::Handle unkF80;
     cCharaEffect::Handle unkF88;
-    char unkF90[8];
-    uCharaBase* unkF98; // probably its owner
-    char unkF9C[0x6c];
+    u32 unkF90;
+    OwnedPtr<cEventCollision> unkF94; // made for an rEventCollision that vf74 is given
+    uCharaBase* unkF98;               // probably its owner
+    u8 unkF9C;                        // probably a state
+    u32 unkFA0;
+    u32 unkFA4;
+    MtVector3 unkFA8;
+    MtVector3 unkFB8;
+    MtMatrix unkFC8;
 };
 
 } // namespace mercs

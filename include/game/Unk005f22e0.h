@@ -27,6 +27,7 @@ class Unk005f22e0 {
 class Unk005e535c : public Unk005f22e0 {
   public:
     Unk005e535c();
+    virtual ~Unk005e535c();
 
     bool FUN_005e5334(); // probably lets the frame's time pass and says whether it has run out
 };

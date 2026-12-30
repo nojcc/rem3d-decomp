@@ -3432,6 +3432,8 @@ vaddr,name,mangled
 00591e84,mercs::uWeapon::vf88,_ZN5mercs7uWeapon4vf88Ev
 0059379c,mercs::uWeapon::vf90,_ZN5mercs7uWeapon4vf90Ev
 00596e28,mercs::uWeapon::uWeapon,_ZN5mercs7uWeaponC1Ev
+005970f0,mercs::uWeapon::~uWeapon,_ZN5mercs7uWeaponD0Ev
+005971c8,mercs::uWeapon::~uWeapon,_ZN5mercs7uWeaponD1Ev
 00597df0,mercs::cItemPack::vf10,_ZN5mercs9cItemPack4vf10EP14MtPropertyList
 00597df4,mercs::cItemPack::MyDTI::~MyDTI,_ZN5mercs9cItemPack5MyDTID1Ev
 00597df8,mercs::cItemPack::~cItemPack,_ZN5mercs9cItemPackD0Ev
@@ -3878,7 +3880,8 @@ vaddr,name,mangled
 005f22a8,mercs::Unk005f22e0::FUN_005f22a8,_ZN5mercs11Unk005f22e012FUN_005f22a8Ebf
 005f22c8,mercs::Unk005f22e0::FUN_005f22c8,_ZN5mercs11Unk005f22e012FUN_005f22c8Eb
 005f22e0,mercs::Unk005f22e0::Unk005f22e0,_ZN5mercs11Unk005f22e0C1Ev
-005f2308,mercs::Unk005f22e0::~Unk005f22e0,_ZN5mercs11Unk005f22e0D1Ev
+005f2308,mercs::Unk005e535c::~Unk005e535c,_ZN5mercs11Unk005e535cD1Ev
+005f230c,mercs::Unk005f22e0::~Unk005f22e0,_ZN5mercs11Unk005f22e0D1Ev
 005f8a54,Unk008be748::FUN_005f8a54,_ZN11Unk008be74812FUN_005f8a54EjjPv
 005f90f8,nDraw::SamplerState::SamplerState,_ZN5nDraw12SamplerStateC1ERKNS0_4DescE
 005f9658,nDraw::SamplerState::operator new,_ZN5nDraw12SamplerStatenwEjj

@@ -1,10 +1,25 @@
 // The weapons.
 #include "game/uWeapon.h"
 #include "game/classId.h"
+#include "game/cSkipModel.h"
 
 namespace mercs {
 
 MT_NEW_INSTANCE(uWeapon)
+
+uWeapon::uWeapon()
+    : unkE30(0), unkE34(0), unkE38(0), unkE39(0), unkE3C(0.0f), unkE40(DAT_008edab0), unkE50(0.0f), unkE54(0),
+      unkE58(0), unkE5C(1), unkE5D(0), unkE60(0.0f), unkEA8(0.0f), unkEAC(0), unkEB0(), unkEF8(DAT_008edb20), unkF08(0),
+      unkF0C(0), unkF10(DAT_008edb80), unkF98(0), unkF9C(0), unkFA0(0), unkFA4(0), unkFA8(DAT_008edab0),
+      unkFB8(DAT_008edab0), unkFC8(DAT_008edb80) {
+    mSkipModel->reset();
+    mDrawMode |= 8;
+    FUN_0063b1fc(1);
+}
+
+uWeapon::~uWeapon() {
+    unkF94.reset();
+}
 
 void uWeapon::vf2C(cDraw* context) {
     uItem::vf2C(context);
