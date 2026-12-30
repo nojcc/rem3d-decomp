@@ -2002,6 +2002,7 @@ address,name,unit
 004fb608,_ZN5mercs11uMerceEnemy12FUN_004fb608EPKfj,src/game/uMerceEnemy
 004fb674,_ZN5mercs11uMerceEnemy12FUN_004fb674Ev,src/game/uMerceEnemy
 004fb678,_ZN5mercs11uMerceEnemy12FUN_004fb678Ev,src/game/uMerceEnemy
+004fb67c,_ZN5mercs11uMerceEnemy12FUN_004fb67cEv,src/game/uMerceEnemy
 004fb78c,_ZN5mercs11uMerceEnemy12FUN_004fb78cEv,src/game/uMerceEnemy
 004fb7ac,_ZN5mercs11uMerceEnemy12FUN_004fb7acEv,src/game/uMerceEnemy
 004fb83c,_ZN5mercs11uMerceEnemy12FUN_004fb83cEv,src/game/uMerceEnemy

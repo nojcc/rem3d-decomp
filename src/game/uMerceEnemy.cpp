@@ -2,6 +2,7 @@
 #include "engine/MtMath.h"
 #include "game/Unk004e6120.h"
 #include "game/FrameTime.h"
+#include "game/getDistanceSq.h"
 #include "game/getDistanceXZ.h"
 #include "engine/Unk0066de50.h"
 #include "engine/sUnit.h"
@@ -204,6 +205,22 @@ void uMerceEnemy::FUN_004fb674() {
 }
 
 void uMerceEnemy::FUN_004fb678() {
+}
+
+uCharaBase* uMerceEnemy::FUN_004fb67c() {
+    f32 distance = -1.0f;
+    uCharaBase* nearest = 0;
+    for (cUnit* unit = sUnit::mpInstance->mMoveLine[13].mpTop; unit; unit = unit->mpNext) {
+        u32 id = unit->getDTI()->mID;
+        if (id == ID_DRUM || id == ID_GAS_CYLINDER) {
+            f32 lengthSq = getDistanceSq(mPos, static_cast<uCoord*>(unit)->getPos());
+            if (distance < 0.0f || lengthSq < distance) {
+                distance = lengthSq;
+                nearest = static_cast<uCharaBase*>(unit);
+            }
+        }
+    }
+    return nearest;
 }
 
 #ifdef NON_MATCHING

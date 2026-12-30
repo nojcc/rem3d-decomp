@@ -70,7 +70,9 @@ enum ClassId {
     ID_WP_DYNAMITE2 = 0x80050b20,
     ID_WP_ARROW2 = 0x80050b25,
     ID_WP_ROCKET_EM2 = 0x80050b27,
-    ID_WP_GND_HAND_EM_GG = 0x80050c31
+    ID_WP_GND_HAND_EM_GG = 0x80050c31,
+    ID_DRUM = 0x80060003,
+    ID_GAS_CYLINDER = 0x80060009
 };
 
 // A category of classes is what an ID has under one mask, and a kind, a group of them, what it has under another.
