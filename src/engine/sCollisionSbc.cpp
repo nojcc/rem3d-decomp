@@ -134,7 +134,7 @@ void sCollision::cSbcArrayBP::FUN_0014dd80(Sbc* sbc, s32 kind, s32 before) {
         case -1:
             if (kind != -1) {
                 if (++sbc->mMovePartsNum >= sbc->unk58.mLength) {
-                    remove(sbc);
+                    remove(sbc, sbc->unk28);
                 }
             }
             break;
@@ -203,7 +203,8 @@ inline void sCollision::Sbc::releaseMesh() {
 
 inline void sCollision::Sbc::leaveTree() {
     FUN_00177c88(0);
-    mpInstance->mSbcArray.remove(this);
+    cDynamicBVHCollision::Node* leaf = unk28;
+    mpInstance->mSbcArray.remove(this, leaf);
 }
 
 void sCollision::Sbc::FUN_001780d4(u32 group) {
@@ -273,17 +274,16 @@ u32 sCollision::cSbcArrayBP::FUN_0014d98c(rCollision* mesh, u32 type, u8 group, 
     return no;
 }
 
-// The original tests the leaf before it adds the array's offset to the instance, ours after.
+#endif
+
 void sCollision::Sbc::FUN_00178930() {
     releaseMesh();
     leaveTree();
 }
 
-// The same difference.
 sCollision::Sbc::~Sbc() {
     FUN_00178930();
 }
-#endif
 
 bool sCollision::Sbc::Parts::FUN_006b97c0(MtAABB& box) const {
     if (!mpOwnerSbc->unk54) {

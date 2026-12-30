@@ -294,6 +294,7 @@ address,name,unit
 0017810c,_ZN10sCollision3Sbc12FUN_0017810cEPNS0_5PartsEj,src/engine/sCollisionSbc
 00178110,_ZN10sCollision3Sbc4vf10EP14MtPropertyList,src/engine/sCollisionSbc
 0017878c,_ZN10sCollision3Sbc12FUN_0017878cEv,src/engine/sCollisionSbc
+00178930,_ZN10sCollision3Sbc12FUN_00178930Ev,src/engine/sCollisionSbc
 00178ab0,_ZN10sCollision3Sbc5Parts12FUN_00178ab0Ej,src/engine/sCollisionSbc
 00178ab4,_ZN10sCollision3Sbc5Parts4vf10EP14MtPropertyList,src/engine/sCollisionSbc
 00178efc,_ZN10sCollision3Sbc5Parts12FUN_00178efcEb,src/engine/sCollisionSbc
@@ -302,6 +303,7 @@ address,name,unit
 00178f18,_ZN10sCollision3Sbc5PartsD0Ev,src/engine/sCollisionSbc
 00178f68,_ZN10sCollision3Sbc12FUN_00178f68Eb,src/engine/sCollisionSbc
 00178f70,_ZN10sCollision3SbcC1Ev,src/engine/sCollisionSbc
+00179024,_ZN10sCollision3SbcD0Ev,src/engine/sCollisionSbc
 0017afe4,_ZN10sCollision4vf1CEv,src/engine/sCollision
 0017b084,_ZN10sCollision5MyDTID1Ev,src/engine/sCollision
 0017b088,_ZN11Unk0017b30012FUN_0017b088EP8MtObjectMS0_FvvES1_,src/engine/sCollision

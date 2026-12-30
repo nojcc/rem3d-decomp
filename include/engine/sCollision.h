@@ -199,9 +199,9 @@ class sCollision : public cSystem {
                 array[index] = element;
             }
         }
-        // Takes sbc out of its tree, if it is in one. The name is ours.
-        void remove(Sbc* sbc) {
-            if (sbc->unk28) {
+        // Takes sbc out of its tree, where leaf is its leaf there, or 0 if it is in none. The name is ours.
+        void remove(Sbc* sbc, cDynamicBVHCollision::Node* leaf) {
+            if (leaf) {
                 u32 no = sbc->unk0C.unk0C;
                 cDynamicBVHCollision* tree;
                 if (sbc->unk24 == -1) {
@@ -213,7 +213,7 @@ class sCollision : public cSystem {
                 } else {
                     return;
                 }
-                tree->FUN_00300e80(sbc->unk28);
+                tree->FUN_00300e80(leaf);
                 sbc->unk28 = 0;
                 sbc->unk24 = -1;
             }
