@@ -357,33 +357,6 @@ void sItem::FUN_0055e584(uItem* item, s32 num) {
 // NON_MATCHING: the original stores the new bullet's vtable pointer before it forms the address of its link; here the
 // address is formed first. 6 words of 116 differ.
 #ifdef NON_MATCHING
-// Whether a class is made like a shot: the first of these holds the players' and the plain bullet, the second the
-// enemies' arrows and rockets. The names are ours.
-inline bool unkIsShot(u32 no) {
-    switch (no) {
-        case ID_WP_GND_LAUNCHER_EXP_SHELL:
-        case ID_WP_GND_LAUNCHER_FLH_SHELL:
-        case ID_WP_GND_LAUNCHER_ELE_SHELL:
-        case ID_WP_RKT_LAUNCHER_SHELL:
-        case ID_WP_ARCHERY_ARROW:
-        case ID_WP_ARROW:
-        case ID_WP_BULLET:
-            return true;
-    }
-    return false;
-}
-
-inline bool unkIsEnemyShot(u32 no) {
-    switch (no) {
-        case ID_WP_ARROW:
-        case ID_WP_ROCKET_EM:
-        case ID_WP_ARROW2:
-        case ID_WP_ROCKET_EM2:
-            return true;
-    }
-    return false;
-}
-
 uWeapon* sItem::FUN_0055e994(u32 id, uCoord* parent, s32 joint, u32 unused) {
     uWeapon* item = 0;
     u32 no = id & ID_CLASS_MASK;

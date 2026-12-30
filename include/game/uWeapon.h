@@ -4,6 +4,7 @@
 #include "game/cCameraControlInfo.h"
 #include "game/cCharaEffect.h"
 #include "game/cEventCollision.h"
+#include "game/classId.h"
 #include "game/uItem.h"
 
 class sCollision;
@@ -154,6 +155,33 @@ class uWeapon : public uItem {
     MtVector3 unkFB8;
     MtMatrix unkFC8;
 };
+
+// Whether a class is made like a shot: the first of these holds the players' and the plain bullet, the second the
+// enemies' arrows and rockets. The names are ours.
+inline bool unkIsShot(u32 no) {
+    switch (no) {
+        case ID_WP_GND_LAUNCHER_EXP_SHELL:
+        case ID_WP_GND_LAUNCHER_FLH_SHELL:
+        case ID_WP_GND_LAUNCHER_ELE_SHELL:
+        case ID_WP_RKT_LAUNCHER_SHELL:
+        case ID_WP_ARCHERY_ARROW:
+        case ID_WP_ARROW:
+        case ID_WP_BULLET:
+            return true;
+    }
+    return false;
+}
+
+inline bool unkIsEnemyShot(u32 no) {
+    switch (no) {
+        case ID_WP_ARROW:
+        case ID_WP_ROCKET_EM:
+        case ID_WP_ARROW2:
+        case ID_WP_ROCKET_EM2:
+            return true;
+    }
+    return false;
+}
 
 // Probably casts a ray from one place to another. What it returns is not 0 where it met something.
 u32 FUN_005f0910(sCollision* collision, const MtVector3& from, const MtVector3& to, MtVector3* hitPos, u32 arg4,

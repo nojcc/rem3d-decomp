@@ -379,6 +379,41 @@ void uWeapon::FUN_0058ce08(u32 type, s32 arg2) {
     }
 }
 
+void uWeapon::FUN_0058cfb0() {
+    if (!mAttackCollision->unk18) {
+        return;
+    }
+    if (unkE34 & 0x200) {
+        FUN_005937b8(-unkE40, 0);
+    }
+    if (unkIsLauncherShell(FUN_006fc83c() & ID_CLASS_MASK) || unkIsEnemyRocket(FUN_006fc83c() & ID_CLASS_MASK)) {
+        FUN_0058ce08(2, -1);
+    }
+    if (FUN_006fc83c() == ID_WP_ARROW || FUN_006fc83c() == ID_WP_ARROW2) {
+        mMotionSe->FUN_005ad1fc();
+        mMotionSe->FUN_005acddc(7);
+    }
+    unkF80.FUN_005c6668();
+    mAttackCollision->FUN_005ed954(false);
+    unkE39 = 0;
+    unkE3C = 0.0f;
+    unkE40 = DAT_008edab0;
+    putMove(false);
+    putDraw(false);
+    if (unkIsShot(FUN_006fc83c() & ID_CLASS_MASK) || unkIsEnemyShot(FUN_006fc83c() & ID_CLASS_MASK)) {
+        unkD48.mValue = 0;
+    }
+    if (FUN_006fc83c() == ID_WP_ARCHERY_ARROW) {
+        vf3C();
+    }
+    if (FUN_006fc83c() == ID_WP_SCYTHE) {
+        vf3C();
+    }
+    if (FUN_006fc83c() == ID_WP_ARROW || FUN_006fc83c() == ID_WP_ARROW2) {
+        vf3C();
+    }
+}
+
 // NON_MATCHING: the original calls no destructor for the sphere, and keeps 0 in a saved register while it passes the
 // last arguments. 66 words against 64, 44 off.
 #ifdef NON_MATCHING
