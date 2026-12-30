@@ -111,6 +111,36 @@ inline uWeapon* unkShoot(u32 id, uCharaBase* owner, const MtVector3* pos, const 
 }
 #endif
 
+// NON_MATCHING: the original keeps the 0 it passes first in r5, the bow in r6 and the owner in r7, and negates the
+// direction's parts as it copies the matrix. Here they are in r6, r7 and r5. 79 words of 139 differ.
+#ifdef NON_MATCHING
+uWeapon* sItem::FUN_0055e670(uCharaBase* owner, uWeapon* bow) {
+    if (!owner || !bow || bow->FUN_006fc83c() != ID_WP_ARCHERY) {
+        return 0;
+    }
+    uWeapon* arrow = FUN_0055e994(ID_WP_ARCHERY_ARROW, 0, 0, 0);
+    if (arrow) {
+        arrow->mLightGroup = MINE_LIGHT_GROUP;
+        arrow->unkD48.mValue = 0;
+        arrow->putMove(true);
+        arrow->putDraw(true);
+        arrow->FUN_0058e6c4(0);
+        MtMatrix matrix = owner->getJoint(8)->unk08;
+        MtVector3 pos;
+        MtVector3 dir;
+        pos = MtVector3(matrix.v[3]);
+        dir = -MtVector3(matrix.v[0]);
+        if (!owner->FUN_0070dd3c()) {
+            pos += MtVector3(-0.9669f, 0.0499f, 0.2778f);
+        } else {
+            pos += MtVector3(-0.3976f, -0.1367f, 0.2163f);
+        }
+        arrow->FUN_0058f15c(owner, bow, pos, dir, matrix);
+    }
+    return arrow;
+}
+#endif
+
 #ifdef NON_MATCHING
 // The original's frame is 8 bytes larger and it copies the player's number through r0 and r1.
 uWeapon* sItem::FUN_0055e89c(uCharaBase* owner, u32 id, bool move) {

@@ -3518,6 +3518,7 @@ vaddr,name,mangled
 0055e408,mercs::sItem::FUN_0055e408,_ZN5mercs5sItem12FUN_0055e408Ej
 0055e580,mercs::sItem::vf10,_ZN5mercs5sItem4vf10EP14MtPropertyList
 0055e584,mercs::sItem::FUN_0055e584,_ZN5mercs5sItem12FUN_0055e584EPNS_5uItemEi
+0055e670,mercs::sItem::FUN_0055e670,_ZN5mercs5sItem12FUN_0055e670EPNS_10uCharaBaseEPNS_7uWeaponE
 0055e994,mercs::sItem::FUN_0055e994,_ZN5mercs5sItem12FUN_0055e994EjP6uCoordij
 0055eb64,mercs::sItem::FUN_0055eb64,_ZN5mercs5sItem12FUN_0055eb64EjP6uCoordijj
 0055f698,mercs::sItem::UnkE4::FUN_0055f698,_ZN5mercs5sItem5UnkE412FUN_0055f698Ev
@@ -3731,7 +3732,7 @@ vaddr,name,mangled
 0058ec98,mercs::uWeapon::vfE8,_ZN5mercs7uWeapon4vfE8Ev
 0058ed20,mercs::uWeapon::FUN_0058ed20,_ZN5mercs7uWeapon12FUN_0058ed20Eji
 0058ee88,mercs::uWeapon::FUN_0058ee88,_ZN5mercs7uWeapon12FUN_0058ee88EPNS_10uCharaBaseEPK9MtVector3S5_j
-0058f15c,mercs::uWeapon::FUN_0058f15c,_ZN5mercs7uWeapon12FUN_0058f15cEjjRK9MtVector3S3_RK8MtMatrix
+0058f15c,mercs::uWeapon::FUN_0058f15c,_ZN5mercs7uWeapon12FUN_0058f15cEPNS_10uCharaBaseEPS0_RK9MtVector3S6_RK8MtMatrix
 0058f2c4,mercs::uWeapon::FUN_0058f2c4,_ZN5mercs7uWeapon12FUN_0058f2c4Ev
 0058f434,mercs::uWeapon::FUN_0058f434,_ZN5mercs7uWeapon12FUN_0058f434Ev
 005911e0,mercs::uWeapon::FUN_005911e0,_ZN5mercs7uWeapon12FUN_005911e0EPNS_10uCharaBaseEPS0_PK9MtVector3S6_

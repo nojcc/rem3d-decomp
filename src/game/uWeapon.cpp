@@ -297,7 +297,8 @@ void uWeapon::FUN_0058ccbc(u32 type, s32 arg2) {
     }
 }
 
-void uWeapon::FUN_0058f15c(u32 arg1, u32 arg2, const MtVector3& pos, const MtVector3& dir, const MtMatrix& matrix) {
+void uWeapon::FUN_0058f15c(uCharaBase* owner, uWeapon* weapon, const MtVector3& pos, const MtVector3& dir,
+                           const MtMatrix& matrix) {
     u32 no = FUN_006fc83c();
     switch (no & ID_CLASS_MASK) {
         case ID_WP_ARCHERY_ARROW:
@@ -309,8 +310,8 @@ void uWeapon::FUN_0058f15c(u32 arg1, u32 arg2, const MtVector3& pos, const MtVec
             unkF9C = getIdKind(no) == ID_WP_GND_HAND && no != ID_WP_MINE ? 3 : 1;
             break;
     }
-    unkFA0 = arg1;
-    unkFA4 = arg2;
+    unkFA0 = owner;
+    unkFA4 = weapon;
     unkFA8 = pos;
     unkFB8 = dir;
     unkFC8 = matrix;

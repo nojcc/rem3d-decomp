@@ -60,6 +60,8 @@ class sItem : public cSystem, public Unk00899730 {
     virtual uWeapon* vf2C(u32 no);              // one of unk40
 
     void FUN_0055cfe4();
+    // Shoots an arrow from the owner's bow.
+    uWeapon* FUN_0055e670(uCharaBase* owner, uWeapon* bow);
     // Sets an item up with how many it holds and puts it into the list.
     void FUN_0055e584(uItem* item, s32 num);
     void FUN_00560508(Unk00899590<uItem>* link); // probably takes an item out of the list

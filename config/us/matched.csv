@@ -2855,7 +2855,7 @@ address,name,unit
 0058e7c4,_ZN5mercs7uWeapon12FUN_0058e7c4Ev,src/game/uWeapon
 0058ec00,_ZN5mercs7uWeapon4vfE0Ev,src/game/uWeapon
 0058ed20,_ZN5mercs7uWeapon12FUN_0058ed20Eji,src/game/uWeapon
-0058f15c,_ZN5mercs7uWeapon12FUN_0058f15cEjjRK9MtVector3S3_RK8MtMatrix,src/game/uWeapon
+0058f15c,_ZN5mercs7uWeapon12FUN_0058f15cEPNS_10uCharaBaseEPS0_RK9MtVector3S6_RK8MtMatrix,src/game/uWeapon
 0058f434,_ZN5mercs7uWeapon12FUN_0058f434Ev,src/game/uWeapon
 00591e4c,_ZN5mercs7uWeapon4vfD8Ev,src/game/uWeapon
 0059379c,_ZN5mercs7uWeapon4vf90Ev,src/game/uWeapon
