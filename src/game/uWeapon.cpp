@@ -1,6 +1,7 @@
 // The weapons.
 #include "game/uWeapon.h"
 #include "game/classId.h"
+#include "game/cCharaEffect.h"
 #include "game/cSkipModel.h"
 
 namespace mercs {
@@ -27,7 +28,7 @@ void uWeapon::vf2C(cDraw* context) {
 
 #ifdef NON_MATCHING
 // Takes the player and unkCC0 of what it is attached to.
-// The original reads the player's number through a getter that the linker put inline. With one, 2 words of 28 still
+// The original reads the player's number through a getter that the linker put inline. With one, 3 words of 28 still
 // differ, where the table is read for vfAC; without, as here, 34 do.
 void uWeapon::vf88() {
     uCharaBase::vf88();
@@ -42,6 +43,62 @@ void uWeapon::vf88() {
     }
 }
 #endif
+
+// Whether a class is one of the shells a launcher fires. The name is ours.
+inline bool unkIsLauncherShell(u32 no) {
+    switch (no) {
+        case ID_WP_GND_LAUNCHER_EXP_SHELL:
+        case ID_WP_GND_LAUNCHER_FLH_SHELL:
+        case ID_WP_GND_LAUNCHER_ELE_SHELL:
+        case ID_WP_RKT_LAUNCHER_SHELL:
+            return true;
+    }
+    return false;
+}
+
+// Whether a class is one of two more that no registration has. The name is ours.
+inline bool unkIsOtherShell(u32 no) {
+    switch (no) {
+        case 0x80050b16:
+        case 0x80050b27:
+            return true;
+    }
+    return false;
+}
+
+// Either of the two, for an ID without its second and third digits. The name is ours.
+inline bool unkIsShellId(u32 id) {
+    u32 no = id & ~0x0ff00000;
+    return unkIsLauncherShell(no) || unkIsOtherShell(no);
+}
+
+// What vf90 does before uCharaBase's: the timer at unkF60.
+void uWeapon::FUN_0058f434() {
+    if (unkE34 & 0x10) {
+        bool done = false;
+        if (unkF60.FUN_005e5334()) {
+            unkF60.FUN_005f2234();
+            done = true;
+        }
+        if (unkE34 & 0x10000) {
+            if (unkIsShellId(FUN_006fc83c())) {
+                mCharaEffect->FUN_005c4e58(0, -1, &unkF80);
+            }
+            unkE34 &= ~0x10000;
+        }
+        if (unkE38 && done) {
+            FUN_0058f2c4();
+            u32 id = FUN_006fc83c();
+            if (unkIsShellId(id)) {
+                unkE34 |= 0x10000;
+            } else if (id == ID_WP_MINE) {
+                mCharaEffect->FUN_005c4e58(1, -1, &unkF80);
+                FUN_0058bb84(1, -1);
+            }
+            unkE38 = 0;
+        }
+    }
+}
 
 void uWeapon::vf90() {
     FUN_0058f434();
