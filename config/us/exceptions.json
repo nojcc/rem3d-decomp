@@ -17,6 +17,7 @@
     {"file": "include/game/cCharaStateManager.h", "symbol": "mercs::Unk00517414", "kind": "unknown-layout", "reason": "The procedure holds a set of the standard library, whose size the check cannot work out."},
     {"file": "include/game/cNetEnemySync.h", "symbol": "mercs::cNetEnemySync", "kind": "unknown-layout", "reason": "The procedure holds a set of the standard library, whose size the check cannot work out."},
     {"file": "include/game/sItem.h", "symbol": "mercs::sItem::cNetSyncData", "kind": "unknown-layout", "reason": "The procedure holds a set of the standard library, whose size the check cannot work out."},
+    {"file": "include/game/sMission.h", "symbol": "mercs::sMission::cNetSyncData", "kind": "unknown-layout", "reason": "The procedure holds a set of the standard library, whose size the check cannot work out."},
     {"file": "include/game/uCharaBase.h", "symbol": "mercs::uCharaBase::cNetSyncData", "kind": "unknown-layout", "reason": "The procedure holds a set of the standard library, whose size the check cannot work out."},
     {"file": "include/game/uItem.h", "symbol": "mercs::uItem::cNetSyncData", "kind": "unknown-layout", "reason": "The procedure holds a set of the standard library, whose size the check cannot work out."},
     {"file": "include/game/uWeapon.h", "symbol": "mercs::uWeapon::cNetSyncData", "kind": "unknown-layout", "reason": "The procedure holds a set of the standard library, whose size the check cannot work out."},

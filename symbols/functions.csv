@@ -5005,7 +5005,13 @@ vaddr,name,mangled
 005da0dc,mercs::rStartPosition::PointData::vf10,_ZN5mercs14rStartPosition9PointData4vf10EP14MtPropertyList
 005da398,mercs::rStartPosition::PointData::MyDTI::~MyDTI,_ZN5mercs14rStartPosition9PointData5MyDTID1Ev
 005da39c,mercs::rStartPosition::PointData::~PointData,_ZN5mercs14rStartPosition9PointDataD0Ev
+005ddd40,mercs::sMission::vf10,_ZN5mercs8sMission4vf10EP14MtPropertyList
+005deb9c,mercs::sMission::vf1C,_ZN5mercs8sMission4vf1CEv
+005df1c8,mercs::sMission::vf18,_ZN5mercs8sMission4vf18Ev
 005df3e4,mercs::sMission::FUN_005df3e4,_ZN5mercs8sMission12FUN_005df3e4Ev
+005df8bc,mercs::sMission::sMission,_ZN5mercs8sMissionC1Ev
+005df958,mercs::sMission::~sMission,_ZN5mercs8sMissionD0Ev
+005df984,mercs::sMission::~sMission,_ZN5mercs8sMissionD1Ev
 005e0604,mercs::sDuoManager::FUN_005e0604,_ZN5mercs11sDuoManager12FUN_005e0604Ev
 005e07e0,mercs::sDuoManager::FUN_005e07e0,_ZN5mercs11sDuoManager12FUN_005e07e0Ev
 005e07f0,mercs::sDuoManager::FUN_005e07f0,_ZN5mercs11sDuoManager12FUN_005e07f0Ev
@@ -7941,6 +7947,7 @@ vaddr,name,mangled
 00714134,mercs::rStartPosition::PointData::MyDTI::newInstance,_ZNK5mercs14rStartPosition9PointData5MyDTI11newInstanceEv
 007141e8,mercs::rStartPosition::PointData::getDTI,_ZNK5mercs14rStartPosition9PointData6getDTIEv
 00714768,mercs::sMission::FUN_00714768,_ZNK5mercs8sMission12FUN_00714768Ejb
+00714b94,mercs::sMission::getDTI,_ZNK5mercs8sMission6getDTIEv
 00714f90,mercs::cSessionListener::MyDTI::newInstance,_ZNK5mercs16cSessionListener5MyDTI11newInstanceEv
 00714fd0,mercs::cSessionListener::getDTI,_ZNK5mercs16cSessionListener6getDTIEv
 00715028,mercs::Unk005e4824::operator!=,_ZNK5mercs11Unk005e4824neERKS0_
