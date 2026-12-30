@@ -3703,6 +3703,8 @@ address,name,unit
 00611748,_ZN6MtFile4vf28Ev,src/engine/MtFile
 006118b4,_ZN6MtFile4vf24EPvj,src/engine/MtFile
 006118ec,_ZN6MtFile12FUN_006118ecEPKc,src/engine/MtFile
+00611944,_ZN6MtFileC1EPKcj,src/engine/MtFile
+006119d0,_ZN6MtFileD0Ev,src/engine/MtFile
 006119fc,_ZN6MtFileD1Ev,src/engine/MtFile
 00612414,_ZN6cAIFSM12FUN_00612414Ev,src/engine/cAIFSM
 0061241c,_ZN6cAIFSM12FUN_0061241cEj,src/engine/cAIFSM

@@ -4938,6 +4938,7 @@ vaddr,name,mangled
 006118b4,MtFile::vf24,_ZN6MtFile4vf24EPvj
 006118ec,MtFile::FUN_006118ec,_ZN6MtFile12FUN_006118ecEPKc
 00611944,MtFile::MtFile,_ZN6MtFileC1EPKcj
+006119d0,MtFile::~MtFile,_ZN6MtFileD0Ev
 006119fc,MtFile::~MtFile,_ZN6MtFileD1Ev
 00611ad0,mercs::Unk00611ad0::Unk00611ad0,_ZN5mercs11Unk00611ad0C1Ev
 00611b6c,mercs::Unk00611ad0::convert,_ZNK5mercs11Unk00611ad07convertEv

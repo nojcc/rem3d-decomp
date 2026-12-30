@@ -758,6 +758,68 @@ s32 MtFile::FUN_006118ec(const char* path) {
     return 0;
 }
 
+MtFile::MtFile(const char* path, u32 mode) : mpHandle(0), mMode(0) {
+    mPath[0] = '\0';
+    mPosition = 0;
+    mSize = 0;
+    mpReadThread = 0;
+    mSeekDue = false;
+    mReading = false;
+    mDevice = 4;
+    if (path) {
+        vf18(path, mode);
+    }
+}
+
 MtFile::~MtFile() {
     vf1C();
 }
+
+#ifdef NON_MATCHING
+// Not the original's: two registers are swapped, two tests of the device write -12 as a number where the original takes
+// it from a register, and it is one instruction longer.
+s32 MtFile::FUN_00610848(const char* from, const char* to) {
+    MtFile source;
+    s32 result = source.FUN_00610ad8(from, 1);
+    if (result != 0) {
+        return result;
+    }
+    MtFile target;
+    result = target.FUN_00610ad8(to, 2);
+    if (result != 0) {
+        return result;
+    }
+    result = source.FUN_0060f2f8();
+    if (result >= 0) {
+        s32 rest = result;
+        u8* buffer = static_cast<u8*>(DAT_008ee120[6]->memAlloc(0x10000, 16));
+        if (buffer) {
+            while (rest > 0) {
+                result = source.FUN_00610cdc(buffer, 0x10000);
+                if (result < 0) {
+                    break;
+                }
+                s32 read = result;
+                if (read != 0) {
+                    result = target.FUN_0061177c(buffer, read);
+                    if (result < 0) {
+                        break;
+                    }
+                }
+                if (read == 0 || read != result) {
+                    result = -13;
+                    break;
+                }
+                rest -= read;
+            }
+            DAT_008ee120[6]->memFree(buffer);
+            if (result > 0) {
+                result = 0;
+            }
+        } else {
+            result = -3;
+        }
+    }
+    return result;
+}
+#endif
