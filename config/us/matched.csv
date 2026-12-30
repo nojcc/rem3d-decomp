@@ -4431,6 +4431,7 @@ address,name,unit
 006212b4,_ZN6sScene4vf18Ev,src/engine/sScene
 006212e4,_ZN6sScene4vf30Ev,src/engine/sScene
 006212e8,_ZN6sScene12FUN_006212e8EP5cUnit,src/engine/sScene
+0062133c,_ZN6sScene12FUN_0062133cEP5cUnit,src/engine/sScene
 00621404,_ZN6sScene12FUN_00621404EPKvS1_,src/engine/sScene
 00621938,_ZN6sSceneD0Ev,src/engine/sScene
 00621964,_ZN6sSceneD1Ev,src/engine/sScene

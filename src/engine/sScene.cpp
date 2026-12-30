@@ -372,6 +372,22 @@ void sScene::FUN_006212e8(cUnit* unit) {
     }
 }
 
+void sScene::FUN_0062133c(cUnit* unit) {
+    FUN_0064eee4();
+    for (u32 i = 0; i < mUnitNum; i++) {
+        if (mpUnit[i] == unit) {
+            --mUnitNum;
+            mpUnit[i] = mpUnit[mUnitNum];
+            // What FUN_0064ef7c does, in place.
+            if (unk10 | DAT_008be744) {
+                mCriticalSection.leave();
+            }
+            return;
+        }
+    }
+    FUN_0064ef7c();
+}
+
 int sScene::FUN_00621404(const void* a, const void* b) {
     u32 first = FUN_0062143c(*static_cast<cUnit* const*>(a));
     u32 second = FUN_0062143c(*static_cast<cUnit* const*>(b));
