@@ -14,6 +14,10 @@ MT_NEW_INSTANCE(rLtSoundBank)
 static const u32 BANK_MAGIC = 0x42444e53; // "SNDB"
 static const u32 BANK_VERSION = 9;
 
+rLtSoundBank::~rLtSoundBank() {
+    FUN_001f4c9c();
+}
+
 #ifdef NON_MATCHING
 // 4 words off of 153: the address of sResource::mpInstance and the zero stored for a sound without samples are in
 // each other's registers.

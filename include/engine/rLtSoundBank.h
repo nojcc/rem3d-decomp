@@ -50,9 +50,7 @@ class rLtSoundBank : public cResource {
         mEntryNum = 0;
         mpEntry = 0;
     }
-    virtual ~rLtSoundBank() {
-        FUN_001f4c9c();
-    }
+    virtual ~rLtSoundBank();
     virtual const char* vf1C() const {
         return "sbk";
     }

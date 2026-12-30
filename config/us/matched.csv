@@ -886,6 +886,7 @@ address,name,unit
 001f0630,_ZN12cPrimTagListnwEjj,src/engine/cPrimTagList
 001f4c98,_ZN12rLtSoundBank5MyDTID1Ev,src/engine/rLtSoundBank
 001f4c9c,_ZN12rLtSoundBank12FUN_001f4c9cEv,src/engine/rLtSoundBank
+001f4d58,_ZN12rLtSoundBankD0Ev,src/engine/rLtSoundBank
 001f5e04,_ZN12sLtPrimitive4vf10EP14MtPropertyList,src/engine/sLtPrimitive
 001f6784,_ZN12sLtPrimitive4vf2CEv,src/engine/sLtPrimitive
 001f6788,_ZN12sLtPrimitive4vf1CEv,src/engine/sLtPrimitive
@@ -5551,6 +5552,8 @@ address,name,unit
 006c0734,_ZNK12cPrimTagList6getDTIEv,src/engine/cPrimTagList
 006c0bb8,_ZNK12rLtSoundBank5MyDTI11newInstanceEv,src/engine/rLtSoundBank
 006c0c24,_ZNK12rLtSoundBank12FUN_006c0c24Eh,src/engine/rLtSoundBank
+006c0cd4,_ZNK12rLtSoundBank6getDTIEv,src/engine/rLtSoundBank
+006c0ce0,_ZNK12rLtSoundBank4vf1CEv,src/engine/rLtSoundBank
 006c0d68,_ZNK12sLtPrimitive5MyDTI11newInstanceEv,src/engine/sLtPrimitive
 006c0dbc,_ZNK12sLtPrimitive6getDTIEv,src/engine/sLtPrimitive
 006c0e14,_ZNK12uCuboidLight5MyDTI11newInstanceEv,src/engine/uLight
