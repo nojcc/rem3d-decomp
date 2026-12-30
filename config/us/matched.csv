@@ -3736,9 +3736,11 @@ address,name,unit
 006979d8,_ZN9cResourceD0Ev,src/engine/cResource
 00697a00,_ZN9cResourceD1Ev,src/engine/cResource
 0069bb9c,_ZN9sLtRender12setRenderFpsEf,src/engine/sLtRender
+0069bc08,_ZN9sLtRender12FUN_0069bc08EPN5nDraw8ResourceE,src/engine/sLtRender
 0069bc48,_ZN9sLtRender12FUN_0069bc48Ev,src/engine/sLtRender
 0069bc68,_ZN9sLtRender12FUN_0069bc68Eb,src/engine/sLtRender
 0069bcf0,_ZN9sLtRender12FUN_0069bcf0Eb,src/engine/sLtRender
+0069bd0c,_ZN9sLtRender12FUN_0069bd0cEj,src/engine/sLtRender
 0069bd58,_ZN9sLtRender4vf10EP14MtPropertyList,src/engine/sLtRender
 0069ccc4,_ZN9sLtRender14setProfileRFPSEb,src/engine/sLtRender
 0069e124,_ZN9sLtRender12FUN_0069e124Eb,src/engine/sLtRender
@@ -3749,6 +3751,7 @@ address,name,unit
 0069e9b0,_ZN9sLtRender17setDitherDisplay0Eb,src/engine/sLtRender
 0069e9cc,_ZN9sLtRender17setDitherDisplay1Eb,src/engine/sLtRender
 0069e9e8,_ZN9sLtRender12FUN_0069e9e8Ej,src/engine/sLtRender
+0069e9fc,_ZN9sLtRender12FUN_0069e9fcEP8MtObject,src/engine/sLtRender
 0069ea34,_ZN9sLtRender12FUN_0069ea34Ej,src/engine/sLtRender
 0069efa0,_ZN9sLtRender12FUN_0069efa0Eb,src/engine/sLtRender
 0069fa90,_ZN9sLtRender12FUN_0069fa90Eb,src/engine/sLtRender

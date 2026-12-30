@@ -4907,9 +4907,11 @@ vaddr,name,mangled
 006979d8,cResource::~cResource,_ZN9cResourceD0Ev
 00697a00,cResource::~cResource,_ZN9cResourceD2Ev
 0069bb9c,sLtRender::setRenderFps,_ZN9sLtRender12setRenderFpsEf
+0069bc08,sLtRender::FUN_0069bc08,_ZN9sLtRender12FUN_0069bc08EPN5nDraw8ResourceE
 0069bc48,sLtRender::FUN_0069bc48,_ZN9sLtRender12FUN_0069bc48Ev
 0069bc68,sLtRender::FUN_0069bc68,_ZN9sLtRender12FUN_0069bc68Eb
 0069bcf0,sLtRender::FUN_0069bcf0,_ZN9sLtRender12FUN_0069bcf0Eb
+0069bd0c,sLtRender::FUN_0069bd0c,_ZN9sLtRender12FUN_0069bd0cEj
 0069bd58,sLtRender::vf10,_ZN9sLtRender4vf10EP14MtPropertyList
 0069ccc4,sLtRender::setProfileRFPS,_ZN9sLtRender14setProfileRFPSEb
 0069e124,sLtRender::FUN_0069e124,_ZN9sLtRender12FUN_0069e124Eb
@@ -4920,6 +4922,7 @@ vaddr,name,mangled
 0069e9b0,sLtRender::setDitherDisplay0,_ZN9sLtRender17setDitherDisplay0Eb
 0069e9cc,sLtRender::setDitherDisplay1,_ZN9sLtRender17setDitherDisplay1Eb
 0069e9e8,sLtRender::FUN_0069e9e8,_ZN9sLtRender12FUN_0069e9e8Ej
+0069e9fc,sLtRender::FUN_0069e9fc,_ZN9sLtRender12FUN_0069e9fcEP8MtObject
 0069ea34,sLtRender::FUN_0069ea34,_ZN9sLtRender12FUN_0069ea34Ej
 0069efa0,sLtRender::FUN_0069efa0,_ZN9sLtRender12FUN_0069efa0Eb
 0069fa90,sLtRender::FUN_0069fa90,_ZN9sLtRender12FUN_0069fa90Eb

@@ -6,6 +6,14 @@
 void sLtRender::setRenderFps(f32 fps) {
 }
 
+void sLtRender::FUN_0069bc08(nDraw::Resource* object) {
+    FUN_0064eee4();
+    mpObjects6ce8[mObjectNum6cec] = object;
+    object->FUN_006023ec();
+    mObjectNum6cec++;
+    FUN_0064ef7c();
+}
+
 bool sLtRender::FUN_0069bc48() {
     if (unk6c30) {
         return mSettings.mUpsideToTop;
@@ -34,6 +42,22 @@ void sLtRender::setProfileRFPS(bool enable) {
         mEditSettings.mProfileRFPS = 1;
     } else {
         mEditSettings.mProfileRFPS = 0;
+    }
+}
+
+void sLtRender::FUN_0069bd0c(u32 id) {
+    sLtRender* render = mpInstance;
+    switch (id) {
+        case 0x400:
+            if (render->unk6cd0 != render->unk6cd8) {
+                render->unk6cd0 = render->unk6cd8;
+            }
+            break;
+        case 0x401:
+            if (render->unk6cd4 != render->unk6cdc) {
+                render->unk6cd4 = render->unk6cdc;
+            }
+            break;
     }
 }
 
@@ -126,6 +150,12 @@ void sLtRender::FUN_0069e9e8(u32 value) {
     if (unk6d08 != value) {
         unk6d08 = value;
     }
+}
+
+void sLtRender::FUN_0069e9fc(MtObject* object) {
+    FUN_0064eee4();
+    mpList6bf8[mNum6bfc++] = object;
+    FUN_0064ef7c();
 }
 
 bool sLtRender::FUN_0069ea34(u32 display) {
@@ -248,39 +278,6 @@ void sLtRender::vf10(MtPropertyList* list) {
 }
 
 #ifdef NON_MATCHING
-// 0069bc08. The original calls the unlock and returns; here it is a tail call.
-void sLtRender::FUN_0069bc08(nDraw::Resource* object) {
-    FUN_0064eee4();
-    mpObjects6ce8[mObjectNum6cec] = object;
-    object->FUN_006023ec();
-    mObjectNum6cec++;
-    FUN_0064ef7c();
-}
-
-// 0069bd0c. The original computes the address of the four values once, before it looks at the number.
-void sLtRender::FUN_0069bd0c(u32 id) {
-    sLtRender* render = mpInstance;
-    switch (id) {
-        case 0x400:
-            if (render->unk6cd0 != render->unk6cd8) {
-                render->unk6cd0 = render->unk6cd8;
-            }
-            break;
-        case 0x401:
-            if (render->unk6cd4 != render->unk6cdc) {
-                render->unk6cd4 = render->unk6cdc;
-            }
-            break;
-    }
-}
-
-// 0069e9fc. The original calls the unlock and returns; here it is a tail call.
-void sLtRender::FUN_0069e9fc(MtObject* object) {
-    FUN_0064eee4();
-    mpList6bf8[mNum6bfc++] = object;
-    FUN_0064ef7c();
-}
-
 // 0069ec6c. The original computes the addresses of the two times before it reads either; 10 words differ.
 void sLtRender::FUN_0069ec6c() {
     bool profile = mpInstance->mSettings.mProfileRFPS;
