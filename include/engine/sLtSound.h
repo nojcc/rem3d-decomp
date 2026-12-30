@@ -486,8 +486,8 @@ class sLtSound : public cSystem {
     void FUN_00686120(cResource* se, u32 id, MtObject* owner, const MtVector3* pos, u32 unk0, u32 unk1);
     void FUN_00689304(cResource* se, u32 id, MtObject* owner, s32 pitch, u32 unk);
     void FUN_0068bc94(cResource* se, u32 id, MtObject* owner, u32 unk, f32 volume);
-    // Probably removes a task that runs on the object. The function at 0068d00c; the name is ours.
-    void removeTask(MtObject* object, void (MtObject::*task)());
+    // Probably removes a task that runs on the object.
+    void FUN_0068d00c(MtObject* object, void (MtObject::*task)());
     void FUN_006893a4(f32 value, bool arg); // not written
 
     // What the sound sequence calls. The owner of a sequence's sounds is a channel.

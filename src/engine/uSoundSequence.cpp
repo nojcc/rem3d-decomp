@@ -114,7 +114,7 @@ void uSoundSequence::FUN_0023b72c() {
     for (u32 i = 0; i < 16; i++) {
         sLtSound::mpInstance->FUN_00690f18(-1, &mChannel[i]);
     }
-    sLtSound::mpInstance->removeTask(this, static_cast<void (MtObject::*)()>(&uSoundSequence::FUN_0023c5a4));
+    sLtSound::mpInstance->FUN_0068d00c(this, static_cast<void (MtObject::*)()>(&uSoundSequence::FUN_0023c5a4));
     DTI.FUN_008048e0()->memFree(mpTrack);
     mpTrack = 0;
     mState = SEQUENCE_STOP;
@@ -449,7 +449,7 @@ void uSoundSequence::FUN_0023d078() {
 // The original calls the unlock and returns; here it is a tail call.
 void uSoundSequence::FUN_0023d0a8() {
     mStateLock.FUN_0080a9f0();
-    sLtSound::mpInstance->removeTask(this, static_cast<void (MtObject::*)()>(&uSoundSequence::FUN_0023c5a4));
+    sLtSound::mpInstance->FUN_0068d00c(this, static_cast<void (MtObject::*)()>(&uSoundSequence::FUN_0023c5a4));
     if (mState == SEQUENCE_PLAY) {
         mPauseTime = FUN_00271744();
         mState = SEQUENCE_PAUSE;

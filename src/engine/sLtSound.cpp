@@ -76,9 +76,8 @@ void sLtSound::CategoryFilter::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mQ", &mQ));
 }
 
-// 0068d00c. Not matched: the original calls the unlock and returns; here it is a tail call. It is built all the same,
-// and has no row: the file's table of constants starts with the null member pointer that it stores. The name is ours.
-void sLtSound::removeTask(MtObject* object, void (MtObject::*task)()) {
+// The file's table of constants starts with the null member pointer that this stores, so it comes first.
+void sLtSound::FUN_0068d00c(MtObject* object, void (MtObject::*task)()) {
     mTaskLock.FUN_0080a9f0();
     for (u32 i = 0; i < TASK_COUNT; ++i) {
         if (mTask[i].mpObject == object && mTask[i].mpFunc == task) {
