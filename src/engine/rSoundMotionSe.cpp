@@ -64,6 +64,14 @@ rSoundMotionSe::cSoundMotionSeData::cSoundMotionSeData() {
     mComment = "NONE";
 }
 
+rSoundMotionSe::cSoundMotionSeData* rSoundMotionSe::FUN_00232700(u32 index) {
+    u32 length = mData.mLength;
+    if (length == 0 || index >= length) {
+        return 0;
+    }
+    return static_cast<cSoundMotionSeData*>(mData.mpArray[index]);
+}
+
 // The flag of the attribute bits, moved down to 0 or 1. The name is ours.
 static inline u32 getAttrBit(const cResource* resource, u32 no) {
     u32 bit = resource->mAttr & (1 << no);

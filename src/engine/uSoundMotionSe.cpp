@@ -19,6 +19,10 @@ void uSoundMotionSe::FUN_0023a5c4(rSoundMotionSe* resource) {
     }
 }
 
+void uSoundMotionSe::vf18() {
+    vf40();
+}
+
 void uSoundMotionSe::vf20() {
     FUN_0023a854();
     FUN_0023a668();

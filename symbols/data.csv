@@ -171,6 +171,7 @@ vaddr,name,unit
 00817474,.constdata,src/game/rStartPosition
 008177e0,.constdata,src/game/rScrollVisibility
 0081798c,DAT_0081798c,
+00817b84,.constdata,src/game/uBioSoundMotionSe
 00817c28,.constdata,src/game/uFade
 008181cc,.constdata,src/engine/MtAllocator
 0081829c,DAT_0081829c,
@@ -1167,6 +1168,8 @@ vaddr,name,unit
 008964c8,_ZTVN5mercs12cSkillEffectE,
 008964e8,_ZTVN5mercs13cSkillManager5MyDTIE,
 008964fc,_ZTVN5mercs13cSkillManagerE,
+00896630,_ZTVN5mercs17uBioSoundMotionSe5MyDTIE,
+00896644,_ZTVN5mercs17uBioSoundMotionSeE,
 008966d0,_ZTVN5mercs12rAttackParam11AttackParam5MyDTIE,
 008966e4,_ZTVN5mercs12rAttackParam11AttackParamE,
 00896704,_ZTVN5mercs12rAttackParam5MyDTIE,
@@ -1481,6 +1484,7 @@ vaddr,name,unit
 008b5d58,DAT_008b5d58,
 008b5d70,DAT_008b5d70,
 008b6368,.data,src/game/cKillCount
+008b6398,.data,src/game/uBioSoundMotionSe
 008b6440,_ZN9sSaveData10mpInstanceE,
 008b6488,DAT_008b6488,
 008b6490,DAT_008b6490,
@@ -1849,6 +1853,7 @@ vaddr,name,unit
 008e0fe8,_ZN5mercs11rSkillParam3DTIE,
 008e100c,_ZN5mercs11rSkillParam10SkillParam3DTIE,
 008e1030,_ZN5mercs12cSkillEffect3DTIE,
+008e109c,_ZN5mercs17uBioSoundMotionSe3DTIE,
 008e1150,_ZN5mercs5uFade3DTIE,
 008e4b14,_ZN9sSaveData3DTIE,
 008e4b5c,_ZN11MtAllocator3DTIE,

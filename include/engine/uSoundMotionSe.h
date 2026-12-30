@@ -18,9 +18,7 @@ class uSoundMotionSe : public cUnit {
     uSoundMotionSe();
     virtual ~uSoundMotionSe();
     virtual void vf10(MtPropertyList* list);
-    virtual void vf18() {
-        vf40();
-    }
+    virtual void vf18();
     virtual void vf20();
     virtual void vf40(); // probably sets it up
     // The original has zero in the slot of vf44: nothing is known of its body.

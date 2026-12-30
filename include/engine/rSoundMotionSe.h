@@ -71,6 +71,9 @@ class rSoundMotionSe : public cResource {
 
     cSoundMotionSeData* FUN_00232c44(u16 id); // the sound with the number, or 0
 
+    // The same as getData below, for other files to call: the original has both.
+    cSoundMotionSeData* FUN_00232700(u32 index);
+
     // The sound at the place in the list, or 0. The name is ours.
     cSoundMotionSeData* getData(u32 index) const {
         cSoundMotionSeData* data = 0;
