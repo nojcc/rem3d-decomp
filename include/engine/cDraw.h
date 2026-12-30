@@ -133,6 +133,15 @@ class cDraw : public MtObject {
     }
     // Memory for the constants of the shader that is set.
     f32* allocConstants();
+    // A piece of the frame's memory. The name is ours.
+    void* allocFrame(u32 size) {
+        if (mpTop + size > mpEnd) {
+            FUN_0048993c();
+        }
+        u8* top = mpTop;
+        mpTop = top + size;
+        return top;
+    }
 
     char unk4[4];
     sLtShader::Unk18** mpShader; // the shader system's objects, by the number of a state
@@ -159,14 +168,10 @@ class cDraw : public MtObject {
 
 inline f32* cDraw::allocConstants() {
     u32 size = ((mpShader[STATE_CONSTANTS]->unk14 & 0xffff) * 4 + 15) & ~15;
-    if (mpTop + size > mpEnd) {
-        FUN_0048993c();
-    }
-    u8* top = mpTop;
-    mState.unk108[STATE_CONSTANTS] = reinterpret_cast<u32>(top);
-    mpTop = top + size;
+    f32* constants = static_cast<f32*>(allocFrame(size));
+    mState.unk108[STATE_CONSTANTS] = reinterpret_cast<u32>(constants);
     mState.mDirty |= 1;
-    return reinterpret_cast<f32*>(top);
+    return constants;
 }
 
 #endif

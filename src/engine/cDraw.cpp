@@ -45,11 +45,7 @@ void cDraw::FUN_0048df98(u32 hash, u32 value) {
 }
 
 void cDraw::FUN_0048e03c() {
-    if (mpTop + sizeof(Block) > mpEnd) {
-        FUN_0048993c();
-    }
-    Block* block = reinterpret_cast<Block*>(mpTop);
-    mpTop += sizeof(Block);
+    Block* block = static_cast<Block*>(allocFrame(sizeof(Block)));
     block->unk0_24 = 11;
     block->unk4 = 3;
     block->unk8 = mState.unk108[STATE_06A];
