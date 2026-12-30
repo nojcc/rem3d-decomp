@@ -106,7 +106,7 @@ void uItem::FUN_00561428() {
 
 void uItem::FUN_005615dc() {
     unkD7C.FUN_0049bebc();
-    unkD7C.FUN_0049ec64();
+    unkD7C.vf1C();
 }
 
 // NON_MATCHING: the original reads the end of the list from the stack on each turn and keeps true and the registration

@@ -9,7 +9,9 @@ namespace mercs {
 class uLaserSight : public uWeapon {
     MT_CLASS(uLaserSight)
 
-    void FUN_004f5ee8(bool on); // probably turns it on or off
+    bool FUN_004f5d60(const MtVector3& target, f32 radius); // probably casts its ray at a point
+    bool FUN_004f5e48();                                    // probably whether it is shown
+    void FUN_004f5ee8(bool on);                             // probably turns it on or off
 
     char unk1008[0x78];
 };

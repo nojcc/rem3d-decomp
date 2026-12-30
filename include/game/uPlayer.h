@@ -74,7 +74,24 @@ class uPlayer : public uCharaBase {
     bool FUN_0070db2c() const;
     s32 FUN_0070dbd0() const; // probably the number of a set of motions
     bool FUN_0058a9e4();
-    bool FUN_0058a968(); // the same test as FUN_0058a9e4
+    bool FUN_0058a968();              // the same test as FUN_0058a9e4
+    void FUN_005839d4();              // counts mInvincibleCount down
+    bool FUN_005839e4();              // probably hides or shows the laser sight
+    s8 FUN_00583d1c();                // unkF4B
+    void FUN_00586108();              // sets unkF4B
+    void FUN_00586114(u8 status);     // sets mUpperStatus
+    void FUN_00586180(f32 time);      // probably eases the waist back over a time in frames
+    uCnsWaistControl* FUN_005861e4(); // the waist control in use
+    void FUN_00586568();              // probably clears what an action left
+    void FUN_005865d8();              // probably puts it at the place and angle it keeps
+    void FUN_00586630(u8 status);     // sets mActiveStatus
+    // Probably sets a motion of the weapon in hand.
+    void FUN_0058667c(u32 arg1, u32 arg2, f32 arg3, f32 arg4, f32 arg5);
+    void FUN_00586700(f32 angle);                             // sets the waist's turn
+    void FUN_00587730(f32 time);                              // starts unkD54
+    void FUN_0058787c();                                      // ends the effects of unkF58
+    void FUN_00587930(rMotionList* list, rMotionList* list2); // probably takes another's motions
+    bool FUN_005879a8(const MtVector3& target, f32 radius);   // probably asks the laser sight
     // Sets a motion and remembers it for its layer, or only remembers it while the lower body is taken.
     void FUN_00586038(u32 layer, u32 no, u32 attr, f32 interp, f32 frame, f32 speed);
     void FUN_005842a0(bool isAim); // probably goes back to the motions of standing
@@ -169,7 +186,7 @@ class uPlayer : public uCharaBase {
     u8 unkF48;
     u8 unkF49;
     u8 unkF4A;
-    u8 unkF4B;
+    s8 unkF4B;
     OwnedPtr<Unk0089211c> unkF4C;
     f32 unkF50;
     OwnedPtr<cDyingControl> mDyingControl;

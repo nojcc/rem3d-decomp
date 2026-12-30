@@ -298,6 +298,93 @@ void uPlayer::FUN_00588f94(u32 id) {
     }
 }
 
+void uPlayer::FUN_005839d4() {
+    mInvincibleCount--;
+}
+
+bool uPlayer::FUN_005839e4() {
+    return unkDE0 ? unkDE0->FUN_004f5e48() : false;
+}
+
+s8 uPlayer::FUN_00583d1c() {
+    return unkF4B;
+}
+
+void uPlayer::FUN_00586108() {
+    unkF4B = 1;
+}
+
+void uPlayer::FUN_00586180(f32 time) {
+    f32 speed = time == 0.0f ? 0.0f : 1.0f / (time / (1.0f / 30.0f));
+    mWaistControl[mActiveWaistControlIndex]->FUN_005117d4(0.0f, speed);
+}
+
+uCnsWaistControl* uPlayer::FUN_005861e4() {
+    return mWaistControl[mActiveWaistControlIndex].get();
+}
+
+void uPlayer::FUN_00586568() {
+    unkED0 = 0;
+    unkED4 = -1;
+    unkEE0 = DAT_008edab0;
+    unkEF0 = 0.0f;
+    unkEF4 = 0;
+    unkECC->FUN_0049bebc();
+    unkECC->vf1C();
+}
+
+void uPlayer::FUN_005865d8() {
+    setPos(unkEA8);
+    FUN_00639878(unkEB8);
+    mStageAdj->putUnk130(true);
+}
+
+void uPlayer::FUN_00586630(u8 status) {
+    u8 old = mActiveStatus;
+    mActiveStatus = status;
+    if (old != 1 && old != 2 && (mActiveStatus == 1 || mActiveStatus == 2)) {
+        unkE04.FUN_005f22a8(true, 0.0f);
+    } else {
+        unkE04.FUN_005f22c8(false);
+    }
+}
+
+void uPlayer::FUN_00586700(f32 angle) {
+    mWaistRotate.x = angle;
+}
+
+void uPlayer::FUN_00587730(f32 time) {
+    unkD54.FUN_005f22a8(true, time);
+}
+
+void uPlayer::FUN_0058787c() {
+    unkF58.FUN_005c6668();
+    unkF60 = 0;
+}
+
+void uPlayer::FUN_00587930(rMotionList* list, rMotionList* list2) {
+    if (list && list2) {
+        FUN_0063ceb4(list, 12);
+        FUN_0063ceb4(list2, 14);
+        FUN_00586630(3);
+        mItemPack->vf18(mItemPack->unk2C)->putDraw(false);
+    }
+}
+
+bool uPlayer::FUN_005879a8(const MtVector3& target, f32 radius) {
+    bool hit = false;
+    if (unkDE0) {
+        hit = unkDE0->FUN_004f5d60(target, radius);
+    }
+    return hit;
+}
+
+void uPlayer::FUN_00588270() {
+    FUN_00586630(0);
+    mItemPack->vf18(mItemPack->unk2C)->putDraw(true);
+    mItemPack->vf18(mItemPack->unk2C)->putMove(true);
+}
+
 #ifdef NON_MATCHING
 // The original builds the table with code, making each ID from the one before it and storing it with its number by one
 // strd, and keeps the 8 of the search in a saved register; here the table is copied from constant data.
@@ -576,8 +663,35 @@ void uPlayer::FUN_005842a0(bool isAim) {
     mMotion[4].mBlend = 0.0f;
     mMotion[5].mBlend = 0.0f;
     uWeapon* weapon = static_cast<uWeapon*>(mItemPack->vf18(mItemPack->unk2C));
-    if (weapon && (weapon->FUN_006fc83c() & ID_CATEGORY_MASK) == ID_CATEGORY_WEAPON) {
+    if (weapon && isWeaponId(weapon->FUN_006fc83c())) {
         weapon->FUN_0058c74c(0, 0, 10.0f, 0.0f, 1.0f);
+    }
+}
+
+// The original tests the status in both arms and puts 0.0 in the blend where they meet; here the first arm is made of
+// conditional instructions and 0.0 is kept in a register.
+void uPlayer::FUN_00586114(u8 status) {
+    f32 blend = 1.0f;
+    if (mUpperStatus == 3) {
+        if (status == 3) {
+            blend = 0.0f;
+        }
+    } else if (status == 3) {
+        mUpperStateManager.FUN_00518514(0, 0, 0);
+        blend = 0.0f;
+    }
+    Motion* motion = getMotion(1);
+    if (motion) {
+        motion->mBlend = blend;
+    }
+    mUpperStatus = status;
+}
+
+// The original puts the weapon in r0 before the two other numbers; here it is put there after them.
+void uPlayer::FUN_0058667c(u32 arg1, u32 arg2, f32 arg3, f32 arg4, f32 arg5) {
+    uWeapon* weapon = static_cast<uWeapon*>(mItemPack->vf18(mItemPack->unk2C));
+    if (weapon && isWeaponId(weapon->FUN_006fc83c())) {
+        weapon->FUN_0058c74c(arg1, arg2, arg3, arg4, arg5);
     }
 }
 
@@ -644,14 +758,6 @@ void uPlayer::FUN_005884ec() {
     mMotion[1].mBlend = 1.0f;
     mMotion[4].mBlend = 0.0f;
     mMotion[5].mBlend = 0.0f;
-}
-
-// The original reads mActiveStatus before it sets it, and does not use what it read.
-void uPlayer::FUN_00588270() {
-    mActiveStatus = 0;
-    unkE04.FUN_005f22c8(false);
-    mItemPack->vf18(mItemPack->unk2C)->putDraw(true);
-    mItemPack->vf18(mItemPack->unk2C)->putMove(true);
 }
 
 // The original calls FUN_0070d710; here the compiler inlines it instead.

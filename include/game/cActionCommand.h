@@ -17,7 +17,8 @@ class cActionCommand : public MtObject {
     }
 
     void FUN_0049bebc();
-    void FUN_0049ec64();
+    virtual void vf18();
+    virtual void vf1C();
 
     void setUnk0C(u16 value) { // the name is ours
         unk0C = value;
