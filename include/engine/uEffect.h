@@ -4,61 +4,12 @@
 #include "engine/uBaseEffect.h"
 
 class cDraw;
+class cParticleManager;
 
 // An effect. The members that are declared as properties have the engine's names; the others are named after their
 // offsets.
 class uEffect : public uBaseEffect {
     MT_CLASS(uEffect)
-
-    // What the effect keeps in a chain at 0x1f0; probably a generator. The names are ours.
-    class Unk1F0 {
-      public:
-        virtual ~Unk1F0();
-        virtual void vf08();           // arguments not known
-        virtual void vf0C();           // arguments not known
-        virtual void vf10();           // arguments not known
-        virtual void vf14();           // arguments not known
-        virtual void vf18();           // arguments not known
-        virtual void vf1C(u8* buffer); // probably takes the memory it starts with
-        virtual void vf20();           // arguments not known
-        virtual void vf24();           // arguments not known
-        virtual void vf28();
-        virtual void vf2C(u32 value);
-        virtual void vf30();
-        virtual void vf34();                                        // arguments not known
-        virtual void vf38();                                        // arguments not known
-        virtual bool vf3C();                                        // probably whether it could be started
-        virtual void vf40();                                        // arguments not known
-        virtual void vf44();                                        // arguments not known
-        virtual void vf48();                                        // arguments not known
-        virtual void vf4C();                                        // arguments not known
-        virtual void vf50();                                        // arguments not known
-        virtual void vf54(cDraw* context, s32 alpha, void* buffer); // probably draws
-
-        u32 unk04;
-        Unk1F0* mpNext;
-        u32 unk0C;
-        u32 unk10_0 : 16; // probably the number of the joint it is at
-        u32 unk10_16 : 16;
-        const MtMatrix* unk14; // probably that joint's matrix
-        u32 unk18_0 : 16;      // probably where its joint is in unk1F4
-        u32 unk18_16 : 16;     // probably the number of its joint in the effect list
-        u32 unk1C;             // probably the bytes of buffer it starts with
-        char unk20[0x1c];
-        u32 unk3C;
-        u32 unk40 : 8; // probably the views it is drawn in
-        u32 unk40_8 : 24;
-        char unk44[0x48];
-        u32 unk8C; // probably the bytes of buffer it needs
-
-        void FUN_0025d100();
-        void setJointNo(u32 no) { // the name is ours
-            unk18_0 = no;
-        }
-        void setJointMatrix(const MtMatrix& matrix) { // the name is ours
-            unk14 = &matrix;
-        }
-    };
 
     // One for each joint, probably. The name is ours.
     struct Unk1F4 {
@@ -244,7 +195,7 @@ class uEffect : public uBaseEffect {
     u32 mJointMoveNum : 16;
     u32 unk1E8;
     u32 mGeneratorBuffSize;
-    Unk1F0* unk1F0;
+    cParticleManager* unk1F0; // the chain of what runs the generators
     Unk1F4* unk1F4;
     u8* unk1F8; // probably a drawing's parameters
     f32 unk1FC;

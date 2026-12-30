@@ -54,9 +54,9 @@ uEffect::uEffect() {
 
 void uEffect::vf8C() {
     if (unk1F0) {
-        Unk1F0* p = unk1F0;
+        cParticleManager* p = unk1F0;
         do {
-            Unk1F0* next = p->mpNext;
+            cParticleManager* next = p->mpNext;
             delete p;
             p = next;
         } while (p);
@@ -100,8 +100,8 @@ void uEffect::vf74() {
     if (unk204_0 == 2) {
         FUN_006641c8(true);
     }
-    for (Unk1F0* p = unk1F0; p; p = p->mpNext) {
-        p->unk3C &= ~0x10000000;
+    for (cParticleManager* p = unk1F0; p; p = p->mpNext) {
+        p->unk3C_28 = 0;
         p->unk0C |= 0x40000000;
     }
 }
@@ -300,7 +300,7 @@ void uEffect::vf68() {
     if (unk204_0 == 1) {
         FUN_006641c8(true);
     }
-    for (Unk1F0* p = unk1F0; p; p = p->mpNext) {
+    for (cParticleManager* p = unk1F0; p; p = p->mpNext) {
         p->vf2C(1);
     }
 }
@@ -609,7 +609,7 @@ bool uEffect::vf88() {
         joint->unk114 = joint->unk110_16;
     }
     unk1C0 = 0;
-    for (Unk1F0* generator = unk1F0; generator; generator = generator->mpNext) {
+    for (cParticleManager* generator = unk1F0; generator; generator = generator->mpNext) {
         generator->FUN_0025d100();
         generator->vf20();
         generator->vf24();
@@ -618,7 +618,7 @@ bool uEffect::vf88() {
             return false;
         }
         mGeneratorBuffSize += generator->unk8C;
-        mDrawMode |= generator->unk40;
+        mDrawMode |= generator->unk40_0;
     }
     FUN_00665b1c();
     unk118_24 = 1;
@@ -641,7 +641,7 @@ bool uEffect::FUN_006649a0() {
         mJointNum = mJointMoveNum = 1;
         unk1F4->FUN_001eb608(this);
         unk1F0->setJointNo(0);
-        unk1F0->setJointMatrix(unk1F4->unk00);
+        unk1F0->setJoint(unk1F4);
     } else {
         u32 num = mpEffectList->unk70_16;
         u32 mapSize = num * sizeof(s32);
@@ -661,7 +661,7 @@ bool uEffect::FUN_006649a0() {
         }
         u32 startSize = 0;
         u32 jointNum = 0;
-        for (Unk1F0* generator = unk1F0; generator; generator = generator->mpNext) {
+        for (cParticleManager* generator = unk1F0; generator; generator = generator->mpNext) {
             u32 no = generator->unk18_16;
             if (map[no] == -1) {
                 map[no] = jointNum++;
@@ -690,8 +690,8 @@ bool uEffect::FUN_006649a0() {
             }
         }
         u8* start = buffer + jointSize;
-        for (Unk1F0* generator = unk1F0; generator; generator = generator->mpNext) {
-            generator->unk14 = &unk1F4[generator->unk18_0].unk00;
+        for (cParticleManager* generator = unk1F0; generator; generator = generator->mpNext) {
+            generator->unk14 = &unk1F4[generator->unk18_0];
             u32 bytes = generator->unk1C;
             if (bytes) {
                 generator->vf1C(start);
@@ -712,7 +712,7 @@ void uEffect::vf9C() {
     for (u32 i = 0; i < mJointNum; i++) {
         unk1F4[i].setUnkD0(DAT_008edab0);
     }
-    for (Unk1F0* p = unk1F0; p; p = p->mpNext) {
+    for (cParticleManager* p = unk1F0; p; p = p->mpNext) {
         p->vf30();
     }
 }
@@ -760,7 +760,7 @@ void uEffect::vf6C() {
         joint.unk114 = joint.unk110_16;
     }
     mJointMoveNum = mJointNum;
-    for (Unk1F0* p = unk1F0; p; p = p->mpNext) {
+    for (cParticleManager* p = unk1F0; p; p = p->mpNext) {
         p->vf28();
     }
     mGeneratorMoveNum = mGeneratorNum;
@@ -889,10 +889,10 @@ void uEffect::FUN_00664980(const uEffect* source) {
 
 const MtMatrix& uEffect::vf4C(s32 no) const {
     if (no >= 0 && no < mGeneratorNum) {
-        for (const Unk1F0* p = unk1F0; p; p = p->mpNext) {
+        for (const cParticleManager* p = unk1F0; p; p = p->mpNext) {
             s32 number = p->unk10_0;
             if (no == number) {
-                return *p->unk14;
+                return p->unk14->unk00;
             }
         }
     }
@@ -971,9 +971,9 @@ void uEffect::vf2C(cDraw* context) {
     if (unk1C0) {
         buffer = sEffect::getInstance()->FUN_0065e38c(context->unk48, unk1C0);
     }
-    for (Unk1F0* generator = unk1F0; generator; generator = generator->mpNext) {
+    for (cParticleManager* generator = unk1F0; generator; generator = generator->mpNext) {
         if (generator->unk0C & 2) {
-            u32 views = generator->unk40;
+            u32 views = generator->unk40_0;
             if (views & context->mState.unkB4_16) {
                 generator->vf54(context, alpha, buffer);
             }

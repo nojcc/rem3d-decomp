@@ -1050,7 +1050,7 @@ vaddr,name,mangled
 002057cc,cParticleNode::FUN_002057cc,_ZN13cParticleNode12FUN_002057ccEP5cDrawf
 00205a64,cParticleNode::vf18,_ZN13cParticleNode4vf18EP7uEffectjj
 00205b78,cParticleNode::vf40,_ZN13cParticleNode4vf40Ev
-00208654,cParticleNode::vf54,_ZN13cParticleNode4vf54EP5cDrawjj
+00208654,cParticleNode::vf54,_ZN13cParticleNode4vf54EP5cDrawiPv
 002086ec,cParticleNode::vf48,_ZN13cParticleNode4vf48Ev
 00208aac,cParticleNode::MyDTI::~MyDTI,_ZN13cParticleNode5MyDTID1Ev
 00208ab0,cParticleNode::vf2C,_ZN13cParticleNode4vf2CEj

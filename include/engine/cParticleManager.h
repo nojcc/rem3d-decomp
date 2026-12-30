@@ -36,8 +36,15 @@ class cParticleManager : public MtObject {
     virtual bool vf48() = 0; // arguments not known
     virtual void vf4C() = 0; // arguments not known
     virtual void vf50() = 0;
-    virtual void vf54(cDraw* context, u32 a, u32 b) = 0; // draws
+    virtual void vf54(cDraw* context, s32 alpha, void* buffer) = 0; // draws
 
+    void FUN_0025d100();
+    void setJointNo(u32 no) { // the name is ours
+        unk18_0 = no;
+    }
+    void setJoint(uEffect::Unk1F4* joint) { // the name is ours
+        unk14 = joint;
+    }
     u32 FUN_006c9750() const;                // probably the bytes of an animation's state
     bool FUN_006c9868(cDraw* context) const; // probably whether it is left out of a drawing
 
@@ -52,10 +59,10 @@ class cParticleManager : public MtObject {
     u32 unk10_0 : 16;       // the number of the joint it is at
     u32 unk10_16 : 16;      // the number of its record in the effect list
     uEffect::Unk1F4* unk14; // probably that joint
-    u32 unk18_0 : 16;
-    u32 unk18_16 : 16;
-    u32 unk1C;
-    u8* unk20; // the memory for the particles
+    u32 unk18_0 : 16;       // probably where its joint is in the effect's joints
+    u32 unk18_16 : 16;      // probably the number of its joint in the effect list
+    u32 unk1C;              // probably the bytes of buffer it starts with
+    u8* unk20;              // the memory for the particles
     const rEffectList::Unk6C* unk24;
     u32 unk28;
     const rEffectList::Unk00* unk2C;
@@ -70,7 +77,7 @@ class cParticleManager : public MtObject {
     u32 unk3C_24 : 4;
     u32 unk3C_28 : 1;
     u32 unk3C_29 : 3;
-    u32 unk40_0 : 8;
+    u32 unk40_0 : 8;  // probably the views it is drawn in
     u32 unk40_8 : 8;  // probably how it is blended
     u32 unk40_16 : 8; // which function draws it
     u32 unk40_24 : 8;
@@ -88,7 +95,7 @@ class cParticleManager : public MtObject {
     u32 unk80;
     u32 unk84; // flags
     u32 unk88;
-    u32 unk8C;
+    u32 unk8C; // probably the bytes of buffer it needs
     f32 unk90; // the effect's mTimeInterpolationRate
     u32 unk94; // how far the frame is from the step before to the one after, of 256
     u32 unk98;

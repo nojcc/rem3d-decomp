@@ -122,8 +122,8 @@ void cParticleNode::vf50() {
 }
 #endif
 
-void cParticleNode::vf54(cDraw* context, u32 a, u32 b) {
+void cParticleNode::vf54(cDraw* context, s32 alpha, void* buffer) {
     if (unk1F0_16 && isRunning() && unk1FC != 0.0f && unk1F4 != 0.0f && !FUN_006c9868(context)) {
-        FUN_002057cc(context, rateOf256ths(a));
+        FUN_002057cc(context, rateOf256ths(alpha));
     }
 }

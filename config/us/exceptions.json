@@ -224,7 +224,7 @@
     {"file": "include/engine/sScene.h", "symbol": "sScene::FUN_00621404 a", "kind": "param", "reason": "The comparison function of qsort: its signature takes untyped element pointers."},
     {"file": "include/engine/sScene.h", "symbol": "sScene::FUN_00621404 b", "kind": "param", "reason": "The comparison function of qsort: its signature takes untyped element pointers."},
     {"file": "include/engine/uEffect2D.h", "symbol": "uEffect2D::Generator::FUN_00310d78 buffer", "kind": "param", "reason": "Raw temporary buffer memory, sliced by number; the generators' draw code is not written."},
-    {"file": "include/engine/uEffect.h", "symbol": "uEffect::Unk1F0::vf54 buffer", "kind": "param", "reason": "Raw temporary buffer memory, sliced by number; the generators' draw code is not written."},
+    {"file": "include/engine/cParticleManager.h", "symbol": "cParticleManager::vf54 buffer", "kind": "param", "reason": "Raw temporary buffer memory, sliced by number; the generators' draw code is not written."},
     {"file": "include/engine/uGUI.h", "symbol": "uGUI::vf74 vf74", "kind": "return", "reason": "The allocate and free hooks of the class: raw memory."},
     {"file": "include/engine/uGUI.h", "symbol": "uGUI::vf78 p", "kind": "param", "reason": "The allocate and free hooks of the class: raw memory."},
     {"file": "include/game/Unk00899590.h", "symbol": "Unk00899554 mpObject", "kind": "field", "reason": "The base that every kind of link shares, with one vtable: uEnemyBase and uItem derive from MtObject and sEnemy::Unk008919e0 does not, so the kinds share no base. Unk00899590<T> gives the object its type."},

@@ -24,7 +24,7 @@ class cParticleNode : public cParticleManager {
     virtual bool vf48();
     virtual void vf4C();
     virtual void vf50();
-    virtual void vf54(cDraw* context, u32 a, u32 b);
+    virtual void vf54(cDraw* context, s32 alpha, void* buffer);
 
     void FUN_002057cc(cDraw* context, f32 alpha); // draws the trail
 

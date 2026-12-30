@@ -60,7 +60,7 @@ class cParticleGenerator : public cParticleManager {
     virtual bool vf48();
     virtual void vf4C();
     virtual void vf50();
-    virtual void vf54(cDraw* context, u32 a, u32 b);
+    virtual void vf54(cDraw* context, s32 alpha, void* buffer);
 
     u32 FUN_00278d0c(cDraw* context); // probably the level of detail it is drawn at
 
