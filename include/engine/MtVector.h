@@ -190,6 +190,8 @@ struct __attribute__((aligned(8))) MtVector4 {
     }
     MtVector4(f32 x, f32 y, f32 z, f32 w) : x(x), y(y), z(z), w(w) {
     }
+    MtVector4(const MtVector3& v, f32 w) : x(v.x), y(v.y), z(v.z), w(w) {
+    }
     MtVector4(const MtVector4& v) : x(v.x), y(v.y), z(v.z), w(v.w) {
     }
     MtVector4& operator=(const MtVector4& v) {
