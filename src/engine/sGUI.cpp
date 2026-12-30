@@ -78,12 +78,9 @@ void sGUI::FUN_004717f8(cGUITextNode** text) {
     }
 }
 
-// 004718bc. 2 words differ: the original calls the last unlock and returns; here it is a tail call.
-#ifdef NON_MATCHING
 void sGUI::FUN_004718bc(cGUITextNode* node) {
     freeNode(node);
 }
-#endif
 
 void sGUI::FUN_00471960(u32 num) {
 }
