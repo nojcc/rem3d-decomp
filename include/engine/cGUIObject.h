@@ -44,6 +44,13 @@ class cGUIObject : public MtObject {
         char unk04[0x3c];
     };
 
+    // What the layout holds for an object; a set of textures takes it. The names are ours.
+    struct ExtendData {
+        u32 num;
+        u32 unk04;
+        u32 entries[1]; // num of them
+    };
+
     // The FLAG_ names are ours.
     enum {
         FLAG_VISIBLE = 0x1,
@@ -72,7 +79,7 @@ class cGUIObject : public MtObject {
     virtual void* vf38(u32 size);              // allocates for the object
     // The original has zero in the slot of vf3C: nothing is known of its body.
     virtual void vf3C();
-    virtual void vf40();
+    virtual void vf40(const ExtendData* data); // probably takes what the layout holds for the object
 
     void setVisible(bool visible);
     bool isVisible() const;

@@ -108,10 +108,6 @@ cGUIObjPolygon::cGUIObjPolygon() : mSize(32.0f, 32.0f), mMask(0), mBlendState(1)
     mPolygon = sGUI::getInstance()->FUN_004717ac();
 }
 
-cGUIObjPolygon::~cGUIObjPolygon() {
-    sGUI::getInstance()->FUN_00471670(mPolygon);
-}
-
 u32 cGUIObjPolygon::FUN_006c4128() const {
     return mMask;
 }

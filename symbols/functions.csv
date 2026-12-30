@@ -74,7 +74,7 @@ vaddr,name,mangled
 0012f918,cGUIObject::setFixFrame,_ZN10cGUIObject11setFixFrameEb
 0012f930,cGUIObject::setPriority,_ZN10cGUIObject11setPriorityEj
 0012f968,cGUIObject::FUN_0012f968,_ZN10cGUIObject12FUN_0012f968ERK8MtMatrixb
-0012fa94,cGUIObject::vf40,_ZN10cGUIObject4vf40Ev
+0012fa94,cGUIObject::vf40,_ZN10cGUIObject4vf40EPKNS_10ExtendDataE
 0012fdf4,cGUIObject::FUN_0012fdf4,_ZN10cGUIObject12FUN_0012fdf4Ej
 0012fe24,cGUIObject::vf18,_ZN10cGUIObject4vf18Ej
 0012fe74,cGUIObject::FUN_0012fe74,_ZN10cGUIObject12FUN_0012fe74Ebf
@@ -1790,6 +1790,10 @@ vaddr,name,mangled
 002694f4,cGUIInstAnimation::vf34,_ZN17cGUIInstAnimation4vf34EP4Draw
 00269528,cGUIInstAnimation::vf2C,_ZN17cGUIInstAnimation4vf2CEP4Draw
 002695e0,cGUIInstAnimation::~cGUIInstAnimation,_ZN17cGUIInstAnimationD0Ev
+00269694,cGUIObjTextureSet::vf40,_ZN17cGUIObjTextureSet4vf40EPKN10cGUIObject10ExtendDataE
+002696cc,cGUIObjTextureSet::vf10,_ZN17cGUIObjTextureSet4vf10EP14MtPropertyList
+002697a8,cGUIObjTextureSet::vf28,_ZN17cGUIObjTextureSet4vf28EP4Draw
+0026a178,cGUIObjTextureSet::~cGUIObjTextureSet,_ZN17cGUIObjTextureSetD0Ev
 0026a528,Unk0026a528::FUN_0026a528,_ZN11Unk0026a52812FUN_0026a528Eif
 0026a97c,rSoundAttributeSe::vf10,_ZN17rSoundAttributeSe4vf10EP14MtPropertyList
 0026aa90,rSoundAttributeSe::FUN_0026aa90,_ZN17rSoundAttributeSe12FUN_0026aa90Ei
@@ -7012,6 +7016,9 @@ vaddr,name,mangled
 006cb3cc,cGUIInstAnimation::FUN_006cb3cc,_ZNK17cGUIInstAnimation12FUN_006cb3ccEv
 006cb434,cGUIInstAnimation::MyDTI::newInstance,_ZNK17cGUIInstAnimation5MyDTI11newInstanceEv
 006cb4c4,cGUIInstAnimation::getDTI,_ZNK17cGUIInstAnimation6getDTIEv
+006cbd20,cGUIObjTextureSet::MyDTI::newInstance,_ZNK17cGUIObjTextureSet5MyDTI11newInstanceEv
+006cbdbc,cGUIObjTextureSet::getDTI,_ZNK17cGUIObjTextureSet6getDTIEv
+006cbdc8,cGUIObjTextureSet::vf34,_ZNK17cGUIObjTextureSet4vf34Eii
 006ccde4,rSoundAttributeSe::cSoundAttributeSeData::MyDTI::newInstance,_ZNK17rSoundAttributeSe21cSoundAttributeSeData5MyDTI11newInstanceEv
 006cce70,rSoundAttributeSe::cSoundAttributeSeData::getDTI,_ZNK17rSoundAttributeSe21cSoundAttributeSeData6getDTIEv
 006cce7c,rSoundAttributeSe::MyDTI::newInstance,_ZNK17rSoundAttributeSe5MyDTI11newInstanceEv

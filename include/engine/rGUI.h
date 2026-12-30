@@ -40,7 +40,7 @@ class rGUI : public cResource {
     char unk64[0xc];
     MtSize unk70;                  // probably the size of the screen the layout was made for
     cGUIFontFilter** mpFontFilter; // probably the font filters
-    char unk7C[0x4];
+    u32 unk7C;
 };
 
 // The tables of a GUI layout, as loaded. Only what is read is declared. The names of the members are ours.

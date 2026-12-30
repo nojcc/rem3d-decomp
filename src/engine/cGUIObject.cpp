@@ -185,7 +185,7 @@ void cGUIObject::FUN_0012f968(const MtMatrix& matrix, bool force) {
 }
 #endif
 
-void cGUIObject::vf40() {
+void cGUIObject::vf40(const ExtendData*) {
 }
 
 void cGUIObject::FUN_0012fdf4(u32 num) {
