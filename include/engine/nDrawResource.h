@@ -34,6 +34,14 @@ class Resource : public MtObject {
     u32 mCRC;
 };
 
+// Releases what a pointer holds, if it holds something, and clears the pointer. The name is ours.
+template <class T> inline void releaseDrawResource(T*& resource) {
+    if (resource) {
+        resource->FUN_006024dc();
+        resource = 0;
+    }
+}
+
 } // namespace nDraw
 
 #endif
