@@ -21,6 +21,8 @@ class cParticleGenerator : public cParticleManager {
         MtFloat3 unk60;
     };
 
+    // Probably the bytes of a drawing's parameters of a type. That it is of this class rests on its place in the code.
+    static u32 FUN_00288fb8(u32 type);
     bool FUN_0029262c(Unk0029262c* particle, const Unk0028b260* source);
     bool FUN_0028b260(Unk0029262c* particle, const Unk0028b260* source, u32 arg);
     bool FUN_002b4990(Unk0029262c* particle, const Unk0028b260* source, u32 arg);
