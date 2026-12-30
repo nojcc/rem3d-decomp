@@ -210,6 +210,65 @@ uModel::Joint* uCnsTinyChain::vf4C(u32 no) {
     return &vf68()->jointAt(unk1F0[no]);
 }
 
+void uCnsTinyChain::FUN_00215a68(rCnsTinyChain* res) {
+    if (mpCnsTinyChainRes != res) {
+        releaseResource(mpCnsTinyChainRes);
+        mpCnsTinyChainRes = res;
+        if (res) {
+            res->FUN_00697924();
+            uConstraint::vf60(res);
+            u32 no = 0;
+            mAttr = res->unk70.mAttr;
+            mStepTime = res->unk70.mStepTime;
+            mGravityScaling = res->unk70.mGravityScaling;
+            mGlobalDamping = res->unk70.mGlobalDamping;
+            mSpringScaling = res->unk70.mSpringScaling;
+            mWindScaling = res->unk70.mWindScaling;
+            mSolveStrNum = res->unk70.mSolveStrNum;
+            mSolveAngNum = res->unk70.mSolveAngNum;
+            mSolveMdlColNum = res->unk70.mSolveMdlColNum;
+            mSolveScrColNum = res->unk70.mSolveScrColNum;
+            mSolveSelColNum = res->unk70.mSolveSelColNum;
+            mSolveChnColNum = res->unk70.mSolveChnColNum;
+            FUN_006a9e20(res->unk70.mGroupNum);
+            for (u32 i = 0; i < mGroupNum; i++) {
+                cChainGroup* group = mpChainGroups[i];
+                const rCnsTinyChain::Unk98& info = res->unk98[i];
+                group->FUN_006aa344(info.mNodeNum);
+                group->mAttr = info.mAttr;
+                group->mColAttribute = info.mColAttribute;
+                group->mColGroup = info.mColGroup;
+                group->mColType = info.mColType;
+                group->mGravity = info.mGravity;
+                group->mDamping = info.mDamping;
+                group->mTransForceCoef = info.mTransForceCoef;
+                group->mSpringCoef = info.mSpringCoef;
+                group->mWindCoef = info.mWindCoef;
+                group->mLimitForce = info.mLimitForce;
+                group->mFrictionCoef = info.mFrictionCoef;
+                group->mReflectCoef = info.mReflectCoef;
+                for (u32 j = 0; j < info.mNodeNum; j++) {
+                    cChainNode* node = group->mpChainNodes[j];
+                    const rCnsTinyChain::Unk9C& data = res->unk9C[no++];
+                    node->mJointNo = data.mJointNo;
+                    node->mAttr = data.mAttr;
+                    node->mAttach = data.mAttach;
+                    node->mRotMode = data.mRotMode;
+                    node->mAngleMode = data.mAngleMode;
+                    node->mRefJntNo = data.mRefJntNo;
+                    node->mShapeObject = data.mShapeObject;
+                    node->mShapeScroll = data.mShapeScroll;
+                    node->mR = data.mR;
+                    node->mAngleAxis = data.mAngleAxis;
+                    node->mAngleLimit = data.mAngleLimit;
+                    node->mMass = data.mMass;
+                    node->mElasticCoef = data.mElasticCoef;
+                }
+            }
+        }
+    }
+}
+
 u32 uCnsTinyChain::vf48() {
     return unk1EC;
 }

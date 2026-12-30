@@ -872,6 +872,7 @@ address,name,unit
 0021596c,_ZN13uCnsTinyChain12FUN_0021596cEv,src/engine/uCnsTinyChain
 002159dc,_ZN13uCnsTinyChain12FUN_002159dcEP11Unk00623d0c,src/engine/uCnsTinyChain
 00215a1c,_ZN13uCnsTinyChain4vf4CEj,src/engine/uCnsTinyChain
+00215a68,_ZN13uCnsTinyChain12FUN_00215a68EP13rCnsTinyChain,src/engine/uCnsTinyChain
 00215e04,_ZN13uCnsTinyChain4vf48Ev,src/engine/uCnsTinyChain
 00215ed8,_ZN13uCnsTinyChain4vf2CEP5cDraw,src/engine/uCnsTinyChain
 00215edc,_ZN13uCnsTinyChain4vf20Ev,src/engine/uCnsTinyChain
