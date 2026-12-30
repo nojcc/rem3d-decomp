@@ -11,7 +11,8 @@ class cDraw;
 
 namespace nDraw {
 class Resource;
-}
+class Scene;
+} // namespace nDraw
 
 // The renderer's system. The members' names are the engine's where it declares them as properties;
 // the others are ours.
@@ -156,7 +157,7 @@ class sLtRender : public cSystem {
     char unk6c00[0x28];
     u32 unk6c28; // probably the width of the screen
     u32 unk6c2c; // probably its height
-    void* unk6c30;
+    nDraw::Scene* unk6c30;
     char unk6c34[0x68];
     bool mDithering;
     char unk6c9d[0x3];
