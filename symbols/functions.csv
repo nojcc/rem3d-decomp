@@ -5478,7 +5478,7 @@ vaddr,name,mangled
 006c55d4,rLtSoundSource::vf58,_ZNK14rLtSoundSource4vf58Ev
 006c55dc,rLtSoundSource::vf5C,_ZNK14rLtSoundSource4vf5CEPvj
 006c55e4,rLtSoundSource::FUN_006c55e4,_ZNK14rLtSoundSource12FUN_006c55e4Ev
-006c5600,rLtSoundSource::vf60,_ZNK14rLtSoundSource4vf60Ev
+006c5600,rLtSoundSource::vf60,_ZNK14rLtSoundSource4vf60EPNS_10AdpcmStateE
 006c5604,rLtSoundSource::vf68,_ZNK14rLtSoundSource4vf68Ev
 006c560c,rLtSoundSource::MyDTI::newInstance,_ZNK14rLtSoundSource5MyDTI11newInstanceEv
 006c564c,rLtSoundSource::getDTI,_ZNK14rLtSoundSource6getDTIEv

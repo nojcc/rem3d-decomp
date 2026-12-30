@@ -108,7 +108,7 @@ bool rLtSoundSource::vf5C(void* dst, u32 size) const {
     return false;
 }
 
-void rLtSoundSource::vf60() const {
+void rLtSoundSource::vf60(AdpcmState* state) const {
 }
 
 bool rLtSoundSource::vf64(Request* request) {

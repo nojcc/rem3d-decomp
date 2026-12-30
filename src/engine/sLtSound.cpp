@@ -6,6 +6,35 @@
 sLtSound::CategoryFilter::~CategoryFilter() {
 }
 
+// 00691ec0. Not matched: the original releases mpCurveSet and mpDirectionalSet through offsets from the register that
+// still holds the address of this part of the object, where each one's address is computed first here. It also has
+// the sleep's constant, the second loop's counter and the zero it stores in other registers.
+#ifdef NON_MATCHING
+sLtSound::~sLtSound() {
+    mUpdateThread.FUN_0066ebb0();
+    mThread.FUN_0066ebb0();
+    FUN_00684928();
+    FUN_00687b90();
+    for (u32 i = 0; i < STREAM_VOICE_COUNT; ++i) {
+        mStreamVoice[i].shutDown();
+    }
+    for (u32 i = 0; i < SE_VOICE_COUNT; ++i) {
+        mSeVoice[i].shutDown();
+    }
+    DTI.FUN_008048e0()->memFree(unk990C);
+    DAT_008ee120[21]->memFree(unk97E0);
+    releaseResource(mpCurveSet);
+    releaseResource(mpDirectionalSet);
+    for (u32 i = 0; i < REVERB_COUNT; ++i) {
+        mReverb[i].shutDown();
+    }
+    FUN_003a4d30();
+    FUN_00326398();
+    FUN_00326a74();
+    mpInstance = 0;
+}
+#endif
+
 void sLtSound::CategoryFilter::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mEnable", &mEnable));
     list->FUN_002234b8(MtProperty(this, "mType", &mType));
@@ -356,7 +385,7 @@ cResource* sLtSound::FUN_006891f0() {
 }
 
 cResource* sLtSound::FUN_0068c80c() {
-    return mpCategoryFilter;
+    return mFilterControl.mpCategoryFilter;
 }
 
 // These two are written out: through setResource the member's address is formed once, and here it is not.
@@ -387,11 +416,11 @@ void sLtSound::FUN_0068923c(cResource* value) {
 }
 
 void sLtSound::FUN_0068cb10(cResource* value) {
-    setResource(mpCategoryFilter, value);
+    setResource(mFilterControl.mpCategoryFilter, value);
 }
 
 void sLtSound::FUN_006891fc(cResource* value) {
-    setResource(mpCategoryFilter, value);
+    setResource(mFilterControl.mpCategoryFilter, value);
 }
 
 f32 sLtSound::FUN_0068ccec() {

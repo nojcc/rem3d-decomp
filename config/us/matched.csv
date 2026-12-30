@@ -4274,7 +4274,7 @@ address,name,unit
 006c55d4,_ZNK14rLtSoundSource4vf58Ev,src/engine/rLtSoundSource
 006c55dc,_ZNK14rLtSoundSource4vf5CEPvj,src/engine/rLtSoundSource
 006c55e4,_ZNK14rLtSoundSource12FUN_006c55e4Ev,src/engine/rLtSoundSource
-006c5600,_ZNK14rLtSoundSource4vf60Ev,src/engine/rLtSoundSource
+006c5600,_ZNK14rLtSoundSource4vf60EPNS_10AdpcmStateE,src/engine/rLtSoundSource
 006c5604,_ZNK14rLtSoundSource4vf68Ev,src/engine/rLtSoundSource
 006c560c,_ZNK14rLtSoundSource5MyDTI11newInstanceEv,src/engine/rLtSoundSource
 006c564c,_ZNK14rLtSoundSource6getDTIEv,src/engine/rLtSoundSource

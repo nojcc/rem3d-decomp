@@ -4,9 +4,13 @@
 #include "engine/cSystem.h"
 #include "engine/uSoundSequence.h"
 #include "engine/MtMatrix.h"
+#include "engine/MtAllocator.h"
 #include "engine/MtPropertyList.h"
 #include "engine/MtSingleton.h"
+#include "engine/MtThread.h"
 #include "engine/Unk006911c4.h"
+#include "engine/rLtSoundSource.h"
+#include "sdk/svc.h"
 
 #include <math.h>
 #include <string.h>
@@ -14,6 +18,11 @@
 #include "engine/cResource.h"
 
 class uModel;
+
+// Probably functions of the sound library.
+void FUN_00326398();
+void FUN_00326a74();
+void FUN_003a4d30();
 
 // Where a property's label lacks the m, the member's name adds it; the names that no property gives are ours.
 class sLtSound : public cSystem {
@@ -64,6 +73,15 @@ class sLtSound : public cSystem {
         u32 getReverbDelay() const;
         u32 getInitialDelay() const;
         s8 isEnable() const;
+
+        // Takes the effect off its bus and frees what it holds. The name is ours.
+        void shutDown() {
+            mEffect.detach();
+            DTI.FUN_008048e0()->memFree(mEffect.unk30);
+            DTI.FUN_008048e0()->memFree(mEffect.unk38);
+            DTI.FUN_008048e0()->memFree(mEffect.unk3C);
+            DTI.FUN_008048e0()->memFree(mEffect.unk54);
+        }
 
         // Hands changed parameters to the effect.
         void applyParam() {
@@ -152,6 +170,10 @@ class sLtSound : public cSystem {
 
     // The reverb settings and the changes asked for. The type and its names are ours.
     struct ReverbControl {
+        ~ReverbControl() {
+            releaseResource(mpReverb);
+        }
+
         void change(u32 value, u32 bus, u32 time) {
             if (mpReverb && bus < REVERB_COUNT) {
                 mChange[bus].set(value, time);
@@ -164,7 +186,11 @@ class sLtSound : public cSystem {
 
     // One playing sound; the two kinds below derive from it. The types and the names are ours.
     struct Voice {
-        virtual ~Voice(); // its other virtual functions are not declared
+        virtual ~Voice();
+        virtual void vf08(); // nothing is known of these
+        virtual void vf0C();
+        virtual void vf10();
+        virtual void vf14();
 
         // Whether it has a sound that has not been told to end. Probably: mState is set once the sound plays, and
         // mRequested is what has been asked of it.
@@ -186,16 +212,87 @@ class sLtSound : public cSystem {
         cResource* mpResource; // probably the sound bank
         s32 mId;
         s32 mOwner; // probably
+        char unk14[0x1d8];
+        rLtSoundSource* mpSource; // the samples it plays
     };
 
     // Probably a sound that is streamed from a file.
     struct StreamVoice : public Voice {
-        char unk14[0x2ec];
+        virtual ~StreamVoice();
+
+        void FUN_0068f774(); // releases the resources it holds
+        // Lets go of everything, for the system's destructor. The names of the two are ours.
+        void shutDown() {
+            mState = 0;
+            FUN_0068f774();
+            vf14();
+            releaseResource(mpSource);
+        }
+
+        char unk1F0[0x110];
     };
 
     // Probably a sound effect held in memory.
     struct SeVoice : public Voice {
-        char unk14[0x364];
+        static const u32 FLAG_HAS_ADPCM_STATE = 2; // the name is ours
+
+        virtual ~SeVoice();
+
+        // Gives back what the source copied into mAdpcmState. The name is ours.
+        void releaseAdpcmState() {
+            if (mFlags & FLAG_HAS_ADPCM_STATE) {
+                mpSource->vf60(&mAdpcmState);
+                mFlags &= ~FLAG_HAS_ADPCM_STATE;
+            }
+        }
+
+        // Stops it, waits until it has stopped and lets go of its source.
+        void shutDown() {
+            vf0C();
+            while (mState) {
+                vf10();
+                FUN_008085f4(milliSeconds(1));
+            }
+            releaseAdpcmState();
+            vf14();
+            releaseResource(mpSource);
+        }
+
+        char unk1F0[0x54];
+        u32 mFlags;
+        char unk248[0xe4];
+        rLtSoundSource::AdpcmState mAdpcmState;
+        char unk348[0x30];
+    };
+
+    // Probably a change of a category filter that is asked for. Named after its constructor.
+    struct Unk0068c2f0 {
+        Unk0068c2f0();
+        ~Unk0068c2f0();
+
+        char unk00[0x78];
+    };
+
+    // The two threads, named after their vtables. The first probably runs the sounds' updates.
+    class Unk0089c37c : public MtThread {
+      public:
+        virtual void vf18(); // not written; the thread's loop
+    };
+
+    class Unk0089c334 : public MtThread {
+      public:
+        virtual void vf18(); // not written; the thread's loop
+    };
+
+    static const u32 CATEGORY_FILTER_COUNT = 4;
+    // The category filter settings and the changes asked for. The type and its names are ours.
+    struct FilterControl {
+        ~FilterControl() {
+            releaseResource(mpCategoryFilter);
+        }
+
+        cResource* mpCategoryFilter;
+        Unk0068c2f0 mChange[CATEGORY_FILTER_COUNT];
     };
 
     static const u32 STREAM_VOICE_COUNT = 32;
@@ -220,6 +317,7 @@ class sLtSound : public cSystem {
     virtual void vf10(MtPropertyList* list);
     virtual void vf18();
     virtual void vf1C();
+    virtual void vf28(); // the original has zero in the slot: nothing is known of its body
 
     // The levels are kept as gains and read and written in decibels. The names of the two helpers are ours.
     static f32 toGain(f32 db) {
@@ -294,6 +392,9 @@ class sLtSound : public cSystem {
     void FUN_0068c1e0(f32 value, bool decibels); // the system's
     // The state of the first sound effect voice in use that plays what is asked for; 0 if none does.
     u8 FUN_00687a9c(const cResource* resource, s32 id, s32 owner);
+    // Probably empty the two rings of requests; not written.
+    void FUN_00684928();
+    void FUN_00687b90();
     // Probably asks for a change of one of the reverbs.
     void FUN_00684884(u32 value, u32 bus, u32 time);
     void FUN_00687c80(); // not written
@@ -357,13 +458,16 @@ class sLtSound : public cSystem {
     Request mRequest[REQUEST_COUNT];
     char unk8BD8[0x700];
     Unk00267658 mRequestLock;
-    char unk92E4[0x24];
+    Unk00267658 unk92E4;
+    Unk00267658 unk92F0;
+    Unk00267658 unk92FC;
     u32 mStreamVoiceNum;
     u32 mSeVoiceNum;
     char unk9310[0x18];
     Request* mpRequestRead;
     Request* mpRequestWrite;
-    char unk9330[0x70];
+    char unk9330[0x10];
+    CategoryFilter mFilter[CATEGORY_FILTER_COUNT]; // the name is ours
     Reverb mReverb[REVERB_COUNT];
     f32 mTotalMasterVol; // the master volumes, as gains
     f32 mSeMasterVol;
@@ -376,17 +480,24 @@ class sLtSound : public cSystem {
     Listener mListener[4];
     u32 mListenerNo;
     s8 mCorrectVolume;
-    char unk97C5[0xb7];
-    Unk00267658 mTaskLock; // the name is ours
-    char unk9888[0x50c];
+    char unk97C5[0x1b];
+    u8* unk97E0; // 0xc800 bytes of the sound library's memory
+    char unk97E4[0x14];
+    Unk0089c37c mUpdateThread; // the names of the two threads and of mTaskLock are ours
+    Unk00267658 unk9870;
+    Unk00267658 mTaskLock;
+    Unk0089c334 mThread;
+    Unk00267658 unk9900;
+    u8* unk990C; // 0x4000 bytes
+    char unk9910[0x484];
     u32 mFlangingTimer;
     char unk9D98[0x84];
     Task mTask[TASK_COUNT]; // the name is ours
     cResource* mpCurveSet;
     cResource* mpDirectionalSet;
     ReverbControl mReverbControl;
-    cResource* mpCategoryFilter;
-    char unkA014[0x1e4];
+    FilterControl mFilterControl;
+    char unkA1F4[0x4];
 };
 
 #endif

@@ -84,10 +84,10 @@ class rLtSoundSource : public cResource {
     virtual void vf54();                          // empty in the vtable
     virtual u32 vf58() const;                     // where the samples start in the file
     virtual bool vf5C(void* dst, u32 size) const; // copies what a decoder starts from
-    virtual void vf60() const;
-    virtual bool vf64(Request* request); // probably fills a buffer that is played from
-    virtual u32 vf68() const;            // probably the size of that buffer
-    virtual bool vf6C();                 // reads the file's header
+    virtual void vf60(AdpcmState* state) const;   // probably gives back what vf5C set up
+    virtual bool vf64(Request* request);          // probably fills a buffer that is played from
+    virtual u32 vf68() const;                     // probably the size of that buffer
+    virtual bool vf6C();                          // reads the file's header
 
     void FUN_00231eac(); // opens the file unless it is open, and counts the users
     // Reads size bytes at *pos, or at the resource's own position, and returns how many it read.
