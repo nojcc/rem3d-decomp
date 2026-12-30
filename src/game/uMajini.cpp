@@ -1,6 +1,7 @@
 #include "game/uMajini.h"
 #include "engine/MtMath.h"
 #include "engine/Unk0066de50.h"
+#include "game/cAttackParam.h"
 #include "game/cCharaStateManager.h"
 #include "game/classId.h"
 #include "game/getDistanceSq.h"
@@ -14,6 +15,14 @@
 #include <string.h>
 
 namespace mercs {
+
+// Values for each rank.
+extern const u32 DAT_00813ba8[];
+extern const u32 DAT_00813bd4[];
+extern const f32 DAT_00813c00[];
+extern const u32 DAT_00813c2c[];
+extern const u32 DAT_00813c58[];
+extern const u32 DAT_00813c84[];
 
 f32 uMajini::DAT_008abb98 = 1.0f;
 f32 uMajini::DAT_008abb9c = 2.0f;
@@ -192,7 +201,7 @@ bool uMajini::FUN_00578c80(u32 no, u32 attr, f32 interp, f32 frame, f32 speed) {
     FUN_004f9e5c();
     u32 bank = (no & 0xff00) >> 8;
     if (bank == 7) {
-        if ((FUN_006fc83c() & 0xf00f00f0) == ID_MAJINI_EVIL_BELIEVER) {
+        if ((FUN_006fc83c() & ID_CHARACTER_MASK) == ID_MAJINI_EVIL_BELIEVER) {
             FUN_004fa7a0(1, no & 0xff, 0);
         } else {
             FUN_004fa7a0(0, no & 0xff, 0);
@@ -406,6 +415,11 @@ void uMajini::FUN_00575bd4() {
 }
 #endif
 
+f32 uMajini::FUN_005763b4() {
+    u32 rank = unk1224;
+    return static_cast<f32>(FUN_004f8518(DAT_00813bd4[rank]) + DAT_00813ba8[rank]);
+}
+
 bool uMajini::FUN_00576408(u32 no, u32 attr, f32 interp, f32 frame, f32 speed) {
     return uCharaBase::vf68(0, FUN_005788e4(no), attr, interp, frame, speed);
 }
@@ -418,6 +432,17 @@ u32 uMajini::FUN_005788e4(u32 no) {
         no = (no & 0xff) | 0x200;
     }
     return no;
+}
+
+void uMajini::FUN_00578a58(f32 height) {
+    if (height - mPos.y >= 250.0f) {
+        rAttackParam::AttackParam* attack = mAttackParam->FUN_005ad4e4(13);
+        if ((getDTI()->mID & ID_CHARACTER_MASK) == ID_MAJINI_ARMED ||
+            (getDTI()->mID & ID_CHARACTER_MASK) == ID_MAJINI_EVIL_BELIEVER) {
+            attack = mAttackParam->FUN_005ad4e4(11);
+        }
+        FUN_005ec724(getSerialID(), attack, this, this, -1, DAT_008edab0);
+    }
 }
 
 #ifdef NON_MATCHING
@@ -489,6 +514,10 @@ void uMajini::FUN_0057e77c(bool move) {
 }
 #endif
 
+f32 uMajini::FUN_0057e8b0() {
+    return DAT_00813c00[unk1224];
+}
+
 bool uMajini::FUN_0057e8cc() {
     bool result = false;
     u32 state = mStateManager->unk40;
@@ -538,6 +567,16 @@ f32 uMajini::FUN_0057e9c8() {
             break;
     }
     return speed;
+}
+
+u32 uMajini::FUN_0057ebb0() {
+    return DAT_00813c84[unk1224];
+}
+
+u32 uMajini::FUN_0057ebc8() {
+    u32 rank = unk1224;
+    const u32* values = (FUN_006fc83c() & ID_CHARACTER_MASK) == ID_MAJINI_EVIL_BELIEVER ? DAT_00813c58 : DAT_00813c2c;
+    return values[rank];
 }
 
 } // namespace mercs

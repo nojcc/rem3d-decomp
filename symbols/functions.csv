@@ -3477,6 +3477,7 @@ vaddr,name,mangled
 00572fec,mercs::sPlayer::FUN_00572fec,_ZN5mercs7sPlayer12FUN_00572fecEP8MtObject
 005740cc,mercs::uMajini::FUN_005740cc,_ZN5mercs7uMajini12FUN_005740ccEv
 00575bd4,mercs::uMajini::FUN_00575bd4,_ZN5mercs7uMajini12FUN_00575bd4Ev
+005763b4,mercs::uMajini::FUN_005763b4,_ZN5mercs7uMajini12FUN_005763b4Ev
 005763f0,mercs::uMajini::vfF4,_ZN5mercs7uMajini4vfF4Ev
 00576408,mercs::uMajini::FUN_00576408,_ZN5mercs7uMajini12FUN_00576408Ejjfff
 00577af4,mercs::uMajini::vf128,_ZN5mercs7uMajini5vf128Ev
@@ -3485,6 +3486,7 @@ vaddr,name,mangled
 00577dbc,mercs::uMajini::FUN_00577dbc,_ZN5mercs7uMajini12FUN_00577dbcEjj
 005788e4,mercs::uMajini::FUN_005788e4,_ZN5mercs7uMajini12FUN_005788e4Ej
 00578934,mercs::uMajini::vf74,_ZN5mercs7uMajini4vf74EP9cResourcej
+00578a58,mercs::uMajini::FUN_00578a58,_ZN5mercs7uMajini12FUN_00578a58Ef
 00578c80,mercs::uMajini::FUN_00578c80,_ZN5mercs7uMajini12FUN_00578c80Ejjfff
 00578f30,mercs::uMajini::FUN_00578f30,_ZN5mercs7uMajini12FUN_00578f30Ev
 0057d4b8,mercs::uMajini::FUN_0057d4b8,_ZN5mercs7uMajini12FUN_0057d4b8Ej
@@ -3494,8 +3496,11 @@ vaddr,name,mangled
 0057e630,mercs::uMajini::FUN_0057e630,_ZN5mercs7uMajini12FUN_0057e630Ej
 0057e6f8,mercs::uMajini::vfC4,_ZN5mercs7uMajini4vfC4Ei
 0057e77c,mercs::uMajini::FUN_0057e77c,_ZN5mercs7uMajini12FUN_0057e77cEb
+0057e8b0,mercs::uMajini::FUN_0057e8b0,_ZN5mercs7uMajini12FUN_0057e8b0Ev
 0057e8cc,mercs::uMajini::FUN_0057e8cc,_ZN5mercs7uMajini12FUN_0057e8ccEv
 0057e9c8,mercs::uMajini::FUN_0057e9c8,_ZN5mercs7uMajini12FUN_0057e9c8Ev
+0057ebb0,mercs::uMajini::FUN_0057ebb0,_ZN5mercs7uMajini12FUN_0057ebb0Ev
+0057ebc8,mercs::uMajini::FUN_0057ebc8,_ZN5mercs7uMajini12FUN_0057ebc8Ev
 005803dc,mercs::uMajini::vf88,_ZN5mercs7uMajini4vf88Ev
 00580b4c,mercs::uMajini::vfDC,_ZN5mercs7uMajini4vfDCEjj
 00581434,mercs::uMajini::uMajini,_ZN5mercs7uMajiniC1Ev
@@ -4033,6 +4038,7 @@ vaddr,name,mangled
 005eb924,mercs::cEventCollision::~cEventCollision,_ZN5mercs15cEventCollisionD1Ev
 005eba00,mercs::cEventCollision::operator new,_ZN5mercs15cEventCollisionnwEjj
 005ec39c,mercs::cFightCollision::FUN_005ec39c,_ZN5mercs15cFightCollision12FUN_005ec39cEPNS_16rCollisionAdjustEPNS_10uCharaBaseEjj
+005ec724,mercs::FUN_005ec724,_ZN5mercs12FUN_005ec724EjPKNS_12rAttackParam11AttackParamEPNS_10uCharaBaseES5_iRK9MtVector3
 005ed648,mercs::cFightCollision::FUN_005ed648,_ZN5mercs15cFightCollision12FUN_005ed648Ev
 005ed758,mercs::cFightCollision::FUN_005ed758,_ZN5mercs15cFightCollision12FUN_005ed758Ej
 005ed774,mercs::cFightCollision::FUN_005ed774,_ZN5mercs15cFightCollision12FUN_005ed774Ev

@@ -12,6 +12,10 @@ namespace mercs {
 
 class uWeapon;
 
+// Probably makes an attack on a character: whose, what, by and on whom, and where. The names are ours.
+void FUN_005ec724(u32 serial, const rAttackParam::AttackParam* attack, uCharaBase* attacker, uCharaBase* target,
+                  s32 arg, const MtVector3& pos);
+
 // The member names that are words are the game's, from the property list; comments give the labels that are in
 // Japanese.
 class uMajini : public uMerceEnemy {
@@ -52,8 +56,10 @@ class uMajini : public uMerceEnemy {
 
     void FUN_00575bd4(); // probably clears flags of unkCB0 by the state
     void FUN_005740cc(); // probably puts the second weapon away if it is a grenade
+    f32 FUN_005763b4();  // probably a random time that goes with its rank
     bool FUN_00576408(u32 no, u32 attr, f32 interp, f32 frame, f32 speed); // probably plays a motion
-    u32 FUN_005788e4(u32 no); // probably the number of a motion in the bank it uses
+    u32 FUN_005788e4(u32 no);      // probably the number of a motion in the bank it uses
+    void FUN_00578a58(f32 height); // probably hurts it when it has fallen from a height
     bool FUN_00578c80(u32 no, u32 attr, f32 interp, f32 frame, f32 speed); // probably plays a motion with its voice
     bool FUN_00578f30(); // probably whether the target is within walking range of a parasite
     void FUN_00577dbc(u32 state, u32 arg1);
@@ -62,8 +68,11 @@ class uMajini : public uMerceEnemy {
     u32 FUN_0057e424();           // the getter of "PlagaType"
     void FUN_0057e630(u32 type);  // the setter of "PlagaType"
     void FUN_0057e77c(bool move); // probably takes the second weapon out
+    f32 FUN_0057e8b0();           // of its rank
     bool FUN_0057e8cc();          // probably whether it is in one of two states
     f32 FUN_0057e9c8();           // probably the speed of the motion of the state
+    u32 FUN_0057ebb0();           // of its rank
+    u32 FUN_0057ebc8();           // of its rank and of whether it is a believer
 
     // The speeds of the property list's group "追加配置モーション速度", motion speeds for added placements.
     static f32 DAT_008abb98; // "デフォルト速度" (default)
