@@ -82,6 +82,7 @@ class sUnit : public cSystem {
     bool FUN_0060a340(cUnit* unit);                             // takes unit out of its move line
     void FUN_0060a410(u32 line);                                // probably ends every unit of a line
     void FUN_0060a470();                                        // probably ends every unit
+    s32 FUN_00609790(u32 line);                                 // probably counts the units of a move line
 
     static u32 getMoveLineNum() { // the name is ours
         return mpInstance->mMoveLineNum;
