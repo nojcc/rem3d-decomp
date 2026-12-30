@@ -1838,6 +1838,17 @@ vaddr,name,mangled
 0026d858,uImagePlaneFilter::FUN_0026d858,_ZN17uImagePlaneFilter12FUN_0026d858ERK9MtVector4
 0026d8f8,uImagePlaneFilter::uImagePlaneFilter,_ZN17uImagePlaneFilterC2Ev
 0026da00,uImagePlaneFilter::~uImagePlaneFilter,_ZN17uImagePlaneFilterD2Ev
+0026e0a8,uRadialBlurFilter::FUN_0026e0a8,_ZN17uRadialBlurFilter12FUN_0026e0a8Ev
+0026e0b0,uRadialBlurFilter::FUN_0026e0b0,_ZN17uRadialBlurFilter12FUN_0026e0b0EP8rTexture
+0026e0f0,uRadialBlurFilter::vf10,_ZN17uRadialBlurFilter4vf10EP14MtPropertyList
+0026ecf8,uRadialBlurFilter::FUN_0026ecf8,_ZN17uRadialBlurFilter12FUN_0026ecf8EP5cDrawP7uFilterPPN5nDraw7TextureERKNS_5ParamEf
+0026f698,uRadialBlurFilter::FUN_0026f698,_ZN17uRadialBlurFilter12FUN_0026f698EP5cDrawP7uFilterPPN5nDraw7TextureERKNS_5ParamEf
+00270c7c,uRadialBlurFilter::vf2C,_ZN17uRadialBlurFilter4vf2CEP5cDraw
+00270cb8,uRadialBlurFilter::MyDTI::~MyDTI,_ZN17uRadialBlurFilter5MyDTID1Ev
+00270cbc,uRadialBlurFilter::FUN_00270cbc,_ZN17uRadialBlurFilter12FUN_00270cbcEv
+00270cf4,uRadialBlurFilter::FUN_00270cf4,_ZN17uRadialBlurFilter12FUN_00270cf4Ev
+00270d2c,uRadialBlurFilter::uRadialBlurFilter,_ZN17uRadialBlurFilterC1Ev
+00270fc4,uRadialBlurFilter::~uRadialBlurFilter,_ZN17uRadialBlurFilterD0Ev
 00271308,MtDefaultAllocator::MyDTI::~MyDTI,_ZN18MtDefaultAllocator5MyDTID1Ev
 0027130c,MtDefaultAllocator::memFree,_ZN18MtDefaultAllocator7memFreeEPv
 00271354,MtDefaultAllocator::vf30,_ZN18MtDefaultAllocator4vf30EPv
@@ -5282,9 +5293,11 @@ vaddr,name,mangled
 005fdd34,nDraw::Texture::setEncodeMode,_ZN5nDraw7Texture13setEncodeModeEj
 005fdd54,nDraw::Texture::FUN_005fdd54,_ZN5nDraw7Texture12FUN_005fdd54Ejjjj
 005fde28,nDraw::Texture::vf10,_ZN5nDraw7Texture4vf10EP14MtPropertyList
+005fec1c,nDraw::Texture::FUN_005fec1c,_ZN5nDraw7Texture12FUN_005fec1cEj
 005ff4ac,nDraw::Texture::FUN_005ff4ac,_ZN5nDraw7Texture12FUN_005ff4acEjjjjjjjjjPKv
 005ff61c,nDraw::Texture::MyDTI::~MyDTI,_ZN5nDraw7Texture5MyDTID1Ev
 005ff674,nDraw::Texture::FUN_005ff674,_ZN5nDraw7Texture12FUN_005ff674EjjPKv
+00600930,nDraw::Texture::Texture,_ZN5nDraw7TextureC1EPKcS2_jjjjjjjj
 00600a2c,nDraw::Texture::Texture,_ZN5nDraw7TextureC1EjjjjjjjjjPKv
 00600ac4,nDraw::Texture::Texture,_ZN5nDraw7TextureC1EjjjjjjjjjjPKv
 00600f1c,nDraw::Texture::operator new,_ZN5nDraw7TexturenwEjj
@@ -5991,6 +6004,8 @@ vaddr,name,mangled
 00668274,uEffect::~uEffect,_ZN7uEffectD1Ev
 00668650,uFilter::vf10,_ZN7uFilter4vf10EP14MtPropertyList
 00668ba0,uFilter::MyDTI::~MyDTI,_ZN7uFilter5MyDTID1Ev
+00668ba4,uFilter::uFilter,_ZN7uFilterC1Ev
+00668c48,uFilter::~uFilter,_ZN7uFilterD1Ev
 0066b12c,"uShadow::FUN_0066b12c(cDraw*, MtMatrix const&, MtMatrix const&, MtRect const&, unsigned int)",_ZN7uShadow12FUN_0066b12cEP5cDrawRK8MtMatrixS4_RK6MtRectj
 0066b264,uShadow::setMapSize,_ZN7uShadow10setMapSizeEj
 0066b2d0,uShadow::setStandBy,_ZN7uShadow10setStandByEb
@@ -7241,6 +7256,8 @@ vaddr,name,mangled
 006cce7c,rSoundAttributeSe::MyDTI::newInstance,_ZNK17rSoundAttributeSe5MyDTI11newInstanceEv
 006cced8,rSoundAttributeSe::getDTI,_ZNK17rSoundAttributeSe6getDTIEv
 006ccee4,rSoundAttributeSe::vf1C,_ZNK17rSoundAttributeSe4vf1CEv
+006cd064,uRadialBlurFilter::MyDTI::newInstance,_ZNK17uRadialBlurFilter5MyDTI11newInstanceEv
+006cd0a4,uRadialBlurFilter::getDTI,_ZNK17uRadialBlurFilter6getDTIEv
 006cd1e4,MtDefaultAllocator::MyDTI::newInstance,_ZNK18MtDefaultAllocator5MyDTI11newInstanceEv
 006cd290,MtDefaultAllocator::getDTI,_ZNK18MtDefaultAllocator6getDTIEv
 006cd9e8,MtVirtualAllocator::MyDTI::newInstance,_ZNK18MtVirtualAllocator5MyDTI11newInstanceEv
@@ -8684,6 +8701,7 @@ vaddr,name,mangled
 0077b46c,__sti___21_MtGeomLineSegment_cpp,__sti___21_MtGeomLineSegment_cpp
 0077d9fc,__sti___18_rSoundMotionSe_cpp,__sti___18_rSoundMotionSe_cpp
 0077e0f4,__sti___21_uBioSoundMotionSe_cpp,__sti___21_uBioSoundMotionSe_cpp
+0077e6f8,__sti___21_uRadialBlurFilter_cpp,__sti___21_uRadialBlurFilter_cpp
 0077e76c,__sti___18_uSoundMotionSe_cpp,__sti___18_uSoundMotionSe_cpp
 00785970,__sti___23_uMercePunisherThink_cpp,__sti___23_uMercePunisherThink_cpp
 00785a58,__sti___23_uScrollCollisionSbc_cpp,__sti___23_uScrollCollisionSbc_cpp

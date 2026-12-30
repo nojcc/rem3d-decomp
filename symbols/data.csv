@@ -256,6 +256,7 @@ vaddr,name,unit
 0083e2d4,DAT_0083e2d4,
 0083e3d4,.constdata,src/engine/uModelMotion
 0083e4a4,.constdata,src/engine/uMotionCamera
+0083e674,.constdata,src/engine/uRadialBlurFilter
 0083e70c,.constdata,src/engine/uScheduler
 0083e7c4,.constdata,src/engine/uScrollCollisionSbc
 0083e8cc,.constdata,src/engine/uSoundSequence
@@ -456,6 +457,7 @@ vaddr,name,unit
 0085c65c,_ZTV17cGUIInstAnimation,
 0085c6bc,_ZTV17cGUIObjTextureSet,
 0085c718,_ZTV17rSoundAttributeSe,
+0085c7fc,_ZTV17uRadialBlurFilter,
 0085c8dc,_ZTV18MtDefaultAllocator,
 0085ca00,_ZTV18MtVirtualAllocator,
 0085cb08,_ZTV18cAITaskJobPrimList,
@@ -732,6 +734,7 @@ vaddr,name,unit
 008627d0,_ZTVN17rSoundAttributeSe21cSoundAttributeSeData5MyDTIE,
 008627e4,_ZTVN17rSoundAttributeSe21cSoundAttributeSeDataE,
 00862808,_ZTVN17rSoundAttributeSe5MyDTIE,
+00862844,_ZTVN17uRadialBlurFilter5MyDTIE,
 00862880,_ZTVN18MtDefaultAllocator5MyDTIE,
 008628bc,_ZTVN18MtVirtualAllocator5MyDTIE,
 00862954,_ZTVN18cAITaskJobPrimList5MyDTIE,
@@ -1505,6 +1508,7 @@ vaddr,name,unit
 008ba588,DAT_008ba588,
 008be58c,DAT_008be58c,
 008be5b0,DAT_008be5b0,
+008be5b8,DAT_008be5b8,
 008be5e0,DAT_008be5e0,
 008be710,DAT_008be710,
 008be718,_ZN5mercs11Unk00611ad010sConvertedE,
@@ -2097,6 +2101,7 @@ vaddr,name,unit
 009108bc,_ZN6uModel6Motion3DTIE,
 00910904,_ZN13uMotionCamera3DTIE,
 0091094c,_ZN12uOrthoCamera3DTIE,
+00910994,_ZN17uRadialBlurFilter3DTIE,
 009109b8,_ZN10uScheduler3DTIE,
 009109dc,_ZN14uSchedulerEdit3DTIE,
 00910a00,_ZN19uScrollCollisionSbc3DTIE,
