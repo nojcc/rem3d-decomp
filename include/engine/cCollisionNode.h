@@ -96,11 +96,14 @@ class cCollisionNodeObject : public cCollisionNode {
     virtual ~cCollisionNodeObject();
 
     void setUnk60(u32 value); // sets the filter; the name is ours
+    // Hands the node an object, deleting the one it has if it owns that one.
+    void FUN_0013a618(MtObject* object);
 
     // Probably adds a shape.
     void FUN_00139ffc(MtGeometry* geometry, s32 a, s32 b, u32 c, u32 d, u32 e);
 
-    char unk4D[0x13];
+    char unk4D[0xf];
+    u32 unk5C; // probably the group
     u32 unk60; // the filter
     char unk64[0x18];
     MtObject* unk7C; // what the node is for
