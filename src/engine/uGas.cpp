@@ -1,10 +1,15 @@
 #include "engine/uGas.h"
+#include "engine/MtMath.h"
 #include "engine/MtPropertyList.h"
+#include "engine/cDraw.h"
 #include "engine/nDrawRasterizerState.h"
 #include "engine/nDrawTexture.h"
 #include "engine/sCamera.h"
+#include "engine/sLtRender.h"
 #include "engine/sScene.h"
 #include "engine/uCamera.h"
+
+#include <math.h>
 
 uGas::MyDTI uGas::DTI("uGas", dtiOf<cUnit>(), sizeof(uGas));
 
@@ -372,3 +377,103 @@ void uGas::setDeltaZ(f32 delta) {
     unk1A8 = true;
     mDeltaZ = delta;
 }
+
+// The original reads the flag without a condition, ahead of the test of the pointer, and copies the rectangle one
+// word at a time.
+#ifdef NON_MATCHING
+void uGas::vf2C(cDraw* context) {
+    const cDraw::Unk1FC* info = context->mState.unkDC;
+    if (info && info->unk10_17) {
+        nDraw::Texture* depth = info->unkA0;
+        MtSize size(depth->getWidth(), depth->getHeight());
+        MtRect rect = context->mState.unk0C;
+        context->FUN_0048d374(8);
+        context->mState.unkB0_5 = 0;
+        context->setTexture(cDraw::STATE_15A, depth);
+        context->FUN_0048df98(0xa583b289, 4);
+        context->setUnk84(&unk14C[unk1A4]);
+        context->setBlendState(cDraw::STATE_089, DAT_008b6490);
+        context->setDepthState(cDraw::STATE_0B9, 0);
+        context->FUN_0048d1ac(0);
+        sLtRender::getInstance()->FUN_0071fcec(context, rect, rect, size);
+        context->FUN_0048afdc(0);
+    }
+}
+#endif
+
+// Differs in registers only: the original keeps -1, 0 and 1 in s20 to s22 and the two counters the other way round.
+#ifdef NON_MATCHING
+void uGas::FUN_00478464(uCamera* camera) {
+    nDraw::releaseDrawResource(unk5C);
+    f32 density = mDensity;
+    s32 n = 128;
+    f32 t = -1.0f;
+    f32 step = 2.0f / n;
+    // By distance, then the steps between the entries.
+    f32 table[256] = { 0.0f };
+    switch (mDistanceType) {
+        case 0: {
+            f32 k = 1.0f / (mEnd - mStart);
+            for (s32 i = 0; i <= n; i++) {
+                table[i] = MtSaturate((unkB0.v[3].z * (1.0f / (t + unkB0.v[2].z)) - mStart) * k) * density;
+                t += step;
+            }
+            break;
+        }
+        case 1: {
+            f32 k = 1.0f / powf(mExponentDensity, 4.0f);
+            for (s32 i = 0; i <= n; i++) {
+                f32 depth = 1.0f / (t + unkB0.v[2].z) * unkB0.v[3].z;
+                f32 v = 1.0f - expf(-depth * k);
+                t += step;
+                table[i] = MtSaturate(v) * density;
+            }
+            break;
+        }
+        case 2: {
+            f32 k = 1.0f / powf(mExponentDensity, 4.0f);
+            for (s32 i = 0; i <= n; i++) {
+                f32 x = 1.0f / (t + unkB0.v[2].z) * unkB0.v[3].z * k;
+                f32 v = 1.0f - expf(-x * x);
+                t += step;
+                table[i] = MtSaturate(v) * density;
+            }
+            break;
+        }
+        case 4: {
+            f32 k = 1.0f / powf(mExponentDensity, 4.0f);
+            for (s32 i = 0; i <= n; i++) {
+                f32 depth = 1.0f / (t + unkB0.v[2].z) * unkB0.v[3].z;
+                f32 v = expf(-1.0f / (depth * k));
+                t += step;
+                table[i] = MtSaturate(v) * density;
+            }
+            break;
+        }
+        case 5: {
+            f32 k = 1.0f / powf(mExponentDensity, 4.0f);
+            for (s32 i = 0; i <= n; i++) {
+                f32 x = 1.0f / (1.0f / (t + unkB0.v[2].z) * unkB0.v[3].z * k);
+                f32 v = expf(-x * x);
+                t += step;
+                table[i] = MtSaturate(v) * density;
+            }
+            break;
+        }
+        case 3: {
+            f32 k = 1.0f / (mEnd - mStart);
+            for (s32 i = 0; i <= n; i++) {
+                f32 depth = 1.0f / (t + unkB0.v[2].z) * unkB0.v[3].z;
+                table[i] = mCurve.FUN_002226fc(MtSaturate((depth - mStart) * k)) * density;
+                t += step;
+            }
+            break;
+        }
+    }
+    for (s32 i = n - 1; i >= 0; i--) {
+        table[n + i] = table[i + 1] - table[i];
+    }
+    unk5C = new (16) nDraw::Texture(256, 1, 1, 13, 0, 0, 1, 0, 0, table);
+    unk58 = false;
+}
+#endif

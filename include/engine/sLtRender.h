@@ -2,9 +2,12 @@
 #define ENGINE_S_LT_RENDER_H
 
 #include "engine/MtPerformanceCounter.h"
+#include "engine/MtRect.h"
 #include "engine/MtSingleton.h"
 #include "engine/cDrawCommand.h"
 #include "engine/cSystem.h"
+
+class cDraw;
 
 namespace nDraw {
 class Resource;
@@ -62,6 +65,8 @@ class sLtRender : public cSystem {
     void FUN_0069ee94(MtObject* object); // probably forgets an object that it kept
     bool FUN_0069ea34(u32 display);
     static void FUN_0069ec6c();
+    // Probably draws one area into another.
+    void FUN_0071fcec(cDraw* context, const MtRect& dest, const MtRect& source, const MtSize& size) const;
     void FUN_0069efa0(bool enable); // the setter of the property mParallelRenderingEdit
     void FUN_0069fa90(bool enable); // the setter of the property mTripleBufferRenderWaitEdit
     void FUN_0069faac(u32 value);
