@@ -14,8 +14,8 @@ class cAINavPathTrace : public cAIPathTrace {
     virtual void vf1C();
     virtual MtObject* vf24(u32 no);
     virtual void vf30();
-    virtual void vf40(MtObject* node, u32 arg);
-    virtual bool vf44(MtObject* node, u32 arg);
+    virtual void vf40(MtObject* node, f32* cost);
+    virtual bool vf44(MtObject* node, MtObject* from);
     virtual bool vf4C(const MtObject* from, const MtObject* to, bool* foundFrom, bool* foundTo, const MtObject* range);
     virtual void vf50(u16* marks, const Unk0066ee18* items, u32 num);
 
@@ -27,8 +27,8 @@ class cAINavPathTrace : public cAIPathTrace {
 
     f32 mHeight;
     // The same for any other node. The signatures are stand-ins.
-    Call<void (MtObject::*)(cAIGraph::Node*, u32)> unk1DC;
-    Call<bool (MtObject::*)(cAIGraph::Node*, u32)> unk1E8;
+    Call<void (MtObject::*)(MtObject*, f32*)> unk1DC;
+    Call<bool (MtObject::*)(MtObject*, MtObject*)> unk1E8;
     bool unk1F4;
     bool mPreStraightExamination;
     bool mEnableWidthRev;

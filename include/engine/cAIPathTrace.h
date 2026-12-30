@@ -45,8 +45,8 @@ class cAIPathTrace : public cAIAStar {
     virtual void vf34();
     virtual void vf38();
     virtual void vf3C();
-    virtual void vf40(MtObject* node, u32 arg);
-    virtual bool vf44(MtObject* node, u32 arg);
+    virtual void vf40(MtObject* node, f32* cost);
+    virtual bool vf44(MtObject* node, MtObject* from);
     virtual void vf48();
     virtual bool vf4C(const MtObject* from, const MtObject* to, bool* foundFrom, bool* foundTo, const MtObject* range);
     virtual void vf50(u16* marks, const Unk0066ee18* items, u32 num);
@@ -65,8 +65,8 @@ class cAIPathTrace : public cAIAStar {
     u32 unk158;
     u32 unk15C;
     // What is told of and asked about a node of a path finding service. The signatures are stand-ins.
-    Call<void (MtObject::*)(cAISvPathFinding::Node*, u32)> unk160;
-    Call<bool (MtObject::*)(cAISvPathFinding::Node*, u32)> unk16C;
+    Call<void (MtObject::*)(cAISvPathFinding::Node*, f32*)> unk160;
+    Call<bool (MtObject::*)(cAISvPathFinding::Node*, cAISvPathFinding::Node*)> unk16C;
     bool unk178;
     bool unk179;
     f32 unk17C;

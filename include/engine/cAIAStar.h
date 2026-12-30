@@ -72,8 +72,10 @@ class cAIAStar : public cAIGraph {
     f32 mSecurityCost;
     Unk0066ee18* unk80;
     u32 unk84; // probably how many
-    Call<void (MtObject::*)(MtObject*, u32)> unk88;
-    Call<bool (MtObject::*)(MtObject*, u32)> unk94;
+    // Told of a node's data and of the estimate made for it, and asked whether the data of one node may follow that
+    // of another.
+    Call<void (MtObject::*)(MtObject*, f32*)> unk88;
+    Call<bool (MtObject::*)(MtObject*, MtObject*)> unk94;
     Call<void (MtObject::*)()> unkA0;
     char unkAC[0xc];
     void (MtObject::*unkB8)();

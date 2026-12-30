@@ -12,9 +12,9 @@
 cAIPathTrace::cAIPathTrace() : unk108(false), unk198(false) {
     unkA0.mFunction = static_cast<void (MtObject::*)()>(&cAIPathTrace::vf48);
     unkA0.mpObject = this;
-    unk88.mFunction = static_cast<void (MtObject::*)(MtObject*, u32)>(&cAIPathTrace::vf40);
+    unk88.mFunction = static_cast<void (MtObject::*)(MtObject*, f32*)>(&cAIPathTrace::vf40);
     unk88.mpObject = this;
-    unk94.mFunction = static_cast<bool (MtObject::*)(MtObject*, u32)>(&cAIPathTrace::vf44);
+    unk94.mFunction = static_cast<bool (MtObject::*)(MtObject*, MtObject*)>(&cAIPathTrace::vf44);
     unk94.mpObject = this;
     unkC8.mFunction = static_cast<bool (MtObject::*)(const MtObject*, const MtObject*, bool*, bool*, const MtObject*)>(
         &cAIPathTrace::vf4C);
@@ -87,6 +87,17 @@ inline cAINavPathTrace::cAINavPathTrace() : mHeight(FLT_MAX) {
 
 MT_NEW_INSTANCE(cAINavPathTrace)
 
+cAINavMultiPathTrace::~cAINavMultiPathTrace() {
+    unk200[0].FUN_00258634();
+    unk200[1].FUN_00258634();
+}
+
+inline cAINavMultiPathTrace::cAINavMultiPathTrace() {
+    unk1FC = 0;
+}
+
+MT_NEW_INSTANCE(cAINavMultiPathTrace)
+
 void cAINavPathTrace::vf18(cAITaskJobPrimList* list) {
     list->FUN_00273e18(new (16)
                            cAITaskJobPrim(this, static_cast<void (MtObject::*)()>(&cAINavPathTrace::FUN_002466bc), 0));
@@ -131,6 +142,49 @@ void cAIFieldPathTrace::vf18(cAITaskJobPrimList* list) {
     list->FUN_00273e18(
         new (16) cAITaskJobPrim(this, static_cast<void (MtObject::*)()>(&cAIFieldPathTrace::FUN_00268074), 1));
 }
+
+void cAINavMultiPathTrace::vf40(MtObject* node, f32* cost) {
+    const Unk002fe26c* place = static_cast<const Unk002fe26c*>(node);
+    if (place->isNode()) {
+        const cAISvPathFinding::Node* found = place->unk08;
+        const Unk002fe26c::Entry* entry = unk1FC->getPart(place->unk04->unk68)->getEntry(found->unk06);
+        if (entry) {
+            FUN_003007b8(found, entry, &unk200[0]);
+            if (unk160.mpObject && unk160.mFunction) {
+                (unk160.mpObject->*unk160.mFunction)(&unk200[0], cost);
+            }
+        }
+    }
+}
+
+#ifdef NON_MATCHING
+// The first kind test loads the two numbers it compares into each other's registers.
+bool cAINavMultiPathTrace::vf44(MtObject* node, MtObject* from) {
+    const Unk002fe26c* place = static_cast<const Unk002fe26c*>(node);
+    const Unk002fe26c* last = static_cast<const Unk002fe26c*>(from);
+    if (place->unk08 && last->unk08) {
+        if (!place->isNode()) {
+            return true;
+        }
+        const Unk002fe26c::Set* set = unk1FC;
+        const cAISvPathFinding::Node* found = place->unk08;
+        const cAISvPathFinding::Node* foundLast = last->unk08;
+        const Unk002fe26c::Part* part = set->getPart(place->unk04->unk68);
+        const Unk002fe26c::Part* partLast = set->getPart(last->unk04->unk68);
+        const Unk002fe26c::Entry* entry = part->getEntry(found->unk06);
+        const Unk002fe26c::Entry* entryLast = partLast->getEntry(foundLast->unk06);
+        if (!entry || !entryLast) {
+            return false;
+        }
+        FUN_003007b8(found, entry, &unk200[0]);
+        FUN_003007b8(foundLast, entryLast, &unk200[1]);
+        if (unk16C.mpObject && unk16C.mFunction) {
+            return (unk16C.mpObject->*unk16C.mFunction)(&unk200[0], &unk200[1]);
+        }
+    }
+    return true;
+}
+#endif
 
 #ifdef NON_MATCHING
 // The same instructions as the original's, but where they read the file's table of constants depends on the property
@@ -194,26 +248,27 @@ void cAINavPathTrace::vf50(u16* marks, const Unk0066ee18* items, u32 num) {
 #ifdef NON_MATCHING
 // The original puts the arguments in r1 and r2 before it resolves the member function, not after, and loads the two
 // numbers that are compared in the other order.
-void cAINavPathTrace::vf40(MtObject* node, u32 arg) {
+void cAINavPathTrace::vf40(MtObject* node, f32* cost) {
     if (node->getDTI()->mID == cAISvPathFinding::Node::DTI.mID) {
         if (unk160.mpObject && unk160.mFunction) {
-            (unk160.mpObject->*unk160.mFunction)(static_cast<cAISvPathFinding::Node*>(node), arg);
+            (unk160.mpObject->*unk160.mFunction)(static_cast<cAISvPathFinding::Node*>(node), cost);
         }
     } else {
         // The function of the other kind of node is tested here, as in the original.
         if (unk1DC.mpObject && unk16C.mFunction) {
-            (unk1DC.mpObject->*unk1DC.mFunction)(static_cast<cAIGraph::Node*>(node), arg);
+            (unk1DC.mpObject->*unk1DC.mFunction)(node, cost);
         }
     }
 }
 
-bool cAINavPathTrace::vf44(MtObject* node, u32 arg) {
+bool cAINavPathTrace::vf44(MtObject* node, MtObject* from) {
     if (node->getDTI()->mID == cAISvPathFinding::Node::DTI.mID) {
         if (unk16C.mpObject && unk16C.mFunction) {
-            return (unk16C.mpObject->*unk16C.mFunction)(static_cast<cAISvPathFinding::Node*>(node), arg);
+            return (unk16C.mpObject->*unk16C.mFunction)(static_cast<cAISvPathFinding::Node*>(node),
+                                                        static_cast<cAISvPathFinding::Node*>(from));
         }
     } else if (unk1E8.mpObject && unk1E8.mFunction) {
-        return (unk1E8.mpObject->*unk1E8.mFunction)(static_cast<cAIGraph::Node*>(node), arg);
+        return (unk1E8.mpObject->*unk1E8.mFunction)(node, from);
     }
     return true;
 }

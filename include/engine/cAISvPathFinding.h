@@ -11,7 +11,14 @@ class cAISvPathFinding : public cAIService {
     class Node : public MtObject {
         MT_CLASS(Node)
 
-        char unk04[0x44];
+        Node();
+        virtual ~Node();
+        void FUN_00258634(); // frees what the node holds
+
+        u8 unk04;
+        u8 unk05;
+        u16 unk06; // probably the node's number
+        char unk08[0x40];
     };
 
     char unk20[0x38];

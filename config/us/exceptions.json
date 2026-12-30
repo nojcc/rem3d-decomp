@@ -112,7 +112,8 @@
     {"file": "include/engine/uSoundSequence.h", "symbol": "uSoundSequence::Track", "kind": "layout", "reason": "A track's read state; only the size and field count agree with cPrimTagList::Mark."},
     {"file": "include/engine/cPrimTagList.h", "symbol": "cPrimTagList::Mark", "kind": "layout", "reason": "A track's read state; only the size and field count agree with cPrimTagList::Mark."},
     {"file": "include/sdk/snd.h", "symbol": "Unk003a4fec", "kind": "layout", "reason": "The levels a voice of the sound library is mixed at, which the library's constructor clears; nothing shows that they are the three axes of four points or a triangle."},
-    {"file": "include/engine/sLtSound.h", "symbol": "sLtSound::SettingTarget", "kind": "layout", "reason": "Which kind of effect a setting is for and which one of them; both numbers head the settings of a reverb and of a category filter, and are no point or size."}
+    {"file": "include/engine/sLtSound.h", "symbol": "sLtSound::SettingTarget", "kind": "layout", "reason": "Which kind of effect a setting is for and which one of them; both numbers head the settings of a reverb and of a category filter, and are no point or size."},
+    {"file": "include/engine/cAINavMultiPathTrace.h", "symbol": "Unk002fe26c", "kind": "layout", "reason": "The data of a node of a path search, which says where the node is in a mesh; only the size and field count agree with the classes named."}
   ],
   "offsets": [
     {"file": "src/engine/rLtSoundRequest.cpp", "symbol": "rLtSoundRequest::vf2C", "kind": "reinterpret-cast", "count": 2, "reason": "The file's bytes are kept as one block: the header starts it, and the offset the header stores to the table of paths is counted in bytes from its start."},
