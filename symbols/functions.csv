@@ -2514,6 +2514,7 @@ vaddr,name,mangled
 004efa2c,mercs::uCharaBase::vf3C,_ZN5mercs10uCharaBase4vf3CEv
 004efb8c,mercs::uEnemyBase::vf28,_ZN5mercs10uEnemyBase4vf28Ev
 004efb90,mercs::uCharaBase::vf28,_ZN5mercs10uCharaBase4vf28Ev
+004efb94,mercs::uCharaBase::MyDTI::~MyDTI,_ZN5mercs10uCharaBase5MyDTID1Ev
 004efcfc,mercs::uCharaBase::vf78,_ZN5mercs10uCharaBase4vf78Ev
 004f0268,mercs::uCharaBase::getName,_ZN5mercs10uCharaBase7getNameEv
 004f026c,mercs::uEnemyBase::vf90,_ZN5mercs10uEnemyBase4vf90Ev
@@ -4442,6 +4443,7 @@ vaddr,name,mangled
 006439d8,uModel::Joint::~Joint,_ZN6uModel5JointD0Ev
 00643a14,uModel::Joint::~Joint,_ZN6uModel5JointD1Ev
 00643a2c,uModel::Joint::operator delete[],_ZN6uModel5JointdaEPv
+00643a8c,uModel::MyDTI::~MyDTI,_ZN6uModel5MyDTID1Ev
 00643a90,uModel::Motion::setMotionNo,_ZN6uModel6Motion11setMotionNoEj
 00643aac,uModel::Motion::FUN_00643aac,_ZN6uModel6Motion12FUN_00643aacEjii
 00643b1c,uModel::Motion::vf10,_ZN6uModel6Motion4vf10EP14MtPropertyList
