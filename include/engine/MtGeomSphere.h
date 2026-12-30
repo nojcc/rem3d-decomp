@@ -8,7 +8,8 @@ class MtGeomSphere : public MtGeomConvex {
 
     MtGeomSphere() : MtGeomConvex(5) {
     }
-    virtual ~MtGeomSphere();
+    virtual ~MtGeomSphere() {
+    }
     virtual void vf10(MtPropertyList* list);
     virtual void vf18(Unk002223f4& source);
     virtual void vf20(MtAABB* box) const;

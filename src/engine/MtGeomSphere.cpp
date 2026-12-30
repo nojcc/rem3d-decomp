@@ -13,9 +13,6 @@ static inline f32 dot(const MtFloat3& a, const MtFloat3& b) {
 
 MT_NEW_INSTANCE(MtGeomSphere)
 
-MtGeomSphere::~MtGeomSphere() {
-}
-
 void MtGeomSphere::vf10(MtPropertyList* list) {
     MtGeomConvex::vf10(list);
     list->FUN_002234b8(MtProperty(this, "Single Param", MtProperty::TYPE_PAGE_BEGIN));
