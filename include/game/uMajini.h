@@ -48,7 +48,7 @@ class uMajini : public uMerceEnemy {
     // The original has zero in the slot of vf124: nothing is known of its body.
     virtual void vf124();
     virtual bool vf128(); // probably whether it must turn around to face its target
-    virtual void vf12C();
+    virtual bool vf12C(); // probably whether it can attack the point unk1260 from where it is
     virtual void vf130();
     virtual void vf134();
     virtual void vf138();
@@ -71,6 +71,7 @@ class uMajini : public uMerceEnemy {
     f32 FUN_0057e8b0();           // of its rank
     bool FUN_0057e8cc();          // probably whether it is in one of two states
     f32 FUN_0057e9c8();           // probably the speed of the motion of the state
+    bool FUN_00580ca0();          // probably whether something is between it and its target
     u32 FUN_0057ebb0();           // of its rank
     u32 FUN_0057ebc8();           // of its rank and of whether it is a believer
 

@@ -4,6 +4,7 @@
 #include "game/cAttackParam.h"
 #include "game/cCharaStateManager.h"
 #include "game/classId.h"
+#include "game/getDistance.h"
 #include "game/getDistanceSq.h"
 #include "game/rCnsWaistControl.h"
 #include "game/sItem.h"
@@ -12,6 +13,7 @@
 #include "game/uCnsWaistControl.h"
 #include "game/uWeapon.h"
 
+#include <math.h>
 #include <string.h>
 
 namespace mercs {
@@ -359,6 +361,46 @@ bool uMajini::vf128() {
         if (MtAbs(FUN_004e6cb4(static_cast<uCoord*>(mpTarget)->mPos) * MT_RAD_TO_DEG) >= mCheckTurn180Angle) {
             if (!FUN_004f1ea0(mPos, static_cast<uCoord*>(mpTarget)->mPos)) {
                 result = true;
+            }
+        }
+    }
+    return result;
+}
+
+bool uMajini::vf12C() {
+    bool result = false;
+    MtVector3 point = unk1260;
+    if (point != DAT_008edb20 && !FUN_004f90c4() && mpTarget) {
+        if (unk1410 & 0x40) {
+            f32 distance = getDistance(unk1260, getPos());
+            // The angle is in degrees and the limits are in radians.
+            f32 angle = static_cast<uCharaBase*>(mpTarget)->FUN_004e6cb4(getPos()) * MT_RAD_TO_DEG;
+            if (unk158C <= distance) {
+                result = true;
+            } else if (MtAbs(angle) >= 150.0f * MT_DEG_TO_RAD) {
+                if (distance >= unk1588 && FUN_004f1ea0(getPos(), static_cast<uCoord*>(mpTarget)->mPos) &&
+                    !FUN_00580ca0()) {
+                    result = true;
+                }
+            } else if (MtAbs(angle) <= 90.0f * MT_DEG_TO_RAD) {
+                if (distance >= unk1588 && FUN_004f1ea0(getPos(), static_cast<uCoord*>(mpTarget)->mPos) &&
+                    !FUN_00580ca0()) {
+                    result = true;
+                }
+            }
+        } else {
+            f32 distance = getDistance(unk1260, getPos());
+            if (mCheckRunRange <= distance) {
+                f32 angle = static_cast<uCharaBase*>(mpTarget)->FUN_004e6cb4(getPos()) * MT_RAD_TO_DEG;
+                if (MtAbs(angle) >= 150.0f * MT_DEG_TO_RAD) {
+                    if (!FUN_00580ca0()) {
+                        result = true;
+                    }
+                } else if (MtAbs(angle) <= 90.0f * MT_DEG_TO_RAD) {
+                    if (!FUN_00580ca0()) {
+                        result = true;
+                    }
+                }
             }
         }
     }

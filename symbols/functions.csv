@@ -3542,7 +3542,9 @@ vaddr,name,mangled
 0057ebb0,mercs::uMajini::FUN_0057ebb0,_ZN5mercs7uMajini12FUN_0057ebb0Ev
 0057ebc8,mercs::uMajini::FUN_0057ebc8,_ZN5mercs7uMajini12FUN_0057ebc8Ev
 005803dc,mercs::uMajini::vf88,_ZN5mercs7uMajini4vf88Ev
+005804b0,mercs::uMajini::vf12C,_ZN5mercs7uMajini5vf12CEv
 00580b4c,mercs::uMajini::vfDC,_ZN5mercs7uMajini4vfDCEjj
+00580ca0,mercs::uMajini::FUN_00580ca0,_ZN5mercs7uMajini12FUN_00580ca0Ev
 00581434,mercs::uMajini::uMajini,_ZN5mercs7uMajiniC1Ev
 005819f4,mercs::uPlayer::vf98,_ZN5mercs7uPlayer4vf98ERKNS_11Unk00498bf0E
 00581b3c,mercs::uPlayer::FUN_00581b3c,_ZN5mercs7uPlayer12FUN_00581b3cEb
