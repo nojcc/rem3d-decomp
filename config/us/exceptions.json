@@ -36,6 +36,7 @@
     {"file": "include/engine/uGUI.h", "symbol": "Unk00475634", "kind": "layout", "reason": "Two GUI steps, called and returned to; uGameModel's two-pointer types are a resource's class and path and the ends of a list of them."},
     {"file": "include/game/uGameModel.h", "symbol": "mercs::Unk004e8b24Entry", "kind": "layout", "reason": "A class and a path, as slot 0x70 of a game model lists them; no other two-pointer type holds these."},
     {"file": "include/game/uGameModel.h", "symbol": "mercs::Unk004e8b24List", "kind": "layout", "reason": "The two ends of the array that slot 0x70 of a game model returns."},
+    {"file": "include/game/uMajini.h", "symbol": "mercs::UnkPathList", "kind": "layout", "reason": "The two ends of an array of paths, which slot 0x118 of an enemy returns; slot 0x70's list holds a path and a class for each entry, not a path alone."},
     {"file": "include/game/Unk00899590.h", "symbol": "mercs::Unk00899450", "kind": "layout", "reason": "A link in an intrusive list, with a vtable of its own; the classes of the same size are not links."},
     {"file": "include/engine/MtAllocators.h", "symbol": "MtDefaultAllocator::Header", "kind": "layout", "reason": "The malloc'd address and the size that precede a block of the default allocator."},
     {"file": "include/engine/MtCapsule.h", "symbol": "MtCapsule", "kind": "layout", "reason": "A registered property type of its own (two ends and a radius), apart from the cylinder's; no function takes both."},

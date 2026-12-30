@@ -4669,10 +4669,12 @@ vaddr,name,mangled
 0057e77c,mercs::uMajini::FUN_0057e77c,_ZN5mercs7uMajini12FUN_0057e77cEb
 0057e8b0,mercs::uMajini::FUN_0057e8b0,_ZN5mercs7uMajini12FUN_0057e8b0Ev
 0057e8cc,mercs::uMajini::FUN_0057e8cc,_ZN5mercs7uMajini12FUN_0057e8ccEv
+0057e8ec,mercs::uMajini::vf13C,_ZN5mercs7uMajini5vf13CEv
 0057e9c8,mercs::uMajini::FUN_0057e9c8,_ZN5mercs7uMajini12FUN_0057e9c8Ev
 0057ebb0,mercs::uMajini::FUN_0057ebb0,_ZN5mercs7uMajini12FUN_0057ebb0Ev
 0057ebc8,mercs::uMajini::FUN_0057ebc8,_ZN5mercs7uMajini12FUN_0057ebc8Ev
 0057f4b0,mercs::uMajini::FUN_0057f4b0,_ZN5mercs7uMajini12FUN_0057f4b0Ei
+0057f700,mercs::uMajini::vf114,_ZN5mercs7uMajini5vf114Ei
 0057f7b8,mercs::uMajini::FUN_0057f7b8,_ZN5mercs7uMajini12FUN_0057f7b8Ev
 005803dc,mercs::uMajini::vf88,_ZN5mercs7uMajini4vf88Ev
 005804b0,mercs::uMajini::vf12C,_ZN5mercs7uMajini5vf12CEv

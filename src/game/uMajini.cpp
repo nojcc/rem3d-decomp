@@ -2,6 +2,9 @@
 #include "engine/MtMath.h"
 #include "engine/MtNullptr.h"
 #include "engine/Unk0066de50.h"
+#include "engine/rMaterial.h"
+#include "engine/rModel.h"
+#include "engine/sResource.h"
 #include "engine/sUnit.h"
 #include "game/FrameTime.h"
 #include "game/Unk004e6120.h"
@@ -292,6 +295,41 @@ void uMajini::vf88() {
             unk138C = nullptr;
         }
     }
+}
+#endif
+
+void uMajini::vf13C() {
+    UnkPathList list = vf118();
+    if (unk139C) {
+        const char* const* paths = list.begin;
+        const char* path = paths[unk139C - 1];
+        if (path) {
+            rMaterial* material = static_cast<rMaterial*>(sResource::mpInstance->vf30(rMaterial::DTI, path, 1));
+            for (u32 i = 0; i < material->vf48(); i++) {
+                FUN_00182e4c(material->vf44(i), i);
+            }
+            material->FUN_00697960();
+        }
+    }
+}
+
+#ifdef NON_MATCHING
+// The original reads the end of the list of what the model loads again on every pass of the loop, and compares the
+// number of materials' paths with an index it works out after reading their two ends.
+const char* uMajini::vf114(s32 no) {
+    if (!no || !FUN_0057f7b8()) {
+        Unk004e8b24List list = vf70();
+        const Unk004e8b24Entry* it = list.begin;
+        while (it != list.end && it->dti != &rModel::DTI) {
+            it++;
+        }
+        if (it != list.end) {
+            return it->path;
+        }
+    } else {
+        return vf118().get(no - 1);
+    }
+    return 0;
 }
 #endif
 

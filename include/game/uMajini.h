@@ -18,6 +18,23 @@ void FUN_005ec724(u32 serial, const rAttackParam::AttackParam* attack, uCharaBas
                   s32 arg, const MtVector3& pos);
 class uLaserSight;
 
+// Paths of resources, between two pointers. The names are ours.
+struct UnkPathList {
+    u32 size() const {
+        return end - begin;
+    }
+    const char* get(s32 no) const {
+        if (no >= 0 && size() > static_cast<u32>(no)) {
+            const char* const* paths = begin;
+            return paths[no];
+        }
+        return 0;
+    }
+
+    const char* const* begin;
+    const char* const* end;
+};
+
 // The member names that are words are the game's, from the property list; comments give the labels that are in
 // Japanese.
 class uMajini : public uMerceEnemy {
@@ -52,8 +69,8 @@ class uMajini : public uMerceEnemy {
     virtual void vfDC(u32 state, u32 arg1);
     virtual bool vfE0(u32 state);
     virtual bool vfF4();
-    virtual void vf114();
-    virtual void vf118();
+    virtual const char* vf114(s32 no); // probably the path of a set of its parts' materials
+    virtual UnkPathList vf118();       // probably the materials it can be given
     virtual void vf11C();
     virtual void vf120();
     // The original has zero in the slot of vf124: nothing is known of its body.

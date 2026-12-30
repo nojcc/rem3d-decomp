@@ -2031,6 +2031,7 @@ vaddr,name,unit
 0090f4b8,_ZN14rLtSoundSource3DTIE,
 0090f4dc,_ZN19rLtSoundSourceADPCM3DTIE,
 0090f500,_ZN21rLtSoundStreamRequest3DTIE,
+0090f524,_ZN9rMaterial3DTIE,
 0090f548,_ZN6rModel3DTIE,
 0090f590,_ZN11rMotionList3DTIE,
 0090f5d8,_ZN10rScheduler3DTIE,
