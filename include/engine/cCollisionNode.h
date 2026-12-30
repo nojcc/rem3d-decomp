@@ -102,7 +102,9 @@ class cCollisionNodeObject : public cCollisionNode {
 
     char unk4D[0x13];
     u32 unk60; // the filter
-    char unk64[0x20];
+    char unk64[0x18];
+    MtObject* unk7C; // what the node is for
+    bool unk80;      // whether unk7C is deleted with the node
 };
 
 } // namespace nCollision
