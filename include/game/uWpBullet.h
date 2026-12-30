@@ -11,7 +11,7 @@ class uWpBullet : public uWeapon {
     MT_CLASS(uWpBullet)
 
     uWpBullet() {
-        DAT_008d5938->FUN_004ecbec(&unkC9C);
+        sCharaBase::getInstance()->FUN_004ecbec(&unkC9C);
     }
     virtual ~uWpBullet();
 };

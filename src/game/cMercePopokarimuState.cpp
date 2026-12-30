@@ -7,6 +7,8 @@
 
 namespace mercs {
 
+extern template class Unk00899720<sCharaBase>;
+
 MtObject* cMercePopokarimuState::MyDTI::newInstance() const {
     return 0;
 }
@@ -635,7 +637,7 @@ void cMercePopokarimuStateAtckDash::vf2C(uCharaBase* chara) {
         }
     }
 
-    uCharaBase* target = DAT_008d5938->FUN_004ecb48(sNetworkManage::getInstance()->FUN_005e2e24());
+    uCharaBase* target = sCharaBase::getInstance()->FUN_004ecb48(sNetworkManage::getInstance()->FUN_005e2e24());
     if (target) {
         f32 forward = 0.0f;
         f32 side = 0.0f;
@@ -727,7 +729,7 @@ void cMercePopokarimuStateAtckDive::vf2C(uCharaBase* chara) {
         enemy->unk1150 = 1;
     }
 
-    uCharaBase* target = DAT_008d5938->FUN_004ecb48(sNetworkManage::getInstance()->FUN_005e2e24());
+    uCharaBase* target = sCharaBase::getInstance()->FUN_004ecb48(sNetworkManage::getInstance()->FUN_005e2e24());
     if (target) {
         f32 forward = 0.0f;
         f32 side = 0.0f;

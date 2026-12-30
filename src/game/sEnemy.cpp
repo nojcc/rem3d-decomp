@@ -14,6 +14,7 @@
 namespace mercs {
 
 // Declared only: the file's static initialiser, which sets them, is not written.
+extern template class Unk00899720<sCharaBase>;
 extern template class Unk00899720<sEnemy>;
 extern template Unk00899464<uEnemyBase>::Iterator Unk00899464<uEnemyBase>::sNone;
 extern template Unk00899464<sEnemy::Unk008919e0>::Iterator Unk00899464<sEnemy::Unk008919e0>::sNone;
@@ -204,7 +205,7 @@ void sEnemy::FUN_00570b50() {
 bool sEnemy::FUN_00570b90(u32 player, u32 enemy, bool flag) {
     bool result = false;
     if (unk9C[player] == -1 || unk9C[player] == enemy) {
-        uCharaBase* chara = DAT_008d5938->FUN_004ecb48(player);
+        uCharaBase* chara = sCharaBase::getInstance()->FUN_004ecb48(player);
         if (chara && isPlayerId(chara->FUN_006fc83c())) {
             bool inStatus2 = static_cast<uPlayer*>(chara)->mActiveStatus == 2;
             if (!(inStatus2 && !flag) && isNoticeable(chara)) {
@@ -285,7 +286,7 @@ void sEnemy::FUN_00570c30() {
 bool sEnemy::FUN_00570ed8(u32 player, u32 enemy) {
     bool result = false;
     if (unkA4[player] == -1 || unkA4[player] == enemy) {
-        uCharaBase* chara = DAT_008d5938->FUN_004ecb48(player);
+        uCharaBase* chara = sCharaBase::getInstance()->FUN_004ecb48(player);
         if (chara && isPlayerId(chara->FUN_006fc83c()) && isNoticeable(chara)) {
             result = true;
         }
@@ -329,7 +330,7 @@ void sEnemy::FUN_0057109c() {
         f32 nearest = 10000.0f;
         uCharaBase* player = 0;
         for (u32 i = 0; i < 2; i++) {
-            uCharaBase* chara = DAT_008d5938->FUN_004ecb48(i);
+            uCharaBase* chara = sCharaBase::getInstance()->FUN_004ecb48(i);
             if (chara) {
                 s32 num = sUnit::mpInstance->FUN_00609790(10);
                 cUnit* unit = sUnit::mpInstance->mMoveLine[10].mpTop;
