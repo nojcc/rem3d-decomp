@@ -3744,6 +3744,8 @@ address,name,unit
 005da39c,_ZN5mercs14rStartPosition9PointDataD0Ev,src/game/rStartPosition
 005de9c8,_ZN5mercs8sMission12FUN_005de9c8EP9cResource,src/game/sMission
 005dea60,_ZN5mercs8sMission12FUN_005dea60Ev,src/game/sMission
+005dea9c,_ZN5mercs8sMission12FUN_005dea9cEv,src/game/sMission
+005df694,_ZN5mercs8sMission12FUN_005df694Ev,src/game/sMission
 005df7b4,_ZN5mercs8sMission12FUN_005df7b4Ei,src/game/sMission
 005df7d8,_ZN5mercs8sMission12FUN_005df7d8Ev,src/game/sMission
 005e3e04,_ZN5mercs16cSessionListener5MyDTID1Ev,src/game/cSessionListener

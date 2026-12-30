@@ -4805,6 +4805,9 @@ vaddr,name,mangled
 005ab784,mercs::sSoundManager::FUN_005ab784,_ZN5mercs13sSoundManager12FUN_005ab784EiP6uCoordRK9MtVector3
 005ab7fc,mercs::sSoundManager::FUN_005ab7fc,_ZN5mercs13sSoundManager12FUN_005ab7fcEi
 005ab960,mercs::sSoundManager::FUN_005ab960,_ZN5mercs13sSoundManager12FUN_005ab960Eff
+005abd30,mercs::sSoundManager::FUN_005abd30,_ZN5mercs13sSoundManager12FUN_005abd30Ei
+005abd94,mercs::sSoundManager::FUN_005abd94,_ZN5mercs13sSoundManager12FUN_005abd94EhP8MtObjecti
+005abe28,mercs::sSoundManager::FUN_005abe28,_ZN5mercs13sSoundManager12FUN_005abe28EP8MtObject
 005ac7f8,mercs::uBioSoundMotionSe::FUN_005ac7f8,_ZN5mercs17uBioSoundMotionSe12FUN_005ac7f8Ej
 005ac85c,mercs::uBioSoundMotionSe::FUN_005ac85c,_ZN5mercs17uBioSoundMotionSe12FUN_005ac85cEjRK9MtVector3
 005ac8f4,mercs::uBioSoundMotionSe::FUN_005ac8f4,_ZN5mercs17uBioSoundMotionSe12FUN_005ac8f4EP17rSoundAttributeSe
@@ -5010,14 +5013,18 @@ vaddr,name,mangled
 005d9b60,mercs::FUN_005d9b60,_ZN5mercs12FUN_005d9b60Eh
 005d9ccc,mercs::FUN_005d9ccc,_ZN5mercs12FUN_005d9cccEi
 005d9cd8,mercs::FUN_005d9cd8,_ZN5mercs12FUN_005d9cd8Ei
+005d9ce4,mercs::rStartPosition::FUN_005d9ce4,_ZN5mercs14rStartPosition12FUN_005d9ce4Ej
 005d9cfc,mercs::rStartPosition::vf10,_ZN5mercs14rStartPosition4vf10EP14MtPropertyList
 005da0dc,mercs::rStartPosition::PointData::vf10,_ZN5mercs14rStartPosition9PointData4vf10EP14MtPropertyList
 005da398,mercs::rStartPosition::PointData::MyDTI::~MyDTI,_ZN5mercs14rStartPosition9PointData5MyDTID1Ev
 005da39c,mercs::rStartPosition::PointData::~PointData,_ZN5mercs14rStartPosition9PointDataD0Ev
 005ddd40,mercs::sMission::vf10,_ZN5mercs8sMission4vf10EP14MtPropertyList
+005dea9c,mercs::sMission::FUN_005dea9c,_ZN5mercs8sMission12FUN_005dea9cEv
+005deadc,mercs::sMission::FUN_005deadc,_ZN5mercs8sMission12FUN_005deadcEj
 005deb9c,mercs::sMission::vf1C,_ZN5mercs8sMission4vf1CEv
 005df1c8,mercs::sMission::vf18,_ZN5mercs8sMission4vf18Ev
 005df3e4,mercs::sMission::FUN_005df3e4,_ZN5mercs8sMission12FUN_005df3e4Ev
+005df694,mercs::sMission::FUN_005df694,_ZN5mercs8sMission12FUN_005df694Ev
 005df8bc,mercs::sMission::sMission,_ZN5mercs8sMissionC1Ev
 005df958,mercs::sMission::~sMission,_ZN5mercs8sMissionD0Ev
 005df984,mercs::sMission::~sMission,_ZN5mercs8sMissionD1Ev
@@ -5061,6 +5068,7 @@ vaddr,name,mangled
 005e49d4,mercs::cPosInterpolate::cPosInterpolate,_ZN5mercs15cPosInterpolateC1Ev
 005e4a78,mercs::cPosInterpolate::~cPosInterpolate,_ZN5mercs15cPosInterpolateD1Ev
 005e4a9c,mercs::FUN_005e4a9c,_ZN5mercs12FUN_005e4a9cEjj
+005e4ae8,mercs::FUN_005e4ae8,_ZN5mercs12FUN_005e4ae8Ej
 005e5334,mercs::Unk005e535c::FUN_005e5334,_ZN5mercs11Unk005e535c12FUN_005e5334Ev
 005e535c,mercs::Unk005e535c::Unk005e535c,_ZN5mercs11Unk005e535cC1Ev
 005e5374,sResource::FUN_005e5374,_ZN9sResource12FUN_005e5374ERK5MtDTIj
@@ -7889,6 +7897,7 @@ vaddr,name,mangled
 00711564,mercs::cSkillEffect::getDTI,_ZNK5mercs12cSkillEffect6getDTIEv
 00711570,mercs::cSkillManager::MyDTI::newInstance,_ZNK5mercs13cSkillManager5MyDTI11newInstanceEv
 0071160c,mercs::cSkillManager::getDTI,_ZNK5mercs13cSkillManager6getDTIEv
+00711744,mercs::sSoundManager::FUN_00711744,_ZNK5mercs13sSoundManager12FUN_00711744Ev
 0071189c,mercs::rAttackParam::AttackParam::MyDTI::newInstance,_ZNK5mercs12rAttackParam11AttackParam5MyDTI11newInstanceEv
 00711944,mercs::rAttackParam::AttackParam::getDTI,_ZNK5mercs12rAttackParam11AttackParam6getDTIEv
 00711a84,mercs::cPcsCamera::cPcsCameraParam::MyDTI::newInstance,_ZNK5mercs10cPcsCamera15cPcsCameraParam5MyDTI11newInstanceEv

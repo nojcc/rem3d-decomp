@@ -1,9 +1,13 @@
 #include "game/sMission.h"
+#include "engine/sLtSound.h"
 #include "game/sEnemy.h"
+#include "game/sGameConfig.h"
 #include "game/sSoundManager.h"
 
 extern s32* DAT_008b5d58[]; // the numbers of the music of each stage, by the mission's group and place
+extern s8* DAT_008b5d70[];  // by group and place, whether the last seconds have a music of their own; or 0
 
+extern template class MtSingleton<mercs::sGameConfig>;
 extern template class MtSingleton<mercs::sMission>;
 extern template class MtSingleton<mercs::sSoundManager>;
 
@@ -31,6 +35,48 @@ void sMission::FUN_005dea60() {
         unk78 = 81;
     }
 }
+
+void sMission::FUN_005dea9c() {
+    if (unk78 != -1 && unk78 != mStageBgmNo) {
+        sSoundManager::getInstance()->FUN_005abe28(this);
+    }
+    sSoundManager::getInstance()->FUN_005ab7fc(7);
+}
+
+#ifdef NON_MATCHING
+// The original reads the number of starts into one register and copies it to the one that keeps it, one instruction
+// more than here.
+u32 sMission::FUN_005deadc(u32 mark) {
+    if (unk5C.mp) {
+        u32 num = unk5C.mp->mPointArray.mLength;
+        if (num) {
+            for (u32 i = 0; i < 5; i++) {
+                u32 no = 0;
+                if (num > 1) {
+                    no = FUN_005e4ae8(num - 1);
+                }
+                rStartPosition::PointData* point = unk5C.mp->FUN_005d9ce4(no);
+                if (!point->unk30) {
+                    if (mark) {
+                        point->unk30 = true;
+                    }
+                    return no;
+                }
+            }
+            for (u32 i = 0; i < num; i++) {
+                rStartPosition::PointData* point = unk5C.mp->FUN_005d9ce4(i);
+                if (!point->unk30) {
+                    if (mark) {
+                        point->unk30 = true;
+                    }
+                    return i;
+                }
+            }
+        }
+    }
+    return 0;
+}
+#endif
 
 #ifdef NON_MATCHING
 // The original frees the first holder's resource after a branch and the second's without one; here it is the other
@@ -87,6 +133,34 @@ void sMission::FUN_005df3e4() {
     setHeldResource(unk5C, 0);
 }
 #endif
+
+void sMission::FUN_005df694() {
+    sSoundManager* sound = sSoundManager::getInstance();
+    if (mStageBgmNo != -1 && unk78 != 81) {
+        if (mLimitSec <= 30.0f) {
+            s32 group = FUN_005d9ccc(mMissionID);
+            s32 change = 1;
+            if (DAT_008b5d70[group]) {
+                change = DAT_008b5d70[group][FUN_005d9cd8(mMissionID)];
+            }
+            if (change) {
+                if (unk78 != 80) {
+                    sound->FUN_005abd30(80);
+                    unk78 = 80;
+                }
+            }
+        } else if (unk78 != mStageBgmNo) {
+            if (unk78 == 80) {
+                sound->FUN_005ab7fc(11);
+                unk78 = mStageBgmNo;
+            } else {
+                sLtSound::mpInstance->FUN_006893a4(sGameConfig::getInstance()->unk28 * 0.05f, false);
+                sound->FUN_005abd94(mStageBgmNo, this, 0);
+                unk78 = mStageBgmNo;
+            }
+        }
+    }
+}
 
 void sMission::FUN_005df7b4(s32 score) {
     if (static_cast<s32>(9999999 - mScore) < score) {

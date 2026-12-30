@@ -1473,6 +1473,7 @@ vaddr,name,unit
 008b5968,.data,src/game/cEventCollision
 008b5970,.data,src/game/rEventCollision
 008b5d58,DAT_008b5d58,
+008b5d70,DAT_008b5d70,
 008b6368,.data,src/game/cKillCount
 008b6440,_ZN9sSaveData10mpInstanceE,
 008b6488,DAT_008b6488,
