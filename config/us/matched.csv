@@ -2754,6 +2754,7 @@ address,name,unit
 00578a58,_ZN5mercs7uMajini12FUN_00578a58Ef,src/game/uMajini
 0057d4b8,_ZN5mercs7uMajini12FUN_0057d4b8Ej,src/game/uMajini
 0057d7fc,_ZN5mercs7uMajini12FUN_0057d7fcEv,src/game/uMajini
+0057de8c,_ZN5mercs7uMajini5vf138Ev,src/game/uMajini
 0057e1e4,_ZN5mercs7uMajini4vfC0Ei,src/game/uMajini
 0057e2f0,_ZN5mercs7uMajini12FUN_0057e2f0Eb,src/game/uMajini
 0057e424,_ZN5mercs7uMajini12FUN_0057e424Ev,src/game/uMajini
@@ -5762,6 +5763,7 @@ address,name,unit
 00720a2c,_ZNK9uEffect2D6getDTIEv,src/engine/uEffect2D
 00720a38,_ZNK9uEffect2D12FUN_00720a38Ev,src/engine/uEffect2D
 00720a40,_ZNK9uEffect2D12FUN_00720a40Ev,src/engine/uEffect2D
+007225f0,__ARM_common_memcpy4_7,src/game/uMajini
 0072ffa0,__sti___8_sGUI_cpp,src/engine/sGUI
 007301a0,__sti___8_uGUI_cpp,src/engine/uGUI
 00733ef4,__sti___9_cArea_cpp,src/engine/cArea

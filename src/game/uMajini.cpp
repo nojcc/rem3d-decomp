@@ -562,6 +562,59 @@ void uMajini::FUN_0057d4b8(u32 id) {
     }
 }
 
+void uMajini::vf138() {
+    switch (unk139C) {
+        case 0:
+            mSwitchParts->FUN_00501ac8("TypeA0", 1);
+            strcpy(unk13A4, "TypeA0");
+            break;
+        case 1:
+            mSwitchParts->FUN_00501ac8("TypeA1", 1);
+            strcpy(unk13A4, "TypeA1");
+            break;
+        case 2:
+            mSwitchParts->FUN_00501ac8("TypeA2", 1);
+            strcpy(unk13A4, "TypeA2");
+            break;
+        case 3:
+            mSwitchParts->FUN_00501ac8("TypeA3", 1);
+            strcpy(unk13A4, "TypeA3");
+            break;
+        case 4:
+            mSwitchParts->FUN_00501ac8("TypeA4", 1);
+            strcpy(unk13A4, "TypeA4");
+            break;
+        case 5:
+            mSwitchParts->FUN_00501ac8("TypeA5", 1);
+            strcpy(unk13A4, "TypeA5");
+            break;
+        case 6:
+            mSwitchParts->FUN_00501ac8("TypeB0", 1);
+            strcpy(unk13A4, "TypeB0");
+            break;
+        case 7:
+            mSwitchParts->FUN_00501ac8("TypeB1", 1);
+            strcpy(unk13A4, "TypeB1");
+            break;
+        case 8:
+            mSwitchParts->FUN_00501ac8("TypeB2", 1);
+            strcpy(unk13A4, "TypeB2");
+            break;
+        case 9:
+            mSwitchParts->FUN_00501ac8("TypeB3", 1);
+            strcpy(unk13A4, "TypeB3");
+            break;
+        case 10:
+            mSwitchParts->FUN_00501ac8("TypeB4", 1);
+            strcpy(unk13A4, "TypeB4");
+            break;
+        case 11:
+            mSwitchParts->FUN_00501ac8("TypeB5", 1);
+            strcpy(unk13A4, "TypeB5");
+            break;
+    }
+}
+
 void uMajini::FUN_0057d7fc() {
     getDTI();
     if (FUN_0057f7b8()) {
