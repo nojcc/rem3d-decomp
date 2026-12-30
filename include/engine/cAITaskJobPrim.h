@@ -9,9 +9,9 @@ class cAITaskJobPrim : public cAIObject {
 
     virtual ~cAITaskJobPrim();
 
-    explicit cAITaskJobPrim(MtObject* owner = 0, void (MtObject::*function)() = 0) {
+    explicit cAITaskJobPrim(MtObject* owner = 0, void (MtObject::*function)() = 0, u32 number = 0) {
         unk04 = 0;
-        unk08 = 0;
+        unk08 = number;
         mpOwner = owner;
         mFunction = function;
         mpNext = 0;

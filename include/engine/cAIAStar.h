@@ -12,7 +12,7 @@ class Unk0066ee18 : public MtObject {
     }
 
     u8 unk04;
-    u32 unk08;
+    cAIGraph::Node* unk08; // the node it is at
     u32 unk0C;
 };
 
@@ -57,6 +57,8 @@ class cAIAStar : public cAIGraph {
     virtual void vf18(cAITaskJobPrimList* list);
 
     void FUN_0066fe40(); // not written; the job
+    // The node at a place of the path found, or its data. 0 if there is none.
+    MtObject* FUN_0066fe08(u32 index, bool data);
 
     cAIAStar();
 
@@ -70,13 +72,16 @@ class cAIAStar : public cAIGraph {
     f32 mSecurityCost;
     Unk0066ee18* unk80;
     u32 unk84; // probably how many
-    Call<void (MtObject::*)()> unk88;
-    Call<void (MtObject::*)(u32)> unk94;
-    Call<bool (MtObject::*)()> unkA0;
+    Call<void (MtObject::*)(MtObject*, u32)> unk88;
+    Call<bool (MtObject::*)(MtObject*, u32)> unk94;
+    Call<void (MtObject::*)()> unkA0;
     char unkAC[0xc];
-    u32 (MtObject::*unkB8)();
-    u32 unkC0;
-    char unkC4[0x20];
+    void (MtObject::*unkB8)();
+    MtObject* unkC0;
+    char unkC4[4];
+    Call<bool (MtObject::*)(const MtObject*, const MtObject*, bool*, bool*, const MtObject*)> unkC8;
+    Call<void (MtObject::*)(u16*, const Unk0066ee18*, u32)> unkD4;
+    char unkE0[4];
     Unk0066fd64::Record* unkE4; // unk60 records
     u16* unkE8;                 // as many
     u16 unkEC;
