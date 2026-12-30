@@ -979,13 +979,13 @@ class sCollision : public cSystem {
     f32 unk60;
     f32 unk64;
     f32 unk68;
-    u32 unk6C;
+    u32 mAdjPosSinkIn2AdjConvexNum;
     cSbcArrayBP mSbcArray;
     SbcObject unk3290;
     cSbcSkinMesh unk46C0;
     cSbcHeightField unk4730;
-    Collider unk4748;
-    bool unk4778;
+    Collider mCollider;
+    bool mFlgRunColliderInSystem;
     // Work shapes, probably one for each thread.
     MtGeomOBB unk4780[6];
     MtGeomSphere unk49C0[6];

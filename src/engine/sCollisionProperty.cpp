@@ -128,7 +128,7 @@ void sCollision::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "StopLenSq", &unk60));
     list->FUN_002234b8(MtProperty(this, "Epsilon(LT)", &unk64));
     list->FUN_002234b8(MtProperty(this, "Epsilon(GE)", &unk68));
-    list->FUN_002234b8(MtProperty(this, "mAdjPosSinkIn2AdjConvexNum", &unk6C));
+    list->FUN_002234b8(MtProperty(this, "mAdjPosSinkIn2AdjConvexNum", &mAdjPosSinkIn2AdjConvexNum));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END));
     list->FUN_002234b8(MtProperty(this, "\x8a\xee\x96{\x8c`\x8f\xf3SCR\x93o\x98^\x8f\xee\x95\xf1",
@@ -149,8 +149,8 @@ void sCollision::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END));
     list->FUN_002234b8(MtProperty(this, "Collider Info", MtProperty::TYPE_PAGE_BEGIN));
-    list->FUN_002234b8(MtProperty(this, "mFlgRunColliderInSystem", &unk4778));
-    list->FUN_002234b8(MtProperty(this, "mCollider", unk4748, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "mFlgRunColliderInSystem", &mFlgRunColliderInSystem));
+    list->FUN_002234b8(MtProperty(this, "mCollider", mCollider, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "ResetNodeSize", static_cast<MtProperty::Func>(&sCollision::FUN_0017c65c),
                                   MtProperty::ATTR_GROUP | MtProperty::ATTR_BUTTON));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END));

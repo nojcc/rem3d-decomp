@@ -339,8 +339,8 @@ void sCollision::vf1C() {
     unk3290.FUN_00180004();
     FUN_001617f8();
     unk46C0.FUN_0014f534();
-    if (unk4778) {
-        unk4748.FUN_0017d54c();
+    if (mFlgRunColliderInSystem) {
+        mCollider.FUN_0017d54c();
     }
     unk1C = false;
     unk1D = true;
@@ -548,8 +548,8 @@ void sCollision::FUN_0015e7f4() {
     }
     mSbcArray.release();
     unk4730.FUN_00153600();
-    unk4748.FUN_0017c568();
-    unk4748.setUnk2F();
+    mCollider.FUN_0017c568();
+    mCollider.setUnk2F();
     mSbcArray.FUN_0014de94();
     unk3290.FUN_0017ffcc();
     unk46C0.FUN_003013dc();
@@ -634,16 +634,16 @@ void sCollision::FUN_001617f8() {
 
 void sCollision::vf18() {
     FUN_0015e7f4();
-    unk4748.FUN_0017c674(0, 0, 0);
+    mCollider.FUN_0017c674(0, 0, 0);
 }
 
 void sCollision::FUN_0017c65c() {
-    unk4748.FUN_0017c674(0, 0, 0);
+    mCollider.FUN_0017c674(0, 0, 0);
 }
 
 void sCollision::vf28() {
-    unk4748.FUN_0017d578();
-    unk4748.FUN_0017d4d4();
+    mCollider.FUN_0017d578();
+    mCollider.FUN_0017d4d4();
 }
 
 void sCollision::FUN_0014f0bc(MtObject* object) {
