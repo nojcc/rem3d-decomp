@@ -20,6 +20,11 @@ template <class T> inline T MtMax(T a, T b) {
     return a > b ? a : b;
 }
 
+// Whether a is less than b. The name is ours.
+template <class T> inline bool MtIsLess(const T& a, const T& b) {
+    return a < b;
+}
+
 // value held between low and high. The name is ours.
 template <class T> inline const T& MtClamp(const T& value, const T& low, const T& high) {
     return value < low ? low : (value > high ? high : value);

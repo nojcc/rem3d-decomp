@@ -2,6 +2,7 @@
 #include "engine/MtMath.h"
 #include "engine/sMain.h"
 #include "engine/sPad.h"
+#include "game/FrameTime.h"
 #include "game/PlayerActionState.h"
 #include "game/Unk004e6120.h"
 #include "game/Unk0089211c.h"
@@ -534,11 +535,35 @@ void uPlayer::FUN_00581b54(const MtVector3& target, f32 time) {
 
 void uPlayer::FUN_00581bfc(f32 angle, f32 time) {
     MtVector3 current = getAngle();
-    unkF28 = current.y;
-    unkF2C = angle;
-    unkF30.unk00 = 0.0f;
-    unkF30.unk04 = time;
-    unkF30.unk08 = FUN_005f2118;
+    unkF28.start(current.y, angle, time, FUN_005f2118);
+}
+
+// The original loads the 1.0 between the two loads that reach the frame rate; here the delta time is loaded first, and
+// it and the rate take each other's registers.
+bool uPlayer::FUN_005830fc() {
+    if (unkF28.isEnd()) {
+        return false;
+    }
+    unkF28.step(toSeconds(getDeltaTime()));
+    MtVector3 angle = getAngle();
+    angle.y = unkF28.getValue();
+    FUN_00639878(angle);
+    return true;
+}
+
+// The same difference as in FUN_005830fc, and the three differences of the move take other registers.
+bool uPlayer::FUN_0058322c() {
+    if (unkEF8.isEnd() && unkF28.isEnd()) {
+        return false;
+    }
+    f32 time = toSeconds(getDeltaTime());
+    unkEF8.step(time);
+    unkF28.step(time);
+    MtVector3 angle = getAngle();
+    angle.y = unkF28.getValue();
+    setPos(unkEF8.getValue());
+    FUN_00639878(angle);
+    return true;
 }
 
 // The original loads 0.0f before 1.0f, forms another motion's address before it stores mMotion[1] and keeps 0.0f in

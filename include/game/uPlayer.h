@@ -4,6 +4,7 @@
 #include "engine/MtBitArray.h"
 #include "engine/cScopedResource.h"
 #include "engine/rCameraList.h"
+#include "game/Unk005f2150.h"
 #include "game/Unk00899590.h"
 #include "game/UnkCallback.h"
 #include "game/cActionCommand.h"
@@ -76,6 +77,7 @@ class uPlayer : public uCharaBase {
     bool FUN_0058a968(); // the same test as FUN_0058a9e4
     void FUN_005884ec();
     s32 FUN_00587fb8(u32 state, u8 no); // probably the number of the voice or motion for a reaction, or -1
+    bool FUN_005830fc();                // probably a frame of the turn; false once it has ended
     void FUN_00587288(uCharaBase* chara, u32 arg1, u32 arg2);
     void FUN_0058428c(bool on); // passes it to the laser sight, if there is one
     void FUN_004febb4();
@@ -154,13 +156,8 @@ class uPlayer : public uCharaBase {
     MtVector3 unkEE0;
     f32 unkEF0;
     u32 unkEF4;
-    MtVector3 unkEF8;
-    MtVector3 unkF08;
-    UnkCallback unkF18;
-    u32 unkF24;
-    f32 unkF28; // probably the angle a turn starts from
-    f32 unkF2C; // probably the angle it goes to
-    UnkCallback unkF30;
+    Unk005f2150<MtVector3> unkEF8; // probably a move to a place
+    Unk005f2150<f32> unkF28;       // probably a turn to an angle
     u32 unkF3C;
     f32 unkF40;
     s32 unkF44;
