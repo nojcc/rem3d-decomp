@@ -43,6 +43,17 @@ class Unk00267658 {
         }
         ++unk08;
     }
+    // Enters it if no other thread is inside, and says whether it did. The name is ours.
+    bool tryEnter() {
+        if (unk04 != getThreadRegister()) {
+            if (!tryTake()) {
+                return false;
+            }
+            unk04 = getThreadRegister();
+        }
+        ++unk08;
+        return true;
+    }
     void leave() {
         if (--unk08 == 0) {
             unk04 = 0;
@@ -91,6 +102,12 @@ class Unk00267658 {
             }
         } while (__strex(value, word));
         return true;
+    }
+
+    // The name is ours.
+    bool tryTake() {
+        Take take;
+        return update(take);
     }
 
     // Negates the value and, if it was below -1, probably wakes a thread that waits for the lock. The name is ours.
