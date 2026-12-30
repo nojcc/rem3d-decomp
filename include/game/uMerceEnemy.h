@@ -20,6 +20,9 @@ struct UnkWallHit {
 
 // Probably the damage of a hit by how close it came from, and by that of no one.
 extern const f32 DAT_00814304[4];
+extern const f32 DAT_00814314[]; // probably the three squared distances that pick one of them
+// Probably the attack numbers vf100 picks from, four rows of eight.
+extern u32 DAT_008d93a0[4][8];
 
 class uMerceEnemy : public uEnemyBase {
     MT_CLASS(uMerceEnemy)
@@ -37,7 +40,7 @@ class uMerceEnemy : public uEnemyBase {
     virtual void vf8C();
     virtual void vf90();
     virtual f32 vf98(const Unk00498bf0& hit);
-    virtual void vfC0();
+    virtual void vfC0(s32 state);
     // The original has zero in the slots of vfCC, vfE4, vfE8, vfEC and vfF0: nothing is known of their bodies.
     virtual void vfC8(u32 arg1, u32 arg2, u32 arg3);
     virtual void vfCC();
@@ -53,7 +56,7 @@ class uMerceEnemy : public uEnemyBase {
     virtual bool vfF4();
     virtual void vfF8();
     virtual void vfFC(u32 no, u32 attr);
-    virtual void vf100();
+    virtual void vf100(u32 type, u32 count);
     virtual void vf104();
     virtual void vf108();
     virtual s8 vf10C();
@@ -126,6 +129,15 @@ class uMerceEnemy : public uEnemyBase {
     MtVector3 getUnk1128() const {
         return unk1128;
     }
+    // Where it is to be added next: taken if it has nowhere yet, or called off. The names are ours.
+    void setAddPosition(const MtVector3& pos) {
+        if (!unk11A8.unk10) {
+            unk11A8.set(pos);
+        }
+    }
+    void cancelAddPosition() {
+        unk11A8.cancel();
+    }
     void setUnk1124(f32 direction) {
         unk1124 = direction;
     }
@@ -158,6 +170,13 @@ class uMerceEnemy : public uEnemyBase {
     // Where the enemy is to be placed in addition, probably. The names are ours.
     struct AddPlacement {
         AddPlacement() : unk10(0) {
+        }
+        void set(const MtVector3& pos) {
+            unk00 = pos;
+            unk10 = 1;
+        }
+        void cancel() {
+            unk10 = 2;
         }
         MtVector3 unk00; // property 移動先 (destination)
         u8 unk10;        // property 状態 (state)

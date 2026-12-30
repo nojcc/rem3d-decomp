@@ -19,6 +19,7 @@ class uMercePopokarimu : public uMerceEnemy {
     virtual void vf2C(cDraw* context);
     virtual void vf3C();
     virtual void vf78();
+    virtual void vfC0(s32 state);
     virtual bool vfD0(const Unk00498bf0& hit);
     virtual f32 vfD8(const Unk00498bf0& hit, f32 value);
 

@@ -24,7 +24,7 @@ class uEnemyBase : public uCharaBase {
     virtual void vf8C();
     virtual void vf90();
     // The original has zero in the slots of vfC0 and vfC4: nothing is known of these bodies.
-    virtual void vfC0();
+    virtual void vfC0(s32 state);
     virtual void vfC4();
 
     // Targets a character, or no one.
@@ -39,6 +39,7 @@ class uEnemyBase : public uCharaBase {
     void FUN_004f380c();                 // probably chooses the level of detail
     bool FUN_004f39f0(const char* path); // reads the values of its kind from an rEnemyParam
     void FUN_004f20a0();                 // what mStageAdj calls
+    void FUN_004f20c8(u32 flags);        // probably clears flags of unkD34
     void FUN_004fb868(u32 request, const MtVector3& pos);
     UnkValue getUnk110C() const {
         return unk110C;

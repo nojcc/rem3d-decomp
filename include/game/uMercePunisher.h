@@ -10,6 +10,7 @@ class Unk00583a80;
 class uMercePunisher : public uMerceEnemy {
     MT_CLASS(uMercePunisher)
 
+    virtual void vf78();
     virtual bool vfD0(const Unk00498bf0& hit);
     virtual f32 vfD8(const Unk00498bf0& hit, f32 value);
 

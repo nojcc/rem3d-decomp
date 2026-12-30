@@ -10,6 +10,10 @@ class uMajini : public uMerceEnemy {
     MT_CLASS(uMajini)
 
     virtual void vf3C();
+    virtual bool vf74(cResource* resource, u32 no);
+    virtual void vf78();
+    virtual void vf8C();
+    virtual void vfC0(s32 state);
     virtual void vf88();
     virtual void vf90();
     virtual f32 vf98(const Unk00498bf0& hit);

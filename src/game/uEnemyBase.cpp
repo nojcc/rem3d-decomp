@@ -119,6 +119,13 @@ void uEnemyBase::FUN_004f3bbc(uCharaBase* target) {
     }
 }
 
+void uEnemyBase::FUN_004f20c8(u32 flags) {
+    if (!sNetworkManage::getInstance()->FUN_005e35cc()) {
+        flags &= ~0x40;
+    }
+    unkD34 &= ~flags;
+}
+
 // NON_MATCHING: 8 words off besides the two inlined setter calls: the two singletons' addresses are in each
 // other's registers.
 #ifdef NON_MATCHING

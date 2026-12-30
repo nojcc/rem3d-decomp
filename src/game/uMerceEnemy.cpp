@@ -1,11 +1,44 @@
 #include "game/uMerceEnemy.h"
+#include "game/Unk004e6120.h"
+#include "game/FrameTime.h"
 #include "engine/Unk0066de50.h"
 #include "engine/sUnit.h"
 #include "game/cCharaStateManager.h"
 #include "game/sEnemy.h"
 #include "game/sNetworkManage.h"
+#include "game/uPlayer.h"
 
 namespace mercs {
+
+void uMerceEnemy::vf78() {
+    uEnemyBase::vf78();
+    unk1185 = 0;
+    unk1186 = false;
+    unk1187 = 0;
+    unk118C = 1;
+    unk116C = 0.0f;
+    unk1170[0] = 0.0f;
+    unk1170[1] = 0.0f;
+    unk1178[0] = 0.0f;
+    unk1178[1] = 0.0f;
+    unk1180 = 0.0f;
+    unk1188 = 0;
+    unk1190 = 0.0f;
+    unk115C = 0.0f;
+    unk1160 = 0.0f;
+    unk1164 = 0.95f;
+}
+
+void uMerceEnemy::vf7C() {
+    if (mFirstStateNo < 1 && (unkD34 & 0x400)) {
+        cancelAddPosition();
+        FUN_004f20c8(0x400);
+    }
+    vfC0(mFirstStateNo);
+    if (!unk11A8.unk10) {
+        setAddPosition(MtVector3(unkE18));
+    }
+}
 
 void uMerceEnemy::vf88() {
     uEnemyBase::vf88();
@@ -23,6 +56,29 @@ f32 uMerceEnemy::vf98(const Unk00498bf0& hit) {
     }
     return vfD8(hit, hit.unk48 * rate);
 }
+
+#ifdef NON_MATCHING
+// Differs from 0x4f7ae0 in 8 words: registers in the distance to the attacker, and the two operands of the
+// test against 100 in countDamage.
+void uMerceEnemy::vfD4(const Unk00498bf0& hit) {
+    u32 no = hit.getAttackNo();
+    if (no >= ATTACK_NUM) {
+        return;
+    }
+    u32 part = FUN_004fcd9c(no);
+    startDamageCount();
+    f32 damage;
+    if (hit.unk58 & 2) {
+        damage = getRangeDamage(hit.unk38, DAT_00814314);
+    } else {
+        damage = hit.unk70;
+    }
+    if (part) {
+        damage *= getParasResist(part - 1);
+    }
+    countDamage(damage);
+}
+#endif
 
 void uMerceEnemy::FUN_004f7d8c(u32 layer, u16 no, u32 attr, f32 interp, f32 frame, f32 speed, u32 keep) {
     if (keep && getMotion(static_cast<s8>(layer))->getMotionNo() == no) {
@@ -64,6 +120,27 @@ bool uMerceEnemy::FUN_004f8124(u32 shift) {
 u32 uMerceEnemy::FUN_004f8518(u32 range) {
     return (DAT_0090dc70.FUN_0066dd6c() >> 7) % range;
 }
+
+#ifdef NON_MATCHING
+// Differs from 0x4f9824 in a few words: the original reads unk1362 from the same base as unk1363 and clears
+// its register for the zeroes one instruction earlier.
+s8 uMerceEnemy::vf10C() {
+    if (!FUN_004fcd1c(sNetworkManage::getInstance()->FUN_005e2e24())) {
+        return 0;
+    }
+    if (getMotion(0)->mSequence[0] & 0x100000) {
+        unk1363 = 1;
+    } else if (unk1363 && unk1362) {
+        unk1362 = 0;
+        if (unk12BC.unk05 == 0 || unk12BC.unk05 == 1) {
+            unk136C.unk14 = false;
+            unk12BC.unk08 |= 0x200;
+        }
+        unk12BC.FUN_0049bebc();
+    }
+    return unk1363;
+}
+#endif
 
 bool uMerceEnemy::vfD0(const Unk00498bf0& hit) {
     FUN_004f8f6c(hit, 0);
@@ -116,6 +193,102 @@ bool uMerceEnemy::FUN_004fc3f4() {
     return result;
 }
 
+void uMerceEnemy::vfC0(s32 state) {
+    if (!sNetworkManage::getInstance()->FUN_005e35cc()) {
+        if (unkD34 & 0x400) {
+            cancelAddPosition();
+            FUN_004f20c8(0x400);
+        }
+        return;
+    }
+    u32 no;
+    u32 arg;
+    switch (state) {
+        case 3:
+        case 15:
+            arg = 2;
+            no = unk1210[0];
+            break;
+        case 4:
+            arg = 2;
+            no = unk1210[1];
+            break;
+        case 5:
+        case 7:
+        case 9:
+            arg = 3;
+            no = unk1210[2];
+            break;
+        case 6:
+        case 8:
+        case 10:
+            arg = 3;
+            no = unk1210[3];
+            break;
+        case 13:
+            arg = 1;
+            no = unk1210[0];
+            break;
+        case 14:
+            arg = 1;
+            no = unk1210[1];
+            break;
+        default:
+            if (unkD34 & 0x400) {
+                cancelAddPosition();
+                FUN_004f20c8(0x400);
+            }
+            return;
+    }
+    mStateManager->FUN_00518514(no, arg, 0);
+}
+
+#ifdef NON_MATCHING
+// Differs from 0x4fc2cc in 20 words: the original puts the default case after the function's return and keeps
+// the address of DAT_008d93a0 in another register.
+void uMerceEnemy::vf100(u32 type, u32 count) {
+    uCharaBase* player = FUN_004fcd1c(sNetworkManage::getInstance()->FUN_005e2e24());
+    if (!isPlayerId(mpTarget->getDTI()->mID)) {
+        return;
+    }
+    if (count > 8) {
+        count = 8;
+    }
+    if (player != static_cast<uCharaBase*>(mpTarget)) {
+        return;
+    }
+    u32 row = FUN_004f8518(4);
+    switch (row + type * 4) {
+        default:
+            unk136C.unk08 = 5;
+            unk136C.unk0C = DAT_008d93a0[0];
+            unk136C.unk04 = 0;
+            break;
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+            unk136C.unk0C = DAT_008d93a0[row];
+            unk136C.unk08 = count;
+            unk136C.unk04 = 0;
+            unk136C.unk14 = false;
+            break;
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+            unk136C.unk0C = DAT_008d93a0[row];
+            unk136C.unk08 = count;
+            unk136C.unk04 = 0;
+            unk136C.unk14 = true;
+            break;
+    }
+    unk136C.unk00 = 0;
+    vfF8();
+    unk1363 = 0;
+}
+#endif
+
 void uMerceEnemy::vfF8() {
     u32 attackNo = unk136C.unk0C[unk136C.unk00];
     u32 attr = 16;
@@ -125,6 +298,42 @@ void uMerceEnemy::vfF8() {
     unk136C.unk00++;
     vfFC(attackNo, attr);
 }
+
+#ifdef NON_MATCHING
+// Differs from 0x4fcae4 in 18 words: the original reads the main loop's pointer once for the three times
+// toSeconds is used, and loads 0.2f after the last test of unk1160.
+void uMerceEnemy::vf8C() {
+    unk1184 = 0;
+    uEnemyBase::vf8C();
+    unk1186 = false;
+    unk1187 = 0;
+    unk118C = 1;
+    unk1188 = 0;
+    unk1178[0] = 0.0f;
+    unk1178[1] = 0.0f;
+    unk1180 = 0.0f;
+    if ((unk1190 -= toSeconds(mDeltaTime)) <= 0.0f) {
+        unk1190 = 0.0f;
+    }
+    if ((unk12B8 -= toSeconds(mDeltaTime)) <= 0.0f) {
+        unk12B8 = 0.0f;
+    }
+    if (unk115C <= 0.0f) {
+        unk115C = 0.0f;
+        return;
+    }
+    unk1160 -= toSeconds(mDeltaTime);
+    if (unk1160 > 0.0f) {
+        return;
+    }
+    f32 rate = unk1164;
+    for (f32 time = unk1160; time < 0.0f; time += 0.2f) {
+        rate *= unk1164;
+    }
+    unk115C *= rate;
+    unk1160 = 0.2f;
+}
+#endif
 
 void uMerceEnemy::vf3C() {
     uEnemyBase::vf3C();
