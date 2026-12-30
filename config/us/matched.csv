@@ -3941,6 +3941,7 @@ address,name,unit
 0068cf8c,_ZN8sLtSound12FUN_0068cf8cEf,src/engine/sLtSound
 0068d00c,_ZN8sLtSound12FUN_0068d00cEP8MtObjectMS0_FvvE,src/engine/sLtSound
 0068da88,_ZN8sLtSound5MyDTID1Ev,src/engine/sLtSound
+0068da8c,_ZN8sLtSound5Voice12FUN_0068da8cEv,src/engine/sLtSound
 0068e2b8,_ZN8sLtSound5Voice4vf0CEv,src/engine/sLtSound
 0068e318,_ZN8sLtSound5Voice12FUN_0068e318Ev,src/engine/sLtSound
 0068e6dc,_ZN8sLtSound5Voice4vf14Ev,src/engine/sLtSound

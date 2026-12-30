@@ -290,7 +290,7 @@ void sLtSound::SoundEffect::FUN_006841b0() {
         if (filter.mEnable) {
             mFilterOn = 1;
             mFilterType = filter.mType;
-            mFilterFreq = filter.mFreq;
+            unk100 = filter.mFreq;
             mFilterGain = filter.mGain;
             mFilterQ = filter.mQ;
         }
@@ -1198,6 +1198,47 @@ void sLtSound::FUN_00691690(rLtSoundBank* bank, u32 program, u32 region, s32 pan
     memcpy(&request->mParam, &param, sizeof(param));
     request->mType = 2;
     request->mCommand = 0;
+}
+
+// Ask a voice's filter for a value of its setting, and mark it if that changes anything. The names are ours.
+static inline void askOn(sLtSound::Unk0068a1dc& filter) {
+    if (filter.mAsked.mOn != true) {
+        filter.mAsked.mOn = true;
+        filter.mChanged = true;
+    }
+}
+static inline void askOff(sLtSound::Unk0068a1dc& filter) {
+    if (filter.mAsked.mOn == true) {
+        filter.mAsked.mOn = false;
+        filter.mChanged = true;
+    }
+}
+template <class T>
+static inline void askValue(sLtSound::Unk0068a1dc& filter, T sLtSound::Unk0068a1dc::Setting::* member, T value) {
+    if (filter.mAsked.*member != value) {
+        filter.mAsked.*member = value;
+        filter.mChanged = true;
+    }
+}
+static inline void askShape(sLtSound::Unk0068a1dc& filter, u32 type, f32 frequency, f32 gain, f32 q) {
+    askValue(filter, &sLtSound::Unk0068a1dc::Setting::mType, type);
+    askValue(filter, &sLtSound::Unk0068a1dc::Setting::mFrequency, static_cast<u32>(frequency));
+    askValue(filter, &sLtSound::Unk0068a1dc::Setting::mGain, gain);
+    askValue(filter, &sLtSound::Unk0068a1dc::Setting::mQ, q);
+}
+
+void sLtSound::Voice::FUN_0068da8c() {
+    for (u32 i = 0; i < mSndVoiceNum; ++i) {
+        if (mpSndVoice[i]) {
+            if (mFilterOn) {
+                askOn(mVoiceFilter[i]);
+                askShape(mVoiceFilter[i], mFilterType, mFilterFreq, mFilterGain, mFilterQ);
+            } else {
+                askOff(mVoiceFilter[i]);
+            }
+            mVoiceFilter[i].update();
+        }
+    }
 }
 
 sLtSound::Unk0068a1dc::Unk0068a1dc() : mpVoice(0) {

@@ -298,8 +298,16 @@ class sLtSound : public cSystem {
         void FUN_0068a044(f32 omega); // a high shelf
         void FUN_0068a110(f32 omega); // a low shelf
 
-        bool unk00;
-        Setting unk04;
+        // Gives the voice what has changed. The name is ours.
+        void update() {
+            if (mpVoice && mChanged) {
+                FUN_00689d18(mAsked);
+                mChanged = false;
+            }
+        }
+
+        bool mChanged;  // the names of this one and the next are ours
+        Setting mAsked; // what mSetting is to be
         Setting mSetting;
         SndVoice* mpVoice;
     };
@@ -327,7 +335,7 @@ class sLtSound : public cSystem {
 
         void FUN_0068dbb8(); // probably works out the volumes and sends them to the library's voices; not written
         void FUN_0068e100(); // probably sets what both kinds share to its first values; not written
-        void FUN_0068da8c(); // not written
+        void FUN_0068da8c(); // hands the filter of mFilterOn and the three values after it to the voices' filters
         void FUN_0068e318(); // probably goes on after a pause
         void pause() {       // the name is ours
             mState = 2;
@@ -419,10 +427,11 @@ class sLtSound : public cSystem {
         u32 mFilterOn : 1; // the filter its voices are given, probably; the names of these and of the next four are
                            // ours
         u32 mFilterType : 3;
-        f32 mFilterFreq;
+        f32 unk100; // probably the frequency the filter is to reach
         f32 mFilterGain;
         f32 mFilterQ;
-        char unk10C[0x14];
+        f32 mFilterFreq; // probably the frequency it has now
+        char unk110[0x10];
         s32 mCategory : 3; // the category filter it follows, or a negative number for none
         char unk124[0x8];
         Unk003a4fec unk12C[2];
