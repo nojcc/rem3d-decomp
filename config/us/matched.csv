@@ -3330,6 +3330,7 @@ address,name,unit
 00572880,_ZN5mercs6sEnemyD0Ev,src/game/sEnemy
 005728ac,_ZN5mercs6sEnemyD1Ev,src/game/sEnemy
 005734e4,_ZN5mercs7uMajini12FUN_005734e4Ev,src/game/uMajini
+005740cc,_ZN5mercs7uMajini12FUN_005740ccEv,src/game/uMajini
 005763b4,_ZN5mercs7uMajini12FUN_005763b4Ev,src/game/uMajini
 005763f0,_ZN5mercs7uMajini4vfF4Ev,src/game/uMajini
 00576408,_ZN5mercs7uMajini12FUN_00576408Ejjfff,src/game/uMajini
@@ -3343,6 +3344,7 @@ address,name,unit
 00578934,_ZN5mercs7uMajini4vf74EP9cResourcej,src/game/uMajini
 00578a58,_ZN5mercs7uMajini12FUN_00578a58Ef,src/game/uMajini
 00578b24,_ZN5mercs7uMajini12FUN_00578b24Ev,src/game/uMajini
+00578c80,_ZN5mercs7uMajini12FUN_00578c80Ejjfff,src/game/uMajini
 0057d4b8,_ZN5mercs7uMajini12FUN_0057d4b8Ej,src/game/uMajini
 0057d538,_ZN5mercs7uMajini5vf134Ev,src/game/uMajini
 0057d7fc,_ZN5mercs7uMajini12FUN_0057d7fcEv,src/game/uMajini

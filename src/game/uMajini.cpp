@@ -1,5 +1,6 @@
 #include "game/uMajini.h"
 #include "engine/MtMath.h"
+#include "engine/MtNullptr.h"
 #include "engine/Unk0066de50.h"
 #include "engine/sUnit.h"
 #include "game/Unk004e6120.h"
@@ -221,41 +222,38 @@ void uMajini::FUN_00578b24() {
     }
 }
 
-#ifdef NON_MATCHING
-// The original keeps the last argument of FUN_004fa7a0, a zero, in r7 for the three calls.
 bool uMajini::FUN_00578c80(u32 no, u32 attr, f32 interp, f32 frame, f32 speed) {
     FUN_004f9e5c();
     u32 bank = (no & 0xff00) >> 8;
     if (bank == 7) {
         if ((FUN_006fc83c() & ID_CHARACTER_MASK) == ID_MAJINI_EVIL_BELIEVER) {
-            FUN_004fa7a0(1, no & 0xff, 0);
+            FUN_004fa7a0(1, no & 0xff, nullptr);
         } else {
-            FUN_004fa7a0(0, no & 0xff, 0);
+            FUN_004fa7a0(0, no & 0xff, nullptr);
         }
     } else if (no == 0x518) {
-        FUN_004fa7a0(2, 0, 0);
+        FUN_004fa7a0(2, 0, nullptr);
     }
     return uCharaBase::vf68(0, no, attr, interp, frame, speed);
 }
-#endif
 
 #ifdef NON_MATCHING
-// The original compares with 127 as an immediate both times; here the constant is kept in a register.
+// The original reads the second unit's flags into r1 and keeps the state in r0; here they are the other way round.
 void uMajini::vf88() {
     uMerceEnemy::vf88();
     s32 random = DAT_0090dc70.FUN_0066dd6c();
     unk111C = random < 0 ? -random : random;
     if (mpWeapon) {
-        if (!(mpWeapon->mBeFlag == 2 || mpWeapon->mBeFlag == 1) || mpWeapon->mMoveLine == 127) {
+        if (!mpWeapon->cUnit::vf0C() || mpWeapon->getMoveLine() == 127) {
             if (mpWeapon->FUN_006fc83c() == ID_WP_DYNAMITE || mpWeapon->FUN_006fc83c() == ID_WP_DYNAMITE2) {
                 mpWeapon->mMotionSe->FUN_005ad1fc();
             }
-            mpWeapon = 0;
+            mpWeapon = nullptr;
         }
     }
     if (unk138C) {
-        if (!(unk138C->mBeFlag == 2 || unk138C->mBeFlag == 1) || unk138C->mMoveLine == 127) {
-            unk138C = 0;
+        if (!unk138C->cUnit::vf0C() || unk138C->getMoveLine() == 127) {
+            unk138C = nullptr;
         }
     }
 }
@@ -534,20 +532,17 @@ void uMajini::FUN_005734e4() {
     }
 }
 
-#ifdef NON_MATCHING
-// The original keeps one zero in a register across the call, for the argument and for the pointer.
 void uMajini::FUN_005740cc() {
     if (unk1398 == ID_WP_GND_HAND_EM || unk1398 == ID_WP_GND_FLASH_EM) {
         if (unk138C) {
-            if (unk138C->mBeFlag == 2 || unk138C->mBeFlag == 1) {
+            if (unk138C->cUnit::vf0C()) {
                 unk138C->vf3C();
             }
-            unk138C->vf40(0, -1);
-            unk138C = 0;
+            unk138C->vf40(nullptr, -1);
+            unk138C = nullptr;
         }
     }
 }
-#endif
 
 #ifdef NON_MATCHING
 // The original calls FUN_00577bb8. The compiler puts it into this one while few functions of this file call it.
@@ -1196,7 +1191,8 @@ void uMajini::FUN_0057e630(u32 type) {
 }
 
 #ifdef NON_MATCHING
-// The original loads the instance of sItem before it puts 13 on the stack.
+// The code is the original's. Calling sItem::getInstance gives this file a static constructor, and the original's,
+// at 0073c228, sets up much more that is not written.
 void uMajini::FUN_0057e77c(bool move) {
     unk138C = sItem::getInstance()->FUN_0055f574(this, unk1398, move, 13);
     unk138C->putDraw(true);
