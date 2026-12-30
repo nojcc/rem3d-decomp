@@ -21,6 +21,8 @@ class rEffectList : public cResource {
         rEffectAnim* unk14;
         char unk18[0x14];
         MtFloat3 unk2C;
+
+        bool FUN_001ced28() const; // whether the low 20 bits of unk00 are clear
     };
 
     // The first words of the records that start the data.
@@ -196,6 +198,19 @@ class rEffectList : public cResource {
     const u32* getFlags(u32 no) const {
         const Unk64& entry = getEntries()[no];
         return entry.unk00Offset ? reinterpret_cast<const u32*>(mpBuffer + entry.unk00Offset) : 0;
+    }
+
+    // The records that one of those names, or null. The names are ours.
+    const Unk00* getUnk00(const Unk64& entry) const {
+        return entry.unk00Offset ? reinterpret_cast<const Unk00*>(mpBuffer + entry.unk00Offset) : 0;
+    }
+
+    const ParticleParam* getParticleParam(const Unk64& entry) const {
+        return entry.unk04Offset ? reinterpret_cast<const ParticleParam*>(mpBuffer + entry.unk04Offset) : 0;
+    }
+
+    const Unk08* getUnk08(const Unk64& entry) const {
+        return entry.unk08Offset ? reinterpret_cast<const Unk08*>(mpBuffer + entry.unk08Offset) : 0;
     }
 
     f32 mBaseFps; // probably

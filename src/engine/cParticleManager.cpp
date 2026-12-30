@@ -52,6 +52,23 @@ cParticleManager::cParticleManager() {
 cParticleManager::~cParticleManager() {
 }
 
+bool cParticleManager::vf18(uEffect* effect, u32 no, u32 joint) {
+    mpEffect = effect;
+    const rEffectList* list = effect->mpEffectList;
+    const rEffectList::Unk64* entries = list->getEntries();
+    unk10_0 = joint;
+    unk10_16 = no;
+    const rEffectList::Unk64& entry = entries[no];
+    unk18_16 = entry.unk00_0;
+    unk24 = &list->unk6C[no];
+    if (!unk24->FUN_001ced28()) {
+        return false;
+    }
+    unk2C = list->getUnk00(entry);
+    unk3C_8 = entry.unk08_0;
+    return true;
+}
+
 bool cParticleManager::vf1C(u8* buffer) {
     unk20 = buffer;
     return true;
@@ -80,4 +97,19 @@ void cParticleManager::vf30() {
 
 bool cParticleManager::vf3C() {
     return true;
+}
+
+u32 cParticleManager::FUN_006c9750() const {
+    switch (unk3C_12) {
+        case 1:
+        case 2:
+        case 5:
+        case 6:
+            return 16;
+        case 3:
+        case 4:
+            return 8;
+        default:
+            return 4;
+    }
 }

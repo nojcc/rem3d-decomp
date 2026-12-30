@@ -38,6 +38,7 @@ class cParticleManager : public MtObject {
     virtual void vf50() = 0;
     virtual void vf54(cDraw* context, u32 a, u32 b) = 0; // draws
 
+    u32 FUN_006c9750() const;                // probably the bytes of an animation's state
     bool FUN_006c9868(cDraw* context) const; // probably whether it is left out of a drawing
 
     // Whether it is in one of the states in which its particles run. The name is ours.

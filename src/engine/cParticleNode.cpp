@@ -30,6 +30,35 @@ cParticleNode::cParticleNode(u32 type) {
 cParticleNode::~cParticleNode() {
 }
 
+bool cParticleNode::vf18(uEffect* effect, u32 no, u32 joint) {
+    if (!cParticleManager::vf18(effect, no, joint)) {
+        return false;
+    }
+    const rEffectList* list = mpEffect->mpEffectList;
+    const rEffectList::Unk64& entry = list->getEntries()[no];
+    unk30 = list->getParticleParam(entry);
+    unk34 = list->getUnk08(entry);
+    unk3C_0 = entry.unk04_0;
+    unk3C_12 = entry.unk08_4;
+    unk1F0_0 = unk2C->unk0C_0;
+    if (!(unk2C->unk08 & 4)) {
+        switch (unk230_16) {
+            case 0:
+                unk1F0_0 = (unk1F0_0 * 5) >> 4;
+                break;
+            case 1:
+                unk1F0_0 = (unk1F0_0 * 9) >> 4;
+                break;
+        }
+    }
+    if (!unk1F0_0) {
+        unk1F0_0 = 1;
+    }
+    unk1F0_16 = unk1F0_0;
+    unk1C = ((FUN_006c9750() + 15) & ~15) + 0x60;
+    return true;
+}
+
 void cParticleNode::vf24() {
     cParticleManager::vf24();
     countDown();

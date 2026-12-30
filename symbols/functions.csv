@@ -745,6 +745,7 @@ vaddr,name,mangled
 001ce1a0,rConvexHull::MyDTI::~MyDTI,_ZN11rConvexHull5MyDTID1Ev
 001ce1a4,rConvexHull::vf3C,_ZN11rConvexHull4vf3CEv
 001ce29c,rConvexHull::~rConvexHull,_ZN11rConvexHullD0Ev
+001ced28,rEffectList::Unk6C::FUN_001ced28,_ZNK11rEffectList5Unk6C12FUN_001ced28Ev
 001d0508,uActorModel::Constraint::FUN_001d0508,_ZN11uActorModel10Constraint12FUN_001d0508Ev
 001d0510,uActorModel::Constraint::FUN_001d0510,_ZN11uActorModel10Constraint12FUN_001d0510Ej
 001d0584,uActorModel::Constraint::vf10,_ZN11uActorModel10Constraint4vf10EP14MtPropertyList
@@ -5932,6 +5933,7 @@ vaddr,name,mangled
 006c8d44,uCnsJointOffset::getDTI,_ZNK15uCnsJointOffset6getDTIEv
 006c8ec8,MtBlockAllocator::MyDTI::newInstance,_ZNK16MtBlockAllocator5MyDTI11newInstanceEv
 006c8f50,MtBlockAllocator::getDTI,_ZNK16MtBlockAllocator6getDTIEv
+006c9750,cParticleManager::FUN_006c9750,_ZNK16cParticleManager12FUN_006c9750Ev
 006c985c,cParticleManager::getDTI,_ZNK16cParticleManager6getDTIEv
 006c9868,cParticleManager::FUN_006c9868,_ZNK16cParticleManager12FUN_006c9868EP5cDraw
 006ca344,rAIWayPointGraph::Link::MyDTI::newInstance,_ZNK16rAIWayPointGraph4Link5MyDTI11newInstanceEv
