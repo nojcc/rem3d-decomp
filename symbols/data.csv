@@ -178,6 +178,7 @@ vaddr,name,unit
 0083862c,.constdata,src/engine/MtGeomSphere
 0083866c,.constdata,src/engine/MtGeomConvex
 008386e8,.constdata,src/engine/uMovie
+00838920,.constdata,src/engine/rSoundMotionSe
 00838a38,.constdata,src/engine/uSoundSe
 00838b28,.constdata,src/engine/cAIFSM
 00838bf8,.constdata,src/engine/cAIPathTrace
@@ -410,6 +411,7 @@ vaddr,name,unit
 0085b2c4,_ZTV14cPrimTexHandle,
 0085b3bc,_ZTV14rLtSoundReverb,
 0085b404,_ZTV14rLtSoundSource,
+0085b51c,_ZTV14rSoundMotionSe,
 0085b564,_ZTV14rSoundSequence,
 0085b5e4,_ZTV14uEffectEmitter,
 0085b7cc,_ZTV14uSchedulerEdit,
@@ -648,6 +650,9 @@ vaddr,name,unit
 008616f0,_ZTVN14rLtSoundReverb5MyDTIE,
 00861704,_ZTVN14rLtSoundSource5MyDTIE,
 00861718,_ZTVN14rLtSoundSource11Unk00861720E,
+008617a0,_ZTVN14rSoundMotionSe18cSoundMotionSeData5MyDTIE,
+008617b4,_ZTVN14rSoundMotionSe18cSoundMotionSeDataE,
+008617d4,_ZTVN14rSoundMotionSe5MyDTIE,
 008617e8,_ZTVN14rSoundSequence5MyDTIE,
 008618ec,_ZTVN14uSchedulerEdit5MyDTIE,
 00861914,_ZTVN14uSoundSequence5MyDTIE,
@@ -1794,6 +1799,7 @@ vaddr,name,unit
 0090de80,_ZN6uMovie6Player7Decoder3DTIE,
 0090dea4,_ZN17rSoundAttributeSe3DTIE,
 0090df10,_ZN14rSoundMotionSe3DTIE,
+0090df34,_ZN14rSoundMotionSe18cSoundMotionSeData3DTIE,
 0090df7c,_ZN8uSoundSe3DTIE,
 0090dfc4,_ZN10cAIFSMData3DTIE,
 0090dfe8,_ZN10cAIFSMData7Cluster3DTIE,
