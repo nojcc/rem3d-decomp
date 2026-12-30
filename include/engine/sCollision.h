@@ -504,17 +504,22 @@ class sCollision : public cSystem {
         MT_CLASS(ActiveNodeInfo)
 
         typedef void (MtObject::*Callback)();
+        // What unk14 and unk1C are called with: the two nodes and unk24, with two more numbers for unk1C.
+        typedef void (MtObject::*PairFunc)(nCollision::cCollisionNodeObject* node,
+                                           nCollision::cCollisionNodeObject* other, u32 unk24);
+        typedef void (MtObject::*PairFuncB)(nCollision::cCollisionNodeObject* node,
+                                            nCollision::cCollisionNodeObject* other, u32 a, u32 b, u32 unk24);
 
         ActiveNodeInfo() : unk04(0), unk08(0), unk0C(0), unk14(0), unk1C(0), unk24(0), unk28(1) {
         }
         virtual ~ActiveNodeInfo();
         virtual void vf10(MtPropertyList* list);
 
-        u32 unk04;
-        u32 unk08;
-        Callback unk0C; // probably the functions the tests call, as the two below
-        Callback unk14;
-        Callback unk1C;
+        nCollision::cCollisionNodeObject* unk04; // the node
+        MtObject* unk08;                         // whose functions the next three are
+        Callback unk0C;                          // probably the functions the tests call, as the two below
+        PairFunc unk14;
+        PairFuncB unk1C;
         u32 unk24;
         u32 unk28;
     };
@@ -595,9 +600,21 @@ class sCollision : public cSystem {
     class NodeList : public MtObject {
         MT_CLASS(NodeList)
 
+        // What FUN_0017f0b8 hands to the test of two nodes for its functions. Only the first member is known.
+        struct PairWork {
+            ActiveNodeInfo* info;
+        };
+
         NodeList();
         virtual ~NodeList();
         virtual void vf10(MtPropertyList* list);
+
+        // The tests call these for what they meet. The types of the numbers are a guess.
+        void FUN_0017e98c(u32 a, nCollision::cCollisionNodeObject* other, PairWork* work);
+        void FUN_0017f058(u32 a, nCollision::cCollisionNodeObject* other, u32 b, u32 c, PairWork* work);
+        bool FUN_0017f0ac(u32 a, nCollision::cCollisionNodeObject* node, ActiveNodeInfo* info);
+        // Tests info's node against node.
+        bool FUN_0017f0b8(ActiveNodeInfo* info, nCollision::cCollisionNodeObject* node, u32 b);
 
         bool unk04; // "Active"
         char unk05[0x3];

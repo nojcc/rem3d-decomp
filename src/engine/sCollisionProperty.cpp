@@ -156,3 +156,17 @@ void sCollision::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END));
 }
 #endif
+
+// The original has this with the node lists' other functions. There the constructor of the first property is called,
+// not put in place, and the offsets into the table of member function constants are others.
+#ifdef NON_MATCHING
+void sCollision::NodeList::vf10(MtPropertyList* list) {
+    list->FUN_002234b8(MtProperty(this, "mNodeListIndex", &mNodeListIndex));
+    list->FUN_002234b8(MtProperty(this, "Active", &unk04));
+    list->FUN_002234b8(MtProperty(this, "BVH", &unk0C));
+    list->FUN_002234b8(MtProperty(this, "BVH(Force Update)", &unk0D, MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "mPassiveNodeBVH", mPassiveNodeBVH, MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "mTotalNodeNum", &mTotalNodeNum));
+    list->FUN_002234b8(MtProperty(this, "mTotalRequestNum", &mTotalRequestNum));
+}
+#endif

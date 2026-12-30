@@ -35,3 +35,17 @@ void sCollision::Collider::cNodeListArray::FUN_0017bf0c(bool value) {
         }
     }
 }
+
+void sCollision::NodeList::FUN_0017e98c(u32, nCollision::cCollisionNodeObject* other, PairWork* work) {
+    ActiveNodeInfo* info = work->info;
+    (info->unk08->*info->unk14)(info->unk04, other, info->unk24);
+}
+
+void sCollision::NodeList::FUN_0017f058(u32, nCollision::cCollisionNodeObject* other, u32 b, u32 c, PairWork* work) {
+    ActiveNodeInfo* info = work->info;
+    (info->unk08->*info->unk1C)(info->unk04, other, b, c, info->unk24);
+}
+
+bool sCollision::NodeList::FUN_0017f0ac(u32, nCollision::cCollisionNodeObject* node, ActiveNodeInfo* info) {
+    return FUN_0017f0b8(info, node, 0);
+}
