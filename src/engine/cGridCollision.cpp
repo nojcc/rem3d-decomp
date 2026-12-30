@@ -259,8 +259,8 @@ u32 cGridCollision::FUN_0022cd58(s32, s32, u32 index, const TriangleCall* call, 
 // The calls for the cell's own list. The original has them in place in each function that makes them.
 inline u32 cGridCollision::queryList(s32 x, s32 z, const Query* query, bool stop) {
     u32 result = 0;
-    cGridCollision* object = query->unk00;
     IndexFunc func = query->unk04;
+    cGridCollision* object = query->unk00;
     const TriangleCall* call = query->unk0C;
     const TriangleStamp* stamp = query->unk14;
     switch (mCellMode) {
@@ -296,8 +296,8 @@ inline u32 cGridCollision::queryList(s32 x, s32 z, const Query* query, bool stop
 // The calls for the words that the file gives the cell, then for its list.
 inline u32 cGridCollision::queryFileWords(s32 x, s32 z, const Query* query, bool stop) {
     u32 result = 0;
-    cGridCollision* object = query->unk00;
     IndexFunc func = query->unk04;
+    cGridCollision* object = query->unk00;
     const TriangleCall* call = query->unk0C;
     const TriangleStamp* stamp = query->unk14;
     const Range* range = getRange(x, z);
@@ -316,12 +316,11 @@ inline u32 cGridCollision::queryFileWords(s32 x, s32 z, const Query* query, bool
 }
 #endif
 
-#ifdef NON_MATCHING
 // The calls for the halfwords that the file gives the cell; the cell's list is not looked at.
 inline u32 cGridCollision::queryFileHalfwords(s32 x, s32 z, const Query* query, bool stop) {
     u32 result = 0;
-    cGridCollision* object = query->unk00;
     IndexFunc func = query->unk04;
+    cGridCollision* object = query->unk00;
     const TriangleCall* call = query->unk0C;
     const TriangleStamp* stamp = query->unk14;
     const Range* range = getRange(x, z);
@@ -337,7 +336,6 @@ inline u32 cGridCollision::queryFileHalfwords(s32 x, s32 z, const Query* query, 
     }
     return result;
 }
-#endif
 
 #ifdef NON_MATCHING
 // 0022cd8c. The original has the walk of the cell's list in place; here queryList is not inlined.
@@ -347,7 +345,7 @@ u32 cGridCollision::FUN_0022cd8c(s32 x, s32 z, const Query* query) {
 #endif
 
 #ifdef NON_MATCHING
-// 0022cfec. The query's four words are loaded in another order.
+// 0022cfec. One word more: the zero for the return of a cell outside the grid is made in one register and moved.
 u32 cGridCollision::FUN_0022cfec(s32 x, s32 z, const Query* query) {
     return queryFileHalfwords(x, z, query, false);
 }
@@ -393,12 +391,10 @@ u32 cGridCollision::FUN_0022d5bc(s32 x, s32 z, const Query* query) {
 }
 #endif
 
-#ifdef NON_MATCHING
-// 0022d82c. FUN_0022cfec that stops.
+// FUN_0022cfec that stops.
 u32 cGridCollision::FUN_0022d82c(s32 x, s32 z, const Query* query) {
     return queryFileHalfwords(x, z, query, true);
 }
-#endif
 
 // Alike to the byte with FUN_0022d0c0, which is inlined here.
 u32 cGridCollision::FUN_0022d908(s32 x, s32 z, const Query* query) {
