@@ -216,6 +216,38 @@ void uPlayer::FUN_0058852c(cResource* resource, u32 no) {
     setHeldResource(mWaistParams, no, resource);
 }
 
+void uPlayer::FUN_00588f94(u32 id) {
+    s32 num = mAttackCollision->unk10;
+    for (s32 i = 0; i < num; i++) {
+        Unk005ed758* part = mAttackCollision->FUN_005ed758(i);
+        if (part) {
+            part->unkEA = 0;
+            part->unkE9 = 0;
+        }
+    }
+    if (id == 0) {
+        if (getIdKind(mItemPack->vf2C(mItemPack->unk2C)) == ID_WP_KNF_JILL) {
+            uWeapon* weapon = static_cast<uWeapon*>(mItemPack->vf18(mItemPack->unk2C));
+            if (weapon) {
+                for (s32 i = 0; i < weapon->mAttackParam->getNum(); i++) {
+                    rAttackParam::AttackParam* attack = weapon->mAttackParam->FUN_005ad4e4(i);
+                    if (attack) {
+                        FUN_00588dc8(attack);
+                    }
+                }
+                weapon->unkF0C = 1;
+            }
+        }
+    } else {
+        for (s32 i = 0; i < mAttackParam->getNum(); i++) {
+            rAttackParam::AttackParam* attack = mAttackParam->FUN_005ad4e4(i);
+            if (attack && attack->unk04 == id) {
+                FUN_00588dc8(attack);
+            }
+        }
+    }
+}
+
 #ifdef NON_MATCHING
 // The original keeps the 1 it stores to unkF4A and the 0 of the other stores in saved registers from before the first
 // test on, reads a half word of the motion's second sequence before the branch on the motion, and tests the address of
@@ -356,41 +388,6 @@ void uPlayer::FUN_00581bfc(f32 angle, f32 time) {
     unkF30.unk00 = 0.0f;
     unkF30.unk04 = time;
     unkF30.unk08 = FUN_005f2118;
-}
-
-// The original has the weapon and the address of its mAttackParam in each other's registers.
-void uPlayer::FUN_00588f94(u32 id) {
-    s32 num = mAttackCollision->unk10;
-    for (s32 i = 0; i < num; i++) {
-        Unk005ed758* part = mAttackCollision->FUN_005ed758(i);
-        if (part) {
-            part->unkEA = 0;
-            part->unkE9 = 0;
-        }
-    }
-    if (id == 0) {
-        if (getIdKind(mItemPack->vf2C(mItemPack->unk2C)) == ID_WP_KNF_JILL) {
-            uWeapon* weapon = static_cast<uWeapon*>(mItemPack->vf18(mItemPack->unk2C));
-            if (weapon) {
-                OwnedPtr<cAttackParam>& param = weapon->mAttackParam;
-                for (s32 i = 0; i < param->getNum(); i++) {
-                    const rAttackParam::AttackParam* attack = param->FUN_005ad4e4(i);
-                    if (attack) {
-                        FUN_00588dc8(attack);
-                    }
-                }
-                weapon->unkF0C = 1;
-            }
-        }
-    } else {
-        OwnedPtr<cAttackParam>& param = mAttackParam;
-        for (s32 i = 0; i < param->getNum(); i++) {
-            const rAttackParam::AttackParam* attack = param->FUN_005ad4e4(i);
-            if (attack && attack->unk04 == id) {
-                FUN_00588dc8(attack);
-            }
-        }
-    }
 }
 
 // The original loads 0.0f before 1.0f, forms another motion's address before it stores mMotion[1] and keeps 0.0f in
