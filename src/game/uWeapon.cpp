@@ -4,6 +4,8 @@
 #include "game/cCharaEffect.h"
 #include "game/cSkipModel.h"
 
+extern u32 DAT_008ad000;
+
 namespace mercs {
 
 MT_NEW_INSTANCE(uWeapon)
@@ -41,6 +43,38 @@ void uWeapon::vf88() {
             vfAC(parent->unkCC0);
         }
     }
+}
+#endif
+
+// The names are Shift-JIS, like the rest of the executable's text.
+// 23 words of 236 differ: the offsets into the file's constant table, which in the original has one more word at its
+// start and holds what other functions of the file use, and where one register is cleared.
+#ifdef NON_MATCHING
+void uWeapon::vf10(MtPropertyList* list) {
+    if (vfC4()) {
+        list->FUN_002234b8(MtProperty(this, "Weapon", MtProperty::TYPE_PAGE_BEGIN));
+        f32* speed = &vfC4()->unk00;
+        list->FUN_002234b8(MtProperty(this,
+                                      "\x92"
+                                      "e\x91\xAC",
+                                      speed)); // 弾速
+        f32* radius = &vfC4()->unk04;
+        list->FUN_002234b8(MtProperty(this,
+                                      "\x93\x96\x82\xBD\x82\xE8\x94\xBC\x8C"
+                                      "a",
+                                      radius)); // 当たり半径
+        f32* life = &vfC4()->unk08;
+        list->FUN_002234b8(MtProperty(this, "\x90\xB6\x91\xB6\x8E\x9E\x8A\xD4", life)); // 生存時間
+        f32* rate = &vfC4()->unk0C;
+        // モーション再生速度
+        list->FUN_002234b8(MtProperty(this, "\x83\x82\x81[\x83V\x83\x87\x83\x93\x8D\xC4\x90\xB6\x91\xAC\x93x", rate));
+        u32* flags = &vfC4()->unk10;
+        list->FUN_002234b8(MtProperty(this, "\x83t\x83\x89\x83O", flags, MtProperty::ATTR_READ_ONLY)); // フラグ
+        list->FUN_002234b8(MtProperty(this, "maxBound", &DAT_008ad000));
+        list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END));
+        list->FUN_002234b8(MtProperty(this, "mpEventCollision", reinterpret_cast<MtObject**>(&unkF94)));
+    }
+    uItem::vf10(list);
 }
 #endif
 

@@ -1225,6 +1225,7 @@ vaddr,name,unit
 008ac708,DAT_008ac708,
 008ac874,DAT_008ac874,
 008aca90,_ZN5mercs12DAT_008aca90E,
+008ad000,DAT_008ad000,
 008b4018,.data,src/game/PlayerStates
 008b4598,.data,src/game/cPulleyState
 008b4780,_ZN5mercs12DAT_008b4780E,
