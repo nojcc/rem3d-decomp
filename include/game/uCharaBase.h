@@ -139,7 +139,7 @@ class uCharaBase : public uGameModel {
     void FUN_004faed8(f32 value, u32 arg);
     uCharaBase* FUN_004f9f58(); // probably the other character of a grapple
     void FUN_004fbee4(u32 arg1, u32 arg2);
-    bool FUN_0070dd3c() const; // probably whether it is of a certain class
+    u32 FUN_0070dd3c() const; // probably 1 if it is of a certain class
     void FUN_0058789c();
     void turnAbout(UnkAngle angle) { // the name is ours
         FUN_00639fe4(angle.y);

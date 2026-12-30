@@ -709,7 +709,7 @@ void uCharaBase::FUN_0058789c() {
 }
 #endif
 
-bool uCharaBase::FUN_0070dd3c() const {
+u32 uCharaBase::FUN_0070dd3c() const {
     u32 id = getDTI()->mID & ID_CHARACTER_MASK;
     return id != ID_PL_CHRIS && id != ID_PL_HUNK && id != ID_PL_BARRY && id != ID_PL_KRAUSER && id != ID_PL_WESKER;
 }
