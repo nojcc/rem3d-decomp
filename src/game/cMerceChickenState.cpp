@@ -185,8 +185,6 @@ void cMerceChickenStateJump::vf2C(uCharaBase* chara) {
 cMerceChickenStateDie::~cMerceChickenStateDie() {
 }
 
-#ifdef NON_MATCHING
-// Only the register of unkCB0 differs.
 void cMerceChickenStateDie::vf18(uCharaBase* chara, u32 arg, const void* param) {
     cMerceChickenState::vf18(chara, arg, param);
     uMerceChicken* chicken = static_cast<uMerceChicken*>(chara);
@@ -194,12 +192,11 @@ void cMerceChickenStateDie::vf18(uCharaBase* chara, u32 arg, const void* param) 
     chicken->mCharaEffect->FUN_005c4e58(17, -1, 0);
     chicken->unk1194 |= 2;
     chicken->mObjectAdj->FUN_005e9270(false, 0.0f);
-    chicken->unkCB0 |= 2;
+    chicken->unkCB0.set(1);
     unk14 = 1.0f;
     unk18 = chicken->mScale;
     unk10 = 0.0f;
 }
-#endif
 
 #ifdef NON_MATCHING
 // Same length; registers around the scale differ, and the game's time object is loaded once for both steps.
@@ -237,8 +234,6 @@ void cMerceChickenStateDie::vf2C(uCharaBase* chara) {
 cMerceChickenStateDieAir::~cMerceChickenStateDieAir() {
 }
 
-#ifdef NON_MATCHING
-// Only the register of unkCB0 differs.
 void cMerceChickenStateDieAir::vf18(uCharaBase* chara, u32 arg, const void* param) {
     cMerceChickenState::vf18(chara, arg, param);
     uMerceChicken* chicken = static_cast<uMerceChicken*>(chara);
@@ -246,12 +241,11 @@ void cMerceChickenStateDieAir::vf18(uCharaBase* chara, u32 arg, const void* para
     chicken->mCharaEffect->FUN_005c4e58(17, -1, 0);
     chicken->unk1194 |= 2;
     chicken->mObjectAdj->FUN_005e9270(false, 0.0f);
-    chicken->unkCB0 |= 2;
+    chicken->unkCB0.set(1);
     unk14 = 1.0f;
     unk18 = chicken->mScale;
     unk10 = 0.0f;
 }
-#endif
 
 #ifdef NON_MATCHING
 // Same length; registers around 1.0f and the scale differ, and the game's time object is loaded once.

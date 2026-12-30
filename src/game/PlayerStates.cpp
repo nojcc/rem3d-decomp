@@ -540,10 +540,10 @@ cMajiniStateLadderStand::~cMajiniStateLadderStand() {
 }
 
 #ifdef NON_MATCHING
-// The image reaches unkCB0 through its address.
+// The original stores unk04 here instead of calling setUnk04, and two loads and two stores are in another order.
 void cMajiniStateLadderStand::vf18(uCharaBase* chara, u32 arg, const void* param) {
     uMajini* majini = static_cast<uMajini*>(chara);
-    chara->unkCB0 |= 2;
+    chara->unkCB0.set(1);
     majini->vf64(0xe05, 4, 10.0f, 0.0f, 1.0f);
     chara->mStageAdj->putUnk71(true);
     chara->mStageAdj->putUnk70(false);
@@ -577,7 +577,7 @@ void cMajiniStateLadderStand::vf2C(uCharaBase* chara) {
 }
 
 #ifdef NON_MATCHING
-// The flags are held in another register.
+// The original stores unk04 here instead of calling setUnk04.
 void cMajiniStateLadderStand::vf30(uCharaBase* chara) {
     uMajini* majini = static_cast<uMajini*>(chara);
     chara->mStageAdj->putUnk71(false);
@@ -586,7 +586,7 @@ void cMajiniStateLadderStand::vf30(uCharaBase* chara) {
     chara->mObjectAdj->FUN_005e9270(true, 0.0f);
     majini->unk1410 &= ~0x4000;
     chara->mScale = unk10;
-    chara->unkCB0 &= ~2;
+    chara->unkCB0.reset(1);
 }
 #endif
 

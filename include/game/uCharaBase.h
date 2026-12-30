@@ -1,6 +1,7 @@
 #ifndef GAME_U_CHARA_BASE_H
 #define GAME_U_CHARA_BASE_H
 
+#include "engine/MtBitArray.h"
 #include "engine/cRemoteProcedure.h"
 #include "game/Owned.h"
 #include "game/Unk00899590.h"
@@ -150,14 +151,14 @@ class uCharaBase : public uGameModel {
 
     // The names are ours.
     bool isFlag(u32 bit) const {
-        return (unkCB0 & bit) != 0;
+        return (unkCB0.getWord(0) & bit) != 0;
     }
     bool isUnkCB0() const {
         return isFlag(1);
     }
 
     Unk00899590<uCharaBase> unkC9C;
-    u32 unkCB0; // probably flags
+    MtBitArray<32> unkCB0; // probably flags
     u32 unkCB4;
     u32 unkCB8;
     u32 unkCBC; // property mSerialID

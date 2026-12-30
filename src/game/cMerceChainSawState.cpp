@@ -625,12 +625,12 @@ cMerceChainSawStateAtkCutDown::~cMerceChainSawStateAtkCutDown() {
 }
 
 #ifdef NON_MATCHING
-// Only the order of a few loads and moves, and the register that holds unkCB0, differ.
+// Only the order of a few loads and moves differs.
 void cMerceChainSawStateAtkCutDown::vf30(uCharaBase* chara) {
     uMerceEnemy* enemy = static_cast<uMerceEnemy*>(chara);
     enemy->mScale = MtFloat3(1.08f, 1.08f, 1.08f);
     enemy->FUN_004f90e0();
-    enemy->unkCB0 &= ~2;
+    enemy->unkCB0.reset(1);
     enemy->FUN_004f9e5c();
 }
 #endif
@@ -659,7 +659,7 @@ void cMerceChainSawStateAtkCutDown::vf18(uCharaBase* chara, u32 arg, const void*
         enemy->mMotionSe->FUN_005ac85c(0x12d, pos);
         enemy->FUN_004f9c58();
         enemy->FUN_004fb7c0(4);
-        enemy->unkCB0 |= 2;
+        enemy->unkCB0.set(1);
     }
 }
 #endif
@@ -713,12 +713,12 @@ cMerceChainSawStateAtkCutting::~cMerceChainSawStateAtkCutting() {
 }
 
 #ifdef NON_MATCHING
-// Only the order of a few loads and moves, and the register that holds unkCB0, differ.
+// Only the order of a few loads and moves differs.
 void cMerceChainSawStateAtkCutting::vf30(uCharaBase* chara) {
     uMerceEnemy* enemy = static_cast<uMerceEnemy*>(chara);
     enemy->mScale = MtFloat3(1.08f, 1.08f, 1.08f);
     enemy->FUN_004f90e0();
-    enemy->unkCB0 &= ~2;
+    enemy->unkCB0.reset(1);
     enemy->FUN_004f9e5c();
 }
 #endif
@@ -747,7 +747,7 @@ void cMerceChainSawStateAtkCutting::vf18(uCharaBase* chara, u32 arg, const void*
         enemy->mMotionSe->FUN_005ac85c(0x12d, pos);
         enemy->FUN_004f9c58();
         enemy->FUN_004fb7c0(4);
-        enemy->unkCB0 |= 2;
+        enemy->unkCB0.set(1);
     }
 }
 #endif

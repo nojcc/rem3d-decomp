@@ -540,7 +540,7 @@ bool uMercePopokarimuThink::FUN_0053301c(f32 limit, bool wait) {
 bool uMercePopokarimuThink::FUN_00533458() {
     if (unk68->unk1384 != 1 && unk68->unk1390 <= 0.0f) {
         uCharaBase* other = unk68->FUN_004f9f58();
-        if (other && !(other->unkCB0 & 1) && unk68->FUN_004f1ea0(unk68->mPos, other->mPos)) {
+        if (other && !other->unkCB0.test(0) && unk68->FUN_004f1ea0(unk68->mPos, other->mPos)) {
             return true;
         }
     }

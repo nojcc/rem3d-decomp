@@ -678,7 +678,7 @@ void cMercePopokarimuStateAtckDash::vf2C(uCharaBase* chara) {
                 FUN_0050c948(2);
             } else {
                 uCharaBase* player = enemy->FUN_004fcd1c(sNetworkManage::getInstance()->FUN_005e2e24());
-                if (player && (player->unkCB0 & 0x200)) {
+                if (player && player->unkCB0.test(9)) {
                     enemy->FUN_004faac8();
                     FUN_0050c948(2);
                 }
@@ -770,7 +770,7 @@ void cMercePopokarimuStateAtckDive::vf2C(uCharaBase* chara) {
                 FUN_0050c948(2);
             } else {
                 uCharaBase* player = enemy->FUN_004fcd1c(sNetworkManage::getInstance()->FUN_005e2e24());
-                if (player && (player->unkCB0 & 0x200)) {
+                if (player && player->unkCB0.test(9)) {
                     enemy->FUN_004faac8();
                     FUN_0050c948(2);
                 }
@@ -961,18 +961,15 @@ void cMercePopokarimuStateDie::vf18(uCharaBase* chara, u32 arg, const void* para
 }
 #endif
 
-#ifdef NON_MATCHING
-// Only the register of unkCB0 differs.
 void cMercePopokarimuStateDie::vf2C(uCharaBase* chara) {
     uMercePopokarimu* enemy = static_cast<uMercePopokarimu*>(chara);
     if (FUN_006ffb90() == 0) {
         if (enemy->mMotion[0].mState & 4) {
-            enemy->unkCB0 |= 1;
+            enemy->unkCB0.set(0);
             FUN_0050c860(1);
         }
     }
 }
-#endif
 
 cMercePopokarimuStateWarpIn::~cMercePopokarimuStateWarpIn() {
 }
