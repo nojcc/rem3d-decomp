@@ -23,12 +23,13 @@
 #include "engine/rArchive.h"
 #include "engine/cScopedResource.h"
 #include "game/sNetworkManage.h"
-#include "game/Unk005d224c.h"
+#include "game/sArrange.h"
 
 extern template class cScopedResource<cResource>;
 
 namespace mercs {
 
+extern template class Unk00899720<sArrange>;
 extern template class Unk00899720<sCharaBase>;
 extern template class Unk00899720<sItem>;
 extern template Unk00899464<uItem>::Iterator Unk00899464<uItem>::sNone;
@@ -73,7 +74,7 @@ inline void unkRemove(uWeapon* weapon) {
 // Numbers a new weapon; the number is not used here. The name is ours.
 inline void unkNumber(uWeapon* weapon) {
     u32 serial;
-    Unk005d224c::getInstance()->FUN_005d224c(weapon, &serial);
+    sArrange::getInstance()->FUN_005d224c(weapon, &serial);
 }
 
 // Gives a weapon the player its owner belongs to on the network. The name is ours.

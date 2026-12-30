@@ -4613,7 +4613,7 @@ vaddr,name,mangled
 005cb1f0,mercs::rScrollVisibility::~rScrollVisibility,_ZN5mercs17rScrollVisibilityD1Ev
 005d0ec4,mercs::cArrangeInfoMajini::cArrangeInfoMajini,_ZN5mercs18cArrangeInfoMajiniC1Ev
 005d15e4,mercs::rArrange::ArrangeList::ArrangeList,_ZN5mercs8rArrange11ArrangeListC1Ev
-005d224c,mercs::Unk005d224c::FUN_005d224c,_ZN5mercs11Unk005d224c12FUN_005d224cEPNS_10uCharaBaseEPj
+005d224c,mercs::sArrange::FUN_005d224c,_ZN5mercs8sArrange12FUN_005d224cEPNS_10uCharaBaseEPj
 005d9a08,mercs::FUN_005d9a08,_ZN5mercs12FUN_005d9a08Ej
 005d9a28,mercs::FUN_005d9a28,_ZN5mercs12FUN_005d9a28Ej
 005d9a48,mercs::FUN_005d9a48,_ZN5mercs12FUN_005d9a48Ej
