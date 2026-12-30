@@ -11,7 +11,8 @@ class Unk005f22e0 {
     Unk005f22e0();
     virtual ~Unk005f22e0();
 
-    void FUN_005f2234(); // clears the times and the flags
+    void FUN_005f2234();        // clears the times and the flags
+    void FUN_005f22c8(bool on); // sets or clears the lowest bit of unk0C
 
     f32 unk04;
     f32 unk08;

@@ -6,6 +6,7 @@
 
 namespace mercs {
 
+class cCharaStateBase;
 class uCallThink;
 class uCharaBase;
 
@@ -32,7 +33,9 @@ class cCharaStateManager : public MtObject {
 
     void FUN_00518514(u32 state, u32 arg1, const void* param); // probably enters the state of a number
 
-    char unk04[0x38];
+    char unk04[0x10];
+    cCharaStateBase* unk14; // probably the state it is in
+    char unk18[0x24];
     u32 unk3C;
     char unk40[0x34];
 };

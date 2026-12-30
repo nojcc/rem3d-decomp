@@ -1,6 +1,21 @@
 #include "game/uPlayer.h"
 #include "engine/sPad.h"
+#include "game/Unk004e6120.h"
+#include "game/Unk0089211c.h"
+#include "game/cAttackParam.h"
+#include "game/cFightCollision.h"
 #include "game/classId.h"
+#include "game/sActionCommand.h"
+#include "game/sGameCamera.h"
+#include "game/sGameEffect.h"
+#include "game/uCameraManage.h"
+#include "game/uCnsWaistControl.h"
+#include "game/uItem.h"
+#include "game/uLaserSight.h"
+#include "game/uWeapon.h"
+
+extern template class MtSingleton<mercs::sActionCommand>;
+extern template class MtSingleton<mercs::sGameEffect>;
 
 namespace mercs {
 
@@ -51,6 +66,61 @@ void uPlayer::vf2C(cDraw* context) {
     uCharaBase::vf2C(context);
 }
 
+void Unk0089211c::FUN_005821bc(const Unk005861f4& data) {
+    if (mpPlayer) {
+        mpPlayer->FUN_005861f4(data);
+    }
+}
+
+void Unk0089211c::FUN_00582374(const Unk00586298& data) {
+    if (mpPlayer) {
+        mpPlayer->FUN_00586298(data);
+    }
+}
+
+void Unk0089211c::FUN_005823f0(const Unk00583d28& data) {
+    if (mpPlayer) {
+        mpPlayer->FUN_00583d28(data);
+    }
+}
+
+void Unk0089211c::FUN_00582404() {
+    if (mpPlayer) {
+        mpPlayer->FUN_004febb4();
+    }
+}
+
+void uPlayer::FUN_0058428c(bool on) {
+    if (unkDE0) {
+        unkDE0->FUN_004f5ee8(on);
+    }
+}
+
+uCameraManage* uPlayer::FUN_005861c4() {
+    return unkCC0 == 3 ? static_cast<sGameCamera*>(DAT_008be7a8)->unkD90
+                       : static_cast<sGameCamera*>(DAT_008be7a8)->unkD8C;
+}
+
+void uPlayer::FUN_00581b3c(bool on) {
+    if (on) {
+        mPlayerFlag.set(0);
+    } else {
+        mPlayerFlag.reset(0);
+    }
+}
+
+void uPlayer::FUN_0058a950(bool on) {
+    if (on) {
+        mPlayerFlag.set(1);
+    } else {
+        mPlayerFlag.reset(1);
+    }
+}
+
+u32 uPlayer::FUN_0058a378() {
+    return 0;
+}
+
 const Unk0058a380* uPlayer::vfC0() {
     return 0;
 }
@@ -66,6 +136,49 @@ f32 uPlayer::vf98(const Unk00498bf0& hit) {
     return mSkillManager->FUN_005a9dbc() * damage;
 }
 
+u32 uPlayer::FUN_00588194(const Unk00498bf0* hit) {
+    u32 reaction = 0;
+    bool flagged = mStateManager->unk14 && mPlayerFlag.test(0);
+    u32 armor = 0;
+    if (hit) {
+        u32 flags = hit->unk58;
+        u32 flags2 = hit->unk5C;
+        reaction = 1;
+        if (flags & 0x10000000) {
+            reaction = 2;
+            armor = 1;
+        } else if (flags & 0x2000) {
+            reaction = 2;
+            armor = 2;
+        } else if (flags & 0x20000000) {
+            reaction = 3;
+            armor = 1;
+        } else if (flags2 & 1) {
+            reaction = 4;
+            armor = 1;
+        } else if (flags & 0x4000) {
+            reaction = 5;
+        } else if (flags & 0x8000) {
+            reaction = 6;
+        } else if (flags & 0x20000) {
+            reaction = 7;
+            armor = 2;
+        } else if (flags & 0x40000) {
+            reaction = 8;
+            armor = 1;
+        } else if (flags2 & 8) {
+            reaction = 9;
+        }
+    }
+    if (reaction == 0 && !flagged) {
+        reaction = 1;
+    }
+    if (mArmor > armor) {
+        reaction = 0;
+    }
+    return reaction;
+}
+
 #ifdef NON_MATCHING
 // The original calls FUN_0070d710 at the end of this; here the compiler inlines it instead.
 bool uPlayer::FUN_0058a9e4() {
@@ -75,6 +188,184 @@ bool uPlayer::FUN_0058a9e4() {
         }
     }
     return true;
+}
+
+// The original keeps the 0 of unkF60 in a saved register through both tests of the systems' pointers; here it is
+// loaded at the end.
+void uPlayer::vf3C() {
+    mWaistControl[0]->vf3C();
+    mWaistControl[1]->vf3C();
+    mUpperStateManager.FUN_00518108();
+    uCharaBase::vf3C();
+    if (sGameEffect::getInstance()) {
+        sGameEffect::getInstance()->FUN_005c29ac();
+    }
+    if (sActionCommand::getInstance()) {
+        sActionCommand::getInstance()->FUN_004a11e0(unkECC.get());
+    }
+    unkF58.FUN_005c6668();
+    unkF60 = 0;
+}
+
+// The original copies what getAngle returns as a block before it reads the angle about y, here and in
+// FUN_00581bfc; here the copy is missing.
+void uPlayer::FUN_00581b54(const MtVector3& target, f32 time) {
+    MtVector3 angle = getAngle();
+    f32 now = angle.y;
+    f32 to = now + FUN_004e61c0(FUN_004e6120(mPos, target) - now);
+    FUN_00581bfc(to, time);
+}
+
+void uPlayer::FUN_00581bfc(f32 angle, f32 time) {
+    MtVector3 current = getAngle();
+    unkF28 = current.y;
+    unkF2C = angle;
+    unkF30.unk00 = 0.0f;
+    unkF30.unk04 = time;
+    unkF30.unk08 = FUN_005f2118;
+}
+
+// The original has the weapon and the address of its mAttackParam in each other's registers.
+void uPlayer::FUN_00588f94(u32 id) {
+    s32 num = mAttackCollision->unk10;
+    for (s32 i = 0; i < num; i++) {
+        Unk005ed758* part = mAttackCollision->FUN_005ed758(i);
+        if (part) {
+            part->unkEA = 0;
+            part->unkE9 = 0;
+        }
+    }
+    if (id == 0) {
+        if (getIdKind(mItemPack->vf2C(mItemPack->unk2C)) == ID_WP_KNF_JILL) {
+            uWeapon* weapon = static_cast<uWeapon*>(mItemPack->vf18(mItemPack->unk2C));
+            if (weapon) {
+                OwnedPtr<cAttackParam>& param = weapon->mAttackParam;
+                for (s32 i = 0; i < param->getNum(); i++) {
+                    const rAttackParam::AttackParam* attack = param->FUN_005ad4e4(i);
+                    if (attack) {
+                        FUN_00588dc8(attack);
+                    }
+                }
+                weapon->unkF0C = 1;
+            }
+        }
+    } else {
+        OwnedPtr<cAttackParam>& param = mAttackParam;
+        for (s32 i = 0; i < param->getNum(); i++) {
+            const rAttackParam::AttackParam* attack = param->FUN_005ad4e4(i);
+            if (attack && attack->unk04 == id) {
+                FUN_00588dc8(attack);
+            }
+        }
+    }
+}
+
+// The original loads 0.0f before 1.0f, forms another motion's address before it stores mMotion[1] and keeps 0.0f in
+// two registers; here 1.0f is loaded first and the three stores follow in order.
+void uPlayer::FUN_005884ec() {
+    mMotion[1].mBlend = 1.0f;
+    mMotion[4].mBlend = 0.0f;
+    mMotion[5].mBlend = 0.0f;
+}
+
+// The original reads mActiveStatus before it sets it, and does not use what it read.
+void uPlayer::FUN_00588270() {
+    mActiveStatus = 0;
+    unkE04.FUN_005f22c8(false);
+    mItemPack->vf18(mItemPack->unk2C)->putDraw(true);
+    mItemPack->vf18(mItemPack->unk2C)->putMove(true);
+}
+
+// The original calls FUN_0070d710; here the compiler inlines it instead.
+bool uPlayer::FUN_0058a968() {
+    if (unkED0 == 2) {
+        return true;
+    }
+    if (!sPad::mpInstance->FUN_006f85b8()) {
+        return false;
+    }
+    if (unkCC0 != 1) {
+        return false;
+    }
+    if (unkED0 == 0) {
+        return false;
+    }
+    if (unkED4 == -1) {
+        return false;
+    }
+    if (FUN_0070d710()) {
+        return true;
+    }
+    return false;
+}
+
+// The original forms the member's address in other steps, and calls FUN_00697924 with a conditional movne and
+// blne; ours differs in 9 words.
+void uPlayer::FUN_005878ec(rCameraList* list, u32 no) {
+    if (mCameraList[no].mp != list) {
+        if (list) {
+            list->FUN_00697924();
+        }
+        rCameraList* old = mCameraList[no].mp;
+        mCameraList[no].mp = list;
+        if (old) {
+            old->FUN_00697960();
+        }
+    }
+}
+
+// As FUN_005878ec.
+void uPlayer::FUN_0058852c(rCnsWaistControl* res, u32 no) {
+    if (mWaistParams[no].mp != res) {
+        if (res) {
+            res->FUN_00697924();
+        }
+        rCnsWaistControl* old = mWaistParams[no].mp;
+        mWaistParams[no].mp = res;
+        if (old) {
+            old->FUN_00697960();
+        }
+    }
+}
+
+// The original keeps 0 for the pad's number in a saved register across the call to FUN_004ff06c; here it is set
+// after the call.
+bool uPlayer::FUN_00589400() {
+    bool result = false;
+    if (mItemPack->FUN_004ff06c()) {
+        result = sPad::mpInstance->FUN_006f8930(0);
+    }
+    return result;
+}
+
+// The original limits the angle through references to three values on the stack, as an inline function for that
+// would; this is written without one.
+void uPlayer::FUN_0058446c(f32 angle) {
+    f32 pitch = mWaistRotate.x + angle;
+    if (pitch < -1.2217306f) {
+        pitch = -1.2217306f;
+    } else if (pitch > 1.0471977f) {
+        pitch = 1.0471977f;
+    }
+    mWaistRotate.x = pitch;
+    uCameraManage* camera = FUN_005861c4();
+    if (camera) {
+        camera->mCameraPitch = mWaistRotate.x - (camera->isFlag(8) ? camera->mSlopePitch : camera->mSlopePitchBak);
+    }
+}
+
+// The original writes the first two motions and the last two with one strd each.
+s32 uPlayer::FUN_0070dce8(bool arg) const {
+    s32 motions[4];
+    motions[0] = 0xd00;
+    motions[1] = 0x800;
+    motions[2] = 0x900;
+    motions[3] = 0xc00;
+    s32 no = motions[mActiveStatus];
+    if (arg) {
+        no = 0xd00;
+    }
+    return no;
 }
 #endif
 

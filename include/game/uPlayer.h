@@ -1,6 +1,7 @@
 #ifndef GAME_U_PLAYER_H
 #define GAME_U_PLAYER_H
 
+#include "engine/MtBitArray.h"
 #include "engine/cScopedResource.h"
 #include "engine/rCameraList.h"
 #include "game/Unk00899590.h"
@@ -11,6 +12,7 @@
 #include "game/cCharaStateManager.h"
 #include "game/cNeckControl.h"
 #include "game/cSkillManager.h"
+#include "game/rAttackParam.h"
 #include "game/rCnsWaistControl.h"
 #include "game/uCharaBase.h"
 #include "game/uCnsWaistControl.h"
@@ -18,6 +20,9 @@
 namespace mercs {
 
 class Unk0089211c;
+struct Unk00583d28;
+struct Unk005861f4;
+struct Unk00586298;
 class cDyingControl;
 class cPlayerActionOffset;
 class uCameraManage;
@@ -55,7 +60,8 @@ class uPlayer : public uCharaBase {
     virtual const Unk0058a380* vfC0(); // none here
 
     uCameraManage* FUN_005861c4(); // the camera it is seen through
-    void FUN_00588f94(u32 arg);
+    void FUN_00588f94(u32 id);     // probably starts the attack of a number; 0 is the knife's
+    void FUN_00588dc8(const rAttackParam::AttackParam* attack);
     void FUN_005a9978();
     bool FUN_0058322c();
     bool FUN_0070d894(u32 no) const; // probably whether it may begin an action, of two kinds
@@ -67,6 +73,25 @@ class uPlayer : public uCharaBase {
     bool FUN_0070db2c() const;
     s32 FUN_0070dbd0() const; // probably the number of a set of motions
     bool FUN_0058a9e4();
+    bool FUN_0058a968(); // the same test as FUN_0058a9e4
+    void FUN_005884ec();
+    void FUN_0058428c(bool on); // passes it to the laser sight, if there is one
+    void FUN_004febb4();
+    void FUN_00583d28(const Unk00583d28& data);
+    void FUN_005861f4(const Unk005861f4& data);
+    void FUN_00586298(const Unk00586298& data);
+    u32 FUN_00588194(const Unk00498bf0* hit);             // probably how a hit is taken
+    void FUN_00581b54(const MtVector3& target, f32 time); // probably turns to face a point
+    void FUN_00581bfc(f32 angle, f32 time);               // probably turns to an angle
+    void FUN_00588270();
+    u32 FUN_0058a378(); // zero
+    bool FUN_00589400();
+    void FUN_0058446c(f32 angle); // turns the waist up or down
+    void FUN_00581b3c(bool on);   // bit 0 of mPlayerFlag
+    void FUN_0058a950(bool on);   // bit 1 of mPlayerFlag
+    void FUN_005878ec(rCameraList* list, u32 no);
+    void FUN_0058852c(rCnsWaistControl* res, u32 no);
+    s32 FUN_0070dce8(bool arg) const; // probably the number of a set of motions
 
     // The accessors of the properties. The names are ours.
     rCameraList* FUN_0070db14(u32 no) const;              // mCameraList
@@ -90,7 +115,7 @@ class uPlayer : public uCharaBase {
     u8 mRotateStatus;
     s32 mInvincibleCount;
     Unk005e535c unkD54;
-    u32 mPlayerFlag;
+    MtBitArray<32> mPlayerFlag;
     cCharaStateManager mUpperStateManager;
     OwnedPtr<cBioItemPack> mItemPack;
     uLaserSight* unkDE0;

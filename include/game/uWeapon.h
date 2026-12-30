@@ -33,7 +33,9 @@ class uWeapon : public uItem {
     u32 unkE34; // flags
     char unkE38[0x25];
     u8 unkE5D; // probably set for one that never runs out
-    char unkE5E[0x122];
+    char unkE5E[0xae];
+    u8 unkF0C; // set when a player sets up the attacks of a knife
+    char unkF0D[0x73];
     cCharaEffect::Handle unkF80;
     cCharaEffect::Handle unkF88;
     char unkF90[8];

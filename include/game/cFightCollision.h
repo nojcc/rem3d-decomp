@@ -34,7 +34,8 @@ class cFightCollision : public MtObject {
     Unk005ed758* FUN_005ed758(u32 id);
 
     u32 unk04; // probably how many it holds
-    char unk08[0xc];
+    char unk08[8];
+    s32 unk10; // probably how many parts it has
     u32 unk14;
     u8 unk18; // what FUN_005ed954 was last given
     char unk19[3];
