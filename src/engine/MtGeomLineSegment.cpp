@@ -7,6 +7,8 @@
 
 #include <float.h>
 
+MtGeomLineSegment::MyDTI MtGeomLineSegment::DTI("MtGeomLineSegment", dtiOf<MtGeomConvex>(), sizeof(MtGeomLineSegment));
+
 // Records in hit, if there is one, whether the shapes met and where along the segment; the position and normal are
 // left zero. The name is ours.
 static inline void fill(MtRayHit* hit, bool met, const f32& t) {

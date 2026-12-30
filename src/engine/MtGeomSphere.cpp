@@ -7,6 +7,8 @@
 
 #include <math.h>
 
+MtGeomSphere::MyDTI MtGeomSphere::DTI("MtGeomSphere", dtiOf<MtGeomConvex>(), sizeof(MtGeomSphere));
+
 static inline f32 dot(const MtFloat3& a, const MtFloat3& b) {
     return a.x * b.x + a.y * b.y + a.z * b.z;
 }

@@ -1,6 +1,9 @@
 #include "engine/MtGeomLineSweptSphere.h"
 #include "engine/MtIntersect.h"
 
+MtGeomLineSweptSphere::MyDTI MtGeomLineSweptSphere::DTI("MtGeomLineSweptSphere", dtiOf<MtGeomCapsule>(),
+                                                        sizeof(MtGeomLineSweptSphere));
+
 MT_NEW_INSTANCE(MtGeomLineSweptSphere)
 
 MtGeomLineSweptSphere::~MtGeomLineSweptSphere() {

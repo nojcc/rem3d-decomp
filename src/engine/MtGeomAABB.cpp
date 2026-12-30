@@ -2,6 +2,8 @@
 #include "engine/MtIntersect.h"
 #include "engine/MtPropertyList.h"
 
+MtGeomAABB::MyDTI MtGeomAABB::DTI("MtGeomAABB", dtiOf<MtGeomConvex>(), sizeof(MtGeomAABB));
+
 MT_NEW_INSTANCE(MtGeomAABB)
 
 void MtGeomAABB::vf10(MtPropertyList* list) {

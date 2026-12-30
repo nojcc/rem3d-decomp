@@ -8,8 +8,10 @@ address,name,unit
 00126788,_ZN10MtGeomAABBD0Ev,src/engine/MtGeomAABB
 001267b0,_ZN10MtGeomAABBD1Ev,src/engine/MtGeomAABB
 00126ad4,_ZN10MtGeomLine4vf30ERK10MtGeometry,src/engine/MtGeomLine
+00126b20,_ZN10MtGeomLine5MyDTID1Ev,src/engine/MtGeomLine
 00126b84,_ZN10MtGeomRayY4vf10EP14MtPropertyList,src/engine/MtGeomRay
 00126cc8,_ZN10MtGeomRayY4vf30ERK10MtGeometry,src/engine/MtGeomRay
+00126ce4,_ZN10MtGeomRayY5MyDTID1Ev,src/engine/MtGeomRay
 00126ce8,_ZN10MtGeomRayYD0Ev,src/engine/MtGeomRay
 00126d10,_ZN10MtGeometry4vf10EP14MtPropertyList,src/engine/MtGeomConvex
 00126dcc,_ZN12MtGeomConvex4vf30ERK10MtGeometry,src/engine/MtGeomConvex
@@ -529,9 +531,11 @@ address,name,unit
 001c63ac,_ZNK13MtGeomCapsule4vf48ERK9MtCapsule,src/engine/MtGeomCapsule
 001c6550,_ZN11MtGeomAABB44vf10EP14MtPropertyList,src/engine/MtGeomAABB4
 001c6610,_ZN11MtGeomAABB44vf30ERK10MtGeometry,src/engine/MtGeomAABB4
+001c66dc,_ZN11MtGeomAABB45MyDTID1Ev,src/engine/MtGeomAABB4
 001c66e0,_ZN11MtGeomAABB4D0Ev,src/engine/MtGeomAABB4
 001c6740,_ZN11MtGeomPlane4vf10EP14MtPropertyList,src/engine/MtGeomPlane
 001c6800,_ZN11MtGeomPlane4vf30ERK10MtGeometry,src/engine/MtGeomPlane
+001c681c,_ZN11MtGeomPlane5MyDTID1Ev,src/engine/MtGeomPlane
 001c6820,_ZN11MtGeomPlaneD0Ev,src/engine/MtGeomPlane
 001c6d48,_ZN11MtNetObject4vf10EP14MtPropertyList,src/engine/MtNetObject
 001c74e4,_ZN11MtNetObjectD0Ev,src/engine/MtNetObject
@@ -756,6 +760,7 @@ address,name,unit
 001def70,_ZN12MtGeomSphere4vf10EP14MtPropertyList,src/engine/MtGeomSphere
 001df26c,_ZN12MtGeomSphere4vf30ERK10MtGeometry,src/engine/MtGeomSphere
 001df280,_ZN12MtGeomSphere4vf18ER11Unk002223f4,src/engine/MtGeomSphere
+001df2e0,_ZN12MtGeomSphere5MyDTID1Ev,src/engine/MtGeomSphere
 001df438,_ZN12MtGeomSphereD0Ev,src/engine/MtGeomSphere
 001df460,_ZN12MtGeomSphereD1Ev,src/engine/MtGeomSphere
 001e88ac,_ZN12cAIPathTrace10TracePointD0Ev,src/engine/cAIPathTrace
@@ -863,10 +868,12 @@ address,name,unit
 001fbc48,_ZN13MtGeomCapsule4vf10EP14MtPropertyList,src/engine/MtGeomCapsule
 001fbfcc,_ZN13MtGeomCapsule4vf30ERK10MtGeometry,src/engine/MtGeomCapsule
 001fc01c,_ZN13MtGeomCapsule4vf18ER11Unk002223f4,src/engine/MtGeomCapsule
+001fc088,_ZN13MtGeomCapsule5MyDTID1Ev,src/engine/MtGeomCapsule
 001fc2c0,_ZN13MtGeomCapsuleD0Ev,src/engine/MtGeomCapsule
 001fc2e8,_ZN13MtGeomCapsuleD1Ev,src/engine/MtGeomCapsule
 001fc324,_ZN13MtGeomPlaneXZ4vf10EP14MtPropertyList,src/engine/MtGeomPlane
 001fc3ec,_ZN13MtGeomPlaneXZ4vf30ERK10MtGeometry,src/engine/MtGeomPlane
+001fc3f8,_ZN13MtGeomPlaneXZ5MyDTID1Ev,src/engine/MtGeomPlane
 001fc3fc,_ZN13MtGeomPlaneXZD0Ev,src/engine/MtGeomPlane
 00201b38,_ZN13MtPerformanceD0Ev,src/engine/sMain
 00201b6c,_ZN13cAIFSMCluster12FUN_00201b6cEv,src/engine/rAIFSM
@@ -986,6 +993,7 @@ address,name,unit
 00221c2c,_ZN14MtGeomCylinder4vf10EP14MtPropertyList,src/engine/MtGeomCylinder
 00221cf0,_ZN14MtGeomCylinder4vf30ERK10MtGeometry,src/engine/MtGeomCylinder
 00221d40,_ZN14MtGeomCylinder4vf18ER11Unk002223f4,src/engine/MtGeomCylinder
+00221dac,_ZN14MtGeomCylinder5MyDTID1Ev,src/engine/MtGeomCylinder
 00221fa0,_ZN14MtGeomCylinderD0Ev,src/engine/MtGeomCylinder
 00222000,_ZN14MtGeomTriangle4vf10EP14MtPropertyList,src/engine/MtGeomTriangle
 0022238c,_ZN14MtGeomTriangle4vf30ERK10MtGeometry,src/engine/MtGeomTriangle
@@ -1287,6 +1295,7 @@ address,name,unit
 002676a4,_ZN17MtGeomLineSegment4vf10EP14MtPropertyList,src/engine/MtGeomLineSegment
 0026799c,_ZN17MtGeomLineSegment4vf30ERK10MtGeometry,src/engine/MtGeomLineSegment
 002679e8,_ZN17MtGeomLineSegment4vf18ER11Unk002223f4,src/engine/MtGeomLineSegment
+00267a40,_ZN17MtGeomLineSegment5MyDTID1Ev,src/engine/MtGeomLineSegment
 00267c48,_ZN17MtGeomLineSegmentD0Ev,src/engine/MtGeomLineSegment
 00267c70,_ZN17MtGeomLineSegmentD1Ev,src/engine/MtGeomLineSegment
 00267f98,_ZN17cAIFSMNodeProcessD0Ev,src/engine/rAIFSM
@@ -1459,6 +1468,7 @@ address,name,unit
 003125ac,_ZN20rSoundAttributeSeXml4vf2CER8MtStream,src/engine/rSoundAttributeSe
 0031262c,_ZN20rSoundAttributeSeXml5MyDTID1Ev,src/engine/rSoundAttributeSe
 00312630,_ZN20rSoundAttributeSeXmlD0Ev,src/engine/rSoundAttributeSe
+00312f68,_ZN21MtGeomLineSweptSphere5MyDTID1Ev,src/engine/MtGeomLineSweptSphere
 00312f6c,_ZN21MtGeomLineSweptSphereD0Ev,src/engine/MtGeomLineSweptSphere
 00312fcc,_ZN21cGUIFontFilterShading4vf10EP14MtPropertyList,src/engine/cGUIFontFilter
 00312fd8,_ZN21cGUIFontFilterShading4vf18EP14MtPropertyList,src/engine/cGUIFontFilter
@@ -4536,10 +4546,12 @@ address,name,unit
 00694f34,_ZN9MtGeomOBB4vf10EP14MtPropertyList,src/engine/MtGeomOBB
 00695230,_ZN9MtGeomOBB4vf30ERK10MtGeometry,src/engine/MtGeomOBB
 006952e0,_ZN9MtGeomOBB4vf18ER11Unk002223f4,src/engine/MtGeomOBB
+0069534c,_ZN9MtGeomOBB5MyDTID1Ev,src/engine/MtGeomOBB
 006956a8,_ZN9MtGeomOBBD0Ev,src/engine/MtGeomOBB
 006956d0,_ZN9MtGeomOBBD1Ev,src/engine/MtGeomOBB
 0069570c,_ZN9MtGeomRay4vf10EP14MtPropertyList,src/engine/MtGeomRay
 006959f4,_ZN9MtGeomRay4vf30ERK10MtGeometry,src/engine/MtGeomRay
+00695a40,_ZN9MtGeomRay5MyDTID1Ev,src/engine/MtGeomRay
 00695a44,_ZN9MtGeomRayD0Ev,src/engine/MtGeomRay
 00696554,_ZN9MtVector3C1Ev,src/engine/nZone
 00696568,_ZN9cAIObject4vf10EP14MtPropertyList,src/engine/cAIObject
@@ -6693,11 +6705,15 @@ address,name,unit
 00740174,__sti___12_sLtSound_cpp,src/engine/sLtSound
 00740434,__sti___15_uActorModel_cpp,src/engine/uActorModel
 0074073c,__sti___12_uSoundSe_cpp,src/engine/uSoundSe
+007407bc,__sti___13_MtGeomOBB_cpp,src/engine/MtGeomOBB
+00740828,__sti___13_MtGeomRay_cpp,src/engine/MtGeomRay
 00742130,__sti___13_sResource_cpp,src/engine/sResource
 007424ec,__sti___13_uCnsGroup_cpp,src/engine/uCnsGroup
 00742684,__sti___13_uCnsScale_cpp,src/game/uCnsScale
 00742a6c,__sti___13_uEffect2D_cpp,src/engine/uEffect2D
 00742cd8,__sti___13_uLtFilter_cpp,src/engine/uLtFilter
+0074364c,__sti___14_MtGeomAABB_cpp,src/engine/MtGeomAABB
+007436b8,__sti___14_MtGeomLine_cpp,src/engine/MtGeomLine
 00746f74,__sti___14_cKillCount_cpp,src/game/cKillCount
 0074716c,__sti___14_cKillCount_cpp,src/demo/cKillCount
 00747600,__sti___14_cSkillPack_cpp,src/game/cSkillPack
@@ -6709,6 +6725,8 @@ address,name,unit
 007498e0,__sti___14_uCnsMatrix_cpp,src/engine/uCnsMatrix
 0074a5c4,__sti___14_uScheduler_cpp,src/engine/uScheduler
 0074a818,__sti___15_MtAllocator_cpp,src/engine/MtAllocator
+0074acc8,__sti___15_MtGeomAABB4_cpp,src/engine/MtGeomAABB4
+0074ad34,__sti___15_MtGeomPlane_cpp,src/engine/MtGeomPlane
 0074b600,__sti___15_cBlendState_cpp,src/engine/cBlendState
 0074b66c,__sti___15_cCameraBase_cpp,src/game/cCameraBase
 0074b6d8,__sti___15_cCameraBase_cpp,src/demo/cCameraBase
@@ -6729,6 +6747,7 @@ address,name,unit
 0074dbc0,__sti___15_sGameConfig_cpp,src/demo/sGameConfig
 0074e534,__sti___15_uConstraint_cpp,src/engine/uConstraint
 0074f70c,__sti___10_uModel_cpp,src/engine/uModel
+00750604,__sti___16_MtGeomSphere_cpp,src/engine/MtGeomSphere
 00751b54,__sti___16_PlayerStates_cpp,src/game/PlayerStates
 00755458,__sti___16_cNeckControl_cpp,src/game/cNeckControl
 00755590,__sti___16_cNeckControl_cpp,src/demo/cNeckControl
@@ -6742,12 +6761,14 @@ address,name,unit
 00759fd0,__sti___16_uModelMotion_cpp,src/engine/uModelMotion
 0075a040,__sti___16_uOrthoCamera_cpp,src/engine/uOrthoCamera
 0075a220,__sti___16_uSoundStream_cpp,src/engine/uSoundStream
+0075a710,__sti___17_MtGeomCapsule_cpp,src/engine/MtGeomCapsule
 0075df18,__sti___17_cParticleNode_cpp,src/engine/cParticleNode
 0075e5e0,__sti___17_nDrawResource_cpp,src/engine/nDrawResource
 0075e8e8,__sti___17_rCnsTinyChain_cpp,src/engine/rCnsTinyChain
 0075faac,__sti___17_uCameraManage_cpp,src/game/uCameraManage
 0075fb90,__sti___17_uCameraManage_cpp,src/demo/uCameraManage
 0075fce8,__sti___17_uCnsTinyChain_cpp,src/engine/uCnsTinyChain
+007612d4,__sti___18_MtGeomCylinder_cpp,src/engine/MtGeomCylinder
 00761344,__sti___18_MtGeomTriangle_cpp,src/engine/MtGeomTriangle
 00763cd4,__sti___18_cPrimTexHandle_cpp,src/engine/cPrimTexHandle
 007641d0,__sti___18_rLtSoundReverb_cpp,src/engine/rLtSoundReverb
@@ -6774,6 +6795,7 @@ address,name,unit
 0077a60c,__sti___20_uCnsGlobalOffset_cpp,src/game/uCnsGlobalOffset
 0077a684,__sti___20_uCnsWaistControl_cpp,src/game/uCnsWaistControl
 0077a900,__sti___20_uCnsWaistControl_cpp,src/demo/uCnsWaistControl
+0077b46c,__sti___21_MtGeomLineSegment_cpp,src/engine/MtGeomLineSegment
 0077d9fc,__sti___18_rSoundMotionSe_cpp,src/engine/rSoundMotionSe
 0077e76c,__sti___18_uSoundMotionSe_cpp,src/engine/uSoundMotionSe
 0077e998,__sti___22_cCameraControlInfo_cpp,src/game/cCameraControlInfo
@@ -6782,6 +6804,7 @@ address,name,unit
 00785680,__sti___23_uColorCorrectFilter_cpp,src/engine/uColorCorrectFilter
 00785a58,__sti___23_uScrollCollisionSbc_cpp,src/engine/uScrollCollisionSbc
 00787e90,__sti___21_rSoundAttributeSe_cpp,src/engine/rSoundAttributeSe
+007887e4,__sti___25_MtGeomLineSweptSphere_cpp,src/engine/MtGeomLineSweptSphere
 0078ba90,__sti___25_cPrimTexHandleManager_cpp,src/engine/cPrimTexHandleManager
 0078bf54,__sti___25_rLtSoundStreamRequest_cpp,src/engine/rLtSoundStreamRequest
 0078cafc,__sti___25_uMerceGatlinggunThink_cpp,src/game/uMerceGatlinggunThink

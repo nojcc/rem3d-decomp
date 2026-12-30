@@ -2,6 +2,9 @@
 #include "engine/MtGeomPlaneXZ.h"
 #include "engine/MtPropertyList.h"
 
+MtGeomPlane::MyDTI MtGeomPlane::DTI("MtGeomPlane", dtiOf<MtGeometry>(), sizeof(MtGeomPlane));
+MtGeomPlaneXZ::MyDTI MtGeomPlaneXZ::DTI("MtGeomPlaneXZ", dtiOf<MtGeometry>(), sizeof(MtGeomPlaneXZ));
+
 // MtGeomPlaneXZ is here too: its property list reads the same constant table as MtGeomPlane's.
 
 MT_NEW_INSTANCE(MtGeomPlane)

@@ -6,6 +6,8 @@
 
 #include <math.h>
 
+MtGeomCylinder::MyDTI MtGeomCylinder::DTI("MtGeomCylinder", dtiOf<MtGeomConvex>(), sizeof(MtGeomCylinder));
+
 MT_NEW_INSTANCE(MtGeomCylinder)
 
 MtGeomCylinder::~MtGeomCylinder() {

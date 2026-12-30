@@ -3,6 +3,9 @@
 #include "engine/MtGeomRayY.h"
 #include "engine/MtPropertyList.h"
 
+MtGeomRay::MyDTI MtGeomRay::DTI("MtGeomRay", dtiOf<MtGeometry>(), sizeof(MtGeomRay));
+MtGeomRayY::MyDTI MtGeomRayY::DTI("MtGeomRayY", dtiOf<MtGeometry>(), sizeof(MtGeomRayY));
+
 // MtGeomRay is here too: its property list and MtGeomRayY's read one constant table.
 
 MT_NEW_INSTANCE(MtGeomRayY)

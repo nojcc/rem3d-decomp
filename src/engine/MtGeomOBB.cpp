@@ -5,6 +5,8 @@
 
 #include <math.h>
 
+MtGeomOBB::MyDTI MtGeomOBB::DTI("MtGeomOBB", dtiOf<MtGeomConvex>(), sizeof(MtGeomOBB));
+
 MT_NEW_INSTANCE(MtGeomOBB)
 
 MtGeomOBB::~MtGeomOBB() {

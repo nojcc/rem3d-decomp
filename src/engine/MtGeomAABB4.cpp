@@ -3,6 +3,8 @@
 
 #include <math.h>
 
+MtGeomAABB4::MyDTI MtGeomAABB4::DTI("MtGeomAABB4", dtiOf<MtGeometry>(), sizeof(MtGeomAABB4));
+
 MT_NEW_INSTANCE(MtGeomAABB4)
 
 MtGeomAABB4::~MtGeomAABB4() {

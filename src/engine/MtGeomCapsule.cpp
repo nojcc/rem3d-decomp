@@ -6,6 +6,8 @@
 
 #include <math.h>
 
+MtGeomCapsule::MyDTI MtGeomCapsule::DTI("MtGeomCapsule", dtiOf<MtGeomConvex>(), sizeof(MtGeomCapsule));
+
 // Take the same amount from every component, and add it. Ours: MtVector3 itself is not known to have these.
 static inline MtVector3& operator-=(MtVector3& v, f32 amount) {
     v.x -= amount;
