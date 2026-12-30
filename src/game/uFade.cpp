@@ -83,8 +83,8 @@ void uFade::vf18() {
     if (texture) {
         texture->FUN_00697960();
     }
-    unk34 = 0x07fffffe;
-    unk32 = 6;
+    mPriority = 0x07fffffe;
+    mPass = 6;
     unk10C = 1;
     setUnk4C(Corner(0.0f, 0.0f));
     setUnk54(Corner(1.0f, 1.0f));

@@ -3627,6 +3627,7 @@ address,name,unit
 00668048,_ZN7uEffectC1Ev,src/engine/uEffect
 0066815c,_ZN7uEffectD0Ev,src/engine/uEffect
 00668274,_ZN7uEffectD1Ev,src/engine/uEffect
+00668650,_ZN7uFilter4vf10EP14MtPropertyList,src/engine/uLtFilter
 00668ba0,_ZN7uFilter5MyDTID1Ev,src/engine/uLtFilter
 0066b264,_ZN7uShadow10setMapSizeEj,src/engine/uShadow
 0066b2d0,_ZN7uShadow10setStandByEb,src/engine/uShadow

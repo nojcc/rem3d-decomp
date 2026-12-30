@@ -10,8 +10,8 @@ class uFilter : public cUnit {
 
     bool unk30; // probably whether it has anything to draw
     u8 unk31;
-    u16 unk32;
-    u32 unk34;
+    u16 mPass;
+    u32 mPriority;
 };
 
 #endif
