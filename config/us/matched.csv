@@ -2270,6 +2270,7 @@ address,name,unit
 004f8dec,_ZN5mercs11uMerceEnemy12FUN_004f8decEv,src/game/uMerceEnemy
 004f8e00,_ZN5mercs11uMerceEnemy4vf74EP9cResourcej,src/game/uMerceEnemy
 004f8f58,_ZN5mercs11uMerceEnemy4vfD0ERKNS_11Unk00498bf0E,src/game/uMerceEnemy
+004f8f6c,_ZN5mercs11uMerceEnemy12FUN_004f8f6cERKNS_11Unk00498bf0Ej,src/game/uMerceEnemy
 004f90c4,_ZN5mercs11uMerceEnemy12FUN_004f90c4Ev,src/game/uMerceEnemy
 004f90e0,_ZN5mercs11uMerceEnemy12FUN_004f90e0Ev,src/game/uMerceEnemy
 004f9c58,_ZN5mercs11uMerceEnemy12FUN_004f9c58Ev,src/game/uMerceEnemy

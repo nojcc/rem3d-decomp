@@ -35,6 +35,48 @@ bool uMerceEnemy::vf74(cResource* resource, u32 no) {
     return uEnemyBase::vf74(resource, no);
 }
 
+void uMerceEnemy::FUN_004f8f6c(const Unk00498bf0& hit, u32 kind) {
+    u8 type = 1;
+    unk1139 = FUN_004fcd9c(hit.unk44);
+    MtVector3 dir = hit.unk18;
+    u32 angle = FUN_004e6728(unkB0, dir);
+    switch (kind) {
+        case 1:
+            if (angle >= 0x200 && angle < 0x600) {
+                type = 3;
+            } else if (angle >= 0x600 && angle < 0xa00) {
+                type = 2;
+            } else if (angle >= 0xa00 && angle < 0xe00) {
+                type = 4;
+            }
+            break;
+        case 2:
+            if (angle >= 0x100 && angle < 0x300) {
+                type = 5;
+            } else if (angle >= 0x300 && angle < 0x500) {
+                type = 3;
+            } else if (angle >= 0x500 && angle < 0x700) {
+                type = 7;
+            } else if (angle >= 0x700 && angle < 0x900) {
+                type = 2;
+            } else if (angle >= 0x900 && angle < 0xb00) {
+                type = 8;
+            } else if (angle >= 0xb00 && angle < 0xd00) {
+                type = 4;
+            } else if (angle >= 0xd00 && angle < 0xf00) {
+                type = 6;
+            }
+            break;
+        default:
+            if (angle >= 0x400 && angle < 0xc00) {
+                type = 2;
+            }
+            break;
+    }
+    unk1138 = type;
+    unk1140 = dir;
+}
+
 bool uMerceEnemy::FUN_004f90c4() {
     return unk11A8.unk10 == 1;
 }
