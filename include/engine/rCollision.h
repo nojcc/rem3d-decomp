@@ -9,6 +9,10 @@
 #include "engine/cResource.h"
 #include <string.h>
 
+class MtGeometry;
+class sCollision;
+class Unk0014c964;
+
 // A collision mesh: triangles in parts, with a tree or a grid over them. The names of the header's members are those
 // of the property labels.
 class rCollision : public cResource {
@@ -139,6 +143,10 @@ class rCollision : public cResource {
     void FUN_0013f2d4(u32 num); // makes room for num materials, keeping the old ones
     PartsInfo* FUN_0016b938(u32 no);
     Vertex* FUN_0016d768(u32 no); // the first vertex of the part at no
+    // Gives func, a test of owner, the triangles of the part at index that shape reaches; true if one said so.
+    typedef bool (sCollision::*TriangleFunc)(Unk0014c964& work, u32 index, u32 flag);
+    bool FUN_00140400(u32 index, MtGeometry* shape, sCollision* owner, TriangleFunc func, Unk0014c964& work,
+                      u32 thread);
 
     // These free the old array and make a cleared one, or for the vertices an unset one. The names are ours.
     void resizeLeaf(u32 num) {

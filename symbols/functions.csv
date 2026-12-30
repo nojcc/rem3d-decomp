@@ -22,6 +22,7 @@ vaddr,name,mangled
 0012669c,MtGeomAABB::vf30,_ZN10MtGeomAABB4vf30ERK10MtGeometry
 001266e8,MtGeomAABB::vf18,_ZN10MtGeomAABB4vf18ER11Unk002223f4
 00126740,MtGeomAABB::MyDTI::~MyDTI,_ZN10MtGeomAABB5MyDTID1Ev
+00126744,MtGeomAABB::MtGeomAABB,_ZN10MtGeomAABBC1Ev
 00126788,MtGeomAABB::~MtGeomAABB,_ZN10MtGeomAABBD0Ev
 001267b0,MtGeomAABB::~MtGeomAABB,_ZN10MtGeomAABBD1Ev
 001267b4,MtGeomAABB::operator new,_ZN10MtGeomAABBnwEjj
@@ -285,6 +286,7 @@ vaddr,name,mangled
 00156634,sCollision::FUN_00156634,_ZN10sCollision12FUN_00156634Ev
 00158f20,sCollision::FUN_00158f20,_ZN10sCollision12FUN_00158f20Ev
 001592b8,sCollision::ScrColInfoOriginal::~ScrColInfoOriginal,_ZN10sCollision18ScrColInfoOriginalD0Ev
+001599d4,sCollision::FUN_001599d4,_ZN10sCollision12FUN_001599d4ERK6MtAABBR11Unk0014c964
 0015bb68,sCollision::ScrColInfoBasicBase::~ScrColInfoBasicBase,_ZN10sCollision19ScrColInfoBasicBaseD0Ev
 0015bca8,sCollision::cSbcMoveReserveInfo::cSbcMoveReserveInfo,_ZN10sCollision19cSbcMoveReserveInfoC1Ev
 0015bcb8,sCollision::cSbcMoveReserveInfo::~cSbcMoveReserveInfo,_ZN10sCollision19cSbcMoveReserveInfoD0Ev
@@ -317,6 +319,7 @@ vaddr,name,mangled
 00168010,sCollision::ScrColInfoAdjustPosition::~ScrColInfoAdjustPosition,_ZN10sCollision24ScrColInfoAdjustPositionD1Ev
 00168048,sCollision::cSbcMoveResetReserveInfo::cSbcMoveResetReserveInfo,_ZN10sCollision24cSbcMoveResetReserveInfoC1Ev
 00168058,sCollision::cSbcMoveResetReserveInfo::~cSbcMoveResetReserveInfo,_ZN10sCollision24cSbcMoveResetReserveInfoD0Ev
+00169e98,sCollision::FUN_00169e98,_ZN10sCollision12FUN_00169e98EP10MtGeometryR11Unk0014c964
 0016b938,rCollision::FUN_0016b938,_ZN10rCollision12FUN_0016b938Ej
 0016bd58,sCollision::FUN_0016bd58,_ZN10sCollision12FUN_0016bd58EjjPK8MtMatrixb
 0016d768,rCollision::FUN_0016d768,_ZN10rCollision12FUN_0016d768Ej

@@ -20,9 +20,11 @@
 #include "engine/cScrCollisionMoveMatrix.h"
 #include "engine/cSystem.h"
 #include <float.h>
+#include <string.h>
 
 struct Unk00152a88;
 struct Unk0017b300;
+class Unk0014c964;
 
 void FUN_00202c9c(); // frees the memory at a global pointer, if there is any
 
@@ -915,6 +917,34 @@ class sCollision : public cSystem {
                       TriangleInfo* hit, const Unk0017b300& param);
     bool FUN_00154d94(MtVector3& pos, const MtVector3& prev, const MtCapsule& capsule, Unk00152a88* filter,
                       TriangleInfo* hit, const Unk0017b300& param);
+    // Without a filter, and the same with a second set of tests; the last without what was met.
+    bool FUN_0014ca7c(MtVector3& pos, const MtVector3& prev, const MtSphere& sphere, TriangleInfo* hit,
+                      const Unk0017b300& param);
+    bool FUN_0014cb1c(MtVector3& pos, const MtVector3& prev, const MtCapsule& capsule, TriangleInfo* hit,
+                      const Unk0017b300& param);
+    bool FUN_0014fa30(MtVector3& pos, const MtVector3& prev, const MtSphere& sphere, TriangleInfo* hit,
+                      const Unk0017b300& param);
+    bool FUN_0014fad0(MtVector3& pos, const MtVector3& prev, const MtSphere& sphere, const Unk0017b300& param);
+    bool FUN_0014fb70(MtVector3& pos, const MtVector3& prev, const MtCapsule& capsule, TriangleInfo* hit,
+                      const Unk0017b300& param);
+    // Set the tests of work for a sphere and for a capsule; second takes the other test for one of them.
+    void FUN_0016e194(Unk0014c964& work, const Unk0017b300& param, bool second);
+    void FUN_0016fafc(Unk0014c964& work, const Unk0017b300& param, bool second);
+    bool FUN_0015082c(MtVector3& pos, const MtVector3& prev, const MtSphere& sphere, TriangleInfo* hit,
+                      const Unk0017b300& param, Unk0014c964& work);
+    bool FUN_00150954(MtVector3& pos, const MtVector3& prev, const MtCapsule& capsule, TriangleInfo* hit,
+                      const Unk0017b300& param, Unk0014c964& work);
+    bool FUN_0015f248(MtVector3& pos, const MtVector3& prev, const MtCapsule& capsule, TriangleInfo* hit,
+                      const Unk0017b300& param, Unk0014c964& work);
+    // Test against the sbcs with work: a box, or any shape.
+    bool FUN_001599d4(const MtAABB& box, Unk0014c964& work);
+    bool FUN_00169e98(MtGeometry* shape, Unk0014c964& work);
+    // Tests shape against the part at index of sbc.
+    bool FUN_001747e0(MtGeometry* shape, Sbc* sbc, u32 index, Unk0014c964& work, u32 thread);
+    // What FUN_001747e0 does for one class of shape. The name is ours.
+    template <class T> bool testPart(T* shape, Sbc* sbc, u32 index, Unk0014c964& work, u32 thread);
+    // Probably tests the triangle at index of the part that work is at.
+    bool FUN_00163c04(Unk0014c964& work, u32 index, u32 flag);
     void FUN_001540c0();
     f32 FUN_00156104(); // the ceiling angle
     // What a surface is, from the y of its normal and how it is asked for: probably 1 for ground, 2 for slope, 4 for
@@ -1007,8 +1037,8 @@ class sCollision : public cSystem {
     f32 unk48;
     f32 mAdjPosMvSkipEpsilon;
     u32 unk50;
-    u32 unk54;
-    u32 unk58;
+    // Which of the matrices of a part a test takes: probably those of thread t are at [t + 1] and [t].
+    u32 unk54[2];
     f32 unk5C;
     f32 unk60;
     f32 unk64;
@@ -1044,6 +1074,59 @@ class sCollision : public cSystem {
     f32 unk5008; // a length, kept squared
     Unk500C unk500C;
     MtVector3 unk5030;
+};
+
+// What a test against the sbcs carries. The name is the address of the first function that makes one.
+class Unk0014c964 {
+  public:
+    // Calls of the system: what the third of a set is known to be.
+    typedef void (sCollision::*PartFunc)(MtGeometry* shape, sCollision::SbcInfo& info,
+                                         sCollision::ScrColInfoBasic* query);
+    typedef void (sCollision::*Func)();
+
+    // The tests of one kind of query. Only what the third takes is known.
+    struct Funcs {
+        Func unk00;
+        Func unk08;
+        PartFunc unk10;
+        Func unk18;
+        Func unk20;
+        Func unk28;
+    };
+
+    Unk0014c964() {
+        unkE0 = 0;
+        unkE4 = 0;
+        unk94 = 0;
+        unk98 = 0;
+        unkD4 = 0;
+        unkD8 = 0;
+        unkF4 = false;
+        unkE8 = 0;
+        memset(unk04, 0, sizeof(unk04));
+    }
+
+    sCollision* unk00;
+    Funcs unk04[3];
+    u32 unk94; // the set being filled
+    u32 unk98; // the set in use
+    char unk9C[4];
+    MtGeomAABB unkA0;        // probably the box around the shape
+    const MtGeometry* unkD0; // the shape
+    sCollision::ScrColInfoBasic* unkD4;
+    const Unk0017b300* unkD8;
+    bool unkDC;
+    char unkDD[3];
+    sCollision::Sbc* unkE0;
+    u32 unkE4;
+    sCollision::SbcInfo* unkE8;
+    char unkEC[8];
+    bool unkF4; // probably set when the shape given is replaced by unk100
+    char unkF5[0xb];
+    MtGeometry* unk100;
+    Unk00152a88* unk104;
+    char unk108[0x20];
+    u32 unk128; // probably the thread
 };
 
 #endif
