@@ -186,7 +186,9 @@ class sLtSound : public cSystem {
 
     // One playing sound; the two kinds below derive from it. The types and the names are ours.
     struct Voice {
-        virtual ~Voice();
+        virtual ~Voice() {
+            releaseResource(mpSource);
+        }
         virtual void vf08(); // nothing is known of these
         virtual void vf0C();
         virtual void vf10();
@@ -217,8 +219,12 @@ class sLtSound : public cSystem {
     };
 
     // Probably a sound that is streamed from a file.
-    struct StreamVoice : public Voice {
-        virtual ~StreamVoice();
+    struct StrmVoice : public Voice {
+        virtual ~StrmVoice();
+        virtual void vf08(); // not written, nor are the other three
+        virtual void vf0C();
+        virtual void vf10();
+        virtual void vf14();
 
         void FUN_0068f774(); // releases the resources it holds
         // Lets go of everything, for the system's destructor. The names of the two are ours.
@@ -229,14 +235,26 @@ class sLtSound : public cSystem {
             releaseResource(mpSource);
         }
 
-        char unk1F0[0x110];
+        char unk1F0[0x10];
+        cResource* unk200;
+        char unk204[0x7c];
+        cResource* unk280;
+        char unk284[0x7c];
     };
 
     // Probably a sound effect held in memory.
-    struct SeVoice : public Voice {
-        static const u32 FLAG_HAS_ADPCM_STATE = 2; // the name is ours
+    struct SoundEffect : public Voice {
+        static const u32 FLAG_UNK1 = 1; // nothing is known of it; the names of the two are ours
+        static const u32 FLAG_HAS_ADPCM_STATE = 2;
 
-        virtual ~SeVoice();
+        virtual ~SoundEffect();
+        virtual void vf08(); // not written, nor are the other four
+        virtual void vf0C();
+        virtual void vf10();
+        virtual void vf14();
+        virtual void vf18();
+
+        void FUN_006845bc(); // stops it and releases what it holds
 
         // Gives back what the source copied into mAdpcmState. The name is ours.
         void releaseAdpcmState() {
@@ -258,9 +276,16 @@ class sLtSound : public cSystem {
             releaseResource(mpSource);
         }
 
-        char unk1F0[0x54];
+        char unk1F0[0x43];
+        u8 unk233;
+        char unk234[0x8];
+        cResource* unk23C;
+        char unk240[0x4];
         u32 mFlags;
-        char unk248[0xe4];
+        char unk248[0x4];
+        u32 unk24C;
+        Unk00267658 unk250;
+        char unk25C[0xd0];
         rLtSoundSource::AdpcmState mAdpcmState;
         char unk348[0x30];
     };
@@ -453,8 +478,8 @@ class sLtSound : public cSystem {
     bool mPauseRequest; // the names of these two are ours
     bool mPaused;
     char unk13[0x5];
-    StreamVoice mStreamVoice[STREAM_VOICE_COUNT];
-    SeVoice mSeVoice[SE_VOICE_COUNT];
+    StrmVoice mStreamVoice[STREAM_VOICE_COUNT];
+    SoundEffect mSeVoice[SE_VOICE_COUNT];
     Request mRequest[REQUEST_COUNT];
     char unk8BD8[0x700];
     Unk00267658 mRequestLock;

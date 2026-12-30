@@ -3580,6 +3580,8 @@ address,name,unit
 00683554,_ZN8sLtSound12FUN_00683554Eb,src/engine/sLtSound
 0068364c,_ZN8sLtSound12FUN_0068364cEb,src/engine/sLtSound
 00683650,_ZN8sLtSound12FUN_00683650EP9cResourcejP8MtObjectj,src/engine/sLtSound
+006845bc,_ZN8sLtSound11SoundEffect12FUN_006845bcEv,src/engine/sLtSound
+006847bc,_ZN8sLtSound11SoundEffectD1Ev,src/engine/sLtSound
 00684818,_ZN8sLtSound12FUN_00684818EP9cResourcejP8MtObjectj,src/engine/sLtSound
 00684884,_ZN8sLtSound12FUN_00684884Ejjj,src/engine/sLtSound
 00685a24,_ZN8sLtSound12FUN_00685a24EP9cResourcejP8MtObjectj,src/engine/sLtSound
@@ -3657,6 +3659,7 @@ address,name,unit
 0068f5a8,_ZN8sLtSound6ReverbD1Ev,src/engine/sLtSound
 0068f5c0,_ZN8sLtSound12FUN_0068f5c0EP9cResourcejP8MtObjectj,src/engine/sLtSound
 0068f62c,_ZN8sLtSound7Request12FUN_0068f62cEv,src/engine/sLtSound
+0068f774,_ZN8sLtSound9StrmVoice12FUN_0068f774Ev,src/engine/sLtSound
 00690f18,_ZN8sLtSound12FUN_00690f18EiPN14uSoundSequence7ChannelE,src/engine/sLtSound
 006917b8,_ZN8sLtSound12FUN_006917b8EP9cResourcejP8MtObjectjj,src/engine/sLtSound
 00691824,_ZN8sLtSound12FUN_00691824EP9cResourcejP8MtObjectP6uModelijj,src/engine/sLtSound

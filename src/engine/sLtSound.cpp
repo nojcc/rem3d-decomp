@@ -35,6 +35,39 @@ sLtSound::~sLtSound() {
 }
 #endif
 
+sLtSound::SoundEffect::~SoundEffect() {
+    releaseResource(unk23C);
+    releaseResource(mpSource);
+}
+
+// 00690e64. Not matched: the original calls FUN_0068f774 here, and with only this call of it in the file the compiler
+// puts it in place. The others are in functions that are not written.
+#ifdef NON_MATCHING
+sLtSound::StrmVoice::~StrmVoice() {
+    FUN_0068f774();
+}
+#endif
+
+void sLtSound::StrmVoice::FUN_0068f774() {
+    releaseResource(unk280);
+    releaseResource(unk200);
+    releaseResource(mpSource);
+}
+
+void sLtSound::SoundEffect::FUN_006845bc() {
+    mState = 0;
+    if (mpSource) {
+        mpSource->FUN_002320bc();
+        releaseAdpcmState();
+    }
+    vf14();
+    releaseResource(unk23C);
+    releaseResource(mpSource);
+    unk24C &= ~0x10000;
+    mFlags &= ~FLAG_UNK1;
+    unk233 = 0;
+}
+
 void sLtSound::CategoryFilter::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mEnable", &mEnable));
     list->FUN_002234b8(MtProperty(this, "mType", &mType));
@@ -691,7 +724,7 @@ u8 sLtSound::FUN_00687a9c(const cResource* resource, s32 id, s32 owner) {
         return 0;
     }
     for (u32 i = 0; i < mSeVoiceNum; ++i) {
-        SeVoice& voice = mSeVoice[i];
+        SoundEffect& voice = mSeVoice[i];
         if (voice.isInUse() && voice.matches(resource, id, owner)) {
             return mSeVoice[i].mState;
         }
