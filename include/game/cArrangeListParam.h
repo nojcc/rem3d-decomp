@@ -30,15 +30,8 @@ class cArrangeListParam : public MtObject {
         s32 mDataNo;
     };
 
-    cArrangeListParam() : mArrangeList(false) {
-        mpResource = 0;
-        mResourcePath = "";
-    }
-    virtual ~cArrangeListParam() {
-        releaseResource(mpResource);
-        mResourcePath = "";
-        mArrangeList.deleteAll();
-    }
+    cArrangeListParam();
+    virtual ~cArrangeListParam();
     virtual void vf10(MtPropertyList* list);
 
     cResource* FUN_006f4ee8() const;             // the resource

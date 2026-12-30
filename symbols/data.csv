@@ -929,6 +929,7 @@ vaddr,name,unit
 00879bc4,_ZTVN5mercs11sGameConfigE,
 00879d4c,_ZTVN5mercs11uActionIcon10cIconParamE,
 0087b318,_ZTVN5mercs17cArrangeListParam12cArrangeListE,
+0087b34c,_ZTVN5mercs17cArrangeListParamE,
 0087dfb8,_ZTVN5mercs23uGUI_CharacterSelectSub5MyDTIE,
 0087dfcc,_ZTVN5mercs23uGUI_CharacterSelectSubE,
 0087e438,_ZTVN5mercs7uBioGUI5MyDTIE,

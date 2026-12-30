@@ -3004,10 +3004,14 @@ vaddr,name,mangled
 0049eebc,mercs::cActionCommand::~cActionCommand,_ZN5mercs14cActionCommandD1Ev
 004a0698,mercs::sActionCommand::FUN_004a0698,_ZN5mercs14sActionCommand12FUN_004a0698Ev
 004a11e0,mercs::sActionCommand::FUN_004a11e0,_ZN5mercs14sActionCommand12FUN_004a11e0EPNS_14cActionCommandE
+004aaf1c,mercs::cArrangeListParam::FUN_004aaf1c,_ZN5mercs17cArrangeListParam12FUN_004aaf1cEP9cResource
 004ab018,mercs::cArrangeListParam::cArrangeList::vf10,_ZN5mercs17cArrangeListParam12cArrangeList4vf10EP14MtPropertyList
 004ab1a4,mercs::cArrangeListParam::cArrangeList::MyDTI::~MyDTI,_ZN5mercs17cArrangeListParam12cArrangeList5MyDTID1Ev
 004ab1a8,mercs::cArrangeListParam::cArrangeList::~cArrangeList,_ZN5mercs17cArrangeListParam12cArrangeListD0Ev
 004ab404,mercs::cArrangeListParam::FUN_004ab404,_ZN5mercs17cArrangeListParam12FUN_004ab404EPNS0_12cArrangeListEi
+004ab54c,mercs::cArrangeListParam::cArrangeListParam,_ZN5mercs17cArrangeListParamC1Ev
+004ab59c,mercs::cArrangeListParam::~cArrangeListParam,_ZN5mercs17cArrangeListParamD0Ev
+004ab5c8,mercs::cArrangeListParam::~cArrangeListParam,_ZN5mercs17cArrangeListParamD1Ev
 004ae820,mercs::Unk004ae820::FUN_004ae820,_ZN5mercs11Unk004ae82012FUN_004ae820Ej
 004b0f04,mercs::uBioGUI::FUN_004b0f04,_ZN5mercs7uBioGUI12FUN_004b0f04Eah
 004b2f70,mercs::Unk004b3048::FUN_004b2f70,_ZN5mercs11Unk004b304812FUN_004b2f70Ev
@@ -7780,6 +7784,7 @@ vaddr,name,mangled
 006f4f7c,mercs::cArrangeListParam::cArrangeList::getDTI,_ZNK5mercs17cArrangeListParam12cArrangeList6getDTIEv
 006f4f88,mercs::cArrangeListParam::FUN_006f4f88,_ZNK5mercs17cArrangeListParam12FUN_006f4f88Ei
 006f4f94,mercs::cArrangeListParam::FUN_006f4f94,_ZNK5mercs17cArrangeListParam12FUN_006f4f94Ev
+006f4f9c,mercs::cArrangeListParam::MyDTI::newInstance,_ZNK5mercs17cArrangeListParam5MyDTI11newInstanceEv
 006f5020,mercs::cArrangeListParam::getDTI,_ZNK5mercs17cArrangeListParam6getDTIEv
 006f5e40,mercs::uGUI_CutIn::FUN_006f5e40,_ZNK5mercs10uGUI_CutIn12FUN_006f5e40Ev
 006f5f34,mercs::uGUI_CutIn::FUN_006f5f34,_ZNK5mercs10uGUI_CutIn12FUN_006f5f34Ev

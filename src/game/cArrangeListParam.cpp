@@ -4,16 +4,30 @@
 
 namespace mercs {
 
-#ifdef NON_MATCHING
-// These three match, as does the destructor in the header, but cannot be placed: they call the string assignment out
-// of line, and the copy the compiler emits of the inline one is not the original's.
 MT_NEW_INSTANCE(cArrangeListParam)
 
 MT_NEW_INSTANCE(cArrangeListParam::cArrangeList)
 
+#ifdef NON_MATCHING
+// Matches, but cannot be placed: its "" is in the file's constant table, which is not complete.
+cArrangeListParam::cArrangeListParam() : mArrangeList(false) {
+    mpResource = 0;
+    mResourcePath.FUN_0066e958("");
+}
+#endif
+
+#ifdef NON_MATCHING
+// Both destructors match, but cannot be placed: their "" is in the file's constant table, which is not complete.
+cArrangeListParam::~cArrangeListParam() {
+    releaseResource(mpResource);
+    mResourcePath.FUN_0066e958("");
+    mArrangeList.deleteAll();
+}
+#endif
+
 void cArrangeListParam::FUN_004aaf1c(cResource* res) {
     releaseResource(mpResource);
-    mResourcePath = "";
+    mResourcePath.FUN_0066e958("");
     if (res) {
         if (res->mAttr & 8) {
             mpResource = FUN_006a3634(sResource::mpInstance, res, 1);
@@ -21,11 +35,10 @@ void cArrangeListParam::FUN_004aaf1c(cResource* res) {
             mpResource = res;
             mpResource->FUN_00697924();
         }
-        mResourcePath = mpResource->mPath;
+        mResourcePath.FUN_0066e958(mpResource->mPath);
     }
     mArrangeList.deleteAll();
 }
-#endif
 
 #ifdef NON_MATCHING
 // The offsets into the file's constant table differ: its first 92 bytes belong to functions of another class, not
