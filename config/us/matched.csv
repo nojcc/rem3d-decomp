@@ -3351,6 +3351,7 @@ address,name,unit
 0063c258,_ZN6uModel12JointDAGNode5MyDTID1Ev,src/engine/uModel
 0063c25c,_ZN6uModel12JointDAGNodeD0Ev,src/engine/uModel
 0063ce68,_ZN6uModel12FUN_0063ce68Ej,src/engine/uModel
+0063d7a0,_ZN6uModel12FUN_0063d7a0Ev,src/engine/uModel
 0063d910,_ZN6uModel4vf10EP14MtPropertyList,src/engine/uModelProperty
 0063f6cc,_ZN6uModel12FUN_0063f6ccEv,src/engine/uModel
 0063f6d4,_ZN6uModel12FUN_0063f6d4Ej,src/engine/uModel

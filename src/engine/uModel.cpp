@@ -200,9 +200,7 @@ const rMotionList::Motion* uModel::FUN_0063ce68(u32 no) {
     return list->getMotion(no & 0xff);
 }
 
-// NON_MATCHING: register allocation only, in the second loop: its counter, the offset of mpConstraint and what is read
-// of a joint are in other registers; 23 of 91 words off. The walk of markWithParents written out here matches.
-#ifdef NON_MATCHING
+// The walk over the parents is written out: with markWithParents in its place the second loop uses other registers.
 void uModel::FUN_0063d7a0() {
     Joint work;
     u32 num = unk258;
@@ -218,13 +216,16 @@ void uModel::FUN_0063d7a0() {
         if (unk25C[i].mpConstraint) {
             Joint* joint = &unk25C[i];
             if (joint->unk9C == this) {
-                markWithParents(joint);
+                joint->unk98_16 = 1;
+                while (joint->mParent != 255) {
+                    joint = FUN_006428b8(joint->mParent);
+                    joint->unk98_16 = 1;
+                }
             }
         }
     }
     FUN_0063febc();
 }
-#endif
 
 u32 uModel::FUN_0063f6cc() {
     return sizeof(mpMotionList) / sizeof(mpMotionList[0]);
