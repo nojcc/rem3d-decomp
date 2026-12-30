@@ -94,7 +94,15 @@ class uMerceEnemy : public uEnemyBase {
     void FUN_004fb83c(); // sets the last motion of unk11D4
     bool FUN_004fb924();
     bool FUN_004fb93c();
-    void FUN_004fb96c();                       // sets the fourth
+    void FUN_004fb96c();      // sets the fourth
+    u32 FUN_004fab1c(u32 no); // probably what of sequence no of its motion has just been set
+    void FUN_004fbbc4();
+    void FUN_004fc1f8();
+    static f32 FUN_004fc284(f32 from, f32 to); // to, turned to lie within half a turn of from
+    // The accessors of mCameraList as a property.
+    void FUN_004fb9dc(u32 num); // does nothing
+    rCameraList* FUN_006fd4a0(u32 no) const;
+    u32 FUN_006fd4b8() const;
     bool FUN_004fadcc(const Unk00498bf0* hit); // false when a player's hit comes from far off
     void FUN_004fabac();                       // sets the second
     void FUN_004faeac();                       // sets the first

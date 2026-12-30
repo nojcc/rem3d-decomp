@@ -1,4 +1,5 @@
 #include "game/uMerceEnemy.h"
+#include "engine/MtMath.h"
 #include "game/Unk004e6120.h"
 #include "game/FrameTime.h"
 #include "game/getDistanceXZ.h"
@@ -24,15 +25,12 @@ void uMerceEnemy::FUN_004f90e0() {
     sEnemy::getInstance()->FUN_00570370(getSerialID());
 }
 
-#ifdef NON_MATCHING
-// The original reads the pointer to sEnemy after the two serial IDs; ours reads it before them.
 void uMerceEnemy::FUN_004f9c58() {
     uCharaBase* target = getTargetPlayer();
     if (target) {
-        sEnemy::getInstance()->FUN_00570b00(target->unkCBC, unkCBC);
+        sEnemy::getInstance()->FUN_00570b00(target->getSerialID(), getSerialID());
     }
 }
-#endif
 
 uMerceEnemy::AddPlacement* uMerceEnemy::FUN_004f9da0() {
     return &unk11A8;
@@ -105,6 +103,11 @@ void uMerceEnemy::FUN_004faac8() {
     }
 }
 #endif
+
+u32 uMerceEnemy::FUN_004fab1c(u32 no) {
+    Motion& motion = *getMotion(0);
+    return motion.FUN_00643aac(no, motion.mFrame, motion.mPrevFrame) & ~motion.mPrevSequence[no];
+}
 
 uCharaBase* uMerceEnemy::FUN_004fab58() {
     return sPlayer::getInstance()->FUN_00572f68(getPos());
@@ -210,6 +213,32 @@ void uMerceEnemy::FUN_004fb998() {
 
 bool uMerceEnemy::FUN_004fb9c4() {
     return unk12BC.unk05 == 2;
+}
+
+void uMerceEnemy::FUN_004fb9dc(u32 num) {
+}
+
+#ifdef NON_MATCHING
+// Here FUN_004fcd1c is inlined, which the original calls.
+void uMerceEnemy::FUN_004fc1f8() {
+    uCharaBase* player = FUN_004fcd1c(sNetworkManage::getInstance()->FUN_005e2e24());
+    if (player && unk12BC.unk05 == 2) {
+        if (unk136C.unk10 && unk1362 && static_cast<uPlayer*>(player)->FUN_0070db2c() && unk1360 && unk1361) {
+            FUN_004fbbc4();
+        }
+        unk136C.unk10++;
+    }
+}
+#endif
+
+f32 uMerceEnemy::FUN_004fc284(f32 from, f32 to) {
+    f32 difference = to - from;
+    if (difference < -MT_PI) {
+        to += MT_PI * 2.0f;
+    } else if (difference > MT_PI) {
+        to -= MT_PI * 2.0f;
+    }
+    return to;
 }
 
 void uMerceEnemy::vf78() {
@@ -572,6 +601,18 @@ uCharaBase* uMerceEnemy::FUN_004fcd1c(u32 no) {
 
 void uMerceEnemy::vfDC(u32 state, u32 arg1) {
     mStateManager->FUN_00518514(state, arg1, 0);
+}
+
+rCameraList* uMerceEnemy::FUN_006fd4a0(u32 no) const {
+    if (no < 3) {
+        const cScopedResource<rCameraList>& holder = mCameraList[no];
+        return holder.mp;
+    }
+    return 0;
+}
+
+u32 uMerceEnemy::FUN_006fd4b8() const {
+    return unk1298;
 }
 
 } // namespace mercs

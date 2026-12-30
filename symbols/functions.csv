@@ -2555,6 +2555,7 @@ vaddr,name,mangled
 004faa10,mercs::uMerceEnemy::FUN_004faa10,_ZN5mercs11uMerceEnemy12FUN_004faa10Ev
 004faa68,mercs::uMerceEnemy::FUN_004faa68,_ZN5mercs11uMerceEnemy12FUN_004faa68Ev
 004faac8,mercs::uMerceEnemy::FUN_004faac8,_ZN5mercs11uMerceEnemy12FUN_004faac8Ev
+004fab1c,mercs::uMerceEnemy::FUN_004fab1c,_ZN5mercs11uMerceEnemy12FUN_004fab1cEj
 004fab58,mercs::uMerceEnemy::FUN_004fab58,_ZN5mercs11uMerceEnemy12FUN_004fab58Ev
 004fab6c,mercs::uMerceEnemy::FUN_004fab6c,_ZN5mercs11uMerceEnemy12FUN_004fab6cEv
 004fabac,mercs::uMerceEnemy::FUN_004fabac,_ZN5mercs11uMerceEnemy12FUN_004fabacEv
@@ -2579,7 +2580,10 @@ vaddr,name,mangled
 004fb96c,mercs::uMerceEnemy::FUN_004fb96c,_ZN5mercs11uMerceEnemy12FUN_004fb96cEv
 004fb998,mercs::uMerceEnemy::FUN_004fb998,_ZN5mercs11uMerceEnemy12FUN_004fb998Ev
 004fb9c4,mercs::uMerceEnemy::FUN_004fb9c4,_ZN5mercs11uMerceEnemy12FUN_004fb9c4Ev
+004fb9dc,mercs::uMerceEnemy::FUN_004fb9dc,_ZN5mercs11uMerceEnemy12FUN_004fb9dcEj
 004fbee4,mercs::uCharaBase::FUN_004fbee4,_ZN5mercs10uCharaBase12FUN_004fbee4Ejj
+004fc1f8,mercs::uMerceEnemy::FUN_004fc1f8,_ZN5mercs11uMerceEnemy12FUN_004fc1f8Ev
+004fc284,mercs::uMerceEnemy::FUN_004fc284,_ZN5mercs11uMerceEnemy12FUN_004fc284Eff
 004fc2cc,mercs::uMerceEnemy::vf100,_ZN5mercs11uMerceEnemy5vf100Ejj
 004fc3f4,mercs::uMerceEnemy::FUN_004fc3f4,_ZN5mercs11uMerceEnemy12FUN_004fc3f4Ev
 004fc61c,mercs::uMerceEnemy::vfF8,_ZN5mercs11uMerceEnemy4vfF8Ev
@@ -5954,6 +5958,8 @@ vaddr,name,mangled
 006fd344,mercs::cMerceState::MyDTI::newInstance,_ZNK5mercs11cMerceState5MyDTI11newInstanceEv
 006fd3c8,mercs::rEnemyParam::cParam::MyDTI::newInstance,_ZNK5mercs11rEnemyParam6cParam5MyDTI11newInstanceEv
 006fd41c,mercs::rEnemyParam::cParam::getDTI,_ZNK5mercs11rEnemyParam6cParam6getDTIEv
+006fd4a0,mercs::uMerceEnemy::FUN_006fd4a0,_ZNK5mercs11uMerceEnemy12FUN_006fd4a0Ej
+006fd4b8,mercs::uMerceEnemy::FUN_006fd4b8,_ZNK5mercs11uMerceEnemy12FUN_006fd4b8Ev
 006fd8a4,mercs::cBioItemPack::vf30,_ZNK5mercs12cBioItemPack4vf30Ej
 006fd8c8,mercs::cBioItemPack::MyDTI::newInstance,_ZNK5mercs12cBioItemPack5MyDTI11newInstanceEv
 006fd970,mercs::cBioItemPack::getDTI,_ZNK5mercs12cBioItemPack6getDTIEv

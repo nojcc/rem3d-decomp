@@ -1970,6 +1970,7 @@ address,name,unit
 004f8f58,_ZN5mercs11uMerceEnemy4vfD0ERKNS_11Unk00498bf0E,src/game/uMerceEnemy
 004f90c4,_ZN5mercs11uMerceEnemy12FUN_004f90c4Ev,src/game/uMerceEnemy
 004f90e0,_ZN5mercs11uMerceEnemy12FUN_004f90e0Ev,src/game/uMerceEnemy
+004f9c58,_ZN5mercs11uMerceEnemy12FUN_004f9c58Ev,src/game/uMerceEnemy
 004f9da0,_ZN5mercs11uMerceEnemy12FUN_004f9da0Ev,src/game/uMerceEnemy
 004f9dac,_ZN5mercs11uMerceEnemy12FUN_004f9dacEv,src/game/uMerceEnemy
 004f9dc0,_ZN5mercs11uMerceEnemy12FUN_004f9dc0Eb,src/game/uMerceEnemy
@@ -1977,6 +1978,7 @@ address,name,unit
 004fa67c,_ZN5mercs11uMerceEnemy4vfC0Ei,src/game/uMerceEnemy
 004faa10,_ZN5mercs11uMerceEnemy12FUN_004faa10Ev,src/game/uMerceEnemy
 004faa68,_ZN5mercs11uMerceEnemy12FUN_004faa68Ev,src/game/uMerceEnemy
+004fab1c,_ZN5mercs11uMerceEnemy12FUN_004fab1cEj,src/game/uMerceEnemy
 004fab58,_ZN5mercs11uMerceEnemy12FUN_004fab58Ev,src/game/uMerceEnemy
 004fab6c,_ZN5mercs11uMerceEnemy12FUN_004fab6cEv,src/game/uMerceEnemy
 004fabac,_ZN5mercs11uMerceEnemy12FUN_004fabacEv,src/game/uMerceEnemy
@@ -1990,6 +1992,8 @@ address,name,unit
 004fb96c,_ZN5mercs11uMerceEnemy12FUN_004fb96cEv,src/game/uMerceEnemy
 004fb998,_ZN5mercs11uMerceEnemy12FUN_004fb998Ev,src/game/uMerceEnemy
 004fb9c4,_ZN5mercs11uMerceEnemy12FUN_004fb9c4Ev,src/game/uMerceEnemy
+004fb9dc,_ZN5mercs11uMerceEnemy12FUN_004fb9dcEj,src/game/uMerceEnemy
+004fc284,_ZN5mercs11uMerceEnemy12FUN_004fc284Eff,src/game/uMerceEnemy
 004fc3f4,_ZN5mercs11uMerceEnemy12FUN_004fc3f4Ev,src/game/uMerceEnemy
 004fc61c,_ZN5mercs11uMerceEnemy4vfF8Ev,src/game/uMerceEnemy
 004fc658,_ZN5mercs11uMerceEnemy4vf3CEv,src/game/uMerceEnemy
@@ -4710,6 +4714,8 @@ address,name,unit
 006fd344,_ZNK5mercs11cMerceState5MyDTI11newInstanceEv,src/game/cMerceState
 006fd3c8,_ZNK5mercs11rEnemyParam6cParam5MyDTI11newInstanceEv,src/game/rEnemyParam
 006fd41c,_ZNK5mercs11rEnemyParam6cParam6getDTIEv,src/game/rEnemyParam
+006fd4a0,_ZNK5mercs11uMerceEnemy12FUN_006fd4a0Ej,src/game/uMerceEnemy
+006fd4b8,_ZNK5mercs11uMerceEnemy12FUN_006fd4b8Ev,src/game/uMerceEnemy
 006fd8a4,_ZNK5mercs12cBioItemPack4vf30Ej,src/game/cItemPack
 006fd970,_ZNK5mercs12cBioItemPack6getDTIEv,src/game/cItemPack
 006fd97c,_ZNK5mercs12cBioItemPack4vf2CEj,src/game/cItemPack
