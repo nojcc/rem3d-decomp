@@ -2,6 +2,7 @@
 #define ENGINE_S_RESOURCE_H
 
 #include "engine/cResource.h"
+#include "engine/MtString.h"
 #include "engine/cSystem.h"
 
 class rVramLoadList;
@@ -10,20 +11,30 @@ class rVramLoadList;
 class sResource : public cSystem {
     MT_CLASS(sResource)
 
-    // What is kept of each resource class. The names of the members are ours.
+    // What is kept of each resource class. The names of mAttr and mExt are the property names; mpDTI's is ours.
     class TypeInfo : public MtObject {
         MT_CLASS(TypeInfo)
 
-        TypeInfo() : mAttr(0), mpExtension(0), mpDTI(0) {
+        TypeInfo() : mAttr(0), mExt(0), mpDTI(0) {
         }
+        virtual void vf10(MtPropertyList* list);
+
+        // What the property list shows of the registration; the setters do nothing. The names of these are ours.
+        const char* getName() const;
+        void setName(const char* name);
+        const char* getSuper() const;
+        void setSuper(const char* name);
+        u32 getSize() const;
+        void setSize(u32 size);
 
         u32 mAttr;
-        const char* mpExtension;
+        const char* mExt; // the extension of the class's files
         const MtDTI* mpDTI;
     };
 
     // Probably starts the system; what the two numbers are is not known. The factory passes 0x100000 and 0x28000.
     sResource(u32 unk0, u32 unk1);
+    virtual void vf10(MtPropertyList* list);
     virtual ~sResource();
     virtual void vf18(); // calls vf28 64 times
     virtual void vf1C();
@@ -48,7 +59,8 @@ class sResource : public cSystem {
             unk88 = 0;
             unk8C = 0;
         }
-        virtual ~RemoteInfo();
+        virtual ~RemoteInfo() {
+        }
         virtual void vf10(MtPropertyList* list);
 
         // The getters and setters of the two names.
@@ -73,6 +85,7 @@ class sResource : public cSystem {
 
     // The names of the members are ours.
     static MtAllocator* FUN_006a36f4();                // the class's allocator
+    void FUN_006a33e4();                               // what the button "Build Archive" calls
     void FUN_006a39d0(cResource* resource, u32 probe); // takes a resource out of the table by its ID
     void FUN_006a478c(rVramLoadList* list);            // adds to the lists
     void FUN_006a4aa0(rVramLoadList* list);            // takes out of them
@@ -91,14 +104,25 @@ class sResource : public cSystem {
 
     static sResource* mpInstance;
 
+    // Where a member has a property, the name is the property's.
     TypeInfo mTypeInfo[1024];
     u32 mTypeNum;
-    char unk4018[0x14];
+    MtString mRootDirectory;
+    MtString mResourcePath;
+    MtString mNativePath;
+    MtString mResourceFolder;
+    MtString mNativeFolder;
     cResource* mpResources[2048][4]; // the resources by the low bits of their IDs
-    char unkC02C[0x14];
+    char unkC02C[4];
+    bool mOptimizeEnable;
+    bool mBuildComplete;
+    char unkC032[3];
+    bool mAutoUpdate;
+    char unkC036[0xa];
     u32 unkC040; // probably the id of the thread that loads
-    char unkC044[0x14];
-    u32 unkC058;
+    char unkC044[0x10];
+    u32 mLoaderWaitTime;
+    u32 mLoaderActiveTime;
     bool unkC05C;
     bool unkC05D;
     u32 mVramLoadNum;

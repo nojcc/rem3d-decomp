@@ -7,6 +7,14 @@
 #include <string.h>
 
 MT_NEW_INSTANCE(sResource::RemoteInfo)
+MT_NEW_INSTANCE(sResource::TypeInfo)
+MT_NEW_INSTANCE_ARGS(sResource, (0x100000, 0x28000))
+
+sResource::RemoteInfo::MyDTI sResource::RemoteInfo::DTI("sResource::RemoteInfo", dtiOf<MtObject>(),
+                                                        sizeof(sResource::RemoteInfo));
+sResource::TypeInfo::MyDTI sResource::TypeInfo::DTI("sResource::TypeInfo", dtiOf<MtObject>(),
+                                                    sizeof(sResource::TypeInfo));
+sResource::MyDTI sResource::DTI("sResource", dtiOf<cSystem>(), sizeof(sResource));
 
 void sResource::RemoteInfo::setFolderName(const char* name) {
     snprintf(mFolderName, sizeof(mFolderName), "%s", name);
@@ -28,14 +36,6 @@ const char* sResource::RemoteInfo::getPCName() {
     return mPCName;
 }
 
-// The game has this as an inline member of the class. It is here because what would emit it is the table of virtual
-// functions, which needs vf10.
-sResource::RemoteInfo::~RemoteInfo() {
-}
-
-#ifdef NON_MATCHING
-// Short of the game's: the game calls the function that adds a property, as it does in a file with more callers of
-// it. The other classes of the file are not declared yet.
 void sResource::RemoteInfo::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mEnable", &mEnable, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "mPCName", MtProperty::TYPE_CSTRING, &sResource::RemoteInfo::getPCName,
@@ -43,7 +43,6 @@ void sResource::RemoteInfo::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mFolderName", MtProperty::TYPE_CSTRING, &sResource::RemoteInfo::getFolderName,
                                   &sResource::RemoteInfo::setFolderName));
 }
-#endif
 
 MtAllocator* sResource::FUN_006a36f4() {
     return DTI.FUN_008048e0();
@@ -88,10 +87,7 @@ void sResource::FUN_006a478c(rVramLoadList* list) {
 }
 #endif
 
-// 006a4a18. Not matched: it reads the thread handle from the file's constant table, which also holds the pointers
-// that the vf10 functions of this file use, and those are not written.
-#ifdef NON_MATCHING
-// The name is ours.
+// The name is ours. The local is needed for the order in which the two are compared.
 static inline bool isCurrentThread(u32 id) {
     u32 current = getCurrentThreadId();
     return id == current;
@@ -106,7 +102,6 @@ void sResource::FUN_006a4a18() {
         } while (unkC05D);
     }
 }
-#endif
 
 void sResource::FUN_006a4aa0(rVramLoadList* list) {
     if (!list) {
@@ -137,7 +132,7 @@ void sResource::FUN_006a4b30() {
 }
 
 void sResource::FUN_006a4b44(u32 value) {
-    unkC058 = value < 2 ? 1 : value;
+    mLoaderActiveTime = value < 2 ? 1 : value;
 }
 
 void sResource::FUN_006a4b58() {
@@ -164,4 +159,66 @@ void sResource::FUN_006a4cac(cResource* resource) {
     FUN_0064eee4();
     ++resource->mRefCount;
     FUN_0064ef7c();
+}
+
+void sResource::TypeInfo::vf10(MtPropertyList* list) {
+    list->FUN_002234b8(MtProperty(this, "mAttr", &mAttr, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "mExt", &mExt, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "mName", MtProperty::TYPE_CSTRING, &sResource::TypeInfo::getName,
+                                  &sResource::TypeInfo::setName, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "mSuper", MtProperty::TYPE_CSTRING, &sResource::TypeInfo::getSuper,
+                                  &sResource::TypeInfo::setSuper, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "mSize", MtProperty::TYPE_U32, &sResource::TypeInfo::getSize,
+                                  &sResource::TypeInfo::setSize, MtProperty::ATTR_READ_ONLY));
+}
+
+void sResource::vf10(MtPropertyList* list) {
+    cSystem::vf10(list);
+    list->FUN_002234b8(MtProperty(this, "Load", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "mAutoUpdate", &mAutoUpdate, MtProperty::ATTR_100));
+    list->FUN_002234b8(MtProperty(this, "mOptimizeEnable", &mOptimizeEnable, MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "mLoaderWaitTime", &mLoaderWaitTime, MtProperty::ATTR_100));
+    list->FUN_002234b8(MtProperty(this, "mLoaderActiveTime", &mLoaderActiveTime, MtProperty::ATTR_100));
+    list->FUN_002234b8(MtProperty(this, "BuildResource", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "Build Archive", static_cast<MtProperty::Func>(&sResource::FUN_006a33e4),
+                                  MtProperty::ATTR_BUTTON | MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "mBuildComplete", &mBuildComplete, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "Path", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(
+        MtProperty(this, "mRootDirectory", &mRootDirectory, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(
+        MtProperty(this, "mResourceFolder", &mResourceFolder, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(
+        MtProperty(this, "mNativeFolder", &mNativeFolder, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(
+        MtProperty(this, "mResourcePath", &mResourcePath, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(
+        MtProperty(this, "mNativePath", &mNativePath, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "RemoteResourceConvert", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+    list->FUN_002234b8(MtProperty(this, "TypeInfo", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "mTypeInfo", mTypeInfo[0],
+                                  MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP | MtProperty::ATTR_ARRAY,
+                                  mTypeNum));
+}
+
+void sResource::TypeInfo::setName(const char*) {
+}
+
+void sResource::TypeInfo::setSuper(const char*) {
+}
+
+void sResource::TypeInfo::setSize(u32) {
+}
+
+const char* sResource::TypeInfo::getName() const {
+    return mpDTI->mName;
+}
+
+const char* sResource::TypeInfo::getSuper() const {
+    return mpDTI->mpParent->mName;
+}
+
+u32 sResource::TypeInfo::getSize() const {
+    return mpDTI->mSize;
 }

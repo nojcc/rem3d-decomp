@@ -196,6 +196,7 @@ vaddr,name,unit
 0083c1b8,.constdata,src/engine/sMain
 0083c274,.constdata,src/engine/sMouse
 0083c354,.constdata,src/engine/sPad
+0083c4dc,.constdata,src/engine/sResource
 0083c5b4,.constdata,src/engine/sScene
 0083c844,.constdata,src/engine/sUnit
 0083c95c,.constdata,src/engine/uBaseModel
@@ -1199,7 +1200,11 @@ vaddr,name,unit
 0089c474,_ZTV11Unk00692c00,
 0089c518,_ZTVN8uSoundSe5MyDTIE,
 0089c590,_ZTVN9cResource5MyDTIE,
+0089c630,_ZTVN9sResource10RemoteInfo5MyDTIE,
 0089c644,_ZTVN9sResource10RemoteInfoE,
+0089c664,_ZTVN9sResource5MyDTIE,
+0089c694,_ZTVN9sResource8TypeInfo5MyDTIE,
+0089c6a8,_ZTVN9sResource8TypeInfoE,
 0089c748,_ZTVN9uCnsGroup5MyDTIE,
 0089c75c,_ZTVN9uCnsGroup5cNode5MyDTIE,
 0089c770,_ZTVN9uCnsGroup5cNodeE,
@@ -1784,6 +1789,7 @@ vaddr,name,unit
 0090fdd8,_ZN4sPad3DTIE,
 0090fdfc,_ZN4sPad3Pad3DTIE,
 0090fe44,_ZN9sResource3DTIE,
+0090fe68,_ZN9sResource8TypeInfo3DTIE,
 0090fe8c,_ZN9sResource10RemoteInfo3DTIE,
 0090feb0,_ZN6sScene3DTIE,
 0090ff1c,_ZN5sUnit3DTIE,
