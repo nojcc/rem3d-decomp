@@ -29,6 +29,12 @@ extern const u32 DAT_0083fc30;
 extern const u32 DAT_00839eec; // the version of a collision file
 extern const u32 DAT_00840c18;
 
+// An element of SbcObject's list. Only one function is known.
+class Unk0031c738 : public MtObject {
+  public:
+    void FUN_0031c738();
+};
+
 // Six lists that sCollision has one of each. Their destructors free the array at 0xc and set the two words before it
 // to zero; each has its own vtable and destructor, and what the arrays hold is not known.
 class Unk007ce190 {
@@ -186,11 +192,19 @@ class sCollision : public cSystem {
     class SbcObject : public MtObject {
         MT_CLASS(SbcObject)
 
+        SbcObject();
         virtual ~SbcObject();
+        virtual void vf10(MtPropertyList* list);
 
         void FUN_00180004();
 
-        char unk04[0x142c];
+        bool unk04;
+        MtArray unk08;
+        u32 unk1C;
+        cDynamicBVHCollision unk20[32];
+        cDynamicBVHCollision unkA20[32];
+        Unk00267658 unk1420;
+        bool unk142C;
     };
 
     // Layout from the factory.

@@ -247,6 +247,9 @@ address,name,unit
 0017b9ec,_ZN10sCollision7SbcInfoD1Ev,src/engine/sCollisionSbcInfo
 0017c65c,_ZN10sCollision12FUN_0017c65cEv,src/engine/sCollision
 0017d4b4,_ZN10sCollision4vf28Ev,src/engine/sCollision
+00180004,_ZN10sCollision9SbcObject12FUN_00180004Ev,src/engine/sCollisionSbcObject
+001800e4,_ZN10sCollision9SbcObjectD0Ev,src/engine/sCollisionSbcObject
+00180110,_ZN10sCollision9SbcObjectD1Ev,src/engine/sCollisionSbcObject
 00180228,_ZN10sCollision9cColArrayC1Ev,src/engine/sCollision
 00180258,_ZN10sCollision9cColArrayD0Ev,src/engine/sCollision
 00180ca8,_ZN10sCollisionD0Ev,src/engine/sCollision
