@@ -128,7 +128,7 @@
     {"file": "include/engine/rEffectList.h", "symbol": "rEffectList::getHeader", "kind": "reinterpret-cast", "reason": "The header lies in the file's data at the offset the resource stores (mDataOffset)."},
     {"file": "include/engine/sLtShader.h", "symbol": "sLtShader::Unk18", "kind": "view-type", "reason": "Only the word at 0x14 of the file's shader object is read; what comes before it is not known."},
     {"file": "include/engine/uModel.h", "symbol": "uModel::Motion::Unk128", "kind": "view-type", "reason": "The record a motion allocates for each joint, cast from the allocator's result; only its member at 0x30 is read so far."},
-    {"file": "include/game/cMerceChickenState.h", "symbol": "UnkHalf::toFloat", "kind": "reinterpret-cast", "reason": "The bits of a float built from a half-precision value are read as that float."},
+    {"file": "include/game/UnkHalf.h", "symbol": "UnkHalf::toFloat", "kind": "reinterpret-cast", "reason": "The bits of a float built from a half-precision value are read as that float."},
     {"file": "src/engine/MtAllocator.cpp", "symbol": "MtDefaultAllocator::vf28", "kind": "reinterpret-cast", "count": 2, "reason": "The block's address is the malloc'd address past the header rounded up to the alignment, which is arithmetic on the address as a number."},
     {"file": "src/engine/MtAllocator.cpp", "symbol": "MtHeapAllocator::memAlloc", "kind": "reinterpret-cast", "count": 4, "reason": "The allocator cuts a free block by address arithmetic on its own block headers."},
     {"file": "src/engine/cDraw.cpp", "symbol": "cDraw::FUN_0048df98", "kind": "reinterpret-cast", "reason": "The state table keeps one word per state, which for shader-object states is the address of the file's object."},

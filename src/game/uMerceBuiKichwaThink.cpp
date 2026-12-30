@@ -2,11 +2,17 @@
 #include "engine/MtMath.h"
 #include "engine/MtMatrix.h"
 #include "engine/MtNullptr.h"
+#include "engine/Unk0066de50.h"
 #include "game/FrameTime.h"
 #include "game/cCharaStateManager.h"
+#include "game/cGameFlags.h"
+#include "game/cMerceBuiKichwaStateNet.h"
 #include "game/classId.h"
 #include "game/getDistanceSq.h"
 #include "game/getPosition.h"
+#include "game/sEnemy.h"
+#include "game/sPlayer.h"
+#include "game/uPlayer.h"
 
 namespace mercs {
 
@@ -67,6 +73,119 @@ bool uMerceBuiKichwaThink::FUN_0052aad8(f32 ahead, f32 range, f32 height) {
         }
     }
     return isWithin(unk78, project(unk68->unkB0, MtVector3(0.0f, 0.0f, ahead)), range, height);
+}
+#endif
+
+// NON_MATCHING: the original's frame is 48 bytes smaller, as it uses the room of the two positions of the height
+// test again for those of the last test, and it keeps this and the target in each other's registers.
+#ifdef NON_MATCHING
+bool uMerceBuiKichwaThink::FUN_0052ac7c(bool now) {
+    uPlayer* target = static_cast<uPlayer*>(unk68->mpTarget);
+    if (!sPlayer::getInstance()->FUN_00572fec(target) || target->isFlag(1)) {
+        return false;
+    }
+    if (!now) {
+        if (unk138 > 0.0f) {
+            return false;
+        }
+        unk138 = 0.5f;
+    }
+    if (target->mActiveStatus == 2 || target->mActiveStatus == 3 ||
+        !sEnemy::getInstance()->FUN_00570b90(target->getSerialID(), unk68->getSerialID(), false)) {
+        unk134 = 0.0f;
+        return false;
+    }
+    if (!(unk3C == true && !unk68->mStateManager->unk3C && unk130 >= 4 &&
+          !(fabsf(copyPosition(target).y - copyPosition(unk68).y) > 150.0f) &&
+          !unk68->FUN_004f1ea0(MtVector3(unk68->mPos), MtVector3(target->mPos)) &&
+          !(fabsf(FUN_004e6390(copyPosition(target), copyPosition(unk68), target->getAngle().y)) >
+            120.0f * MT_DEG_TO_RAD))) {
+        return false;
+    }
+    return true;
+}
+#endif
+
+// NON_MATCHING: the same instructions, but the new state and the position packed into it lie in each other's places on
+// the stack, and the original loads both times of the last case of the second switch before it stores either.
+#ifdef NON_MATCHING
+void uMerceBuiKichwaThink::vf4C(u32 no, u32 arg, const void* param) {
+    unk160 = false;
+    unk161 = false;
+    if (Unk008d5820::getInstance()->find(cGameFlags<Enemy>::DTI)->vf28(0)) {
+        switch (no) {
+            case 0:
+            case 1:
+            case 11:
+            case 13:
+            case 14:
+            case 15:
+            case 16:
+            case 17:
+            case 18:
+            case 19:
+            case 20:
+            case 21:
+            case 22:
+            case 23:
+            case 24:
+            case 25:
+            case 26:
+            case 27:
+            case 28:
+                break;
+            default:
+                no = 0;
+                break;
+        }
+    }
+    switch (no) {
+        case 0:
+            unk48 = 0.5f;
+            unk70 = 4.0f;
+            break;
+        case 2:
+            unk48 = 0.6f;
+            unk70 = 4.0f;
+            break;
+        default:
+            unk48 = 8.0f;
+            unk70 = 15.0f;
+            if (no == 12) {
+                uPlayer* target = static_cast<uPlayer*>(unk68->mpTarget);
+                if (sPlayer::getInstance()->FUN_00572fec(target)) {
+                    setDestination(copyPosition(target));
+                    FUN_0052aaa8(copyPosition(unk68), copyPosition(target));
+                }
+            }
+            break;
+    }
+    switch (no) {
+        case 2:
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+        case 10:
+        case 12:
+        case 29: {
+            cMerceBuiKichwaStateBaseNet net;
+            net.unk04.FUN_00548e0c(unk68->getUnk1128());
+            net.unk0A.set(unk68->unk1124);
+            net.unk0C = unk95;
+            uMerceThink::vf4C(no, DAT_0090dc70.FUN_0066dd6c(), &net);
+            break;
+        }
+        case 13:
+        case 14:
+        case 23:
+        case 24:
+            uMerceThink::vf4C(no, 0, nullptr);
+            break;
+        default:
+            uMerceThink::vf4C(no, 0, nullptr);
+            break;
+    }
 }
 #endif
 

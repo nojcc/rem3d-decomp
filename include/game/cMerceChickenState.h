@@ -1,36 +1,11 @@
 #ifndef GAME_C_MERCE_CHICKEN_STATE_H
 #define GAME_C_MERCE_CHICKEN_STATE_H
 
-#include "engine/MtVector.h"
+#include "game/UnkHalf.h"
 #include "game/cMerceState.h"
 #include "game/uMerceChicken.h"
 
 namespace mercs {
-
-// A 16-bit float with the sign in its lowest bit, then five bits of exponent and ten of fraction. The names are ours.
-struct UnkHalf {
-    u16 sign : 1;
-    u16 exponent : 5;
-    u16 fraction : 10;
-
-    f32 toFloat() const {
-        u32 bits;
-        if (exponent == 0) {
-            bits = (sign << 31) + (fraction << 13);
-        } else if (exponent == 31) {
-            bits = (sign << 31) + (fraction << 13) + 0x7f800000;
-        } else {
-            bits = (exponent << 23) + (sign << 31) + (fraction << 13) + 0x38000000;
-        }
-        return *reinterpret_cast<f32*>(&bits);
-    }
-};
-
-struct UnkHalfVector3 {
-    UnkHalf x, y, z;
-
-    MtVector3 FUN_007048c8() const; // the three as a vector
-};
 
 // What the states of the chicken derive from.
 class cMerceChickenState : public cMerceState {

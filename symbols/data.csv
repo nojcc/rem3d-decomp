@@ -917,6 +917,7 @@ vaddr,name,unit
 0088c188,_ZTVN5mercs26cMercePopokarimuStateGetupE,
 0088c1d8,_ZTVN5mercs26cMercePopokarimuStateStampE,
 0088c43c,_ZTVN5mercs26cPlayerForceReloadSyncDataE,
+0088c850,_ZTVN5mercs27cMerceBuiKichwaStateBaseNetE,
 0088c8d4,_ZTVN5mercs27cMerceChainSawStateAtkRanbuE,
 0088c924,_ZTVN5mercs27cMerceChainSawStateJumpDownE,
 0088c974,_ZTVN5mercs27cMerceChainSawStateSideJumpE,
@@ -2064,4 +2065,5 @@ vaddr,name,unit
 0092ac60,_ZN3app25GrappleActionCommandState3DTIE,
 0092aca8,_ZN3app9SetupMine3DTIE,
 0092ad18,_ZN3app14LowerStateBase3DTIE,
+0092cc6c,_ZN5mercs10cGameFlagsINS_5EnemyEE3DTIE,
 0092ce58,_ZN5mercs10cGameFlagsINS_6PlayerEE3DTIE,
