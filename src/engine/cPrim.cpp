@@ -64,3 +64,11 @@ void cPrim::FUN_0049236c() {
     memset(&unk54, 0, sizeof(unk54));
     unk3C = 0;
 }
+
+void cPrim::FUN_004923d4(cDraw* context) {
+    unk0C[unk3C].unk4 = context;
+    unk50 = 0;
+    const MtMatrix* view = context->FUN_00489930();
+    unk40 = MtVector4(-view->v[0][2], -view->v[1][2], -view->v[2][2], -view->v[3][2]);
+    unk98 = *view;
+}

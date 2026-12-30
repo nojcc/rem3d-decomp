@@ -2056,6 +2056,7 @@ address,name,unit
 00492360,_ZN5cPrim5MyDTID1Ev,src/engine/cPrim
 00492364,_ZN12sLtPrimitive4vf54Ev,src/engine/sLtPrimitive
 0049236c,_ZN5cPrim12FUN_0049236cEv,src/engine/cPrim
+004923d4,_ZN5cPrim12FUN_004923d4EP5cDraw,src/engine/cPrim
 00492968,_ZN5cPrimD0Ev,src/engine/cPrim
 004929e4,_ZN5cPrimnwEjj,src/engine/cPrim
 00492a1c,_ZN5cUnit4vf30EP8MtSphere,src/engine/cUnit

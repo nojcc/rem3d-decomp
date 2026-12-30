@@ -344,7 +344,9 @@ class cPrim : public cPrimObj {
     Block unk74;
     u32 unk90;
     bool unk94;
-    char unk95[0xc3];
+    char unk95[3];
+    MtMatrix unk98; // the view matrix of what is drawn with
+    char unkD8[0x80];
     Quad unk158;
     char unk168[0x80];
     Block1E8 unk1E8;
