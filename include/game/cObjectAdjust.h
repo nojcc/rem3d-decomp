@@ -9,6 +9,12 @@ namespace mercs {
 class rCollisionAdjust;
 class uCharaBase;
 
+// What a cObjectAdjust keeps one of for each of its shapes. Only the member used is declared; the name is ours.
+struct Unk005e9260 {
+    char unk00[0xea];
+    u8 unkEA;
+};
+
 // A part of a character. Only the members used are declared.
 class cObjectAdjust : public MtObject {
     MT_CLASS(cObjectAdjust)
@@ -22,8 +28,11 @@ class cObjectAdjust : public MtObject {
         return unk48;
     }
     void FUN_005e9270(bool flag, f32 value);
+    Unk005e9260* FUN_005e9260(s32 no);
 
-    char unk04[0x44];
+    char unk04[0x38];
+    s32 unk3C; // probably how many there are
+    char unk40[8];
     MtVector3 unk48; // added to the position's move
     u8 unk58;        // the flag FUN_005e9270 was last given
     char unk59[0x237];

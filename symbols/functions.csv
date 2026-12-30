@@ -3584,6 +3584,8 @@ vaddr,name,mangled
 00565bd4,mercs::JumpDownLowState::MyDTI::~MyDTI,_ZN5mercs16JumpDownLowState5MyDTID1Ev
 00565cf0,mercs::JumpDownLowState::vf2C,_ZN5mercs16JumpDownLowState4vf2CEPNS_10uCharaBaseE
 00565d54,mercs::JumpDownLowState::vf1C,_ZN5mercs16JumpDownLowState4vf1CEPNS_10uCharaBaseE
+00566188,mercs::GrappledStateBase::vf30,_ZN5mercs17GrappledStateBase4vf30EPNS_10uCharaBaseE
+005661dc,mercs::GrappledStateBase::vf18,_ZN5mercs17GrappledStateBase4vf18EPNS_10uCharaBaseEjPKv
 005664d0,mercs::ActionCommandParam::MyDTI::~MyDTI,_ZN5mercs18ActionCommandParam5MyDTID1Ev
 005664d4,mercs::ActionCommandParam::~ActionCommandParam,_ZN5mercs18ActionCommandParamD0Ev
 00567f64,mercs::EmotionProvokeState::vf30,_ZN5mercs19EmotionProvokeState4vf30EPNS_10uCharaBaseE
@@ -3674,8 +3676,11 @@ vaddr,name,mangled
 00583098,mercs::uPlayer::vf94,_ZN5mercs7uPlayer4vf94ERKNS_11Unk00498bf0E
 005830f8,mercs::uPlayer::vfBC,_ZN5mercs7uPlayer4vfBCERKNS_11Unk00498bf0E
 0058322c,mercs::uPlayer::FUN_0058322c,_ZN5mercs7uPlayer12FUN_0058322cEv
+00583460,mercs::uPlayer::FUN_00583460,_ZN5mercs7uPlayer12FUN_00583460Ej
+0058394c,mercs::cMajiniStateNeckHang_PL::vf30,_ZN5mercs23cMajiniStateNeckHang_PL4vf30EPNS_10uCharaBaseE
 005839d4,mercs::uPlayer::FUN_005839d4,_ZN5mercs7uPlayer12FUN_005839d4EP8MtObject
 005839e4,mercs::uPlayer::FUN_005839e4,_ZN5mercs7uPlayer12FUN_005839e4Ev
+005839f8,mercs::cMajiniStateNeckHang_PL::vf18,_ZN5mercs23cMajiniStateNeckHang_PL4vf18EPNS_10uCharaBaseEjPKv
 00583a80,mercs::uPlayer::FUN_00583a80,_ZN5mercs7uPlayer12FUN_00583a80EP8MtObject
 00583d1c,mercs::uPlayer::FUN_00583d1c,_ZN5mercs7uPlayer12FUN_00583d1cEv
 00583d28,mercs::uPlayer::FUN_00583d28,_ZN5mercs7uPlayer12FUN_00583d28ERKNS_11Unk00583d28E
@@ -4192,6 +4197,7 @@ vaddr,name,mangled
 005e83f8,mercs::cObjectAdjust::FUN_005e83f8,_ZN5mercs13cObjectAdjust12FUN_005e83f8EP9MtVector3
 005e8eac,mercs::cObjectAdjust::FUN_005e8eac,_ZN5mercs13cObjectAdjust12FUN_005e8eacEji
 005e8fac,mercs::cObjectAdjust::FUN_005e8fac,_ZN5mercs13cObjectAdjust12FUN_005e8facEv
+005e9260,mercs::cObjectAdjust::FUN_005e9260,_ZN5mercs13cObjectAdjust12FUN_005e9260Ei
 005e9270,mercs::cObjectAdjust::FUN_005e9270,_ZN5mercs13cObjectAdjust12FUN_005e9270Ebf
 005e9fa8,mercs::cEventCollision::FUN_005e9fa8,_ZN5mercs15cEventCollision12FUN_005e9fa8Eii
 005e9fd8,mercs::cEventCollision::FUN_005e9fd8,_ZN5mercs15cEventCollision12FUN_005e9fd8EPNS_15rEventCollisionEP8MtObject

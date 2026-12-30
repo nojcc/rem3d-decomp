@@ -74,7 +74,8 @@ class uPlayer : public uCharaBase {
     bool FUN_0070db2c() const;
     s32 FUN_0070dbd0() const; // probably the number of a set of motions
     bool FUN_0058a9e4();
-    bool FUN_0058a968();               // the same test as FUN_0058a9e4
+    bool FUN_0058a968(); // the same test as FUN_0058a9e4
+    void FUN_00583460(u32 flags);
     void FUN_005839d4(MtObject* user); // counts mInvincibleCount down
     void FUN_00583a80(MtObject* user); // counts mInvincibleCount up
     void FUN_00585524();               // probably ends its move and its turn at once
