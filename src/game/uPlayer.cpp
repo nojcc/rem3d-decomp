@@ -38,7 +38,6 @@ extern template class MtSingleton<mercs::sAchievement>;
 extern template class MtSingleton<mercs::sActionCommand>;
 extern template class MtSingleton<mercs::sGameEffect>;
 extern template class MtSingleton<mercs::sIDCockpit>;
-extern template class MtSingleton<mercs::sMakeNoiseManager>;
 extern template class MtSingleton<mercs::Unk008d5820>;
 extern template class MtSingleton<mercs::sNetworkManage>;
 extern template class MtSingleton<mercs::sSoundManager>;
@@ -58,6 +57,7 @@ extern const s32 DAT_008150a0;
 namespace mercs {
 
 extern template class Unk00899720<sItem>;
+extern template class Unk00899720<sMakeNoiseManager>;
 
 extern const f32 DAT_008b47f0[]; // probably an offset
 
