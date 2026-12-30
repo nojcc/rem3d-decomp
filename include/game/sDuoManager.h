@@ -6,6 +6,9 @@
 
 namespace mercs {
 
+// Probably whether two play together.
+bool FUN_004bbb90();
+
 // Probably keeps a list of objects to pass a session's events to: its functions have the arguments of
 // nNetwork::SessionListener's.
 class sDuoManager : public MtSingleton<sDuoManager> {

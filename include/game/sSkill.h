@@ -2,6 +2,7 @@
 #define GAME_S_SKILL_H
 
 #include "engine/MtSingleton.h"
+#include "game/cSkillPack.h"
 #include "game/rSkillParam.h"
 
 namespace mercs {
@@ -27,7 +28,9 @@ class sSkill : public MtSingleton<sSkill> {
         return getInstance()->FUN_005aaefc(id, no);
     }
 
-    char unk18[0x1a4];
+    char unk18[0x16c];
+    cSkillPack unk184; // probably the skills the player has set
+    char unk1A0[0x1c];
 };
 
 } // namespace mercs
