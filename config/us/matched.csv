@@ -3191,6 +3191,8 @@ address,name,unit
 0060a218,_ZN5sUnit5MyDTID1Ev,src/engine/sUnit
 0060a21c,_ZN5sUnit4vf18Ev,src/engine/sUnit
 0060a340,_ZN5sUnit12FUN_0060a340EP5cUnit,src/engine/sUnit
+0060a410,_ZN5sUnit12FUN_0060a410Ej,src/engine/sUnit
+0060a470,_ZN5sUnit12FUN_0060a470Ev,src/engine/sUnit
 0060a500,_ZN5sUnit8MoveLine12FUN_0060a500Ev,src/engine/sUnit
 0060a508,_ZN5sUnit8MoveLine12FUN_0060a508Eb,src/engine/sUnit
 0060a824,_ZN5sUnit8MoveLine5MyDTID1Ev,src/engine/sUnit
@@ -3198,6 +3200,7 @@ address,name,unit
 0060a838,_ZN5sUnit8MoveLine12FUN_0060a838Ej,src/engine/sUnit
 0060a868,_ZN5sUnit8MoveLine12FUN_0060a868Ev,src/engine/sUnit
 0060a878,_ZN5sUnit8MoveLine12FUN_0060a878Eb,src/engine/sUnit
+0060a88c,_ZN5sUnit8MoveLine12FUN_0060a88cEP5cUnitj,src/engine/sUnit
 0060a930,_ZN5sUnit8MoveLine12FUN_0060a930Ev,src/engine/sUnit
 0060a958,_ZN5sUnit8MoveLine12FUN_0060a958Ej,src/engine/sUnit
 0060a95c,_ZN5sUnit8MoveLine12FUN_0060a95cEb,src/engine/sUnit

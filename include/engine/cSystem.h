@@ -23,7 +23,8 @@ class cSystem : public MtObject {
 
     // Probably enter and leave the critical section, if this system or every system is shared between threads.
     void FUN_0064eee4();
-    void FUN_0064ef7c();
+    // Probably a weak symbol: 20 functions end with a call to it and nothing branches to it.
+    __attribute__((weak)) void FUN_0064ef7c();
     // Whether those two use the critical section. The name is ours.
     bool isShared() {
         return unk10 | DAT_008be744;

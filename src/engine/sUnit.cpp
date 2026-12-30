@@ -63,14 +63,11 @@ void sUnit::MoveLine::FUN_0060a878(bool draw) {
     mDraw = draw;
 }
 
-// Not exact: the original calls the section's release and returns, where this jumps to it.
-#ifdef NON_MATCHING
 void sUnit::MoveLine::FUN_0060a88c(cUnit* unit, u32 no) {
     if (unit) {
         mpInstance->addBottom(mLineNo, unit, 0);
     }
 }
-#endif
 
 u32 sUnit::MoveLine::FUN_0060a930() {
     u32 num = 0;
@@ -234,8 +231,6 @@ bool sUnit::FUN_0060a340(cUnit* unit) {
     return true;
 }
 
-// Not exact: the original calls the unlock and returns, where this ends in a tail call.
-#ifdef NON_MATCHING
 void sUnit::FUN_0060a410(u32 line) {
     FUN_0064eee4();
     for (cUnit* unit = mMoveLine[line].mpTop; unit; unit = unit->mpNext) {
@@ -257,7 +252,6 @@ void sUnit::FUN_0060a470() {
     }
     FUN_0064ef7c();
 }
-#endif
 
 // Not exact: some registers differ.
 #ifdef NON_MATCHING
