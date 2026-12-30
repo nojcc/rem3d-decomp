@@ -1,0 +1,350 @@
+#include "game/uMerceGatlinggunThink.h"
+#include "game/FrameTime.h"
+#include "game/cCharaStateManager.h"
+#include "game/cFightCollision.h"
+#include "game/classId.h"
+#include "game/getPosition.h"
+#include "game/uPlayer.h"
+
+namespace mercs {
+
+#ifdef NON_MATCHING
+// The original makes the zero of unk68 before it stores the address of the table of virtual functions, so the
+// zero is in another register.
+uMerceGatlinggunThink::uMerceGatlinggunThink(uCharaBase* chara) : unk68(0), unk84(0.0f), unk9C(false) {
+    if (chara) {
+        unk38 = chara;
+        unk34 = chara->unkCC0;
+        unk68 = static_cast<uMerceGatlinggun*>(chara);
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+// As in the constructor above, the zero is in another register.
+MT_NEW_INSTANCE(uMerceGatlinggunThink)
+#endif
+
+uMerceGatlinggunThink::~uMerceGatlinggunThink() {
+}
+
+#ifdef NON_MATCHING
+// The original compares unk44 and the target the other way round and keeps the address of the table of virtual
+// functions in another register.
+void uMerceGatlinggunThink::vf58() {
+    setStep(0);
+    unk70 = 0.0f;
+    unk8C = 0.0f;
+    unk90 = 0;
+    unk91 = 0;
+    unk6C = 1;
+    unk74 = 0;
+    unk88 = 0.0f;
+    unk92 = 0;
+    if (unk68->mpTarget != unk44) {
+        vf44(static_cast<uCharaBase*>(unk68->mpTarget));
+    }
+    unk94 = 0;
+    unk98 = 0.0f;
+    unk9C = false;
+    unkA0 = 0.0f;
+}
+#endif
+
+void uMerceGatlinggunThink::vf5C() {
+    runOpeningSteps();
+}
+
+void uMerceGatlinggunThink::vf54() {
+}
+
+#ifdef NON_MATCHING
+// One instruction more: the original stores the zero it keeps for none in unk94.
+bool uMerceGatlinggunThink::FUN_00530234() {
+    uCharaBase* none = 0;
+    if (unk68->unkD34 & 0x40) {
+        vf4C(1, 0, none);
+        unk68->FUN_004f3bbc(none);
+        return false;
+    }
+    unk94++;
+    if (unk94 > 1) {
+        unk94 = 0;
+    }
+    if (unk94 == 0) {
+        if (FUN_00530d74()) {
+            return true;
+        }
+    } else if (unk94 == 1) {
+        if (FUN_0052f058()) {
+            return true;
+        }
+    }
+    if (FUN_0052f7b0()) {
+        return false;
+    }
+    if (unk68->mpTarget && !(unkA0 >= 0.0f)) {
+        MtVector3 from(unk68->unkB0.v[3]);
+        uCharaBase* target = static_cast<uCharaBase*>(unk68->mpTarget);
+        MtVector3 to(target->unkB0.v[3]);
+        unk9C = unk68->FUN_004f1ea0(from, to);
+        unkA0 = 5.0f;
+        vf4C(2, 0, none);
+        return true;
+    }
+    return FUN_004fd9f4(unk68, 2);
+}
+#endif
+
+bool uMerceGatlinggunThink::vf80(u32& no) {
+    bool changed = false;
+    switch (no) {
+        case 15:
+        case 16:
+        case 17:
+        case 18:
+        case 19:
+        case 20:
+        case 21:
+        case 22:
+        case 23:
+        case 24:
+        case 25:
+        case 26:
+        case 27:
+        case 28:
+        case 29:
+        case 30:
+            break;
+        default:
+            if (no != unk68->mStateManager->unk3C) {
+                no = 1;
+                unk68->FUN_004f1e90(0x800);
+                unk68->FUN_004f3bbc(0);
+                vf48();
+                changed = true;
+            }
+            break;
+    }
+    return changed;
+}
+
+#ifdef NON_MATCHING
+// Two instructions more: the original stores the zero it keeps for none in unk94, and copies where the target is
+// without taking the address of the row first.
+bool uMerceGatlinggunThink::FUN_005306e4() {
+    uCharaBase* none = 0;
+    if (unk68->unkD34 & 0x40) {
+        vf4C(1, 0, none);
+        unk68->FUN_004f3bbc(none);
+        return false;
+    }
+    unk94++;
+    if (unk94 > 1) {
+        unk94 = 0;
+    }
+    if (unk94 == 0) {
+        if (FUN_00530d74()) {
+            return true;
+        }
+    } else if (unk94 == 1) {
+        if (FUN_0052f058()) {
+            return true;
+        }
+    }
+    if (!FUN_0052f7b0() && unk68->mpTarget && !(unkA0 >= 0.0f)) {
+        MtVector3 from(unk68->unkB0.v[3]);
+        uCharaBase* target = static_cast<uCharaBase*>(unk68->mpTarget);
+        MtVector3 to(target->unkB0.v[3]);
+        unk9C = unk68->FUN_004f1ea0(from, to);
+        unkA0 = 5.0f;
+        vf4C(2, 0, none);
+        return true;
+    }
+    return false;
+}
+#endif
+
+void uMerceGatlinggunThink::vf10(MtPropertyList* list) {
+    uMerceThink::vf10(list);
+}
+
+u32 uMerceGatlinggunThink::vf70() {
+    u32 no = -1;
+    if (unk68->unk1194 & 0x100) {
+        return no;
+    }
+    if (unk68->unk1194 & 0x40000) {
+        return no;
+    }
+    if (unk68->unk1194 & 0x800) {
+        return no;
+    }
+    return 29;
+}
+
+#ifdef NON_MATCHING
+// The same instructions, with the two registers that hold 0 and 1 swapped.
+void uMerceGatlinggunThink::vf74() {
+    unk68 = static_cast<uMerceGatlinggun*>(unk38);
+    unk6C = unk68->mStateManager->unk3C;
+    FUN_005308fc();
+    if (FUN_0052e830()) {
+        unk3D = true;
+    } else {
+        unk3D = false;
+    }
+    if (unk3D == true) {
+        unk3D = false;
+        unk3C = 1;
+        FUN_0052f530();
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+// The same number of instructions: the original loads 1.0 earlier and the two places into other registers.
+void uMerceGatlinggunThink::FUN_005308fc() {
+    f32 frames = unk68->getDeltaTime();
+    unk48 += frames;
+    unk88 -= frames;
+    if (unk88 <= 0.0f) {
+        unk88 = 0.0f;
+    }
+    unk98 -= frames;
+    if (unk98 <= 0.0f) {
+        unk98 = 0.0f;
+    }
+    if (unk90 == 1) {
+        unk8C -= frames;
+        if (unk8C < 0.0f) {
+            unk8C = 0.0f;
+            unk90 = 0;
+            unk91 = 1;
+        }
+    }
+    if (unkA0 >= 0.0f) {
+        unkA0 -= toSeconds(unk68->getDeltaTime());
+    }
+    if (unk68->mpTarget) {
+        unk70 = (getPosition(unk68) - getPosition(static_cast<uCharaBase*>(unk68->mpTarget))).length();
+    }
+}
+#endif
+
+bool uMerceGatlinggunThink::vf84() {
+    bool result = false;
+    switch (unk68->mStateManager->unk3C) {
+        case 15:
+        case 16:
+        case 17:
+        case 19:
+        case 20:
+        case 21:
+        case 22:
+        case 23:
+        case 24:
+        case 25:
+        case 26:
+        case 27:
+        case 28:
+            result = true;
+            break;
+    }
+    return result;
+}
+
+void uMerceGatlinggunThink::vf78() {
+}
+
+u32 uMerceGatlinggunThink::vf7C(u32 no) {
+    if (no <= 18) {
+        no = 1;
+        unk68->FUN_004f3bbc(0);
+    }
+    return no;
+}
+
+bool uMerceGatlinggunThink::FUN_00530c68() {
+    if (unk68->unk1150) {
+        uCharaBase* target = static_cast<uCharaBase*>(unk68->mpTarget);
+        if (target && isPlayerId(target->getDTI()->mID) && static_cast<uPlayer*>(unk68->mpTarget)->mActiveStatus == 2) {
+            vf40(15);
+            return true;
+        }
+        if (unk68->unk14E0) {
+            unk68->unk14E0 = false;
+            if (unk68->FUN_004f8124(7)) {
+                vf40(15);
+                return true;
+            }
+            vf40(4);
+            return true;
+        }
+        unk88 = 30.0f;
+        vf40(6);
+        return true;
+    }
+    return false;
+}
+
+#ifdef NON_MATCHING
+// Thirteen instructions short: the original makes each of the tests of the player into a value and then tests
+// it, calls on the player something that returns true and was removed, and keeps two zeros apart.
+bool uMerceGatlinggunThink::FUN_00530d74() {
+    for (s32 i = 0; i < 2; i++) {
+        uCharaBase* player = unk68->FUN_004fcd1c(i);
+        if (player && player->cUnit::vf0C() && !player->isUnkCB0() && !player->isFlag(2)) {
+            MtVector3 from(unk68->unkB0.v[3]);
+            MtVector3 to = getPosition(player);
+            MtVector3 offset = from - to;
+            if (offset.lengthSq() <= 40000.0f && !unk68->FUN_004f1ea0(from, to)) {
+                u32 no = 16;
+                if (unk68->FUN_004fc714(from, to, unk68->getAngle().y) == 3) {
+                    no = 17;
+                }
+                vf40(no);
+                return true;
+            }
+        }
+    }
+    return false;
+}
+#endif
+
+#ifdef NON_MATCHING
+// One instruction short: the original branches around the second test of case 29 where this makes its
+// instructions conditional.
+void uMerceGatlinggunThink::vf60() {
+    unk6C = unk68->mStateManager->unk3C;
+    switch (unk6C) {
+        case 29:
+            if ((unk68->unk1194 & 0x800000) && (unk68->getMotion(0)->mSequence[0] & 0x800000)) {
+                const MtObject* none = 0;
+                unk68->mDamageCollision->FUN_005ed648();
+                if (unk68->FUN_006fcb84()) {
+                    vf4C(30, 0, none);
+                }
+            }
+            break;
+        case 30:
+        case 0x80000000:
+            break;
+        default:
+            if (unk68->unk1150) {
+                vf4C(29, 0, 0);
+            }
+            break;
+    }
+    uMerceThink::vf60();
+}
+#endif
+
+void uMerceGatlinggunThink::vf68() {
+    FUN_004fd8d4();
+    if (!FUN_004fda6c(unk68)) {
+        FUN_004fd31c();
+    }
+}
+
+} // namespace mercs

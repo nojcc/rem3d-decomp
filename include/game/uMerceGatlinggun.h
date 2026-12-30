@@ -30,9 +30,13 @@ class uMerceGatlinggun : public uMerceEnemy {
 
     char unk1384[0x148];
     u8 unk14CC;
-    char unk14CD[7];
+    char unk14CD[3];
+    u32 unk14D0; // probably how it was last hit, sent with the next two
     u32 unk14D4; // probably the players who have to be told, one bit each
-    char unk14D8[0x20];
+    u32 unk14D8;
+    char unk14DC[4];
+    bool unk14E0;
+    char unk14E1[0x17];
 };
 
 } // namespace mercs
