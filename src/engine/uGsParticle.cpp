@@ -79,11 +79,11 @@ void uGsParticle::FUN_001d8088(bool textureRotation) {
 }
 
 void uGsParticle::setIntensity(u32 intensity) {
-    unk40.mIntensity = intensity;
+    unk40.bits.mIntensity = intensity;
 }
 
 void uGsParticle::setBlendState(u32 blendState) {
-    unk40.mBlendState = blendState;
+    unk40.bits.mBlendState = blendState;
 }
 
 void uGsParticle::FUN_001d9ddc(bool multiTexture) {
@@ -170,7 +170,7 @@ MtVector3 uGsParticle::FUN_006bed30() const {
 }
 
 u32 uGsParticle::getIntensity() const {
-    return unk40.mIntensity;
+    return unk40.bits.mIntensity;
 }
 
 bool uGsParticle::FUN_006bed6c() const {
@@ -186,7 +186,7 @@ void uGsParticle::FUN_006bed9c(const MtVector3& attenuation) const {
 }
 
 u32 uGsParticle::getBlendState() const {
-    return unk40.mBlendState;
+    return unk40.bits.mBlendState;
 }
 
 bool uGsParticle::FUN_006beddc() const {

@@ -120,7 +120,7 @@ void uSimpleEffect::FUN_00219678(Particle* particle) {
     particle->unk40 = frame;
     const cPrimTagList::Tag::Head& head = FUN_001d1788(unk1B8->unk00_24, flags, unk1CC);
     particle->unk38.set(head);
-    particle->unk38.bits.unk0_26 = unk1B8->unk18_12;
+    particle->unk38.bits.mIntensity = unk1B8->unk18_12;
     particle->unk24_0 = 0x100;
     particle->unk44 = FUN_001d142c(unk1B8->unk48, unk1B8->unk40_0, &unk1D8);
     particle->unk48 = particle->unk44.rgba >> 24;

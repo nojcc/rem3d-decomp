@@ -80,7 +80,7 @@ void cParticleNode::vf20() {
         unk208[i] = param->unk1E0[i];
     }
     unk1E8.set(uBaseEffect::FUN_001d1788(param->unk00_24, param->unk50_0, 0));
-    unk1E8.bits.unk0_26 = param->unk18_12;
+    unk1E8.bits.mIntensity = param->unk18_12;
     unk200 = param->unk1F4_16 ? 2.0f / param->unk1F4_16 : 1.0f;
     if (unk24->unk14) {
         unk230_22 = (param->unk1F0 & 2) != 0;

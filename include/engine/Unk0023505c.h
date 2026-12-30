@@ -4,53 +4,13 @@
 #include "engine/MtColorF.h"
 #include "engine/MtObject.h"
 #include "engine/MtVector.h"
+#include "engine/cPrimTagList.h"
 
 class cDraw;
 class cResource;
 
-// How a particle system is drawn: the value of DAT_008be760 until it is changed. The names of the members are ours.
-struct Unk008be760 {
-    u32 unk0_0 : 5;
-    u32 mBlendState : 11;
-    u32 unk0_16 : 10;
-    u32 mIntensity : 4;
-    u32 unk0_30 : 2;
-    u32 unk4; // bit 2: point sampling, bit 3: no depth test, bit 4: depth write
-
-    // The names of these accessors are ours.
-    bool isPointSampling() const {
-        return (unk4 & 4) >> 2;
-    }
-    void setPointSampling(bool value) {
-        if (value) {
-            unk4 |= 4;
-        } else {
-            unk4 &= ~4;
-        }
-    }
-    bool isDepthTest() const {
-        return !(unk4 & 8);
-    }
-    void setDepthTest(bool value) {
-        if (value) {
-            unk4 &= ~8;
-        } else {
-            unk4 |= 8;
-        }
-    }
-    bool isDepthWrite() const {
-        return (unk4 & 16) >> 4;
-    }
-    void setDepthWrite(bool value) {
-        if (value) {
-            unk4 |= 16;
-        } else {
-            unk4 &= ~16;
-        }
-    }
-};
-
-extern const Unk008be760 DAT_008be760;
+// What a particle system is drawn with until it is changed; plain primitives start from it too.
+extern const cPrimTagList::Tag::Head DAT_008be760;
 extern const s32 DAT_00839974; // probably the least sort key of an effect
 extern const s32 DAT_00839978; // probably the most
 extern const u32 DAT_0083997c;
@@ -71,7 +31,7 @@ class Unk0023505c {
     virtual u32 vf04(cDraw* context, cResource* procTex, const Unk0023543c& work, u32 a = 0, u32 b = 0, u32 c = 0);
     virtual void vf08();
     virtual void vf0C();
-    virtual void vf10(cDraw* context, u8 pass, u32 a, const Unk008be760* state, u32 mask); // probably draws
+    virtual void vf10(cDraw* context, u8 pass, u32 a, const cPrimTagList::Tag::Head* state, u32 mask); // probably draws
     virtual void vf14();
     virtual void vf18();
     virtual void vf1C();

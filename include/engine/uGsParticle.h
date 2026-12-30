@@ -90,7 +90,7 @@ class uGsParticle : public cUnit {
     u32 mDrawPass;
     cResource* mpTexture;
     cResource* mpProcTex;
-    Unk008be760 unk40;
+    cPrimTagList::Tag::Head unk40; // how the system is drawn
 };
 
 #endif

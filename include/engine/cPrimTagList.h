@@ -22,9 +22,9 @@ class cPrimTagList : public cPrimObj {
                 u32 unk0; // the first word as a whole
                 struct {
                     u32 mKind : 5; // the primitive
-                    u32 unk0_5 : 11;
+                    u32 mBlendState : 11;
                     u32 mTexture : 10; // the number cPrimTexHandle gave it
-                    u32 unk0_26 : 4;
+                    u32 mIntensity : 4;
                     u32 unk0_30 : 1;
                     u32 unk0High : 1; // cleared on the way in
                 } bits;
@@ -41,6 +41,38 @@ class cPrimTagList : public cPrimObj {
                     u32 unk4_23 : 9;
                 } bits4;
             };
+
+            // The names of these accessors are ours.
+            bool isPointSampling() const {
+                return (unk4 & 4) >> 2;
+            }
+            void setPointSampling(bool value) {
+                if (value) {
+                    unk4 |= 4;
+                } else {
+                    unk4 &= ~4;
+                }
+            }
+            bool isDepthTest() const {
+                return !(unk4 & 8);
+            }
+            void setDepthTest(bool value) {
+                if (value) {
+                    unk4 &= ~8;
+                } else {
+                    unk4 |= 8;
+                }
+            }
+            bool isDepthWrite() const {
+                return (unk4 & 16) >> 4;
+            }
+            void setDepthWrite(bool value) {
+                if (value) {
+                    unk4 |= 16;
+                } else {
+                    unk4 &= ~16;
+                }
+            }
 
             // The words with the bit that is cleared on the way in. The name is ours.
             void set(const Head& head) {
