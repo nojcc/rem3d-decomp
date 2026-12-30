@@ -79,9 +79,15 @@ class cGeometryJointGroup : public cCollisionNode {
 
     u32 getUniqueID(u32 index);
     void setUniqueID(u32 id, u32 index);
-    u32 FUN_00139a2c();            // the number of IDs
-    void FUN_00139a34(u32 number); // sets it
-    void FUN_00139878(u32 unk);    // Probably sets "mpParentUnit"
+    u32 FUN_00139a2c();             // the number of IDs
+    void FUN_00139a34(u32 number);  // sets it
+    void FUN_00139878(cUnit* unit); // Probably sets "mpParentUnit"
+    cUnit* FUN_006b6bac() const;
+    // The geometry and the "mpFreeObject" of the shape at index, else null.
+    MtGeometry* FUN_006b6bb4(u32 index) const;
+    MtObject* FUN_001399e0(u32 index);
+    // mpFreeObject. The original's linker replaced the calls of it with its one load; the name is ours.
+    MtObject* getFreeObject() const;
 
     cGeometryJoint::Free mFree;
     MtObject* mpFreeObject;

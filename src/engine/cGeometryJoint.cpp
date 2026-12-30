@@ -736,12 +736,15 @@ cGeometryJointGroup::cGeometryJointGroup(const MtDTI* geometryDTI) : cCollisionN
     mpMotionSequenceSupport = 0;
 }
 
+// 00139ee4. The original calls the destructor of cCollisionNode; here it is in place. It is compiled all the same,
+// because the class's virtual table and getDTI come with it.
 cGeometryJointGroup::~cGeometryJointGroup() {
     if (mpFreeObject) {
         delete mpFreeObject;
     }
-    if (mpUniqueID) {
-        cObjectBase::DTI.FUN_008048e0()->memFree(mpUniqueID);
+    u32* table = mpUniqueID;
+    if (table) {
+        cObjectBase::DTI.FUN_008048e0()->memFree(table);
     }
     if (mpMotionSequenceSupport) {
         delete mpMotionSequenceSupport;
@@ -750,6 +753,10 @@ cGeometryJointGroup::~cGeometryJointGroup() {
 
 bool cGeometryJointGroup::vf30() const {
     return mbActive;
+}
+
+MtObject* cGeometryJointGroup::getFreeObject() const {
+    return mpFreeObject;
 }
 
 u32 cGeometryJointGroup::getUniqueID(u32 index) {

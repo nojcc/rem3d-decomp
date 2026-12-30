@@ -329,6 +329,7 @@ vaddr,name,unit
 0084b5bc,.constdata,src/engine/rGeometry2
 0084b70c,.constdata,src/engine/uGeometry2
 0084b824,.constdata,src/engine/uGeometry2Group
+0084b904,.constdata,src/engine/uGeometry3
 0084ba0c,crc_table,src/zlib/1.2.1/crc32
 0084da0c,lbase,src/zlib/1.2.1/inftrees
 0084db08,extra_lbits,src/zlib/1.2.1/trees
@@ -343,6 +344,7 @@ vaddr,name,unit
 0084fc60,.constdata,src/demo/cKillCount
 0084fcb8,.constdata,src/demo/rScrollVisibility
 0084ff20,.constdata,src/engine/rGeometry2Group
+0084ff50,.constdata,src/engine/rGeometry3
 008523e4,.constdata,src/demo/cCameraControlInfo
 00852464,.constdata,src/demo/uCnsGlobalRotX
 00852570,DAT_00852570,
@@ -379,11 +381,13 @@ vaddr,name,unit
 00858860,_ZTV10rCnsMatrix,
 008588ac,_ZTV10rCollision,
 008588f4,_ZTV10rGeometry2,
+0085893c,_ZTV10rGeometry3,
 00858a68,_ZTV10sCollision,
 00858aa8,_ZTV10sVibration,
 00858b40,_ZTV10uBaseModel,
 00858ba8,_ZTV10uCnsMatrix,
 00858c74,_ZTV10uGeometry2,
+00858cc0,_ZTV10uGeometry3,
 00858d08,_ZTV10uGrassWind,
 00858d68,_ZTV10uScheduler,
 00858e08,_ZTV11MtAllocator,
@@ -600,6 +604,7 @@ vaddr,name,unit
 0085ff90,_ZTVN10rGeometry25MyDTIE,
 0085ffa4,_ZTVN10rGeometry29cGeometry5MyDTIE,
 0085ffb8,_ZTVN10rGeometry29cGeometryE,
+00860004,_ZTVN10rGeometry35MyDTIE,
 00860018,_ZTVN10rGrassWind5MyDTIE,
 0086002c,_ZTVN10rGrassWind9cParamSet5MyDTIE,
 00860094,_ZTVN10sCollision11SbcInfoBase5MyDTIE,
@@ -675,6 +680,7 @@ vaddr,name,unit
 00860870,_ZTVN10sVibration5MyDTIE,
 008608bc,_ZTVN10uCnsMatrix5MyDTIE,
 008608e4,_ZTVN10uGeometry25MyDTIE,
+008608f8,_ZTVN10uGeometry35MyDTIE,
 0086090c,_ZTVN10uGrassWind16cSwingParameters5MyDTIE,
 00860920,_ZTVN10uGrassWind16cSwingParametersE,
 0086094c,_ZTVN10uGrassWind5MyDTIE,
@@ -2506,6 +2512,7 @@ vaddr,name,unit
 00923740,_ZN10rGrassWind9cParamSet3DTIE,
 009237d0,_ZN10uGeometry23DTIE,
 00923860,_ZN15uGeometry2Group3DTIE,
+009238a8,_ZN10uGeometry33DTIE,
 00925848,_ZN3app11uActionIcon10cIconParam3DTIE,
 00925948,_ZN3app17cFlowStateManager3DTIE,
 0092663c,_ZN3app18cArrangeInfoMajini3DTIE,
@@ -2531,6 +2538,7 @@ vaddr,name,unit
 009284fc,_ZN3app16cPlaneVisibility3DTIE,
 00928520,_ZN3app17rScrollVisibility3DTIE,
 0092861c,_ZN15rGeometry2Group3DTIE,
+00928640,_ZN10rGeometry33DTIE,
 00928664,_ZN14uGeometry2Base3DTIE,
 0092a5a0,_ZN3app14cFlowStateBase3DTIE,
 0092a630,_ZN3app11cCameraBase3DTIE,

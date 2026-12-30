@@ -121,6 +121,7 @@ address,name,unit
 00139344,_ZN10nCollision19cCollisionNodeGroupD0Ev,src/engine/cGeometryJoint
 00139370,_ZN10nCollision19cCollisionNodeGroupD1Ev,src/engine/cGeometryJoint
 0013943c,_ZN10nCollision19cCollisionNodeGroupnwEjj,src/engine/cGeometryJoint
+00139870,_ZN10uGeometry312FUN_00139870EP5cUnit,src/engine/uGeometry3
 00139a0c,_ZN10nCollision19cGeometryJointGroup11getUniqueIDEj,src/engine/cGeometryJoint
 00139a18,_ZN10nCollision19cGeometryJointGroup11setUniqueIDEjj,src/engine/cGeometryJoint
 00139a2c,_ZN10nCollision19cGeometryJointGroup12FUN_00139a2cEv,src/engine/cGeometryJoint
@@ -190,6 +191,15 @@ address,name,unit
 0014a92c,_ZN10rGeometry29cGeometry4vf34Eb,src/engine/rGeometry2
 0014a964,_ZN10rGeometry29cGeometryD0Ev,src/engine/rGeometry2
 0014a9e0,_ZN10rGeometry2D0Ev,src/engine/rGeometry2
+0014ae80,_ZN10rGeometry312FUN_0014ae80Ej,src/engine/rGeometry3
+0014ae8c,_ZN10rGeometry312FUN_0014ae8cEjj,src/engine/rGeometry3
+0014ae98,_ZN10rGeometry312FUN_0014ae98Ej,src/engine/rGeometry3
+0014aec8,_ZN10rGeometry312FUN_0014aec8Ev,src/engine/rGeometry3
+0014af38,_ZN10rGeometry312FUN_0014af38Ej,src/engine/rGeometry3
+0014af50,_ZN10rGeometry34vf2CER8MtStream,src/engine/rGeometry3
+0014b018,_ZN10rGeometry35MyDTID1Ev,src/engine/rGeometry3
+0014b01c,_ZN10rGeometry3D0Ev,src/engine/rGeometry3
+0014b048,_ZN10rGeometry3D1Ev,src/engine/rGeometry3
 0014b930,_ZN10rGrassWind5MyDTID1Ev,src/engine/rGrassWind
 0014bd00,_ZN10rGrassWind9cParamSet5MyDTID1Ev,src/engine/rGrassWind
 0014cdc8,_ZN10sCollision12FUN_0014cdc8Ev,src/engine/sCollision
@@ -419,6 +429,13 @@ address,name,unit
 00188ae0,_ZN10uGeometry24vf24Ev,src/engine/uGeometry2
 00188ae4,_ZN10uGeometry2C1Ev,src/engine/uGeometry2
 00188b20,_ZN10uGeometry2D0Ev,src/engine/uGeometry2
+00188c34,_ZN10uGeometry34vf10EP14MtPropertyList,src/engine/uGeometry3
+00188ff4,_ZN10uGeometry312FUN_00188ff4Ev,src/engine/uGeometry3
+001890c0,_ZN10uGeometry312FUN_001890c0EPN10nCollision20cCollisionNodeObjectE,src/engine/uGeometry3
+001891e8,_ZN10uGeometry312FUN_001891e8Ev,src/engine/uGeometry3
+0018925c,_ZN10uGeometry34vf2CEP5cDraw,src/engine/uGeometry3
+00189260,_ZN10uGeometry34vf28Ev,src/engine/uGeometry3
+00189264,_ZN10uGeometry35MyDTID1Ev,src/engine/uGeometry3
 00189304,_ZN10uGrassWind4vf10EP14MtPropertyList,src/engine/uGrassWind
 00189658,_ZN10uGrassWind16cSwingParameters4vf10EP14MtPropertyList,src/engine/uGrassWind
 00189b60,_ZN10uGrassWind16cSwingParameters5MyDTID1Ev,src/engine/uGrassWind
@@ -5301,6 +5318,7 @@ address,name,unit
 006b6ac8,_ZNK10nCollision18cGeometryExpansion6getDTIEv,src/engine/cGeometryJoint
 006b6ad4,_ZNK10nCollision19cCollisionNodeGroup5MyDTI11newInstanceEv,src/engine/cGeometryJoint
 006b6b8c,_ZNK10nCollision19cCollisionNodeGroup6getDTIEv,src/engine/cGeometryJoint
+006b6ba4,_ZNK10uGeometry312FUN_006b6ba4Ev,src/engine/uGeometry3
 006b6be4,_ZNK10nCollision19cGeometryJointGroup5MyDTI11newInstanceEv,src/engine/cGeometryJoint
 006b6c6c,_ZNK10nCollision19cGeometryJointGroup6getDTIEv,src/engine/cGeometryJoint
 006b6c78,_ZNK10nCollision19cGeometryJointGroup4vf30Ev,src/engine/cGeometryJoint
@@ -5327,6 +5345,8 @@ address,name,unit
 006b7654,_ZNK10rGeometry29cGeometry5MyDTI11newInstanceEv,src/engine/rGeometry2
 006b76f0,_ZNK10rGeometry29cGeometry6getDTIEv,src/engine/rGeometry2
 006b76fc,_ZNK10rGeometry29cGeometry4vf30Ev,src/engine/rGeometry2
+006b7780,_ZNK10rGeometry36getDTIEv,src/engine/rGeometry3
+006b778c,_ZNK10rGeometry34vf1CEv,src/engine/rGeometry3
 006b7848,_ZNK10rGrassWind9cParamSet5MyDTI11newInstanceEv,src/engine/rGrassWind
 006b7998,_ZNK10sCollision11SbcInfoBase5MyDTI11newInstanceEv,src/engine/sCollisionSbcInfo
 006b79d8,_ZNK10sCollision11SbcInfoBase6getDTIEv,src/engine/sCollisionSbcInfo
@@ -5422,6 +5442,9 @@ address,name,unit
 006bc8e4,_ZNK10uGeometry212FUN_006bc8e4Ev,src/engine/uGeometry2
 006bc8ec,_ZNK10uGeometry25MyDTI11newInstanceEv,src/engine/uGeometry2
 006bc958,_ZNK10uGeometry26getDTIEv,src/engine/uGeometry2
+006bc964,_ZNK10uGeometry312FUN_006bc964Ev,src/engine/uGeometry3
+006bc96c,_ZNK10uGeometry312FUN_006bc96cEv,src/engine/uGeometry3
+006bc974,_ZNK10uGeometry35MyDTI11newInstanceEv,src/engine/uGeometry3
 006bc9fc,_ZNK10uGrassWind16cSwingParameters5MyDTI11newInstanceEv,src/engine/uGrassWind
 006bca3c,_ZNK10uGrassWind16cSwingParameters6getDTIEv,src/engine/uGrassWind
 006bca48,_ZNK10uGrassWind5MyDTI11newInstanceEv,src/engine/uGrassWind
@@ -7351,10 +7374,12 @@ address,name,unit
 00747fa8,__sti___14_rCollision_cpp,src/engine/rCollision
 00748014,__sti___14_rFPSCamera_cpp,src/game/rFPSCamera
 007481c4,__sti___14_rGeometry2_cpp,src/engine/rGeometry2
+007482fc,__sti___14_rGeometry3_cpp,src/engine/rGeometry3
 00748368,__sti___14_rGrassWind_cpp,src/engine/rGrassWind
 007498e0,__sti___14_uCnsMatrix_cpp,src/engine/uCnsMatrix
 00749db4,__sti___14_uExplosive_cpp,src/game/uExplosive
 0074a100,__sti___14_uGeometry2_cpp,src/engine/uGeometry2
+0074a16c,__sti___14_uGeometry3_cpp,src/engine/uGeometry3
 0074a5c4,__sti___14_uScheduler_cpp,src/engine/uScheduler
 0074a818,__sti___15_MtAllocator_cpp,src/engine/MtAllocator
 0074acc8,__sti___15_MtGeomAABB4_cpp,src/engine/MtGeomAABB4
