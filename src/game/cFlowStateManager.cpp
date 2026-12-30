@@ -6,11 +6,6 @@ namespace mercs {
 
 MT_NEW_INSTANCE(cFlowStateManager)
 
-// The object as a state, or null.
-static inline cFlowStateBase* toState(MtObject* object) {
-    return object ? (isA<cFlowStateBase>(object) ? static_cast<cFlowStateBase*>(object) : 0) : 0;
-}
-
 void cFlowStateManager::FUN_004e3a48(const MtDTI* const* dtis, u32 num) {
     States states;
     states.alloc(num);
@@ -20,7 +15,7 @@ void cFlowStateManager::FUN_004e3a48(const MtDTI* const* dtis, u32 num) {
             if (!object) {
                 return;
             }
-            cFlowStateBase* state = toState(object);
+            cFlowStateBase* state = toClass<cFlowStateBase>(object);
             if (!state) {
                 delete object;
                 return;
