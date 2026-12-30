@@ -25,7 +25,7 @@ class rEffectAnim : public cResource {
     // One frame of an animation.
     struct Frame {
         nPrim::TexRect mRect; // the picture's place in the texture
-        char unk08[0x10];
+        f32 unk08[4];         // probably the near and the far corner of its picture
     };
 
     // Animation number no. The name is ours.
