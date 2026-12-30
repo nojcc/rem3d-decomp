@@ -41,6 +41,25 @@ template <class T> inline const T& MtClamp(const T& value, const T& low, const T
     return value < low ? low : (value > high ? high : value);
 }
 
+// The number of the step of DAT_008e5990 that an angle in radians falls in, in the low 12 bits: adding 1.5 * 2^23
+// leaves the whole part in a float's low bits. The names of these three are ours.
+inline u32 MtAngleStep(f32 radians) {
+    union {
+        f32 f;
+        u32 u;
+    } value;
+    value.f = 12582912.0f + radians * (4096.0f / (2.0f * MT_PI));
+    return value.u;
+}
+
+inline f32 MtTableSin(f32 radians) {
+    return DAT_008e5990[MtAngleStep(radians) & 0xfff];
+}
+
+inline f32 MtTableCos(f32 radians) {
+    return DAT_008e5990[(MtAngleStep(radians) + 1024) & 0xfff];
+}
+
 // What is left of x after as many whole y as fit, toward zero. The name is ours.
 inline f32 MtFmod(f32 x, f32 y) {
     return x - static_cast<s32>(x / y) * y;
