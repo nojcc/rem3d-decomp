@@ -26,9 +26,18 @@ class cParticleGenerator : public cParticleManager {
         MtVector4 unk20[2];
     };
 
+    // The record that moves one particle, unkD0_16 bytes each. The name is ours.
     struct Unk0028b260 {
-        char unk00[0x60];
-        MtFloat3 unk60;
+        MtVector3 unk00; // probably which way it is going
+        u32 unk10;       // flags
+        char unk14[0x18];
+        f32 unk2C; // probably how fast it is falling
+        char unk30[0x14];
+        u32 unk44_0 : 16; // flags
+        u32 unk44_16 : 16;
+        char unk48[8];
+        MtVector3 unk50; // probably its speed
+        MtFloat3 unk60;  // probably where it is
     };
 
     // Probably the bytes of a drawing's parameters of a type. That it is of this class rests on its place in the code.
@@ -79,6 +88,43 @@ class cParticleGenerator : public cParticleManager {
                 break;
         }
     }
+
+    // Whether the particle is held to its joint, taking it as far as the joint has gone. The name is ours.
+    bool carry(Unk0029262c* particle, Unk0028b260* record) {
+        if (record->unk44_0 & 0x100) {
+            record->unk44_0 &= ~0x100;
+            return true;
+        }
+        if (record->unk44_0 & 0x200) {
+            const MtVector3& step = unk14->unkD0;
+            particle->unk20[0].x += step.x;
+            particle->unk20[0].y += step.y;
+            particle->unk20[0].z += step.z;
+            particle->unk20[1].x += step.x;
+            particle->unk20[1].y += step.y;
+            particle->unk20[1].z += step.z;
+            return true;
+        }
+        return false;
+    }
+
+    // Turns the particle the way it goes, carries it and marks what has changed. The name is ours.
+    void turnAndCarry(Unk0029262c* particle, Unk0028b260* record) {
+        u32 flags = 0x180;
+        MtVector3 speed = record->unk50;
+        speed.y -= record->unk2C;
+        if (speed.lengthSq() > FLT_EPSILON) {
+            record->unk00 = speed;
+        }
+        if (carry(particle, record)) {
+            flags = 0x980;
+        }
+        particle->unk0C_0 |= flags;
+    }
+
+    // Two functions of the same code.
+    void FUN_00298474(Unk0029262c* particle, Unk0028b260* record);
+    void FUN_0029855c(Unk0029262c* particle, Unk0028b260* record);
 
     bool FUN_0029262c(Unk0029262c* particle, const Unk0028b260* source);
     bool FUN_0028b260(Unk0029262c* particle, const Unk0028b260* source, u32 arg);

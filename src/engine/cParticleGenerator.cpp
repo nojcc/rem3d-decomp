@@ -126,6 +126,14 @@ cParticleGenerator::Unk0029262c* cParticleGenerator::FUN_00277d18(Unk0029262c* p
     return next;
 }
 
+void cParticleGenerator::FUN_00298474(Unk0029262c* particle, Unk0028b260* record) {
+    turnAndCarry(particle, record);
+}
+
+void cParticleGenerator::FUN_0029855c(Unk0029262c* particle, Unk0028b260* record) {
+    turnAndCarry(particle, record);
+}
+
 bool cParticleGenerator::FUN_0029262c(Unk0029262c* particle, const Unk0028b260* source) {
     MtVector4& pos = particle->unk20[particle->unk0C_24];
     pos.x = source->unk60.x;
