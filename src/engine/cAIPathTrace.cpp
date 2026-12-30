@@ -268,7 +268,7 @@ void cAINavMultiPathTrace::vf40(MtObject* node, f32* cost) {
     const Unk002fe26c* place = static_cast<const Unk002fe26c*>(node);
     if (place->isNode()) {
         const cAISvPathFinding::Node* found = place->unk08;
-        const Unk002fe26c::Entry* entry = unk1FC->getPart(place->unk04->unk68)->getEntry(found->unk06);
+        const cAISvPathManager::Entry* entry = unk1FC->getPart(place->unk04->unk68)->getEntry(found->unk06);
         if (entry) {
             FUN_003007b8(found, entry, &unk200[0]);
             if (unk160.mpObject && unk160.mFunction) {
@@ -287,13 +287,13 @@ bool cAINavMultiPathTrace::vf44(MtObject* node, MtObject* from) {
         if (!place->isNode()) {
             return true;
         }
-        const Unk002fe26c::Set* set = unk1FC;
+        const cAISvPathManager* set = unk1FC;
         const cAISvPathFinding::Node* found = place->unk08;
         const cAISvPathFinding::Node* foundLast = last->unk08;
-        const Unk002fe26c::Part* part = set->getPart(place->unk04->unk68);
-        const Unk002fe26c::Part* partLast = set->getPart(last->unk04->unk68);
-        const Unk002fe26c::Entry* entry = part->getEntry(found->unk06);
-        const Unk002fe26c::Entry* entryLast = partLast->getEntry(foundLast->unk06);
+        const cAISvPathManager::PartsInfo* part = set->getPart(place->unk04->unk68);
+        const cAISvPathManager::PartsInfo* partLast = set->getPart(last->unk04->unk68);
+        const cAISvPathManager::Entry* entry = part->getEntry(found->unk06);
+        const cAISvPathManager::Entry* entryLast = partLast->getEntry(foundLast->unk06);
         if (!entry || !entryLast) {
             return false;
         }

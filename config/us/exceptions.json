@@ -333,7 +333,7 @@
   ],
   "helpers": [
     {"file": "include/engine/cAIGraph.h", "symbol": "cAIGraph::getArea", "kind": "helper", "reason": "Two classes with no common base, each indexing its own counted array."},
-    {"file": "include/engine/cAINavMultiPathTrace.h", "symbol": "Unk002fe26c::Part::getEntry", "kind": "helper", "reason": "Two classes with no common base, each indexing its own counted array."},
+    {"file": "include/engine/cAISvPathManager.h", "symbol": "cAISvPathManager::PartsInfo::getEntry", "kind": "helper", "reason": "Two classes with no common base, each indexing its own counted array."},
     {"file": "include/engine/sCollision.h", "symbol": "Unk007ce190::get", "kind": "helper", "reason": "Two list templates that free their arrays differently, each indexing its own."},
     {"file": "include/engine/sCollision.h", "symbol": "Unk007ce378::get", "kind": "helper", "reason": "Two list templates that free their arrays differently, each indexing its own."},
     {"file": "include/engine/MtBitArray.h", "symbol": "MtBitArray::test", "kind": "helper", "reason": "The same bit test over arrays in three classes; no function or registered type shows them to be one array class."},
