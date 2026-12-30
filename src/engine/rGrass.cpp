@@ -183,6 +183,21 @@ void rGrass::cSetting::setNormalMap(cResource* texture) {
     setMap(mpNormalMap, texture);
 }
 
+// Reads the path of a texture, where there is one, and has a member hold that texture. The name is ours.
+static inline void loadMap(MtStream& stream, rTexture*& map) {
+    u32 length;
+    char path[264];
+    stream.vf34(&length, sizeof(length));
+    if (length) {
+        stream.vf34(path, length);
+        rTexture* texture = static_cast<rTexture*>(sResource::getInstance()->vf30(rTexture::DTI, path, 1));
+        setMap(map, texture);
+        if (texture) {
+            texture->FUN_00697960();
+        }
+    }
+}
+
 bool rGrass::cSetting::vf18(MtStream& stream) {
     stream.vf34(&unk454, sizeof(unk454));
     stream.vf34(&unk458, sizeof(unk458));
@@ -198,35 +213,9 @@ bool rGrass::cSetting::vf18(MtStream& stream) {
     stream.vf34(&unk4E0, sizeof(unk4E0));
     stream.vf34(&unk4F0, sizeof(unk4F0));
     stream.vf34(&mSpecularPower, sizeof(mSpecularPower));
-    u32 length;
-    char path[264];
-    stream.vf34(&length, sizeof(length));
-    if (length) {
-        stream.vf34(path, length);
-        rTexture* texture = static_cast<rTexture*>(sResource::getInstance()->vf30(rTexture::DTI, path, 1));
-        setAlbedoMap(texture);
-        if (texture) {
-            texture->FUN_00697960();
-        }
-    }
-    stream.vf34(&length, sizeof(length));
-    if (length) {
-        stream.vf34(path, length);
-        rTexture* texture = static_cast<rTexture*>(sResource::getInstance()->vf30(rTexture::DTI, path, 1));
-        setMaskMap(texture);
-        if (texture) {
-            texture->FUN_00697960();
-        }
-    }
-    stream.vf34(&length, sizeof(length));
-    if (length) {
-        stream.vf34(path, length);
-        rTexture* texture = static_cast<rTexture*>(sResource::getInstance()->vf30(rTexture::DTI, path, 1));
-        setNormalMap(texture);
-        if (texture) {
-            texture->FUN_00697960();
-        }
-    }
+    loadMap(stream, mpAlbedoMap);
+    loadMap(stream, mpMaskMap);
+    loadMap(stream, mpNormalMap);
     return true;
 }
 
