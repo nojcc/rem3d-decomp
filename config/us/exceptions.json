@@ -41,6 +41,7 @@
     {"file": "include/engine/MtFloat2.h", "symbol": "MtFloat2", "kind": "layout", "reason": "Registered with property type 0x22 and 8-byte aligned, where MtVector2 is type 0x40."},
     {"file": "include/engine/MtGeometry.h", "symbol": "MtLineEnds", "kind": "layout", "reason": "It has only the shape of the other two-vector types in common with them; no object is seen through both."},
     {"file": "include/engine/MtHermiteCurve.h", "symbol": "MtHermiteCurve", "kind": "layout", "reason": "A curve of eight points as two arrays, a property type apart from the matrix."},
+    {"file": "include/engine/MtLine.h", "symbol": "MtLine", "kind": "layout", "reason": "A point and a direction as the ray has, but a type of its own: the shapes take each in a function of its own."},
     {"file": "include/engine/MtLineSegment.h", "symbol": "MtLineSegment", "kind": "layout", "reason": "A registered property type of its own (a segment), apart from the ray and the box."},
     {"file": "include/engine/MtMatrix.h", "symbol": "MtMatrix", "kind": "layout", "reason": "The engine's matrix, a property type apart from the curve of the same size."},
     {"file": "include/engine/MtNetObject.h", "symbol": "MtNetObject::Fatal", "kind": "layout", "reason": "Three error numbers named by its properties; shares only its size with the others."},

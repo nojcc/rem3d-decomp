@@ -2,8 +2,11 @@
 #include "game/uLaserSight.h"
 #include "game/cFightCollision.h"
 #include "game/classId.h"
+#include "engine/MtIntersect.h"
+#include "engine/MtLine.h"
 #include "engine/MtNullptr.h"
 #include "engine/MtPropertyList.h"
+#include "engine/MtSphere.h"
 
 namespace mercs {
 
@@ -55,6 +58,24 @@ void uLaserSight::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END));
     uWeapon::vf10(list);
 }
+
+#ifdef NON_MATCHING
+// 4 words of 58 differ: the original keeps the second part of the direction in s5, here it stays in s1.
+bool uLaserSight::FUN_004f5d60(const MtVector3& target, f32 radius) {
+    bool result = false;
+    if (isMove()) {
+        MtLine line;
+        line.from = unk1020;
+        MtVector3 dir = unk1040 - unk1020;
+        dir *= 1.0f / dir.length();
+        line.dir = dir;
+        MtSphere sphere;
+        sphere.set(target, radius);
+        result = Unk001a0bcc::FUN_001c5324(sphere, line);
+    }
+    return result;
+}
+#endif
 
 bool uLaserSight::FUN_004f5e48() {
     return isMove();
