@@ -2,6 +2,7 @@
 #include "engine/MtMath.h"
 #include "engine/Unk0066de50.h"
 #include "engine/sUnit.h"
+#include "game/Unk004e6120.h"
 #include "game/cAttackParam.h"
 #include "game/cCharaStateManager.h"
 #include "game/classId.h"
@@ -501,6 +502,67 @@ void uMajini::FUN_00577bb8() {
     }
 }
 #endif
+
+// The angle about the y axis that a vector points at. The name is ours.
+static inline f32 unkHeading(const MtVector3& way) {
+    f32 x = way.x;
+    f32 z = way.z;
+    return atan2f(x, z);
+}
+
+void uMajini::FUN_00578718(u32 state) {
+    if (unk141C & 2) {
+        return;
+    }
+    switch (state) {
+        case 79: {
+            uCharaBase* target = unk1460;
+            if ((unk141C & 0x400) && target) {
+                FUN_00639fe4(FUN_004e6300(FUN_004e6120(target->mPos, mPos), MT_PI));
+            } else {
+                FUN_00639fe4(FUN_004e6300(FUN_004e6230(unkHeading(unk1140)), MT_PI));
+            }
+            break;
+        }
+        case 42:
+        case 43:
+        case 44:
+        case 45:
+        case 46:
+        case 47:
+        case 48:
+        case 49:
+        case 50:
+        case 51:
+        case 52:
+        case 53:
+        case 54:
+        case 55:
+        case 56:
+        case 57:
+        case 58:
+        case 59:
+        case 60:
+        case 61:
+        case 62:
+        case 63:
+        case 64:
+        case 75:
+        case 76:
+        case 78:
+        case 91: {
+            uCharaBase* target = unk1460;
+            if ((unk141C & 0x400) && target) {
+                f32 angle = FUN_004e6120(target->mPos, mPos);
+                FUN_00639fe4(unk141C & 1 ? angle : FUN_004e6300(angle, MT_PI));
+            } else {
+                f32 angle = FUN_004e6230(unkHeading(unk1140));
+                FUN_00639fe4(unk141C & 1 ? angle : FUN_004e6300(angle, MT_PI));
+            }
+            break;
+        }
+    }
+}
 
 u32 uMajini::FUN_005788e4(u32 no) {
     if ((unk1410 & 0x100) && static_cast<u8>(no >> 8) == 0) {
