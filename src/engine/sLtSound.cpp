@@ -1,6 +1,7 @@
 #include "engine/sLtSound.h"
 #include "engine/rLtSoundBank.h"
 #include "engine/uModel.h"
+#include "sdk/svc.h"
 
 sLtSound::CategoryFilter::~CategoryFilter() {
 }
@@ -99,14 +100,22 @@ void sLtSound::vf10(MtPropertyList* list) {
 
 static const f32 MASTER_MAX_GAIN = 1.9953f; // +6 dB
 
-// Keeps a master volume, given in decibels, as a gain within its limits. The name is ours.
-template <f32 sLtSound::* volume> static inline void setMasterVolume(sLtSound* sound, f32 value) {
-    sound->*volume = sLtSound::toMasterGain(value);
+// Keeps a master volume's gain within its limits. The name is ours.
+template <f32 sLtSound::* volume> static inline void setMasterGain(sLtSound* sound, f32 gain) {
+    sound->*volume = gain;
     if (sound->*volume < 0.0f) {
         sound->*volume = 0.0f;
     } else {
         sound->*volume = sound->*volume > MASTER_MAX_GAIN ? MASTER_MAX_GAIN : sound->*volume;
     }
+}
+
+// A master volume that is given as a gain or, with decibels set, in decibels. The name is ours.
+static inline f32 masterGain(f32 value, bool decibels) {
+    if (decibels) {
+        value = sLtSound::toMasterGain(value);
+    }
+    return value;
 }
 
 MT_NEW_INSTANCE(sLtSound::CategoryFilter)
@@ -325,7 +334,7 @@ cResource* sLtSound::FUN_0071d71c() const {
 }
 
 cResource* sLtSound::FUN_006891f0() {
-    return mpReverb;
+    return mReverbControl.mpReverb;
 }
 
 cResource* sLtSound::FUN_0068c80c() {
@@ -356,7 +365,7 @@ void sLtSound::FUN_0068c664(cResource* value) {
 }
 
 void sLtSound::FUN_0068923c(cResource* value) {
-    setResource(mpReverb, value);
+    setResource(mReverbControl.mpReverb, value);
 }
 
 void sLtSound::FUN_0068cb10(cResource* value) {
@@ -372,7 +381,7 @@ f32 sLtSound::FUN_0068ccec() {
 }
 
 void sLtSound::FUN_0068cdf4(f32 value) {
-    setMasterVolume<&sLtSound::mTotalMasterVol>(this, value);
+    setMasterGain<&sLtSound::mTotalMasterVol>(this, toMasterGain(value));
 }
 
 f32 sLtSound::FUN_0068c6f4() {
@@ -380,7 +389,7 @@ f32 sLtSound::FUN_0068c6f4() {
 }
 
 void sLtSound::FUN_0068c748(f32 value) {
-    setMasterVolume<&sLtSound::mSeMasterVol>(this, value);
+    setMasterGain<&sLtSound::mSeMasterVol>(this, toMasterGain(value));
 }
 
 f32 sLtSound::FUN_0068c7c8() {
@@ -388,7 +397,7 @@ f32 sLtSound::FUN_0068c7c8() {
 }
 
 void sLtSound::FUN_0068ca90(f32 value) {
-    setMasterVolume<&sLtSound::mBgmMasterVol>(this, value);
+    setMasterGain<&sLtSound::mBgmMasterVol>(this, toMasterGain(value));
 }
 
 f32 sLtSound::FUN_0068c818() {
@@ -396,7 +405,7 @@ f32 sLtSound::FUN_0068c818() {
 }
 
 void sLtSound::FUN_0068cb50(f32 value) {
-    setMasterVolume<&sLtSound::mEnvMasterVol>(this, value);
+    setMasterGain<&sLtSound::mEnvMasterVol>(this, toMasterGain(value));
 }
 
 f32 sLtSound::FUN_0068cd30() {
@@ -404,7 +413,7 @@ f32 sLtSound::FUN_0068cd30() {
 }
 
 void sLtSound::FUN_0068ce74(f32 value) {
-    setMasterVolume<&sLtSound::mVoiceMasterVol>(this, value);
+    setMasterGain<&sLtSound::mVoiceMasterVol>(this, toMasterGain(value));
 }
 
 f32 sLtSound::FUN_0068cef4() {
@@ -412,7 +421,7 @@ f32 sLtSound::FUN_0068cef4() {
 }
 
 void sLtSound::FUN_0068cf8c(f32 value) {
-    setMasterVolume<&sLtSound::mSystemMasterVol>(this, value);
+    setMasterGain<&sLtSound::mSystemMasterVol>(this, toMasterGain(value));
 }
 
 f32 sLtSound::FUN_0068cca8() {
@@ -420,7 +429,27 @@ f32 sLtSound::FUN_0068cca8() {
 }
 
 void sLtSound::FUN_0068cd74(f32 value) {
-    setMasterVolume<&sLtSound::mEventMasterVol>(this, value);
+    setMasterGain<&sLtSound::mEventMasterVol>(this, toMasterGain(value));
+}
+
+void sLtSound::FUN_0068bc08(f32 value, bool decibels) {
+    setMasterGain<&sLtSound::mEventMasterVol>(this, masterGain(value, decibels));
+}
+
+void sLtSound::FUN_0068bcf4(f32 value, bool decibels) {
+    setMasterGain<&sLtSound::mTotalMasterVol>(this, masterGain(value, decibels));
+}
+
+void sLtSound::FUN_0068927c(f32 value, bool decibels) {
+    setMasterGain<&sLtSound::mSeMasterVol>(this, masterGain(value, decibels));
+}
+
+void sLtSound::FUN_0068bd7c(f32 value, bool decibels) {
+    setMasterGain<&sLtSound::mVoiceMasterVol>(this, masterGain(value, decibels));
+}
+
+void sLtSound::FUN_0068c1e0(f32 value, bool decibels) {
+    setMasterGain<&sLtSound::mSystemMasterVol>(this, masterGain(value, decibels));
 }
 
 MtMatrix sLtSound::FUN_0071d684(u32 no) const {
@@ -564,6 +593,50 @@ void sLtSound::FUN_0068c6a0(uSoundSequence::Channel* channel, f32 brightness) {
 void sLtSound::FUN_0068cf38(uSoundSequence::Channel* channel, f32 reverb) {
     FUN_00683558(0, -1, channel, &reverb, 0, 6, 21, 0, 0);
 }
+
+void sLtSound::FUN_00688054(uSoundSequence::Channel* channel, s32 value) {
+    FUN_00683558(0, -1, channel, &value, 0, 6, 7, 0, 0);
+}
+
+void sLtSound::FUN_00689cc8(uSoundSequence::Channel* channel, s32 value) {
+    FUN_00683558(0, -1, channel, &value, 0, 6, 9, 0, 0);
+}
+
+void sLtSound::FUN_00684884(u32 value, u32 bus, u32 time) {
+    mReverbControl.change(value, bus, time);
+}
+
+// 00689360 and 0068a650. Not matched: two registers are the other way round in the wait.
+#ifdef NON_MATCHING
+void sLtSound::FUN_00689360() {
+    mPauseRequest = true;
+    while (!mPaused) {
+        FUN_008085f4(milliSeconds(1));
+    }
+}
+
+void sLtSound::FUN_0068a650() {
+    mPauseRequest = false;
+    while (mPaused) {
+        FUN_008085f4(milliSeconds(1));
+    }
+}
+#endif
+
+// 0068e89c. Not matched: the original calls the two ends of the lock under a branch; here the call is conditional and
+// the last one is a tail call.
+#ifdef NON_MATCHING
+void sLtSound::vf18() {
+    if (isShared()) {
+        mCriticalSection.FUN_0080a9f0();
+    }
+    FUN_00687c80();
+    FUN_0068d0c0();
+    if (isShared()) {
+        mCriticalSection.FUN_0080aa64();
+    }
+}
+#endif
 
 void sLtSound::FUN_00690f18(s32 note, uSoundSequence::Channel* channel) {
     RequestParam param = RequestParam();

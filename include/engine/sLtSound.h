@@ -126,6 +126,40 @@ class sLtSound : public cSystem {
 
     static const s32 REQUEST_COUNT = 64; // the size of the ring
 
+    // Probably a change of a reverb bus that is asked for; only what set() writes is declared. Named after its
+    // constructor.
+    struct Unk00686c60 {
+        Unk00686c60();
+        ~Unk00686c60();
+
+        // The name is ours.
+        void set(u32 value, u32 time) {
+            unk4 = value;
+            unkC = time;
+            unk8 = true; // the change is asked for
+        }
+
+        char unk00[0x4];
+        u32 unk4;
+        bool unk8;
+        f32 unkC; // probably the time the change takes
+        char unk10[0xb4];
+    };
+
+    static const u32 REVERB_COUNT = 2;
+
+    // The reverb settings and the changes asked for. The type and its names are ours.
+    struct ReverbControl {
+        void change(u32 value, u32 bus, u32 time) {
+            if (mpReverb && bus < REVERB_COUNT) {
+                mChange[bus].set(value, time);
+            }
+        }
+
+        cResource* mpReverb;
+        Unk00686c60 mChange[REVERB_COUNT];
+    };
+
     // The names of the members are ours.
     struct Listener {
         char unk00[0x10];
@@ -208,6 +242,20 @@ class sLtSound : public cSystem {
     u32 FUN_0071d5f0() const;
     void FUN_00688048(u32 value);
 
+    // Probably ask the sound thread to hold still and wait until it does, and let it go on.
+    void FUN_00689360();
+    void FUN_0068a650();
+    // The master volumes again, from a gain or, with decibels set, from decibels.
+    void FUN_0068bc08(f32 value, bool decibels); // the event's
+    void FUN_0068bcf4(f32 value, bool decibels); // the total
+    void FUN_0068927c(f32 value, bool decibels); // the sound effects'
+    void FUN_0068bd7c(f32 value, bool decibels); // the voices'
+    void FUN_0068c1e0(f32 value, bool decibels); // the system's
+    // Probably asks for a change of one of the reverbs.
+    void FUN_00684884(u32 value, u32 bus, u32 time);
+    void FUN_00687c80(); // not written
+    void FUN_0068d0c0(); // not written
+
     void FUN_0068f400(u32 no, bool enable);
     // The listening matrix of a listener, and setting it.
     MtMatrix FUN_0071d684(u32 no) const;
@@ -222,8 +270,11 @@ class sLtSound : public cSystem {
     void removeTask(MtObject* object, void (MtObject::*task)());
     void FUN_006893a4(f32 value, bool arg); // not written
 
-    // What the sound sequence calls; none of them is written. The owner of a sequence's sounds is a channel.
-    static void FUN_0068a710(uSoundSequence* sequence, u32 time); // moves the sequence
+    // What the sound sequence calls. The owner of a sequence's sounds is a channel.
+    static void FUN_0068a710(uSoundSequence* sequence, u32 time); // moves the sequence; not written
+    // FUN_0068a710 calls these two.
+    void FUN_00688054(uSoundSequence::Channel* channel, s32 value);
+    void FUN_00689cc8(uSoundSequence::Channel* channel, s32 value);
     void FUN_0068aedc(uSoundSequence::Channel* channel, f32 volume);
     void FUN_0068c6a0(uSoundSequence::Channel* channel, f32 brightness);
     bool FUN_0068cbd0(MtObject* object, void (MtObject::*task)()); // probably adds a task
@@ -242,7 +293,9 @@ class sLtSound : public cSystem {
     // At a position.
     void FUN_006918d8(cResource* se, u32 id, MtObject* owner, const MtVector3* pos, u32 unk0, u32 unk1);
 
-    char unk14[0x7bc4];
+    bool mPauseRequest; // the names of these two are ours
+    bool mPaused;
+    char unk13[0x7bc5];
     Request mRequest[REQUEST_COUNT];
     char unk8BD8[0x700];
     Unk00267658 mRequestLock;
@@ -250,7 +303,7 @@ class sLtSound : public cSystem {
     Request* mpRequestRead;
     Request* mpRequestWrite;
     char unk9330[0x70];
-    Reverb mReverb[2];
+    Reverb mReverb[REVERB_COUNT];
     f32 mTotalMasterVol; // the master volumes, as gains
     f32 mSeMasterVol;
     f32 mBgmMasterVol;
@@ -270,8 +323,7 @@ class sLtSound : public cSystem {
     Task mTask[TASK_COUNT]; // the name is ours
     cResource* mpCurveSet;
     cResource* mpDirectionalSet;
-    cResource* mpReverb;
-    char unk9E88[0x188];
+    ReverbControl mReverbControl;
     cResource* mpCategoryFilter;
     char unkA014[0x1e4];
 };
