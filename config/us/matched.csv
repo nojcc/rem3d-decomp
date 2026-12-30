@@ -3629,6 +3629,19 @@ address,name,unit
 005a07cc,_ZN5mercs9WaitState4vf24EPNS_10uCharaBaseE,src/game/cPulleyState
 005a0868,_ZN5mercs9WaitState4vf28EPNS_10uCharaBaseE,src/game/cPulleyState
 005a086c,_ZN5mercs9WaitStateD0Ev,src/game/cPulleyState
+005a4408,_ZN5mercs10uExplosive4vf98ERKNS_11Unk00498bf0E,src/game/uExplosive
+005a4424,_ZN5mercs10uExplosive4vf94ERKNS_11Unk00498bf0E,src/game/uExplosive
+005a4434,_ZN5mercs10uExplosive4vf10EP14MtPropertyList,src/game/uExplosive
+005a4504,_ZN5mercs10uExplosive12FUN_005a4504Ev,src/game/uExplosive
+005a46f0,_ZN5mercs10uExplosive4vf2CEP5cDraw,src/game/uExplosive
+005a46f4,_ZN5mercs10uExplosive5MyDTID1Ev,src/game/uExplosive
+005a496c,_ZN5mercs10uExplosive4vf88Ev,src/game/uExplosive
+005a4984,_ZN5mercs10uExplosive4vf8CEv,src/game/uExplosive
+005a49b8,_ZN5mercs10uExplosive4vf90Ev,src/game/uExplosive
+005a49bc,_ZN5mercs10uExplosive4vf24Ev,src/game/uExplosive
+005a4a34,_ZN5mercs10uExplosiveC2Ev,src/game/uExplosive
+005a4a88,_ZN5mercs10uExplosiveD0Ev,src/game/uExplosive
+005a4ad0,_ZN5mercs10uExplosiveD2Ev,src/game/uExplosive
 005a775c,_ZN5mercs9rLodParam4vf10EP14MtPropertyList,src/game/rLodParam
 005a79cc,_ZN5mercs9rLodParam6cParam4vf10EP14MtPropertyList,src/game/rLodParam
 005a7c4c,_ZN5mercs9rLodParam6cParamD0Ev,src/game/rLodParam
@@ -6361,6 +6374,8 @@ address,name,unit
 0070fabc,_ZNK5mercs9WaitState5MyDTI11newInstanceEv,src/game/cPulleyState
 0070fb0c,_ZNK5mercs9WaitState6getDTIEv,src/game/cPulleyState
 0070fdbc,_ZNK5mercs29cMajiniStateWindowClimbOver2F5MyDTI11newInstanceEv,src/game/cMajiniStateWindowClimbOver2F
+00710348,_ZNK5mercs10uExplosive5MyDTI11newInstanceEv,src/game/uExplosive
+00710350,_ZNK5mercs10uExplosive6getDTIEv,src/game/uExplosive
 007109e0,_ZNK5mercs9rLodParam6cParam5MyDTI11newInstanceEv,src/game/rLodParam
 00710a34,_ZNK5mercs9rLodParam6cParam6getDTIEv,src/game/rLodParam
 00710a58,_ZNK5mercs9uCnsScale5MyDTI11newInstanceEv,src/game/uCnsScale
@@ -6956,6 +6971,7 @@ address,name,unit
 007481c4,__sti___14_rGeometry2_cpp,src/engine/rGeometry2
 00748368,__sti___14_rGrassWind_cpp,src/engine/rGrassWind
 007498e0,__sti___14_uCnsMatrix_cpp,src/engine/uCnsMatrix
+00749db4,__sti___14_uExplosive_cpp,src/game/uExplosive
 0074a100,__sti___14_uGeometry2_cpp,src/engine/uGeometry2
 0074a5c4,__sti___14_uScheduler_cpp,src/engine/uScheduler
 0074a818,__sti___15_MtAllocator_cpp,src/engine/MtAllocator

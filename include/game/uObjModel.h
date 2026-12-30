@@ -12,6 +12,17 @@ class cEventCollision;
 class uObjModel : public uCharaBase {
     MT_CLASS(uObjModel)
 
+    uObjModel();
+    virtual ~uObjModel();
+    virtual void vf10(MtPropertyList* list);
+    virtual void vf2C(cDraw* context);
+    virtual void vf3C();
+    virtual bool vf74(cResource* resource, u32 no);
+    virtual void vf78();
+    virtual void vf8C();
+    // Probably which of four ranges a player is in: 0 is the nearest.
+    s32 FUN_005a7068(f32 nearRange, f32 middleRange);
+
     char unkD34[0x34];
     cEventCollision* unkD68;
     cActionCommand* unkD6C;

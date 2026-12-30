@@ -32,6 +32,7 @@ vaddr,name,unit
 007481c4,__sti___14_rGeometry2_cpp,src/engine/rGeometry2
 00748368,__sti___14_rGrassWind_cpp,src/engine/rGrassWind
 007498e0,__sti___14_uCnsMatrix_cpp,src/engine/uCnsMatrix
+00749db4,__sti___14_uExplosive_cpp,src/game/uExplosive
 0074a818,__sti___15_MtAllocator_cpp,src/engine/MtAllocator
 0074b600,__sti___15_cBlendState_cpp,src/engine/cBlendState
 0074b66c,__sti___15_cCameraBase_cpp,src/game/cCameraBase
@@ -1175,6 +1176,8 @@ vaddr,name,unit
 00894778,_ZTVN5mercs9WaitState5MyDTIE,
 0089478c,_ZTVN5mercs9WaitStateE,
 00894a0c,_ZTVN5mercs29cMajiniStateWindowClimbOver2FE,
+008950d0,_ZTVN5mercs10uExplosive5MyDTIE,
+008950e4,_ZTVN5mercs10uExplosiveE,
 00895658,_ZTVN5mercs9rLodParam6cParamE,
 008956c0,_ZTVN5mercs9uCnsScale5MyDTIE,
 008956d4,_ZTVN5mercs9uCnsScaleE,
@@ -1495,6 +1498,7 @@ vaddr,name,unit
 008acfe4,DAT_008acfe4,
 008acff8,DAT_008acff8,
 008ad000,DAT_008ad000,
+008b3fa8,.data,src/game/uExplosive
 008b4018,.data,src/game/PlayerStates
 008b4598,.data,src/game/cPulleyState
 008b4780,_ZN5mercs12DAT_008b4780E,
@@ -1812,6 +1816,7 @@ vaddr,name,unit
 008dbb98,_ZN5mercs8uWpArrow3DTIE,
 008dc3c0,_ZN5mercs9StateBase3DTIE,
 008dc408,_ZN5mercs11OM_NetParam3DTIE,
+008dc670,_ZN5mercs10uExplosive3DTIE,
 008dc748,_ZN5mercs9DownState3DTIE,
 008dc76c,_ZN5mercs13StandingState3DTIE,
 008dc790,_ZN5mercs10StandState3DTIE,
@@ -1827,6 +1832,7 @@ vaddr,name,unit
 008dcb40,_ZN5mercs16PlayerPulleyMove3DTIE,
 008dcb64,_ZN5mercs19PulleyMove_NetParam3DTIE,
 008dcca8,_ZN5mercs29cMajiniStateWindowClimbOver2F3DTIE,
+008dcee8,_ZN5mercs9uObjModel3DTIE,
 008dd4d8,_ZN5mercs15MoveActionParam3DTIE,
 008dd4fc,_ZN5mercs12ClimbWallLow3DTIE,
 008dd520,_ZN5mercs13ClimbWallHigh3DTIE,
