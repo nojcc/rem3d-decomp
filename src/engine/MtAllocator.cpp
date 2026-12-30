@@ -123,8 +123,6 @@ void* MtDefaultAllocator::vf28(u32 size, u32 align, u32, u32) {
     return p;
 }
 
-#ifdef NON_MATCHING
-// The original calls the last function and returns; here the call is a tail call.
 void MtDefaultAllocator::memFree(void* p) {
     if (!p) {
         return;
@@ -138,7 +136,6 @@ void MtDefaultAllocator::memFree(void* p) {
     ::free(raw);
     FUN_0018d1dc();
 }
-#endif
 
 u32 MtDefaultAllocator::vf30(void* p) {
     return p ? Header::of(p)->mSize : 0;
@@ -146,32 +143,71 @@ u32 MtDefaultAllocator::vf30(void* p) {
 
 // Which list of free blocks holds those of this size. The names of these helpers are ours.
 static inline u32 listIndex(u32 units) {
-    u32 index = 16;
-    if (units < 0x10000) {
-        union {
-            f32 value;
-            u32 bits;
-        } size;
-        size.value = static_cast<f32>(units);
-        index = (size.bits >> 23) - 127;
+    if (units >= 0x10000) {
+        return 16;
     }
-    return index;
+    union {
+        f32 value;
+        u32 bits;
+    } size;
+    size.value = static_cast<f32>(units);
+    return (size.bits >> 23) - 127;
 }
 
 // Puts a block into the list of its free size, which is in the order of the addresses from the fifth list on.
-static inline void insertFree(MtHeapAllocator::Block* lists, MtHeapAllocator::Block* block) {
+static inline void insertFree(MtHeapAllocator* heap, MtHeapAllocator::Block* block) {
     u32 index = listIndex(block->mFreeUnits);
-    MtHeapAllocator::Block* head = &lists[index];
-    MtHeapAllocator::Block* at = &lists[index + 1];
+    MtHeapAllocator::Block* at = &heap->mFreeList[index + 1];
+    MtHeapAllocator::Block* head = &heap->mFreeList[index];
     if (index > 4) {
-        for (MtHeapAllocator::Block* n = at->mpPrevFree; n != head && block <= n; n = n->mpPrevFree) {
+        MtHeapAllocator::Block* n = at->mpPrevFree;
+        while (n != head) {
+            if (block > n) {
+                break;
+            }
             at = n;
+            n = n->mpPrevFree;
         }
     }
     block->mpNextFree = at;
     block->mpPrevFree = at->mpPrevFree;
     at->mpPrevFree->mpNextFree = block;
     at->mpPrevFree = block;
+}
+
+void MtHeapAllocator::memFree(void* p) {
+    if (!p) {
+        return;
+    }
+    FUN_0018d13c();
+    Block* block = static_cast<Block*>(p) - 1;
+    Block* prev = block->mpPrev;
+    Block* next = block->mpNext;
+    mUsedSize -= block->mUnits << 4;
+    if (!prev) {
+        FUN_0018d1dc();
+        return;
+    }
+    prev->mFreeUnits += block->mUnits + block->mFreeUnits;
+    block->mpPrev = 0;
+    if (!block->mpNext) {
+        prev->mpNext = 0;
+    } else {
+        prev->mpNext = block->mpNext;
+        next->mpPrev = prev;
+    }
+    Block* before = block->mpPrevFree;
+    Block* after = block->mpNextFree;
+    if (before) {
+        before->mpNextFree = after;
+        after->mpPrevFree = before;
+    }
+    if (prev->mpPrevFree) {
+        prev->mpPrevFree->mpNextFree = prev->mpNextFree;
+        prev->mpNextFree->mpPrevFree = prev->mpPrevFree;
+    }
+    insertFree(this, prev);
+    FUN_0018d1dc();
 }
 
 #ifdef NON_MATCHING
@@ -206,7 +242,7 @@ void* MtHeapAllocator::memAlloc(u32 size, u32 align) {
             if (!fresh->mFreeUnits) {
                 fresh->mpPrevFree = 0;
             } else {
-                insertFree(mFreeList, fresh);
+                insertFree(this, fresh);
             }
             mUsedSize += units << 4;
             void* p = fresh + 1;
@@ -219,37 +255,6 @@ void* MtHeapAllocator::memAlloc(u32 size, u32 align) {
     }
     FUN_0018d1dc();
     return 0;
-}
-
-// The original calls the last function and returns, at both ends; here the calls are tail calls.
-void MtHeapAllocator::memFree(void* p) {
-    if (!p) {
-        return;
-    }
-    FUN_0018d13c();
-    Block* block = static_cast<Block*>(p) - 1;
-    Block* prev = block->mpPrev;
-    mUsedSize -= block->mUnits << 4;
-    if (prev) {
-        prev->mFreeUnits += block->mUnits + block->mFreeUnits;
-        block->mpPrev = 0;
-        if (block->mpNext) {
-            prev->mpNext = block->mpNext;
-            block->mpNext->mpPrev = prev;
-        } else {
-            prev->mpNext = 0;
-        }
-        if (block->mpPrevFree) {
-            block->mpPrevFree->mpNextFree = block->mpNextFree;
-            block->mpNextFree->mpPrevFree = block->mpPrevFree;
-        }
-        if (prev->mpPrevFree) {
-            prev->mpPrevFree->mpNextFree = prev->mpNextFree;
-            prev->mpNextFree->mpPrevFree = prev->mpPrevFree;
-        }
-        insertFree(mFreeList, prev);
-    }
-    FUN_0018d1dc();
 }
 #endif
 
@@ -302,8 +307,6 @@ void* MtBlockAllocator::memAlloc(u32 size, u32) {
     return p;
 }
 
-#ifdef NON_MATCHING
-// The original calls the last function and returns; here the call is a tail call.
 void MtBlockAllocator::memFree(void* p) {
     if (!p) {
         return;
@@ -313,7 +316,6 @@ void MtBlockAllocator::memFree(void* p) {
     mUsedSize -= mBlockSize;
     FUN_0018d1dc();
 }
-#endif
 
 u32 MtBlockAllocator::vf30(void*) {
     return mBlockSize;

@@ -28,7 +28,8 @@ class MtAllocator : public MtObject {
 
     // Enter and leave the critical section, if mAttr asks for it.
     void FUN_0018d13c();
-    void FUN_0018d1dc();
+    // Probably a weak symbol: five functions end with a call to it and nothing branches to it.
+    __attribute__((weak)) void FUN_0018d1dc();
     // Whether those two use the critical section. The name is ours.
     bool usesLock() {
         return (mAttr & 2) || ((mAttr & 4) && DAT_008b6444);

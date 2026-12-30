@@ -889,6 +889,7 @@ address,name,unit
 0024135c,_ZN10sCollision9cColArrayD1Ev,src/engine/sCollision
 00245420,_ZN15MtHeapAllocator4vf10EP14MtPropertyList,src/engine/MtAllocator
 002454e8,_ZN15MtHeapAllocator5MyDTID1Ev,src/engine/MtAllocator
+002454ec,_ZN15MtHeapAllocator7memFreeEPv,src/engine/MtAllocator
 00245620,_ZN15MtHeapAllocator4vf30EPv,src/engine/MtAllocator
 00245898,_ZN15MtHeapAllocator8memAllocEjjj,src/engine/MtAllocator
 002458a4,_ZN15MtHeapAllocatorD0Ev,src/engine/MtAllocator
@@ -960,6 +961,7 @@ address,name,unit
 00254124,_ZN15uCnsJointOffsetD0Ev,src/engine/uCnsJointOffset
 0025584c,_ZN16MtBlockAllocator4vf10EP14MtPropertyList,src/engine/MtAllocator
 00255910,_ZN16MtBlockAllocator5MyDTID1Ev,src/engine/MtAllocator
+00255914,_ZN16MtBlockAllocator7memFreeEPv,src/engine/MtAllocator
 0025595c,_ZN16MtBlockAllocator4vf30EPv,src/engine/MtAllocator
 00255964,_ZN16MtBlockAllocator8memAllocEjj,src/engine/MtAllocator
 002559d8,_ZN16MtBlockAllocator8memAllocEjjj,src/engine/MtAllocator
@@ -988,6 +990,7 @@ address,name,unit
 002695e0,_ZN17cGUIInstAnimationD0Ev,src/engine/cGUIInstance
 0026d858,_ZN17uImagePlaneFilter12FUN_0026d858ERK9MtVector4,src/engine/uImagePlaneFilter
 00271308,_ZN18MtDefaultAllocator5MyDTID1Ev,src/engine/MtAllocator
+0027130c,_ZN18MtDefaultAllocator7memFreeEPv,src/engine/MtAllocator
 00271354,_ZN18MtDefaultAllocator4vf30EPv,src/engine/MtAllocator
 00271360,_ZN18MtDefaultAllocator8memAllocEjj,src/engine/MtAllocator
 00271380,_ZN18MtDefaultAllocator8memAllocEjjj,src/engine/MtAllocator
