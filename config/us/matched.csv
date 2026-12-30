@@ -4604,6 +4604,7 @@ address,name,unit
 006940ac,_ZN8uSoundSe4vf60EP9cResourcejP8MtObjectP6uModeli,src/engine/uSoundSe
 00694100,_ZN8uSoundSe4vf5CEP9cResourcejP8MtObjectRK9MtVector3,src/engine/uSoundSe
 00694150,_ZN8uSoundSeD0Ev,src/engine/uSoundSe
+00694e00,_ZN8MtRayHit12FUN_00694e00ERK9MtVector3S2_bff,src/engine/MtRayHit
 00694f34,_ZN9MtGeomOBB4vf10EP14MtPropertyList,src/engine/MtGeomOBB
 00695230,_ZN9MtGeomOBB4vf30ERK10MtGeometry,src/engine/MtGeomOBB
 006952e0,_ZN9MtGeomOBB4vf18ER11Unk002223f4,src/engine/MtGeomOBB
