@@ -138,7 +138,7 @@ void uCnsTinyChain::cChainGroup::vf10(MtPropertyList* list) {
 }
 
 // NON_MATCHING: ours inlines FUN_002165cc and FUN_00216238, which the original calls (0x210068). Where they are
-// called, the sphere comes back through memory and not in s0 to s3, and mR is loaded after the centre is stored.
+// called, mR is loaded after the centre's z is stored, not before it.
 #ifdef NON_MATCHING
 void uCnsTinyChain::cChainGroup::FUN_00210068(u32 no) {
     MtRayHit hit;
@@ -239,6 +239,73 @@ void uCnsTinyChain::cChainGroup::FUN_0020f088() {
             } else {
                 parent->mMat.v[3] += toParent;
                 node->mMat.v[3] -= toNode;
+            }
+        }
+    }
+}
+#endif
+
+// NON_MATCHING: ours has the three shape functions in place, as this is their only caller here; where they are called,
+// only registers and the order of two loads differ (0x2114e4).
+#ifdef NON_MATCHING
+void uCnsTinyChain::cChainGroup::FUN_002114e4(u32 no) {
+    if (no == mNodeNum - 1) {
+        return;
+    }
+    MtRayHit hit;
+    cChainNode* node = mpChainNodes[no];
+    cChainNode* next = mpChainNodes[no + 1];
+    MtCapsule capsule(MtVector3(node->mMat.v[3]), MtVector3(next->mMat.v[3]), node->mR);
+    f32 rr = node->mR * node->mR;
+    u32 num = mpChainOwner->mpModelColRes ? mpChainOwner->mpModelColRes->mColInfoNum : 0;
+    for (u32 i = 0; i < num; i++) {
+        const Unk00623d0c::Info* info = mpChainOwner->mpModelColRes->getInfo(i);
+        switch (info->mType) {
+            case 0:
+                Unk001a0bcc::FUN_001b67e0(capsule, mpChainOwner->FUN_002165cc(*info), &hit, 0);
+                break;
+            case 1:
+                Unk001a0bcc::FUN_001b6e74(capsule, mpChainOwner->FUN_0020d310(*info), &hit, 0);
+                break;
+            case 3:
+                Unk001a0bcc::FUN_001ae2d0(mpChainOwner->FUN_00216238(*info), capsule, 0, &hit);
+                break;
+            default:
+                hit.unk28 = false;
+                break;
+        }
+        if (hit.unk28) {
+            node->unk170 |= 2;
+            MtVector3& normal = hit.normal;
+            normal *= hit.unk20;
+            f32 a = (hit.pos - MtVector3(node->mMat.v[3])).lengthSq() - rr;
+            f32 b = (hit.pos - MtVector3(next->mMat.v[3])).lengthSq() - rr;
+            if (a < 0.0f) {
+                a = 0.0f;
+            }
+            if (b < 0.0f) {
+                b = 0.0f;
+            }
+            if (a == 0.0f && b == 0.0f) {
+                continue;
+            }
+            if (a > 1.0f) {
+                a = 1.0f;
+            }
+            if (b > 1.0f) {
+                b = 1.0f;
+            }
+            if (node->mAttach == 0) {
+                MtVector3 push = normal * (b / (a + b));
+                FUN_0020ed58(MtVector3(node->mMat.v[3]), node->unkB0, push);
+                node->mMat.v[3] += MtVector4(push.x, push.y, push.z, 0.0f);
+                FUN_0020f9f0(MtVector3(node->mMat.v[3]), node->unkB0, push);
+            }
+            if (next->mAttach == 0) {
+                MtVector3 push = normal * (a / (a + b));
+                FUN_0020ed58(MtVector3(next->mMat.v[3]), next->unkB0, push);
+                next->mMat.v[3] += MtVector4(push.x, push.y, push.z, 0.0f);
+                FUN_0020f9f0(MtVector3(next->mMat.v[3]), next->unkB0, push);
             }
         }
     }

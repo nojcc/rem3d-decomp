@@ -155,6 +155,7 @@ class uCnsTinyChain : public uCnsGroup {
         // Probably slows pos by friction along the plane that normal stands on.
         void FUN_0020f9f0(const MtVector3& from, MtVector3& pos, const MtVector3& normal);
         void FUN_00210068(u32 no); // tests joint no against mpModelColRes
+        void FUN_002114e4(u32 no); // tests the link from joint no to the next against mpModelColRes
         void FUN_002102bc();       // gives mNode the chain's shapes
         void FUN_0020f088();       // keeps neighbouring joints their length apart
 
