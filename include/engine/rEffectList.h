@@ -115,6 +115,17 @@ class rEffectList : public cResource {
         MtRange unk180;
     };
 
+    // What the lines of some particles are made from. It stands at another place in each type that has one.
+    struct Unk00297b40 {
+        char unk00[0x70];
+        MtVector4 unk70[1]; // the points of the line, as many as a particle has
+    };
+
+    struct ParticleParam1 : public ParticleParam {
+        char unk60[0x150];
+        Unk00297b40 unk1B0;
+    };
+
     struct ParticleParam2 : public ParticleParam {
         char unk60[0x110];
         MtRange unk170[3];
@@ -123,6 +134,20 @@ class rEffectList : public cResource {
         char unk1A4[0x1c];
         MtRange unk1C0;
         MtRange unk1C8;
+    };
+
+    struct ParticleParam3 : public ParticleParam {
+        char unk60[0x120];
+        Unk00297b40 unk180;
+    };
+
+    struct ParticleParam4 : public ParticleParam {
+        Unk00297b40 unk60;
+    };
+
+    struct ParticleParam19 : public ParticleParam {
+        char unk60[0x160];
+        Unk00297b40 unk1C0;
     };
 
     struct ParticleParam20 : public ParticleParam {
@@ -134,6 +159,14 @@ class rEffectList : public cResource {
         MtRange unk190;
         char unk198[8];
         MtVector2 unk1A0; // what the two sizes are multiplied by
+    };
+
+    struct ParticleParam23 : public ParticleParam {
+        char unk60[0x15c];
+        u32 unk1BC; // where in this record another one is, or 0
+        char unk1C0[0x30];
+        MtRange unk1F0[3];
+        MtRange unk208[3];
     };
 
     // What a trail is made from.
