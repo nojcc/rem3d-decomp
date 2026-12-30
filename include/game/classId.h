@@ -102,6 +102,7 @@ enum {
     ID_CLASS_MASK = 0xf00fffff, // all but the second and third digits, which no registered ID uses
     // Keeps the category and the second lowest digit: of a player, which character it is, whatever the costume.
     ID_CHARACTER_MASK = 0xf00f00f0,
+    ID_GROUP_MASK = 0xf00f0f00, // the category and the third lowest digit: among enemies, whether one is a plaga
     ID_CATEGORY_PLAYER = 0x80010000,
     ID_CATEGORY_ENEMY = 0x80030000,
     ID_CATEGORY_ITEM = 0x80040000,
@@ -112,6 +113,10 @@ enum {
 
 inline u32 getIdCategory(u32 id) {
     return id & ID_CATEGORY_MASK;
+}
+
+inline u32 getIdGroup(u32 id) {
+    return id & ID_GROUP_MASK;
 }
 
 inline u32 getIdKind(u32 id) {
