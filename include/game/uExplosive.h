@@ -31,14 +31,14 @@ class uExplosive : public uObjModel {
     virtual f32 vfD8() const = 0;
     virtual MtVector3 vfDC() const = 0;
     virtual f32 vfE0() const = 0;
-    virtual u32 vfE4() const = 0;
-    virtual u32 vfE8() const = 0;
-    virtual u32 vfEC() const = 0;
-    virtual u32 vfF0() const = 0;
-    virtual u32 vfF4() const = 0;
-    virtual u32 vfF8() const = 0;
-    virtual u32 vfFC() const = 0;
-    virtual u32 vf100() const = 0;
+    virtual s32 vfE4() const = 0;
+    virtual s32 vfE8() const = 0;
+    virtual s32 vfEC() const = 0;
+    virtual s32 vfF0() const = 0;
+    virtual s32 vfF4() const = 0;
+    virtual s32 vfF8() const = 0;
+    virtual s32 vfFC() const = 0;
+    virtual s32 vf100() const = 0;
 
     void FUN_005a4438();                     // probably breaks it once its vitality is gone
     void FUN_005a4504();                     // probably starts the effects of the explosion

@@ -79,7 +79,7 @@ f32 uExplosive::vf98(const Unk00498bf0& hit) {
 
 void uExplosive::FUN_005a4504() {
     s32 range = FUN_005a7068(vfC0() * 100.0f, vfC4() * 100.0f);
-    u32 effect = 0xffff;
+    s32 effect = 0xffff;
     switch (range) {
         case 0:
             effect = vfE4();
@@ -97,7 +97,7 @@ void uExplosive::FUN_005a4504() {
     if (effect != 0xffff) {
         mCharaEffect->FUN_005c4e58(effect, -1, &unkD90);
     }
-    u32 sound = 0xffff;
+    s32 sound = 0xffff;
     const MtVector3& pos = mPos;
     switch (range) {
         case 0:
