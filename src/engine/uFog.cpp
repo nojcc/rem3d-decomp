@@ -1,4 +1,5 @@
 #include "engine/uFog.h"
+#include "engine/MtMath.h"
 #include "engine/MtPropertyList.h"
 #include "engine/nDrawTexture.h"
 #ifdef NON_MATCHING
@@ -113,16 +114,6 @@ namespace {
 // MtMin() with the comparison the other way round, which changes the code. The name is ours.
 inline u32 atMost(u32 a, u32 b) {
     return a > b ? b : a;
-}
-
-inline f32 MtSaturate(f32 v) {
-    if (v < 0.0f) {
-        v = 0.0f;
-    }
-    if (v > 1.0f) {
-        v = 1.0f;
-    }
-    return v;
 }
 
 inline void setRgb(Unk006ab59c& info, const MtVector3& c) {

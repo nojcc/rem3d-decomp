@@ -41,6 +41,17 @@ template <class T> inline const T& MtClamp(const T& value, const T& low, const T
     return value < low ? low : (value > high ? high : value);
 }
 
+// v held between 0 and 1, one bound after the other. The name is ours.
+inline f32 MtSaturate(f32 v) {
+    if (v < 0.0f) {
+        v = 0.0f;
+    }
+    if (v > 1.0f) {
+        v = 1.0f;
+    }
+    return v;
+}
+
 // The number of the step of DAT_008e5990 that an angle in radians falls in, in the low 12 bits: adding 1.5 * 2^23
 // leaves the whole part in a float's low bits. The names of these three are ours.
 inline u32 MtAngleStep(f32 radians) {
