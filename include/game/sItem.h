@@ -2,6 +2,7 @@
 #define GAME_S_ITEM_H
 
 #include "engine/MtArray.h"
+#include "engine/MtNullptr.h"
 #include "engine/cRemoteProcedure.h"
 #include "game/Owned.h"
 #include "game/Unk00899464.h"
@@ -22,7 +23,23 @@ class sItem : public cSystem, public Unk00899720<sItem> {
     // Weapons made ahead of their use, a set of each class for each of two sides. The name is ours.
     class UnkE4 {
       public:
-        virtual ~UnkE4();
+        UnkE4() : unk04(false) {
+            for (s32 i = 0; i < 2; i++) {
+                for (s32 j = 0; j < 10; j++) {
+                    unk08[i][j] = nullptr;
+                }
+                for (s32 j = 0; j < 5; j++) {
+                    unk58[i][j] = nullptr;
+                    unk80[i][j] = nullptr;
+                    unkA8[i][j] = nullptr;
+                    unkD0[i][j] = nullptr;
+                    unkF8[i][j] = nullptr;
+                }
+            }
+        }
+        virtual ~UnkE4() {
+            FUN_005601d0();
+        }
 
         void FUN_0055f8d8();                 // ends the weapons that are out
         s32 FUN_0055fa24(uCharaBase* owner); // the number of uWpMine not put out
@@ -50,6 +67,7 @@ class sItem : public cSystem, public Unk00899720<sItem> {
     };
 
   public:
+    sItem();
     virtual ~sItem();
     virtual void vf10(MtPropertyList* list);
     virtual bool vf28(u32 no, uWeapon* weapon); // sets one of unk40
@@ -87,7 +105,7 @@ class sItem : public cSystem, public Unk00899720<sItem> {
     rItemParam* unk3C;
     uWeapon* unk40[30];
     uItem* unkB8[10];
-    char unkE0[4];
+    u32 unkE0;
     UnkE4 unkE4;
     OwnedPtr<cNetSyncData> unk204;
     MtArray unk208;

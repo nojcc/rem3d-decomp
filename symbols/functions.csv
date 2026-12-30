@@ -3757,9 +3757,11 @@ vaddr,name,mangled
 0055faf8,mercs::sItem::UnkE4::FUN_0055faf8,_ZN5mercs5sItem5UnkE412FUN_0055faf8EjPNS_10uCharaBaseEP6uCoordi
 0055fd70,mercs::sItem::UnkE4::FUN_0055fd70,_ZN5mercs5sItem5UnkE412FUN_0055fd70EPNS_7uWeaponE
 005603ec,mercs::sItem::FUN_005603ec,_ZN5mercs5sItem12FUN_005603ecEPNS_10uCharaBaseE
+00560504,mercs::sItem::MyDTI::~MyDTI,_ZN5mercs5sItem5MyDTID1Ev
 00560508,mercs::sItem::FUN_00560508,_ZN5mercs5sItem12FUN_00560508EPNS_11Unk00899590INS_5uItemEEE
 00560b28,mercs::sItem::vf2C,_ZN5mercs5sItem4vf2CEj
 00560b34,mercs::sItem::vf28,_ZN5mercs5sItem4vf28EjPNS_7uWeaponE
+00560b50,mercs::sItem::sItem,_ZN5mercs5sItemC1Ev
 00560f3c,mercs::uItem::cNetSyncData::cGetItemSyncData::~cGetItemSyncData,_ZN5mercs5uItem12cNetSyncData16cGetItemSyncDataD0Ev
 00561030,mercs::uItem::cNetSyncData::~cNetSyncData,_ZN5mercs5uItem12cNetSyncDataD0Ev
 00561040,mercs::uItem::cNetSyncData::~cNetSyncData,_ZN5mercs5uItem12cNetSyncDataD1Ev
@@ -6902,6 +6904,7 @@ vaddr,name,mangled
 0070a7c8,mercs::uCnsBase::MyDTI::newInstance,_ZNK5mercs8uCnsBase5MyDTI11newInstanceEv
 0070a7d0,mercs::cItem::MyDTI::newInstance,_ZNK5mercs5cItem5MyDTI11newInstanceEv
 0070a820,mercs::cItem::getDTI,_ZNK5mercs5cItem6getDTIEv
+0070a874,mercs::sItem::MyDTI::newInstance,_ZNK5mercs5sItem5MyDTI11newInstanceEv
 0070a910,mercs::uItem::cNetSyncData::cGetItemSyncData::getDTI,_ZNK5mercs5uItem12cNetSyncData16cGetItemSyncData6getDTIEv
 0070a91c,mercs::uItem::vf70,_ZNK5mercs5uItem4vf70Ev
 0070a92c,mercs::uItem::vfC0,_ZNK5mercs5uItem4vfC0EPK5MtDTI
@@ -7667,6 +7670,7 @@ vaddr,name,mangled
 007f838c,mercs::Unk007f838c::~Unk007f838c,_ZN5mercs11Unk007f838cD1Ev
 007f87c8,mercs::Unk00899464<mercs::uEnemyBase>::find,_ZNK5mercs11Unk00899464INS_10uEnemyBaseEE4findEPNS_11Unk00899590IS1_EE
 007f8814,mercs::Unk00899464<mercs::uEnemyBase>::clear,_ZN5mercs11Unk00899464INS_10uEnemyBaseEE5clearEv
+007f8874,mercs::Unk00899464<mercs::uItem>::~Unk00899464,_ZN5mercs11Unk00899464INS_5uItemEED1Ev
 007f8924,mercs::Unk00899464<mercs::sEnemy::Unk008919e0>::~Unk00899464,_ZN5mercs11Unk00899464INS_6sEnemy11Unk008919e0EED1Ev
 007f9078,mercs::Unk005f2150<MtVector3>::getValue,_ZNK5mercs11Unk005f2150I9MtVector3E8getValueEv
 007f91cc,mercs::Unk005f2150<float>::getValue,_ZNK5mercs11Unk005f2150IfE8getValueEv

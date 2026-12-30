@@ -105,6 +105,28 @@ inline uWeapon* unkShoot(u32 id, uCharaBase* owner, const MtVector3* pos, const 
 }
 #endif
 
+MT_NEW_INSTANCE(sItem)
+
+sItem::sItem() : unk30(0), unk34(0), unk3C(0), unkE0(0), unk208(false) {
+    for (u32 i = 0; i < 30; i++) {
+        unk40[i] = nullptr;
+    }
+    for (u32 i = 0; i < 10; i++) {
+        unkB8[i] = nullptr;
+    }
+    unk34 = 5;
+    unk38 = 90.0f;
+    unk208.deleteAll();
+}
+
+// NON_MATCHING: the original holds the one that the base's destructor stores in a saved register, from the start of
+// the array's destructor on. 13 words of 83 differ.
+#ifdef NON_MATCHING
+sItem::~sItem() {
+    FUN_005608a4();
+}
+#endif
+
 sItem::cNetSyncData::~cNetSyncData() {
 }
 

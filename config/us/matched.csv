@@ -2905,9 +2905,11 @@ address,name,unit
 0055fa24,_ZN5mercs5sItem5UnkE412FUN_0055fa24EPNS_10uCharaBaseE,src/game/sItem
 005601d0,_ZN5mercs5sItem5UnkE412FUN_005601d0Ev,src/game/sItem
 005603ec,_ZN5mercs5sItem12FUN_005603ecEPNS_10uCharaBaseE,src/game/sItem
+00560504,_ZN5mercs5sItem5MyDTID1Ev,src/game/sItem
 005608a4,_ZN5mercs5sItem12FUN_005608a4Ev,src/game/sItem
 00560b28,_ZN5mercs5sItem4vf2CEj,src/game/sItem
 00560b34,_ZN5mercs5sItem4vf28EjPNS_7uWeaponE,src/game/sItem
+00560b50,_ZN5mercs5sItemC1Ev,src/game/sItem
 00561030,_ZN5mercs5uItem12cNetSyncDataD0Ev,src/game/uItem
 00561040,_ZN5mercs5uItem12cNetSyncDataD1Ev,src/game/uItem
 00561424,_ZN5mercs5uItem12FUN_00561424Ev,src/game/uItem
@@ -5543,6 +5545,7 @@ address,name,unit
 0070a7c8,_ZNK5mercs8uCnsBase5MyDTI11newInstanceEv,src/game/uCnsWaistControl
 0070a7d0,_ZNK5mercs5cItem5MyDTI11newInstanceEv,src/game/cItem
 0070a820,_ZNK5mercs5cItem6getDTIEv,src/game/cItem
+0070a874,_ZNK5mercs5sItem5MyDTI11newInstanceEv,src/game/sItem
 0070a93c,_ZNK5mercs5uItem5MyDTI11newInstanceEv,src/game/uItem
 0070ab24,_ZNK5mercs12ClimbWallLow5MyDTI11newInstanceEv,src/game/PlayerActionState
 0070ab80,_ZNK5mercs13ClimbWallHigh5MyDTI11newInstanceEv,src/game/PlayerActionState
@@ -6345,6 +6348,7 @@ address,name,unit
 007dacac,_ZN4__rw9__rb_treeI8MtStringS1_NS_7__identIS1_S1_EESt4lessIS1_E14MtStlAllocatorIS1_EE8_C_eraseEPNS_17__rw_rb_tree_nodeIS7_S1_S1_S3_EE,src/game/uPlayer
 007f8320,_ZN5mercs8OwnedPtrINS_14cFlowStateBaseEED1Ev,src/game/cFlowStateManager
 007f8814,_ZN5mercs11Unk00899464INS_10uEnemyBaseEE5clearEv,src/game/sEnemy
+007f8874,_ZN5mercs11Unk00899464INS_5uItemEED1Ev,src/game/sItem
 007f8924,_ZN5mercs11Unk00899464INS_6sEnemy11Unk008919e0EED1Ev,src/game/sEnemy
 007f9078,_ZNK5mercs11Unk005f2150I9MtVector3E8getValueEv,src/game/Unk005f2150
 007f91cc,_ZNK5mercs11Unk005f2150IfE8getValueEv,src/game/Unk005f2150
