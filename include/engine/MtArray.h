@@ -89,6 +89,21 @@ class MtArray : public MtObject {
         }
         mLength--;
     }
+    // Takes out the first element that is object, deleting it if the array owns its elements.
+    void eraseElement(MtObject* object) {
+        for (u32 i = 0; i < mLength; i++) {
+            if (mpArray[i] == object) {
+                if (mAutoDelete && object) {
+                    delete object;
+                }
+                for (u32 j = i + 1; j < mLength; j++) {
+                    mpArray[j - 1] = mpArray[j];
+                }
+                mLength--;
+                break;
+            }
+        }
+    }
     // Sets the length: new entries are empty, and those past the new length are taken out.
     void resize(u32 num) {
         if (unk08 < num) {

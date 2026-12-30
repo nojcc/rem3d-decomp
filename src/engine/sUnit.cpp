@@ -144,22 +144,6 @@ void sUnit::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mMoveLine", mMoveLine[0], MtProperty::ATTR_ARRAY, getMoveLineNum()));
 }
 
-// Takes the first element equal to object out of array, deleting it if the array owns it. The name is ours.
-static inline void erase(MtArray& array, MtObject* object) {
-    for (u32 i = 0; i < array.mLength; i++) {
-        if (array.mpArray[i] == object) {
-            if (array.mAutoDelete && object) {
-                delete object;
-            }
-            for (u32 j = i + 1; j < array.mLength; j++) {
-                array.mpArray[j - 1] = array.mpArray[j];
-            }
-            array.mLength--;
-            break;
-        }
-    }
-}
-
 void sUnit::FUN_00609a6c(cUnit* unit) {
     if (unit == 0) {
         return;
@@ -173,7 +157,7 @@ void sUnit::FUN_00609a6c(cUnit* unit) {
             unit->mUnitGroup[i >> 5] = 0;
         }
         if (bits & 1) {
-            erase(mUnitGroup[i].mUnit, unit);
+            mUnitGroup[i].mUnit.eraseElement(unit);
         }
     }
 }
