@@ -16,7 +16,7 @@ class uLadder : public uObjModel {
     Unk005f22e0 unkD90;
     u32 unkDA0;
     u32 unkDA4;
-    u8 unkDA8;
+    s8 unkDA8;
     char unkDA9[0xb];
     s32 unkDB4;
     u8 unkDB8;
