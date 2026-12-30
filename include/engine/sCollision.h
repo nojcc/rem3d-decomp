@@ -289,9 +289,13 @@ class sCollision : public cSystem {
             virtual ~cHeightField();
             virtual void vf10(MtPropertyList* list);
 
-            bool unk04;
+            // The accessors behind the property "mpHeightField".
+            cResource* FUN_0015334c();
+            void FUN_00153354(cResource* resource);
+
+            bool unk04; // "Active"
             nCollision::cScrCommonFilter unk08;
-            cResource* unk18; // released when this is deleted
+            cResource* unk18; // "mpHeightField"; released when this is deleted
         };
 
         cSbcHeightField() {

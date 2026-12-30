@@ -1,11 +1,41 @@
 // The height fields among the sbcs. One static initialiser registers these classes; it is not here yet.
 #include "engine/sCollision.h"
+#include "engine/MtPropertyList.h"
 
 MT_NEW_INSTANCE(sCollision::cSbcHeightField::cHeightField)
 MT_NEW_INSTANCE(sCollision::cSbcHeightField)
 
 sCollision::cSbcHeightField::cHeightField::~cHeightField() {
     releaseResource(unk18);
+}
+
+cResource* sCollision::cSbcHeightField::cHeightField::FUN_0015334c() {
+    return unk18;
+}
+
+void sCollision::cSbcHeightField::cHeightField::FUN_00153354(cResource* resource) {
+    releaseResource(unk18);
+    unk18 = resource;
+    if (unk18) {
+        unk18->FUN_00697924();
+        unk04 = true;
+    }
+}
+
+void sCollision::cSbcHeightField::cHeightField::vf10(MtPropertyList* list) {
+    list->FUN_002234b8(MtProperty(this, "Active", &unk04));
+    unk08.FUN_001384d0(list, this, "mType", "mGroup", "mGroupIndex");
+    list->FUN_002234b8(MtProperty(this, "mpHeightField", "resource",
+                                  reinterpret_cast<MtProperty::GetResource>(&cHeightField::FUN_0015334c),
+                                  reinterpret_cast<MtProperty::SetResource>(&cHeightField::FUN_00153354)));
+}
+
+// The group is called, in Japanese, the list of the registered height fields.
+void sCollision::cSbcHeightField::vf10(MtPropertyList* list) {
+    list->FUN_002234b8(MtProperty(this, "\x93o\x98^\x83n\x83\x43\x83g\x83t\x83\x42\x81[\x83\x8b\x83h\x88\xea\x97\x97",
+                                  MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "mHeightFieldArray", unk04));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }
 
 sCollision::cSbcHeightField::~cSbcHeightField() {
