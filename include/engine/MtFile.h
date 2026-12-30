@@ -3,6 +3,7 @@
 
 #include "engine/MtObject.h"
 #include "engine/MtString.h"
+#include "sdk/svc.h"
 
 class MtThread;
 
@@ -35,6 +36,19 @@ class MtFileHandle {
 // Probably closes a handle of the system.
 void FUN_00808008(u32 handle);
 
+// A file in a directory, as the system gives it. The names are ours.
+struct Unk00321a50 {
+    wchar_t mName[262];
+    char mShortName[10];
+    char mShortExtension[4];
+    u8 unk21A[2];
+    bool mIsDirectory;
+    bool mIsHidden;
+    bool mIsArchive;
+    bool mIsReadOnly;
+    u64 mSize;
+};
+
 // Probably the SDK's file system: the session of its service, and what creates, looks for and removes a file.
 u32 FUN_0080b4fc();
 s32 FUN_00807f88(const wchar_t* path, s64 size);
@@ -42,6 +56,10 @@ namespace nn {
 namespace fs {
 s32 FUN_00321ae8(const wchar_t* path);
 s32 FUN_00321b58(const wchar_t* path);
+// Probably what opens a directory, reads its next files and closes it.
+s32 FUN_003219c4(Handle* handle, const wchar_t* path);
+s32 FUN_00321a50(s32* count, Handle handle, Unk00321a50* files, s32 num);
+void FUN_00321960(Handle handle);
 } // namespace fs
 } // namespace nn
 s32 FUN_0080af58(const wchar_t* path);
@@ -50,6 +68,8 @@ bool FUN_00808490(s32* event);
 
 // Probably widens a path, and gives the number of characters.
 u32 FUN_001015d0(wchar_t* dst, const char* src, u32 size);
+// Probably narrows one.
+u32 FUN_0010165c(char* dst, const wchar_t* src, u32 size);
 
 // Probably a path in the SDK's forms. Only what MtFile calls is declared; the names are ours.
 class Unk00611490 {
@@ -58,6 +78,29 @@ class Unk00611490 {
 
     char unk00[0x106];
     wchar_t unk106[0x105];
+};
+
+// Probably the SDK's nn::fs::Directory: only what MtFile calls is declared. Named after its vtable; the names of its
+// members are ours.
+class Unk00863430 {
+  public:
+    Unk00863430() {
+        unk04.value = 0;
+    }
+    virtual ~Unk00863430();
+
+    s32 open(const wchar_t* path) {
+        return nn::fs::FUN_003219c4(&unk04, path);
+    }
+    s32 read(s32* count, Unk00321a50* files, s32 num) {
+        return nn::fs::FUN_00321a50(count, unk04, files, num);
+    }
+    void close() {
+        nn::fs::FUN_00321960(unk04);
+        unk04.value = 0;
+    }
+
+    Handle unk04; // probably the system's handle
 };
 
 // Probably a file.
@@ -89,7 +132,7 @@ class MtFile : public MtObject {
         u64 mLastWrite;  // a time
         MtString unk38;
         u32 unk3C;
-        MtObject* unk40;
+        Unk00863430* unk40; // the directory that a search goes through
     };
 
     // With a path it also opens the file. In the mode, bit 0 asks to read, bit 1 to write and bit 2 to read on

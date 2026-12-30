@@ -3718,6 +3718,7 @@ address,name,unit
 00610488,_ZN6MtFile12FUN_00610488EPKc,src/engine/MtFile
 0061077c,_ZN6MtFile12FUN_0061077cEij,src/engine/MtFile
 00610e04,_ZN6MtFile12FUN_00610e04Eij,src/engine/MtFile
+0061131c,_ZN6MtFile8FileInfo12FUN_0061131cEv,src/engine/MtFile
 00611368,_ZN6MtFile8FileInfoC1Ev,src/engine/MtFile
 006113ac,_ZN6MtFile8FileInfoD0Ev,src/engine/MtFile
 006113d8,_ZN6MtFile8FileInfoD1Ev,src/engine/MtFile

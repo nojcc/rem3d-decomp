@@ -1,9 +1,9 @@
 #include "engine/MtFile.h"
 
 #include "engine/MtAllocator.h"
+#include "engine/MtNew.h"
 #include "engine/MtThread.h"
 #include "engine/Unk00126320.h"
-#include "sdk/svc.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -651,6 +651,148 @@ s32 MtFile::FUN_00610e04(s32 offset, u32 origin) {
         return current;
     }
     return -12;
+}
+
+// The name is ours.
+static inline s32 compareName(const MtString& a, const char* b) {
+    return strcmp(a.c_str(), b);
+}
+
+#ifdef NON_MATCHING
+// Not the original's: after each read of a directory, ours goes past the test of the error where a result was not
+// translated, and the original runs that test; and the two strings that a name can give are chosen in the other order.
+s32 MtFile::FileInfo::FUN_0060ec64(const char* path) {
+    Unk00321a50* file;
+    s32 error = -12;
+    if (path) {
+        if (unk40) {
+            FUN_0061131c();
+        }
+        char directory[261];
+        strncpy(directory, path, sizeof(directory));
+        if (strchr(path, '*') || strchr(path, '?')) {
+            char* slash = strrchr(directory, '/');
+            char* backslash = strrchr(directory, '\\');
+            if (slash) {
+                *slash = '\0';
+            } else if (backslash) {
+                *backslash = '\0';
+            } else {
+                directory[0] = '\0';
+            }
+            unk40 = new ((Unk00722300())) Unk00863430;
+            if (!unk40) {
+                return -3;
+            }
+            unk3C = MtFile::FUN_0060f124(directory);
+            s32 result = unk40->open(Unk00611490(directory, 0).unk106);
+            s32 failure = unk3C < 4 ? MtFile::translateNativeError(result, unk3C) : error;
+            if (failure != 0) {
+                FUN_0061131c();
+                return failure;
+            }
+            file = static_cast<Unk00321a50*>(DAT_008ee120[6]->memAlloc(sizeof(Unk00321a50), 16));
+            if (!file) {
+                FUN_0061131c();
+                return -3;
+            }
+            s32 count = 0;
+            s32 read = unk40->read(&count, file, 1);
+            if (unk3C < 4) {
+                error = MtFile::translateNativeError(read, unk3C);
+            }
+            if (error != 0 || count == 0) {
+                if (count == 0 && error == 0) {
+                    error = -1;
+                }
+                DAT_008ee120[6]->memFree(file);
+                FUN_0061131c();
+                return error;
+            }
+            unk38.FUN_0066e958(directory);
+        } else {
+            char* slash = strrchr(directory, '\\');
+            if (!slash) {
+                slash = strrchr(directory, '/');
+            }
+            char name[261];
+            if (slash) {
+                strncpy(name, &slash[1], sizeof(name));
+                slash[1] = '*';
+                slash[2] = '\0';
+            } else {
+                strncpy(name, directory, sizeof(name));
+                directory[0] = '*';
+                directory[1] = '\0';
+            }
+            s32 found;
+            for (found = FUN_0060ec64(directory); found == 0; found = FUN_0060ec64(0)) {
+                if (compareName(mName, name) == 0) {
+                    break;
+                }
+            }
+            return found;
+        }
+    } else {
+        if (!unk40 || unk3C == 4) {
+            return -12;
+        }
+        file = static_cast<Unk00321a50*>(DAT_008ee120[6]->memAlloc(sizeof(Unk00321a50), 16));
+        if (!file) {
+            FUN_0061131c();
+            return -3;
+        }
+        s32 count = 0;
+        s32 read = unk40->read(&count, file, 1);
+        if (unk3C < 4) {
+            error = MtFile::translateNativeError(read, unk3C);
+        }
+        if (error != 0 || count == 0) {
+            if (count == 0 && error == 0) {
+                error = -1;
+            }
+            DAT_008ee120[6]->memFree(file);
+            FUN_0061131c();
+            return error;
+        }
+        Unk00126320 parts(unk38.c_str());
+        unk38.FUN_0066e958(parts.unk105);
+    }
+    char name[261];
+    if (!FUN_0010165c(name, file->mName, sizeof(name))) {
+        FUN_0061131c();
+        return -12;
+    }
+    mName.FUN_0066e958(name);
+    unk38.FUN_0066ea0c("\\");
+    unk38.FUN_0066ea0c(name);
+    mAttr = 0;
+    if (file->mIsDirectory) {
+        mSize = 0;
+        mAttr = 1;
+    } else {
+        mSize = file->mSize;
+    }
+    if (file->mIsReadOnly) {
+        mAttr |= 16;
+    }
+    mCreation = 0;
+    mLastAccess = 0;
+    mLastWrite = 0;
+    DAT_008ee120[6]->memFree(file);
+    return 0;
+}
+#endif
+
+void MtFile::FileInfo::FUN_0061131c() {
+    if (unk40) {
+        unk40->close();
+        if (unk40) {
+            delete unk40;
+            unk40 = 0;
+        }
+    }
+    unk3C = 4;
 }
 
 MtFile::FileInfo::FileInfo() : mCreation(0), mLastAccess(0), mLastWrite(0), unk40(0) {

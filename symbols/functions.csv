@@ -2,6 +2,7 @@ vaddr,name,mangled
 00100d88,__aeabi_llsr,__aeabi_llsr
 00100e7c,FUN_00100e7c,FUN_00100e7c
 001015d0,FUN_001015d0,_Z12FUN_001015d0PwPKcj
+0010165c,FUN_0010165c,_Z12FUN_0010165cPcPKwj
 00101b18,qsort,qsort
 00101c1c,strtok,strtok
 00101c28,strchr,strchr
@@ -1831,6 +1832,9 @@ vaddr,name,mangled
 0031f510,cGUIFontFilterTextureBlend::~cGUIFontFilterTextureBlend,_ZN26cGUIFontFilterTextureBlendD0Ev
 0031f55c,rSoundSequenceIntermediate::MyDTI::~MyDTI,_ZN26rSoundSequenceIntermediate5MyDTID1Ev
 0031f560,rSoundSequenceIntermediate::~rSoundSequenceIntermediate,_ZN26rSoundSequenceIntermediateD0Ev
+00321960,nn::fs::FUN_00321960,_ZN2nn2fs12FUN_00321960E6Handle
+003219c4,nn::fs::FUN_003219c4,_ZN2nn2fs12FUN_003219c4EP6HandlePKw
+00321a50,nn::fs::FUN_00321a50,_ZN2nn2fs12FUN_00321a50EPi6HandleP11Unk00321a50i
 00321ae8,nn::fs::FUN_00321ae8,_ZN2nn2fs12FUN_00321ae8EPKw
 003274b0,Unk00915150::FUN_003274b0,_ZN11Unk0091515012FUN_003274b0Ev
 00328d68,Unk00328d68::FUN_00328d68,_ZN11Unk00328d6812FUN_00328d68EP17Unk00328d68Status
@@ -5442,6 +5446,7 @@ vaddr,name,mangled
 0066de50,Unk0066de50::Unk0066de50,_ZN11Unk0066de50C1Ev
 0066def8,Unk0066def8::Unk0066def8,_ZN11Unk0066def8C1Ev
 0066e958,MtString::FUN_0066e958,_ZN8MtString12FUN_0066e958EPKc
+0066ea0c,MtString::FUN_0066ea0c,_ZN8MtString12FUN_0066ea0cEPKc
 0066ed48,MtThread::~MtThread,_ZN8MtThreadD1Ev
 0066ee38,Unk0066ee18::~Unk0066ee18,_ZN11Unk0066ee18D1Ev
 0066ef98,cAIAStar::vf18,_ZN8cAIAStar4vf18EP18cAITaskJobPrimList
@@ -7830,6 +7835,7 @@ vaddr,name,mangled
 0072223c,__aeabi_vec_delete,__aeabi_vec_delete
 0072224c,operator delete[],_ZdaPv
 00722300,operator new[],_Znaj11Unk00722300
+0072239c,operator new,_Znwj11Unk00722300
 007225f0,__ARM_common_memcpy4_7,__ARM_common_memcpy4_7
 00722640,acosf,__hardfp_acosf
 00722768,asinf,__hardfp_asinf

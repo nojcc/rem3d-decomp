@@ -687,6 +687,7 @@ vaddr,name,unit
 00862edc,_ZTVN22rLtSoundCategoryFilter19cCategoryFilterDataE,
 00862f00,_ZTVN22rLtSoundCategoryFilter5MyDTIE,
 00863134,_ZTVN26rSoundSequenceIntermediate5MyDTIE,
+00863428,_ZTV11Unk00863430,
 008675f0,_ZTVN3app11sGameConfig5MyDTIE,
 00867604,_ZTVN3app11sGameConfig8cControl5MyDTIE,
 00867618,_ZTVN3app11sGameConfig8cControlE,
