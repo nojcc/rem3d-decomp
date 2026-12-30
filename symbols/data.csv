@@ -1482,6 +1482,7 @@ vaddr,name,unit
 008db268,_ZN5mercs10rItemParam9ItemParam3DTIE,
 008db2d4,_ZN5mercs5uItem3DTIE,
 008db2f8,_ZN5mercs5uItem12cNetSyncData16cGetItemSyncData3DTIE,
+008db4fc,_ZN5mercs7uWeapon3DTIE,
 008dc3c0,_ZN5mercs9StateBase3DTIE,
 008dc408,_ZN5mercs11OM_NetParam3DTIE,
 008dc748,_ZN5mercs9DownState3DTIE,

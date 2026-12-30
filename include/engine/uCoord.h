@@ -23,6 +23,9 @@ class uCoord : public cUnit {
     // The matrix of the joint with a number; here the unit's world matrix, whatever the number.
     virtual const MtMatrix& vf4C(s32 no) const;
 
+    void setPos(const MtVector3& pos) { // the name is ours
+        mPos = pos;
+    }
     uCoord* getParent();
     u32 getOrder();
     void setOrder(u32 order);
