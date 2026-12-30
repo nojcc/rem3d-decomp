@@ -335,6 +335,30 @@ void sResource::FUN_006a478c(rVramLoadList* list) {
 }
 #endif
 
+// 006a47fc. Not matched: the original branches after each of the two tests of hasText; here the second load and
+// compare are conditional instead.
+#ifdef NON_MATCHING
+void sResource::FUN_006a47fc(const char* path) {
+    char root[264] = { 0 };
+    strncpy(root, path, 261);
+    u32 length = strlen(root);
+    if (length && root[length - 1] == '\\') {
+        root[length - 1] = '\0';
+    }
+    mRootDirectory = root;
+    if (mResourceFolder.hasText()) {
+        mResourcePath.FUN_0066e700("%s\\%s", mRootDirectory.c_str(), mResourceFolder.c_str());
+    } else {
+        mResourcePath = mResourceFolder;
+    }
+    if (mNativeFolder.hasText()) {
+        mNativePath.FUN_0066e700("%s\\%s", mRootDirectory.c_str(), mNativeFolder.c_str());
+    } else {
+        mNativePath = mNativeFolder;
+    }
+}
+#endif
+
 // The name is ours. The local is needed for the order in which the two are compared.
 static inline bool isCurrentThread(u32 id) {
     u32 current = getCurrentThreadId();
