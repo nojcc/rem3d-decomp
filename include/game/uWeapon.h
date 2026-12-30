@@ -107,7 +107,9 @@ class uWeapon : public uItem {
     void FUN_0058ce08(u32 type, s32 arg2); // probably plays the sound of a launcher's shell
     void FUN_0058e7c4();                   // probably starts an effect where it breaks
     void FUN_0058cfb0();                   // probably ends its flight
-    void FUN_0058e958();                   // probably moves it while it flies
+    // Probably throws it for its owner from a place, a way.
+    void FUN_00590b50(uCharaBase* owner, const MtVector3& pos, const MtVector3& dir, const MtMatrix& matrix);
+    void FUN_0058e958(); // probably moves it while it flies
     void FUN_005937b8(const MtVector3& move, u32 arg);
     void FUN_005911e0(uCharaBase* owner, uWeapon* weapon, const MtVector3* pos, const MtVector3* dir);
     // Probably fires it for its owner, from a place in a direction.

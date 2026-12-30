@@ -9,6 +9,8 @@
 #include "game/uWpGndHandEmGG.h"
 #include "game/uWpMine.h"
 #include "game/uLaserSight.h"
+#include "game/uCnsWaistControl.h"
+#include "game/uPlayer.h"
 #include "engine/MtDTI.h"
 #include "engine/sUnit.h"
 #include "game/sNetworkManage.h"
@@ -137,6 +139,69 @@ uWeapon* sItem::FUN_0055e670(uCharaBase* owner, uWeapon* bow) {
         arrow->FUN_0058f15c(owner, bow, pos, dir, matrix);
     }
     return arrow;
+}
+#endif
+
+// NON_MATCHING: the original keeps the 0 it passes in r6, branches round the joint's address where this has it
+// conditional and schedules the rotation otherwise. 338 words against 338, 114 off.
+#ifdef NON_MATCHING
+// The rotation about an axis of length 1 by an angle. The name is ours.
+inline void rotationAbout(const MtVector3& axis, f32 angle, MtMatrix& m) {
+    f32 half = angle * 0.5f;
+    f32 s = sinf(half);
+    f32 c = cosf(half);
+    f32 x = axis.x * s, y = axis.y * s, z = axis.z * s, w = c;
+    m.v[0].x = 1.0f - (y * y + z * z) * 2.0f;
+    m.v[0].y = (x * y + w * z) * 2.0f;
+    m.v[0].z = (x * z - w * y) * 2.0f;
+    m.v[0].w = 0.0f;
+    m.v[1].x = (x * y - w * z) * 2.0f;
+    m.v[1].y = 1.0f - (x * x + z * z) * 2.0f;
+    m.v[1].z = (y * z + w * x) * 2.0f;
+    m.v[1].w = 0.0f;
+    m.v[2].x = (x * z + w * y) * 2.0f;
+    m.v[2].y = (y * z - w * x) * 2.0f;
+    m.v[2].z = 1.0f - (x * x + y * y) * 2.0f;
+    m.v[2].w = 0.0f;
+    m.v[3].x = 0.0f;
+    m.v[3].y = 0.0f;
+    m.v[3].z = 0.0f;
+    m.v[3].w = 1.0f;
+}
+
+uWeapon* sItem::FUN_0055ecf8(uCharaBase* owner, uWeapon* weapon) {
+    if (!owner || !weapon) {
+        return 0;
+    }
+    u32 id = weapon->FUN_006fc83c();
+    if ((id & ID_KIND_MASK) != ID_WP_GND_HAND || id == ID_WP_MINE) {
+        return 0;
+    }
+    uWeapon* item = unkE4.FUN_0055faf8(id, owner, 0, weapon->mParentNo);
+    if (!item) {
+        return 0;
+    }
+    MtVector3 pos = weapon->mPos;
+    MtMatrix joint = owner->getJoint(item->mParentNo)->unk08;
+    pos = MtVector3(pos.x + joint.v[3].x, pos.y + joint.v[3].y, pos.z + joint.v[3].z);
+    item->mPos = pos;
+    item->FUN_00639878(weapon->getAngle());
+    f32 angle = -15.0f * MT_DEG_TO_RAD;
+    if (isPlayerId(owner->FUN_006fc83c())) {
+        angle += static_cast<uPlayer*>(owner)->FUN_005861e4()->mRotateX;
+    }
+    MtMatrix world = owner->vf4C(-1);
+    MtMatrix turn = MtMatrix::identity();
+    MtVector3 dir(world.v[2]);
+    MtVector3 axis(world.v[0]);
+    rotationAbout(axis, angle, turn);
+    dir = rotate(dir, turn);
+    MtMatrix hand = owner->getJoint(8)->unk08;
+    item->FUN_00590b50(owner, pos, dir, hand);
+    item->mLightGroup = MINE_LIGHT_GROUP;
+    item->putMove(true);
+    item->putDraw(true);
+    return item;
 }
 #endif
 
