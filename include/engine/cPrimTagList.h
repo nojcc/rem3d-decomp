@@ -28,6 +28,12 @@ class cPrimTagList : public cPrimObj {
                 } bits;
             };
             u32 unk4;
+
+            // The words with the bit that is cleared on the way in. The name is ours.
+            void set(const Head& head) {
+                *this = head;
+                bits.unk0High = 0;
+            }
         };
 
         void set(const Tag& tag) {
