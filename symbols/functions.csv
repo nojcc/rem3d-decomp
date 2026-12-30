@@ -1086,8 +1086,11 @@ vaddr,name,mangled
 001e9f30,cAIPathTrace::cAIPathTrace,_ZN12cAIPathTraceC1Ev
 001ea134,cAIPathTrace::~cAIPathTrace,_ZN12cAIPathTraceD1Ev
 001eb41c,uEffect::Unk1F4::~Unk1F4,_ZN7uEffect6Unk1F4D1Ev
+001eb460,uEffect::Unk1F4::FUN_001eb460,_ZN7uEffect6Unk1F412FUN_001eb460Ev
+001eb538,uEffect::Unk1F4::FUN_001eb538,_ZN7uEffect6Unk1F412FUN_001eb538Ev
 001eb608,uEffect::Unk1F4::FUN_001eb608,_ZN7uEffect6Unk1F412FUN_001eb608EPS_
 001eb660,uEffect::Unk1F4::FUN_001eb660,_ZN7uEffect6Unk1F412FUN_001eb660EPS_jj
+001ec1f4,uEffect::Unk1F4::FUN_001ec1f4,_ZN7uEffect6Unk1F412FUN_001ec1f4Ev
 001ec8b8,cGUIInstNull::vf38,_ZN12cGUIInstNull4vf38ERK8MtMatrixRK6MtRect
 001ed274,cGUIInstNull::setDrawPass,_ZN12cGUIInstNull11setDrawPassEj
 001ed28c,cGUIInstNull::FUN_001ed28c,_ZN12cGUIInstNull12FUN_001ed28cERK9MtVector4
@@ -1412,6 +1415,7 @@ vaddr,name,mangled
 00222cb0,MtMemoryStream::~MtMemoryStream,_ZN14MtMemoryStreamD1Ev
 00222d34,nNetwork::FUN_00222d34,_ZN8nNetwork12FUN_00222d34Et
 00222d68,nNetwork::FUN_00222d68,_ZN8nNetwork12FUN_00222d68Et
+00222d9c,MtPropertyList::FUN_00222d9c,_ZN14MtPropertyList12FUN_00222d9cEv
 002231ec,MtPropertyList::FUN_002231ec,_ZN14MtPropertyList12FUN_002231ecERKS_P10MtProperty
 002233f0,MtPropertyList::MtPropertyList,_ZN14MtPropertyListC1Ev
 00223444,MtPropertyList::~MtPropertyList,_ZN14MtPropertyListD1Ev
@@ -1793,6 +1797,7 @@ vaddr,name,mangled
 0025ce48,cParticleManager::vf24,_ZN16cParticleManager4vf24Ev
 0025ce5c,cParticleManager::FUN_0025ce5c,_ZN16cParticleManager12FUN_0025ce5cEP5cDrawP5cPrim
 0025d0f8,cParticleManager::vf3C,_ZN16cParticleManager4vf3CEv
+0025d100,cParticleManager::FUN_0025d100,_ZN16cParticleManager12FUN_0025d100Ev
 0025d194,cParticleManager::vf18,_ZN16cParticleManager4vf18EP7uEffectjj
 0025d218,cParticleManager::vf1C,_ZN16cParticleManager4vf1CEPh
 0025d224,cParticleManager::FUN_0025d224,_ZN16cParticleManager12FUN_0025d224EP11Unk0029262cPNS_11Unk0025d224E
@@ -2043,6 +2048,9 @@ vaddr,name,mangled
 002eb1a8,cParticleGenerator::vf2C,_ZN18cParticleGenerator4vf2CEj
 002eb1fc,cParticleGenerator::vf50,_ZN18cParticleGenerator4vf50Ev
 002eb278,cParticleGenerator::vf28,_ZN18cParticleGenerator4vf28Ev
+002eb2f4,cParticleGenerator::FUN_002eb2f4,_ZN18cParticleGenerator12FUN_002eb2f4Ev
+002eb3fc,cParticleGenerator::FUN_002eb3fc,_ZN18cParticleGenerator12FUN_002eb3fcEP11Unk00277dacPK11Unk002eb3fcRK9MtVector4RK9MtVector3j
+002ec798,cParticleGenerator::FUN_002ec798,_ZN18cParticleGenerator12FUN_002ec798EP11Unk00277dacPK11Unk002eb3fcRK9MtVector4RK9MtVector3j
 002ed47c,cParticleGenerator::cParticleGenerator,_ZN18cParticleGeneratorC1Ev
 002ed588,cParticleGenerator::~cParticleGenerator,_ZN18cParticleGeneratorD0Ev
 002ed660,cPrimBufferManager::vf10,_ZN18cPrimBufferManager4vf10EP14MtPropertyList
@@ -6031,6 +6039,7 @@ vaddr,name,mangled
 00664974,uEffect::setChildLoopFrame,_ZN7uEffect17setChildLoopFrameEj
 00664980,uEffect::FUN_00664980,_ZN7uEffect12FUN_00664980EPKS_
 00664994,uEffect::setChildWaitFrame,_ZN7uEffect17setChildWaitFrameEj
+006649a0,uEffect::FUN_006649a0,_ZN7uEffect12FUN_006649a0Ev
 00664c9c,uEffect::vfB8,_ZN7uEffect4vfB8EjjRK9MtVector4
 00664cc4,uEffect::vfD4,_ZN7uEffect4vfD4EP18cParticleGeneratorP11Unk0029262cf
 00664cc8,uEffect::vfD8,_ZN7uEffect4vfD8EP18cParticleGeneratorP11Unk0029262c
@@ -6040,6 +6049,7 @@ vaddr,name,mangled
 00664d38,uEffect::vf98,_ZN7uEffect4vf98Ev
 00664d7c,uEffect::vf90,_ZN7uEffect4vf90Ev
 00665854,uEffect::vfB0,_ZN7uEffect4vfB0EP18cParticleGeneratorP7MtColorjPf
+00665858,uEffect::FUN_00665858,_ZN7uEffect12FUN_00665858Ev
 00665aec,uEffect::setParentSymmetryMode,_ZN7uEffect21setParentSymmetryModeEb
 00665b04,uEffect::FUN_00665b04,_ZN7uEffect12FUN_00665b04Eb
 00665b1c,uEffect::FUN_00665b1c,_ZN7uEffect12FUN_00665b1cEv
@@ -6055,6 +6065,7 @@ vaddr,name,mangled
 00667180,uEffect::vf20,_ZN7uEffect4vf20Ev
 00667214,uEffect::vf28,_ZN7uEffect4vf28Ev
 006672c8,uEffect::MyDTI::~MyDTI,_ZN7uEffect5MyDTID1Ev
+006672cc,uEffect::FUN_006672cc,_ZN7uEffect12FUN_006672ccERK9MtVector3jj
 00667414,uEffect::vf70,_ZN7uEffect4vf70Ev
 00667450,uEffect::vf78,_ZN7uEffect4vf78Ev
 0066747c,uEffect::vf68,_ZN7uEffect4vf68Ev
@@ -8495,6 +8506,7 @@ vaddr,name,mangled
 0071ab98,uEffect::FUN_0071ab98,_ZNK7uEffect12FUN_0071ab98Ej
 0071abb0,uEffect::getJointFixMode,_ZNK7uEffect15getJointFixModeEv
 0071abc0,uEffect::getJointMoveNum,_ZNK7uEffect15getJointMoveNumEv
+0071abcc,uEffect::FUN_0071abcc,_ZNK7uEffect12FUN_0071abccEPK11Unk0065197cP18cParticleGenerator
 0071ac28,uEffect::FUN_0071ac28,_ZNK7uEffect12FUN_0071ac28EPK11Unk0065197cP18cParticleGeneratorP11Unk0029262c
 0071ac94,uEffect::getLightPriority,_ZNK7uEffect16getLightPriorityEv
 0071aca4,uEffect::getParticleScale,_ZNK7uEffect16getParticleScaleEv

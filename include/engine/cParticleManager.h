@@ -43,6 +43,9 @@ inline f32 rateOf256ths(s32 value) {
     return value * (1.0f / 256.0f);
 }
 
+// What a generator's particles are set up from. Which kind it is depends on how they move. The name is ours.
+struct Unk00278244 {};
+
 // The base of what runs the particles or the trail of one generator of an effect; an effect keeps them in a chain.
 // The names of the members are ours, and the virtual functions that nothing names are named after their slots.
 class cParticleManager : public MtObject {
@@ -158,8 +161,8 @@ class cParticleManager : public MtObject {
     const rEffectList::Unk00* unk2C;
     const rEffectList::ParticleParam* unk30;
     const rEffectList::Unk08* unk34;
-    u32 unk38;
-    u32 unk3C_0 : 8; // how its particles move
+    const Unk00278244* unk38; // its values
+    u32 unk3C_0 : 8;          // how its particles move
     u32 unk3C_8 : 4;
     u32 unk3C_12 : 4; // probably how it is tied to its parent
     u32 unk3C_16 : 4;

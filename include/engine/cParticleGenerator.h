@@ -372,6 +372,55 @@ struct Unk0065197c {
     MtColor FUN_0065202c(u32 frame, u16 seed) const;
 };
 
+// The values of a particle that takes everything from keys. The offsets are from the start of the generator's values,
+// and are 0 where there are no keys. The names are ours.
+struct Unk002eb3fc {
+    u32 unk00; // flags
+    u32 unk04_0 : 16;
+    u32 unk04_16 : 8;
+    u32 unk04_24 : 8;
+    char unk08[0x7c];
+    u32 unk84_0 : 16;
+    u32 unk84_16 : 16;
+    u32 unk88;
+    u32 unk8C;
+};
+
+// The values of a movement that has one particle for the whole generator. The name is ours.
+struct Unk002eb2f4 : public Unk00278244 {
+    char unk00[0x50];
+    MtRange unk50[4]; // probably a colour and how bright it is
+    char unk70[8];
+    u32 unk78_0 : 8; // the number of points
+    u32 unk78_8 : 24;
+    char unk7C[4];
+    Unk002eb3fc unk80;
+
+    const Unk0065197c* getKeys(u32 offset) const { // the name is ours
+        return reinterpret_cast<const Unk0065197c*>(reinterpret_cast<const u8*>(this) + offset);
+    }
+};
+
+// That particle, as far as it is set up here.
+struct Unk00277dac {
+    char unk00[0x1c];
+    u32 unk1C_0 : 12; // which of the values have keys
+    u32 unk1C_12 : 4;
+    u32 unk1C_16 : 8; // the number of points
+    u32 unk1C_24 : 8;
+    u16 unk20; // the frame each set of keys is read at
+    u16 unk22;
+    u16 unk24;
+    u16 unk26;
+};
+
+// What such a generator keeps in the memory after its parts.
+struct Unk002eb2f4State {
+    MtVector4 unk00; // the first three of the four values below, each times the last
+    f32 unk10[4];
+    Unk00277dac unk20;
+};
+
 // What the generator keeps for one joint that it follows. The name is ours.
 struct Unk00296888 {
     MtVector3 unk00;    // probably a point beside the joint
@@ -411,6 +460,11 @@ class cParticleGenerator : public cParticleManager {
     Unk0029262c* FUN_002779c4(u32 value);              // takes a free particle
     void FUN_00277dac();
     void FUN_00277f88();
+    void FUN_002eb2f4(); // takes the values that stay as they are for the whole of its life
+    void FUN_002eb3fc(Unk00277dac* record, const Unk002eb3fc* values, const MtVector4& position,
+                      const MtVector3& offset, u32 flags); // sets the particle up
+    void FUN_002ec798(Unk00277dac* record, const Unk002eb3fc* values, const MtVector4& position,
+                      const MtVector3& offset, u32 flags); // steps it
     // Works out where a new particle starts and which way it goes. The rate is how far between the joint's two
     // places it lies, and the argument is passed on.
     bool FUN_002798bc(Unk0029262c* particle, Unk0028b260* record, Unk002798bc* info, f32 rate, u32 arg);
@@ -858,7 +912,7 @@ class cParticleGenerator : public cParticleManager {
     u32 unkE4_24 : 8;   // and the range above it
     u8* unkE8;          // memory of its own
     Unk00296888* unkEC; // probably parts of it, as is unkF0
-    u8* unkF0;
+    Unk002eb2f4State* unkF0;
     u32 unkF4;
     u32 unkF8;
     u32 unkFC;

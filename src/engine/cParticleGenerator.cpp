@@ -1895,3 +1895,80 @@ void cParticleGenerator::FUN_002b19f8(cPrim* prim, Unk00277b58* points, const cP
     drawStrip(prim, out, n, head, flags, depth);
 }
 #endif
+
+#ifdef NON_MATCHING
+// The original loads the zero sooner and has the four values in other registers.
+void cParticleGenerator::FUN_002eb2f4() {
+    const Unk002eb2f4* values = static_cast<const Unk002eb2f4*>(unk38);
+    unkF0->unk10[0] = values->unk50[0].at(randomRate());
+    unkF0->unk10[1] = values->unk50[1].at(randomRate());
+    unkF0->unk10[2] = values->unk50[2].at(randomRate());
+    unkF0->unk10[3] = values->unk50[3].at(randomRate());
+    unkF0->unk00 = MtVector4(MtVector3(unkF0->unk10[0], unkF0->unk10[1], unkF0->unk10[2]) * unkF0->unk10[3], 0.0f);
+}
+#endif
+
+#ifdef NON_MATCHING
+// The original takes the first offset out of its word in another register, and adds the two parts of each address in
+// the other order.
+void cParticleGenerator::FUN_00277dac() {
+    Unk00277dac* record = &unkF0->unk20;
+    const Unk002eb2f4* values = static_cast<const Unk002eb2f4*>(unk38);
+    const Unk002eb3fc* params = &values->unk80;
+    record->unk1C_12 = 1;
+    record->unk1C_16 = values->unk78_0;
+    record->unk1C_24 = params->unk04_16;
+    record->unk1C_0 = 0;
+    if (params->unk84_0) {
+        record->unk20 = mpEffect->FUN_0071abcc(values->getKeys(params->unk84_0), this);
+        record->unk1C_0 |= 4;
+    }
+    if (params->unk88) {
+        record->unk22 = mpEffect->FUN_0071abcc(values->getKeys(params->unk88), this);
+        record->unk1C_0 |= 8;
+    }
+    if (params->unk8C) {
+        record->unk24 = mpEffect->FUN_0071abcc(values->getKeys(params->unk8C), this);
+        record->unk1C_0 |= 0x10;
+    }
+    if (params->unk84_16) {
+        record->unk26 = mpEffect->FUN_0071abcc(values->getKeys(params->unk84_16), this);
+        record->unk1C_0 |= 0x20;
+    }
+    MtVector4 position;
+    const uEffect::Unk1F4* joint = unk14;
+    position.x = joint->unk00.v[3].x;
+    position.y = joint->unk00.v[3].y;
+    position.z = joint->unk00.v[3].z;
+    position.w = 0.0f;
+    FUN_002eb3fc(record, params, position, DAT_008edb00, 0);
+}
+#endif
+
+#ifdef NON_MATCHING
+// The same two differences as in FUN_00277dac.
+void cParticleGenerator::FUN_00277f88() {
+    Unk00277dac* record = &unkF0->unk20;
+    const Unk002eb2f4* values = static_cast<const Unk002eb2f4*>(unk38);
+    const Unk002eb3fc* params = &values->unk80;
+    if ((record->unk1C_0 & 4) && params->unk84_0) {
+        record->unk20 = mpEffect->FUN_0071abcc(values->getKeys(params->unk84_0), this);
+    }
+    if ((record->unk1C_0 & 8) && params->unk88) {
+        record->unk22 = mpEffect->FUN_0071abcc(values->getKeys(params->unk88), this);
+    }
+    if ((record->unk1C_0 & 0x10) && params->unk8C) {
+        record->unk24 = mpEffect->FUN_0071abcc(values->getKeys(params->unk8C), this);
+    }
+    if ((record->unk1C_0 & 0x20) && params->unk84_16) {
+        record->unk26 = mpEffect->FUN_0071abcc(values->getKeys(params->unk84_16), this);
+    }
+    MtVector4 position;
+    const uEffect::Unk1F4* joint = unk14;
+    position.x = joint->unk00.v[3].x;
+    position.y = joint->unk00.v[3].y;
+    position.z = joint->unk00.v[3].z;
+    position.w = 0.0f;
+    FUN_002ec798(record, params, position, DAT_008edb00, 0);
+}
+#endif
