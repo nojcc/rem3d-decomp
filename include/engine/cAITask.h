@@ -49,7 +49,7 @@ class cAITask : public cAIObject {
         }
     }
 
-    char unk04[4];
+    u32 unk04; // the state a search is left in
     cAITaskJobPrimList mJobList;
     cAITaskJobPrim* mpCurrentJob;
     u32 mTaskStatus;

@@ -55,10 +55,10 @@ class cAIPathTrace : public cAIAStar {
     virtual void vf3C();
     virtual void vf40(MtObject* node, f32* cost);
     virtual bool vf44(MtObject* node, MtObject* from);
-    virtual void vf48();
+    virtual f32 vf48(MtObject* from, MtObject* to);
     virtual bool vf4C(const MtObject* from, const MtObject* to, bool* foundFrom, bool* foundTo, const MtObject* range);
     virtual void vf50(u16* marks, const Unk0066ee18* items, u32 num);
-    virtual void vf54();
+    virtual bool vf54(MtObject* data, u32 no);
 
     void FUN_001e88d4(); // makes the curve through the walk's points; not written
 

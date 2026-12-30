@@ -46,7 +46,7 @@ class cAIGraph : public cAITask {
             unk13 = 0;
         }
 
-        u32 unk04;
+        cAIGraph* unk04; // probably the graph it belongs to
         MtObject* unk08; // the node's data, which the graph may own
         Link* unk0C;     // the first link
         u16 mID;

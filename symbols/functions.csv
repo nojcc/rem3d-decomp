@@ -1053,9 +1053,9 @@ vaddr,name,mangled
 001e88ac,cAIPathTrace::TracePoint::~TracePoint,_ZN12cAIPathTrace10TracePointD0Ev
 001e88d4,cAIPathTrace::FUN_001e88d4,_ZN12cAIPathTrace12FUN_001e88d4Ev
 001e92ec,cAIPathTrace::vf30,_ZN12cAIPathTrace4vf30EjjjR7MtArray
-001e92f0,cAIPathTrace::vf48,_ZN12cAIPathTrace4vf48Ev
+001e92f0,cAIPathTrace::vf48,_ZN12cAIPathTrace4vf48EP8MtObjectS1_
 001e93c4,cAIPathTrace::vf10,_ZN12cAIPathTrace4vf10EP14MtPropertyList
-001e9ba8,cAIPathTrace::vf54,_ZN12cAIPathTrace4vf54Ev
+001e9ba8,cAIPathTrace::vf54,_ZN12cAIPathTrace4vf54EP8MtObjectj
 001e9c70,cAIPathTrace::vf2C,_ZN12cAIPathTrace4vf2CEv
 001e9f30,cAIPathTrace::cAIPathTrace,_ZN12cAIPathTraceC1Ev
 001ea134,cAIPathTrace::~cAIPathTrace,_ZN12cAIPathTraceD1Ev
@@ -6018,6 +6018,7 @@ vaddr,name,mangled
 0066dc38,MtObject::MyDTI::~MyDTI,_ZN8MtObject5MyDTID1Ev
 0066dc3c,MtObject::~MtObject,_ZN8MtObjectD0Ev
 0066dc58,MtObject::operator delete[],_ZN8MtObjectdaEPv
+0066dc94,MtObject::operator new[],_ZN8MtObjectnaEj
 0066dcb4,sEffect::FUN_0066dcb4,_ZN7sEffect12FUN_0066dcb4Ej
 0066dcc0,Unk0066de50::FUN_0066dcc0,_ZN11Unk0066de5012FUN_0066dcc0Ej
 0066dd6c,Unk0066de50::FUN_0066dd6c,_ZN11Unk0066de5012FUN_0066dd6cEv
@@ -6027,6 +6028,7 @@ vaddr,name,mangled
 0066ea0c,MtString::FUN_0066ea0c,_ZN8MtString12FUN_0066ea0cEPKc
 0066ed48,MtThread::~MtThread,_ZN8MtThreadD1Ev
 0066ede0,MtThread::operator new,_ZN8MtThreadnwEjj
+0066ee18,Unk0066ee18::Unk0066ee18,_ZN11Unk0066ee18C1Ev
 0066ee38,Unk0066ee18::~Unk0066ee18,_ZN11Unk0066ee18D1Ev
 0066ef98,cAIAStar::vf18,_ZN8cAIAStar4vf18EP18cAITaskJobPrimList
 0066f004,cAIAStar::FUN_0066f004,_ZN8cAIAStar12FUN_0066f004EPN8cAIGraph4NodeES2_PNS0_4AreaE

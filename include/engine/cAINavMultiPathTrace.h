@@ -51,7 +51,7 @@ class cAINavMultiPathTrace : public cAINavPathTrace {
     void FUN_003007b8(const cAISvPathFinding::Node* node, const cAISvPathManager::Entry* entry,
                       cAISvPathFinding::Node* out);
 
-    // Takes the search over several goals further, and returns the state it is left in. Not written.
+    // Takes the search over several goals further, and returns the state it is left in.
     u32 FUN_0030014c();
     // Makes the walk's points from the paths found, starting at a position. Not written.
     void FUN_002fe6e4(const MtVector3& start);

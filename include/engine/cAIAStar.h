@@ -13,7 +13,7 @@ class Unk0066ee18 : public MtObject {
 
     u8 unk04;
     cAIGraph::Node* unk08; // the node it is at
-    u32 unk0C;
+    u32* unk0C;            // unk0C of the link taken to it
 };
 
 // A buffer of the search. The name, after its destructor, is ours.
@@ -35,12 +35,44 @@ class Unk0066fd64 : public MtObject {
     };
 
     virtual ~Unk0066fd64() {
+        clear();
+    }
+
+    // Frees the records. The name is ours.
+    void clear() {
         if (unk04) {
             cAIGraph::DTI.FUN_008048e0()->memFree(unk04);
         }
         unk04 = 0;
         unk0C = 0;
         unk08 = 0;
+    }
+
+    // Puts a record in its place: they are sorted by their keys, the smallest last. The name is ours.
+    void insert(Record* record) {
+        if (unk0C == 0) {
+            unk04[unk0C++] = record;
+            return;
+        }
+        u32 key = record->unk14;
+        s32 low = 0;
+        s32 high = unk0C;
+        do {
+            s32 middle = (low + high) / 2;
+            if (unk04[middle]->unk14 > key) {
+                low = middle;
+            } else {
+                high = middle;
+            }
+        } while (high - low > 1);
+        if (unk04[low]->unk14 > key) {
+            low++;
+        }
+        for (s32 i = unk0C - 1; i >= low; i--) {
+            unk04[i + 1] = unk04[i];
+        }
+        unk0C++;
+        unk04[low] = record;
     }
 
     Record** unk04;
@@ -67,6 +99,18 @@ class cAIAStar : public cAIGraph {
 
     cAIAStar();
 
+    // Frees what a search that has run holds, with the memory of the given class, and records the state it is left
+    // in, which is returned. It takes for granted that there is something to free. The name is ours.
+    u32 endSearch(const MtDTI& type, u32 state) {
+        unkF4.clear();
+        type.FUN_008048e0()->memFree(unkE4);
+        unkE4 = 0;
+        type.FUN_008048e0()->memFree(unkE8);
+        unk04 = state;
+        unkE8 = 0;
+        return state;
+    }
+
     // A function of an object. The names are ours. The functions' signatures are not known: the constructor's code
     // shows only that they differ from one another, and the ones here are stand-ins.
     template <class F> struct Call {
@@ -81,16 +125,16 @@ class cAIAStar : public cAIGraph {
     // of another.
     Call<void (MtObject::*)(MtObject*, f32*)> unk88;
     Call<bool (MtObject::*)(MtObject*, MtObject*)> unk94;
-    Call<void (MtObject::*)()> unkA0;
+    Call<f32 (MtObject::*)(MtObject*, MtObject*)> unkA0; // the estimate from one node's data to another's
     char unkAC[0xc];
-    void (MtObject::*unkB8)();
+    bool (MtObject::*unkB8)(MtObject*, u32); // whether a link of a node's data may be taken
     MtObject* unkC0;
     char unkC4[4];
     Call<bool (MtObject::*)(const MtObject*, const MtObject*, bool*, bool*, const MtObject*)> unkC8;
     Call<void (MtObject::*)(u16*, const Unk0066ee18*, u32)> unkD4;
-    char unkE0[4];
+    cAIGraph::Node* unkE0;      // the node searched for
     Unk0066fd64::Record* unkE4; // unk60 records
-    u16* unkE8;                 // as many
+    u16* unkE8;                 // as many; 1 for an open one, 2 for a closed one
     u16 unkEC;
     char unkEE[6];
     Unk0066fd64 unkF4;

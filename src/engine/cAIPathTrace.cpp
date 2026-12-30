@@ -34,7 +34,7 @@ void cAIPathTrace::vf30(u32 from, u32 to, u32 first, MtArray& curve) {
 }
 
 cAIPathTrace::cAIPathTrace() : unk108(false), unk198(false) {
-    unkA0.mFunction = static_cast<void (MtObject::*)()>(&cAIPathTrace::vf48);
+    unkA0.mFunction = static_cast<f32 (MtObject::*)(MtObject*, MtObject*)>(&cAIPathTrace::vf48);
     unkA0.mpObject = this;
     unk88.mFunction = static_cast<void (MtObject::*)(MtObject*, f32*)>(&cAIPathTrace::vf40);
     unk88.mpObject = this;
@@ -45,7 +45,7 @@ cAIPathTrace::cAIPathTrace() : unk108(false), unk198(false) {
     unkC8.mpObject = this;
     unkD4.mFunction = static_cast<void (MtObject::*)(u16*, const Unk0066ee18*, u32)>(&cAIPathTrace::vf50);
     unkD4.mpObject = this;
-    unkB8 = static_cast<void (MtObject::*)()>(&cAIPathTrace::vf54);
+    unkB8 = static_cast<bool (MtObject::*)(MtObject*, u32)>(&cAIPathTrace::vf54);
     unkC0 = this;
     mpStartNode = 0;
     unk120 = 1;
@@ -357,6 +357,96 @@ void cAINavMultiPathTrace::FUN_003007b8(const cAISvPathFinding::Node* node, cons
         }
     }
 }
+
+#ifdef NON_MATCHING
+// 3 words short. The registers differ: the original keeps the record taken from the open list where this keeps the
+// state 2. It also loads the offset of a place in the open list before the loop over the links, not inside it, and
+// reads the next link in each arm of the loop, not only at its end.
+u32 cAINavMultiPathTrace::FUN_0030014c() {
+    if (unkF4.unk0C == 0) {
+        unkF4.clear();
+        if (unkE4) {
+            DTI.FUN_008048e0()->memFree(unkE4);
+            unkE4 = 0;
+        }
+        if (unkE8) {
+            DTI.FUN_008048e0()->memFree(unkE8);
+        }
+        unk04 = 0x10;
+        unkE8 = 0;
+        return 0x10;
+    }
+    unk104 = unkF4.unk0C - 1;
+    Unk0066fd64::Record* record = unkF4.unk04[unk104];
+    if (record->unk08 == unkE0) {
+        if (unk80) {
+            delete[] unk80;
+        }
+        unk84 = 0;
+        for (Unk0066fd64::Record* step = record; step; step = step->unk00) {
+            unk84++;
+        }
+        unk80 = new Unk0066ee18[unk84];
+        Unk0066fd64::Record* step = record;
+        for (u32 i = 0; i < unk84; i++) {
+            unk80[i].unk08 = step->unk08;
+            unk80[i].unk0C = step->unk04;
+            step = step->unk00;
+        }
+        unk154 = record->unk0C;
+        return endSearch(DTI, 2);
+    }
+    if (record->unk10 > mSecurityCost) {
+        return endSearch(DTI, 0x30);
+    }
+    unkF4.unk0C--;
+    unkE8[record->unk08->unk04->unk66 + record->unk08->mID] = 2;
+    cAIGraph::Node::Link* link = record->unk08->unk0C;
+    for (u32 i = 0; i < record->unk08->mNumberOfLink; i++, link = link->unk08) {
+        cAIGraph::Node* next = link->unk00;
+        f32 estimate = 0.0f;
+        u32 no = next->unk04->unk66 + next->mID;
+        u16 mark = unkE8[no];
+        if ((mark & 2) || !link->unk10) {
+            continue;
+        }
+        if (unk94.mpObject && unk94.mFunction && !(unk94.mpObject->*unk94.mFunction)(next, record->unk08)) {
+            continue;
+        }
+        if (unkC0 && unkB8 && !(unkC0->*unkB8)(record->unk08->unk08, i)) {
+            continue;
+        }
+        if (unkA0.mpObject) {
+            estimate = (unkA0.mpObject->*unkA0.mFunction)(unkE0->unk08, next->unk08);
+        }
+        f32 cost = link->unk04 + record->unk0C;
+        if (unk88.mFunction && unk88.mpObject) {
+            (unk88.mpObject->*unk88.mFunction)(next, &cost);
+        }
+        if (mark & 1) {
+            Unk0066fd64::Record& found = unkE4[no];
+            if (found.unk0C + found.unk10 > cost + estimate) {
+                found.unk00 = record;
+                found.unk0C = cost;
+                found.unk10 = estimate;
+                found.unk14 = static_cast<u32>((cost + estimate) * 100.0f);
+            }
+        } else {
+            Unk0066fd64::Record& found = unkE4[no];
+            found.unk00 = record;
+            found.unk04 = &link->unk0C;
+            found.unk08 = next;
+            found.unk0C = cost;
+            found.unk10 = estimate;
+            found.unk14 = static_cast<u32>((cost + estimate) * 100.0f);
+            unkE8[no] = 1;
+            unkF4.insert(&found);
+        }
+    }
+    unk04 = 8;
+    return 8;
+}
+#endif
 
 void cAINavMultiPathTrace::FUN_002fe41c() {
     if (unk120 == 1 || unk120 == 4) {
