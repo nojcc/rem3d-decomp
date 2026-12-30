@@ -257,6 +257,7 @@ vaddr,name,unit
 0083e2d4,DAT_0083e2d4,
 0083e3d4,.constdata,src/engine/uModelMotion
 0083e4a4,.constdata,src/engine/uMotionCamera
+0083e52c,.constdata,src/engine/uOcean
 0083e674,.constdata,src/engine/uRadialBlurFilter
 0083e70c,.constdata,src/engine/uScheduler
 0083e7c4,.constdata,src/engine/uScrollCollisionSbc
@@ -523,6 +524,7 @@ vaddr,name,unit
 0085e6b8,_ZTV6uCoord,
 0085e768,_ZTV6uModel,
 0085e7e0,_ZTV6uMovie,
+0085e828,_ZTV6uOcean,
 0085e870,_ZTV7MtArray,
 0085e8c8,_ZTV7cAITask,
 0085e8ec,_ZTV7cSystem,
@@ -1349,6 +1351,7 @@ vaddr,name,unit
 0089b06c,_ZTV11Unk0089b074,
 0089b10c,_ZTVN6uMovie6Player7DecoderE,
 0089b12c,_ZTVN6uMovie6PlayerE,
+0089b14c,_ZTVN6uOcean5MyDTIE,
 0089b188,_ZTVN7cAITask5MyDTIE,
 0089b19c,_ZTVN7cSystem5MyDTIE,
 0089b24c,_ZTVN7rGrass211Unk00657ac0E,
@@ -2123,6 +2126,7 @@ vaddr,name,unit
 00910898,_ZN6uModel12JointDAGNode3DTIE,
 009108bc,_ZN6uModel6Motion3DTIE,
 00910904,_ZN13uMotionCamera3DTIE,
+00910928,_ZN6uOcean3DTIE,
 0091094c,_ZN12uOrthoCamera3DTIE,
 00910994,_ZN17uRadialBlurFilter3DTIE,
 009109b8,_ZN10uScheduler3DTIE,
