@@ -283,6 +283,7 @@ vaddr,name,unit
 00840b10,.constdata,src/engine/rCnsIK
 00840bb0,.constdata,src/engine/rCnsMatrix
 00840c44,.constdata,src/engine/rConvexHull
+00840c9c,.constdata,src/engine/rGrass
 00840dfc,.constdata,src/engine/rNavigationMesh
 00840ebc,.constdata,src/engine/sCollisionSkinMesh
 00840edc,.constdata,src/engine/sCollisionHeightField
@@ -354,6 +355,7 @@ vaddr,name,unit
 00858724,_ZTV10cAIFSMNode,
 0085877c,_ZTV10cGUIObject,
 008587c8,_ZTV10cGUIVarInt,
+008587f4,_ZTV11Unk008587fc,
 00858814,_ZTV10rAIFSMList,
 00858860,_ZTV10rCnsMatrix,
 008588ac,_ZTV10rCollision,
@@ -486,6 +488,7 @@ vaddr,name,unit
 0085df18,_ZTV5MtDTI,
 0085df4c,_ZTV5cArea,
 0085dfa4,_ZTV5cPrim,
+0085dfc4,_ZTV11Unk007f535c,
 0085dfd8,_ZTV5cUnit,
 0085e020,_ZTV5cWind,
 0085e088,_ZTV5sArea,
@@ -495,6 +498,7 @@ vaddr,name,unit
 0085e288,_ZTV6cAIFSM,
 0085e2dc,_ZTV6rAIFSM,
 0085e328,_ZTV6rCnsIK,
+0085e374,_ZTV6rGrass,
 0085e3c0,_ZTV6rModel,
 0085e510,_ZTV6sMouse,
 0085e570,_ZTV6sScene,
@@ -1281,6 +1285,13 @@ vaddr,name,unit
 0089abc4,_ZTVN6rCnsIK5MyDTIE,
 0089abd8,_ZTVN6rCnsIK9JointInfo5MyDTIE,
 0089abec,_ZTVN6rCnsIK9JointInfoE,
+0089ac0c,_ZTVN6rGrass11cChainGrass5MyDTIE,
+0089ac20,_ZTVN6rGrass11cChainGrassE,
+0089ac40,_ZTVN6rGrass5MyDTIE,
+0089ac54,_ZTVN6rGrass8cCluster5MyDTIE,
+0089ac68,_ZTVN6rGrass8cClusterE,
+0089ac90,_ZTVN6rGrass8cSetting5MyDTIE,
+0089aca4,_ZTVN6rGrass8cSettingE,
 0089accc,_ZTVN6rModel5MyDTIE,
 0089addc,_ZTVN6uChain5MyDTIE,
 0089adf0,_ZTVN6uCnsIK5MyDTIE,
@@ -1513,12 +1524,14 @@ vaddr,name,unit
 008d4eb0,.data,src/demo/cKillCount
 008d5150,DAT_008d5150,
 008d5594,static_l_desc,src/zlib/1.2.3/trees
+008d5664,DAT_008d5664,
 008d5680,_ZGVN11MtSingletonIN3app11sGameConfigELj1EE10sInstancesE,
 008d5684,_ZN11MtSingletonIN3app11sGameConfigELj1EE10sInstancesE,
 008d56d0,_ZGVN11MtSingletonIN3app7sPlayerELj1EE10sInstancesE,
 008d56d4,_ZN11MtSingletonIN3app7sPlayerELj1EE10sInstancesE,
 008d56e8,_ZGVN11MtSingletonIN3app7sRecordELj1EE10sInstancesE,
 008d56ec,_ZN11MtSingletonIN3app7sRecordELj1EE10sInstancesE,
+008d5798,DAT_008d5798,
 008d5820,_ZN11MtSingletonIN5mercs11Unk008d5820ELj1EE10sInstancesE,
 008d5828,_ZN11MtSingletonIN5mercs11Unk004b3048ELj1EE10sInstancesE,
 008d582c,_ZGVN11MtSingletonIN5mercs12sAchievementELj1EE10sInstancesE,
@@ -2132,6 +2145,10 @@ vaddr,name,unit
 00917d68,_ZN10rCnsMatrix3DTIE,
 00917df8,_ZN15cGeomConvexHull3DTIE,
 00917e1c,_ZN11rConvexHull3DTIE,
+00917eac,_ZN6rGrass3DTIE,
+00917ed0,_ZN6rGrass8cCluster3DTIE,
+00917ef4,_ZN6rGrass11cChainGrass3DTIE,
+00917f18,_ZN6rGrass8cSetting3DTIE,
 00917f84,_ZN15rNavigationMesh8nodeData3DTIE,
 00918038,_ZN10sCollision12cSbcSkinMesh3DTIE,
 0091805c,_ZN10sCollision15cSbcHeightField3DTIE,
