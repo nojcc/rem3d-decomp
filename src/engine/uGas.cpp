@@ -335,10 +335,8 @@ void uGas::setStart(f32 start) {
     unk58 = true;
 }
 
-// The original loads the camera system's pointer before the viewport number; seven words differ.
-#ifdef NON_MATCHING
 void uGas::vf24() {
-    uCamera* camera = DAT_008be7a8->getViewport(mViewportNo & 0xff).mpCamera;
+    uCamera* camera = sCamera::getInstance()->getViewport(mViewportNo & 0xff).mpCamera;
     bool dirty = false;
     if (camera) {
         MtMatrix proj = camera->vf44();
@@ -371,7 +369,6 @@ void uGas::vf24() {
         unk1A8 = false;
     }
 }
-#endif
 
 void uGas::setDeltaZ(f32 delta) {
     unk1A8 = true;

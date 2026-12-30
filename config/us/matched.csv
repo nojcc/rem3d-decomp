@@ -1895,6 +1895,7 @@ address,name,unit
 00478128,_ZN4uGas5MyDTID1Ev,src/engine/uGas
 0047812c,_ZN4uGas6setEndEf,src/engine/uGas
 0047813c,_ZN4uGas8setStartEf,src/engine/uGas
+0047814c,_ZN4uGas4vf24Ev,src/engine/uGas
 00478454,_ZN4uGas9setDeltaZEf,src/engine/uGas
 00478ad4,_ZN4uGasD0Ev,src/engine/uGas
 00478bfc,_Z12FUN_00478bfcPKcj,src/engine/MtDTI
