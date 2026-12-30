@@ -371,11 +371,19 @@ class sCollision : public cSystem {
 
     class cSbcMoveReserveInfoAll : public MtObject {
         MT_CLASS(cSbcMoveReserveInfoAll)
+        static void* operator new[](size_t size, u32 align) throw();
         static void operator delete[](void* p);
 
+        cSbcMoveReserveInfoAll();
         virtual ~cSbcMoveReserveInfoAll();
+        cSbcMoveReserveInfoAll& operator=(const cSbcMoveReserveInfoAll& other);
 
-        char unk04[0x4c];
+        // Fills this in to move every part of an sbc by matrix; false, leaving it alone, without a mesh.
+        bool FUN_00163950(Sbc* sbc, const MtMatrix& matrix, bool flag);
+
+        Sbc* unk04;
+        bool unk08;
+        MtMatrix unk10;
     };
 
     class cSbcMoveResetReserveInfo : public MtObject {
@@ -762,6 +770,7 @@ class sCollision : public cSystem {
     // These queue a part's move by matrix for the next update, the second a reset of its matrices when matrix is
     // null.
     void FUN_001730fc(u32 index, u32 parts, const MtMatrix& matrix, bool flag);
+    void FUN_001658b4(u32 index, const MtMatrix& matrix, bool flag); // the same for the whole sbc
     void FUN_0015669c(u32 index, u32 parts, const MtMatrix* matrix, bool flag);
     // Queues the same move for every part of an sbc whose entry in the mesh has this value at 0x44.
     void FUN_00158e94(u32 index, u32 value, const MtMatrix& matrix, bool flag);

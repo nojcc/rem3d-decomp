@@ -211,6 +211,18 @@ MtRange sCollision::FUN_00165884() {
     return makeRange(0.0f, mSlopeAngle);
 }
 
+void sCollision::FUN_001658b4(u32 index, const MtMatrix& matrix, bool flag) {
+    Sbc* sbc = getSbc(index);
+    if (sbc && sbc->unk54) {
+        cSbcMoveReserveInfoAll info;
+        if (!info.FUN_00163950(sbc, matrix, flag)) {
+            return;
+        }
+        unk4FE0[0].push(info);
+        increment(unk4FF0);
+    }
+}
+
 void sCollision::FUN_00165b54(const MtRange& range) {
     FUN_00152430(range.low + range.width);
 }

@@ -36,6 +36,26 @@ sCollision::cSbcMoveReserveInfo& sCollision::cSbcMoveReserveInfo::operator=(cons
     return *this;
 }
 
+sCollision::cSbcMoveReserveInfoAll::cSbcMoveReserveInfoAll() {
+}
+
+bool sCollision::cSbcMoveReserveInfoAll::FUN_00163950(Sbc* sbc, const MtMatrix& matrix, bool flag) {
+    if (!sbc->unk54 || !sbc->unk05) {
+        return false;
+    }
+    unk04 = sbc;
+    unk10 = matrix;
+    unk08 = flag;
+    return true;
+}
+
+sCollision::cSbcMoveReserveInfoAll& sCollision::cSbcMoveReserveInfoAll::operator=(const cSbcMoveReserveInfoAll& other) {
+    unk04 = other.unk04;
+    unk08 = other.unk08;
+    unk10 = other.unk10;
+    return *this;
+}
+
 sCollision::cSbcMoveResetReserveInfo::cSbcMoveResetReserveInfo() {
 }
 
@@ -63,5 +83,6 @@ sCollision::cSbcMoveResetReserveInfoAll::~cSbcMoveResetReserveInfoAll() {
 
 MT_ARRAY_DELETE_OUT_OF_LINE(sCollision::cSbcMoveReserveInfo)
 MT_ALIGNED_ARRAY_NEW(sCollision::cSbcMoveReserveInfo)
+MT_ALIGNED_ARRAY_NEW(sCollision::cSbcMoveReserveInfoAll)
 MT_ARRAY_DELETE_OUT_OF_LINE(sCollision::cSbcRegistReserveInfo)
 MT_ARRAY_DELETE_OUT_OF_LINE(sCollision::cSbcMoveReserveInfoAll)
