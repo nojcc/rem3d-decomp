@@ -2147,6 +2147,8 @@ address,name,unit
 004fc61c,_ZN5mercs11uMerceEnemy4vfF8Ev,src/game/uMerceEnemy
 004fc658,_ZN5mercs11uMerceEnemy4vf3CEv,src/game/uMerceEnemy
 004fc6ac,_ZN5mercs11uMerceEnemy4vf78Ev,src/game/uMerceEnemy
+004fc714,_ZN5mercs11uMerceEnemy12FUN_004fc714ERK9MtVector3S3_f,src/game/uMerceEnemy
+004fc998,_ZN5mercs11uMerceEnemy12FUN_004fc998Ev,src/game/uMerceEnemy
 004fca80,_ZN5mercs11uMerceEnemy12FUN_004fca80Ev,src/game/uMerceEnemy
 004fca88,_ZN5mercs12FUN_004fca88EP8MtObject,src/game/Unk004fca88
 004fcbf8,_ZN5mercs11uMerceEnemy4vf90Ev,src/game/uMerceEnemy

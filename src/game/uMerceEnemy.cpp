@@ -6,6 +6,9 @@
 #include "game/getDistanceXZ.h"
 #include "engine/Unk0066de50.h"
 #include "engine/sUnit.h"
+#include "game/classId.h"
+#include "game/cAttackParam.h"
+#include "game/cFightCollision.h"
 #include "game/cCharaStateManager.h"
 #include "game/sEnemy.h"
 #include "game/sNetworkManage.h"
@@ -310,6 +313,98 @@ void uMerceEnemy::vf78() {
     unk115C = 0.0f;
     unk1160 = 0.0f;
     unk1164 = 0.95f;
+}
+
+u32 uMerceEnemy::FUN_004fc714(const MtVector3& from, const MtVector3& to, f32 angle) {
+    f32 side = FUN_004e6390(from, to, angle) * MT_RAD_TO_DEG;
+    if (side >= -45.0f && side <= 45.0f) {
+        return 0;
+    }
+    if (side >= 45.0f && side <= 135.0f) {
+        return 1;
+    }
+    if (side >= -135.0f && side <= -45.0f) {
+        return 2;
+    }
+    if (side <= -135.0f || side >= 135.0f) {
+        return 3;
+    }
+    return 0;
+}
+
+// The original reads mAttackCollision at its offset from the character on each turn of the loops below; here the
+// member's address is put in a register first. 8 bytes longer and 24 shorter.
+#ifdef NON_MATCHING
+// Whether one of what the part has hit is the target. The name is ours.
+static inline bool unkHasHit(Unk005ed758* part, uCharaBase* target) {
+    if (part) {
+        for (u32 i = 0; i < 16; i++) {
+            Unk005e5688* hit = part->FUN_005e5688(i);
+            if (hit && hit->unk90 == target) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+bool uMerceEnemy::FUN_004fc7c0(uCharaBase* target) {
+    bool result = false;
+    if (target && isPlayerId(target->FUN_006fc83c())) {
+        u32 num = mAttackCollision->unk10;
+        for (u32 i = 0; i < num; i++) {
+            result = unkHasHit(mAttackCollision->FUN_005ed758(i), target);
+            if (result) {
+                break;
+            }
+        }
+    }
+    return result;
+}
+
+bool uMerceEnemy::FUN_004fc878(uCharaBase* target, u32 no, u32 num) {
+    if (!target || !isPlayerId(target->FUN_006fc83c())) {
+        return false;
+    }
+    bool result = false;
+    rAttackParam::AttackParam* attack = mAttackParam->FUN_005ad4e4(no);
+    if (attack) {
+        u32 first = attack->unk54;
+        u32 count = mAttackCollision->unk10;
+        for (u32 i = 0; i < count; i++) {
+            if (num == 1) {
+                i = first;
+            }
+            if (i >= first && i < first + num) {
+                result = unkHasHit(mAttackCollision->FUN_005ed758(i), target);
+                if (result) {
+                    break;
+                }
+            }
+            if (num == 1) {
+                break;
+            }
+        }
+    }
+    return result;
+}
+#endif
+
+bool uMerceEnemy::FUN_004fc998() {
+    bool result = false;
+    if (mpTarget && unk12B8 == 0.0f) {
+        uPlayer* player = static_cast<uPlayer*>(getTargetPlayer());
+        if (player) {
+            const uModel::Joint& joint = jointAt(unk129C);
+            MtVector3 pos(joint.unk08.v[3]);
+            pos += unk12A0;
+            if (player->FUN_005879a8(pos, unk12B0)) {
+                result = true;
+            }
+        }
+        unk12B8 = unk12B4;
+    }
+    return result;
 }
 
 bool uMerceEnemy::FUN_004fca80() {

@@ -181,8 +181,10 @@ class uMerceEnemy : public uEnemyBase {
     // Probably the side of the enemy a point is on, as one of four.
     u32 FUN_004fc714(const MtVector3& from, const MtVector3& to, f32 angle);
     bool FUN_004fb9c4();
-    uCharaBase* FUN_004fcd1c(u32 no);                          // probably the player of a number
-    bool FUN_004fc878(uCharaBase* target, u32 arg1, u32 arg2); // probably whether an attack hits
+    uCharaBase* FUN_004fcd1c(u32 no);                       // probably the player of a number
+    bool FUN_004fc7c0(uCharaBase* target);                  // probably whether an attack has hit a player
+    bool FUN_004fc878(uCharaBase* target, u32 no, u32 num); // probably the same, of one attack's parts
+    bool FUN_004fc998();                                    // probably whether a laser sight is on it, to evade
     uCharaBase* FUN_004fab58();
     u32 FUN_004f8518(u32 range); // probably a random number below range
     bool FUN_004f1ea0(const MtVector3& from, const MtVector3& to);
