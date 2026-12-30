@@ -181,8 +181,7 @@ bool uMerceEnemy::FUN_004f9f94() {
 }
 
 #ifdef NON_MATCHING
-// The original makes a call here that the linker removed, probably to an empty function; it has no
-// address to name.
+// The original predicates the clearing of the flag and the read of unk1362 instead of branching.
 s8 uMerceEnemy::FUN_004f9fc0() {
     if (getMotion(0)->mSequence[0] & 0x100000) {
         unk1363 = 1;
@@ -215,21 +214,17 @@ void uMerceEnemy::FUN_004faa68() {
     sSoundManager::getInstance()->FUN_005ab784(131, this, getPos());
 }
 
-#ifdef NON_MATCHING
-// The original makes a call before the last one that the linker removed, probably to an empty function; it
-// has no address to name.
 void uMerceEnemy::FUN_004faac8() {
     if (unk1362) {
+        unk1362 = false;
         cActionCommand& command = unk12BC;
-        unk1362 = 0;
-        if (command.unk05 == 0 || command.unk05 == 1) {
+        if (command.isUnk05Below2()) {
             unk136C.unk14 = false;
             command.unk08 |= 0x200;
         }
         command.FUN_0049bebc();
     }
 }
-#endif
 
 u32 uMerceEnemy::FUN_004fab1c(u32 no) {
     Motion& motion = *getMotion(0);
@@ -454,8 +449,6 @@ void uMerceEnemy::FUN_004fbee4(const u8* table, bool own) {
     FUN_004fbbc4(table[no], table[no]);
 }
 
-#ifdef NON_MATCHING
-// The original reads unk1362 with an offset out of its constants, one word more than the read off a base address here.
 void uMerceEnemy::FUN_004fc1f8() {
     uCharaBase* player = FUN_004fcd1c(sNetworkManage::getInstance()->FUN_005e2e24());
     if (player && unk12BC.unk05 == 2) {
@@ -465,7 +458,6 @@ void uMerceEnemy::FUN_004fc1f8() {
         unk136C.unk10++;
     }
 }
-#endif
 
 f32 uMerceEnemy::FUN_004fc284(f32 from, f32 to) {
     f32 difference = to - from;
@@ -709,15 +701,12 @@ void uMerceEnemy::FUN_004f8dec() {
     sEnemy::getInstance()->FUN_005702b0(serial);
 }
 
-#ifdef NON_MATCHING
-// The original reads sEnemy's instance pointer after the two serial IDs, not before them.
 void uMerceEnemy::FUN_004f8efc() {
     uCharaBase* target = getTargetPlayer();
     if (target) {
-        sEnemy::getInstance()->FUN_00570360(target->unkCBC, unkCBC);
+        sEnemy::getInstance()->FUN_00570360(target->getSerialID(), getSerialID());
     }
 }
-#endif
 
 bool uMerceEnemy::FUN_004fc3f4() {
     bool check = false;

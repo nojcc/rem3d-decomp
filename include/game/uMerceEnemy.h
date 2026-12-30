@@ -313,7 +313,7 @@ class uMerceEnemy : public uEnemyBase {
     cActionCommand unk12BC;
     u8 unk1360;
     u8 unk1361;
-    u8 unk1362;
+    bool unk1362;
     s8 unk1363;
     u32 unk1364;
     u8 unk1368;
