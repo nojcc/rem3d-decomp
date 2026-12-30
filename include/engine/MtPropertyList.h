@@ -165,10 +165,6 @@ class MtProperty {
         : mName(name), mType(TYPE_F32), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0), mSetCount(0),
           mIndex(0), mpNext(0), mpPrev(0) {
     }
-    MtProperty(MtObject* owner, const char* name, MtHermiteCurve* data, u16 attr = 0, u32 count = 0)
-        : mName(name), mType(TYPE_HERMITE_CURVE), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
-          mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
-    }
     MtProperty(MtObject* owner, const char* name, MtString* data, u16 attr = 0, u32 count = 0)
         : mName(name), mType(TYPE_STRING), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
           mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
@@ -195,6 +191,10 @@ class MtProperty {
     }
     MtProperty(MtObject* owner, const char* name, MtVector4* data, u16 attr = 0, u32 count = 0)
         : mName(name), mType(TYPE_VECTOR4), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
+          mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
+    }
+    MtProperty(MtObject* owner, const char* name, MtHermiteCurve* data, u16 attr = 0, u32 count = 0)
+        : mName(name), mType(TYPE_HERMITE_CURVE), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
           mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
     }
     MtProperty(MtObject* owner, const char* name, MtFloat2* data, u16 attr = 0, u32 count = 0)

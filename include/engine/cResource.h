@@ -30,7 +30,9 @@ class cResource : public MtObject {
     void FUN_00697924();
 
     // The functions of the properties.
-    const char* FUN_0071f9dc() const;
+    const char* FUN_0071f9dc() const {
+        return mPath;
+    }
     void FUN_0069797c(const char* path);
     u32 FUN_0071f9d0() const;
     void FUN_00697940(u32 tag);

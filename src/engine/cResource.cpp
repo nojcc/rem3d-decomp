@@ -13,10 +13,6 @@ void cResource::FUN_00697960() {
     sResource::mpInstance->vf3C(this);
 }
 
-const char* cResource::FUN_0071f9dc() const {
-    return mPath;
-}
-
 void cResource::FUN_0069797c(const char*) {
 }
 
