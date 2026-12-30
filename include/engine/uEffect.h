@@ -27,6 +27,9 @@ class uEffect : public uBaseEffect {
         void FUN_001eb538();
         void FUN_001ec1f4();
 
+        f32 getUnkFC() const { // the name is ours
+            return unkFC;
+        }
         void setUnkD0(const MtVector3& value) {
             unkD0 = value;
         }
@@ -35,14 +38,19 @@ class uEffect : public uBaseEffect {
         char unk40[0x80];
         MtVector3 unkC0;
         MtVector3 unkD0; // probably where the joint was
-        char unkE0[0x24];
+        MtVector3 unkE0; // probably its scale
+        char unkF0[0xc];
+        f32 unkFC; // probably a scale of everything
+        char unk100[4];
         Unk104* unk104;
         u32 unk108;
         u32 unk10C_0 : 1;
         u32 unk10C_1 : 1;
         u32 unk10C_2 : 2;
         u32 unk10C_4 : 3;
-        u32 unk10C_7 : 25;
+        u32 unk10C_7 : 13;
+        u32 unk10C_20 : 4;
+        u32 unk10C_24 : 8;
         u32 unk110_0 : 4;
         u32 unk110_4 : 3;
         u32 unk110_7 : 1;
@@ -162,7 +170,9 @@ class uEffect : public uBaseEffect {
     u32 getLifeFrame() const;
     u32 getLightPriority() const;
     MtVector3 getParticle3DScale() const;
-    f32 getParticleScale() const;
+    f32 getParticleScale() const {
+        return mParticleScale;
+    }
     bool getParentSymmetryMode() const;
     bool getSeStopMode() const;
     bool getUGInvalidMode() const;

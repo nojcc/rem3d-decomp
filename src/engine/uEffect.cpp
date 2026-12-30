@@ -345,10 +345,6 @@ u32 uEffect::getLightPriority() const {
     return mLightPriority;
 }
 
-f32 uEffect::getParticleScale() const {
-    return mParticleScale;
-}
-
 bool uEffect::getUGInvalidMode() const {
     return (mFlag & 0x20000) != 0;
 }
