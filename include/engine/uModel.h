@@ -122,6 +122,9 @@ class uModel : public uBaseModel {
         u32 getChildNum() const {
             return mChildNum;
         }
+        void setWorld(const MtMatrix& m) { // the name is ours
+            unk08 = m;
+        }
         MtMatrix FUN_00719cbc() const; // the matrix of mQuat and mTrans
         u32 FUN_00719d9c() const {     // mParent
             return mParent;
@@ -227,6 +230,9 @@ class uModel : public uBaseModel {
         return &mMotion[no];
     }
 
+    Joint& jointAt(u32 index) const { // the name is ours
+        return unk25C[index];
+    }
     Joint* getJoint(u32 no) const { // the name is ours
         u8 index = getJointIndex(no);
         if (index == 255) {
