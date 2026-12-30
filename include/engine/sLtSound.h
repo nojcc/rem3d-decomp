@@ -87,6 +87,8 @@ class sLtSound : public cSystem {
         MtFloat3 mPos;
         uModel* mpModel;
         s32 mJoint;
+        // Probably places the sound at a joint of a model. The name is ours.
+        inline void setJoint(uModel* model, s32 joint);
         void reset() {
             memset(this, 0, sizeof(*this));
         }
@@ -269,7 +271,13 @@ class sLtSound : public cSystem {
     // The same for the sounds that are streamed; probably adds to a second ring. Not written.
     void FUN_00687978(cResource* se, u32 id, MtObject* owner, const void* param, u32 unk0, u32 type, u32 command,
                       u32 unk1, u32 unk2);
+    // As the requests of a sound number below.
+    void FUN_00683650(cResource* se, u32 id, MtObject* owner, u32 unk);
+    void FUN_00684818(cResource* se, u32 id, MtObject* owner, u32 unk);
     void FUN_00685a24(cResource* se, u32 id, MtObject* owner, u32 unk);
+    void FUN_00686000(cResource* se, u32 id, MtObject* owner, u32 unk0, u32 unk1);
+    void FUN_0068606c(cResource* se, u32 id, MtObject* owner, uModel* model, s32 joint, u32 unk0, u32 unk1);
+    void FUN_00686120(cResource* se, u32 id, MtObject* owner, const MtVector3* pos, u32 unk0, u32 unk1);
     void FUN_00689304(cResource* se, u32 id, MtObject* owner, s32 pitch, u32 unk);
     void FUN_0068bc94(cResource* se, u32 id, MtObject* owner, u32 unk, f32 volume);
     // Probably removes a task that runs on the object. The function at 0068d00c; the name is ours.

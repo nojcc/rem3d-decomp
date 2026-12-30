@@ -546,6 +546,16 @@ void sLtSound::FUN_00683558(cResource* se, u32 id, const void* owner, const void
 }
 #endif
 
+inline void sLtSound::RequestParam::setJoint(uModel* model, s32 joint) {
+    if (model) {
+        const MtMatrix& matrix = model->vf4C(joint);
+        const MtVector4& position = matrix.v[3];
+        mPos = MtFloat3(position.x, position.y, position.z);
+        mpModel = model;
+    }
+    mJoint = joint;
+}
+
 // A caller with a single value passes only its address, while the queue always copies the 0x14 bytes of a
 // RequestParam, as the original does.
 void sLtSound::FUN_0068617c(cResource* se, u32 id, MtObject* owner, s32 pitch, u32 unk) {
@@ -568,18 +578,37 @@ void sLtSound::FUN_006917b8(cResource* se, u32 id, MtObject* owner, u32 unk0, u3
 
 void sLtSound::FUN_00691824(cResource* se, u32 id, MtObject* owner, uModel* model, s32 joint, u32 unk0, u32 unk1) {
     RequestParam param = RequestParam();
-    if (model) {
-        const MtMatrix& matrix = model->vf4C(joint);
-        const MtVector4& position = matrix.v[3];
-        param.mPos = MtFloat3(position.x, position.y, position.z);
-        param.mpModel = model;
-    }
-    param.mJoint = joint;
+    param.setJoint(model, joint);
     FUN_00683558(se, id, owner, &param, 0, 1, 2, unk0, unk1);
 }
 
 void sLtSound::FUN_006918d8(cResource* se, u32 id, MtObject* owner, const MtVector3* pos, u32 unk0, u32 unk1) {
     FUN_00683558(se, id, owner, pos, 0, 1, 1, unk0, unk1);
+}
+
+void sLtSound::FUN_00683650(cResource* se, u32 id, MtObject* owner, u32 unk) {
+    RequestParam param = RequestParam();
+    FUN_00687978(se, id, owner, &param, unk, 3, 0, 0, 0);
+}
+
+void sLtSound::FUN_00684818(cResource* se, u32 id, MtObject* owner, u32 unk) {
+    RequestParam param = RequestParam();
+    FUN_00687978(se, id, owner, &param, unk, 4, -1, 0, 0);
+}
+
+void sLtSound::FUN_00686000(cResource* se, u32 id, MtObject* owner, u32 unk0, u32 unk1) {
+    RequestParam param = RequestParam();
+    FUN_00687978(se, id, owner, &param, 0, 1, 0, unk0, unk1);
+}
+
+void sLtSound::FUN_0068606c(cResource* se, u32 id, MtObject* owner, uModel* model, s32 joint, u32 unk0, u32 unk1) {
+    RequestParam param = RequestParam();
+    param.setJoint(model, joint);
+    FUN_00687978(se, id, owner, &param, 0, 1, 2, unk0, unk1);
+}
+
+void sLtSound::FUN_00686120(cResource* se, u32 id, MtObject* owner, const MtVector3* pos, u32 unk0, u32 unk1) {
+    FUN_00687978(se, id, owner, pos, 0, 1, 1, unk0, unk1);
 }
 
 void sLtSound::FUN_00685a24(cResource* se, u32 id, MtObject* owner, u32 unk) {
