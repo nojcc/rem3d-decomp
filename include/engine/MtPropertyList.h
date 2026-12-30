@@ -29,6 +29,14 @@ struct MtLineSegment;
 struct MtOBB;
 struct MtMatrix;
 
+// The type of the attributes that follow a setter of type Set. An integer has none, so that it is not taken for a
+// setter: it is the attributes of a getter alone.
+template <class Set> struct MtPropertySetter {
+    typedef u16 Attr;
+};
+
+template <> struct MtPropertySetter<int> {};
+
 // One property of an object: either a member at mpData, or functions that read and write the value. The names of the
 // members, the unions' among them, are ours.
 class MtProperty {
@@ -291,6 +299,13 @@ class MtProperty {
         : mName(name), mType(type), mAttr(attr | ATTR_ACCESSOR), mpOwner(owner), mGet(reinterpret_cast<Func>(get)),
           mGetCount(getCount), mSet(set), mSetCount(setCount), mIndex(0), mpNext(0), mpPrev(0) {
     }
+    // The same for a getter that is not const, which is given with its attributes.
+    template <class R, class C>
+    MtProperty(MtObject* owner, const char* name, Type type, R (C::*get)(), u16 attr, Func set = 0, Func getCount = 0,
+               Func setCount = 0)
+        : mName(name), mType(type), mAttr(attr | ATTR_ACCESSOR), mpOwner(owner), mGet(reinterpret_cast<Func>(get)),
+          mGetCount(getCount), mSet(set), mSetCount(setCount), mIndex(0), mpNext(0), mpPrev(0) {
+    }
     // A value behind a getter, with its attributes written before the function in place of a setter.
     template <class R, class C, class Set>
     MtProperty(MtObject* owner, const char* name, Type type, R (C::*get)() const, u16 attr, Set set, Func getCount = 0,
@@ -300,8 +315,8 @@ class MtProperty {
     }
     // A value behind a getter and a setter.
     template <class Get, class Set>
-    MtProperty(MtObject* owner, const char* name, Type type, Get get, Set set, u16 attr = 0, Func getCount = 0,
-               Func setCount = 0)
+    MtProperty(MtObject* owner, const char* name, Type type, Get get, Set set,
+               typename MtPropertySetter<Set>::Attr attr = 0, Func getCount = 0, Func setCount = 0)
         : mName(name), mType(type), mAttr(attr | ATTR_ACCESSOR), mpOwner(owner), mGet(reinterpret_cast<Func>(get)),
           mGetCount(getCount), mSet(reinterpret_cast<Func>(set)), mSetCount(setCount), mIndex(0), mpNext(0), mpPrev(0) {
     }
