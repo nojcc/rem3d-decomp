@@ -782,7 +782,15 @@ address,name,unit
 00201df8,_ZN13cAIFSMClusterD0Ev,src/engine/rAIFSM
 00201e3c,_ZN13cAIPacketList4vf10EP14MtPropertyList,src/engine/cAIPacket
 00201f24,_ZN13cAIPacketListD0Ev,src/engine/cAIPacket
+00205754,_ZN13cParticleNode4vf24Ev,src/engine/cParticleNode
+002057b8,_ZN13cParticleNode4vf3CEv,src/engine/cParticleNode
+002057c0,_ZN13cParticleNode4vf4CEv,src/engine/cParticleNode
+00208654,_ZN13cParticleNode4vf54EP5cDrawjj,src/engine/cParticleNode
 00208aac,_ZN13cParticleNode5MyDTID1Ev,src/engine/cParticleNode
+00208ab0,_ZN13cParticleNode4vf2CEj,src/engine/cParticleNode
+00208be0,_ZN13cParticleNode4vf28Ev,src/engine/cParticleNode
+00208ff8,_ZN13cParticleNodeC1Ej,src/engine/cParticleNode
+002091a0,_ZN13cParticleNodeD0Ev,src/engine/cParticleNode
 00209624,_ZN13rCnsTinyChain4vf2CER8MtStream,src/engine/rCnsTinyChain
 00209788,_ZN13rCnsTinyChain5MyDTID1Ev,src/engine/rCnsTinyChain
 0020978c,_ZN13rCnsTinyChain4vf3CEv,src/engine/rCnsTinyChain
@@ -1005,6 +1013,7 @@ address,name,unit
 0025d0f8,_ZN16cParticleManager4vf3CEv,src/engine/cParticleManager
 0025d218,_ZN16cParticleManager4vf1CEPh,src/engine/cParticleManager
 0025e010,_ZN16cParticleManager5MyDTID1Ev,src/engine/cParticleManager
+0025e014,_ZN13cParticleNode4vf30Ev,src/engine/cParticleNode
 0025e018,_ZN16cParticleManager4vf30Ev,src/engine/cParticleManager
 0025e030,_ZN16cParticleManager4vf2CEj,src/engine/cParticleManager
 0025e044,_ZN16cParticleManager4vf28Ev,src/engine/cParticleManager
@@ -3686,6 +3695,7 @@ address,name,unit
 0066c6dc,_ZN3app11cCameraBase4vf4CEP8MtMatrix,src/demo/cCameraBase
 0066c6f8,_ZN8MtMatrix12FUN_0066c6f8ERK9MtVector3S2_S2_,src/engine/MtMatrix
 0066d114,_ZN8MtMatrix12FUN_0066d114Effff,src/engine/MtMatrix
+0066d21c,_ZN8MtMatrixC1Ev,src/engine/cParticleNode
 0066d354,_ZN11MtAllocator12FUN_0066d354Ev,src/engine/MtAllocatorList
 0066d3b4,_ZN11MtAllocator12FUN_0066d3b4EjPv,src/engine/MtAllocatorList
 0066db9c,_ZN8MtObject4vf10EP14MtPropertyList,src/engine/MtObject

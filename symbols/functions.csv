@@ -1028,8 +1028,21 @@ vaddr,name,mangled
 002054d8,cBVHCollision::FUN_002054d8,_ZN13cBVHCollision12FUN_002054d8ER11Unk001de250
 00205614,cBVHCollision::cBVHCollision,_ZN13cBVHCollisionC1Ev
 0020571c,cBVHCollision::operator new,_ZN13cBVHCollisionnwEjj
+00205754,cParticleNode::vf24,_ZN13cParticleNode4vf24Ev
+002057b8,cParticleNode::vf3C,_ZN13cParticleNode4vf3CEv
+002057c0,cParticleNode::vf4C,_ZN13cParticleNode4vf4CEv
+002057cc,cParticleNode::FUN_002057cc,_ZN13cParticleNode12FUN_002057ccEP5cDrawf
+00205a64,cParticleNode::vf18,_ZN13cParticleNode4vf18EP7uEffectjj
+00205b78,cParticleNode::vf40,_ZN13cParticleNode4vf40Ev
+00208654,cParticleNode::vf54,_ZN13cParticleNode4vf54EP5cDrawjj
+002086ec,cParticleNode::vf48,_ZN13cParticleNode4vf48Ev
 00208aac,cParticleNode::MyDTI::~MyDTI,_ZN13cParticleNode5MyDTID1Ev
+00208ab0,cParticleNode::vf2C,_ZN13cParticleNode4vf2CEj
+00208b2c,cParticleNode::vf50,_ZN13cParticleNode4vf50Ev
+00208be0,cParticleNode::vf28,_ZN13cParticleNode4vf28Ev
+00208c44,cParticleNode::vf20,_ZN13cParticleNode4vf20Ev
 00208ff8,cParticleNode::cParticleNode,_ZN13cParticleNodeC1Ej
+002091a0,cParticleNode::~cParticleNode,_ZN13cParticleNodeD0Ev
 00209624,rCnsTinyChain::vf2C,_ZN13rCnsTinyChain4vf2CER8MtStream
 00209788,rCnsTinyChain::MyDTI::~MyDTI,_ZN13rCnsTinyChain5MyDTID1Ev
 0020978c,rCnsTinyChain::vf3C,_ZN13rCnsTinyChain4vf3CEv
@@ -1323,6 +1336,7 @@ vaddr,name,mangled
 0025d194,cParticleManager::vf18,_ZN16cParticleManager4vf18EP7uEffectjj
 0025d218,cParticleManager::vf1C,_ZN16cParticleManager4vf1CEPh
 0025e010,cParticleManager::MyDTI::~MyDTI,_ZN16cParticleManager5MyDTID1Ev
+0025e014,cParticleNode::vf30,_ZN13cParticleNode4vf30Ev
 0025e018,cParticleManager::vf30,_ZN16cParticleManager4vf30Ev
 0025e030,cParticleManager::vf2C,_ZN16cParticleManager4vf2CEj
 0025e044,cParticleManager::vf28,_ZN16cParticleManager4vf28Ev
@@ -4854,6 +4868,7 @@ vaddr,name,mangled
 0066c6dc,app::cCameraBase::vf4C,_ZN3app11cCameraBase4vf4CEP8MtMatrix
 0066c6f8,MtMatrix::FUN_0066c6f8,_ZN8MtMatrix12FUN_0066c6f8ERK9MtVector3S2_S2_
 0066d114,MtMatrix::FUN_0066d114,_ZN8MtMatrix12FUN_0066d114Effff
+0066d21c,MtMatrix::MtMatrix,_ZN8MtMatrixC1Ev
 0066d354,MtAllocator::FUN_0066d354,_ZN11MtAllocator12FUN_0066d354Ev
 0066d3b4,MtAllocator::FUN_0066d3b4,_ZN11MtAllocator12FUN_0066d3b4EjPv
 0066db9c,MtObject::vf10,_ZN8MtObject4vf10EP14MtPropertyList
@@ -5830,6 +5845,7 @@ vaddr,name,mangled
 006c8ec8,MtBlockAllocator::MyDTI::newInstance,_ZNK16MtBlockAllocator5MyDTI11newInstanceEv
 006c8f50,MtBlockAllocator::getDTI,_ZNK16MtBlockAllocator6getDTIEv
 006c985c,cParticleManager::getDTI,_ZNK16cParticleManager6getDTIEv
+006c9868,cParticleManager::FUN_006c9868,_ZNK16cParticleManager12FUN_006c9868EP5cDraw
 006ca344,rAIWayPointGraph::Link::MyDTI::newInstance,_ZNK16rAIWayPointGraph4Link5MyDTI11newInstanceEv
 006ca8d8,CoprocessorObject::getDTI,_ZNK17CoprocessorObject6getDTIEv
 006ca930,MtGeomLineSegment::vf88,_ZNK17MtGeomLineSegment4vf88ERK10MtTriangleP8MtRayHit

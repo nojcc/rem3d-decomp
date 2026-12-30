@@ -8,6 +8,11 @@
 
 class cDraw;
 
+// A rate in 256ths as a float. The name is ours.
+inline f32 rateOf256ths(s32 value) {
+    return value * (1.0f / 256.0f);
+}
+
 // The base of what runs the particles or the trail of one generator of an effect; an effect keeps them in a chain.
 // The names of the members are ours, and the virtual functions that nothing names are named after their slots.
 class cParticleManager : public MtObject {
@@ -32,6 +37,13 @@ class cParticleManager : public MtObject {
     virtual void vf4C() = 0; // arguments not known
     virtual void vf50() = 0;
     virtual void vf54(cDraw* context, u32 a, u32 b) = 0; // draws
+
+    bool FUN_006c9868(cDraw* context) const; // probably whether it is left out of a drawing
+
+    // Whether it is in one of the states in which its particles run. The name is ours.
+    bool isRunning() const {
+        return unk40_24 == 3 || unk40_24 == 5;
+    }
 
     uEffect* mpEffect;
     cParticleManager* mpNext;
