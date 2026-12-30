@@ -342,6 +342,10 @@ void uCharaBase::FUN_004ef9b4(s32 id) {
     mNetOriginalHostPlayerSerialID = id;
 }
 
+s32 uCharaBase::getNetOriginalHostPlayerSerialID() const {
+    return mNetOriginalHostPlayerSerialID;
+}
+
 void uCharaBase::operator delete(void* p) {
     DTI.FUN_008048e0()->memFree(p);
 }

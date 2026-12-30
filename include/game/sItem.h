@@ -56,7 +56,7 @@ class sItem : public cSystem, public Unk00899730 {
         virtual bool vf28(cRemoteCall* call, u32 arg1, u32 arg2);
     };
 
-    MT_PLAIN_SINGLETON(sItem)
+    MT_SINGLETON(sItem)
 
     virtual ~sItem();
     virtual void vf10(MtPropertyList* list);

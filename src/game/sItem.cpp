@@ -57,7 +57,6 @@ inline void unkRemove(uWeapon* weapon) {
     }
 }
 
-#ifdef NON_MATCHING
 // Numbers a new weapon; the number is not used here. The name is ours.
 inline void unkNumber(uWeapon* weapon) {
     u32 serial;
@@ -65,9 +64,8 @@ inline void unkNumber(uWeapon* weapon) {
 }
 
 // Gives a weapon the player its owner belongs to on the network. The name is ours.
-// uCharaBase's setter, FUN_004ef9b4, is not used: it is out of line, and the original stores the member in place.
 inline void unkTakeHost(uWeapon* weapon, const uCharaBase* owner) {
-    weapon->mNetOriginalHostPlayerSerialID = owner->mNetOriginalHostPlayerSerialID;
+    weapon->FUN_004ef9b4(owner->getNetOriginalHostPlayerSerialID());
 }
 
 // Puts a weapon where its owner has it. The name is ours.
@@ -81,16 +79,7 @@ inline void unkPutOut(uWeapon* weapon, bool draw, bool move) {
     weapon->putMove(move);
 }
 
-// Makes a weapon for an owner and numbers it. The name is ours.
-inline uWeapon* unkCreate(u32 id, uCharaBase* owner, s32 joint) {
-    uWeapon* item = sItem::getInstance()->FUN_0055eb64(id, owner, joint, 1, 0);
-    if (item) {
-        unkNumber(item);
-        unkTakeHost(item, owner);
-    }
-    return item;
-}
-
+#ifdef NON_MATCHING
 // Probably whether a weapon stays in its move line while it is not out. The name is ours.
 inline bool unkIsUnkE34(const uWeapon* weapon) {
     return (weapon->unkE34 & 0x20000) != 0;
@@ -206,7 +195,7 @@ uWeapon* sItem::FUN_0055ecf8(uCharaBase* owner, uWeapon* weapon) {
 #endif
 
 #ifdef NON_MATCHING
-// The original's frame is 8 bytes larger and it copies the player's number through r0 and r1.
+// The original's frame is 8 bytes larger and keeps the owner and move in each other's register. 14 words of 62 differ.
 uWeapon* sItem::FUN_0055e89c(uCharaBase* owner, u32 id, bool move) {
     uWeapon* item = sItem::getInstance()->FUN_0055eb64(id, owner, 13, 1, 0);
     if (item) {
@@ -218,13 +207,11 @@ uWeapon* sItem::FUN_0055e89c(uCharaBase* owner, u32 id, bool move) {
 }
 #endif
 
-#ifdef NON_MATCHING
-// The original loads the instance earlier, copies the player's number through r0 and r1 and does not test the new
-// weapon twice.
 uWeapon* sItem::FUN_0055f574(uCharaBase* owner, u32 id, bool move, s32 level) {
     uWeapon* item = unkE4.FUN_0055faf8(id, owner, owner, level);
-    if (!item) {
-        item = unkCreate(id, owner, level);
+    if (!item && (item = sItem::getInstance()->FUN_0055eb64(id, owner, level, 1, 0)) != 0) {
+        unkNumber(item);
+        unkTakeHost(item, owner);
     }
     if (item) {
         unkPutOut(item, false, move);
@@ -232,14 +219,12 @@ uWeapon* sItem::FUN_0055f574(uCharaBase* owner, u32 id, bool move, s32 level) {
     }
     return item;
 }
-#endif
 
-#ifdef NON_MATCHING
-// As FUN_0055f574.
 uWeapon* sItem::FUN_005603ec(uCharaBase* owner) {
     uWeapon* item = unkE4.FUN_0055faf8(ID_WP_GND_HAND_EM_GG, owner, owner, 13);
-    if (!item) {
-        item = unkCreate(ID_WP_GND_HAND_EM_GG, owner, 13);
+    if (!item && (item = sItem::getInstance()->FUN_0055eb64(ID_WP_GND_HAND_EM_GG, owner, 13, 1, 0)) != 0) {
+        unkNumber(item);
+        unkTakeHost(item, owner);
     }
     if (item) {
         unkPutOut(item, true, true);
@@ -247,7 +232,6 @@ uWeapon* sItem::FUN_005603ec(uCharaBase* owner) {
     }
     return item;
 }
-#endif
 
 #ifdef NON_MATCHING
 // The original's frame is 8 bytes smaller and it copies the place in another order.
@@ -280,7 +264,7 @@ uWeapon* sItem::FUN_005605a8(uCharaBase* owner, uWeapon* source, bool create) {
 #endif
 
 #ifdef NON_MATCHING
-// The original keeps the kind and the owner in each other's register and copies the player's number through r0 and r1.
+// The original keeps the kind and the owner in each other's register. 27 words of 158 differ.
 uWeapon* sItem::UnkE4::FUN_0055faf8(u32 id, uCharaBase* owner, uCoord* parent, s32 joint) {
     uWeapon* item = 0;
     if (!unk04 || !owner) {

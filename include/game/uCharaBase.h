@@ -148,8 +148,10 @@ class uCharaBase : public uGameModel {
     void FUN_005ed948(); // probably turns unkCFC off
     bool FUN_006fcb10() const;
     bool FUN_006fcb84() const; // probably whether something has hit it
-    // Sets mNetOriginalHostPlayerSerialID. Callers read the member in a way that suggests a getter too.
-    void FUN_004ef9b4(s32 id);
+    void FUN_004ef9b4(s32 id); // sets mNetOriginalHostPlayerSerialID
+    // The name is ours. The original has no code of its own for it: the linker put its one instruction in place of
+    // the calls.
+    s32 getNetOriginalHostPlayerSerialID() const;
     void FUN_004fb04c(u32 arg1, u32 arg2);
 
     // Probably the ID in the registration of the object's class. The class is inferred from

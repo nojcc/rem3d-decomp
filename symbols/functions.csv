@@ -3578,7 +3578,10 @@ vaddr,name,mangled
 0055e994,mercs::sItem::FUN_0055e994,_ZN5mercs5sItem12FUN_0055e994EjP6uCoordij
 0055eb64,mercs::sItem::FUN_0055eb64,_ZN5mercs5sItem12FUN_0055eb64EjP6uCoordijj
 0055ecf8,mercs::sItem::FUN_0055ecf8,_ZN5mercs5sItem12FUN_0055ecf8EPNS_10uCharaBaseEPNS_7uWeaponE
+0055f574,mercs::sItem::FUN_0055f574,_ZN5mercs5sItem12FUN_0055f574EPNS_10uCharaBaseEjbi
 0055f698,mercs::sItem::UnkE4::FUN_0055f698,_ZN5mercs5sItem5UnkE412FUN_0055f698Ev
+0055faf8,mercs::sItem::UnkE4::FUN_0055faf8,_ZN5mercs5sItem5UnkE412FUN_0055faf8EjPNS_10uCharaBaseEP6uCoordi
+005603ec,mercs::sItem::FUN_005603ec,_ZN5mercs5sItem12FUN_005603ecEPNS_10uCharaBaseE
 00560508,mercs::sItem::FUN_00560508,_ZN5mercs5sItem12FUN_00560508EPNS_11Unk00899590INS_5uItemEEE
 00560b28,mercs::sItem::vf2C,_ZN5mercs5sItem4vf2CEj
 00560b34,mercs::sItem::vf28,_ZN5mercs5sItem4vf28EjPNS_7uWeaponE
@@ -4189,6 +4192,7 @@ vaddr,name,mangled
 005cb1f0,mercs::rScrollVisibility::~rScrollVisibility,_ZN5mercs17rScrollVisibilityD1Ev
 005d0ec4,mercs::cArrangeInfoMajini::cArrangeInfoMajini,_ZN5mercs18cArrangeInfoMajiniC1Ev
 005d15e4,mercs::rArrange::ArrangeList::ArrangeList,_ZN5mercs8rArrange11ArrangeListC1Ev
+005d224c,mercs::Unk005d224c::FUN_005d224c,_ZN5mercs11Unk005d224c12FUN_005d224cEPNS_10uCharaBaseEPj
 005d9b60,mercs::FUN_005d9b60,_ZN5mercs12FUN_005d9b60Eh
 005d9cfc,mercs::rStartPosition::vf10,_ZN5mercs14rStartPosition4vf10EP14MtPropertyList
 005da0dc,mercs::rStartPosition::PointData::vf10,_ZN5mercs14rStartPosition9PointData4vf10EP14MtPropertyList
