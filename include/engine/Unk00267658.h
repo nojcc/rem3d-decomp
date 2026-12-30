@@ -24,7 +24,9 @@ class Unk00267658 {
         unk08 = -1;
     }
     void FUN_0080a9f0(); // probably enters it
-    void FUN_0080aa64(); // probably leaves it
+    // Probably leaves it. Probably a weak symbol: 44 functions end with a call to it and not one of them branches to
+    // it, as the compiler does for any other function.
+    __attribute__((weak)) void FUN_0080aa64();
 
     // What FUN_0080a9f0 and FUN_0080aa64 do, for code that has them in place. They have names of their own, which are
     // ours, because the callers of the two functions call them.

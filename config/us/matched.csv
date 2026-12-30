@@ -231,6 +231,7 @@ address,name,unit
 00173294,_ZN10sCollision12FUN_00173294Ef,src/engine/sCollision
 00174298,_ZN10sCollision12FUN_00174298Ev,src/engine/sCollision
 00178f18,_ZN10sCollision3Sbc5PartsD0Ev,src/engine/sCollisionSbc
+0017afe4,_ZN10sCollision4vf1CEv,src/engine/sCollision
 0017b088,_ZN11Unk0017b30012FUN_0017b088EP8MtObjectMS0_FvvES1_,src/engine/sCollision
 0017b0a0,_ZN11Unk0017b30012FUN_0017b0a0Ejjjj,src/engine/sCollision
 0017b0b4,_ZN11Unk0017b30012FUN_0017b0b4Ejjbb,src/engine/sCollision

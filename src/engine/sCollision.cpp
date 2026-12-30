@@ -211,8 +211,6 @@ u32 sCollision::FUN_00174298() {
     return DAT_00840c18;
 }
 
-#ifdef NON_MATCHING
-// 0017afe4. One word short: the original calls FUN_0080aa64 and returns after it.
 void sCollision::vf1C() {
     bool locked = false;
     if (mUpdateLock) {
@@ -227,11 +225,10 @@ void sCollision::vf1C() {
     }
     unk1C = false;
     unk1D = true;
-    if (locked && (unk10 | DAT_008be744)) {
+    if (locked && isShared()) {
         mCriticalSection.FUN_0080aa64();
     }
 }
-#endif
 
 void Unk0017b300::FUN_0017b088(MtObject* object, Func func, MtObject* value) {
     unk14 = object;

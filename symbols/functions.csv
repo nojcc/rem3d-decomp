@@ -271,6 +271,7 @@ vaddr,name,mangled
 00178f70,sCollision::Sbc::Sbc,_ZN10sCollision3SbcC1Ev
 0017aefc,sCollision::Node::Node,_ZN10sCollision4NodeC1EP10MtGeometryiij
 0017afac,sCollision::Node::operator new,_ZN10sCollision4NodenwEjj
+0017afe4,sCollision::vf1C,_ZN10sCollision4vf1CEv
 0017b088,Unk0017b300::FUN_0017b088,_ZN11Unk0017b30012FUN_0017b088EP8MtObjectMS0_FvvES1_
 0017b0a0,Unk0017b300::FUN_0017b0a0,_ZN11Unk0017b30012FUN_0017b0a0Ejjjj
 0017b0b4,Unk0017b300::FUN_0017b0b4,_ZN11Unk0017b30012FUN_0017b0b4Ejjbb
