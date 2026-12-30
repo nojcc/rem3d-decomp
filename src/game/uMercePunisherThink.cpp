@@ -265,7 +265,7 @@ bool uMercePunisherThink::FUN_00524118() {
 }
 #endif
 
-void uMercePunisherThink::FUN_005242a0(Unk0050ab8c* net) {
+void uMercePunisherThink::FUN_005242a0(cMercePunisherStateBaseNet* net) {
     net->unk0C = mUsesPath;
 }
 

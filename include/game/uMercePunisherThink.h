@@ -37,10 +37,10 @@ class uMercePunisherThink : public uMerceThink {
     void FUN_00523b48();
     bool FUN_00523fc0();
     bool FUN_00524118();
-    void FUN_005242a0(Unk0050ab8c* net); // tells the enemy's parameter whether the way is used
-    bool FUN_00524648();                 // probably whether something is between it and the target
-    bool FUN_00524d84(u32 attack);       // probably starts the attack of a number
-    void FUN_00524e68();                 // probably advances the timers and grades the enemy's vitality
+    void FUN_005242a0(cMercePunisherStateBaseNet* net); // tells the enemy's parameter whether the way is used
+    bool FUN_00524648();                                // probably whether something is between it and the target
+    bool FUN_00524d84(u32 attack);                      // probably starts the attack of a number
+    void FUN_00524e68();                                // probably advances the timers and grades the enemy's vitality
 
     // Updates the enemy. The name is ours.
     void updateEnemy() {

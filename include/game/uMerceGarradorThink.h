@@ -7,16 +7,8 @@
 
 namespace mercs {
 
+class cMerceGarradorStateBaseNet;
 class uPlayer;
-
-// What the enemy's parameter shares of its thinking with the other players. Only the members used are declared; the
-// name is ours.
-struct UnkGarradorNet {
-    char unk00[0x12];
-    UnkPackedNoise unk12;
-    UnkPackedNoise unk1A;
-    bool unk22;
-};
 
 // The member names that are words are our translations of the property labels.
 class uMerceGarradorThink : public uMerceThink {
@@ -52,10 +44,10 @@ class uMerceGarradorThink : public uMerceThink {
     void FUN_0052204c();                                // acts by how much it hates, while it can
     void FUN_00522210();
     void FUN_0052233c();
-    void FUN_00522464(UnkGarradorNet* net);
+    void FUN_00522464(cMerceGarradorStateBaseNet* net);
     void FUN_00522494();
     void FUN_005224fc();
-    void FUN_005226d0(const UnkGarradorNet* net);
+    void FUN_005226d0(const cMerceGarradorStateBaseNet* net);
     void FUN_00522760(); // picks what to do next by how much it hates
     void FUN_00522894();
 

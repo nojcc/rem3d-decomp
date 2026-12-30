@@ -1,6 +1,7 @@
 #ifndef GAME_U_MERCE_CHICKEN_H
 #define GAME_U_MERCE_CHICKEN_H
 
+#include "game/cMerceChickenStateNet.h"
 #include "game/uMerceEnemy.h"
 
 namespace mercs {
@@ -23,7 +24,8 @@ class uMerceChicken : public uMerceEnemy {
     char unk14BC[4];
     MtVector3 unk14c0; // probably a velocity
     MtVector3 unk14d0; // probably what the velocity gains
-    char unk14E0[0x10];
+    char unk14E0[4];
+    cMerceChickenStateBaseNet unk14E4;
 };
 
 } // namespace mercs

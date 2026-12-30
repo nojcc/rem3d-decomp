@@ -427,17 +427,17 @@ void uMerceGarradorThink::FUN_0052114c() {
     }
 }
 
-void uMerceGarradorThink::FUN_00522464(UnkGarradorNet* net) {
-    FUN_0054437c(&net->unk12, unk90);
-    FUN_0054437c(&net->unk1A, unkA8);
+void uMerceGarradorThink::FUN_00522464(cMerceGarradorStateBaseNet* net) {
+    net->unk12.FUN_0054437c(unk90);
+    net->unk1A.FUN_0054437c(unkA8);
     net->unk22 = unkC0;
 }
 
 // NON_MATCHING: the original keeps net and the address of unk90 in each other's registers.
 #ifdef NON_MATCHING
-void uMerceGarradorThink::FUN_005226d0(const UnkGarradorNet* net) {
-    unk90 = FUN_007056e0(&net->unk12);
-    unkA8 = FUN_007056e0(&net->unk1A);
+void uMerceGarradorThink::FUN_005226d0(const cMerceGarradorStateBaseNet* net) {
+    unk90 = net->unk12.FUN_007056e0();
+    unkA8 = net->unk1A.FUN_007056e0();
 }
 #endif
 

@@ -11,14 +11,6 @@ struct UnkNoise {
     MtVector3 unk08;
 };
 
-// An UnkNoise as it is shared with the other players. The name is ours.
-struct UnkPackedNoise {
-    char unk00[8];
-};
-
-void FUN_0054437c(UnkPackedNoise* out, const UnkNoise& noise); // packs it
-UnkNoise FUN_007056e0(const UnkPackedNoise* packed);           // unpacks it
-
 } // namespace mercs
 
 #endif
