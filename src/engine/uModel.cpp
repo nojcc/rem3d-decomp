@@ -70,36 +70,9 @@ void uModel::Joint::FUN_00643974(const MtVector3& scale) {
 // The operations are right; their order and the registers are not.
 #ifdef NON_MATCHING
 MtMatrix uModel::Joint::FUN_00719cbc() const {
-    const MtVector3& t = mTrans;
-    f32 y2 = mQuat.y * 2.0f;
-    f32 x2 = mQuat.x * 2.0f;
-    f32 z2 = mQuat.z * 2.0f;
-    f32 xx = mQuat.x * x2;
-    f32 xy = mQuat.x * y2;
-    f32 xz = mQuat.x * z2;
-    f32 yy = mQuat.y * y2;
-    f32 yz = mQuat.y * z2;
-    f32 zz = mQuat.z * z2;
-    f32 wx = mQuat.w * x2;
-    f32 wy = mQuat.w * y2;
-    f32 wz = mQuat.w * z2;
     MtMatrix m;
-    m.v[0].x = 1.0f - (yy + zz);
-    m.v[0].y = xy + wz;
-    m.v[0].z = xz - wy;
-    m.v[0].w = 0.0f;
-    m.v[1].x = xy - wz;
-    m.v[1].y = 1.0f - (xx + zz);
-    m.v[1].z = yz + wx;
-    m.v[1].w = 0.0f;
-    m.v[2].x = xz + wy;
-    m.v[2].y = yz - wx;
-    m.v[2].z = 1.0f - (xx + yy);
-    m.v[2].w = 0.0f;
-    m.v[3].x = t.x;
-    m.v[3].y = t.y;
-    m.v[3].z = t.z;
-    m.v[3].w = 1.0f;
+    quatToMatrix(mQuat, m);
+    m.v[3] = MtVector4(mTrans.x, mTrans.y, mTrans.z, 1.0f);
     return m;
 }
 #endif

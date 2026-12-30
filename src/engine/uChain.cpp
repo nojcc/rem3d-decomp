@@ -351,3 +351,67 @@ void uChain::vf20() {
     }
 }
 #endif
+
+// NON_MATCHING: the original has quatToMatrix in place in the three functions below, and armcc does not put a helper of
+// this size in place in a file that uses it three times. With it in place, the order of the products and the registers
+// still differ.
+#ifdef NON_MATCHING
+void uChain::FUN_0062b3b0() {
+    if (mForcedInvalid || !mpTargetModel || !(mpTargetModel->mModelStatus & 1)) {
+        return;
+    }
+    FUN_00239490();
+    FUN_00623dd8();
+    uJointAnimator::vf24();
+    unkE0 = DAT_008edab0;
+    quatToMatrix(mpTargetModel->mQuat, unkF0);
+    unk190 = -1;
+    unkD0 = MtVector3(mpTargetModel->unkB0.v[3].x, mpTargetModel->unkB0.v[3].y, mpTargetModel->unkB0.v[3].z);
+    if (mpColModel && (mpColModel->mModelStatus & 1)) {
+        FUN_006273b4();
+    }
+}
+
+void uChain::vf24() {
+    if (mForcedInvalid || !FUN_00621af8()) {
+        return;
+    }
+    uJointAnimator::vf24();
+    unkE0 = MtVector3(mpTargetModel->unkB0.v[3].x, mpTargetModel->unkB0.v[3].y, mpTargetModel->unkB0.v[3].z);
+    unkE0 -= unkD0;
+    quatToMatrix(mpTargetModel->mQuat, unkF0);
+    unk190 = -1;
+    if (unkC8) {
+        FUN_0062bf14(unkC8);
+        unkC8 = 0;
+    }
+    f32 delta = getDeltaTime() > 2.0f ? 2.0f : getDeltaTime();
+    mCP.unk08 = mCP.mTimeScale * delta;
+    mCP.unk0C = mCP.unk08 / mCP.mSolve;
+    FUN_00624fb0();
+    vf50();
+    vf4C();
+    FUN_0062a210();
+    unkD0 = MtVector3(mpTargetModel->unkB0.v[3].x, mpTargetModel->unkB0.v[3].y, mpTargetModel->unkB0.v[3].z);
+}
+
+void uChain::FUN_0062bf14(u32 num) {
+    if (mForcedInvalid || !FUN_00621af8()) {
+        return;
+    }
+    uJointAnimator::vf24();
+    unkE0 = MtVector3(mpTargetModel->unkB0.v[3].x, mpTargetModel->unkB0.v[3].y, mpTargetModel->unkB0.v[3].z);
+    unkE0 -= unkD0;
+    quatToMatrix(mpTargetModel->mQuat, unkF0);
+    unk190 = -1;
+    for (u32 i = 0; i < num; i++) {
+        mCP.unk08 = 1.0f;
+        mCP.unk0C = 1.0f;
+        FUN_00624fb0();
+        vf50();
+        FUN_0062a210();
+    }
+    vf4C();
+    unkD0 = MtVector3(mpTargetModel->unkB0.v[3].x, mpTargetModel->unkB0.v[3].y, mpTargetModel->unkB0.v[3].z);
+}
+#endif
