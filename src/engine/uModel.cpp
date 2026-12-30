@@ -196,30 +196,34 @@ const rMotionList::Motion* uModel::FUN_0063ce68(u32 no) {
     return list->getMotion(no & 0xff);
 }
 
-// NON_MATCHING: the original calls FUN_0063febc, which is inlined here.
+// NON_MATCHING: the original tests for the last joint at the bottom of the inner loop as well as before it, where this
+// has one test at the top; 47 of 83 words off. With "joint->unk98_16 = 1" as the third part of a for loop the test
+// moves and 9 are left: two pairs of registers are exchanged, where the first loop writes unk98_16 and where the
+// second reads mpConstraint.
 #ifdef NON_MATCHING
 void uModel::FUN_0063d7a0() {
     Joint work;
     u32 num = unk258;
     for (u32 i = 0; i < num; i++) {
         u32 depth = 0;
-        for (Joint* joint = &unk25C[i]; joint->FUN_00719d9c() != 255; joint = &unk25C[joint->FUN_00719d9c()]) {
+        for (Joint* joint = &unk25C[i]; joint->FUN_00719d9c() != 255; joint = FUN_006428b8(joint->FUN_00719d9c())) {
             depth++;
         }
         unk25C[i].mDepth = depth;
         unk25C[i].unk98_16 = 0;
     }
     for (u32 i = 0; i < num; i++) {
-        if (unk25C[i].mpConstraint && unk25C[i].unk9C == this) {
+        if (unk25C[i].mpConstraint) {
             Joint* joint = &unk25C[i];
-            joint->unk98_16 = 1;
-            while (joint->FUN_00719d9c() != 255) {
-                joint = &unk25C[joint->FUN_00719d9c()];
+            if (joint->unk9C == this) {
                 joint->unk98_16 = 1;
+                while (joint->FUN_00719d9c() != 255) {
+                    joint = FUN_006428b8(joint->FUN_00719d9c());
+                    joint->unk98_16 = 1;
+                }
             }
         }
     }
-    unkEmpty();
     FUN_0063febc();
 }
 #endif
@@ -229,29 +233,6 @@ u32 uModel::FUN_0063f6cc() {
 }
 
 void uModel::FUN_0063f6d4(u32 num) {
-}
-
-void uModel::FUN_0063febc() {
-    u32 num = unk258;
-    if (num == 0) {
-        return;
-    }
-    for (u32 i = 0; i < num; i++) {
-        unk264[i] = i;
-    }
-    if (num >= 2) {
-        for (u32 i = 0; i < num - 1; i++) {
-            for (u32 j = i + 1; j < num; j++) {
-                const Joint& first = unk25C[unk264[i]];
-                const Joint& second = unk25C[unk264[j]];
-                if (first.mDepth > second.mDepth) {
-                    u8 index = unk264[j];
-                    unk264[j] = unk264[i];
-                    unk264[i] = index;
-                }
-            }
-        }
-    }
 }
 
 rMotionList* uModel::FUN_0063ff84(u32 bank) {

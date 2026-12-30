@@ -263,14 +263,13 @@ class uModel : public uBaseModel {
     bool mParentJoint;
     f32 mMorphWeight[4]; // derived classes' members start at 0xc9c
 
-    void FUN_0063b1fc(u32 num);              // sets mBlendNum
-    void FUN_0063b2f4(u32 num);              // does nothing: the joints' resize
-    void FUN_006447ac(Joint* joint, u32 no); // does nothing: the joints' setter
-    void FUN_0063d7a0();                     // works out the joints' depths and order
-    void unkEmpty();            // empty; out of line, so that calling it leaves the image's nop; the name is ours
-    void FUN_0063febc();        // sorts unk264 by the joints' depths
-    u32 FUN_0063f6cc();         // how many motion lists there are
-    void FUN_0063f6d4(u32 num); // does nothing: the motion lists' resize
+    void FUN_0063b1fc(u32 num);                      // sets mBlendNum
+    void FUN_0063b2f4(u32 num);                      // does nothing: the joints' resize
+    void FUN_006447ac(Joint* joint, u32 no);         // does nothing: the joints' setter
+    void FUN_0063d7a0();                             // works out the joints' depths and order
+    void FUN_0063febc();                             // sorts unk264 by the joints' depths
+    u32 FUN_0063f6cc();                              // how many motion lists there are
+    void FUN_0063f6d4(u32 num);                      // does nothing: the motion lists' resize
     rMotionList* FUN_0063ff84(u32 bank);             // the motion list of a bank
     u32 FUN_00640ea0(JointDAGNode* node);            // the node's depth, working out those below it
     void FUN_00640f40();                             // "Update Joint Dependency"

@@ -31,6 +31,26 @@ void uModel::Motion::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mBaseQuat", &mBaseQuat, MtProperty::ATTR_READ_ONLY));
 }
 
-// Here and not in uModel.cpp, where its callers are: there it would be inlined and leave no nop.
-void uModel::unkEmpty() {
+// Here and not in uModel.cpp, where its caller is: the original calls it, and there it would be inlined.
+void uModel::FUN_0063febc() {
+    u32 num = unk258;
+    if (num == 0) {
+        return;
+    }
+    for (u32 i = 0; i < num; i++) {
+        unk264[i] = i;
+    }
+    if (num >= 2) {
+        for (u32 i = 0; i < num - 1; i++) {
+            for (u32 j = i + 1; j < num; j++) {
+                const Joint& first = unk25C[unk264[i]];
+                const Joint& second = unk25C[unk264[j]];
+                if (first.mDepth > second.mDepth) {
+                    u8 index = unk264[j];
+                    unk264[j] = unk264[i];
+                    unk264[i] = index;
+                }
+            }
+        }
+    }
 }

@@ -3235,7 +3235,7 @@ address,name,unit
 0063d910,_ZN6uModel4vf10EP14MtPropertyList,src/engine/uModelProperty
 0063f6cc,_ZN6uModel12FUN_0063f6ccEv,src/engine/uModel
 0063f6d4,_ZN6uModel12FUN_0063f6d4Ej,src/engine/uModel
-0063febc,_ZN6uModel12FUN_0063febcEv,src/engine/uModel
+0063febc,_ZN6uModel12FUN_0063febcEv,src/engine/uModelMotion
 0063ff84,_ZN6uModel12FUN_0063ff84Ej,src/engine/uModel
 0063ff90,_ZN6uModel4vf44Ev,src/engine/uModel
 006401c0,_ZN6uModel4vf48Ev,src/engine/uModel
