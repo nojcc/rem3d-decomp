@@ -30,8 +30,58 @@ MT_NEW_INSTANCE(cAINavMultiPathTrace::MultiTracePoint)
 MT_NEW_INSTANCE(cAIFieldPathTrace::FieldTracePoint)
 #endif
 
+MtObject* cAIPathTrace::MyDTI::newInstance() const {
+    return 0;
+}
+
+MtObject* cAIPathTrace::vf24(u32 no) {
+    return 0;
+}
+
 void cAIPathTrace::vf30(u32 from, u32 to, u32 first, MtArray& curve) {
 }
+
+f32 cAIPathTrace::vf48(MtObject* from, MtObject* to) {
+    if (!from || !to) {
+        return 0.0f;
+    }
+    f32 distance = 0.0f;
+    if (from->getDTI()->mID == cAISvPathFinding::Node::DTI.mID ||
+        from->getDTI()->mpParent->mID == cAISvPathFinding::Node::DTI.mID) {
+        distance = (static_cast<cAISvPathFinding::Node*>(from)->unk10 - static_cast<cAISvPathFinding::Node*>(to)->unk10)
+                       .length() *
+                   0.01f;
+    }
+    return distance;
+}
+
+bool cAIPathTrace::vf4C(const MtObject* from, const MtObject* to, bool* foundFrom, bool* foundTo,
+                        const MtObject* range) {
+    return true;
+}
+
+void cAIPathTrace::vf50(u16* marks, const Unk0066ee18* items, u32 num) {
+}
+
+#ifdef NON_MATCHING
+// The original loads the two identifiers of the comparison into each other's registers.
+bool cAIPathTrace::vf54(MtObject* data, u32 no) {
+    if (unk179 && data->getDTI()->mID == cAISvPathFinding::Node::DTI.mID) {
+        cAISvPathFinding::Node* node = static_cast<cAISvPathFinding::Node*>(data);
+        f32 width = node->unk0C[no].unk14;
+        f32 height = node->unk0C[no].unk18;
+        if (width >= 0.001f && height >= 0.001f) {
+            width += 0.001f;
+            height += 0.001f;
+            if (unk17C < width && unk180 < height) {
+                return true;
+            }
+            return false;
+        }
+    }
+    return true;
+}
+#endif
 
 cAIPathTrace::cAIPathTrace() : unk108(false), unk198(false) {
     unkA0.mFunction = static_cast<f32 (MtObject::*)(MtObject*, MtObject*)>(&cAIPathTrace::vf48);

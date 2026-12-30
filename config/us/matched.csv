@@ -778,6 +778,10 @@ address,name,unit
 001df460,_ZN12MtGeomSphereD1Ev,src/engine/MtGeomSphere
 001e88ac,_ZN12cAIPathTrace10TracePointD0Ev,src/engine/cAIPathTrace
 001e92ec,_ZN12cAIPathTrace4vf30EjjjR7MtArray,src/engine/cAIPathTrace
+001e92f0,_ZN12cAIPathTrace4vf48EP8MtObjectS1_,src/engine/cAIPathTrace
+001e93b0,_ZN12cAIPathTrace4vf24Ej,src/engine/cAIPathTrace
+001e93b8,_ZN12cAIPathTrace4vf4CEPK8MtObjectS2_PbS3_S2_,src/engine/cAIPathTrace
+001e93c0,_ZN12cAIPathTrace4vf50EPtPK11Unk0066ee18j,src/engine/cAIPathTrace
 001e9f30,_ZN12cAIPathTraceC1Ev,src/engine/cAIPathTrace
 001ed274,_ZN12cGUIInstNull11setDrawPassEj,src/engine/cGUIInstance
 001ed28c,_ZN12cGUIInstNull12FUN_001ed28cERK9MtVector4,src/engine/cGUIInstance
@@ -5228,6 +5232,7 @@ address,name,unit
 006bf784,_ZNK12MtGeomSphere4vfB8ERK8MtSphereRK9MtVector3S5_P8MtRayHitS7_,src/engine/MtGeomSphere
 006bf7c0,_ZNK12MtGeomSphere4vfBCERK9MtCapsuleRK9MtVector3S5_P8MtRayHitS7_,src/engine/MtGeomSphere
 006bf950,_ZNK12cAIPathTrace10TracePoint6getDTIEv,src/engine/cAIPathTrace
+006bf95c,_ZNK12cAIPathTrace5MyDTI11newInstanceEv,src/engine/cAIPathTrace
 006bfa28,_ZNK12cGUIInstNull11getDrawPassEv,src/engine/cGUIInstance
 006bfa34,_ZNK12cGUIInstNull12getAlignmentEv,src/engine/cGUIInstance
 006bfa44,_ZNK12cGUIInstNull12FUN_006bfa44Ev,src/engine/cGUIInstance

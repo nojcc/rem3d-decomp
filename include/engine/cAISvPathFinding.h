@@ -19,7 +19,8 @@ class cAISvPathFinding : public cAIService {
             u32 unk08;
             u32* unk0C; // as many as unk10
             u32 unk10;
-            char unk14[8];
+            f32 unk14; // probably the widest that may take the link
+            f32 unk18; // probably the tallest
         };
 
         Node();

@@ -1054,6 +1054,9 @@ vaddr,name,mangled
 001e88d4,cAIPathTrace::FUN_001e88d4,_ZN12cAIPathTrace12FUN_001e88d4Ev
 001e92ec,cAIPathTrace::vf30,_ZN12cAIPathTrace4vf30EjjjR7MtArray
 001e92f0,cAIPathTrace::vf48,_ZN12cAIPathTrace4vf48EP8MtObjectS1_
+001e93b0,cAIPathTrace::vf24,_ZN12cAIPathTrace4vf24Ej
+001e93b8,cAIPathTrace::vf4C,_ZN12cAIPathTrace4vf4CEPK8MtObjectS2_PbS3_S2_
+001e93c0,cAIPathTrace::vf50,_ZN12cAIPathTrace4vf50EPtPK11Unk0066ee18j
 001e93c4,cAIPathTrace::vf10,_ZN12cAIPathTrace4vf10EP14MtPropertyList
 001e9ba8,cAIPathTrace::vf54,_ZN12cAIPathTrace4vf54EP8MtObjectj
 001e9c70,cAIPathTrace::vf2C,_ZN12cAIPathTrace4vf2CEv
@@ -6912,6 +6915,7 @@ vaddr,name,mangled
 006bf7c0,MtGeomSphere::vfBC,_ZNK12MtGeomSphere4vfBCERK9MtCapsuleRK9MtVector3S5_P8MtRayHitS7_
 006bf914,cAIPathTrace::TracePoint::MyDTI::newInstance,_ZNK12cAIPathTrace10TracePoint5MyDTI11newInstanceEv
 006bf950,cAIPathTrace::TracePoint::getDTI,_ZNK12cAIPathTrace10TracePoint6getDTIEv
+006bf95c,cAIPathTrace::MyDTI::newInstance,_ZNK12cAIPathTrace5MyDTI11newInstanceEv
 006bfa28,cGUIInstNull::getDrawPass,_ZNK12cGUIInstNull11getDrawPassEv
 006bfa34,cGUIInstNull::getAlignment,_ZNK12cGUIInstNull12getAlignmentEv
 006bfa44,cGUIInstNull::FUN_006bfa44,_ZNK12cGUIInstNull12FUN_006bfa44Ev
