@@ -13,6 +13,8 @@ class Unk001e6d3c {
     ~Unk001e6d3c();
 
     u32 FUN_001e6d3c(MtStream& stream, u32 version, MtObject* object, u32 flag); // not 0 on success
+    // The same from XML, for the object named name. Not 0 on success.
+    u32 FUN_001e685c(MtStream& stream, const char* name, MtObject* object, u32 unk1, u32 unk2);
 
     char unk00[0x100];
     u32 unk100;
