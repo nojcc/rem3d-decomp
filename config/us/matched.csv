@@ -3564,11 +3564,13 @@ address,name,unit
 00632814,_ZN6uCnsIK5MyDTID1Ev,src/engine/uCnsIK
 00634968,_ZN6uCnsIK4vf5CEv,src/engine/uCnsIK
 006349b4,_ZN6uCnsIK4vf50Ej,src/engine/uCnsIK
+006349fc,_ZN6uCnsIK4vf58Ev,src/engine/uCnsIK
 00634ac8,_ZN6uCnsIK7getNameEv,src/engine/uCnsIK
 00634ae4,_ZN6uCnsIK4vf6CEP6uModel,src/engine/uCnsIK
 00634b00,_ZN6uCnsIK9JointInfo4vf10EP14MtPropertyList,src/engine/uCnsIK
 00634da0,_ZN6uCnsIK9JointInfo5MyDTID1Ev,src/engine/uCnsIK
 00634da4,_ZN6uCnsIK12FUN_00634da4EPNS_9JointInfoEj,src/engine/uCnsIK
+00634dbc,_ZN6uCnsIK9JointInfo12FUN_00634dbcEi,src/engine/uCnsIK
 00635288,_ZN6uCnsIK9JointInfoD0Ev,src/engine/uCnsIK
 006352cc,_ZN6uCnsIK9JointInfoD1Ev,src/engine/uCnsIK
 006352f4,_ZN6uCnsIK12FUN_006352f4Ev,src/engine/uCnsIK

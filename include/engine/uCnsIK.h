@@ -124,12 +124,21 @@ class uCnsIK : public uConstraint {
     u32 count() const {
         u32 num = 0;
         for (u32 i = 0; i < 4; i++) {
-            if (mJointInfo[i].mJntNo == -1) {
+            if (mJointInfo[i].mJntNo != -1) {
+                num++;
+            } else {
                 break;
             }
-            num++;
         }
         return num;
+    }
+    // Counts them and takes the last for the effector. The name is ours.
+    void countJoints() {
+        u32 num = count();
+        mJointNum = num;
+        if (num) {
+            mEffNo = num - 1;
+        }
     }
 
     MtMatrix unk68; // the effector's rotation

@@ -105,8 +105,6 @@ void uCnsIK::JointInfo::vf10(MtPropertyList* list) {
     }
 }
 
-// The count of joints in use is compiled with conditional code instead of branches.
-#ifdef NON_MATCHING
 bool uCnsIK::JointInfo::FUN_00634dbc(s32 no) {
     if (no < 0) {
         no = -1;
@@ -120,15 +118,9 @@ bool uCnsIK::JointInfo::FUN_00634dbc(s32 no) {
             mCnsJoint.FUN_001d442c(model, no);
         }
     }
-    uCnsIK* owner = mpOwner;
-    u32 num = owner->count();
-    owner->mJointNum = num;
-    if (num) {
-        owner->mEffNo = num - 1;
-    }
+    mpOwner->countJoints();
     return true;
 }
-#endif
 
 // The image copies the matrices inline; here MtMatrix::operator= is called.
 #ifdef NON_MATCHING
@@ -242,15 +234,9 @@ void uCnsIK::vf50(u32 value) {
     }
 }
 
-// The count of joints in use is compiled with conditional code instead of branches.
-#ifdef NON_MATCHING
 void uCnsIK::vf58() {
     vf5C();
-    u32 num = count();
-    mJointNum = num;
-    if (num) {
-        mEffNo = num - 1;
-    }
+    countJoints();
     for (s32 i = 0; i < mJointNum; i++) {
         mJointInfo[i].FUN_00634dbc(mJointInfo[i].mJntNo);
     }
@@ -258,7 +244,6 @@ void uCnsIK::vf58() {
         mJointInfo[i].FUN_00634dbc(-1);
     }
 }
-#endif
 
 void uCnsIK::vf5C() {
     for (s32 i = 0; i < 4; i++) {
