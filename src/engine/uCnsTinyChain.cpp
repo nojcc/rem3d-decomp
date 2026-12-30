@@ -570,6 +570,26 @@ void uCnsTinyChain::vf7C() {
 void uCnsTinyChain::vf54(uModel::Joint* joint, uModel* model) {
 }
 
+// NON_MATCHING: the original loads the seven numbers of the shape before it stores any, and adds the terms of the
+// two transforms in other pairs (0x20d344).
+#ifdef NON_MATCHING
+MtCapsule uCnsTinyChain::FUN_0020d310(const Unk00623d0c::Info& info) {
+    uModel::Joint* joint = mpModelCol->getJoint(info.mJointNo);
+    uModel::Joint* other = mpModelCol->getJoint(info.unk06);
+    MtCapsule capsule;
+    capsule.p0 = info.unk10;
+    capsule.p1 = info.unk20;
+    capsule.r = info.unk2C;
+    if (joint) {
+        capsule.p0 = transform(joint->unk08, capsule.p0);
+    }
+    if (other) {
+        capsule.p1 = transform(other->unk08, capsule.p1);
+    }
+    return capsule;
+}
+#endif
+
 // NON_MATCHING: the original has the whole matrix product inline (0x216238); ours calls rowTimes.
 #ifdef NON_MATCHING
 MtOBB uCnsTinyChain::FUN_00216238(const Unk00623d0c::Info& info) {
