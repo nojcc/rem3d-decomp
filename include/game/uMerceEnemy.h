@@ -77,8 +77,16 @@ class uMerceEnemy : public uEnemyBase {
     }
     void FUN_004f8dec(); // probably makes every player forget it
     void FUN_004f8efc(); // probably lets go of the player it targets
-    void FUN_004f9dac();
+    bool FUN_004f9dac(); // whether it has nowhere to be added next
     void FUN_004f9dc0(u32 arg);
+    bool FUN_004f90c4(); // whether it has somewhere to be added next
+    bool FUN_004f9f94();
+    s8 FUN_004f9fc0();   // called through a table of members, as the one before
+    bool FUN_004faa10(); // probably whether it has arrived where it was to be added
+    void FUN_004fab6c();
+    void FUN_004fad00();
+    void FUN_004fad28();
+    bool FUN_004fadcc(const Unk00498bf0* hit); // false when a player's hit comes from far off
     void FUN_004fabac();
     void FUN_004faeac();
     void FUN_004fb004();
@@ -181,6 +189,7 @@ class uMerceEnemy : public uEnemyBase {
         MtVector3 unk00; // property 移動先 (destination)
         u8 unk10;        // property 状態 (state)
     };
+    AddPlacement* FUN_004f9da0(); // where it is to be added next
     // Counts of a row of attacks, probably. The names are ours.
     struct UnkRow {
         s32 unk00; // the next entry
@@ -209,10 +218,8 @@ class uMerceEnemy : public uEnemyBase {
     f32 unk1160; // probably a time
     f32 unk1164;
     f32 unk1168;
-    f32 unk116C;
-    f32 unk1170[2];
-    f32 unk1178[2];
-    f32 unk1180;
+    f32 unk116C[3]; // probably times left
+    f32 unk1178[3]; // probably the times to start them from
     u8 unk1184;
     u8 unk1185;
     bool unk1186;

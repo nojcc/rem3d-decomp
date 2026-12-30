@@ -1,6 +1,7 @@
 #include "game/uMerceEnemy.h"
 #include "game/Unk004e6120.h"
 #include "game/FrameTime.h"
+#include "game/getDistanceXZ.h"
 #include "engine/Unk0066de50.h"
 #include "engine/sUnit.h"
 #include "game/cCharaStateManager.h"
@@ -10,18 +11,110 @@
 
 namespace mercs {
 
+bool uMerceEnemy::FUN_004f90c4() {
+    return unk11A8.unk10 == 1;
+}
+
+uMerceEnemy::AddPlacement* uMerceEnemy::FUN_004f9da0() {
+    return &unk11A8;
+}
+
+bool uMerceEnemy::FUN_004f9dac() {
+    return !unk11A8.unk10;
+}
+
+bool uMerceEnemy::FUN_004f9f94() {
+    return unk12BC.unk05 == 2 || unk12BC.unk05 == 3 || (getMotion(0)->mSequence[0] & 0x100000);
+}
+
+#ifdef NON_MATCHING
+// The original makes a call here that the linker removed, probably to an empty function; it has no
+// address to name.
+s8 uMerceEnemy::FUN_004f9fc0() {
+    if (getMotion(0)->mSequence[0] & 0x100000) {
+        unk1363 = 1;
+    } else if (unk1363) {
+        unk136C.unk14 = false;
+        FUN_004faac8();
+    }
+    return unk1363;
+}
+#endif
+
+bool uMerceEnemy::FUN_004faa10() {
+    return getDistanceXZ(mPos, unk11A8.unk00) < 80.0f;
+}
+
+#ifdef NON_MATCHING
+// The original makes a call before the last one that the linker removed, probably to an empty function; it
+// has no address to name.
+void uMerceEnemy::FUN_004faac8() {
+    if (unk1362) {
+        cActionCommand& command = unk12BC;
+        unk1362 = 0;
+        if (command.unk05 == 0 || command.unk05 == 1) {
+            unk136C.unk14 = false;
+            command.unk08 |= 0x200;
+        }
+        command.FUN_0049bebc();
+    }
+}
+#endif
+
+void uMerceEnemy::FUN_004fab6c() {
+    for (u32 i = 0; i < 3; i++) {
+        if (unk1178[i] > 0.0f) {
+            unk116C[i] = unk1178[i];
+        }
+    }
+}
+
+void uMerceEnemy::FUN_004fad00() {
+    if (unkD34 & 0x400) {
+        cancelAddPosition();
+        FUN_004f20c8(0x400);
+    }
+}
+
+#ifdef NON_MATCHING
+// The original reads the pointer to sMain once; ours reads it again for each of the three times.
+void uMerceEnemy::FUN_004fad28() {
+    for (u32 i = 0; i < 3; i++) {
+        if ((unk116C[i] -= toSeconds(mDeltaTime)) <= 0.0f) {
+            unk116C[i] = 0.0f;
+        }
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+// The two z positions are loaded into each other's registers.
+bool uMerceEnemy::FUN_004fadcc(const Unk00498bf0* hit) {
+    if (!hit) {
+        return false;
+    }
+    if ((hit->unk58 & 2) && hit->unk3C && isPlayerId(hit->unk3C->FUN_006fc83c())) {
+        MtVector3 offset(getPosition(hit->unk3C) - getPosition(this));
+        if (offset.lengthSq() >= 360000.0f) {
+            return false;
+        }
+    }
+    return true;
+}
+#endif
+
 void uMerceEnemy::vf78() {
     uEnemyBase::vf78();
     unk1185 = 0;
     unk1186 = false;
     unk1187 = 0;
     unk118C = 1;
-    unk116C = 0.0f;
-    unk1170[0] = 0.0f;
-    unk1170[1] = 0.0f;
+    unk116C[0] = 0.0f;
+    unk116C[1] = 0.0f;
+    unk116C[2] = 0.0f;
     unk1178[0] = 0.0f;
     unk1178[1] = 0.0f;
-    unk1180 = 0.0f;
+    unk1178[2] = 0.0f;
     unk1188 = 0;
     unk1190 = 0.0f;
     unk115C = 0.0f;
@@ -30,9 +123,8 @@ void uMerceEnemy::vf78() {
 }
 
 void uMerceEnemy::vf7C() {
-    if (mFirstStateNo < 1 && (unkD34 & 0x400)) {
-        cancelAddPosition();
-        FUN_004f20c8(0x400);
+    if (mFirstStateNo < 1) {
+        FUN_004fad00();
     }
     vfC0(mFirstStateNo);
     if (!unk11A8.unk10) {
@@ -122,21 +214,16 @@ u32 uMerceEnemy::FUN_004f8518(u32 range) {
 }
 
 #ifdef NON_MATCHING
-// Differs from 0x4f9824 in a few words: the original reads unk1362 from the same base as unk1363 and clears
-// its register for the zeroes one instruction earlier.
+// As FUN_004faac8, which is inlined here, it lacks a call that the linker removed; and FUN_004fcd1c, which the
+// original calls, is inlined here.
 s8 uMerceEnemy::vf10C() {
     if (!FUN_004fcd1c(sNetworkManage::getInstance()->FUN_005e2e24())) {
         return 0;
     }
     if (getMotion(0)->mSequence[0] & 0x100000) {
         unk1363 = 1;
-    } else if (unk1363 && unk1362) {
-        unk1362 = 0;
-        if (unk12BC.unk05 == 0 || unk12BC.unk05 == 1) {
-            unk136C.unk14 = false;
-            unk12BC.unk08 |= 0x200;
-        }
-        unk12BC.FUN_0049bebc();
+    } else if (unk1363) {
+        FUN_004faac8();
     }
     return unk1363;
 }
@@ -195,10 +282,7 @@ bool uMerceEnemy::FUN_004fc3f4() {
 
 void uMerceEnemy::vfC0(s32 state) {
     if (!sNetworkManage::getInstance()->FUN_005e35cc()) {
-        if (unkD34 & 0x400) {
-            cancelAddPosition();
-            FUN_004f20c8(0x400);
-        }
+        FUN_004fad00();
         return;
     }
     u32 no;
@@ -234,10 +318,7 @@ void uMerceEnemy::vfC0(s32 state) {
             no = unk1210[1];
             break;
         default:
-            if (unkD34 & 0x400) {
-                cancelAddPosition();
-                FUN_004f20c8(0x400);
-            }
+            FUN_004fad00();
             return;
     }
     mStateManager->FUN_00518514(no, arg, 0);
@@ -311,7 +392,7 @@ void uMerceEnemy::vf8C() {
     unk1188 = 0;
     unk1178[0] = 0.0f;
     unk1178[1] = 0.0f;
-    unk1180 = 0.0f;
+    unk1178[2] = 0.0f;
     if ((unk1190 -= toSeconds(mDeltaTime)) <= 0.0f) {
         unk1190 = 0.0f;
     }
