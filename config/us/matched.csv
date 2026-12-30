@@ -2783,6 +2783,7 @@ address,name,unit
 005618bc,_ZN5mercs7uWeapon4vf2CEP5cDraw,src/game/uWeapon
 005618c0,_ZN5mercs5uItem4vf2CEP5cDraw,src/game/uItem
 005618c4,_ZN5mercs5uItem4vf3CEv,src/game/uItem
+005618c8,_ZN5mercs5uItem5MyDTID1Ev,src/game/uItem
 005620c4,_ZN5mercs5uItem12FUN_005620c4EPNS_10uCharaBaseE,src/game/uItem
 005621e4,_ZN5mercs5uItem12FUN_005621e4Ev,src/game/uItem
 00562458,_ZN5mercs5uItem12FUN_00562458Ev,src/game/uItem
@@ -2939,6 +2940,7 @@ address,name,unit
 0058ed20,_ZN5mercs7uWeapon12FUN_0058ed20Eji,src/game/uWeapon
 0058f15c,_ZN5mercs7uWeapon12FUN_0058f15cEPNS_10uCharaBaseEPS0_RK9MtVector3S6_RK8MtMatrix,src/game/uWeapon
 0058f434,_ZN5mercs7uWeapon12FUN_0058f434Ev,src/game/uWeapon
+00591704,_ZN5mercs7uWeapon5MyDTID1Ev,src/game/uWeapon
 00591e4c,_ZN5mercs7uWeapon4vfD8Ev,src/game/uWeapon
 0059379c,_ZN5mercs7uWeapon4vf90Ev,src/game/uWeapon
 00596e28,_ZN5mercs7uWeaponC1Ev,src/game/uWeapon
