@@ -3166,6 +3166,7 @@ address,name,unit
 00621964,_ZN6sSceneD1Ev,src/engine/sScene
 00621af8,_ZN6uChain12FUN_00621af8Ev,src/engine/uChain
 00621c14,_ZN6uChain4vf50Ev,src/engine/uChain
+00622e60,_ZN6uChain4vf10EP14MtPropertyList,src/engine/uChain
 00623d04,_ZN6uChain12FUN_00623d04Ev,src/engine/uChain
 00623d0c,_ZN6uChain12FUN_00623d0cEP9cResource,src/engine/uChain
 006248e4,_ZN6uChain12FUN_006248e4Ev,src/engine/uChain

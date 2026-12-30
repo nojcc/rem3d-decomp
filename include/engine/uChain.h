@@ -145,7 +145,7 @@ class uChain : public uJointAnimator {
     void FUN_00624a44(u32 num); // the event "StabilizeForDemo"
     void FUN_00624fb0();
     void FUN_006273b4();
-    void FUN_006281f8();
+    void updateBounds(); // the name is ours
     void FUN_0062a210();
     void FUN_0062b26c();        // makes mpColliderNode
     void FUN_0062b3b0();        // the event "Restart"

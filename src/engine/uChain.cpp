@@ -123,9 +123,36 @@ bool uChain::FUN_00621af8() {
     return true;
 }
 
-// NON_MATCHING: the same code, but the original's constant table starts with the null member pointer that
-// FUN_006281f8 passes, so each of its offsets into the table is 8 larger.
-#ifdef NON_MATCHING
+// 006281f8. Not matched: the original loads the coordinates of the two corners in another order and keeps them in
+// other registers. It is built all the same, and has no row: the file's table of constants starts with what it
+// reads. The name is ours.
+void uChain::updateBounds() {
+    if (!mScrCollision && !mColliderCollision) {
+        return;
+    }
+    MtVector3 max(-FLT_MAX, -FLT_MAX, -FLT_MAX);
+    MtVector3 min(FLT_MAX, FLT_MAX, FLT_MAX);
+    for (u32 i = 0; i < mCP.mChainInfoNum; i++) {
+        const Unk006248ec::Info& info = mpChain->mpChainInfo[i];
+        const Unk006248ec::Node* node = info.getNodes();
+        const Unk00613eac* state = mpNodes[i];
+        for (u32 j = 0; j < info.mNodeNum; j++) {
+            MtVector3 r(node[j].unk38, node[j].unk38, node[j].unk38);
+            MtVector3 hi = state[j].unk60 + r;
+            MtVector3 lo = state[j].unk60 - r;
+            max = MtVector3(MtMax(max.x, hi.x), MtMax(max.y, hi.y), MtMax(max.z, hi.z));
+            min = MtVector3(MtMin(min.x, lo.x), MtMin(min.y, lo.y), MtMin(min.z, lo.z));
+        }
+    }
+    unk198.unk10.min = min;
+    unk198.unk10.max = max;
+    if (mScrCollision) {
+        Unk0017b300 param(0x7fffffff, COLLISION_FILTER, 0, 0, 10, 0, 1, 1, 0, true);
+        param.FUN_0017b0a0(mSbcType, mSbcFilter, 1, 1);
+        sCollision::getInstance()->FUN_001537e0(&unk198, &unk164, param);
+    }
+}
+
 void uChain::vf10(MtPropertyList* list) {
     uJointAnimator::vf10(list);
     list->FUN_002234b8(MtProperty(this, "Chain(basic)", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
@@ -177,7 +204,6 @@ void uChain::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mChainJob", unk2F8));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }
-#endif
 
 cResource* uChain::FUN_00623d04() {
     return mpCollision;
@@ -253,37 +279,6 @@ void uChain::FUN_00624a44(u32 num) {
     unkC8 = num;
 }
 
-// NON_MATCHING: the same operations; the original loads the coordinates of the two corners in another order and
-// keeps them in other registers.
-#ifdef NON_MATCHING
-void uChain::FUN_006281f8() {
-    if (!mScrCollision && !mColliderCollision) {
-        return;
-    }
-    MtVector3 max(-FLT_MAX, -FLT_MAX, -FLT_MAX);
-    MtVector3 min(FLT_MAX, FLT_MAX, FLT_MAX);
-    for (u32 i = 0; i < mCP.mChainInfoNum; i++) {
-        const Unk006248ec::Info& info = mpChain->mpChainInfo[i];
-        const Unk006248ec::Node* node = info.getNodes();
-        const Unk00613eac* state = mpNodes[i];
-        for (u32 j = 0; j < info.mNodeNum; j++) {
-            MtVector3 r(node[j].unk38, node[j].unk38, node[j].unk38);
-            MtVector3 hi = state[j].unk60 + r;
-            MtVector3 lo = state[j].unk60 - r;
-            max = MtVector3(MtMax(max.x, hi.x), MtMax(max.y, hi.y), MtMax(max.z, hi.z));
-            min = MtVector3(MtMin(min.x, lo.x), MtMin(min.y, lo.y), MtMin(min.z, lo.z));
-        }
-    }
-    unk198.unk10.min = min;
-    unk198.unk10.max = max;
-    if (mScrCollision) {
-        Unk0017b300 param(0x7fffffff, COLLISION_FILTER, 0, 0, 10, 0, 1, 1, 0, true);
-        param.FUN_0017b0a0(mSbcType, mSbcFilter, 1, 1);
-        sCollision::getInstance()->FUN_001537e0(&unk198, &unk164, param);
-    }
-}
-#endif
-
 s8 uChain::FUN_0062a1b8() {
     return mColliderCollision;
 }
@@ -337,11 +332,11 @@ void uChain::FUN_0062b26c() {
     mColliderCollision = 1;
 }
 
-// NON_MATCHING: two loads of the first call to sCollision come in another order.
+// NON_MATCHING: two loads of the first call to sCollision come in another order, and updateBounds is not matched.
 #ifdef NON_MATCHING
 void uChain::vf20() {
     if (!mForcedInvalid) {
-        FUN_006281f8();
+        updateBounds();
         if (mColliderCollision) {
             unk2F0 = 0;
             sCollision::getInstance()->FUN_0017d70c(mpColliderNode, mColliderType);

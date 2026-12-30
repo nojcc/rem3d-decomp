@@ -188,6 +188,7 @@ vaddr,name,unit
 0083c5b4,.constdata,src/engine/sScene
 0083c844,.constdata,src/engine/sUnit
 0083c95c,.constdata,src/engine/uBaseModel
+0083cb54,.constdata,src/engine/uChain
 0083cd7c,.constdata,src/engine/uCnsJointOffset
 0083cdc4,.constdata,src/engine/uCnsMatrix
 0083cf74,.constdata,src/engine/uColorCorrectFilter
