@@ -3128,6 +3128,7 @@ vaddr,name,mangled
 004e6230,mercs::FUN_004e6230,_ZN5mercs12FUN_004e6230Ef
 004e6300,mercs::FUN_004e6300,_ZN5mercs12FUN_004e6300Eff
 004e6390,mercs::FUN_004e6390,_ZN5mercs12FUN_004e6390ERK9MtVector3S2_f
+004e6444,mercs::FUN_004e6444,_ZN5mercs12FUN_004e6444E9MtVector3RKS0_
 004e6bec,mercs::FUN_004e6bec,_ZN5mercs12FUN_004e6becERK9MtVector3S2_ff
 004e763c,mercs::Unk008d5888::FUN_004e763c,_ZN5mercs11Unk008d588812FUN_004e763cEjii
 004e8c60,mercs::uGameModel::vf74,_ZN5mercs10uGameModel4vf74EP9cResourcej
@@ -3294,7 +3295,7 @@ vaddr,name,mangled
 004fb004,mercs::uMerceEnemy::FUN_004fb004,_ZN5mercs11uMerceEnemy12FUN_004fb004Ev
 004fb04c,mercs::uCharaBase::FUN_004fb04c,_ZN5mercs10uCharaBase12FUN_004fb04cEjj
 004fb0e0,mercs::uMerceEnemy::FUN_004fb0e0,_ZN5mercs11uMerceEnemy12FUN_004fb0e0Ev
-004fb1a8,mercs::uMerceEnemy::FUN_004fb1a8,_ZN5mercs11uMerceEnemy12FUN_004fb1a8ERKNS_11Unk00498bf0ERNS_12cCharaEffect6HandleE
+004fb1a8,mercs::uMerceEnemy::FUN_004fb1a8,_ZN5mercs11uMerceEnemy12FUN_004fb1a8EPKNS_11Unk00498bf0EPNS_12cCharaEffect6HandleE
 004fb548,mercs::uCharaBase::FUN_004fb548,_ZN5mercs10uCharaBase12FUN_004fb548Ejj
 004fb608,mercs::uMerceEnemy::FUN_004fb608,_ZN5mercs11uMerceEnemy12FUN_004fb608EPKfj
 004fb674,mercs::uMerceEnemy::FUN_004fb674,_ZN5mercs11uMerceEnemy12FUN_004fb674Ev

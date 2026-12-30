@@ -34,9 +34,10 @@ struct Unk00498bf0 {
         return unk44 & 0xff;
     }
 
-    char unk00[0x18];
-    MtVector3 unk18; // probably the direction it comes in
-    char unk28[0x10];
+    char unk00[0x8];
+    MtVector3 unk08;   // probably where it struck
+    MtVector3 unk18;   // probably the direction it comes in
+    MtVector3 unk28;   // probably the normal there
     uCharaBase* unk38; // probably who it comes from
     uCharaBase* unk3C; // probably what struck
     u32 unk40;         // probably the number of the joint struck
@@ -207,6 +208,9 @@ class uCharaBase : public uGameModel {
 };
 
 f32 FUN_004e6230(f32 angle); // probably brings an angle into -pi to pi
+
+// Probably the matrix of something at pos that faces dir.
+MtMatrix FUN_004e6444(MtVector3 dir, const MtVector3& pos);
 
 // Probably the angle of dir as matrix sees it, of 0x1000 in a turn.
 u32 FUN_004e6728(const MtMatrix& matrix, const MtVector3& dir);

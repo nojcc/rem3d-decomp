@@ -303,6 +303,32 @@ void uMerceEnemy::FUN_004faeac() {
 void uMerceEnemy::FUN_004fb0e0() {
 }
 
+#ifdef NON_MATCHING
+// The original negates the normal in other registers and keeps the character mask and the effect in each other's.
+void uMerceEnemy::FUN_004fb1a8(const Unk00498bf0* hit, cCharaEffect::Handle* effect) {
+    if (!hit || !effect) {
+        return;
+    }
+    if (hit->unk38) {
+        MtMatrix matrix;
+        if ((hit->unk38->FUN_006fc83c() & ID_CHARACTER_MASK) == ID_PL_JILL) {
+            matrix = FUN_004e6444(-hit->unk28, hit->unk08);
+            mCharaEffect->FUN_005c643c(12, -1, effect);
+            effect->FUN_005c6694(matrix);
+        } else {
+            MtMatrix base = hit->unk38->getJoint(0)->unk08;
+            if ((hit->unk38->FUN_006fc83c() & ID_CHARACTER_MASK) == ID_PL_KRAUSER) {
+                matrix = FUN_004e6444(-MtVector3(base.v[2]), hit->unk08);
+            } else {
+                matrix = FUN_004e6444(MtVector3(base.v[2]), hit->unk08);
+            }
+            mCharaEffect->FUN_005c643c(11, -1, effect);
+            effect->FUN_005c6694(matrix);
+        }
+    }
+}
+#endif
+
 void uMerceEnemy::FUN_004fb608(const f32* chances, u32 num) {
     if (chances) {
         for (u32 i = 0; i < 5; i++) {

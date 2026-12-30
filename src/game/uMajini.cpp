@@ -1272,7 +1272,7 @@ void uMajini::vfB4(const Unk00498bf0& hit, cCharaEffect::Handle& effect) {
         if (!(hit.unk58 & 0x8000)) {
             cCharaEffect::Handle handle;
             if (hit.unk58 & 0x1000) {
-                FUN_004fb1a8(hit, handle);
+                FUN_004fb1a8(&hit, &handle);
             }
             if ((FUN_006fc83c() & ID_CHARACTER_MASK) == ID_MAJINI_ARMED) {
                 if (hit.unk58 & 0x1000) {
