@@ -2,6 +2,7 @@
 #include "engine/MtNew.h"
 #include "engine/MtPropertyList.h"
 #include "engine/Unk0017b300.h"
+#include "engine/sCollision.h"
 #include "engine/uModel.h"
 
 #include <float.h>
@@ -123,6 +124,71 @@ bool uChain::FUN_00621af8() {
     }
     return true;
 }
+
+// NON_MATCHING: every step is the original's, but the original keeps the number unk190 is set to in a register, where
+// this keeps the address of sCollision's instance, and it adds the push to one vector after another, where this mixes
+// the additions; the same length.
+#ifdef NON_MATCHING
+void uChain::FUN_00624a4c(u32 no) {
+    const Unk006248ec::Info& info = mpChain->mpChainInfo[no];
+    const Unk006248ec::Node* node = info.getNodes();
+    Unk00613eac* state = mpNodes[no];
+    for (u32 i = 0; i < info.mNodeNum; i++) {
+        if (node[i].unk00 & 1) {
+            continue;
+        }
+        if (node[i].unk35 == 2) {
+            for (u32 j = 0; j < node[i].unk06; j++) {
+                Unk00613eac& other = mpNodes[no][state[i].unk110[j]];
+                if (state[i].unk134 < other.unk134) {
+                    continue;
+                }
+                MtCapsule capsule(DAT_008edab0, other.unk60 - state[i].unk60, node[i].unk38);
+                MtVector3 pos = state[i].unk60;
+                MtVector3 prev = state[i].unk60 - state[i].unk50;
+                sCollision::TriangleInfo hit;
+                if (sCollision::mpInstance->FUN_00154d94(pos, prev, capsule, &unk164, &hit, DAT_0090f888)) {
+                    if (node[i].unk44 > 0.0f) {
+                        f32 into = MtDot(state[i].unk80, hit.unk80);
+                        if (into < 0.0f) {
+                            MtVector3 rub = (state[i].unk80 - hit.unk80 * into) * node[i].unk44;
+                            state[i].unk80 -= rub;
+                            other.unk80 -= rub;
+                        }
+                    }
+                    unk190 = 0xdeadbeef;
+                    MtVector3 moved = pos - state[i].unk60;
+                    MtVector3 push = hit.unk80 * MtDot(hit.unk80, moved);
+                    state[i].unk50 += push;
+                    state[i].unk60 += push;
+                    other.unk50 += push;
+                    other.unk60 += push;
+                }
+            }
+        } else {
+            MtSphere sphere;
+            sphere.set(DAT_008edab0, node[i].unk38);
+            MtVector3 pos = state[i].unk60;
+            MtVector3 prev = state[i].unk60 - state[i].unk50;
+            sCollision::TriangleInfo hit;
+            if (sCollision::mpInstance->FUN_00154c18(pos, prev, sphere, &unk164, &hit, DAT_0090f888)) {
+                if (node[i].unk44 > 0.0f) {
+                    f32 into = MtDot(state[i].unk80, hit.unk80);
+                    if (into < 0.0f) {
+                        MtVector3 rub = (state[i].unk80 - hit.unk80 * into) * node[i].unk44;
+                        state[i].unk80 -= rub;
+                    }
+                }
+                unk190 = 0xdeadbeef;
+                MtVector3 moved = pos - state[i].unk60;
+                MtVector3 push = hit.unk80 * MtDot(hit.unk80, moved);
+                state[i].unk50 += push;
+                state[i].unk60 += push;
+            }
+        }
+    }
+}
+#endif
 
 // NON_MATCHING: all the steps are the original's, but the original has the four rows of the product of the two matrices
 // in place, where this calls rowTimes, and it orders the loads of the rigid inverse otherwise and keeps more on the

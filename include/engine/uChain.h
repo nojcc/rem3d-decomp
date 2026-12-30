@@ -26,9 +26,12 @@ class Unk006248ec : public cResource {
         char unk20[0xC];
         f32 unk2C; // probably how much the joint's links slow it
         f32 unk30; // probably the joint's weight
-        char unk34[0x4];
+        char unk34[0x1];
+        u8 unk35; // 2: probably the links collide too, not only the joint
+        char unk36[0x2];
         f32 unk38; // probably how thick the joint is
-        char unk3C[0xC];
+        char unk3C[0x8];
+        f32 unk44; // probably the joint's friction
         f32 unk48; // probably how much of its speed the joint loses
         f32 unk4C; // probably how hard the joint resists bending
         char unk50[0xC];
@@ -127,7 +130,9 @@ class uChain : public uJointAnimator {
         f32 unk100[4];      // probably the same, for bending
         u32 unk110[4];      // the other joint of the chain
         u32 unk120[4];      // the kind of link
-        char unk130[0x10];
+        u32 unk130;
+        u32 unk134; // probably the joint's depth in the chain: a link is tested from the deeper end
+        char unk138[0x8];
     };
 
     // Probably a shape of mpCollision at work. Named after its constructor.
@@ -184,6 +189,7 @@ class uChain : public uJointAnimator {
     bool FUN_00621af8(); // whether the chains can be worked out, after taking up what changed
     void FUN_00623dd8();
     void FUN_00624620();
+    void FUN_00624a4c(u32 no);  // keeps a chain out of the sbcs
     void FUN_00624a44(u32 num); // the event "StabilizeForDemo"
     void FUN_00624fb0();
     void FUN_006273b4();

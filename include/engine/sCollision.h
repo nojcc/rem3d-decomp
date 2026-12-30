@@ -691,6 +691,12 @@ class sCollision : public cSystem {
     void FUN_001523e8(u32 index, u32 parts, bool value);
     void FUN_0015242c();
     void FUN_00152430(f32 angle); // sets the slope angle
+    // Probably moves a sphere or a capsule from prev to pos against the sbcs; hit says what was met and pos where
+    // it ends.
+    bool FUN_00154c18(MtVector3& pos, const MtVector3& prev, const MtSphere& sphere, Unk00152a88* filter,
+                      TriangleInfo* hit, const Unk0017b300& param);
+    bool FUN_00154d94(MtVector3& pos, const MtVector3& prev, const MtCapsule& capsule, Unk00152a88* filter,
+                      TriangleInfo* hit, const Unk0017b300& param);
     void FUN_001540c0();
     f32 FUN_00156104(); // the ceiling angle
     void FUN_00156634();
