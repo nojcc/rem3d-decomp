@@ -1788,6 +1788,12 @@ vaddr,name,mangled
 00258634,cAISvPathFinding::Node::FUN_00258634,_ZN16cAISvPathFinding4Node12FUN_00258634Ev
 00258718,cAISvPathFinding::Node::Node,_ZN16cAISvPathFinding4NodeC1Ev
 002587e4,cAISvPathFinding::Node::~Node,_ZN16cAISvPathFinding4NodeD1Ev
+002595c0,cAISvPathManager::ServiceInfo::vf18,_ZN16cAISvPathManager11ServiceInfo4vf18EPKNS_7RecordsERjPjPfS5_
+00259638,cAISvPathManager::ServiceInfo::~ServiceInfo,_ZN16cAISvPathManager11ServiceInfoD0Ev
+00259680,cAISvPathManager::ServiceInfo::~ServiceInfo,_ZN16cAISvPathManager11ServiceInfoD1Ev
+0025ac80,cAISvPathManager::PartsInfo::PartsInfo,_ZN16cAISvPathManager9PartsInfoC1Ev
+0025ad10,cAISvPathManager::PartsInfo::~PartsInfo,_ZN16cAISvPathManager9PartsInfoD0Ev
+0025ad3c,cAISvPathManager::PartsInfo::~PartsInfo,_ZN16cAISvPathManager9PartsInfoD1Ev
 0025b9e4,cAIWayGraphTrace::FUN_0025b9e4,_ZN16cAIWayGraphTrace12FUN_0025b9e4Ev
 0025c024,cAIWayGraphTrace::vf18,_ZN16cAIWayGraphTrace4vf18EP18cAITaskJobPrimList
 0025c2cc,cAIWayGraphTrace::FUN_0025c2cc,_ZN16cAIWayGraphTrace12FUN_0025c2ccEv

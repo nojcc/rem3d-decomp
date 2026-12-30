@@ -8,7 +8,6 @@ rGrass2Setting::MyDTI rGrass2Setting::DTI("rGrass2Setting", dtiOf<cResource>(), 
 MT_NEW_INSTANCE(rGrass2)
 MT_NEW_INSTANCE(rGrass2Setting)
 
-extern const MtAABB DAT_00916628;
 extern const MtVector4 DAT_008e5208;
 
 void rGrass2Setting::vf10(MtPropertyList* list) {
