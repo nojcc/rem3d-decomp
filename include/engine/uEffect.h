@@ -229,8 +229,8 @@ class uEffect : public uBaseEffect {
     u32 unk204_4 : 12;
     u32 unk204_16 : 16;
     s32 mDrawDepthBias;
-    u16 unk20C;
-    u16 unk20E;
+    u32 unk20C : 16;
+    u32 unk20E : 16; // probably the count of the numbers its particles draw
 };
 
 #endif

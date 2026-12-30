@@ -100,7 +100,7 @@ class rEffectList : public cResource {
         f32 unk1C; // probably what the speed of the size is multiplied by in every step
         MtRange unk20;
         MtRange unk28; // probably the size
-        char unk30[8];
+        MtRange unk30; // probably what the size changes by in every step
         u32 unk38_0 : 16;
         u32 unk38_16 : 16; // where the keys of the size are
         u32 unk3C_0 : 16;
