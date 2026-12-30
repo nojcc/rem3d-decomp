@@ -3488,6 +3488,7 @@ vaddr,name,mangled
 0058a380,mercs::uPlayer::vfC0,_ZN5mercs7uPlayer4vfC0Ev
 0058a388,mercs::uPlayer::vf8C,_ZN5mercs7uPlayer4vf8CEv
 0058a950,mercs::uPlayer::FUN_0058a950,_ZN5mercs7uPlayer12FUN_0058a950Eb
+0058aa54,mercs::uPlayer::vf24,_ZN5mercs7uPlayer4vf24Ev
 0058b810,mercs::uWeapon::FUN_0058b810,_ZN5mercs7uWeapon12FUN_0058b810Ev
 0058b8b8,mercs::uWeapon::FUN_0058b8b8,_ZN5mercs7uWeapon12FUN_0058b8b8Ej
 0058ba38,mercs::uWeapon::vfC8,_ZN5mercs7uWeapon4vfC8Ev
@@ -3926,6 +3927,7 @@ vaddr,name,mangled
 005e4a78,mercs::cPosInterpolate::~cPosInterpolate,_ZN5mercs15cPosInterpolateD1Ev
 005e5334,mercs::Unk005e535c::FUN_005e5334,_ZN5mercs11Unk005e535c12FUN_005e5334Ev
 005e535c,mercs::Unk005e535c::Unk005e535c,_ZN5mercs11Unk005e535cC1Ev
+005e5688,mercs::Unk005ed758::FUN_005e5688,_ZN5mercs11Unk005ed75812FUN_005e5688Ei
 005e6e2c,mercs::cStageAdjust::FUN_005e6e2c,_ZN5mercs12cStageAdjust12FUN_005e6e2cEv
 005e6eb8,mercs::cStageAdjust::FUN_005e6eb8,_ZN5mercs12cStageAdjust12FUN_005e6eb8EP9MtVector3
 005e7a00,mercs::cStageAdjust::FUN_005e7a00,_ZN5mercs12cStageAdjust12FUN_005e7a00Ej

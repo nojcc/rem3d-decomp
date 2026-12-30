@@ -13,6 +13,7 @@
 #include "game/sGameCamera.h"
 #include "game/sGameEffect.h"
 #include "game/sNetworkManage.h"
+#include "game/uBioSoundMotionSe.h"
 #include "game/uCameraManage.h"
 #include "game/uCnsWaistControl.h"
 #include "game/uItem.h"
@@ -457,6 +458,21 @@ void uPlayer::vf8C() {
     mUpperStateManager.FUN_005181e8();
 }
 
+// The original loads unk2D8 of a part as a signed byte, through an index register; here it is loaded unsigned.
+void uPlayer::vf24() {
+    uCharaBase::vf24();
+    if (mAttackCollision->unk18) {
+        u32 num = mAttackCollision->unk10;
+        for (u32 i = 0; i < num; i++) {
+            Unk005ed758* part = mAttackCollision->FUN_005ed758(i);
+            if (part && part->unk2D8 && part->unkEA && part->FUN_005e5688(0) && part->unk331 && part->unk30C >= 0) {
+                mMotionSe->FUN_005ac85c(part->unk30C, getPos());
+            }
+        }
+    }
+    unkD49 = mActiveStatus;
+}
+
 // The original forms the address of mUpperStateManager before it moves the number into r1.
 void uPlayer::vfAC(u32 no) {
     uCharaBase::vfAC(no);
@@ -615,16 +631,9 @@ bool uPlayer::FUN_00589400() {
     return result;
 }
 
-// The original limits the angle through references to three values on the stack, as an inline function for that
-// would; this is written without one.
+// The original also stores the limited angle back to the stack slot of the sum.
 void uPlayer::FUN_0058446c(f32 angle) {
-    f32 pitch = mWaistRotate.x + angle;
-    if (pitch < -1.2217306f) {
-        pitch = -1.2217306f;
-    } else if (pitch > 1.0471977f) {
-        pitch = 1.0471977f;
-    }
-    mWaistRotate.x = pitch;
+    mWaistRotate.x = MtClamp(mWaistRotate.x + angle, -1.2217306f, 1.0471977f);
     uCameraManage* camera = FUN_005861c4();
     if (camera) {
         camera->mCameraPitch = mWaistRotate.x - (camera->isFlag(8) ? camera->mSlopePitch : camera->mSlopePitchBak);

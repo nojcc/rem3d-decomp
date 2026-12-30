@@ -9,22 +9,29 @@ namespace mercs {
 class rCollisionAdjust;
 class uCharaBase;
 
+struct Unk005e5688; // what only the part knows
+
 // One of what a cFightCollision holds; its class is unknown.
 struct Unk005ed758 {
     void FUN_005e5a20(const rAttackParam::AttackParam* attack);
+    Unk005e5688* FUN_005e5688(s32 no); // probably the no-th of 16 that it holds
 
     char unk00[0xe9];
     u8 unkE9;
     u8 unkEA;
     char unkEB[0x1];
     uCharaBase* unkEC;
-    char unkF0[0x1ec];
+    char unkF0[0x1e8];
+    s8 unk2D8;
+    char unk2D9[3];
     f32 unk2DC; // probably the attack's power
     char unk2E0[0xc];
     u32 unk2EC; // flags
     char unk2F0[0x10];
     f32 unk300;
-    char unk304[0x2d];
+    char unk304[8];
+    s32 unk30C; // probably a sound to play, none when negative
+    char unk310[0x21];
     u8 unk331;
 };
 
