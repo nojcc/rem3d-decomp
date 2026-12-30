@@ -31,7 +31,8 @@ bool uMerceChainSawThink::FUN_0051e208() {
     uCharaBase* target = static_cast<uCharaBase*>(FUN_004fca88(unk68->mpTarget));
     if (target && unk48 >= 0.5f) {
         MtVector3 pos = getPosition(target);
-        if (fabsf(pos.y - unk68->mPos.y) <= 150.0f && !isPlayerBeyond(target->unkCBC, 150.0f) && FUN_0051ef3c(2)) {
+        if (fabsf(pos.y - unk68->mPos.y) <= 150.0f && !isPlayerBeyond(target->getSerialID(), 150.0f) &&
+            FUN_0051ef3c(2)) {
             return true;
         }
     }

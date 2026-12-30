@@ -104,7 +104,7 @@ bool uMercePunisherThink::FUN_00522acc() {
         case 9:
             if (unk68->getMotion(0)->mSequence[0] & 0x80000000) {
                 uCharaBase* target = static_cast<uCharaBase*>(unk68->mpTarget);
-                if (target && FUN_004fd278(target->unkCBC) <= 200.0f * 200.0f &&
+                if (target && FUN_004fd278(target->getSerialID()) <= 200.0f * 200.0f &&
                     static_cast<uPlayer*>(target)->mActiveStatus != 2 && static_cast<s32>(unk68->unk1224) >= 4 &&
                     !FUN_00524648() && FUN_00524d84(16)) {
                     return false;
@@ -195,7 +195,7 @@ static inline bool isBlocked(MtVector3& from, MtVector3& to, f32 height) {
 
 void uMercePunisherThink::FUN_00523b48() {
     u32 no;
-    const MtObject* none = 0;
+    const MtObject* none = nullptr;
     switch (unk40) {
         case 0:
             no = 0;
@@ -286,7 +286,7 @@ bool uMercePunisherThink::FUN_00523fc0() {
     if (FUN_00522eac()) {
         return false;
     }
-    if (FUN_004fd278(target->unkCBC) < 200.0f * 200.0f &&
+    if (FUN_004fd278(target->getSerialID()) < 200.0f * 200.0f &&
         unk68->FUN_004fc714(unk68->mPos, target->mPos, unk68->getAngle().y) == 0) {
         return false;
     }
@@ -302,7 +302,7 @@ bool uMercePunisherThink::FUN_00524118() {
         return false;
     }
     uCharaBase* target = static_cast<uCharaBase*>(unk68->mpTarget);
-    if (target && FUN_004fd278(target->unkCBC) < 200.0f * 200.0f) {
+    if (target && FUN_004fd278(target->getSerialID()) < 200.0f * 200.0f) {
         if (unk68->FUN_004fc714(unk68->mPos, target->mPos, unk68->getAngle().y) == 0) {
             vf4C(0, 0, nullptr);
             return false;
@@ -523,7 +523,7 @@ void uMercePunisherThink::vf60() {
     switch (unk6C) {
         case 29:
             if (unk68->unk1194 & 0x800000) {
-                const MtObject* none = 0;
+                const MtObject* none = nullptr;
                 if (unk68->getMotion(0)->mSequence[0] & 0x800000) {
                     unk68->mDamageCollision->FUN_005ed648();
                     if (unk68->FUN_006fcb84()) {
