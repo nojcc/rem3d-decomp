@@ -45,6 +45,7 @@ class cParticleManager : public MtObject {
     void setJoint(uEffect::Unk1F4* joint) { // the name is ours
         unk14 = joint;
     }
+    u32 FUN_0025d744();                      // probably what becomes of it when its effect ends
     u32 FUN_006c9750() const;                // probably the bytes of an animation's state
     bool FUN_006c9868(cDraw* context) const; // probably whether it is left out of a drawing
 

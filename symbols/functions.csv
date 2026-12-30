@@ -1353,6 +1353,7 @@ vaddr,name,mangled
 0025d0f8,cParticleManager::vf3C,_ZN16cParticleManager4vf3CEv
 0025d194,cParticleManager::vf18,_ZN16cParticleManager4vf18EP7uEffectjj
 0025d218,cParticleManager::vf1C,_ZN16cParticleManager4vf1CEPh
+0025d744,cParticleManager::FUN_0025d744,_ZN16cParticleManager12FUN_0025d744Ev
 0025e010,cParticleManager::MyDTI::~MyDTI,_ZN16cParticleManager5MyDTID1Ev
 0025e014,cParticleNode::vf30,_ZN13cParticleNode4vf30Ev
 0025e018,cParticleManager::vf30,_ZN16cParticleManager4vf30Ev

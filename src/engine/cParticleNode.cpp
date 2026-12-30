@@ -95,6 +95,31 @@ bool cParticleNode::vf3C() {
     return true;
 }
 
+void cParticleNode::vf40() {
+    unk1FC = mpEffect->getParticleScale() * unk1F8;
+    unk1A8 = unk14->unk00;
+    if (!unk14->unk10C_20) {
+        unk1FC = unk14->getUnkFC() * unk1FC;
+        const MtVector3 scale = unk14->unkE0;
+        unk1A8.v[0] *= scale.x;
+        unk1A8.v[1] *= scale.y;
+        unk1A8.v[2] *= scale.z;
+    }
+    switch (FUN_0025d744()) {
+        case 2:
+            vf2C(1);
+            break;
+        case 3:
+            vf2C(1);
+            unk40_24 = 7;
+            unk1F0_16 = 0;
+            break;
+    }
+    if (unk0C & 0x10000) {
+        unk0C &= ~0x10000;
+    }
+}
+
 void cParticleNode::vf4C() {
     vf40();
 }

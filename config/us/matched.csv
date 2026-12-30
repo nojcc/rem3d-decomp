@@ -799,6 +799,7 @@ address,name,unit
 002057b8,_ZN13cParticleNode4vf3CEv,src/engine/cParticleNode
 002057c0,_ZN13cParticleNode4vf4CEv,src/engine/cParticleNode
 00205a64,_ZN13cParticleNode4vf18EP7uEffectjj,src/engine/cParticleNode
+00205b78,_ZN13cParticleNode4vf40Ev,src/engine/cParticleNode
 00208654,_ZN13cParticleNode4vf54EP5cDrawiPv,src/engine/cParticleNode
 00208aac,_ZN13cParticleNode5MyDTID1Ev,src/engine/cParticleNode
 00208ab0,_ZN13cParticleNode4vf2CEj,src/engine/cParticleNode

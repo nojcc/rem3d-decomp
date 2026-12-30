@@ -41,7 +41,7 @@ class cParticleNode : public cParticleManager {
     }
 
     MtMatrix unkA8[4];
-    char unk1A8[0x40];
+    MtMatrix unk1A8; // probably its joint's matrix, scaled
     u32 unk1E8;
     u32 unk1EC;
     u32 unk1F0_0 : 16; // probably how many points the trail has
