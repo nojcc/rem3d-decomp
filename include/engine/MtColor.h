@@ -24,10 +24,6 @@ struct MtColor {
     }
     MtColor(const MtColor& other) : rgba(other.rgba) {
     }
-    MtColor& operator=(const MtColor& other) {
-        rgba = other.rgba;
-        return *this;
-    }
 };
 
 extern const MtColor DAT_008b6490; // probably white
