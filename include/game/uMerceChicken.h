@@ -8,6 +8,8 @@ namespace mercs {
 class uMerceChicken : public uMerceEnemy {
     MT_CLASS(uMerceChicken)
 
+    virtual f32 vfD8(const Unk00498bf0& hit, f32 value);
+
     void FUN_0050524c();            // probably moves it along the ground
     void FUN_00505410(bool flying); // the name of the argument is a guess
     void FUN_0050582c(f32 speed);   // probably moves it forward

@@ -19,7 +19,9 @@ class cActionCommand : public MtObject {
         unk0C = value;
     }
 
-    char unk04[4];
+    u8 unk04;
+    u8 unk05;
+    char unk06[2];
     u32 unk08; // flags
     u16 unk0C;
     char unk0E[6];

@@ -1,6 +1,9 @@
 #ifndef GAME_U_MERCE_ENEMY_H
 #define GAME_U_MERCE_ENEMY_H
 
+#include "engine/cScopedResource.h"
+#include "engine/rCameraList.h"
+#include "game/cActionCommand.h"
 #include "game/classId.h"
 #include "game/getPosition.h"
 #include "game/uEnemyBase.h"
@@ -41,20 +44,20 @@ class uMerceEnemy : public uEnemyBase {
     virtual bool vfD0(const Unk00498bf0& hit);           // probably takes a hit
     virtual void vfD4(const Unk00498bf0& hit);           // probably counts the hit's damage
     virtual f32 vfD8(const Unk00498bf0& hit, f32 value); // probably changes the damage
-    virtual void vfDC(u32 arg, u32 arg2);
-    virtual void vfE0();
+    virtual void vfDC(u32 state, u32 arg1);              // enters the state of a number
+    virtual bool vfE0();
     virtual void vfE4();
     virtual void vfE8();
     virtual void vfEC();
     virtual void vfF0();
-    virtual void vfF4();
+    virtual bool vfF4();
     virtual void vfF8();
-    virtual void vfFC();
+    virtual void vfFC(u32 no, u32 attr);
     virtual void vf100();
     virtual void vf104();
     virtual void vf108();
-    virtual void vf10C();
-    virtual void vf110();
+    virtual s8 vf10C();
+    virtual bool vf110();
 
     // These set the motion of a layer, unless the last argument is set and it already plays.
     void FUN_004f7d8c(u32 layer, u16 no, u32 attr, f32 interp, f32 frame, f32 speed, u32 keep);
@@ -69,6 +72,7 @@ class uMerceEnemy : public uEnemyBase {
         }
         return player;
     }
+    void FUN_004f8dec(); // probably makes every player forget it
     void FUN_004f8efc(); // probably lets go of the player it targets
     void FUN_004f9dac();
     void FUN_004f9dc0(u32 arg);
@@ -151,55 +155,96 @@ class uMerceEnemy : public uEnemyBase {
     void FUN_004fcc18(u32 arg, const MtVector3& pos, f32 value1, f32 value2);
     bool FUN_004fc3f4();
 
-    char unk1110[0x14];
-    f32 unk1124;
-    MtVector3 unk1128;
-    u8 unk1138; // probably the kind of damage
-    char unk1139[0x17];
+    // Where the enemy is to be placed in addition, probably. The names are ours.
+    struct AddPlacement {
+        AddPlacement() : unk10(0) {
+        }
+        MtVector3 unk00; // property 移動先 (destination)
+        u8 unk10;        // property 状態 (state)
+    };
+    // Counts of a row of attacks, probably. The names are ours.
+    struct UnkRow {
+        s32 unk00; // the next entry
+        s32 unk04; // entries below it go with 16, the others with 24
+        s32 unk08;
+        u32* unk0C; // the entries
+        u32 unk10;
+        bool unk14;
+    };
+
+    f32 unk1110;
+    f32 unk1114;
+    f32 unk1118;
+    u32 unk111C;
+    u8 unk1120;
+    u8 unk1121;
+    f32 unk1124;       // property 方向 (direction)
+    MtVector3 unk1128; // property 座標 (position)
+    u8 unk1138;        // probably the kind of damage
+    u8 unk1139;
+    MtVector3 unk1140;
     u8 unk1150;
-    char unk1151[3];
     u32 unk1154; // probably the kind of action
-    char unk1158[4];
+    u32 unk1158;
     f32 unk115C; // probably the damage counted so far
     f32 unk1160; // probably a time
-    char unk1164[0x20];
+    f32 unk1164;
+    f32 unk1168;
+    f32 unk116C;
+    f32 unk1170[2];
+    f32 unk1178[2];
+    f32 unk1180;
     u8 unk1184;
     u8 unk1185;
     bool unk1186;
     u8 unk1187;
     u32 unk1188; // probably flags of the last damage
-    char unk118C[8];
+    u8 unk118C;
+    f32 unk1190;
     u32 unk1194;
     u32 unk1198;  // the value unk1194 had before
     u32* unk119C; // probably the parts of its motions
     u32 unk11A0;  // how many there are
-    char unk11A4[0x7c];
+    AddPlacement unk11A8;
+    f32 unk11C0;
+    f32 unk11C4;
+    f32 unk11C8;
+    f32 unk11CC;
+    u32 unk11D0[16];
+    u32 unk1210[4];
     uMerceThink* unk1220; // what thinks for it
-    u32 unk1224;          // probably a level
-    char unk1228[0x1c];
-    f32 unk1244;
-    f32 unk1248;
-    char unk124C[0x14];
+    u32 unk1224;          // property 敵ランク (enemy rank); probably a level
+    f32 unk1228[5];       // property 攻撃確率 (chance to attack)
+    u32 unk123C;
+    f32 unk1240; // property 攻撃力倍率 (scale of its attack power)
+    f32 unk1244; // property 移動速度倍率 (scale of its speed)
+    f32 unk1248; // property 基本移動速度倍率 (scale of its base speed)
+    f32 unk124C; // property 旋回角度 (angle it turns by)
+    u32 unk1250;
+    cUnit* unk1254;
+    u32 unk1258;
+    u32 unk125C;
     MtVector3 unk1260;
-    char unk1270[4];
-    u32 unk1274;
+    u8 unk1270;
+    u8 unk1271;
+    u8 unk1272;
+    s32 unk1274;
     cCharaEffect::Handle unk1278;
-    char unk1280[0x1c];
-    u32 unk129C;
-    MtVector3 unk12A0;
-    f32 unk12B0;
-    f32 unk12B4;
-    f32 unk12B8;
-    char unk12BC[5];
-    u8 unk12C1;
-    char unk12C2[0xaa];
-    s32 unk136C;
-    char unk1370[4];
-    s32 unk1374;
-    char unk1378[4];
-    u32 unk137C;
-    bool unk1380;
-    char unk1381[3];
+    cScopedResource<rCameraList> mCameraList[3];
+    u32 unk1298;       // how many of mCameraList there are
+    u32 unk129C;       // property 回避球のボーン (bone of the sphere it evades with)
+    MtVector3 unk12A0; // property 回避球のオフセット (its offset)
+    f32 unk12B0;       // property 回避球の半径 (its radius)
+    f32 unk12B4;       // property 回避間隔 (time between evasions)
+    f32 unk12B8;       // property 回避タイマー (time left of it)
+    cActionCommand unk12BC;
+    u8 unk1360;
+    u8 unk1361;
+    u8 unk1362;
+    s8 unk1363;
+    u32 unk1364;
+    u8 unk1368;
+    UnkRow unk136C;
     // The members end here, at 0x1384: the first member of a derived class fills the padding up to sizeof.
 };
 

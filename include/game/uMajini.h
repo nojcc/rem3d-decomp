@@ -9,6 +9,14 @@ namespace mercs {
 class uMajini : public uMerceEnemy {
     MT_CLASS(uMajini)
 
+    virtual void vf3C();
+    virtual void vf88();
+    virtual void vf90();
+    virtual f32 vf98(const Unk00498bf0& hit);
+    virtual void vfDC(u32 state, u32 arg1);
+    virtual bool vfE0();
+    virtual bool vfF4();
+
     u32 mDominantArm;
     char unk1388[0x88];
     u32 unk1410; // flags
