@@ -123,6 +123,10 @@ bool rLtSoundSource::vf6C() {
     return false;
 }
 
+void rLtSoundSource::FUN_002321ac() {
+    mCriticalSection.leave();
+}
+
 u32 rLtSoundSource::FUN_00231fe0(void* dst, u32 size, u32* pos) {
     if (!pos) {
         pos = &mPos;

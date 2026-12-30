@@ -89,6 +89,7 @@ class rLtSoundSource : public cResource {
     virtual u32 vf68() const;                     // probably the size of that buffer
     virtual bool vf6C();                          // reads the file's header
 
+    void FUN_00231e38(); // enters the lock that opening and closing take
     void FUN_00231eac(); // opens the file unless it is open, and counts the users
     // Reads size bytes at *pos, or at the resource's own position, and returns how many it read.
     u32 FUN_00231fe0(void* dst, u32 size, u32* pos);

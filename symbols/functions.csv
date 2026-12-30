@@ -1020,6 +1020,10 @@ vaddr,name,mangled
 001f0608,cPrimTagList::~cPrimTagList,_ZN12cPrimTagListD0Ev
 001f0630,cPrimTagList::operator new,_ZN12cPrimTagListnwEjj
 001f4518,rGUIIconInfo::FUN_001f4518,_ZN12rGUIIconInfo12FUN_001f4518EPPNS_5EntryEPPcP11MtAllocator
+001f4a34,rLtSoundBank::vf2C,_ZN12rLtSoundBank4vf2CER8MtStream
+001f4c98,rLtSoundBank::MyDTI::~MyDTI,_ZN12rLtSoundBank5MyDTID1Ev
+001f4c9c,rLtSoundBank::FUN_001f4c9c,_ZN12rLtSoundBank12FUN_001f4c9cEv
+001f4d58,rLtSoundBank::~rLtSoundBank,_ZN12rLtSoundBankD0Ev
 001f4e0c,sLtPrimitive::vf4C,_ZN12sLtPrimitive4vf4CEv
 001f4f94,sLtPrimitive::vf48,_ZN12sLtPrimitive4vf48Ev
 001f5414,sLtPrimitive::vf50,_ZN12sLtPrimitive4vf50Ev
@@ -1260,10 +1264,12 @@ vaddr,name,mangled
 00231b30,rLtSoundSource::vf48,_ZN14rLtSoundSource4vf48EPj
 00231b68,rLtSoundSource::vf6C,_ZN14rLtSoundSource4vf6CEv
 00231b70,rLtSoundSource::vf2C,_ZN14rLtSoundSource4vf2CER8MtStream
+00231e38,rLtSoundSource::FUN_00231e38,_ZN14rLtSoundSource12FUN_00231e38Ev
 00231eac,rLtSoundSource::FUN_00231eac,_ZN14rLtSoundSource12FUN_00231eacEv
 00231fe0,rLtSoundSource::FUN_00231fe0,_ZN14rLtSoundSource12FUN_00231fe0EPvjPj
 002320b8,rLtSoundSource::MyDTI::~MyDTI,_ZN14rLtSoundSource5MyDTID1Ev
 002320bc,rLtSoundSource::FUN_002320bc,_ZN14rLtSoundSource12FUN_002320bcEv
+002321ac,rLtSoundSource::FUN_002321ac,_ZN14rLtSoundSource12FUN_002321acEv
 00232204,rLtSoundSource::Unk00861720::~Unk00861720,_ZN14rLtSoundSource11Unk00861720D0Ev
 00232244,rLtSoundSource::rLtSoundSource,_ZN14rLtSoundSourceC1Ev
 002322d8,rLtSoundSource::~rLtSoundSource,_ZN14rLtSoundSourceD0Ev
@@ -6061,7 +6067,10 @@ vaddr,name,mangled
 006c06cc,cPrimTagList::MyDTI::newInstance,_ZNK12cPrimTagList5MyDTI11newInstanceEv
 006c0734,cPrimTagList::getDTI,_ZNK12cPrimTagList6getDTIEv
 006c0900,rLtSoundBank::FUN_006c0900,_ZNK12rLtSoundBank12FUN_006c0900EPKNS_6RegionE
-006c0920,rLtSoundBank::FUN_006c0920,_ZNK12rLtSoundBank12FUN_006c0920EPFbPKNS_6RegionEPvES3_jjj
+006c0bb8,rLtSoundBank::MyDTI::newInstance,_ZNK12rLtSoundBank5MyDTI11newInstanceEv
+006c0c24,rLtSoundBank::FUN_006c0c24,_ZNK12rLtSoundBank12FUN_006c0c24Eh
+006c0cd4,rLtSoundBank::getDTI,_ZNK12rLtSoundBank6getDTIEv
+006c0ce0,rLtSoundBank::vf1C,_ZNK12rLtSoundBank4vf1CEv
 006c0d68,sLtPrimitive::MyDTI::newInstance,_ZNK12sLtPrimitive5MyDTI11newInstanceEv
 006c0dbc,sLtPrimitive::getDTI,_ZNK12sLtPrimitive6getDTIEv
 006c0e14,uCuboidLight::MyDTI::newInstance,_ZNK12uCuboidLight5MyDTI11newInstanceEv
@@ -7623,6 +7632,7 @@ vaddr,name,mangled
 0074c8f4,__sti___15_rCameraBase_cpp,__sti___15_rCameraBase_cpp
 0074f70c,__sti___10_uModel_cpp,__sti___10_uModel_cpp
 00757ed0,__sti___16_nDrawTexture_cpp,__sti___16_nDrawTexture_cpp
+00758720,__sti___16_rLtSoundBank_cpp,__sti___16_rLtSoundBank_cpp
 00758790,__sti___16_rScopeCamera_cpp,__sti___16_rScopeCamera_cpp
 0075e5e0,__sti___17_nDrawResource_cpp,__sti___17_nDrawResource_cpp
 0075fce8,__sti___17_uCnsTinyChain_cpp,__sti___17_uCnsTinyChain_cpp

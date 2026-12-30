@@ -1,5 +1,7 @@
 {
   "layouts": [
+    {"file": "include/engine/rLtSoundBank.h", "symbol": "rLtSoundBank::Header", "kind": "layout", "reason": "The header of a bank file, five words; FontFilterState is what a font filter keeps and has nothing to do with it."},
+    {"file": "include/engine/cGUIFontFilter.h", "symbol": "FontFilterState", "kind": "layout", "reason": "What a font filter keeps; the header of a sound bank file only has the same shape."},
     {"file": "include/engine/sLtSound.h", "symbol": "sLtSound", "kind": "unknown-layout", "reason": "MtProperty::Func is a typedef of a member function pointer, two words, which the check does not follow through the class that declares it."},
     {"file": "include/engine/sLtSound.h", "symbol": "sLtSound::Task", "kind": "unknown-layout", "reason": "MtProperty::Func is a typedef of a member function pointer, two words, which the check does not follow through the class that declares it."},
     {"file": "include/engine/cRemoteProcedure.h", "symbol": "cRemoteProcedure", "kind": "unknown-layout", "reason": "The procedure holds a set of the standard library, whose size the check cannot work out."},
