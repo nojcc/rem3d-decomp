@@ -1374,6 +1374,7 @@ vaddr,name,unit
 008be5b0,DAT_008be5b0,
 008be5e0,DAT_008be5e0,
 008be710,DAT_008be710,
+008be718,_ZN5mercs11Unk00611ad010sConvertedE,
 008be728,DAT_008be728,
 008be72c,.data,src/engine/cArea
 008be744,DAT_008be744,
@@ -1748,6 +1749,7 @@ vaddr,name,unit
 0090dc70,DAT_0090dc70,
 0090dcc8,_ZN12MtFileStream3DTIE,
 0090dd34,_ZN14MtMemoryStream3DTIE,
+0090dd58,_ZN5mercs11Unk00611ad09sCalendarE,
 0090de14,_ZN6uMovie3DTIE,
 0090de38,_ZN6uMovie6Player3DTIE,
 0090de5c,_ZN6uMovie6Player11AsyncReader3DTIE,

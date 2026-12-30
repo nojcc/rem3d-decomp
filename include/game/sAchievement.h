@@ -8,14 +8,14 @@ namespace mercs {
 
 // What of the achievements is saved, laid out like the members of sAchievement from unk26 on. The names are ours.
 struct Unk00495ad4 {
-    // Probably a date and time.
+    // A date and time.
     struct Date {
-        u32 year;
-        u32 month;
-        u32 day;
-        u32 hour;
-        u32 minute;
-        u32 second;
+        s32 year;
+        s32 month;
+        s32 day;
+        s32 hour;
+        s32 minute;
+        s32 second;
     };
 
     char unlocked[50];
@@ -80,7 +80,7 @@ class sAchievement : public MtSingleton<sAchievement> {
     void FUN_00497a84(u32 num);
     void FUN_00497aac();
     void FUN_00497ab4();
-    void FUN_00497ac4();        // probably counts the days played in a row
+    void FUN_00497ac4();        // counts the days played in a row
     void FUN_00497f24(u32 num); // unlocks 15 from 10 on and 16 from 15 on
     void FUN_00497f5c();
     void FUN_00497f94(u32 id);

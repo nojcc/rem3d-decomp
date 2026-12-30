@@ -1,4 +1,5 @@
 #include "game/sAchievement.h"
+#include "game/Unk00611ad0.h"
 #include "game/Unk008d5888.h"
 #include "game/Unk008d58c8.h"
 #include "game/classId.h"
@@ -525,6 +526,68 @@ void sAchievement::FUN_00497aac() {
 
 void sAchievement::FUN_00497ab4() {
     unk88++;
+}
+
+void sAchievement::FUN_00497ac4() {
+    Unk00611ad0 now;
+    if (now.getYear() == unk58.year && now.getMonth() == unk58.month && now.getDay() == unk58.day) {
+        return;
+    }
+    // Whether today follows the last day that was counted.
+    bool follows = true;
+    if (now.getYear() != unk58.year) {
+        if (!(now.getYear() == unk58.year + 1 && unk58.month == 12 && unk58.day == 31 && now.getMonth() == 1 &&
+              now.getDay() == 1)) {
+            follows = false;
+        }
+    } else if (now.getMonth() != unk58.month) {
+        if (now.getMonth() != unk58.month + 1) {
+            follows = false;
+        } else {
+            switch (unk58.month) {
+                case 1:
+                case 3:
+                case 5:
+                case 7:
+                case 8:
+                case 10:
+                    if (!(unk58.day == 31 && now.getDay() == 1)) {
+                        follows = false;
+                    }
+                    break;
+                case 4:
+                case 6:
+                case 9:
+                case 11:
+                    if (!(unk58.day == 30 && now.getDay() == 1)) {
+                        follows = false;
+                    }
+                    break;
+                case 2:
+                    if ((unk58.year % 4 == 0 && unk58.year % 100 != 0) || unk58.year % 400 == 0) {
+                        if (!(unk58.day == 29 && now.getDay() == 1)) {
+                            follows = false;
+                        }
+                    } else if (!(unk58.day == 28 && now.getDay() == 1)) {
+                        follows = false;
+                    }
+                    break;
+            }
+        }
+    } else if (now.getDay() != unk58.day && now.getDay() != unk58.day + 1) {
+        follows = false;
+    }
+    if (follows) {
+        unk80++;
+    } else {
+        unk80 = 1;
+    }
+    unk58.year = now.getYear();
+    unk58.month = now.getMonth();
+    unk58.day = now.getDay();
+    unk58.hour = now.getHour();
+    unk58.minute = now.getMinute();
+    unk58.second = now.getSecond();
 }
 
 void sAchievement::FUN_00497f24(u32 num) {

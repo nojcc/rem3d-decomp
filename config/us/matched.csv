@@ -1840,6 +1840,7 @@ address,name,unit
 00497a84,_ZN5mercs12sAchievement12FUN_00497a84Ej,src/game/sAchievement
 00497aac,_ZN5mercs12sAchievement12FUN_00497aacEv,src/game/sAchievement
 00497ab4,_ZN5mercs12sAchievement12FUN_00497ab4Ev,src/game/sAchievement
+00497ac4,_ZN5mercs12sAchievement12FUN_00497ac4Ev,src/game/sAchievement
 00497f24,_ZN5mercs12sAchievement12FUN_00497f24Ej,src/game/sAchievement
 00497f5c,_ZN5mercs12sAchievement12FUN_00497f5cEv,src/game/sAchievement
 00498168,_ZN5mercs12sAchievement4vf1CEv,src/game/sAchievement
@@ -5258,6 +5259,7 @@ address,name,unit
 006f12b8,_ZNK5cWind5MyDTI11newInstanceEv,src/engine/cWind
 006f12f8,_ZNK5cWind6getDTIEv,src/engine/cWind
 006f1ea8,_ZNK5mercs12sAchievement5MyDTI11newInstanceEv,src/game/sAchievement
+006f1f34,_ZNK5mercs12sAchievement6getDTIEv,src/game/sAchievement
 006f1fd8,_ZNK5mercs11sGameConfig6getDTIEv,src/game/sGameConfig
 006f2030,_ZNK5mercs11sGameConfig8cControl6getDTIEv,src/game/sGameConfig
 006f232c,_ZNK5mercs11uActionIcon10cIconParam6getDTIEv,src/game/uActionIcon

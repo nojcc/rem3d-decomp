@@ -2404,6 +2404,7 @@ vaddr,name,mangled
 00497a84,mercs::sAchievement::FUN_00497a84,_ZN5mercs12sAchievement12FUN_00497a84Ej
 00497aac,mercs::sAchievement::FUN_00497aac,_ZN5mercs12sAchievement12FUN_00497aacEv
 00497ab4,mercs::sAchievement::FUN_00497ab4,_ZN5mercs12sAchievement12FUN_00497ab4Ev
+00497ac4,mercs::sAchievement::FUN_00497ac4,_ZN5mercs12sAchievement12FUN_00497ac4Ev
 00497f24,mercs::sAchievement::FUN_00497f24,_ZN5mercs12sAchievement12FUN_00497f24Ej
 00497f5c,mercs::sAchievement::FUN_00497f5c,_ZN5mercs12sAchievement12FUN_00497f5cEv
 00497f94,mercs::sAchievement::FUN_00497f94,_ZN5mercs12sAchievement12FUN_00497f94Ej
@@ -4903,6 +4904,8 @@ vaddr,name,mangled
 006118ec,MtFile::FUN_006118ec,_ZN6MtFile12FUN_006118ecEPKc
 00611944,MtFile::MtFile,_ZN6MtFileC1EPKcj
 006119fc,MtFile::~MtFile,_ZN6MtFileD1Ev
+00611ad0,mercs::Unk00611ad0::Unk00611ad0,_ZN5mercs11Unk00611ad0C1Ev
+00611b6c,mercs::Unk00611ad0::convert,_ZNK5mercs11Unk00611ad07convertEv
 00612414,cAIFSM::FUN_00612414,_ZN6cAIFSM12FUN_00612414Ev
 0061241c,cAIFSM::FUN_0061241c,_ZN6cAIFSM12FUN_0061241cEj
 00612420,cAIFSM::FUN_00612420,_ZN6cAIFSM12FUN_00612420Ej
@@ -6693,6 +6696,7 @@ vaddr,name,mangled
 006f12b8,cWind::MyDTI::newInstance,_ZNK5cWind5MyDTI11newInstanceEv
 006f12f8,cWind::getDTI,_ZNK5cWind6getDTIEv
 006f1ea8,mercs::sAchievement::MyDTI::newInstance,_ZNK5mercs12sAchievement5MyDTI11newInstanceEv
+006f1f34,mercs::sAchievement::getDTI,_ZNK5mercs12sAchievement6getDTIEv
 006f1fd8,mercs::sGameConfig::getDTI,_ZNK5mercs11sGameConfig6getDTIEv
 006f2030,mercs::sGameConfig::cControl::getDTI,_ZNK5mercs11sGameConfig8cControl6getDTIEv
 006f232c,mercs::uActionIcon::cIconParam::getDTI,_ZNK5mercs11uActionIcon10cIconParam6getDTIEv
