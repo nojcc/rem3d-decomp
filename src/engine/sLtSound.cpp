@@ -205,7 +205,7 @@ void sLtSound::StrmVoice::FUN_00690634() {
     unkF0 = 0;
     unk20C = 1.0f;
     unk210 = 0.0f;
-    unkFC &= ~1;
+    unkFC_0 = 0;
     unk260 &= ~3;
     unkF8 = 0;
     unk26C = 0;
@@ -267,6 +267,37 @@ void sLtSound::Unk0068c2f0::FUN_0068c268() {
     unk6C = 2000.0f;
     unk70 = 0.0f;
     unk74 = 0.7f;
+}
+
+void sLtSound::SoundEffect::FUN_006841b0() {
+    if (!mpSource->vf5C(&mAdpcmState, sizeof(mAdpcmState))) {
+        mFlags |= FLAG_UNK1;
+        return;
+    }
+    mFlags |= FLAG_HAS_ADPCM_STATE;
+    u32 size = mpSource->vf68();
+    MtAllocator* allocator = DAT_008ee120[21];
+    unk31C = static_cast<u8*>(allocator->memAlloc(size * 4, 0x20));
+    unk320 = unk31C + size;
+    unk324 = unk31C + size * 2;
+    unk328 = unk31C + size * 3;
+    if (!unk31C) {
+        mFlags |= FLAG_UNK1;
+        return;
+    }
+    if (mCategory >= 0) {
+        const CategoryFilter& filter = mpInstance->mFilter[mCategory];
+        if (filter.mEnable) {
+            mFilterOn = 1;
+            mFilterType = filter.mType;
+            mFilterFreq = filter.mFreq;
+            mFilterGain = filter.mGain;
+            mFilterQ = filter.mQ;
+        }
+    }
+    mpSource->FUN_00231eac();
+    mpSource->vf48(&unk240);
+    unk233 = 1;
 }
 
 sLtSound::SoundEffect::SoundEffect() {
@@ -1380,6 +1411,37 @@ void sLtSound::FUN_006883e0() {
     unk9870.FUN_0080aa64();
 }
 #endif
+
+void sLtSound::FUN_00685c64() {
+    for (u32 i = 0; i < mSeVoiceNum; ++i) {
+        SoundEffect& voice = mSeVoice[i];
+        u32 request = voice.mRequested;
+        voice.mRequested = 0;
+        switch (request) {
+            case 5:
+                if (!voice.mState) {
+                    voice.mState = 3;
+                }
+                break;
+            case 1:
+                voice.vf08();
+                break;
+            case 3:
+                if (voice.mState == 1) {
+                    voice.pause();
+                    break;
+                }
+                // a sound that does not play is stopped instead
+            case 2:
+                voice.vf0C();
+                break;
+            case 4:
+                voice.vf18();
+                break;
+        }
+        mSeVoice[i].vf10();
+    }
+}
 
 void sLtSound::FUN_00691934() {
     unk9870.FUN_0080a9f0();

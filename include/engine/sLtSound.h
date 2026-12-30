@@ -414,8 +414,17 @@ class sLtSound : public cSystem {
         u32 unkF0; // probably the time it started at
         u32 unkF4; // probably the time it was paused at
         u32 unkF8;
-        u32 unkFC; // flags
-        char unk100[0x2c];
+        u32 unkFC_0 : 1;
+        u32 unkFC_1 : 3;
+        u32 mFilterOn : 1; // the filter its voices are given, probably; the names of these and of the next four are
+                           // ours
+        u32 mFilterType : 3;
+        f32 mFilterFreq;
+        f32 mFilterGain;
+        f32 mFilterQ;
+        char unk10C[0x14];
+        s32 mCategory : 3; // the category filter it follows, or a negative number for none
+        char unk124[0x8];
         Unk003a4fec unk12C[2];
         Unk0068a1dc mVoiceFilter[2]; // one for each channel
         rLtSoundSource* mpSource;    // the samples it plays
@@ -482,6 +491,7 @@ class sLtSound : public cSystem {
         void FUN_0068402c(); // probably sets it to its first values
         void FUN_00683d38(); // not written; probably moves it on
         void FUN_0068374c(); // probably moves its fade on
+        void FUN_006841b0(); // probably gets its source ready to be played
         void FUN_006845bc(); // stops it and releases what it holds
 
         // Stops it and waits until it has stopped. The name is ours.
@@ -543,9 +553,9 @@ class sLtSound : public cSystem {
         Unk00267658 unk250;
         Unk003a1b24 unk25C[8];
         u8* unk31C; // from the allocator
-        u32 unk320;
-        u32 unk324;
-        u32 unk328;
+        u8* unk320; // probably the other three of its four buffers
+        u8* unk324;
+        u8* unk328;
         rLtSoundSource::AdpcmState mAdpcmState;
         char unk348[0x30];
     };
@@ -728,7 +738,7 @@ class sLtSound : public cSystem {
     void FUN_00687c80(); // probably stops every sound and lets go of the two sets
     void FUN_006883e0(); // probably what the sound thread does each time
     void FUN_00684a1c(); // not written
-    void FUN_00685c64(); // not written
+    void FUN_00685c64(); // probably does what was asked of each sound effect voice and moves it on
     void FUN_00691934(); // probably goes on with the voices that nothing keeps paused
     void FUN_0068c16c(cResource* se, u32 id, MtObject* owner, s32 value, u32 unk);
     // Probably stop the sound effects and the streams that are asked for, as FUN_00687a9c asks: no resource and -1 ask

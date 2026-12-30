@@ -5065,6 +5065,7 @@ vaddr,name,mangled
 00683650,sLtSound::FUN_00683650,_ZN8sLtSound12FUN_00683650EP9cResourcejP8MtObjectj
 006840c4,sLtSound::SoundEffect::vf08,_ZN8sLtSound11SoundEffect4vf08Ev
 00684150,sLtSound::SoundEffect::vf0C,_ZN8sLtSound11SoundEffect4vf0CEv
+006841b0,sLtSound::SoundEffect::FUN_006841b0,_ZN8sLtSound11SoundEffect12FUN_006841b0Ev
 006842f8,sLtSound::SoundEffect::vf18,_ZN8sLtSound11SoundEffect4vf18Ev
 00684318,sLtSound::SoundEffect::vf10,_ZN8sLtSound11SoundEffect4vf10Ev
 006845bc,sLtSound::SoundEffect::FUN_006845bc,_ZN8sLtSound11SoundEffect12FUN_006845bcEv
@@ -5076,6 +5077,7 @@ vaddr,name,mangled
 00684928,sLtSound::FUN_00684928,_ZN8sLtSound12FUN_00684928Ev
 00685a24,sLtSound::FUN_00685a24,_ZN8sLtSound12FUN_00685a24EP9cResourcejP8MtObjectj
 00685a90,sLtSound::FUN_00685a90,_ZN8sLtSound12FUN_00685a90EPK9cResourceiib
+00685c64,sLtSound::FUN_00685c64,_ZN8sLtSound12FUN_00685c64Ev
 00686000,sLtSound::FUN_00686000,_ZN8sLtSound12FUN_00686000EP9cResourcejP8MtObjectjj
 0068606c,sLtSound::FUN_0068606c,_ZN8sLtSound12FUN_0068606cEP9cResourcejP8MtObjectP6uModelijj
 00686120,sLtSound::FUN_00686120,_ZN8sLtSound12FUN_00686120EP9cResourcejP8MtObjectPK9MtVector3jj
