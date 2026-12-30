@@ -14,6 +14,7 @@ class cMerceGarradorStateBaseNet : public MtObject {
     // A position as it is sent. The name is ours.
     struct NetPosition : UnkHalfVector3 {
         MtVector3 FUN_007055b8() const;
+        NetPosition& FUN_00544264(const MtVector3& v);
     };
 
     // An UnkNoise as it is sent. The name is ours.
@@ -22,7 +23,7 @@ class cMerceGarradorStateBaseNet : public MtObject {
         UnkNoise FUN_007056e0() const;                    // unpacks it
 
         s8 unk00;
-        UnkHalfVector3 unk02;
+        UnkHalf x, y, z; // where the noise is
     };
 
     virtual void vf10(MtPropertyList* list);

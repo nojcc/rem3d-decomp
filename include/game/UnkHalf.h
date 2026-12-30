@@ -33,14 +33,10 @@ struct UnkHalf {
 
     // What is too small to hold becomes zero.
     UnkHalf& set(f32 value) {
-        union {
-            f32 value;
-            u32 bits;
-        } u;
-        u.value = value;
-        u32 negative = u.bits >> 31;
-        s32 power = (u.bits << 1) >> 24;
-        s32 fractionBits = u.bits & 0x7fffff;
+        const u32& bits = reinterpret_cast<const u32&>(value);
+        u32 negative = bits >> 31;
+        s32 power = (bits << 1) >> 24;
+        s32 fractionBits = bits & 0x7fffff;
         sign = negative;
         fraction = fractionBits >> 13;
         if (power == 0) {
@@ -61,26 +57,24 @@ struct UnkHalf {
     }
 };
 
-// Three of them. Each class that sends a position packs it in a type of its own, which derives from this.
+// Three of them. A class that sends a position packs it in a type of its own, which derives from this.
 struct UnkHalfVector3 {
     UnkHalf x, y, z;
-
-    // the three as a vector
-    MtVector3 toVector() const {
-        MtVector3 v;
-        v.x = x.toFloat();
-        v.y = y.toFloat();
-        v.z = z.toFloat();
-        return v;
-    }
-    // makes the three those of a vector
-    void set(const MtVector3& v) {
-        UnkHalf half;
-        x = half.set(v.x);
-        y = half.set(v.y);
-        z = half.set(v.z);
-    }
 };
+
+// Between three half floats and a vector. T is any type with the three as x, y and z.
+template <class T> inline void unpackVector(const T& packed, MtVector3& v) {
+    v.x = packed.x.toFloat();
+    v.y = packed.y.toFloat();
+    v.z = packed.z.toFloat();
+}
+
+template <class T> inline void packVector(T& packed, const MtVector3& v) {
+    UnkHalf half;
+    packed.x = half.set(v.x);
+    packed.y = half.set(v.y);
+    packed.z = half.set(v.z);
+}
 
 } // namespace mercs
 

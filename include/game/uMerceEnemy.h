@@ -160,6 +160,9 @@ class uMerceEnemy : public uEnemyBase {
     MtVector3 getUnk1128() const {
         return unk1128;
     }
+    MtVector3 getUnk1260() const {
+        return unk1260;
+    }
     // Where it is to be added next: taken if it has nowhere yet, or called off. The names are ours.
     void setAddPosition(const MtVector3& pos) {
         if (!unk11A8.unk10) {

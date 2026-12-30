@@ -2,6 +2,7 @@
 #include "game/classId.h"
 #include "game/sAchievement.h"
 #include "game/sNetworkManage.h"
+#include "game/uMerceGarradorThink.h"
 #include "game/uPlayer.h"
 
 namespace mercs {
@@ -126,6 +127,32 @@ f32 uMerceGarrador::vfD8(const Unk00498bf0& hit, f32 value) {
         value = mMaxVitality;
     }
     return value;
+}
+
+// NON_MATCHING: the original keeps the thinking and the net in each other's registers.
+#ifdef NON_MATCHING
+cMerceGarradorStateBaseNet* uMerceGarrador::FUN_005095a4() {
+    uMerceGarradorThink* think = static_cast<uMerceGarradorThink*>(unk1220);
+    MtVector3 pos = getUnk1128();
+    cMerceGarradorStateBaseNet* net = &unk14AC;
+    net->unk04.FUN_00544264(pos);
+    f32 direction = unk1124;
+    net->unk0A.set(direction);
+    think->FUN_00522464(net);
+    return net;
+}
+#endif
+
+void uMerceGarrador::FUN_00509ac8(cMerceGarradorStateCriticalHitNet* net) {
+    uMerceGarradorThink* think = static_cast<uMerceGarradorThink*>(unk1220);
+    MtVector3 pos = getUnk1128();
+    net->unk04.FUN_00544264(pos);
+    f32 direction = unk1124;
+    net->unk0A.set(direction);
+    MtVector3 look = getUnk1260();
+    net->unk0C.FUN_00544264(look);
+    think->FUN_00522464(net);
+    net->unk24 = think->mpHitTarget->getSerialID();
 }
 
 } // namespace mercs

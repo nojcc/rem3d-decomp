@@ -13,9 +13,10 @@ class uMerceChicken : public uMerceEnemy {
     virtual void vfC0(s32 state);
     virtual f32 vfD8(const Unk00498bf0& hit, f32 value);
 
-    void FUN_0050524c();            // probably moves it along the ground
-    void FUN_00505410(bool flying); // the name of the argument is a guess
-    void FUN_0050582c(f32 speed);   // probably moves it forward
+    cMerceChickenStateBaseNet* FUN_005058d8(); // fills the one it keeps
+    void FUN_0050524c();                       // probably moves it along the ground
+    void FUN_00505410(bool flying);            // the name of the argument is a guess
+    void FUN_0050582c(f32 speed);              // probably moves it forward
 
     char unk1384[0x128];
     f32 unk14ac; // probably its speed

@@ -17,6 +17,7 @@ class uMercePunisher : public uMerceEnemy {
     virtual void vf114();
 
     void FUN_0050aa58();
+    cMercePunisherStateBaseNet* FUN_0050ab8c(); // fills the one it keeps
 
     Unk00583a80* unk1384;
     char unk1388[0x34];
