@@ -13,6 +13,12 @@ class uMerceGatlinggun : public uMerceEnemy {
 
     uMerceGatlinggun();
     virtual ~uMerceGatlinggun();
+    virtual void vf10(MtPropertyList* list);
+    virtual void vf3C();
+    virtual bool vf74(cResource* resource, u32 no);
+    virtual void vf78();
+    virtual void vf88();
+    virtual void vf90();
     virtual bool vfD0(const Unk00498bf0& hit);
     virtual void vfD4(const Unk00498bf0& hit);
     virtual f32 vfD8(const Unk00498bf0& hit, f32 value);

@@ -25,12 +25,17 @@ class uMerceEnemy : public uEnemyBase {
 
     uMerceEnemy();
     virtual ~uMerceEnemy();
-
+    virtual void vf10(MtPropertyList* list);
+    virtual void vf3C();
+    virtual bool vf74(cResource* resource, u32 no);
+    virtual void vf78();
     virtual void vf7C();
+    virtual void vf88();
+    virtual void vf8C();
+    virtual void vf90();
     virtual f32 vf98(const Unk00498bf0& hit);
     virtual void vfC0();
-    // The original has zero in the slots of vfC4, vfCC, vfE4, vfE8, vfEC and vfF0: nothing is known of their bodies.
-    virtual void vfC4(); // uMajini's vtable has a function here
+    // The original has zero in the slots of vfCC, vfE4, vfE8, vfEC and vfF0: nothing is known of their bodies.
     virtual void vfC8(u32 arg1, u32 arg2, u32 arg3);
     virtual void vfCC();
     virtual bool vfD0(const Unk00498bf0& hit);           // probably takes a hit
@@ -125,8 +130,6 @@ class uMerceEnemy : public uEnemyBase {
     // Probably looks for a wall in front, within a length and at a height.
     bool FUN_004ef5f0(u32 kind, UnkWallHit* hit, MtVector3* pos, f32 length, f32 height);
     void FUN_004f1e90(u32 flags); // sets bits of the word at 0xd34
-    void FUN_004f2f6c();
-    bool FUN_004f3304(uCharaBase* target);
     uCharaBase* FUN_004fb67c();
     // Probably the side of the enemy a point is on, as one of four.
     u32 FUN_004fc714(const MtVector3& from, const MtVector3& to, f32 angle);
@@ -134,7 +137,6 @@ class uMerceEnemy : public uEnemyBase {
     uCharaBase* FUN_004fcd1c(u32 no);                          // probably the player of a number
     bool FUN_004fc878(uCharaBase* target, u32 arg1, u32 arg2); // probably whether an attack hits
     uCharaBase* FUN_004fab58();
-    void FUN_004f3bbc(uCharaBase* target);
     u32 FUN_004f8518(u32 range); // probably a random number below range
     bool FUN_004f1ea0(const MtVector3& from, const MtVector3& to);
     f32 FUN_004e6cb4(const MtVector3& pos); // probably the direction to a point

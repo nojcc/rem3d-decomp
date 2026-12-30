@@ -13,6 +13,8 @@ class uMerceGarrador : public uMerceEnemy {
 
     uMerceGarrador();
     virtual ~uMerceGarrador();
+    virtual void vf10(MtPropertyList* list);
+    virtual void vf78();
     virtual bool vfD0(const Unk00498bf0& hit);
     virtual void vfD4(const Unk00498bf0& hit);
     virtual f32 vfD8(const Unk00498bf0& hit, f32 value);

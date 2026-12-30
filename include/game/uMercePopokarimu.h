@@ -16,6 +16,9 @@ class uMercePopokarimu : public uMerceEnemy {
 
     virtual ~uMercePopokarimu();
     virtual void vf10(MtPropertyList* list);
+    virtual void vf2C(cDraw* context);
+    virtual void vf3C();
+    virtual void vf78();
 
     void FUN_005131a0();
     bool FUN_005130a0();                     // probably whether something is above it

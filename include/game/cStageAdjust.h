@@ -6,6 +6,8 @@
 
 namespace mercs {
 
+class uCharaBase;
+
 // A part of a character. Only the members used are declared; the names of the members and setters are ours.
 class cStageAdjust : public MtObject {
     MT_CLASS(cStageAdjust)
@@ -44,7 +46,9 @@ class cStageAdjust : public MtObject {
     u32 unk74; // bit 0: probably whether it is on the ground
     char unk78[0xb8];
     bool unk130;
-    char unk131[0x17];
+    char unk131[7];
+    void (uCharaBase::*unk138)(); // probably called when the stage adjusts the character
+    char unk140[8];
 };
 
 } // namespace mercs

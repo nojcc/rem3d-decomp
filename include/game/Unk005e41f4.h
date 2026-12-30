@@ -18,6 +18,7 @@ class Unk005e41f4 {
     MtFloat3 unk220;
     u32 unk22C;
     MtVector3 unk230;
+    char unk240[0x10];
 };
 
 } // namespace mercs
