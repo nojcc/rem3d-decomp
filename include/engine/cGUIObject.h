@@ -6,6 +6,7 @@
 
 class Draw;
 class rGUI;
+class uGUI;
 
 // An element of a GUI layout, with children and animations. Where a property's label lacks the m, the member's name
 // adds it; the names that no property gives are ours.
@@ -81,6 +82,10 @@ class cGUIObject : public MtObject {
     bool isFrameChanged() const {
         return (mFlag & FLAG_FRAME_CHANGED) != 0;
     }
+    // Inline in the original, with no address: the name is ours.
+    bool isYUp() const {
+        return (mFlag & FLAG_Y_UP) != 0;
+    }
     void setLoop(bool loop);
     bool isLoop() const;
     void setPriority(u32 priority);
@@ -119,7 +124,7 @@ class cGUIObject : public MtObject {
     cGUIObject* mpChild;
     cGUIObject* mpNext;
     cGUIObject* mpParent;
-    u32 unk74;
+    uGUI* unk74; // probably the unit that shows the layout
     rGUI* unk78; // probably the layout the object is from
 };
 

@@ -394,7 +394,7 @@ void cGUIObject::FUN_0013062c(f32 delta) {
     do {
         if (!back) {
             object->mFlag |= FLAG_VISIT;
-            if ((object->mFlag & FLAG_400000) && !(static_cast<cGUIObjChildAnimationRoot*>(object)->unkB8 & 1)) {
+            if ((object->mFlag & FLAG_400000) && !static_cast<cGUIObjChildAnimationRoot*>(object)->mChildAnimPlay) {
                 object->mFlag &= ~FLAG_VISIT;
             }
             object->vf20((object->mFlag & FLAG_FIX_FRAME) ? 0.0f : delta);
