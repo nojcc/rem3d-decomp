@@ -7,6 +7,7 @@
 
 namespace mercs {
 
+class sDuoManager;
 class uSaveDataManager;
 
 // The lower screen of the character select: the characters and their costumes, the skills and the sets of weapons.
@@ -59,6 +60,10 @@ class uGUI_CharacterSelectSub : public uBioGUI {
     void releaseSaveData();
     // Probably whether the error means that the other player is gone. The name is ours.
     static bool isLost(const MtNetObject::Fatal& error);
+
+    // Sets the message to show before leaving if the error is one to report, or else closes the cut-in. The name is
+    // ours.
+    void setLeaveMessage(sDuoManager* duo, MtNetObject::Fatal* error, s32 message);
 
     // Goes on to a step's function unless the screen is being left. The name is ours.
     void setFunc(Func func) {

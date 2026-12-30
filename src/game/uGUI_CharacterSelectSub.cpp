@@ -107,6 +107,17 @@ inline bool uGUI_CharacterSelectSub::isLost(const MtNetObject::Fatal& error) {
            (error.mCause == 0x100 && error.mNative == 0x200);
 }
 
+inline void uGUI_CharacterSelectSub::setLeaveMessage(sDuoManager* duo, MtNetObject::Fatal* error, s32 message) {
+    if (duo->FUN_00714e44(error)) {
+        unk1D0 = message;
+    } else {
+        unk1D0 = 0;
+        if (uGUI_CutIn::getInstance()->FUN_006f0b0c()) {
+            uGUI_CutIn::getInstance()->FUN_004ba9b8();
+        }
+    }
+}
+
 uGUI_CharacterSelectSub::uGUI_CharacterSelectSub() : uBioGUI(false), unk184(0) {
 }
 
@@ -265,16 +276,9 @@ void uGUI_CharacterSelectSub::FUN_004ccc60() {
                 memset(&error, 0, sizeof(error));
             }
             if (isLost(error)) {
-                if (duo->FUN_00714e44(&error)) {
-                    unk1D0 = 840;
-                } else {
-                    unk1D0 = 0;
-                    if (uGUI_CutIn::getInstance()->FUN_006f0b0c()) {
-                        uGUI_CutIn::getInstance()->FUN_004ba9b8();
-                    }
-                }
+                setLeaveMessage(duo, &error, 840);
             } else {
-                unk1D0 = 0x325;
+                unk1D0 = 805;
             }
             break;
         }
@@ -282,23 +286,9 @@ void uGUI_CharacterSelectSub::FUN_004ccc60() {
             MtNetObject::Fatal error;
             network->FUN_00692d1c(&error);
             if (isLost(error)) {
-                if (duo->FUN_00714e44(&error)) {
-                    unk1D0 = 840;
-                } else {
-                    unk1D0 = 0;
-                    if (uGUI_CutIn::getInstance()->FUN_006f0b0c()) {
-                        uGUI_CutIn::getInstance()->FUN_004ba9b8();
-                    }
-                }
+                setLeaveMessage(duo, &error, 840);
             } else {
-                if (duo->FUN_00714e44(&error)) {
-                    unk1D0 = 796;
-                } else {
-                    unk1D0 = 0;
-                    if (uGUI_CutIn::getInstance()->FUN_006f0b0c()) {
-                        uGUI_CutIn::getInstance()->FUN_004ba9b8();
-                    }
-                }
+                setLeaveMessage(duo, &error, 796);
             }
             break;
         }
@@ -862,7 +852,7 @@ void uGUI_CharacterSelectSub::FUN_004ce060() {
         mFunc = &uGUI_CharacterSelectSub::FUN_004ccb4c;
     } else if (!uGUI_CutIn::getInstance()->FUN_006f5f34()) {
         uGUI_CutIn::getInstance()->FUN_004ba734(unk1D0, 9);
-        if (unk1D0 == 0x325) {
+        if (unk1D0 == 805) {
             uGUI_CutIn::getInstance()->unk17A = 1;
         }
         sSoundManager::getInstance()->FUN_005ab734(10, this);
@@ -1898,15 +1888,15 @@ void uGUI_CharacterSelectSub::FUN_004cfa74() {
                     break;
             }
             FUN_004d1fdc(mark, 1);
-            FUN_006f091c(0x11b, true)->mFlag |= 1;
-            FUN_006f091c(0x121, true)->mFlag |= 1;
+            FUN_006f091c(283, true)->mFlag |= 1;
+            FUN_006f091c(289, true)->mFlag |= 1;
         } else {
             if (unk18D == true) {
                 unk18D = false;
                 uGUI_MainMenuMain::getInstance()->FUN_004c99fc(3);
             }
-            FUN_006f091c(0x11b, true)->mFlag &= ~1;
-            FUN_006f091c(0x121, true)->mFlag &= ~1;
+            FUN_006f091c(283, true)->mFlag &= ~1;
+            FUN_006f091c(289, true)->mFlag &= ~1;
         }
     }
 }
@@ -2057,7 +2047,7 @@ void uGUI_CharacterSelectSub::FUN_004d0260() {
         menu->FUN_004c958c(-1, 0);
         menu->FUN_004c932c(9);
         for (s32 i = 0; i < 3; i++) {
-            menu->FUN_004c8f68(i, 0x123, 0);
+            menu->FUN_004c8f68(i, 291, 0);
         }
     } else {
         menu->FUN_004c958c(chara, unk18C);
@@ -2101,7 +2091,7 @@ void uGUI_CharacterSelectSub::FUN_004d0388() {
     unk2A4 = 0;
     uGUI::vf64(true);
     FUN_0047591c(0.0f);
-    cGUIInstance* base = FUN_004d2154(0x123);
+    cGUIInstance* base = FUN_004d2154(291);
     for (s32 i = 0; i < 8; i++) {
         cGUIInstance* mark = FUN_004756ac(base);
         unk1E8[i] = mark;
@@ -2134,14 +2124,14 @@ void uGUI_CharacterSelectSub::FUN_004d0388() {
     }
     FUN_004cf61c();
     FUN_004cfa74();
-    const char* text0 = sBioGUI::getInstance()->unk9C->FUN_006be194(0x2ae);
-    const char* text1 = sBioGUI::getInstance()->unk9C->FUN_006be194(0x2af);
-    const char* text2 = sBioGUI::getInstance()->unk9C->FUN_006be194(0x2b0);
-    const char* text3 = sBioGUI::getInstance()->unk9C->FUN_006be194(0x2b1);
-    cGUIInstMessage* message0 = static_cast<cGUIInstMessage*>(FUN_006f091c(0x11a, true));
-    cGUIInstMessage* message1 = static_cast<cGUIInstMessage*>(FUN_006f091c(0x11b, true));
-    cGUIInstMessage* message2 = static_cast<cGUIInstMessage*>(FUN_006f091c(0x11c, true));
-    cGUIInstMessage* message3 = static_cast<cGUIInstMessage*>(FUN_006f091c(0x11d, true));
+    const char* text0 = sBioGUI::getInstance()->unk9C->FUN_006be194(686);
+    const char* text1 = sBioGUI::getInstance()->unk9C->FUN_006be194(687);
+    const char* text2 = sBioGUI::getInstance()->unk9C->FUN_006be194(688);
+    const char* text3 = sBioGUI::getInstance()->unk9C->FUN_006be194(689);
+    cGUIInstMessage* message0 = static_cast<cGUIInstMessage*>(FUN_006f091c(282, true));
+    cGUIInstMessage* message1 = static_cast<cGUIInstMessage*>(FUN_006f091c(283, true));
+    cGUIInstMessage* message2 = static_cast<cGUIInstMessage*>(FUN_006f091c(284, true));
+    cGUIInstMessage* message3 = static_cast<cGUIInstMessage*>(FUN_006f091c(285, true));
     message0->FUN_0024b400(text0, strlen(text0));
     message1->FUN_0024b400(text1, strlen(text1));
     message2->FUN_0024b400(text2, strlen(text2));
