@@ -321,6 +321,14 @@ class MtProperty {
           mSet(reinterpret_cast<Func>(set)), mSetCount(reinterpret_cast<Func>(setCount)), mIndex(0), mpNext(0),
           mpPrev(0) {
     }
+    // Such an array that is listed as a group. No attributes are given.
+    template <class Get, class Set, class GetCount, class SetCount>
+    MtProperty(MtObject* owner, const char* name, Type type, Get get, Set set, GetCount getCount, SetCount setCount)
+        : mName(name), mType(type), mAttr(ATTR_ACCESSOR | ATTR_ARRAY | ATTR_GROUP), mpOwner(owner),
+          mGet(reinterpret_cast<Func>(get)), mGetCount(reinterpret_cast<Func>(getCount)),
+          mSet(reinterpret_cast<Func>(set)), mSetCount(reinterpret_cast<Func>(setCount)), mIndex(0), mpNext(0),
+          mpPrev(0) {
+    }
 
     MtObject* FUN_006b3da4() const;              // Probably the value of an object
     void FUN_00127f44(const MtProperty& source); // Probably takes source's value
