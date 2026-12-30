@@ -7,6 +7,7 @@
 #include "engine/cSystem.h"
 
 class uCamera;
+struct MtSphere;
 
 // The system of the cameras. Only the members used are declared, and a vector that its constructor makes.
 class sCamera : public cSystem {
@@ -33,6 +34,10 @@ class sCamera : public cSystem {
     Viewport& getViewport(u32 no) {
         return mViewport[no];
     }
+
+    // Probably whether a box, or a sphere, is in the view of a viewport's camera.
+    bool FUN_00659a70(u8 view, const MtAABB& box);
+    bool FUN_00659b64(u8 view, const MtSphere& sphere);
 
     char unk14[0x14];
     Viewport mViewport[8];
