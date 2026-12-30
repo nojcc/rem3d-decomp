@@ -39,8 +39,8 @@ struct Unk00498bf0 {
     char unk28[0x10];
     uCharaBase* unk38; // probably who it comes from
     uCharaBase* unk3C; // probably what struck
-    char unk40[4];
-    u32 unk44; // its low byte is probably the number of the attack
+    u32 unk40;         // probably the number of the joint struck
+    u32 unk44;         // its low byte is probably the number of the attack
     f32 unk48;
     char unk4C[0xc];
     u32 unk58; // flags

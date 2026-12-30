@@ -326,9 +326,9 @@ void uMajini::vfC0(s32 state) {
     vfDC(no, 0);
 }
 
-u32 uMajini::vfC4(s32 state) {
+u32 uMajini::vfC4(s32 jointNo) {
     u32 result = 0;
-    switch (state) {
+    switch (jointNo) {
         case 11:
         case 12:
             result = 3;
@@ -439,7 +439,7 @@ f32 uMajini::vf98(const Unk00498bf0& hit) {
         if (unk1271 == 1) {
             return 0.0f;
         }
-    } else if (FUN_0057daf8(hit)) {
+    } else if (FUN_0057daf8(&hit)) {
         return 0.0f;
     }
     if (hit.unk38) {
@@ -1268,7 +1268,7 @@ u32 uMajini::FUN_0057ebc8() {
 }
 
 void uMajini::vfB4(const Unk00498bf0& hit, cCharaEffect::Handle& effect) {
-    if (FUN_0057daf8(hit)) {
+    if (FUN_0057daf8(&hit)) {
         if (!(hit.unk58 & 0x8000)) {
             cCharaEffect::Handle handle;
             if (hit.unk58 & 0x1000) {
@@ -1322,6 +1322,99 @@ void uMajini::FUN_0057f4b0(s32 angle) {
         sItem::getInstance()->FUN_0055cce8(this, weapon, pos, dir, hand, id);
     }
 }
+
+#ifdef NON_MATCHING
+// The original keeps the block that sets the answer after the test of part 2, not at its first use.
+s8 uMajini::FUN_0057daf8(const Unk00498bf0* hit) {
+    unk1271 = 0;
+    if (!hit) {
+        return unk1271;
+    }
+    u32 id = FUN_006fc83c();
+    u32 cuts = (hit->unk58 & 0x8000) != 0;
+    if (!(mpPlaga && cuts)) {
+        bool blunt = false;
+        if ((hit->unk58 & 0x262010) || (hit->unk5C & 0x900)) {
+            blunt = true;
+        }
+        u8 part = vfC4(hit->unk40);
+        if ((unk1410 & 0x100) && cuts) {
+            unk1271 = 1;
+        } else if ((id & ID_CHARACTER_MASK) == ID_MAJINI_ARMED) {
+            const char* armor = "Armor00";
+            if (FUN_006fc83c() >= ID_MAJINI_ARMED_SET_A) {
+                switch (unk139C) {
+                    case 0:
+                        armor = "Armor00";
+                        break;
+                    case 1:
+                        armor = "Armor01";
+                        break;
+                    case 2:
+                        armor = "Armor02";
+                        break;
+                    case 3:
+                        armor = "Armor03";
+                        break;
+                    case 4:
+                        armor = "Armor04";
+                        break;
+                    case 5:
+                        armor = "Armor05";
+                        break;
+                    case 6:
+                        armor = "Armor06";
+                        break;
+                    case 7:
+                        armor = "Armor07";
+                        break;
+                    case 8:
+                        armor = "Armor08";
+                        break;
+                    case 9:
+                        armor = "Armor09";
+                        break;
+                    case 10:
+                        armor = "Armor10";
+                        break;
+                    case 11:
+                        armor = "Armor11";
+                        break;
+                }
+            }
+            if (cuts) {
+                if (mSwitchParts->FUN_00501f58(armor, 4)) {
+                    unk1271 = 1;
+                }
+            } else if (mSwitchParts->FUN_00501f58(armor, hit->unk40)) {
+                if (blunt) {
+                    unk1271 = 0;
+                } else if (part == 2) {
+                    // the armour of these two only covers the front
+                    if (id == ID_MAJINI_ARMED05 || id == ID_MAJINI_ARMED_SET_A) {
+                        if (isHitFromFront(hit->unk40, *hit)) {
+                            unk1271 = 1;
+                        }
+                    } else {
+                        unk1271 = 1;
+                    }
+                } else if (part == 5 || part == 6) {
+                    if (isHitFromFront(hit->unk40, *hit)) {
+                        unk1271 = 1;
+                    }
+                } else {
+                    unk1271 = 1;
+                }
+            }
+        } else if (id == ID_EVIL_BELIEVER04) {
+            if (cuts || (part == 2 && !blunt)) {
+                unk1271 = 1;
+            }
+        }
+    }
+    return unk1271;
+}
+#endif
 
 // Probably makes its first body shape larger or small again, for the parasite.
 void uMajini::FUN_00580f18(bool on) {

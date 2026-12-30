@@ -38,7 +38,7 @@ class uMajini : public uMerceEnemy {
     virtual u32 vfB0() const;
     virtual void vfB4(const Unk00498bf0& hit, cCharaEffect::Handle& effect);
     virtual void vfC0(s32 state);
-    virtual u32 vfC4(s32 state);
+    virtual u32 vfC4(s32 jointNo);
     virtual void vfDC(u32 state, u32 arg1);
     virtual bool vfE0(u32 state);
     virtual bool vfF4();
@@ -92,7 +92,14 @@ class uMajini : public uMerceEnemy {
     u32 FUN_0057ebc8();           // of its rank and of whether it is a believer
     void FUN_00580f18(bool on);
     void FUN_00578d54(f32 damage);
-    bool FUN_0057daf8(const Unk00498bf0& hit); // probably whether the hit is on its parasite
+    s8 FUN_0057daf8(const Unk00498bf0* hit); // probably whether its armour stops the hit
+    // Probably whether the hit comes at the front of that joint. The name is ours.
+    bool isHitFromFront(u32 jointNo, const Unk00498bf0& hit) const {
+        Joint* joint = getJoint(jointNo);
+        const MtMatrix& world = joint ? joint->unk08 : vf4C(-1);
+        const MtVector4& front = world.v[2];
+        return MtDot(MtVector3(front), hit.unk18) < 0.0f;
+    }
     bool FUN_0057f7b8();
 
     // The speeds of the property list's group "追加配置モーション速度", motion speeds for added placements.
