@@ -8,6 +8,28 @@ MtObject* uBaseEffect::MyDTI::newInstance() const {
     return 0;
 }
 
+#ifdef NON_MATCHING
+// 35 of 143 words differ: parts of the turn, the place and the scale are in other registers, and the scale is read
+// later.
+void uBaseEffect::FUN_001d0e08(const MtQuaternion& quat, const MtVector3& pos, u32 order) {
+    mQuat = quat;
+    vf50(0);
+    mParentNo = -1;
+    mOfs = DAT_008edab0;
+    mPos = pos;
+    quatToMatrix(mQuat, unk120);
+    unk120.v[3] = MtVector4(mPos.x, mPos.y, mPos.z, 1.0f);
+    unkB0.v[0] = MtVector4(unk120.v[0].x * mScale.x, unk120.v[0].y * mScale.x, unk120.v[0].z * mScale.x,
+                           unk120.v[0].w * mScale.x);
+    unkB0.v[1] = MtVector4(unk120.v[1].x * mScale.y, unk120.v[1].y * mScale.y, unk120.v[1].z * mScale.y,
+                           unk120.v[1].w * mScale.y);
+    unkB0.v[2] = MtVector4(unk120.v[2].x * mScale.z, unk120.v[2].y * mScale.z, unk120.v[2].z * mScale.z,
+                           unk120.v[2].w * mScale.z);
+    unkB0.v[3] = unk120.v[3];
+    mOrder = order;
+}
+#endif
+
 void uBaseEffect::setEndType(u32 type) {
     mEndType = type;
 }
