@@ -61,6 +61,11 @@ class MtAllocator : public MtObject {
 // The allocators by the index a registration holds.
 extern MtAllocator* DAT_008ee120[];
 
+// Frees memory of the fifth of them; the name is ours.
+template <class T> inline void freeMemory(T* p) {
+    DAT_008ee120[4]->memFree(p);
+}
+
 // Memory for num elements from the allocator the registration names; the name is ours.
 template <class T> inline T* allocArray(const MtDTI& dti, u32 num) {
     u32 size = num * sizeof(T);

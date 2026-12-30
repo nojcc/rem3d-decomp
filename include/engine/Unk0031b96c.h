@@ -15,7 +15,7 @@ struct Unk0031b96c {
         return DAT_008ee120[4]->memAlloc(size, 16);
     }
     static void operator delete[](void* p) {
-        DAT_008ee120[4]->memFree(p);
+        freeMemory(p);
     }
 
     bool FUN_0031b96c(Unk001de250& reader); // loads it
