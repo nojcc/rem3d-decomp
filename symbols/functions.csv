@@ -2937,6 +2937,7 @@ vaddr,name,mangled
 00521f20,mercs::uMerceGarradorThink::vf6C,_ZN5mercs19uMerceGarradorThink4vf6CEv
 00521fe0,mercs::uMerceGarradorThink::vf78,_ZN5mercs19uMerceGarradorThink4vf78Ev
 00521fe4,mercs::uMerceGarradorThink::vf7C,_ZN5mercs19uMerceGarradorThink4vf7CEj
+0052204c,mercs::uMerceGarradorThink::FUN_0052204c,_ZN5mercs19uMerceGarradorThink12FUN_0052204cEv
 00522174,mercs::uMerceGarradorThink::FUN_00522174,_ZN5mercs19uMerceGarradorThink12FUN_00522174Ev
 00522210,mercs::uMerceGarradorThink::FUN_00522210,_ZN5mercs19uMerceGarradorThink12FUN_00522210Ev
 0052233c,mercs::uMerceGarradorThink::FUN_0052233c,_ZN5mercs19uMerceGarradorThink12FUN_0052233cEv
@@ -2944,6 +2945,7 @@ vaddr,name,mangled
 00522494,mercs::uMerceGarradorThink::FUN_00522494,_ZN5mercs19uMerceGarradorThink12FUN_00522494Ev
 005224fc,mercs::uMerceGarradorThink::FUN_005224fc,_ZN5mercs19uMerceGarradorThink12FUN_005224fcEv
 005226d0,mercs::uMerceGarradorThink::FUN_005226d0,_ZN5mercs19uMerceGarradorThink12FUN_005226d0EPKNS_14UnkGarradorNetE
+00522760,mercs::uMerceGarradorThink::FUN_00522760,_ZN5mercs19uMerceGarradorThink12FUN_00522760Ev
 00522894,mercs::uMerceGarradorThink::FUN_00522894,_ZN5mercs19uMerceGarradorThink12FUN_00522894Ev
 005228fc,mercs::uMerceGarradorThink::vf60,_ZN5mercs19uMerceGarradorThink4vf60Ev
 00522950,mercs::uMerceGarradorThink::vf68,_ZN5mercs19uMerceGarradorThink4vf68Ev

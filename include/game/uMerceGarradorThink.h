@@ -47,19 +47,25 @@ class uMerceGarradorThink : public uMerceThink {
     bool FUN_00521b58(f32 length, f32 arg, f32 height); // probably whether something is in front
     void FUN_00521cd8();                                // probably advances the timers and listens
     bool FUN_00522174();                                // whether the target is near enough to attack
+    void FUN_0052204c();                                // acts by how much it hates, while it can
     void FUN_00522210();
     void FUN_0052233c();
     void FUN_00522464(UnkGarradorNet* net);
     void FUN_00522494();
     void FUN_005224fc();
     void FUN_005226d0(const UnkGarradorNet* net);
+    void FUN_00522760(); // picks what to do next by how much it hates
     void FUN_00522894();
 
     // Probably how much it hates what is at the place it goes for: -1, 0 or 1. The name is ours.
     s32 getHateLevel() const {
         s32 level = -1;
         if (unk90.unk00 > 0) {
-            level = unk90.unk00 > 2;
+            if (unk90.unk00 <= 2) {
+                level = 0;
+            } else {
+                level = 1;
+            }
         }
         return level;
     }

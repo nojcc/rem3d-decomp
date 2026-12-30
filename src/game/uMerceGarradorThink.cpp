@@ -188,6 +188,29 @@ void uMerceGarradorThink::FUN_00521cd8() {
 }
 #endif
 
+void uMerceGarradorThink::FUN_0052204c() {
+    if (getHateLevel() == 1 && mActionNo == 6 && unk68->getMotion(0)->mSequence[0] & 0x40000000) {
+        unk68->unk1150 = 1;
+    }
+    if (!unk68->unk1150) {
+        return;
+    }
+    if (mActionNo == 2 && unk68->FUN_004fc714(unk68->mPos, unk90.unk08, unk68->getAngle().y) == 3) {
+        vf4C(6, 0, nullptr);
+    }
+    switch (getHateLevel()) {
+        case -1:
+        case 0:
+            FUN_00522894();
+            break;
+        case 1:
+            if (!FUN_00520600()) {
+                FUN_00522494();
+            }
+            break;
+    }
+}
+
 // NON_MATCHING: the original takes other registers, and works out the addresses of the two positions after loading
 // their heights.
 #ifdef NON_MATCHING
@@ -204,9 +227,6 @@ bool uMerceGarradorThink::FUN_00522174() {
 }
 #endif
 
-// NON_MATCHING: two words. The original sets the two results of the last test of getHateLevel in the other order. It
-// also calls FUN_00522494, which this inlines while the other callers are missing.
-#ifdef NON_MATCHING
 void uMerceGarradorThink::FUN_00522210() {
     uCharaBase* target = unk68->FUN_004fab58();
     if (!target) {
@@ -234,11 +254,7 @@ void uMerceGarradorThink::FUN_00522210() {
             break;
     }
 }
-#endif
 
-// NON_MATCHING: nine words. The original takes other registers around getHateLevel and sets the two results of its
-// last test in the other order. It also calls FUN_00522494, which this inlines while the other callers are missing.
-#ifdef NON_MATCHING
 void uMerceGarradorThink::FUN_0052233c() {
     if (FUN_005209d0()) {
         return;
@@ -266,12 +282,7 @@ void uMerceGarradorThink::FUN_0052233c() {
             break;
     }
 }
-#endif
 
-// NON_MATCHING: one word more. The original sets the zero of the last argument of vf4C once less and sets the two
-// results of getHateLevel's last test in the other order. It also calls FUN_00522494 and FUN_00522894, which this
-// inlines while the other callers are missing.
-#ifdef NON_MATCHING
 void uMerceGarradorThink::FUN_0052114c() {
     if (FUN_005209d0()) {
         return;
@@ -310,7 +321,6 @@ void uMerceGarradorThink::FUN_0052114c() {
             break;
     }
 }
-#endif
 
 void uMerceGarradorThink::FUN_00522464(UnkGarradorNet* net) {
     FUN_0054437c(&net->unk12, unk90);
@@ -383,6 +393,35 @@ void uMerceGarradorThink::FUN_00522494() {
     }
     unk3C = 1;
     vf4C(no, 0, 0);
+}
+
+void uMerceGarradorThink::FUN_00522760() {
+    if (!unk68->unk1150) {
+        return;
+    }
+    switch (getHateLevel()) {
+        case -1:
+            FUN_00522894();
+            break;
+        case 0:
+            if (unk68->FUN_004fc714(unk68->mPos, unk90.unk08, unk68->getAngle().y) == 3) {
+                vf4C(6, 0, nullptr);
+                break;
+            }
+            if (!FUN_00520600()) {
+                FUN_00522894();
+            }
+            break;
+        case 1:
+            if (unk68->FUN_004fc714(unk68->mPos, unk90.unk08, unk68->getAngle().y) == 3) {
+                vf4C(6, 0, nullptr);
+                break;
+            }
+            if (!FUN_00520600()) {
+                FUN_00522494();
+            }
+            break;
+    }
 }
 
 void uMerceGarradorThink::FUN_00522894() {
