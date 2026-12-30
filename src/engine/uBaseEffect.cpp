@@ -1,8 +1,11 @@
 #include "engine/uBaseEffect.h"
 
+#include "engine/MtSphere.h"
 #include "engine/rEffectList.h"
+#include "engine/sCamera.h"
 #include "engine/sEffect.h"
 #include "engine/sMain.h"
+#include "engine/uCamera.h"
 
 MtObject* uBaseEffect::MyDTI::newInstance() const {
     return 0;
@@ -471,6 +474,50 @@ u32 uBaseEffect::FUN_006be484(const rEffectList::ParticleParam* param) const {
     }
     return flags;
 }
+
+#ifdef NON_MATCHING
+// Not matching (46 of 133 words): the sphere's address and the view are set up in the other order, and the corners
+// of the box are scaled one after the other where the original mixes the two.
+bool uBaseEffect::FUN_006be688(u32 view) {
+    const rEffectList::Header* header = mpEffectList->getHeader();
+    const rEffectList::Bounds* bounds = header->getBounds();
+    if (!bounds) {
+        return false;
+    }
+    f32 scale = mScale.x > mScale.y ? mScale.x : mScale.y;
+    if (mScale.z > scale) {
+        scale = mScale.z;
+    }
+    u32 type = header->unk04_20;
+    if (type & 4) {
+        const uCamera* camera = DAT_008be7a8->getViewport(static_cast<u8>(view)).mpCamera;
+        if (camera && (mPos - camera->getCameraPos()).lengthSq() > bounds->mDistanceSq) {
+            return true;
+        }
+    }
+    if (type & 1) {
+        MtSphere sphere;
+        sphere.set(mPos, bounds->mRadius * scale);
+        if (DAT_008be7a8->FUN_00659b64(view, sphere)) {
+            return false;
+        }
+    }
+    if (type & 2) {
+        MtAABB box;
+        box.min = bounds->mBox.min * scale;
+        box.max = bounds->mBox.max * scale;
+        box.min += mPos;
+        box.max += mPos;
+        if (DAT_008be7a8->FUN_00659a70(view, box)) {
+            return false;
+        }
+    }
+    if (type & 3) {
+        return true;
+    }
+    return false;
+}
+#endif
 
 bool uBaseEffect::getSchedulerMode() const {
     return (mFlag & 4) != 0;

@@ -68,6 +68,7 @@ class uBaseEffect : public uCoord {
     void FUN_001d3e14(const MtVector3& dir, const MtVector3& pos, u32 order, u32 axisType);
     void setAxisType(u32 type);
     u32 FUN_001d13cc(u32 flags, u32* no);
+    bool FUN_006be688(u32 view);  // probably whether the effect is out of a viewport's view
     void FUN_001d13c8(u32 value); // the setter of properties that cannot be set
     void setEventMode(bool mode);
     void setLoopFrame(u32 frame);

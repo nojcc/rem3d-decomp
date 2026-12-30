@@ -127,6 +127,13 @@ class rEffectList : public cResource {
         u32 unk48_16 : 16;
     };
 
+    // What an effect is left out of a drawing by; probably.
+    struct Bounds {
+        MtAABB mBox;     // around the effect, at a scale of 1
+        f32 mRadius;     // of a sphere around it, at a scale of 1
+        f32 mDistanceSq; // how far, squared, a camera sees it from
+    };
+
     // The start of the file's data.
     struct Header {
         u32 unk00_0 : 1;
@@ -139,9 +146,12 @@ class rEffectList : public cResource {
         u32 mBoundaryType : 4;
         u32 unk04_20 : 4;
         u32 unk04_24 : 8;
-        u32 unk08_0 : 16;
+        u32 unk08_0 : 16;  // the offset of a Bounds from the header, or 0
         u32 unk08_16 : 16; // the offset of an Unk48 from the header, or 0
 
+        const Bounds* getBounds() const {
+            return unk08_0 ? reinterpret_cast<const Bounds*>(reinterpret_cast<const u8*>(this) + unk08_0) : 0;
+        }
         const Unk48* getUnk48() const {
             return unk08_16 ? reinterpret_cast<const Unk48*>(reinterpret_cast<const u8*>(this) + unk08_16) : 0;
         }
