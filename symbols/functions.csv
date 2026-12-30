@@ -3432,6 +3432,7 @@ vaddr,name,mangled
 0058a950,mercs::uPlayer::FUN_0058a950,_ZN5mercs7uPlayer12FUN_0058a950Eb
 0058b810,mercs::uWeapon::FUN_0058b810,_ZN5mercs7uWeapon12FUN_0058b810Ev
 0058ba38,mercs::uWeapon::vfC8,_ZN5mercs7uWeapon4vfC8Ev
+0058ba7c,mercs::uWeapon::vf74,_ZN5mercs7uWeapon4vf74EP9cResourcej
 0058bb84,mercs::uWeapon::FUN_0058bb84,_ZN5mercs7uWeapon12FUN_0058bb84Eji
 0058c5d8,mercs::uWeapon::vfEC,_ZN5mercs7uWeapon4vfECEv
 0058c670,mercs::uWeapon::vfCC,_ZN5mercs7uWeapon4vfCCEv
@@ -3867,6 +3868,7 @@ vaddr,name,mangled
 005e8fac,mercs::cObjectAdjust::FUN_005e8fac,_ZN5mercs13cObjectAdjust12FUN_005e8facEv
 005e9270,mercs::cObjectAdjust::FUN_005e9270,_ZN5mercs13cObjectAdjust12FUN_005e9270Ebf
 005e9fa8,mercs::cEventCollision::FUN_005e9fa8,_ZN5mercs15cEventCollision12FUN_005e9fa8Eii
+005e9fd8,mercs::cEventCollision::FUN_005e9fd8,_ZN5mercs15cEventCollision12FUN_005e9fd8EPNS_15rEventCollisionEP8MtObject
 005eb230,mercs::cEventCollision::vf10,_ZN5mercs15cEventCollision4vf10EP14MtPropertyList
 005eb6b0,mercs::cEventCollision::FUN_005eb6b0,_ZN5mercs15cEventCollision12FUN_005eb6b0Ev
 005eb6c4,mercs::cEventCollision::FUN_005eb6c4,_ZN5mercs15cEventCollision12FUN_005eb6c4Eib
@@ -3878,6 +3880,7 @@ vaddr,name,mangled
 005eb880,mercs::cEventCollision::cEventCollision,_ZN5mercs15cEventCollisionC1Ev
 005eb8f8,mercs::cEventCollision::~cEventCollision,_ZN5mercs15cEventCollisionD0Ev
 005eb924,mercs::cEventCollision::~cEventCollision,_ZN5mercs15cEventCollisionD1Ev
+005eba00,mercs::cEventCollision::operator new,_ZN5mercs15cEventCollisionnwEjj
 005ec39c,mercs::cFightCollision::FUN_005ec39c,_ZN5mercs15cFightCollision12FUN_005ec39cEPNS_16rCollisionAdjustEPNS_10uCharaBaseEjj
 005ed648,mercs::cFightCollision::FUN_005ed648,_ZN5mercs15cFightCollision12FUN_005ed648Ev
 005ed758,mercs::cFightCollision::FUN_005ed758,_ZN5mercs15cFightCollision12FUN_005ed758Ej

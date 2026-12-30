@@ -44,6 +44,20 @@ void uWeapon::vf88() {
 }
 #endif
 
+// Takes an rEventCollision for itself; other resources go to uCharaBase.
+// 13 words of 66 differ: the class check keeps the registration and the running program's in each other's register,
+// and the last call's two arguments are moved in the other order.
+#ifdef NON_MATCHING
+bool uWeapon::vf74(cResource* resource, u32 no) {
+    if (isA<rEventCollision>(resource)) {
+        unkF94.reset(new (16) cEventCollision);
+        unkF94->FUN_005e9fd8(static_cast<rEventCollision*>(resource), this);
+        return true;
+    }
+    return uCharaBase::vf74(resource, no);
+}
+#endif
+
 // Whether a class is one of the shells a launcher fires. The name is ours.
 inline bool unkIsLauncherShell(u32 no) {
     switch (no) {
