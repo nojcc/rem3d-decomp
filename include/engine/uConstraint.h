@@ -61,6 +61,8 @@ class uConstraint : public cUnit {
     bool FUN_001d442c(uModel* model, u32 no);
     void FUN_001d5c9c(f32 blend, f32 speed);
     void FUN_001d5ce0(); // sorts the joint's list by mPri
+    // Probably the matrix that joint no of model hangs from; the identity without a model.
+    MtMatrix FUN_001d5594(uModel* model, s32 no);
 
     // The matrix at pos with x as its x axis and z as near its z axis as that allows; only the position is set when
     // x and z are parallel.

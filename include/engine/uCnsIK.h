@@ -121,6 +121,11 @@ class uCnsIK : public uConstraint {
     // Works out each joint of info from the one before it, the first from its joint's parent on model: unk88 as the
     // product of unk148 and unk48, and unkC8 as that taken into the one before.
     void FUN_00631698(uModel* model, JointInfo* info, s32 num);
+    // Probably bend the chain's three or four joints so that the last reaches offset from the first.
+    void FUN_0062c368(JointInfo* info0, JointInfo* info1, JointInfo* info2, const MtVector3& offset,
+                      const MtMatrix& rot, const MtMatrix& parent);
+    void FUN_0062ce5c(JointInfo* info0, JointInfo* info1, JointInfo* info2, JointInfo* info3, const MtVector3& offset,
+                      const MtMatrix& rot, const MtMatrix& parent);
 
     // The accessors of the properties of these names.
     JointInfo* FUN_0062ea28(u32 index); // "mJointInfo"

@@ -850,6 +850,7 @@ vaddr,name,mangled
 001d4c44,uConstraint::vf4C,_ZN11uConstraint4vf4CEj
 001d4c4c,uConstraint::FUN_001d4c4c,_ZN11uConstraint12FUN_001d4c4cER8MtMatrixRK9MtVector3S4_RK9MtVector4
 001d4d8c,uConstraint::FUN_001d4d8c,_ZN11uConstraint12FUN_001d4d8cER8MtMatrixRK9MtVector3S4_RK9MtVector4
+001d5594,uConstraint::FUN_001d5594,_ZN11uConstraint12FUN_001d5594EP6uModeli
 001d5b84,uConstraint::vf48,_ZN11uConstraint4vf48Ev
 001d5b8c,app::uCnsGlobalRotX::vf3C,_ZN3app14uCnsGlobalRotX4vf3CEv
 001d5b90,uConstraint::vf3C,_ZN11uConstraint4vf3CEv
@@ -4996,6 +4997,8 @@ vaddr,name,mangled
 0062bf14,uChain::FUN_0062bf14,_ZN6uChain12FUN_0062bf14Ej
 0062c0ec,uChain::uChain,_ZN6uChainC1Ev
 0062c2dc,uChain::~uChain,_ZN6uChainD0Ev
+0062c368,uCnsIK::FUN_0062c368,_ZN6uCnsIK12FUN_0062c368EPNS_9JointInfoES1_S1_RK9MtVector3RK8MtMatrixS7_
+0062ce5c,uCnsIK::FUN_0062ce5c,_ZN6uCnsIK12FUN_0062ce5cEPNS_9JointInfoES1_S1_S1_RK9MtVector3RK8MtMatrixS7_
 0062e2c4,uCnsIK::vf84,_ZN6uCnsIK4vf84ER9MtVector3RN10sCollision12TriangleInfoE
 0062e5e4,uCnsIK::vf64,_ZN6uCnsIK4vf64Ev
 0062e5ec,uCnsIK::vf60,_ZN6uCnsIK4vf60EP9cResource
@@ -5036,6 +5039,7 @@ vaddr,name,mangled
 006352f4,uCnsIK::FUN_006352f4,_ZN6uCnsIK12FUN_006352f4Ev
 006352fc,uCnsIK::uCnsJoint::vf10,_ZN6uCnsIK9uCnsJoint4vf10EP14MtPropertyList
 00635350,uCnsIK::uCnsJoint::MyDTI::~MyDTI,_ZN6uCnsIK9uCnsJoint5MyDTID1Ev
+00635354,uCnsIK::uCnsJoint::vf54,_ZN6uCnsIK9uCnsJoint4vf54EPN6uModel5JointEPS1_
 00638588,uCnsIK::uCnsJoint::vf5C,_ZN6uCnsIK9uCnsJoint4vf5CEv
 0063858c,uCnsIK::uCnsJoint::vf58,_ZN6uCnsIK9uCnsJoint4vf58Ev
 00638590,uCnsIK::uCnsJoint::~uCnsJoint,_ZN6uCnsIK9uCnsJointD0Ev

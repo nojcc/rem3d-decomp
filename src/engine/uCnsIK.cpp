@@ -746,6 +746,190 @@ bool uCnsIK::vf80(MtMatrix& m, const MtMatrix& parent, MtVector3* axis, f32 rotM
 }
 #endif
 
+// NON_MATCHING: the steps are the original's, but its small helpers are all in place, where ours calls several of
+// them, and it writes the products on the way up the joints straight into the matrix.
+#ifdef NON_MATCHING
+void uCnsIK::vf54(uModel::Joint* joint, uModel* model) {
+    if (!mEnable || !(mBlendWeight > FLT_EPSILON)) {
+        return;
+    }
+    switch (mJointNum) {
+        case 3:
+            if (mJointInfo[0].mJntNo == mJointInfo[1].mJntNo || mJointInfo[0].mJntNo == mJointInfo[2].mJntNo ||
+                mJointInfo[1].mJntNo == mJointInfo[2].mJntNo) {
+                return;
+            }
+            break;
+        case 4:
+            if (mJointInfo[0].mJntNo == mJointInfo[1].mJntNo || mJointInfo[0].mJntNo == mJointInfo[2].mJntNo ||
+                mJointInfo[0].mJntNo == mJointInfo[3].mJntNo || mJointInfo[1].mJntNo == mJointInfo[2].mJntNo ||
+                mJointInfo[1].mJntNo == mJointInfo[3].mJntNo || mJointInfo[2].mJntNo == mJointInfo[3].mJntNo) {
+                return;
+            }
+            break;
+        default:
+            return;
+    }
+    unkBC = 0;
+    if (!FUN_006302c0(model, mJointInfo, mJointNum, unk16C, unk170)) {
+        return;
+    }
+
+    MtMatrix base;
+    {
+        MtVector3 reach = MtVector3(mJointInfo[mEffNo].unk08.v[3]) - MtVector3(mJointInfo[0].unk08.v[3]);
+        MtVector3 side = MtVector3(mJointInfo[0].unk08.v[2]);
+        FUN_001d4d8c(base, reach, side, mJointInfo[0].unk08.v[3]);
+    }
+
+    bool useEffector = true;
+    bool useUp = true;
+    if (mEffectorTargetModelEnable && mUpVectorTargetModelEnable && unkCB4 == unkCBC) {
+        useEffector = false;
+        useUp = false;
+    }
+    MtVector3 effectorPos = mEffectorPos;
+    if (!unkCC4 && !mEffectorTargetModelEnable) {
+        mEffectorPos = MtVector3(mJointInfo[mEffNo].unk08.v[3]);
+    }
+
+    if (mEffectorControl) {
+        MtMatrix m;
+        if (mEffectorControl & 8) {
+            uModel::Joint* parent = mJointInfo[mEffNo].getJoint();
+            m = parent->FUN_00719cbc();
+            while (parent->mParent != 255) {
+                parent = &mpModel->unk25C[parent->mParent];
+                MtMatrix local;
+                m = product(m, quatTransToMatrix(parent->mQuat, parent->mTrans, local));
+            }
+            m = product(m, mpModel->vf4C(-1));
+        } else {
+            m = mJointInfo[mEffNo].unk08;
+        }
+        mEffectorPos = MtVector3(m.v[3]);
+
+        if (mEffectorControl & 4) {
+            MtVector3 center;
+            if (mCenterRefJntNo == -1 || mpModel->getJointIndex(mCenterRefJntNo) == 255) {
+                center = mpModel->getPos() + rotate(mCenterPosOffset, mpModel->vf4C(-1));
+            } else {
+                center = mpModel->getJoint(mCenterRefJntNo)->mTrans + rotate(mCenterPosOffset, mpModel->vf4C(-1));
+            }
+            MtVector3 rel = mEffectorPos - center;
+            MtVector3 local = rotate(rel, inverseRigid(mpModel->vf4C(-1)));
+            MtVector3 scaled(local.x * mTransScale.x, local.y * mTransScale.y, local.z * mTransScale.z);
+            mEffectorPos = center + rotate(scaled, mpModel->vf4C(-1));
+        }
+        if (mEffectorControl & 1) {
+            MtVector3 flat(mEffectorPos.x - mpModel->getPos().x, 0.0f, mEffectorPos.z - mpModel->getPos().z);
+            MtVector3 turned = rotate(flat, mOffsetMat);
+            MtVector3 level(turned.x, 0.0f, turned.z);
+            f32 height = sqrtf(turned.lengthSq() - level.lengthSq());
+            if (turned.y < 0.0f) {
+                mEffectorPos.y -= height;
+            } else {
+                mEffectorPos.y += height;
+            }
+            mEffectorPos += MtVector3(mOffsetMat.v[3]);
+        }
+        if (mEffectorControl & 2) {
+            mJointInfo[mEffNo].getJoint()->unk08 = product(m, mOffsetMat);
+        } else {
+            unk68 = m;
+        }
+    }
+
+    if (mEffectorTargetModelEnable && useEffector && unkCB0) {
+        uModel::Joint* target = unkCB0->getJoint(unkCB4);
+        if (target) {
+            mEffectorPos = MtVector3(target->unk08.v[3]);
+        }
+    }
+    if (unkCC4) {
+        mEffectorPos = effectorPos;
+    }
+
+    if (!unkCC6 && !mUpVectorTargetModelEnable) {
+        MtVector3 reach = MtVector3(mJointInfo[mEffNo].unk08.v[3]) - MtVector3(mJointInfo[0].unk08.v[3]);
+        MtVector3 side = MtVector3(mJointInfo[0].unk08.v[2]);
+        FUN_001d4d8c(base, reach, side, mJointInfo[0].unk08.v[3]);
+        MtVector3 axis = MtCross(side, mEffectorPos - MtVector3(mJointInfo[0].unk08.v[3]));
+        axis *= 1.0f / axis.length();
+        axis *= 100.0f;
+        mUpVectorPos = MtVector3(mJointInfo[0].unk08.v[3]) + mEffectorPos;
+        mUpVectorPos *= 0.5f;
+        mUpVectorPos += axis;
+    } else if (unkCC6 || useUp) {
+        if (mUpVectorTargetModelEnable && useUp) {
+            uModel::Joint* target = unkCB8->getJoint(unkCBC);
+            if (target) {
+                mUpVectorPos = MtVector3(target->unk08.v[3]);
+            }
+        }
+        FUN_001d4c4c(base, mEffectorPos - MtVector3(mJointInfo[0].unk08.v[3]),
+                     mUpVectorPos - MtVector3(mJointInfo[0].unk08.v[3]), mJointInfo[0].unk08.v[3]);
+    }
+
+    MtMatrix parent;
+    if (static_cast<u8>(unkB28) == 1) {
+        MtMatrix turn;
+        rotationXYZ(unkB30.x, unkB30.y, unkB30.z, turn);
+        MtMatrix m = product(turn, FUN_001d5594(model, mJointInfo[0].mJntNo));
+        MtVector3 x;
+        MtVector3 y;
+        getAxis(m, unk16C, x);
+        getAxis(m, unk170, y);
+        FUN_001d4c4c(m, x, y, m.v[3]);
+        parent = m;
+    } else {
+        parent = base;
+    }
+
+    if (!unkCC5) {
+        unk68 = mJointInfo[mEffNo].getJoint()->unk08;
+    }
+    mJointInfo[mEffNo].unk48 = mJointInfo[mEffNo].unk08;
+    if (mCollisionEnable && !unkB20) {
+        switch (vf84(mEffectorPos, unkD0)) {
+            case 1:
+                unkBC |= 5;
+                break;
+            case 2:
+                unkBC |= 4;
+                break;
+        }
+    }
+
+    MtVector3 pos = mEffectorPos;
+    MtVector3 offset = mEffectorPos - MtVector3(base.v[3]);
+    MtVector3 up = MtVector3(base.v[2]);
+    unk168 = false;
+    MtMatrix rot = MtMatrix::identity();
+    if (mEffectorLimitEnable) {
+        unk168 = vf7C(rot, offset, pos, up, unkB18 ? 0 : &unkA8, parent, mEffPitchMin, mEffPitchMax, mEffRotMin,
+                      mEffRotMax, mEffDistMin * mJointInfo[0].unk198, mEffDistMax * mJointInfo[0].unk198);
+    } else {
+        FUN_001d4d8c(rot, offset, up, base.v[3]);
+    }
+    if (!unkCC4) {
+        mEffectorPos = pos;
+    }
+
+    if (mJointNum == 3) {
+        FUN_0062c368(&mJointInfo[0], &mJointInfo[1], &mJointInfo[2], offset, rot, parent);
+    } else if (mJointNum == 4) {
+        FUN_0062ce5c(&mJointInfo[0], &mJointInfo[1], &mJointInfo[2], &mJointInfo[3], offset, rot, parent);
+    } else {
+        for (s32 i = 0; i < mJointNum; i++) {
+            mJointInfo[i].unk48 = mJointInfo[i].unk08;
+        }
+    }
+    FUN_00631698(model, mJointInfo, mJointNum);
+    mJointInfo[0].mCnsJoint.vf54(joint, model);
+}
+#endif
+
 cResource* uCnsIK::vf64() {
     return mpCnsIKRes;
 }
