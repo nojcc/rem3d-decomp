@@ -224,6 +224,7 @@ vaddr,name,mangled
 0014bd00,rGrassWind::cParamSet::MyDTI::~MyDTI,_ZN10rGrassWind9cParamSet5MyDTID1Ev
 0014bdf4,rGrassWind::cParamSet::cParamSet,_ZN10rGrassWind9cParamSetC1Ej
 0014c1b0,rScheduler::FUN_0014c1b0,_ZN10rScheduler12FUN_0014c1b0Ev
+0014d0e4,sCollision::SbcInfoBase::FUN_0014d0e4,_ZN10sCollision11SbcInfoBase12FUN_0014d0e4ERNS_7SbcInfoE
 0014d2d8,sCollision::SbcInfoBase::vf10,_ZN10sCollision11SbcInfoBase4vf10EP14MtPropertyList
 0014d34c,sCollision::SbcInfoBase::~SbcInfoBase,_ZN10sCollision11SbcInfoBaseD0Ev
 0014d3cc,sCollision::SbcLockInfo::~SbcLockInfo,_ZN10sCollision11SbcLockInfoD0Ev

@@ -9,6 +9,57 @@ MT_NEW_INSTANCE(sCollision::SbcLockInfo)
 void sCollision::SbcInfoBase::vf10(MtPropertyList*) {
 }
 
+#ifdef NON_MATCHING
+// For the index -1 the original makes a null pointer and then tests it; ours goes straight to the end there,
+// and the registers differ from then on.
+void sCollision::SbcInfoBase::FUN_0014d0e4(SbcInfo& info) {
+    info.unk18 = unk18;
+    Sbc* sbc = mpInstance->findSbc(unk04);
+    if (sbc) {
+        Sbc::Parts* parts = sbc->getParts(unk0C);
+        rCollision* mesh = sbc->unk54;
+        info.unk04 = unk04;
+        info.unk08 = unk08;
+        info.unk0C = unk0C;
+        info.unk10 = unk10;
+        info.unk14 = unk14;
+        info.unk1C = unk1C;
+        if (mesh) {
+            info.unk34 = &mesh->unkB4[unk0C];
+            info.unk38 = mesh->unkC0 + mesh->unkB4[unk0C].unk34 + unk14;
+            info.unk3C = mesh->unkC4 + mesh->unkB4[unk0C].unk3C;
+            info.unk40 = mesh->unkB8 + (mesh->unkC0 + mesh->unkB4[unk0C].unk34 + unk14)->unk12;
+            if (parts->mMatrixInfo.mFlgMoveEnable) {
+                info.unk48 = parts->mMatrixInfo.mFlgMoveEnable;
+                info.unk49 = parts->mMatrixInfo.mFlgMatResetSet;
+                info.unk4C[0] = parts->mMatrixInfo.unk0C[0];
+                info.unk4C[1] = parts->mMatrixInfo.unk18[0];
+                info.unk4C[2] = parts->mMatrixInfo.unk0C[2];
+                info.unk4C[3] = parts->mMatrixInfo.unk18[2];
+            } else if (sbc->unk2C.mFlgMoveEnable) {
+                info.unk48 = sbc->unk2C.mFlgMoveEnable;
+                info.unk49 = sbc->unk2C.mFlgMatResetSet;
+                info.unk4C[0] = sbc->unk2C.unk0C[0];
+                info.unk4C[1] = sbc->unk2C.unk18[0];
+                info.unk4C[2] = sbc->unk2C.unk0C[2];
+                info.unk4C[3] = sbc->unk2C.unk18[2];
+            } else {
+                info.unk48 = false;
+                info.unk49 = true;
+                info.unk4C[0] = &MtMatrix::identity();
+                info.unk4C[1] = &MtMatrix::identity();
+                info.unk4C[2] = &MtMatrix::identity();
+                info.unk4C[3] = &MtMatrix::identity();
+            }
+        }
+        info.unk1C = unk1C;
+        info.unk28 = unk28;
+        info.unk20 = unk20;
+        info.unk24 = unk24;
+    }
+}
+#endif
+
 void sCollision::SbcInfo::vf18() {
     unk04 = 0xffffffff;
     unk1C = 0xffffffff;

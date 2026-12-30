@@ -643,6 +643,7 @@ class sCollision : public cSystem {
         u32 unk14;
     };
 
+    class SbcInfo;
     class SbcInfoBase : public MtObject {
         MT_CLASS(SbcInfoBase)
 
@@ -650,13 +651,20 @@ class sCollision : public cSystem {
         // The original has zero in the slot of vf18: nothing is known of its body.
         virtual void vf18();
 
+        // Fills info from this, with what it points to in the mesh and the matrices of the part.
+        void FUN_0014d0e4(SbcInfo& info);
+
         u32 unk04; // the index of the sbc met
         u32 unk08; // the same again
         u32 unk0C; // the index of its part
-        char unk10[0x8];
+        u32 unk10;
+        u32 unk14; // the index of the polygon in the part
         u32 unk18;
         u32 unk1C;
-        char unk20[0x12];
+        u32 unk20;
+        u32 unk24;
+        u32 unk28;
+        char unk2C[0x6];
         bool unk32;
     };
 
@@ -673,9 +681,9 @@ class sCollision : public cSystem {
         void FUN_0017b838(u32 sbcIndex, u32 matrix, u32 other);
 
         const rCollision::PartsInfo* unk34;
-        u32 unk38;
+        const rCollision::Polygon* unk38;
         const rCollision::Vertex* unk3C; // the first of the part
-        u32 unk40;
+        const rCollision::Material* unk40;
         char unk44[0x4];
         bool unk48; // mFlgMoveEnable of the matrices
         bool unk49; // mFlgMatResetSet of the matrices
