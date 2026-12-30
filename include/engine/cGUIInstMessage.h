@@ -6,6 +6,7 @@
 #include "engine/cGUIInstNull.h"
 #include "engine/sGUI.h"
 
+class cGUIObjMessage;
 class rGUIFont;
 struct cGUITextState;
 
@@ -40,6 +41,7 @@ struct cGUITextNode {
 class Unk002f6840 {
   public:
     explicit Unk002f6840(const MtObject* instance);
+    explicit Unk002f6840(const cGUIObjMessage* object);
     ~Unk002f6840();
     void FUN_002f473c(rGUIFont* font);
     void FUN_002f47d4(f32 width, f32 height);
