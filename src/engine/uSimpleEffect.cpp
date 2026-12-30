@@ -230,8 +230,8 @@ void uSimpleEffect::FUN_00219ac0() {
             break;
     }
     if (unk1B8->unk00_16) {
-        const rEffectList::ParticleParam::Unk3C* record = unk1B8->getUnk3C();
-        if (record && (record->unk00 & 0x20000000)) {
+        const rEffectList::DistanceFade* fade = unk1B8->getDistanceFade();
+        if (fade && (fade->mFlags & 0x2000)) {
             unk1C4_16 += 6;
         }
     }

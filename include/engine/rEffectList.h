@@ -60,16 +60,27 @@ class rEffectList : public cResource {
         u32 unk10[1];
     };
 
+    // How what is near a camera or far from it fades out. The names are ours.
+    struct DistanceFade {
+        u32 unk00_0 : 16;
+        // 0x2000: the alpha fades with the distance (tested at 0x6518ac); 0x4000: nothing is drawn nearer than
+        // mNearEnd; 0x8000: nothing farther than mFarStart
+        u32 mFlags : 16;
+        char unk04[0xc];
+        f32 mNearStart;    // nothing is drawn this near
+        f32 mNearEnd;      // from here on the alpha is whole
+        f32 mFarStart;     // from here on it fades again
+        f32 mFarEnd;       // nothing is drawn this far
+        f32 mAngleFade[2]; // probably the angles that the fade with the direction of view runs between
+        f32 mAlphaFloor;   // the alpha does not fade below this
+        f32 unk2C;
+    };
+
     // What the particles of an effect are made from. Each type of effect adds its own members.
     struct ParticleParam {
-        // A record that some of them have, unk3C_16 bytes from their start.
-        struct Unk3C {
-            u32 unk00;
-        };
-
         u32 unk00_0 : 8;  // added to the unit's draw mode
         u32 unk00_8 : 8;  // probably how the particles are blended
-        u32 unk00_16 : 1; // whether it has an Unk3C
+        u32 unk00_16 : 1; // whether it has a DistanceFade; only uSimpleEffect shows this
         u32 unk00_17 : 1;
         u32 unk00_18 : 6;
         u32 unk00_24 : 8;
@@ -114,8 +125,8 @@ class rEffectList : public cResource {
         const Unk0065197c* getKeys(u32 offset) const {
             return offset ? reinterpret_cast<const Unk0065197c*>(reinterpret_cast<const u8*>(this) + offset) : 0;
         }
-        const Unk3C* getUnk3C() const {
-            return unk3C_16 ? reinterpret_cast<const Unk3C*>(reinterpret_cast<const u8*>(this) + unk3C_16) : 0;
+        const DistanceFade* getDistanceFade() const {
+            return unk3C_16 ? reinterpret_cast<const DistanceFade*>(reinterpret_cast<const u8*>(this) + unk3C_16) : 0;
         }
     };
 
@@ -214,17 +225,6 @@ class rEffectList : public cResource {
     struct Unk74 {
         char unk00[0x20];
         MtFloat3 unk20; // probably where the effect is placed
-    };
-
-    // How what is near a camera or far from it fades out. The names are ours.
-    struct DistanceFade {
-        u32 unk00_0 : 16;
-        u32 mFlags : 16; // 0x4000: nothing is drawn nearer than mNearEnd; 0x8000: nothing farther than mFarStart
-        char unk04[0xc];
-        f32 mNearStart; // nothing is drawn this near
-        f32 mNearEnd;   // from here on the alpha is whole
-        f32 mFarStart;  // from here on it fades again
-        f32 mFarEnd;    // nothing is drawn this far
     };
 
     struct Unk48 {
