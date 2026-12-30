@@ -20,4 +20,9 @@ template <class T> inline T MtMax(T a, T b) {
     return a > b ? a : b;
 }
 
+// What is left of x after as many whole y as fit, toward zero. The name is ours.
+inline f32 MtFmod(f32 x, f32 y) {
+    return x - static_cast<s32>(x / y) * y;
+}
+
 #endif

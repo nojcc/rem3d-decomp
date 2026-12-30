@@ -40,6 +40,10 @@ struct MtRange {
     }
     MtRange(const MtRange& r) : low(r.low), width(r.width) {
     }
+    // The value that far along the range, from 0 to 1. The name is ours.
+    f32 at(f32 t) const {
+        return low + width * t;
+    }
     f32 middle() const {
         return low + width * 0.5f;
     }

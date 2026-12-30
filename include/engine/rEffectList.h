@@ -1,6 +1,8 @@
 #ifndef ENGINE_R_EFFECT_LIST_H
 #define ENGINE_R_EFFECT_LIST_H
 
+#include "engine/MtColor.h"
+#include "engine/MtVector.h"
 #include "engine/cResource.h"
 
 // A list of effects, declared as far as its users need. The names of the members and of the structure are ours.
@@ -17,8 +19,60 @@ class rEffectList : public cResource {
 
     // What the rest of the data holds, declared by the users that read it.
     struct Unk00;
-    struct ParticleParam;
     struct Unk74;
+
+    // What the particles of an effect are made from. Each type of effect adds its own members.
+    struct ParticleParam {
+        u32 unk00_0 : 8;  // added to the unit's draw mode
+        u32 unk00_8 : 8;  // probably how the particles are blended
+        u32 unk00_16 : 1; // whether it has an Unk3C
+        u32 unk00_17 : 7;
+        u32 unk00_24 : 8;
+        u32 unk04; // flags
+        u32 unk08;
+        char unk0C[8];
+        u32 unk14_0 : 16;
+        u32 unk14_16 : 8; // a number and the range above it
+        u32 unk14_24 : 8;
+        u32 unk18_0 : 12;
+        u32 unk18_12 : 4;
+        u32 unk18_16 : 16;
+        char unk1C[0xc];
+        MtRange unk28; // probably the size
+        char unk30[0xc];
+        u32 unk3C_0 : 16;
+        u32 unk3C_16 : 16;
+        u32 unk40_0 : 8;
+        u32 unk40_8 : 24;
+        char unk44[4];
+        MtColor unk48[2];
+        u32 unk50_0 : 16;
+        u32 unk50_16 : 8; // a number and the range above it
+        u32 unk50_24 : 8;
+        u32 unk54_0 : 16; // a number and the range above it
+        u32 unk54_16 : 16;
+        f32 unk58; // probably the animation's speed
+        char unk5C[0x114];
+    };
+
+    struct ParticleParam2 : public ParticleParam {
+        MtRange unk170[3];
+        char unk188[0x18];
+        u32 unk1A0; // flags
+        char unk1A4[0x1c];
+        MtRange unk1C0;
+        MtRange unk1C8;
+    };
+
+    struct ParticleParam20 : public ParticleParam {
+        MtRange unk170;
+        char unk178[8];
+        MtRange unk180;
+        char unk188[8];
+        MtRange unk190;
+        char unk198[8];
+        MtVector2 unk1A0; // what the two sizes are multiplied by
+    };
 
     // The first words of the records that start the data.
     struct Unk64 {

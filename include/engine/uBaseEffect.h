@@ -7,6 +7,10 @@
 
 class rEffectList;
 
+// Tables of 4096 random numbers: any 32 bits, and from 0 to 1. Probably.
+extern const u32 DAT_008b6588[];
+extern const f32 DAT_008ba588[];
+
 // The base of the effects. The members that uEffect declares as properties have the engine's names; the others are
 // named after their offsets or have names of ours.
 class uBaseEffect : public uCoord {

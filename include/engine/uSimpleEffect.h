@@ -36,6 +36,10 @@ class uSimpleEffect : public uBaseEffect {
         virtual ~Particle() {
         }
 
+        bool isAlive() const {
+            return unk24_24;
+        }
+
         u32 unk04;
         MtVector3 mPos;
         Particle* mpPrev;
@@ -115,6 +119,26 @@ class uSimpleEffect : public uBaseEffect {
         unk1B8 = 0;
         unk1C2 = 0;
         unk1C4_8 = 6;
+    }
+
+    // The next random number from 0 to 1. The name is ours.
+    f32 randomValue() {
+        return DAT_008ba588[++unk1D8 & 0xfff];
+    }
+
+    // A value of a range, taken at random. The name is ours.
+    f32 random(const MtRange& range) {
+        f32 value = randomValue();
+        return range.at(value);
+    }
+
+    // Sets the particle's values from number i to the third, each at random from its range. The name is ours.
+    void random3(Particle* particle, const rEffectList::ParticleParam2* param, s32 i) {
+        while (i < 3) {
+            f32 value = randomValue();
+            particle->unk50[i] = param->unk170[i].at(value);
+            ++i;
+        }
     }
 
     Particle* mpParticle;

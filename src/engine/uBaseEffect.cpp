@@ -4,8 +4,6 @@
 #include "engine/sEffect.h"
 #include "engine/sMain.h"
 
-extern const u32 DAT_008b6588[]; // random numbers, probably
-
 MtObject* uBaseEffect::MyDTI::newInstance() const {
     return 0;
 }

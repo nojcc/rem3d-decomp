@@ -758,6 +758,9 @@ address,name,unit
 00219abc,_ZN13uSimpleEffect4vf74Ev,src/engine/uSimpleEffect
 00219cb8,_ZN13uSimpleEffect13setEffectListEP11rEffectList,src/engine/uSimpleEffect
 0021af1c,_ZN13uSimpleEffect17setOfsInvalidModeEb,src/engine/uSimpleEffect
+0021bae4,_ZN13uSimpleEffect12FUN_0021bae4EPNS_8ParticleE,src/engine/uSimpleEffect
+0021d400,_ZN13uSimpleEffect12FUN_0021d400EPNS_8ParticleE,src/engine/uSimpleEffect
+002211d8,_ZN13uSimpleEffect4vf20Ev,src/engine/uSimpleEffect
 002213c8,_ZN13uSimpleEffect5MyDTID1Ev,src/engine/uSimpleEffect
 002214c4,_ZN13uSimpleEffect4vf68Ev,src/engine/uSimpleEffect
 002214c8,_ZN13uSimpleEffect9setListNoEj,src/engine/uSimpleEffect
