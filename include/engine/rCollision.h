@@ -137,6 +137,8 @@ class rCollision : public cResource {
     void FUN_0013f270(const Job& job);
     void FUN_0013f128(u32 num); // makes room for num parts
     void FUN_0013f2d4(u32 num); // makes room for num materials, keeping the old ones
+    PartsInfo* FUN_0016b938(u32 no);
+    Vertex* FUN_0016d768(u32 no); // the first vertex of the part at no
 
     // These free the old array and make a cleared one, or for the vertices an unset one. The names are ours.
     void resizeLeaf(u32 num) {

@@ -266,3 +266,12 @@ void rCollision::vf3C() {
 void rCollision::FUN_00143e40(const rCollision& src, u32 no, const MtMatrix&) {
     src.unkBC[no].copyTo(unkBC[no]);
 }
+
+rCollision::PartsInfo* rCollision::FUN_0016b938(u32 no) {
+    return &unkB4[no];
+}
+
+rCollision::Vertex* rCollision::FUN_0016d768(u32 no) {
+    PartsInfo& part = unkB4[no];
+    return unkC4 + part.unk3C;
+}

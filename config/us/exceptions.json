@@ -321,6 +321,7 @@
     {"file": "src/engine/cGUIInstance.cpp", "symbol": "cGUIInstance::FUN_001eff4c", "kind": "helper", "reason": "A set-or-clear of one bit of a different word in an unrelated class."},
     {"file": "src/engine/cGUIInstance.cpp", "symbol": "cGUIInstance::FUN_006c0604", "kind": "helper", "reason": "A one-bit test of a different member in an unrelated class."},
     {"file": "src/engine/cSystem.cpp", "symbol": "cSystem::operatordelete", "kind": "helper", "reason": "Two classes each free with their own class's allocator."},
+    {"file": "src/engine/rCollision.cpp", "symbol": "rCollision::FUN_0016b938", "kind": "helper", "reason": "The executable's own accessor of this class's parts; the others index other element types in unrelated classes."},
     {"file": "src/engine/uBaseEffect.cpp", "symbol": "uBaseEffect::getSleepMode", "kind": "helper", "reason": "A one-bit test of a different member in an unrelated class."},
     {"file": "src/engine/uBaseEffect.cpp", "symbol": "uBaseEffect::setSchedulerMode", "kind": "helper", "reason": "A set-or-clear of one bit of a different word in an unrelated class."},
     {"file": "src/engine/uBaseEffect.cpp", "symbol": "uBaseEffect::setSleepMode", "kind": "helper", "reason": "A set-or-clear of one bit of a different word in an unrelated class."},

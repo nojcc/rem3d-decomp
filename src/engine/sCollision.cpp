@@ -653,3 +653,8 @@ void sCollision::FUN_0014f0bc(MtObject* object) {
 void sCollision::FUN_0014f1b4(MtObject* object) {
     unk46C0.FUN_0014f1c0(object);
 }
+
+rCollision* sCollision::FUN_0014ecc0(u32 index) {
+    Sbc* sbc = getSbc(index);
+    return sbc ? sbc->unk54 : 0;
+}

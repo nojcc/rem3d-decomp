@@ -6,7 +6,7 @@
 
 namespace nCollision {
 
-// The matrices by which a part of the stage's collision moves. Only the size is known.
+// The matrices by which a part of the stage's collision moves.
 class cScrCollisionMoveMatrix : public MtObject {
     MT_CLASS(cScrCollisionMoveMatrix)
 
@@ -27,7 +27,10 @@ class cScrCollisionMoveMatrix : public MtObject {
     char unk04[0x3];
     bool mFlgMoveEnable;
     bool mFlgMatResetSet;
-    char unk09[0x1f];
+    char unk09[0x3];
+    const MtMatrix* unk0C[3]; // what "Matrix Now", "Matrix Half" and "Matrix Old" show
+    const MtMatrix* unk18[3]; // probably their inverses
+    char unk24[0x4];
 };
 
 } // namespace nCollision

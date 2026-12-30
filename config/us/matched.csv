@@ -183,6 +183,7 @@ address,name,unit
 0014e710,_ZN10sCollision11cSbcArrayBPC1Ev,src/engine/sCollisionSbc
 0014e79c,_ZN10sCollision11cSbcArrayBPD0Ev,src/engine/sCollisionSbc
 0014e850,_ZN10sCollision11cSbcArrayBPD1Ev,src/engine/sCollisionSbc
+0014ecc0,_ZN10sCollision12FUN_0014ecc0Ej,src/engine/sCollision
 0014eec8,_ZN10sCollision12TriangleInfoC1Ev,src/engine/sCollisionSbcInfo
 0014ef2c,_ZN10sCollision12TriangleInfoD0Ev,src/engine/sCollisionSbcInfo
 0014efa4,_ZN10sCollision12TriangleInfoD1Ev,src/engine/sCollisionSbcInfo
@@ -262,7 +263,9 @@ address,name,unit
 00168058,_ZN10sCollision24cSbcMoveResetReserveInfoD0Ev,src/engine/sCollisionReserveInfo
 0016a850,_ZN10sCollision12FUN_0016a850Ev,src/engine/sCollision
 0016a87c,_ZN10sCollision12FUN_0016a87cERK7MtRange,src/engine/sCollision
+0016b938,_ZN10rCollision12FUN_0016b938Ej,src/engine/rCollision
 0016b948,_ZN10sCollision12FUN_0016b948Ev,src/engine/sCollision
+0016d768,_ZN10rCollision12FUN_0016d768Ej,src/engine/rCollision
 0016d784,_ZN10sCollision12FUN_0016d784Ej,src/engine/sCollision
 0016d7ac,_ZN10sCollision12FUN_0016d7acEv,src/engine/sCollision
 0016d7d8,_ZN10sCollision12FUN_0016d7d8EjRK9MtVector3RK12MtQuaternionb,src/engine/sCollision
@@ -300,6 +303,8 @@ address,name,unit
 0017b5f4,_ZN10sCollision12FUN_0017b5f4Ej,src/engine/sCollision
 0017b60c,_ZN10sCollision12FUN_0017b60cEPNS_3SbcEj,src/engine/sCollision
 0017b61c,_ZN10sCollision7SbcInfo4vf18Ev,src/engine/sCollisionSbcInfo
+0017b664,_ZN10sCollision7SbcInfo12FUN_0017b664Ejjjj,src/engine/sCollisionSbcInfo
+0017b838,_ZN10sCollision7SbcInfo12FUN_0017b838Ejjj,src/engine/sCollisionSbcInfo
 0017b920,_ZN10sCollision7SbcInfoC1Ev,src/engine/sCollisionSbcInfo
 0017b974,_ZN10sCollision7SbcInfoD0Ev,src/engine/sCollisionSbcInfo
 0017b9ec,_ZN10sCollision7SbcInfoD1Ev,src/engine/sCollisionSbcInfo

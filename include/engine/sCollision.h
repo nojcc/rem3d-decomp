@@ -643,8 +643,10 @@ class sCollision : public cSystem {
         // The original has zero in the slot of vf18: nothing is known of its body.
         virtual void vf18();
 
-        u32 unk04;
-        char unk08[0x10];
+        u32 unk04; // the index of the sbc met
+        u32 unk08; // the same again
+        u32 unk0C; // the index of its part
+        char unk10[0x8];
         u32 unk18;
         u32 unk1C;
         char unk20[0x12];
@@ -658,12 +660,18 @@ class sCollision : public cSystem {
         virtual ~SbcInfo();
         virtual void vf18(); // back to the values of a new one
 
-        u32 unk34;
-        char unk38[0x8];
+        // These fill it for a part of an sbc and for a whole sbc. The matrices of matrix come first, then those of
+        // other.
+        void FUN_0017b664(u32 sbcIndex, u32 partsIndex, u32 matrix, u32 other);
+        void FUN_0017b838(u32 sbcIndex, u32 matrix, u32 other);
+
+        const rCollision::PartsInfo* unk34;
+        u32 unk38;
+        const rCollision::Vertex* unk3C; // the first of the part
         u32 unk40;
         char unk44[0x4];
-        bool unk48;
-        bool unk49;
+        bool unk48; // mFlgMoveEnable of the matrices
+        bool unk49; // mFlgMatResetSet of the matrices
         const MtMatrix* unk4C[4];
     };
 
@@ -917,6 +925,7 @@ class sCollision : public cSystem {
     Sbc* findSbc(u32 index) {
         return index != 0xffffffff ? getSbc(index) : 0;
     }
+    rCollision* FUN_0014ecc0(u32 index); // the mesh of the sbc at index, else null
 
     u32 unk14;
     u32 mDefaultMaterial;

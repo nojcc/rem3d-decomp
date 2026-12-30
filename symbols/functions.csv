@@ -233,6 +233,7 @@ vaddr,name,mangled
 0014e710,sCollision::cSbcArrayBP::cSbcArrayBP,_ZN10sCollision11cSbcArrayBPC1Ev
 0014e79c,sCollision::cSbcArrayBP::~cSbcArrayBP,_ZN10sCollision11cSbcArrayBPD0Ev
 0014e850,sCollision::cSbcArrayBP::~cSbcArrayBP,_ZN10sCollision11cSbcArrayBPD1Ev
+0014ecc0,sCollision::FUN_0014ecc0,_ZN10sCollision12FUN_0014ecc0Ej
 0014eec8,sCollision::TriangleInfo::TriangleInfo,_ZN10sCollision12TriangleInfoC1Ev
 0014ef2c,sCollision::TriangleInfo::~TriangleInfo,_ZN10sCollision12TriangleInfoD0Ev
 0014efa4,sCollision::TriangleInfo::~TriangleInfo,_ZN10sCollision12TriangleInfoD1Ev
@@ -295,6 +296,8 @@ vaddr,name,mangled
 00168010,sCollision::ScrColInfoAdjustPosition::~ScrColInfoAdjustPosition,_ZN10sCollision24ScrColInfoAdjustPositionD1Ev
 00168048,sCollision::cSbcMoveResetReserveInfo::cSbcMoveResetReserveInfo,_ZN10sCollision24cSbcMoveResetReserveInfoC1Ev
 00168058,sCollision::cSbcMoveResetReserveInfo::~cSbcMoveResetReserveInfo,_ZN10sCollision24cSbcMoveResetReserveInfoD0Ev
+0016b938,rCollision::FUN_0016b938,_ZN10rCollision12FUN_0016b938Ej
+0016d768,rCollision::FUN_0016d768,_ZN10rCollision12FUN_0016d768Ej
 0016e160,sCollision::cSbcMoveResetReserveInfoAll::~cSbcMoveResetReserveInfoAll,_ZN10sCollision27cSbcMoveResetReserveInfoAllD0Ev
 00177c84,sCollision::Sbc::FUN_00177c84,_ZN10sCollision3Sbc12FUN_00177c84Ej
 001780d0,sCollision::Sbc::FUN_001780d0,_ZN10sCollision3Sbc12FUN_001780d0EPNS0_5PartsEj
@@ -328,6 +331,8 @@ vaddr,name,mangled
 0017b420,Unk0017b300::operator=,_ZN11Unk0017b300aSERKS_
 0017b5cc,sCollision::vf18,_ZN10sCollision4vf18Ev
 0017b61c,sCollision::SbcInfo::vf18,_ZN10sCollision7SbcInfo4vf18Ev
+0017b664,sCollision::SbcInfo::FUN_0017b664,_ZN10sCollision7SbcInfo12FUN_0017b664Ejjjj
+0017b838,sCollision::SbcInfo::FUN_0017b838,_ZN10sCollision7SbcInfo12FUN_0017b838Ejjj
 0017b920,sCollision::SbcInfo::SbcInfo,_ZN10sCollision7SbcInfoC1Ev
 0017b974,sCollision::SbcInfo::~SbcInfo,_ZN10sCollision7SbcInfoD0Ev
 0017b9ec,sCollision::SbcInfo::~SbcInfo,_ZN10sCollision7SbcInfoD1Ev
