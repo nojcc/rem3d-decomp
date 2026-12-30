@@ -48,6 +48,28 @@ void uMerceEnemy::FUN_004f9c58() {
     }
 }
 
+void uMerceEnemy::FUN_004f9cec(u32 arg1, u32 arg2, bool flag) {
+    rAttackParam::AttackParam* attack = mAttackParam->FUN_005ad4e4(arg1);
+    if (attack) {
+        u32 num = mAttackCollision->unk10;
+        for (u32 i = 0; i < num; i++) {
+            Unk005ed758* part = mAttackCollision->FUN_005ed758(i);
+            if (part) {
+                if (i >= attack->unk54 && i < attack->unk54 + arg2) {
+                    part->unkEA = 1;
+                    part->unkE9 = 1;
+                    part->unk90 = this;
+                    part->unkEC = this;
+                    part->FUN_005e5a20(attack);
+                } else if (flag) {
+                    part->unkEA = 0;
+                    part->unkE9 = 0;
+                }
+            }
+        }
+    }
+}
+
 uMerceEnemy::AddPlacement* uMerceEnemy::FUN_004f9da0() {
     return &unk11A8;
 }
