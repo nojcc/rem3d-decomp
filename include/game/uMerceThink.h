@@ -43,7 +43,8 @@ class uMerceThink : public uEnemyThink {
     virtual bool vf80(u32& no);
     virtual bool vf84();
 
-    f32 FUN_004fd278(u32 player); // one of unk4C, -1 for no player
+    bool FUN_004fd21c(uCharaBase* chara, uCharaBase* target, u32 arg); // probably whether an attack of it hits
+    f32 FUN_004fd278(u32 player);                                      // one of unk4C, -1 for no player
     // Asks twice whether the target is a player and returns true only if the answers differ, so it returns false;
     // it does not read the action's number.
     bool FUN_004fd298(u32 no);

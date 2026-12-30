@@ -1520,6 +1520,7 @@ vaddr,name,unit
 008daa98,DAT_008daa98,
 008dab08,DAT_008dab08,
 008dab4c,_ZN5mercs21uMercePopokarimuThink3DTIE,
+008db080,_ZN5mercs19uMercePunisherThink3DTIE,
 008db0a4,_ZN5mercs11rEnemyParam3DTIE,
 008db0c8,_ZN5mercs11rEnemyParam6cParam3DTIE,
 008db0ec,_ZN5mercs9rLodParam3DTIE,
