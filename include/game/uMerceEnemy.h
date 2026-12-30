@@ -186,7 +186,6 @@ class uMerceEnemy : public uEnemyBase {
     uCharaBase* FUN_004fab58();
     u32 FUN_004f8518(u32 range); // probably a random number below range
     bool FUN_004f1ea0(const MtVector3& from, const MtVector3& to);
-    f32 FUN_004e6cb4(const MtVector3& pos); // probably the direction to a point
     void FUN_004f90e0();
     void FUN_004f9e5c();
     void FUN_004fa7a0(u32 arg1, u32 arg2, u32 arg3);

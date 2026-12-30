@@ -130,7 +130,8 @@ class uCharaBase : public uGameModel {
     f32 FUN_004ed0f8(f32 value);
     void FUN_004ef230(const MtVector3& move); // probably moves it and what goes with it
     void FUN_004ef364();
-    void FUN_004ef72c(); // called when unkD28's unk68 is back at 0
+    void FUN_004ef72c();                    // called when unkD28's unk68 is back at 0
+    f32 FUN_004e6cb4(const MtVector3& pos); // probably the direction to a point
     void FUN_004fafc8(const MtVector3& pos);
     void FUN_004fb548(u32 arg1, u32 arg2);
     void FUN_005a99a0();
