@@ -58,6 +58,8 @@ class Unk008d5820 : public MtSingleton<Unk008d5820> {
         return found;
     }
 
+    cFlagsInterface* FUN_007f5c18(); // the set of the mission's flags, or null
+
     MtArray unk18;
 };
 
