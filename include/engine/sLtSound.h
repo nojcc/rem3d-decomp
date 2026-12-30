@@ -265,6 +265,36 @@ class sLtSound : public cSystem {
         void FUN_0068e100(); // probably sets what both kinds share to its first values; not written
         void FUN_0068da8c(); // not written
         void FUN_0068e318(); // probably goes on after a pause
+        void pause() {       // the name is ours
+            mState = 2;
+            setSndState(2);
+            unkF4 = FUN_00271744();
+        }
+
+        // Does what was last asked of it. The name is ours.
+        void applyRequest() {
+            switch (mRequested) {
+                case 1:
+                    vf08();
+                    break;
+                case 3:
+                    if (mState == 1) {
+                        pause();
+                        break;
+                    }
+                    // a sound that does not play is stopped instead
+                case 2:
+                    vf0C();
+                    break;
+                case 4:
+                    FUN_0068e318();
+                    break;
+            }
+            mRequested = 0;
+        }
+
+        static const u32 PAUSE_UNK4 = 4; // two reasons for a pause; nothing is known of them, and the names are ours
+        static const u32 PAUSE_UNK8 = 8;
 
         // What the library's voices are told. The names of the two are ours.
         void setSndPitch() {
@@ -304,7 +334,13 @@ class sLtSound : public cSystem {
         s32 mOwner; // probably
         char unk14[0x20];
         u32 unk34;
-        char unk38[0x7c];
+        char unk38[0x38];
+        f32 unk70; // probably the left volume, and unk84 the right one
+        char unk74[0x10];
+        f32 unk84;
+        char unk88[0x1c];
+        u32 unkA4; // probably why it is paused
+        char unkA8[0xc];
         f32 unkB4; // probably the pitch
         char unkB8[0x38];
         u32 unkF0; // probably the time it started at
@@ -328,6 +364,7 @@ class sLtSound : public cSystem {
         virtual void vf14();
 
         void FUN_00690634(); // probably sets it to its first values
+        void FUN_006908e8(); // not written; probably moves it on
         void FUN_0068f774(); // releases the resources it holds
         // Lets go of everything, for the system's destructor. The names of the two are ours.
         void shutDown() {
@@ -368,7 +405,18 @@ class sLtSound : public cSystem {
         virtual void vf18(); // probably goes on after a pause
 
         void FUN_0068402c(); // probably sets it to its first values
+        void FUN_00683d38(); // not written; probably moves it on
+        void FUN_0068374c(); // probably moves its fade on
         void FUN_006845bc(); // stops it and releases what it holds
+
+        // Stops it and waits until it has stopped. The name is ours.
+        void stopAndWait() {
+            vf0C();
+            while (mState) {
+                vf10();
+                FUN_008085f4(milliSeconds(1));
+            }
+        }
 
         // Gives back what the source copied into mAdpcmState. The name is ours.
         void releaseAdpcmState() {
@@ -380,11 +428,7 @@ class sLtSound : public cSystem {
 
         // Stops it, waits until it has stopped and lets go of its source.
         void shutDown() {
-            vf0C();
-            while (mState) {
-                vf10();
-                FUN_008085f4(milliSeconds(1));
-            }
+            stopAndWait();
             releaseAdpcmState();
             vf14();
             releaseResource(mpSource);
@@ -575,7 +619,11 @@ class sLtSound : public cSystem {
     void FUN_0068ae94();
     // Probably asks for a change of one of the reverbs.
     void FUN_00684884(u32 value, u32 bus, u32 time);
-    void FUN_00687c80(); // not written
+    void FUN_00687c80(); // probably stops every sound and lets go of the two sets
+    void FUN_006883e0(); // probably what the sound thread does each time
+    void FUN_00684a1c(); // not written
+    void FUN_00685c64(); // not written
+    void FUN_00691934(); // probably goes on with the voices that nothing keeps paused
     void FUN_0068c16c(cResource* se, u32 id, MtObject* owner, s32 value, u32 unk);
     // Probably stop the sound effects and the streams that are asked for, as FUN_00687a9c asks: no resource and -1 ask
     // for any. The buttons "SE All Stop" and "Stream All Stop" ask for every one. Neither is written.
@@ -665,10 +713,12 @@ class sLtSound : public cSystem {
     Listener mListener[4];
     u32 mListenerNo;
     s8 mCorrectVolume;
-    char unk97C5[0xf];
+    char unk97C5[0x7];
+    u32 unk97CC;
+    u32 unk97D0; // probably what unk97CC was after the last update
     u32 unk97D4; // probably the time, as FUN_00271744 gives it
     char unk97D8[0x4];
-    bool unk97DC; // probably, like the next, keeps the requests where they are
+    bool unk97DC; // probably, like the next, holds the pause that keeps the requests where they are
     bool unk97DD;
     char unk97DE[0x2];
     u8* unk97E0; // 0xc800 bytes of the sound library's memory

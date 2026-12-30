@@ -3826,6 +3826,7 @@ address,name,unit
 00683650,_ZN8sLtSound12FUN_00683650EP9cResourcejP8MtObjectj,src/engine/sLtSound
 006840c4,_ZN8sLtSound11SoundEffect4vf08Ev,src/engine/sLtSound
 00684150,_ZN8sLtSound11SoundEffect4vf0CEv,src/engine/sLtSound
+006842f8,_ZN8sLtSound11SoundEffect4vf18Ev,src/engine/sLtSound
 006845bc,_ZN8sLtSound11SoundEffect12FUN_006845bcEv,src/engine/sLtSound
 00684660,_ZN8sLtSound11SoundEffect4vf14Ev,src/engine/sLtSound
 006847bc,_ZN8sLtSound11SoundEffectD1Ev,src/engine/sLtSound
@@ -3931,6 +3932,7 @@ address,name,unit
 006917b8,_ZN8sLtSound12FUN_006917b8EP9cResourcejP8MtObjectjj,src/engine/sLtSound
 00691824,_ZN8sLtSound12FUN_00691824EP9cResourcejP8MtObjectP6uModelijj,src/engine/sLtSound
 006918d8,_ZN8sLtSound12FUN_006918d8EP9cResourcejP8MtObjectPK9MtVector3jj,src/engine/sLtSound
+00691934,_ZN8sLtSound12FUN_00691934Ev,src/engine/sLtSound
 00691ac8,_ZN8sLtSound12FUN_00691ac8Ev,src/engine/sLtSound
 00692c00,_ZN11Unk00692c004vf18Ev,src/engine/Unk00692c00
 00692c04,_ZN11Unk00692c004vf20Ejj,src/engine/Unk00692c00

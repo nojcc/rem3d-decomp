@@ -89,16 +89,12 @@ void sLtSound::SoundEffect::vf14() {
     unk328 = 0;
 }
 
-// 006842f8. Not matched: the original calls FUN_0068e318 here, and with only this call of it in the file the compiler
-// puts it in place. The others are in functions that are not written.
-#ifdef NON_MATCHING
 void sLtSound::SoundEffect::vf18() {
     FUN_0068e318();
     if (mState == 1) {
         unk234 = 0;
     }
 }
-#endif
 
 void sLtSound::StrmVoice::vf08() {
     if (mState == 0) {
@@ -1169,4 +1165,125 @@ void sLtSound::Unk0068a1dc::FUN_0068a110(f32 omega) {
     f32 a1 = ((a - 1.0f) + (a + 1.0f) * cs) * -2.0f;
     f32 a2 = (a + 1.0f) + (a - 1.0f) * cs - beta;
     FUN_00689f98(a0, a1, a2, b0, b1, b2);
+}
+
+// Keeps a gain that a fade moves within its limits. The name is ours.
+static inline void limitFadeGain(f32& gain) {
+    if (gain > MASTER_MAX_GAIN) {
+        gain = MASTER_MAX_GAIN;
+    } else {
+        gain = MtMax(gain, 0.0f);
+    }
+}
+
+// 0068374c. Not matched: the original has the second test and the silencing of the third state after the return and
+// writes the two volumes once, at the end of the other states' code; ours writes them after the third state's.
+#ifdef NON_MATCHING
+void sLtSound::SoundEffect::FUN_0068374c() {
+    switch (unk1FD) {
+        case 1:
+        case 2:
+            unk208 += unk210 * unk220;
+            unk20C += unk214 * unk220;
+            if ((unk210 > 0.0f && unk208 >= unk200) || (unk214 > 0.0f && unk20C >= unk204) ||
+                (unk210 < 0.0f && unk208 <= unk200) || (unk214 < 0.0f && unk20C <= unk204)) {
+                unk208 = unk200;
+                unk20C = unk204;
+                unk1FD = 0;
+            }
+            limitFadeGain(unk208);
+            limitFadeGain(unk20C);
+            break;
+        case 3:
+            unk208 += unk210 * unk220;
+            unk20C += unk214 * unk220;
+            if ((unk210 < 0.0f && unk208 <= 0.0f) || (unk214 < 0.0f && unk20C <= 0.0f)) {
+                unk208 = 0.0f;
+                unk20C = 0.0f;
+                unk1FD = 0;
+                mRequested = 2;
+            }
+            break;
+        default:
+            return;
+    }
+    unk70 = unk208;
+    unk84 = unk20C;
+}
+#endif
+
+// 00687c80. Not matched: the original calls FUN_00684928 and FUN_0068f774 here; with only these calls of them in the
+// file the compiler puts them in place.
+#ifdef NON_MATCHING
+void sLtSound::FUN_00687c80() {
+    unk9870.FUN_0080a9f0();
+    FUN_00684928();
+    FUN_00687b90();
+    for (u32 i = 0; i < STREAM_VOICE_COUNT; ++i) {
+        mStreamVoice[i].vf0C();
+    }
+    for (u32 i = 0; i < SE_VOICE_COUNT; ++i) {
+        mSeVoice[i].stopAndWait();
+    }
+    releaseResource(mpCurveSet);
+    releaseResource(mpDirectionalSet);
+    unk9870.FUN_0080aa64();
+}
+#endif
+
+#ifdef NON_MATCHING
+// 006883e0, 548 bytes. Not matched: the original sets the result of taking the lock to 1 before the loop and clears it
+// after the loop, where the compiler here sets it after the loop and clears it inside, and it has the pointer to the
+// lock in ip, which here is in r3.
+void sLtSound::FUN_006883e0() {
+    mTaskLock.FUN_0080a9f0();
+    for (u32 i = 0; i < TASK_COUNT; ++i) {
+        if (mTask[i].mpObject) {
+            (mTask[i].mpObject->*mTask[i].mpFunc)();
+        }
+    }
+    mTaskLock.FUN_0080aa64();
+    if (!unk9870.tryEnter()) {
+        return;
+    }
+    unk97D4 = FUN_00271744();
+    FUN_00684a1c();
+    for (u32 i = 0; i < mStreamVoiceNum; ++i) {
+        mStreamVoice[i].applyRequest();
+        mStreamVoice[i].FUN_006908e8();
+    }
+    FUN_00685c64();
+    for (u32 i = 0; i < SE_VOICE_COUNT; ++i) {
+        mSeVoice[i].FUN_00683d38();
+    }
+    unk97D0 = unk97CC;
+    unk9870.FUN_0080aa64();
+}
+#endif
+
+void sLtSound::FUN_00691934() {
+    unk9870.FUN_0080a9f0();
+    for (u32 i = 0; i < mStreamVoiceNum; ++i) {
+        if (!unk97DC) {
+            mStreamVoice[i].unkA4 &= ~Voice::PAUSE_UNK4;
+        }
+        if (!unk97DD) {
+            mStreamVoice[i].unkA4 &= ~Voice::PAUSE_UNK8;
+        }
+        if (mStreamVoice[i].unkA4 == 0) {
+            mStreamVoice[i].FUN_0068e318();
+        }
+    }
+    for (u32 i = 0; i < mSeVoiceNum; ++i) {
+        if (!unk97DC) {
+            mSeVoice[i].unkA4 &= ~Voice::PAUSE_UNK4;
+        }
+        if (!unk97DD) {
+            mSeVoice[i].unkA4 &= ~Voice::PAUSE_UNK8;
+        }
+        if (mSeVoice[i].unkA4 == 0) {
+            mSeVoice[i].vf18();
+        }
+    }
+    unk9870.FUN_0080aa64();
 }
