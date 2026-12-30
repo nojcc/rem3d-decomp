@@ -436,19 +436,18 @@ void uCnsTinyChain::cChainGroup::FUN_002102bc() {
 }
 #endif
 
-// NON_MATCHING: the original gives the two unions of the sine and cosine lookups one stack slot, ours two, and
-// it loads joint->mOffset without first taking its address (0x213df0).
 #ifdef NON_MATCHING
+// The original gives the two unions of the sine and cosine lookups one stack slot, this two, and it loads
+// joint->mOffset without first taking its address (0x213df0).
 void uCnsTinyChain::cChainGroup::vf30() {
     uModel* model = mpChainOwner->vf68();
     if (model && unk18) {
         unkE8 = 0.0f;
         for (u32 i = 0; i < mNodeNum; i++) {
-            cChainNode* node = mpChainNodes[i];
-            uModel::Joint* joint = model->getJoint(node->mJointNo);
+            uModel::Joint* joint = model->getJoint(mpChainNodes[i]->mJointNo);
             if (joint) {
-                node->mMat = joint->unk08;
-                mpChainNodes[i]->unkB0 = MtVector3(joint->unk08.v[3]);
+                mpChainNodes[i]->mMat = joint->unk08;
+                mpChainNodes[i]->unkB0 = joint->unk08.v[3];
                 if (i != 0) {
                     mpChainNodes[i - 1]->FUN_0020cee4(joint->mTrans.length());
                     unkE8 += mpChainNodes[i - 1]->mLen;
@@ -656,10 +655,9 @@ void uCnsTinyChain::vf20() {
     }
 }
 
-// NON_MATCHING: the original branches around the store for the first joint's parent (0x216028) and around the
-// loop over the shapes (0x2160b8), where ours uses conditional instructions, and it reads unk06 without masking
-// it to its 12 bits.
 #ifdef NON_MATCHING
+// The original branches around the loop over the shapes (0x2160b8), where this uses conditional instructions, and it
+// keeps the first joint of a chain and its parent in other registers (0x216044).
 void uCnsTinyChain::vf7C() {
     uModel* model = vf68();
     if (model) {
@@ -684,12 +682,13 @@ void uCnsTinyChain::vf7C() {
             if (group->mNodeNum) {
                 uModel::Joint* joint = model->getJoint(group->mpChainNodes[0]->mJointNo);
                 if (joint && joint->FUN_00719d9c() != 255) {
-                    used[joint->FUN_00719d9c()] = 1;
+                    u8 parent = joint->FUN_00719d9c();
+                    used[parent] = 1;
                 }
                 for (u32 j = 0; j < group->mNodeNum; j++) {
                     cChainNode* node = group->mpChainNodes[j];
                     if (node->mAttach == 3 && model->getJoint(node->mJointNo)) {
-                        used[model->getJointIndex(node->mRefJntNo)] = 1;
+                        used[model->unk260[node->mRefJntNo]] = 1;
                     }
                 }
             }
@@ -712,8 +711,9 @@ void uCnsTinyChain::vf7C() {
         if (unk1F0) {
             DTI.FUN_008048e0()->memFree(unk1F0);
         }
-        if (unk1EC) {
-            unk1F0 = static_cast<u8*>(DTI.FUN_008048e0()->memAlloc(unk1EC, 16));
+        u32 size = unk1EC;
+        if (size) {
+            unk1F0 = static_cast<u8*>(DTI.FUN_008048e0()->memAlloc(size, 16));
             u32 num = 0;
             for (u32 i = 0; i < 256; i++) {
                 if (used[i]) {

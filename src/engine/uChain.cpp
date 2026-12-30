@@ -81,9 +81,9 @@ void uChain::vf50() {
     }
 }
 
-// NON_MATCHING: in the matrix copy the original works out the addresses of the two third rows in the other order, and
-// reaches three numbers through a row's address where this one goes through the matrix's; 5 words off.
 #ifdef NON_MATCHING
+// In the matrix copy the original works out the addresses of the two third rows in the other order, and reaches three
+// numbers through a row's address where this one goes through the matrix's; 5 words off.
 void uChain::vf4C() {
     if (!unk54) {
         return;
@@ -132,9 +132,9 @@ bool uChain::FUN_00621af8() {
     return true;
 }
 
-// NON_MATCHING: every step is the original's, but the original copies the matrices word after word, where this goes
-// through the addresses of their rows and keeps those on the stack, so much of the function differs; 3 words longer.
 #ifdef NON_MATCHING
+// Every step is the original's, but the original copies the matrices word after word, where this goes through the
+// addresses of their rows and keeps those on the stack, so much of the function differs; 3 words longer.
 void uChain::FUN_00623dd8() {
     if (mForcedInvalid) {
         return;
@@ -223,10 +223,10 @@ void uChain::FUN_00623dd8() {
 }
 #endif
 
-// NON_MATCHING: every step is the original's, but the original keeps the number unk190 is set to in a register, where
-// this keeps the address of sCollision's instance, and it adds the push to one vector after another, where this mixes
-// the additions; the same length.
 #ifdef NON_MATCHING
+// Every step is the original's and the length is the same, but the original keeps the number unk190 is set to in a
+// register, where this keeps the address of sCollision's instance, and loads and sums come in another order where the
+// capsule is built, where the friction is taken off and where the joint's way into the shape is measured.
 void uChain::FUN_00624a4c(u32 no) {
     const Unk006248ec::Info& info = mpChain->mpChainInfo[no];
     const Unk006248ec::Node* node = info.getNodes();
@@ -245,22 +245,23 @@ void uChain::FUN_00624a4c(u32 no) {
                 MtVector3 pos = state[i].unk60;
                 MtVector3 prev = state[i].unk60 - state[i].unk50;
                 sCollision::TriangleInfo hit;
-                if (sCollision::mpInstance->FUN_00154d94(pos, prev, capsule, &unk164, &hit, DAT_0090f888)) {
+                if (sCollision::getInstance()->FUN_00154d94(pos, prev, capsule, &unk164, &hit, DAT_0090f888)) {
                     if (node[i].unk44 > 0.0f) {
                         f32 into = MtDot(state[i].unk80, hit.unk80);
                         if (into < 0.0f) {
-                            MtVector3 rub = (state[i].unk80 - hit.unk80 * into) * node[i].unk44;
+                            MtVector3 rub = state[i].unk80 - hit.unk80 * into;
+                            rub *= node[i].unk44;
                             state[i].unk80 -= rub;
                             other.unk80 -= rub;
                         }
                     }
                     unk190 = 0xdeadbeef;
                     MtVector3 moved = pos - state[i].unk60;
-                    MtVector3 push = hit.unk80 * MtDot(hit.unk80, moved);
+                    MtVector3 push = hit.unk80;
+                    push *= MtDot(hit.unk80, moved);
                     state[i].unk50 += push;
                     state[i].unk60 += push;
                     other.unk50 += push;
-                    other.unk60 += push;
                 }
             }
         } else {
@@ -269,17 +270,19 @@ void uChain::FUN_00624a4c(u32 no) {
             MtVector3 pos = state[i].unk60;
             MtVector3 prev = state[i].unk60 - state[i].unk50;
             sCollision::TriangleInfo hit;
-            if (sCollision::mpInstance->FUN_00154c18(pos, prev, sphere, &unk164, &hit, DAT_0090f888)) {
+            if (sCollision::getInstance()->FUN_00154c18(pos, prev, sphere, &unk164, &hit, DAT_0090f888)) {
                 if (node[i].unk44 > 0.0f) {
                     f32 into = MtDot(state[i].unk80, hit.unk80);
                     if (into < 0.0f) {
-                        MtVector3 rub = (state[i].unk80 - hit.unk80 * into) * node[i].unk44;
+                        MtVector3 rub = state[i].unk80 - hit.unk80 * into;
+                        rub *= node[i].unk44;
                         state[i].unk80 -= rub;
                     }
                 }
                 unk190 = 0xdeadbeef;
                 MtVector3 moved = pos - state[i].unk60;
-                MtVector3 push = hit.unk80 * MtDot(hit.unk80, moved);
+                MtVector3 push = hit.unk80;
+                push *= MtDot(hit.unk80, moved);
                 state[i].unk50 += push;
                 state[i].unk60 += push;
             }
@@ -288,10 +291,10 @@ void uChain::FUN_00624a4c(u32 no) {
 }
 #endif
 
-// NON_MATCHING: all the steps are the original's, but the original has the four rows of the product of the two matrices
-// in place, where this calls rowTimes, and it orders the loads of the rigid inverse otherwise and keeps more on the
-// stack, so most of the function differs and it is shorter.
 #ifdef NON_MATCHING
+// All the steps are the original's, but the original has the four rows of the product of the two matrices in place,
+// where this calls rowTimes, and it orders the loads of the rigid inverse otherwise and keeps more on the stack, so
+// most of the function differs and it is shorter.
 void uChain::FUN_006273b4() {
     if (mColliderCollision) {
         deleteColliderNode();
@@ -515,10 +518,10 @@ void uChain::FUN_00623d0c(cResource* resource) {
     }
 }
 
-// NON_MATCHING: the original loads the 2 of the matrix inside the loop, where this keeps it in a fifth double register
-// through the loop, so the float registers differ, the sums of the matrix come in another order and its last row is
-// written without the row pointers; 2 words shorter.
 #ifdef NON_MATCHING
+// The original loads the 2 of the matrix inside the loop, where this keeps it in a fifth double register through the
+// loop, so the float registers differ, the sums of the matrix come in another order and its last row is written
+// without the row pointers; 2 words shorter.
 void uChain::FUN_00624620() {
     if (mpColModel && mStaticColEnable) {
         for (u32 i = 0; i < mCP.mColInfoNum; i++) {
@@ -591,10 +594,10 @@ void uChain::FUN_0062a1c4(bool value) {
     }
 }
 
-// NON_MATCHING: every step is the original's, but the original keeps the address of the chain's first joint on the
-// stack and uses one more double register in the copy of the other joint's matrix, so the registers differ throughout;
-// 5 words shorter.
 #ifdef NON_MATCHING
+// Every step is the original's, but the original keeps the address of the chain's first joint on the stack and uses
+// one more double register in the copy of the other joint's matrix, so the registers differ throughout; 5 words
+// shorter.
 void uChain::FUN_00629b64(u32 no) {
     const Unk006248ec::Info& info = mpChain->mpChainInfo[no];
     Unk00613eac* state = mpNodes[no];
@@ -639,14 +642,14 @@ void uChain::FUN_00629b64(u32 no) {
 }
 #endif
 
-// NON_MATCHING: every step is the original's, but the original keeps one more register in its loops, so the registers
-// differ throughout, and a few loads and the last additions of the speed come in another order.
 #ifdef NON_MATCHING
+// Every step is the original's and the length is the same, but some registers differ throughout, and a few loads and
+// the last additions of the speed come in another order.
 void uChain::FUN_00629edc(u32 no) {
     const Unk006248ec::Info& info = mpChain->mpChainInfo[no];
-    Unk00613eac* state = mpNodes[no];
     f32 num = 0.0f;
     MtVector3 center = DAT_008edab0;
+    Unk00613eac* state = mpNodes[no];
     const Unk006248ec::Node* node = info.getNodes();
     for (u32 i = 0; i < info.mNodeNum; i++) {
         if (node[i].unk00 & 1) {
@@ -719,9 +722,9 @@ void uChain::FUN_0062b26c() {
     mColliderCollision = 1;
 }
 
-// NON_MATCHING: in the second call to sCollision the original takes the address of the callback's constant before it
-// loads the instance; 2 words off. updateBounds, which this calls, is not matched either.
 #ifdef NON_MATCHING
+// In the second call to sCollision the original takes the address of the callback's constant before it loads the
+// instance; 2 words off. updateBounds, which this calls, is not matched either.
 void uChain::vf20() {
     if (!mForcedInvalid) {
         updateBounds();
@@ -736,10 +739,9 @@ void uChain::vf20() {
 }
 #endif
 
-// NON_MATCHING: the original has quatToMatrix in place in the three functions below, and armcc does not put a helper of
-// this size in place in a file that uses it three times. With it in place, the order of the products and the registers
-// still differ.
 #ifdef NON_MATCHING
+// The original has quatToMatrix in place, and armcc does not put a helper of this size in place in a file that
+// uses it three times. With it in place, the order of the products and the registers still differ.
 void uChain::FUN_0062b3b0() {
     if (mForcedInvalid || !mpTargetModel || !(mpTargetModel->mModelStatus & 1)) {
         return;
@@ -755,7 +757,11 @@ void uChain::FUN_0062b3b0() {
         FUN_006273b4();
     }
 }
+#endif
 
+#ifdef NON_MATCHING
+// The original has quatToMatrix in place, and armcc does not put a helper of this size in place in a file that
+// uses it three times. With it in place, the order of the products and the registers still differ.
 void uChain::vf24() {
     if (mForcedInvalid || !FUN_00621af8()) {
         return;
@@ -778,17 +784,18 @@ void uChain::vf24() {
     FUN_0062a210();
     unkD0 = MtVector3(mpTargetModel->unkB0.v[3].x, mpTargetModel->unkB0.v[3].y, mpTargetModel->unkB0.v[3].z);
 }
+#endif
 
-// NON_MATCHING: every step is the original's and the length is the same, but some registers differ, and loads and sums
-// come in another order at the start, in the gust and its turn by the model's rotation, and where the joints are moved.
 #ifdef NON_MATCHING
+// Every step is the original's; two words shorter. Some registers differ where a joint's place is copied, and loads
+// and sums come in another order where the gust is added to a joint and turned by the model's rotation.
 void uChain::FUN_0062b534(u32 no) {
     const Unk006248ec::Info& info = mpChain->mpChainInfo[no];
-    f32 step = mCP.unk08 * info.unk14;
-    f32 time = mCP.mTimeScale * info.unk14;
     const Unk006248ec::Node* node = info.getNodes();
     Unk00613eac* state = mpNodes[no];
+    f32 step = mCP.unk08 * info.unk14;
     bool gust = false;
+    f32 time = mCP.mTimeScale * info.unk14;
     if (mCP.mExforceFlag) {
         mCP.unk50 -= time;
         if (mCP.unk50 < 0.0f) {
@@ -878,7 +885,8 @@ void uChain::FUN_0062b534(u32 no) {
         state[i].unk50 *= 1.0f - step * node[i].unk3C;
         f32 drag = mCP.mSpeedDump * info.unk18;
         if (mCP.mRandomDumpingFlag) {
-            state[i].unk50 *= 1.0f - step * (static_cast<u16>(DAT_0090dc70.FUN_0066dd6c()) * drag * (1.0f / 65536.0f));
+            f32 loss = static_cast<u16>(DAT_0090dc70.FUN_0066dd6c()) * drag * (1.0f / 65536.0f);
+            state[i].unk50 *= 1.0f - step * loss;
         } else {
             state[i].unk50 *= 1.0f - step * drag;
         }
@@ -887,6 +895,9 @@ void uChain::FUN_0062b534(u32 no) {
 }
 #endif
 
+#ifdef NON_MATCHING
+// The original has quatToMatrix in place, and armcc does not put a helper of this size in place in a file that
+// uses it three times. With it in place, the order of the products and the registers still differ.
 void uChain::FUN_0062bf14(u32 num) {
     if (mForcedInvalid || !FUN_00621af8()) {
         return;
