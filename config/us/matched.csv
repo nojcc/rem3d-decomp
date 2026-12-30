@@ -74,6 +74,8 @@ address,name,unit
 00130c10,_ZN10cGUIVarIntD0Ev,src/engine/cGUIVariable
 00131404,_ZN10nCollision14cCollisionNode12FUN_00131404EPKc,src/engine/cGeometryJoint
 00131408,_ZN10nCollision11cObjectBase5MyDTID1Ev,src/engine/cGeometryJoint
+0013140c,_ZN10uGeometry212FUN_0013140cEb,src/engine/uGeometry2
+00131414,_ZN10nCollision14cCollisionNode12FUN_00131414Eb,src/engine/cCollisionNode
 00131418,_ZN10rGeometry214cGeometryArray4vf34Eb,src/engine/rGeometry2
 00131484,_ZN10nCollision11cObjectBase4vf34Eb,src/engine/cGeometryJoint
 0013148c,_ZN10nCollision11cObjectBaseD0Ev,src/engine/cGeometryJoint
@@ -388,6 +390,21 @@ address,name,unit
 001869fc,_ZN10uCnsMatrix12FUN_001869fcEj,src/engine/uCnsMatrix
 00186a48,_ZN10uCnsMatrixC1Ev,src/engine/uCnsMatrix
 00186b2c,_ZN10uCnsMatrixD0Ev,src/engine/uCnsMatrix
+001883b4,_ZN10uGeometry212FUN_001883b4Ej,src/engine/uGeometry2
+001883b8,_ZN10uGeometry212FUN_001883b8EP10rGeometry2,src/engine/uGeometry2
+0018842c,_ZN10uGeometry24vf10EP14MtPropertyList,src/engine/uGeometry2
+001889a4,_ZN10uGeometry24vf40Ev,src/engine/uGeometry2
+00188a04,_ZN10uGeometry212FUN_00188a04Ev,src/engine/uGeometry2
+00188a0c,_ZN10uGeometry212FUN_00188a0cEP9cResource,src/engine/uGeometry2
+00188a88,_ZN10uGeometry212FUN_00188a88Eb,src/engine/uGeometry2
+00188a90,_ZN10uGeometry24vf2CEP5cDraw,src/engine/uGeometry2
+00188a94,_ZN10uGeometry24vf20Ev,src/engine/uGeometry2
+00188ac8,_ZN10uGeometry24vf28Ev,src/engine/uGeometry2
+00188acc,_ZN10uGeometry25MyDTID1Ev,src/engine/uGeometry2
+00188ad0,_ZN10uGeometry27getNameEv,src/engine/uGeometry2
+00188ae0,_ZN10uGeometry24vf24Ev,src/engine/uGeometry2
+00188ae4,_ZN10uGeometry2C1Ev,src/engine/uGeometry2
+00188b20,_ZN10uGeometry2D0Ev,src/engine/uGeometry2
 0018a07c,_ZN10uScheduler12FUN_0018a07cEv,src/engine/uScheduler
 0018a084,_ZN10uScheduler12FUN_0018a084Ej,src/engine/uScheduler
 0018a088,_ZN10uScheduler12FUN_0018a088Ev,src/engine/uScheduler
@@ -1107,6 +1124,10 @@ address,name,unit
 0022f5b8,_ZN14cPrimTexHandle5MyDTID1Ev,src/engine/cPrimTexHandle
 0022f5bc,_ZN14cPrimTexHandleC1Ev,src/engine/cPrimTexHandle
 0022f5ec,_ZN14cPrimTexHandleD0Ev,src/engine/cPrimTexHandle
+0022f728,_ZN14nCollisionUtil12cOwnerSystem12FUN_0022f728Ev,src/engine/cOwnerSystem
+0022f7c0,_ZN14nCollisionUtil12cOwnerSystem5MyDTID1Ev,src/engine/cOwnerSystem
+0022f7c4,_ZN14nCollisionUtil12cOwnerSystemC1Ev,src/engine/cOwnerSystem
+0022f7e4,_ZN14nCollisionUtil12cOwnerSystemD0Ev,src/engine/cOwnerSystem
 00230684,_ZN14rGrass2Setting4vf10EP14MtPropertyList,src/engine/rGrass2
 00230798,_ZN14rGrass2Setting5MyDTID1Ev,src/engine/rGrass2
 0023079c,_ZN14rGrass2SettingD0Ev,src/engine/rGrass2
@@ -1171,6 +1192,9 @@ address,name,unit
 00238628,_ZN14uEffectEmitter9setKillNoEj,src/engine/uEffectEmitter
 00238630,_ZN14uEffectEmitterC1Ev,src/engine/uEffectEmitter
 00238808,_ZN14uEffectEmitterD0Ev,src/engine/uEffectEmitter
+00238890,_ZN14uGeometry2Base5MyDTID1Ev,src/engine/uGeometry2Base
+00238894,_ZN14uGeometry2BaseC1Ev,src/engine/uGeometry2Base
+002388ac,_ZN14uGeometry2BaseD0Ev,src/engine/uGeometry2Base
 002393cc,_ZN14uJointAnimator4vf10EP14MtPropertyList,src/engine/uJointAnimator
 0023a58c,_ZN14uSchedulerEdit5MyDTID1Ev,src/engine/uScheduler
 0023a590,_ZN14uSchedulerEditD0Ev,src/engine/uScheduler
@@ -2117,6 +2141,7 @@ address,name,unit
 0049321c,_ZN5cUnit4vf20Ev,src/engine/cUnit
 00493220,_ZN5cUnit4vf28Ev,src/engine/cUnit
 00493224,_ZN5cUnit5MyDTID1Ev,src/engine/cUnit
+00493228,_ZN10uGeometry24vf18Ev,src/engine/uGeometry2
 0049322c,_ZN5cUnit4vf18Ev,src/engine/cUnit
 00493230,_ZN5cUnit6setFixEb,src/engine/cUnit
 0049324c,_ZN5cUnit7getNameEv,src/engine/cUnit
@@ -2128,6 +2153,7 @@ address,name,unit
 004932ac,_ZN5cUnit9setBeFlagEj,src/engine/cUnit
 004932c4,_ZN5cUnitC1Ev,src/engine/cUnit
 0049332c,_ZN5cUnitD0Ev,src/engine/cUnit
+00493354,_ZN14uGeometry2BaseD1Ev,src/engine/uGeometry2Base
 00493358,_ZN5cUnitD1Ev,src/engine/cUnit
 0049335c,_ZN5cWind10setWindDirERK9MtVector3,src/engine/cWind
 00493360,_ZN5cWind13setSpeedCycleEf,src/engine/cWind
@@ -4974,9 +5000,12 @@ address,name,unit
 006b62d4,_ZNK10cGUIVarInt12FUN_006b62d4Ev,src/engine/cGUIVariable
 006b6394,_ZNK10nCollision11cObjectBase5MyDTI11newInstanceEv,src/engine/cGeometryJoint
 006b63e0,_ZNK10nCollision11cObjectBase6getDTIEv,src/engine/cGeometryJoint
+006b63ec,_ZNK10uGeometry212FUN_006b63ecEv,src/engine/uGeometry2
+006b63f4,_ZNK10nCollision14cCollisionNode12FUN_006b63f4Ev,src/engine/cCollisionNode
 006b63fc,_ZNK10rGeometry214cGeometryArray4vf30Ev,src/engine/rGeometry2
 006b6400,_ZNK10nCollision11cObjectBase4vf30Ev,src/engine/cGeometryJoint
 006b6464,_ZNK10nCollision14cCollisionNode12FUN_006b6464Ev,src/engine/cGeometryJoint
+006b6484,_ZNK10uGeometry212FUN_006b6484Ev,src/engine/uGeometry2
 006b648c,_ZNK10nCollision14cCollisionNode12FUN_006b648cEv,src/engine/cGeometryJoint
 006b6494,_ZNK10nCollision14cCollisionNode12FUN_006b6494Ej,src/engine/cGeometryJoint
 006b64b8,_ZNK10nCollision14cCollisionNode5MyDTI11newInstanceEv,src/engine/cGeometryJoint
@@ -5012,6 +5041,7 @@ address,name,unit
 006b7498,_ZNK10rCollision4vf1CEv,src/engine/rCollision
 006b7544,_ZNK10rGeometry214cGeometryArray5MyDTI11newInstanceEv,src/engine/rGeometry2
 006b75c0,_ZNK10rGeometry214cGeometryArray6getDTIEv,src/engine/rGeometry2
+006b75cc,_ZNK10rGeometry212FUN_006b75ccEv,src/engine/rGeometry2
 006b75dc,_ZNK10rGeometry25MyDTI11newInstanceEv,src/engine/rGeometry2
 006b7638,_ZNK10rGeometry26getDTIEv,src/engine/rGeometry2
 006b7644,_ZNK10rGeometry24vf1CEv,src/engine/rGeometry2
@@ -5110,6 +5140,9 @@ address,name,unit
 006bc81c,_ZNK10uBaseModel12FUN_006bc81cEv,src/engine/uBaseModel
 006bc824,_ZNK10uCnsMatrix5MyDTI11newInstanceEv,src/engine/uCnsMatrix
 006bc864,_ZNK10uCnsMatrix6getDTIEv,src/engine/uCnsMatrix
+006bc8e4,_ZNK10uGeometry212FUN_006bc8e4Ev,src/engine/uGeometry2
+006bc8ec,_ZNK10uGeometry25MyDTI11newInstanceEv,src/engine/uGeometry2
+006bc958,_ZNK10uGeometry26getDTIEv,src/engine/uGeometry2
 006bca5c,_ZNK10uScheduler5MyDTI11newInstanceEv,src/engine/uScheduler
 006bcaf4,_ZNK10uScheduler6getDTIEv,src/engine/uScheduler
 006bcdb8,_ZNK11MtAllocator5MyDTI11newInstanceEv,src/engine/MtAllocator
@@ -5417,6 +5450,9 @@ address,name,unit
 006c4b94,_ZNK14cGridCollision6getDTIEv,src/engine/cGridCollision
 006c4cf4,_ZNK14cPrimTexHandle5MyDTI11newInstanceEv,src/engine/cPrimTexHandle
 006c4d58,_ZNK14cPrimTexHandle6getDTIEv,src/engine/cPrimTexHandle
+006c5124,_ZNK14nCollisionUtil12cOwnerSystem12FUN_006c5124Ev,src/engine/cOwnerSystem
+006c5198,_ZNK14nCollisionUtil12cOwnerSystem5MyDTI11newInstanceEv,src/engine/cOwnerSystem
+006c51ec,_ZNK14nCollisionUtil12cOwnerSystem6getDTIEv,src/engine/cOwnerSystem
 006c543c,_ZNK14rGrass2Setting5MyDTI11newInstanceEv,src/engine/rGrass2
 006c54a8,_ZNK14rGrass2Setting6getDTIEv,src/engine/rGrass2
 006c54b4,_ZNK14rGrass2Setting4vf1CEv,src/engine/rGrass2
@@ -5460,6 +5496,8 @@ address,name,unit
 006c5c28,_ZNK14uEffectEmitter6getDTIEv,src/engine/uEffectEmitter
 006c5dc0,_ZNK14uEffectEmitter8getOrderEv,src/engine/uEffectEmitter
 006c5dcc,_ZNK14uEffectEmitter9getKillNoEv,src/engine/uEffectEmitter
+006c5dd8,_ZNK14uGeometry2Base5MyDTI11newInstanceEv,src/engine/uGeometry2Base
+006c5de0,_ZNK14uGeometry2Base6getDTIEv,src/engine/uGeometry2Base
 006c616c,_ZNK14uSchedulerEdit5MyDTI11newInstanceEv,src/engine/uScheduler
 006c6204,_ZNK14uSchedulerEdit6getDTIEv,src/engine/uScheduler
 006c6210,_ZNK14uSoundMotionSe5MyDTI11newInstanceEv,src/engine/uSoundMotionSe
@@ -6895,6 +6933,7 @@ address,name,unit
 007481c4,__sti___14_rGeometry2_cpp,src/engine/rGeometry2
 00748368,__sti___14_rGrassWind_cpp,src/engine/rGrassWind
 007498e0,__sti___14_uCnsMatrix_cpp,src/engine/uCnsMatrix
+0074a100,__sti___14_uGeometry2_cpp,src/engine/uGeometry2
 0074a5c4,__sti___14_uScheduler_cpp,src/engine/uScheduler
 0074a818,__sti___15_MtAllocator_cpp,src/engine/MtAllocator
 0074acc8,__sti___15_MtGeomAABB4_cpp,src/engine/MtGeomAABB4
@@ -6949,6 +6988,7 @@ address,name,unit
 007643ec,__sti___18_rSoundSequence_cpp,src/engine/rSoundSequence
 007656b8,__sti___18_uCnsGlobalRotX_cpp,src/game/uCnsGlobalRotX
 0076572c,__sti___18_uCnsGlobalRotX_cpp,src/demo/uCnsGlobalRotX
+00765cbc,__sti___18_uGeometry2Base_cpp,src/engine/uGeometry2Base
 00766528,__sti___18_uSoundSequence_cpp,src/engine/uSoundSequence
 00767798,__sti___19_cCharaStateBase_cpp,src/game/cCharaStateBase
 00767834,__sti___19_cCharaStateBase_cpp,src/demo/cCharaStateBase

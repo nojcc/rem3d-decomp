@@ -104,6 +104,8 @@ vaddr,name,mangled
 00131384,nCollision::cObjectBase::vf10,_ZN10nCollision11cObjectBase4vf10EP14MtPropertyList
 00131404,nCollision::cCollisionNode::FUN_00131404,_ZN10nCollision14cCollisionNode12FUN_00131404EPKc
 00131408,nCollision::cObjectBase::MyDTI::~MyDTI,_ZN10nCollision11cObjectBase5MyDTID1Ev
+0013140c,uGeometry2::FUN_0013140c,_ZN10uGeometry212FUN_0013140cEb
+00131414,nCollision::cCollisionNode::FUN_00131414,_ZN10nCollision14cCollisionNode12FUN_00131414Eb
 00131418,rGeometry2::cGeometryArray::vf34,_ZN10rGeometry214cGeometryArray4vf34Eb
 00131484,nCollision::cObjectBase::vf34,_ZN10nCollision11cObjectBase4vf34Eb
 0013148c,nCollision::cObjectBase::~cObjectBase,_ZN10nCollision11cObjectBaseD0Ev
@@ -212,6 +214,7 @@ vaddr,name,mangled
 00143e40,rCollision::FUN_00143e40,_ZN10rCollision12FUN_00143e40ERKS_jRK8MtMatrix
 00144aa0,rCollision::~rCollision,_ZN10rCollisionD0Ev
 00144ed4,rGeometry2::cGeometryArray::FUN_00144ed4,_ZN10rGeometry214cGeometryArray12FUN_00144ed4EP8MtObject
+00144f18,rGeometry2::cGeometryArray::FUN_00144f18,_ZN10rGeometry214cGeometryArray12FUN_00144f18Ev
 00145020,rGeometry2::cGeometryArray::vf2C,_ZN10rGeometry214cGeometryArray4vf2CEPK8MtObject
 00145070,rGeometry2::cGeometryArray::vf20,_ZN10rGeometry214cGeometryArray4vf20Ev
 00145170,rGeometry2::cGeometryArray::MyDTI::~MyDTI,_ZN10rGeometry214cGeometryArray5MyDTID1Ev
@@ -462,6 +465,21 @@ vaddr,name,mangled
 001869fc,uCnsMatrix::FUN_001869fc,_ZN10uCnsMatrix12FUN_001869fcEj
 00186a48,uCnsMatrix::uCnsMatrix,_ZN10uCnsMatrixC1Ev
 00186b2c,uCnsMatrix::~uCnsMatrix,_ZN10uCnsMatrixD0Ev
+001883b4,uGeometry2::FUN_001883b4,_ZN10uGeometry212FUN_001883b4Ej
+001883b8,uGeometry2::FUN_001883b8,_ZN10uGeometry212FUN_001883b8EP10rGeometry2
+0018842c,uGeometry2::vf10,_ZN10uGeometry24vf10EP14MtPropertyList
+001889a4,uGeometry2::vf40,_ZN10uGeometry24vf40Ev
+00188a04,uGeometry2::FUN_00188a04,_ZN10uGeometry212FUN_00188a04Ev
+00188a0c,uGeometry2::FUN_00188a0c,_ZN10uGeometry212FUN_00188a0cEP9cResource
+00188a88,uGeometry2::FUN_00188a88,_ZN10uGeometry212FUN_00188a88Eb
+00188a90,uGeometry2::vf2C,_ZN10uGeometry24vf2CEP5cDraw
+00188a94,uGeometry2::vf20,_ZN10uGeometry24vf20Ev
+00188ac8,uGeometry2::vf28,_ZN10uGeometry24vf28Ev
+00188acc,uGeometry2::MyDTI::~MyDTI,_ZN10uGeometry25MyDTID1Ev
+00188ad0,uGeometry2::getName,_ZN10uGeometry27getNameEv
+00188ae0,uGeometry2::vf24,_ZN10uGeometry24vf24Ev
+00188ae4,uGeometry2::uGeometry2,_ZN10uGeometry2C1Ev
+00188b20,uGeometry2::~uGeometry2,_ZN10uGeometry2D0Ev
 00189d38,Unk00189d38::Unk00189d38,_ZN11Unk00189d38C1Ev
 00189f88,uGrassWind::uGrassWind,_ZN10uGrassWindC1Ejfff
 0018a07c,uScheduler::FUN_0018a07c,_ZN10uScheduler12FUN_0018a07cEv
@@ -1478,6 +1496,11 @@ vaddr,name,mangled
 0022f5b8,cPrimTexHandle::MyDTI::~MyDTI,_ZN14cPrimTexHandle5MyDTID1Ev
 0022f5bc,cPrimTexHandle::cPrimTexHandle,_ZN14cPrimTexHandleC1Ev
 0022f5ec,cPrimTexHandle::~cPrimTexHandle,_ZN14cPrimTexHandleD0Ev
+0022f728,nCollisionUtil::cOwnerSystem::FUN_0022f728,_ZN14nCollisionUtil12cOwnerSystem12FUN_0022f728Ev
+0022f734,nCollisionUtil::cOwnerSystem::vf10,_ZN14nCollisionUtil12cOwnerSystem4vf10EP14MtPropertyList
+0022f7c0,nCollisionUtil::cOwnerSystem::MyDTI::~MyDTI,_ZN14nCollisionUtil12cOwnerSystem5MyDTID1Ev
+0022f7c4,nCollisionUtil::cOwnerSystem::cOwnerSystem,_ZN14nCollisionUtil12cOwnerSystemC1Ev
+0022f7e4,nCollisionUtil::cOwnerSystem::~cOwnerSystem,_ZN14nCollisionUtil12cOwnerSystemD0Ev
 00230684,rGrass2Setting::vf10,_ZN14rGrass2Setting4vf10EP14MtPropertyList
 00230714,rGrass2Setting::vf2C,_ZN14rGrass2Setting4vf2CER8MtStream
 00230798,rGrass2Setting::MyDTI::~MyDTI,_ZN14rGrass2Setting5MyDTID1Ev
@@ -1560,6 +1583,9 @@ vaddr,name,mangled
 00238628,uEffectEmitter::setKillNo,_ZN14uEffectEmitter9setKillNoEj
 00238630,uEffectEmitter::uEffectEmitter,_ZN14uEffectEmitterC1Ev
 00238808,uEffectEmitter::~uEffectEmitter,_ZN14uEffectEmitterD0Ev
+00238890,uGeometry2Base::MyDTI::~MyDTI,_ZN14uGeometry2Base5MyDTID1Ev
+00238894,uGeometry2Base::uGeometry2Base,_ZN14uGeometry2BaseC2Ev
+002388ac,uGeometry2Base::~uGeometry2Base,_ZN14uGeometry2BaseD0Ev
 002393cc,uJointAnimator::vf10,_ZN14uJointAnimator4vf10EP14MtPropertyList
 00239490,uJointAnimator::FUN_00239490,_ZN14uJointAnimator12FUN_00239490Ev
 00239768,uJointAnimator::vf28,_ZN14uJointAnimator4vf28Ev
@@ -2841,6 +2867,7 @@ vaddr,name,mangled
 0049321c,cUnit::vf20,_ZN5cUnit4vf20Ev
 00493220,cUnit::vf28,_ZN5cUnit4vf28Ev
 00493224,cUnit::MyDTI::~MyDTI,_ZN5cUnit5MyDTID1Ev
+00493228,uGeometry2::vf18,_ZN10uGeometry24vf18Ev
 0049322c,cUnit::vf18,_ZN5cUnit4vf18Ev
 00493230,cUnit::setFix,_ZN5cUnit6setFixEb
 0049324c,cUnit::getName,_ZN5cUnit7getNameEv
@@ -2852,6 +2879,7 @@ vaddr,name,mangled
 004932ac,cUnit::setBeFlag,_ZN5cUnit9setBeFlagEj
 004932c4,cUnit::cUnit,_ZN5cUnitC1Ev
 0049332c,cUnit::~cUnit,_ZN5cUnitD0Ev
+00493354,uGeometry2Base::~uGeometry2Base,_ZN14uGeometry2BaseD2Ev
 00493358,cUnit::~cUnit,_ZN5cUnitD1Ev
 0049335c,cWind::setWindDir,_ZN5cWind10setWindDirERK9MtVector3
 00493360,cWind::setSpeedCycle,_ZN5cWind13setSpeedCycleEf
@@ -6647,9 +6675,12 @@ vaddr,name,mangled
 006b62d4,cGUIVarInt::FUN_006b62d4,_ZNK10cGUIVarInt12FUN_006b62d4Ev
 006b6394,nCollision::cObjectBase::MyDTI::newInstance,_ZNK10nCollision11cObjectBase5MyDTI11newInstanceEv
 006b63e0,nCollision::cObjectBase::getDTI,_ZNK10nCollision11cObjectBase6getDTIEv
+006b63ec,uGeometry2::FUN_006b63ec,_ZNK10uGeometry212FUN_006b63ecEv
+006b63f4,nCollision::cCollisionNode::FUN_006b63f4,_ZNK10nCollision14cCollisionNode12FUN_006b63f4Ev
 006b63fc,rGeometry2::cGeometryArray::vf30,_ZNK10rGeometry214cGeometryArray4vf30Ev
 006b6400,nCollision::cObjectBase::vf30,_ZNK10nCollision11cObjectBase4vf30Ev
 006b6464,nCollision::cCollisionNode::FUN_006b6464,_ZNK10nCollision14cCollisionNode12FUN_006b6464Ev
+006b6484,uGeometry2::FUN_006b6484,_ZNK10uGeometry212FUN_006b6484Ev
 006b648c,nCollision::cCollisionNode::FUN_006b648c,_ZNK10nCollision14cCollisionNode12FUN_006b648cEv
 006b6494,nCollision::cCollisionNode::FUN_006b6494,_ZNK10nCollision14cCollisionNode12FUN_006b6494Ej
 006b64b8,nCollision::cCollisionNode::MyDTI::newInstance,_ZNK10nCollision14cCollisionNode5MyDTI11newInstanceEv
@@ -6687,6 +6718,7 @@ vaddr,name,mangled
 006b7498,rCollision::vf1C,_ZNK10rCollision4vf1CEv
 006b7544,rGeometry2::cGeometryArray::MyDTI::newInstance,_ZNK10rGeometry214cGeometryArray5MyDTI11newInstanceEv
 006b75c0,rGeometry2::cGeometryArray::getDTI,_ZNK10rGeometry214cGeometryArray6getDTIEv
+006b75cc,rGeometry2::FUN_006b75cc,_ZNK10rGeometry212FUN_006b75ccEv
 006b75dc,rGeometry2::MyDTI::newInstance,_ZNK10rGeometry25MyDTI11newInstanceEv
 006b7638,rGeometry2::getDTI,_ZNK10rGeometry26getDTIEv
 006b7644,rGeometry2::vf1C,_ZNK10rGeometry24vf1CEv
@@ -6785,6 +6817,9 @@ vaddr,name,mangled
 006bc81c,uBaseModel::FUN_006bc81c,_ZNK10uBaseModel12FUN_006bc81cEv
 006bc824,uCnsMatrix::MyDTI::newInstance,_ZNK10uCnsMatrix5MyDTI11newInstanceEv
 006bc864,uCnsMatrix::getDTI,_ZNK10uCnsMatrix6getDTIEv
+006bc8e4,uGeometry2::FUN_006bc8e4,_ZNK10uGeometry212FUN_006bc8e4Ev
+006bc8ec,uGeometry2::MyDTI::newInstance,_ZNK10uGeometry25MyDTI11newInstanceEv
+006bc958,uGeometry2::getDTI,_ZNK10uGeometry26getDTIEv
 006bca5c,uScheduler::MyDTI::newInstance,_ZNK10uScheduler5MyDTI11newInstanceEv
 006bcaf4,uScheduler::getDTI,_ZNK10uScheduler6getDTIEv
 006bcdb8,MtAllocator::MyDTI::newInstance,_ZNK11MtAllocator5MyDTI11newInstanceEv
@@ -7118,6 +7153,9 @@ vaddr,name,mangled
 006c4b94,cGridCollision::getDTI,_ZNK14cGridCollision6getDTIEv
 006c4cf4,cPrimTexHandle::MyDTI::newInstance,_ZNK14cPrimTexHandle5MyDTI11newInstanceEv
 006c4d58,cPrimTexHandle::getDTI,_ZNK14cPrimTexHandle6getDTIEv
+006c5124,nCollisionUtil::cOwnerSystem::FUN_006c5124,_ZNK14nCollisionUtil12cOwnerSystem12FUN_006c5124Ev
+006c5198,nCollisionUtil::cOwnerSystem::MyDTI::newInstance,_ZNK14nCollisionUtil12cOwnerSystem5MyDTI11newInstanceEv
+006c51ec,nCollisionUtil::cOwnerSystem::getDTI,_ZNK14nCollisionUtil12cOwnerSystem6getDTIEv
 006c543c,rGrass2Setting::MyDTI::newInstance,_ZNK14rGrass2Setting5MyDTI11newInstanceEv
 006c54a8,rGrass2Setting::getDTI,_ZNK14rGrass2Setting6getDTIEv
 006c54b4,rGrass2Setting::vf1C,_ZNK14rGrass2Setting4vf1CEv
@@ -7164,6 +7202,8 @@ vaddr,name,mangled
 006c5c34,uEffectEmitter::getAngle,_ZNK14uEffectEmitter8getAngleEv
 006c5dc0,uEffectEmitter::getOrder,_ZNK14uEffectEmitter8getOrderEv
 006c5dcc,uEffectEmitter::getKillNo,_ZNK14uEffectEmitter9getKillNoEv
+006c5dd8,uGeometry2Base::MyDTI::newInstance,_ZNK14uGeometry2Base5MyDTI11newInstanceEv
+006c5de0,uGeometry2Base::getDTI,_ZNK14uGeometry2Base6getDTIEv
 006c616c,uSchedulerEdit::MyDTI::newInstance,_ZNK14uSchedulerEdit5MyDTI11newInstanceEv
 006c6204,uSchedulerEdit::getDTI,_ZNK14uSchedulerEdit6getDTIEv
 006c6210,uSoundMotionSe::MyDTI::newInstance,_ZNK14uSoundMotionSe5MyDTI11newInstanceEv
@@ -8699,6 +8739,7 @@ vaddr,name,mangled
 0074364c,__sti___14_MtGeomAABB_cpp,__sti___14_MtGeomAABB_cpp
 007436b8,__sti___14_MtGeomLine_cpp,__sti___14_MtGeomLine_cpp
 00748014,__sti___14_rFPSCamera_cpp,__sti___14_rFPSCamera_cpp
+0074a100,__sti___14_uGeometry2_cpp,__sti___14_uGeometry2_cpp
 0074a5c4,__sti___14_uScheduler_cpp,__sti___14_uScheduler_cpp
 0074acc8,__sti___15_MtGeomAABB4_cpp,__sti___15_MtGeomAABB4_cpp
 0074ad34,__sti___15_MtGeomPlane_cpp,__sti___15_MtGeomPlane_cpp
@@ -8718,6 +8759,7 @@ vaddr,name,mangled
 007641d0,__sti___18_rLtSoundReverb_cpp,__sti___18_rLtSoundReverb_cpp
 007642b0,__sti___18_rLtSoundSource_cpp,__sti___18_rLtSoundSource_cpp
 007643ec,__sti___18_rSoundSequence_cpp,__sti___18_rSoundSequence_cpp
+00765cbc,__sti___18_uGeometry2Base_cpp,__sti___18_uGeometry2Base_cpp
 00766528,__sti___18_uSoundSequence_cpp,__sti___18_uSoundSequence_cpp
 00769504,__sti___19_rLtSoundRequest_cpp,__sti___19_rLtSoundRequest_cpp
 0077b46c,__sti___21_MtGeomLineSegment_cpp,__sti___21_MtGeomLineSegment_cpp

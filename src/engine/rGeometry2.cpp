@@ -75,6 +75,14 @@ void rGeometry2::cGeometry::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END));
 }
 
+MtObject* rGeometry2::getGeometry() const {
+    return mpGeometry;
+}
+
+bool rGeometry2::FUN_006b75cc() const {
+    return mpParentResource != 0;
+}
+
 rGeometry2::cGeometryArray::cGeometryArray(const MtDTI* geometryDTI) : nCollision::cCollisionNode(geometryDTI) {
     mpAddonObject = 0;
     unk54 = 0;
@@ -157,6 +165,10 @@ void rGeometry2::cGeometryArray::vf38(const nCollision::cCollisionNode* source, 
     mTargetSequenceBitIndex = from->mTargetSequenceBitIndex;
     unk5C = from->unk5C;
     unk60 = from->unk60;
+}
+
+bool rGeometry2::cGeometryArray::vf30() const {
+    return nCollision::cCollisionNode::vf30();
 }
 
 void rGeometry2::cGeometryArray::vf34(bool active) {

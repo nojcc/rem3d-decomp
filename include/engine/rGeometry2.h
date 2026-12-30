@@ -71,14 +71,13 @@ class rGeometry2 : public cResource {
         virtual void vf20();
         virtual void vf10(MtPropertyList* list);
         virtual void vf2C(const MtObject* source);
-        virtual bool vf30() const {
-            return nCollision::cCollisionNode::vf30();
-        }
+        virtual bool vf30() const;
         virtual void vf34(bool active);
         virtual void vf38(const nCollision::cCollisionNode* source, bool keepDTI, bool copyShapes);
 
         // Gives the model to the array and to its shapes.
         void FUN_00144ed4(MtObject* model);
+        void FUN_00144f18(); // Probably attaches the shapes to the model
 
         MtObject* mpAddonObject;
         MtObject* unk54; // the model the shapes are attached to
@@ -102,6 +101,10 @@ class rGeometry2 : public cResource {
     }
     virtual bool vf2C(MtStream& stream);
     virtual void vf3C(); // deletes the shapes
+
+    bool FUN_006b75cc() const; // whether a group loaded it
+    // mpGeometry. The original's linker replaced the calls of it with its one load; the name is ours.
+    MtObject* getGeometry() const;
 
     u32 mMagic;
     u32 mVersion;

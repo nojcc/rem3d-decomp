@@ -51,7 +51,10 @@ class cCollisionNode : public cObjectBase {
     // The number of shapes. The original's linker replaced the calls of it with its one load.
     u32 FUN_006b648c() const;
     const cGeometry* FUN_006b6494(u32 index) const; // the shape at index, else null
-    void FUN_00131404(const char* name);            // sets "EditDTI"
+    // What "Disp" reads and writes. Nothing is stored.
+    void FUN_00131414(bool disp);
+    bool FUN_006b63f4() const;
+    void FUN_00131404(const char* name); // sets "EditDTI"
 
     const MtDTI* mpEditDTI;
     MtCollisionUtil::MtArrayCustom mGeometryArray;
