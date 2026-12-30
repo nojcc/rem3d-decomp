@@ -11,7 +11,7 @@ namespace mercs {
 class rCameraBase : public cResource {
     MT_CLASS(rCameraBase)
 
-    // How a camera moves from one setting to the next.
+    // Probably how a camera moves from one setting to the next.
     class cInterp : public MtObject {
         MT_CLASS(cInterp)
 

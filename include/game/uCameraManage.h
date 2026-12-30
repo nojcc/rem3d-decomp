@@ -36,7 +36,6 @@ class uCameraManage : public uCamera {
 
     s32 FUN_005bd1e0(); // the accessors of the property mCameraIdx
     void FUN_005bdb40(s32 cameraIdx);
-    void FUN_005bd1e8(u32 arg);
     // Makes another camera of mCamera the current one, or none when there is no such camera. It has no
     // address: the name is ours.
     void changeCamera(s32 cameraIdx) {
@@ -53,9 +52,11 @@ class uCameraManage : public uCamera {
         }
         FUN_005be9a4(13, true);
     }
+    // Changes the current camera, as FUN_005bdb40 does.
+    void FUN_005bd1e8(u32 arg);
     // Changes to another camera, and to one of the settings of its resource.
     void FUN_005bd228(s32 cameraIdx, s32 cameraNo);
-    s32 FUN_005bdbb0(); // probably its state
+    s32 FUN_005bdbb0(); // the low byte of the current camera's mCameraID, or -1 when mCameraIdx is -1
     // Probably reset the members to their first values.
     void FUN_005be48c();
 
@@ -94,7 +95,7 @@ class uCameraManage : public uCamera {
     MtVector3 unkF0;  // the position
     MtVector3 unk100; // the up direction
     MtVector3 unk110; // the target
-    f32 unk120;       // unk120 to unk128: the depth of field
+    f32 unk120;       // unk120 to unk128: the depth range, level and bias
     f32 unk124;
     f32 unk128;
     s32 mCameraIdx;

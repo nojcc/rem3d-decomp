@@ -3,8 +3,8 @@
 
 namespace mercs {
 
-// The integer constructor is called here, not inlined. The linker kept another file's copy of it, but the constants of
-// this file's copy stayed, at the start of its table.
+// MtProperty's s32 constructor, at 0x12df64, is called here, not inlined. The linker kept another file's copy of it,
+// but the constants of this file's copy stayed, at the start of its table.
 void cCameraControlInfo::vf10(MtPropertyList* list) {
     // フラグ: flags
     list->FUN_002234b8(MtProperty(this, "\x83t\x83\x89\x83O", &unk04));

@@ -7,8 +7,8 @@
 
 namespace mercs {
 
-// 32 bytes. The names of the members are ours, after the strings its property list uses, and so are the names of the
-// functions.
+// 32 bytes. The names mArrangeList and mpResource are ours, and so are the names of the functions. The other members'
+// names are the ones the property lists register.
 class cArrangeListParam : public MtObject {
     MT_CLASS(cArrangeListParam)
 

@@ -15,7 +15,7 @@ const char* FUN_005d9b60(u8 line);
 class rEffectParamList : public cResource {
     MT_CLASS(rEffectParamList)
 
-    // How one effect is set up.
+    // Probably how one effect is set up.
     class EffectParam : public MtObject {
         MT_CLASS(EffectParam)
 

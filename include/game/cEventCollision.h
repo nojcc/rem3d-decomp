@@ -33,7 +33,7 @@ class cEventCollision : public MtObject {
     void FUN_005eb710(s32 num);                // the setter of both arrays' lengths
     bool FUN_005eb714(s32 no);                 // probably whether anything was hit
     MtObject* FUN_005e9fa8(s32 no, s32 index); // probably the index'th thing hit
-    void FUN_005eb87c(bool value, s32 no);     // the setter of "HitResult"
+    void FUN_005eb87c(bool value, s32 no);     // the setter of "HitResult" and "CollisionActive"
     u32 FUN_00715770() const;                  // the number of collisions
     bool FUN_00715780(s32 no) const;           // "CollisionActive"
     bool FUN_007157e4(s32 no) const;           // "HitResult"
