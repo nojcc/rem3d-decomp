@@ -100,6 +100,38 @@ inline MtMatrix& quatTransToMatrix(const MtQuaternion& q, const MtVector3& t, Mt
     return m;
 }
 
+// The rotation in the first three rows of m as q. The name is ours; like quatToMatrix it is in place wherever used.
+inline void matrixToQuat(MtQuaternion& q, const MtMatrix& m) {
+    const u32 next[3] = { 1, 2, 0 };
+    f32 trace = m.v[0].x + m.v[1].y + m.v[2].z;
+    if (trace > 0.0f) {
+        f32 s = sqrtf(trace + 1.0f);
+        q.w = s * 0.5f;
+        s = 0.5f / s;
+        q.x = (m.v[1].z - m.v[2].y) * s;
+        q.y = (m.v[2].x - m.v[0].z) * s;
+        q.z = (m.v[0].y - m.v[1].x) * s;
+    } else {
+        u32 i = 0;
+        if (m.v[1].y > m.v[0].x) {
+            i = 1;
+        }
+        f32 diag = m.v[i][i];
+        if (m.v[2].z > diag) {
+            i = 2;
+        }
+        u32 j = next[i];
+        u32 k = next[j];
+        f32 s = sqrtf(m.v[i][i] - m.v[j][j] - m.v[k][k] + 1.0f);
+        f32* part[3] = { &q.x, &q.y, &q.z };
+        *part[i] = s * 0.5f;
+        s = 0.5f / s;
+        q.w = (m.v[j][k] - m.v[k][j]) * s;
+        *part[j] = (m.v[i][j] + m.v[j][i]) * s;
+        *part[k] = (m.v[i][k] + m.v[k][i]) * s;
+    }
+}
+
 // A row of a matrix taken through another one. The name is ours.
 inline MtVector4 rowTimes(const MtVector4& a, const MtMatrix& b) {
     return MtVector4(a.x * b.v[0].x + a.y * b.v[1].x + a.z * b.v[2].x + a.w * b.v[3].x,

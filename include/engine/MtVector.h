@@ -203,6 +203,9 @@ struct __attribute__((aligned(8))) MtVector4 {
     f32& operator[](u32 i) {
         return (&x)[i];
     }
+    const f32& operator[](u32 i) const {
+        return const_cast<MtVector4&>(*this)[i];
+    }
     MtVector4& operator*=(f32 s) {
         x *= s;
         y *= s;
