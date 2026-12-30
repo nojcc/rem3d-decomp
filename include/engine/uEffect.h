@@ -27,7 +27,7 @@ class uEffect : public uBaseEffect {
         virtual void vf30();
         virtual void vf34();                                        // arguments not known
         virtual void vf38();                                        // arguments not known
-        virtual void vf3C();                                        // arguments not known
+        virtual bool vf3C();                                        // probably whether it could be started
         virtual void vf40();                                        // arguments not known
         virtual void vf44();                                        // arguments not known
         virtual void vf48();                                        // arguments not known
@@ -45,6 +45,10 @@ class uEffect : public uBaseEffect {
         u32 unk3C;
         u32 unk40 : 8; // probably the views it is drawn in
         u32 unk40_8 : 24;
+        char unk44[0x48];
+        u32 unk8C; // probably the bytes of buffer it needs
+
+        void FUN_0025d100();
     };
 
     // One for each joint, probably. The name is ours.
@@ -56,12 +60,17 @@ class uEffect : public uBaseEffect {
             u32 unk04;
         };
 
+        bool FUN_001eb460();
+        void FUN_001eb538();
+        void FUN_001ec1f4();
+
         void setUnkD0(const MtVector3& value) {
             unkD0 = value;
         }
 
         MtMatrix unk00; // probably the matrix of the joint, the last row where it is
-        char unk40[0x90];
+        char unk40[0x80];
+        MtVector3 unkC0;
         MtVector3 unkD0; // probably where the joint was
         char unkE0[0x24];
         Unk104* unk104;
@@ -77,7 +86,9 @@ class uEffect : public uBaseEffect {
         u32 unk110_8 : 8;
         u32 unk110_16 : 16;
         u32 unk114;
-        char unk118[0x18];
+        char unk118[8];
+        u32 unk120; // probably the bytes of buffer it needs
+        char unk124[0xc];
     };
 
     uEffect();
@@ -97,7 +108,7 @@ class uEffect : public uBaseEffect {
     virtual void vf78(); // probably starts it again
     virtual void vf68(); // probably lets the effect finish
     virtual uEffect* vf84();
-    virtual bool vf88(); // arguments not known
+    virtual bool vf88(); // probably starts the effect
     virtual void vf8C(); // arguments not known
     virtual bool vf90();
     virtual bool vf94(u32 no);
@@ -157,6 +168,8 @@ class uEffect : public uBaseEffect {
     void FUN_00661d9c();                // reads the header of the effect list
     void FUN_00665b1c();                // updates the mode bit of each joint
     void FUN_006641c8(bool value);      // arguments not known
+    bool FUN_00665858();                // probably makes the generators
+    bool FUN_006649a0();                // probably makes the joints
     void setChainResetFlag(bool flag);
     void setChildLifeFrame(u32 frame);
     void setChildLoopFrame(u32 frame);

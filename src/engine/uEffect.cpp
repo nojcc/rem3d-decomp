@@ -572,6 +572,55 @@ bool uEffect::vf94(u32 no) {
 }
 #endif
 
+#ifdef NON_MATCHING
+// 109 of 135 words differ: the effect and the joint or generator are in each other's registers, and the address of
+// DAT_008edab0 and the zero stored after the joints are not kept in registers over the loop.
+bool uEffect::vf88() {
+    vf78();
+    if (!mpEffectList) {
+        mFlag |= 0x4000000;
+        return false;
+    }
+    if (!mpEffectList->unk70_0) {
+        mFlag |= 0x4000000;
+        return false;
+    }
+    if (!FUN_00665858() || !FUN_006649a0()) {
+        vf8C();
+        return false;
+    }
+    for (u32 i = 0; i < mJointNum; i++) {
+        Unk1F4* joint = &unk1F4[i];
+        if (!joint->FUN_001eb460()) {
+            vf8C();
+            return false;
+        }
+        mGeneratorBuffSize += joint->unk120;
+        joint->FUN_001eb538();
+        joint->FUN_001ec1f4();
+        vfA0(joint);
+        joint->unkC0 = MtVector3(joint->unk00.v[3]);
+        joint->unkD0 = DAT_008edab0;
+        joint->unk114 = joint->unk110_16;
+    }
+    unk1C0 = 0;
+    for (Unk1F0* generator = unk1F0; generator; generator = generator->mpNext) {
+        generator->FUN_0025d100();
+        generator->vf20();
+        generator->vf24();
+        if (!generator->vf3C()) {
+            vf8C();
+            return false;
+        }
+        mGeneratorBuffSize += generator->unk8C;
+        mDrawMode |= generator->unk40;
+    }
+    FUN_00665b1c();
+    unk118_24 = 1;
+    return true;
+}
+#endif
+
 void uEffect::vf98() {
     unk1F4->unkD0 = DAT_008edab0;
     unk1F0->vf30();
