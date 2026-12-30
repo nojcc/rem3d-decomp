@@ -29,12 +29,12 @@ class Unk006248ec : public cResource {
         char unk34[0x1];
         u8 unk35; // 2: probably the links collide too, not only the joint
         char unk36[0x2];
-        f32 unk38; // probably how thick the joint is
-        f32 unk3C; // probably how much of its speed the joint loses in a second
-        char unk40[0x4];
-        f32 unk44; // probably the joint's friction
-        f32 unk48; // probably how much of its speed the joint loses
-        f32 unk4C; // probably how hard the joint resists bending
+        f32 unk38;     // probably how thick the joint is
+        f32 unk3C;     // probably how much of its speed the joint loses in a second
+        u8 unk40[0x4]; // the numbers of the joints it is linked to
+        f32 unk44;     // probably the joint's friction
+        f32 unk48;     // probably how much of its speed the joint loses
+        f32 unk4C;     // probably how hard the joint resists bending
         char unk50[0xC];
     };
 
@@ -123,7 +123,7 @@ class uChain : public uJointAnimator {
         char unk40[0x10];
         MtVector3 unk50; // probably its speed
         MtVector3 unk60; // probably where the joint is
-        char unk70[0x10];
+        MtVector3 unk70; // probably where the joint was at the start
         MtVector3 unk80; // probably what the joint is pushed by
         MtVector3 unk90; // probably a push still to be added
         MtVector3 unkA0; // probably the gust that pushes the joint
@@ -134,7 +134,7 @@ class uChain : public uJointAnimator {
         u32 unk110[4];      // the other joint of the chain
         u32 unk120[4];      // the kind of link
         u32 unk130;
-        u32 unk134; // probably the joint's depth in the chain: a link is tested from the deeper end
+        u32 unk134; // the joint's number: a link is tested from one end only
         char unk138[0x8];
     };
 

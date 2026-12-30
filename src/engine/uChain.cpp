@@ -7,6 +7,7 @@
 #include "engine/uModel.h"
 
 #include <float.h>
+#include <string.h>
 
 // The next random number, from 0 up to 1. The name is ours.
 static inline f32 randomUnit() {
@@ -130,6 +131,97 @@ bool uChain::FUN_00621af8() {
     }
     return true;
 }
+
+// NON_MATCHING: every step is the original's, but the original copies the matrices word after word, where this goes
+// through the addresses of their rows and keeps those on the stack, so much of the function differs; 3 words longer.
+#ifdef NON_MATCHING
+void uChain::FUN_00623dd8() {
+    if (mForcedInvalid) {
+        return;
+    }
+    if (!mpTargetModel || !mpChain || !(mpTargetModel->mModelStatus & 1)) {
+        return;
+    }
+    mCP.mChainInfoNum = mpChain->mChainInfoNum;
+    if (!mCP.mChainInfoNum) {
+        return;
+    }
+    unk44 = mpTargetModel->unk258;
+    u8 depth[256];
+    memset(depth, 0, sizeof(depth));
+    for (u32 i = 0; i < unk44; i++) {
+        const uModel::Joint& joint = mpTargetModel->jointAt(i);
+        u32 num = 0;
+        for (u32 parent = joint.FUN_00719d9c(); parent != 255; parent = mpTargetModel->jointAt(parent).FUN_00719d9c()) {
+            num++;
+        }
+        depth[joint.getNo()] += num;
+    }
+    const Unk006248ec::Info* info = mpChain->mpChainInfo;
+    for (u32 i = 0; i < mCP.mChainInfoNum; i++, info++) {
+        const Unk006248ec::Node* node = info->getNodes();
+        Unk00613eac* state = mpNodes[i];
+        for (u32 j = 0; j < info->mNodeNum; j++) {
+            const uModel::Joint* joint = mpTargetModel->getJoint(node[j].mJointNo);
+            state[j].unk00 = DAT_008edb80;
+            state[j].unk70 = MtVector3(joint->unk08.v[3]);
+            state[j].unk60 = state[j].unk70;
+            state[j].unk134 = node[j].mJointNo;
+            state[j].unk80 = DAT_008edab0;
+            state[j].unk50 = state[j].unk80;
+            state[j].unk130 = 0;
+            u8 links[4];
+            for (u32 k = 0; k < node[j].unk06; k++) {
+                links[k] = node[j].unk40[k];
+            }
+            if (node[j].unk06 > 0) {
+                // the shallowest first
+                for (u32 a = 0; a < node[j].unk06 - 1; a++) {
+                    for (u32 b = 0; b < node[j].unk06 - a - 1; b++) {
+                        if (depth[links[b]] > depth[links[b + 1]]) {
+                            u8 swap = links[b];
+                            links[b] = links[b + 1];
+                            links[b + 1] = swap;
+                        }
+                    }
+                }
+                if (depth[links[node[j].unk06 - 1]] <= depth[node[j].mJointNo]) {
+                    state[j].unk130 = 2;
+                } else if (depth[links[0]] > depth[node[j].mJointNo]) {
+                    state[j].unk130 = 1;
+                }
+            } else {
+                state[j].unk130 = 1;
+            }
+            for (u32 k = 0; k < node[j].unk06; k++) {
+                u8 linked = links[k];
+                for (u32 m = 0; m < info->mNodeNum; m++) {
+                    if (m != j && node[m].mJointNo == linked) {
+                        state[j].unk110[k] = m;
+                        break;
+                    }
+                }
+                const uModel::Joint* other = mpTargetModel->getJoint(linked);
+                MtMatrix there = other->unk08;
+                MtMatrix here = joint->unk08;
+                state[j].unkB0[k] = MtVector3(there.v[3]) - MtVector3(here.v[3]);
+                state[j].unkF0[k] = state[j].unkB0[k].length();
+                MtMatrix unscale = scaling(1.0f / sqrtf(lengthSq(there.v[0])), 1.0f / sqrtf(lengthSq(there.v[1])),
+                                           1.0f / sqrtf(lengthSq(there.v[2])));
+                state[j].unk100[k] = rotate(state[j].unkB0[k], unscale).length();
+                state[j].unkB0[k] = rotate(state[j].unkB0[k], inverseRigid(here));
+                state[j].unkB0[k] *= 1.0f / state[j].unkB0[k].length();
+                if (depth[node[j].mJointNo] > depth[linked]) {
+                    state[j].unk120[k] = 4;
+                } else {
+                    state[j].unk120[k] = depth[node[j].mJointNo] == depth[linked] ? 8 : 16;
+                }
+            }
+        }
+    }
+    updateBounds();
+}
+#endif
 
 // NON_MATCHING: every step is the original's, but the original keeps the number unk190 is set to in a register, where
 // this keeps the address of sCollision's instance, and it adds the push to one vector after another, where this mixes
