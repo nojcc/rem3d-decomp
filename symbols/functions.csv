@@ -4639,8 +4639,10 @@ vaddr,name,mangled
 00683558,sLtSound::FUN_00683558,_ZN8sLtSound12FUN_00683558EP9cResourcejPKvS3_jjjjj
 0068364c,sLtSound::FUN_0068364c,_ZN8sLtSound12FUN_0068364cEb
 0068617c,sLtSound::FUN_0068617c,_ZN8sLtSound12FUN_0068617cEP9cResourcejP8MtObjectij
+0068653c,sLtSound::CategoryFilter::vf10,_ZN8sLtSound14CategoryFilter4vf10EP14MtPropertyList
 00686738,sLtSound::CategoryFilter::MyDTI::~MyDTI,_ZN8sLtSound14CategoryFilter5MyDTID1Ev
 00686778,sLtSound::CategoryFilter::~CategoryFilter,_ZN8sLtSound14CategoryFilterD0Ev
+00686cc0,sLtSound::vf10,_ZN8sLtSound4vf10EP14MtPropertyList
 00687de4,sLtSound::FUN_00687de4,_ZN8sLtSound12FUN_00687de4Ev
 00687df0,sLtSound::FUN_00687df0,_ZN8sLtSound12FUN_00687df0Ev
 0068803c,sLtSound::FUN_0068803c,_ZN8sLtSound12FUN_0068803cEb
@@ -4684,12 +4686,12 @@ vaddr,name,mangled
 0068cef4,sLtSound::FUN_0068cef4,_ZN8sLtSound12FUN_0068cef4Ev
 0068cf38,sLtSound::FUN_0068cf38,_ZN8sLtSound12FUN_0068cf38EPN14uSoundSequence7ChannelEf
 0068cf8c,sLtSound::FUN_0068cf8c,_ZN8sLtSound12FUN_0068cf8cEf
-0068d00c,sLtSound::FUN_0068d00c,_ZN8sLtSound12FUN_0068d00cEP8MtObjectMS0_FvvE
 0068da88,sLtSound::MyDTI::~MyDTI,_ZN8sLtSound5MyDTID1Ev
 0068eb94,sLtSound::Reverb::setDensity,_ZN8sLtSound6Reverb10setDensityEf
 0068ebf4,sLtSound::Reverb::setERLevel,_ZN8sLtSound6Reverb10setERLevelEf
 0068ec8c,sLtSound::Reverb::setFRLevel,_ZN8sLtSound6Reverb10setFRLevelEf
 0068ed24,sLtSound::Reverb::setRoomSize,_ZN8sLtSound6Reverb11setRoomSizeEf
+0068ed94,sLtSound::Reverb::vf10,_ZN8sLtSound6Reverb4vf10EP14MtPropertyList
 0068f20c,sLtSound::Reverb::FUN_0068f20c,_ZN8sLtSound6Reverb12FUN_0068f20cEf
 0068f288,sLtSound::Reverb::setReverbTime,_ZN8sLtSound6Reverb13setReverbTimeEj
 0068f2e4,sLtSound::Reverb::setHighDamping,_ZN8sLtSound6Reverb14setHighDampingEf

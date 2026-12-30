@@ -5,7 +5,6 @@
 sLtSound::CategoryFilter::~CategoryFilter() {
 }
 
-#ifdef NON_MATCHING
 void sLtSound::CategoryFilter::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mEnable", &mEnable));
     list->FUN_002234b8(MtProperty(this, "mType", &mType));
@@ -14,7 +13,20 @@ void sLtSound::CategoryFilter::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mQ", &mQ));
 }
 
-// 00686cc0.
+// 0068d00c. Not matched: the original calls the unlock and returns; here it is a tail call. It is built all the same,
+// and has no row: the file's table of constants starts with the null member pointer that it stores. The name is ours.
+void sLtSound::removeTask(MtObject* object, void (MtObject::*task)()) {
+    mTaskLock.FUN_0080a9f0();
+    for (u32 i = 0; i < TASK_COUNT; ++i) {
+        if (mTask[i].mpObject == object && mTask[i].mpFunc == task) {
+            mTask[i].mpObject = 0;
+            mTask[i].mpFunc = 0;
+            break;
+        }
+    }
+    mTaskLock.FUN_0080aa64();
+}
+
 void sLtSound::vf10(MtPropertyList* list) {
     cSystem::vf10(list);
     list->FUN_002234b8(MtProperty(this, "Listener0", MtProperty::TYPE_PAGE_BEGIN));
@@ -52,17 +64,17 @@ void sLtSound::vf10(MtPropertyList* list) {
         MtProperty(this, "CorrectVolume", MtProperty::TYPE_BOOL, &sLtSound::FUN_00687de4, &sLtSound::FUN_0068803c));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
     list->FUN_002234b8(MtProperty(this, "mpCurveSet", "resource",
-                                  reinterpret_cast<MtProperty::Func>(&sLtSound::FUN_0071d5fc),
-                                  reinterpret_cast<MtProperty::Func>(&sLtSound::FUN_00688108)));
+                                  reinterpret_cast<MtProperty::GetResource>(&sLtSound::FUN_0071d5fc),
+                                  reinterpret_cast<MtProperty::SetResource>(&sLtSound::FUN_00688108)));
     list->FUN_002234b8(MtProperty(this, "mpDirectionalSet", "resource",
-                                  reinterpret_cast<MtProperty::Func>(&sLtSound::FUN_0071d71c),
-                                  reinterpret_cast<MtProperty::Func>(&sLtSound::FUN_0068c664)));
+                                  reinterpret_cast<MtProperty::GetResource>(&sLtSound::FUN_0071d71c),
+                                  reinterpret_cast<MtProperty::SetResource>(&sLtSound::FUN_0068c664)));
     list->FUN_002234b8(MtProperty(this, "Reverb", "resource",
-                                  reinterpret_cast<MtProperty::Func>(&sLtSound::FUN_006891f0),
-                                  reinterpret_cast<MtProperty::Func>(&sLtSound::FUN_0068923c)));
+                                  reinterpret_cast<MtProperty::GetResource>(&sLtSound::FUN_006891f0),
+                                  reinterpret_cast<MtProperty::SetResource>(&sLtSound::FUN_0068923c)));
     list->FUN_002234b8(MtProperty(this, "CategoryFilter", "resource",
-                                  reinterpret_cast<MtProperty::Func>(&sLtSound::FUN_0068c80c),
-                                  reinterpret_cast<MtProperty::Func>(&sLtSound::FUN_0068cb10)));
+                                  reinterpret_cast<MtProperty::GetResource>(&sLtSound::FUN_0068c80c),
+                                  reinterpret_cast<MtProperty::SetResource>(&sLtSound::FUN_0068cb10)));
     list->FUN_002234b8(MtProperty(this, "Request", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(
         MtProperty(this, "SeRequestKill", MtProperty::TYPE_BOOL, &sLtSound::FUN_00687df0, &sLtSound::FUN_006880a4));
@@ -84,7 +96,6 @@ void sLtSound::vf10(MtPropertyList* list) {
         MtProperty(this, "FlangingTimer", MtProperty::TYPE_U32, &sLtSound::FUN_0071d5f0, &sLtSound::FUN_00688048));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }
-#endif
 
 static const f32 MASTER_MAX_GAIN = 1.9953f; // +6 dB
 
@@ -136,7 +147,6 @@ void sLtSound::Reverb::setRoomSize(f32 size) {
     }
 }
 
-#ifdef NON_MATCHING
 void sLtSound::Reverb::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mEnable", MtProperty::TYPE_BOOL, &Reverb::isEnable, &Reverb::setEnable));
     list->FUN_002234b8(
@@ -154,7 +164,6 @@ void sLtSound::Reverb::vf10(MtPropertyList* list) {
     list->FUN_002234b8(
         MtProperty(this, "mOutputLevel", MtProperty::TYPE_F32, &Reverb::getOutputLevel, &Reverb::FUN_0068f20c));
 }
-#endif
 
 void sLtSound::Reverb::FUN_0068f20c(f32 level) {
     f32 gain = toGain(level);

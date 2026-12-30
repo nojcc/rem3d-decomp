@@ -182,6 +182,7 @@ vaddr,name,unit
 0083ae68,.constdata,src/engine/sGUI
 0083b4dc,.constdata,src/engine/sLtPrimitive
 0083bb4c,.constdata,src/engine/sLtRender
+0083bd18,.constdata,src/engine/sLtSound
 0083c1b8,.constdata,src/engine/sMain
 0083c274,.constdata,src/engine/sMouse
 0083c354,.constdata,src/engine/sPad
@@ -422,6 +423,7 @@ vaddr,name,unit
 0085ee6c,_ZTV8cAIAStar,
 0085eeb0,_ZTV8cAIGraph,
 0085eed4,_ZTV8cPrimObj,
+0085f04c,_ZTV8sLtSound,
 0085f0d4,_ZTV8uSoundSe,
 0085f140,_ZTV9MtGeomOBB,
 0085f228,_ZTV9MtGeomRay,

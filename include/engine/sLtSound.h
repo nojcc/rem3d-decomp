@@ -133,7 +133,18 @@ class sLtSound : public cSystem {
         char unk50[0x40];
     };
 
+    // A member function that the system probably runs for an object. The names are ours.
+    struct Task {
+        MtObject* mpObject;
+        MtProperty::Func mpFunc;
+    };
+
+    static const u32 TASK_COUNT = 8;
+
+    virtual ~sLtSound();
     virtual void vf10(MtPropertyList* list);
+    virtual void vf18();
+    virtual void vf1C();
 
     // The levels are kept as gains and read and written in decibels. The names of the two helpers are ours.
     static f32 toGain(f32 db) {
@@ -207,15 +218,15 @@ class sLtSound : public cSystem {
     // Adds a request to the ring, unless it is full.
     void FUN_00683558(cResource* se, u32 id, const void* owner, const void* param, u32 unk0, u32 type, u32 command,
                       u32 unk1, u32 unk2);
-    // Probably removes a task that runs on the object.
-    void FUN_0068d00c(MtObject* object, void (MtObject::*task)()); // not written
-    void FUN_006893a4(f32 value, bool arg);                        // not written
+    // Probably removes a task that runs on the object. The function at 0068d00c; the name is ours.
+    void removeTask(MtObject* object, void (MtObject::*task)());
+    void FUN_006893a4(f32 value, bool arg); // not written
 
     // What the sound sequence calls; none of them is written. The owner of a sequence's sounds is a channel.
     static void FUN_0068a710(uSoundSequence* sequence, u32 time); // moves the sequence
     void FUN_0068aedc(uSoundSequence::Channel* channel, f32 volume);
     void FUN_0068c6a0(uSoundSequence::Channel* channel, f32 brightness);
-    void FUN_0068cbd0(MtObject* object, void (MtObject::*task)()); // probably adds a task
+    bool FUN_0068cbd0(MtObject* object, void (MtObject::*task)()); // probably adds a task
     void FUN_0068cf38(uSoundSequence::Channel* channel, f32 reverb);
     void FUN_00690f18(s32 note, uSoundSequence::Channel* channel); // stops a note, every one for -1
     void FUN_00691690(rLtSoundBank* bank, u32 program, u32 region, s32 pan, u32 priority,
@@ -251,9 +262,12 @@ class sLtSound : public cSystem {
     Listener mListener[4];
     u32 mListenerNo;
     s8 mCorrectVolume;
-    char unk97C5[0x5cf];
+    char unk97C5[0xb7];
+    Unk00267658 mTaskLock; // the name is ours
+    char unk9888[0x50c];
     u32 mFlangingTimer;
-    char unk9D98[0xe4];
+    char unk9D98[0x84];
+    Task mTask[TASK_COUNT]; // the name is ours
     cResource* mpCurveSet;
     cResource* mpDirectionalSet;
     cResource* mpReverb;

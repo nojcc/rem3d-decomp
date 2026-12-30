@@ -16,7 +16,7 @@ void uMovie::Player::Decoder::FUN_00649200() {
                 FUN_008085f4(milliSeconds(1));
             } while (unkB8);
         }
-        sLtSound::mpInstance->FUN_0068d00c(this, reinterpret_cast<void (MtObject::*)()>(&Decoder::FUN_00648c68));
+        sLtSound::mpInstance->removeTask(this, reinterpret_cast<void (MtObject::*)()>(&Decoder::FUN_00648c68));
         Unk0091bd2c::FUN_003a502c(unkC8);
         unkC8 = 0;
     }
