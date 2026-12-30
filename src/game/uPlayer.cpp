@@ -10,6 +10,7 @@
 #include "game/sActionCommand.h"
 #include "game/sGameCamera.h"
 #include "game/sGameEffect.h"
+#include "game/sNetworkManage.h"
 #include "game/uCameraManage.h"
 #include "game/uCnsWaistControl.h"
 #include "game/uItem.h"
@@ -18,6 +19,7 @@
 
 extern template class MtSingleton<mercs::sActionCommand>;
 extern template class MtSingleton<mercs::sGameEffect>;
+extern template class MtSingleton<mercs::sNetworkManage>;
 
 namespace mercs {
 
@@ -66,6 +68,14 @@ void uPlayer::vf28() {
 
 void uPlayer::vf2C(cDraw* context) {
     uCharaBase::vf2C(context);
+}
+
+void Unk0089211c::FUN_00582148(u16 value) {
+    if (mpPlayer && sNetworkManage::getInstance()->FUN_005e37fc()) {
+        cPlayerRecoverySyncData data;
+        data.unk08 = value;
+        FUN_0025e3c0(unk2C, data, 16);
+    }
 }
 
 void Unk0089211c::FUN_005821bc(const Unk005861f4& data) {
@@ -260,6 +270,48 @@ void uPlayer::vf8C() {
 void uPlayer::vfAC(u32 no) {
     uCharaBase::vfAC(no);
     mUpperStateManager.FUN_00517a84(no);
+}
+
+// The original sets unk04 of the call before its vtable pointer, and stores cRemoteCall's vtable pointer into it again
+// after the send.
+void Unk0089211c::FUN_00582054(u8 state) {
+    if (mpPlayer && sNetworkManage::getInstance()->FUN_005e37fc()) {
+        switch (state) {
+            case 0:
+                if (mpPlayer->unkCC0 == 3 || mpPlayer->unkCC0 != 1) {
+                    return;
+                }
+                break;
+            case 2:
+                if (mpPlayer->unkCC0 == 1) {
+                    return;
+                }
+                break;
+            case 3:
+                if (mpPlayer->unkCC0 != 1) {
+                    return;
+                }
+                break;
+            case 4:
+                if (mpPlayer->unkCC0 != 1) {
+                    return;
+                }
+                break;
+            default:
+                return;
+        }
+        cPlayerDyingSyncData data;
+        data.unk08 = state;
+        FUN_0025e3c0(unk2C, data, 16);
+    }
+}
+
+// The original sets unk04 of the call before its vtable pointer.
+void Unk0089211c::FUN_00582388() {
+    if (mpPlayer && sNetworkManage::getInstance()->FUN_005e37fc()) {
+        cPlayerForceReloadSyncData data;
+        FUN_0025e3c0(unk2C, data, 16);
+    }
 }
 
 // The original calls FUN_0070d710 at the end of this; here the compiler inlines it instead.
