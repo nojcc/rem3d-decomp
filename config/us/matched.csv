@@ -2980,6 +2980,7 @@ address,name,unit
 00577af4,_ZN5mercs7uMajini5vf128Ev,src/game/uMajini
 00577b84,_ZN5mercs7uMajini4vf94ERKNS_11Unk00498bf0E,src/game/uMajini
 00577b8c,_ZN5mercs7uMajini4vfE0Ej,src/game/uMajini
+00578564,_ZN5mercs7uMajini12FUN_00578564EPj,src/game/uMajini
 00578718,_ZN5mercs7uMajini12FUN_00578718Ej,src/game/uMajini
 005788e4,_ZN5mercs7uMajini12FUN_005788e4Ej,src/game/uMajini
 00578934,_ZN5mercs7uMajini4vf74EP9cResourcej,src/game/uMajini

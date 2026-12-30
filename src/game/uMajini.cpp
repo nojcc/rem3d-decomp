@@ -566,6 +566,33 @@ bool uMajini::FUN_005779dc() {
     return result;
 }
 
+u32 uMajini::FUN_00578564(u32* kind) {
+    u32 result = 0;
+    if (mpPlaga || (unk1410 & 0x100)) {
+        return result;
+    }
+    if (FUN_004f90c4()) {
+        return 0;
+    }
+    if (unk1430 > 0.0f || !mpTarget) {
+        return result;
+    }
+    f32 distance = (static_cast<uCoord*>(mpTarget)->mPos - getPos()).length();
+    if (distance <= mCheckSideModeRange &&
+        MtAbs(FUN_004e6cb4(static_cast<uCoord*>(mpTarget)->mPos) * MT_RAD_TO_DEG) < mCheckSideModeAngle) {
+        f32 front = static_cast<uCharaBase*>(mpTarget)->FUN_004e6cb4(getPos()) * MT_RAD_TO_DEG;
+        if (MtAbs(front) < mCheckSideModeAngleFront) {
+            if (FUN_004f8518(100) < mCheckSideModeRateFront) {
+                result = FUN_004f8124(7) ? 1 : 2;
+            }
+        } else if (FUN_004f8518(100) < mCheckSideModeRateBack) {
+            result = front >= 0.0f ? 3 : 4;
+        }
+    }
+    *kind = result;
+    return result;
+}
+
 // The angle about the y axis that a vector points at. The name is ours.
 static inline f32 unkHeading(const MtVector3& way) {
     f32 x = way.x;

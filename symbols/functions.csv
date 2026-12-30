@@ -3875,6 +3875,7 @@ vaddr,name,mangled
 00577b8c,mercs::uMajini::vfE0,_ZN5mercs7uMajini4vfE0Ej
 00577bb8,mercs::uMajini::FUN_00577bb8,_ZN5mercs7uMajini12FUN_00577bb8Ev
 00577dbc,mercs::uMajini::FUN_00577dbc,_ZN5mercs7uMajini12FUN_00577dbcEjj
+00578564,mercs::uMajini::FUN_00578564,_ZN5mercs7uMajini12FUN_00578564EPj
 00578718,mercs::uMajini::FUN_00578718,_ZN5mercs7uMajini12FUN_00578718Ej
 005788e4,mercs::uMajini::FUN_005788e4,_ZN5mercs7uMajini12FUN_005788e4Ej
 00578934,mercs::uMajini::vf74,_ZN5mercs7uMajini4vf74EP9cResourcej
