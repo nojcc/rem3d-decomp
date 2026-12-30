@@ -9,8 +9,10 @@
 #include "game/classId.h"
 #include "game/cAttackParam.h"
 #include "game/cFightCollision.h"
+#include "game/cMotionBlendProc.h"
 #include "game/cCharaStateManager.h"
 #include "game/sEnemy.h"
+#include "game/sGameCamera.h"
 #include "game/sNetworkManage.h"
 #include "game/sPlayer.h"
 #include "game/sSoundManager.h"
@@ -89,16 +91,20 @@ void uMerceEnemy::FUN_004f9dc0(bool flag) {
 
 // Whether a number is that of the side in force. The name is ours.
 static inline bool unkIsOwnSide(u32 side) {
-    u32 own = sNetworkManage::getInstance()->FUN_005e2e24();
-    return side == own;
+    bool own = false;
+    u32 current = sNetworkManage::getInstance()->FUN_005e2e24();
+    if (side == current) {
+        own = true;
+    }
+    return own;
 }
 
 // Whether a character is the player of this side. The name is ours.
 static inline bool unkIsOwnPlayer(MtObject* object) {
     bool own = false;
     uCharaBase* target = static_cast<uCharaBase*>(object);
-    if (target && isPlayerId(target->FUN_006fc83c()) && unkIsOwnSide(target->unkCBC)) {
-        own = true;
+    if (target && isPlayerId(target->FUN_006fc83c())) {
+        own = unkIsOwnSide(target->unkCBC);
     }
     return own;
 }
@@ -240,15 +246,12 @@ bool uMerceEnemy::FUN_004fadcc(const Unk00498bf0* hit) {
 void uMerceEnemy::FUN_004fae64() {
 }
 
-#ifdef NON_MATCHING
-// Here FUN_004fcd1c is inlined, which the original calls.
 void uMerceEnemy::FUN_004fae68() {
     uCharaBase* player = FUN_004fcd1c(sNetworkManage::getInstance()->FUN_005e2e24());
     if (player) {
         static_cast<uPlayer*>(player)->FUN_00587288(this, 10, 0);
     }
 }
-#endif
 
 void uMerceEnemy::FUN_004faeac() {
     setMotion(unk11D0, unk11D4[0].no, 2, unk11D4[0].interp, unk11D4[0].speed);
@@ -312,6 +315,18 @@ void uMerceEnemy::FUN_004fb83c() {
     setMotion(unk11D0, unk11D4[4].no, 6, unk11D4[4].interp, unk11D4[4].speed);
 }
 
+// Probably shakes the camera of this side's player when that is the one it is after.
+bool uMerceEnemy::FUN_004fb868(u32 no, const MtVector3& pos) {
+    bool result = false;
+    if (unkIsOwnPlayer(mpTarget)) {
+        uCameraManage* camera = static_cast<sGameCamera*>(DAT_008be7a8)->FUN_005b9d40();
+        if (camera && camera->FUN_005bdb80()) {
+            static_cast<cMotionBlendProc*>(camera->FUN_005bdb80())->vf54(no, pos);
+        }
+    }
+    return result;
+}
+
 bool uMerceEnemy::FUN_004fb924() {
     return unk12BC.unk05 == 3;
 }
@@ -336,13 +351,47 @@ bool uMerceEnemy::FUN_004fb9c4() {
 void uMerceEnemy::FUN_004fb9dc(u32 num) {
 }
 
+// Probably starts what a hit brings up for this side's player, by which character that is.
+void uMerceEnemy::FUN_004fbee4(const u8* table, bool own) {
+    if (!FUN_004fb93c() && own) {
+        return;
+    }
+    u32 no = 0;
+    switch (FUN_004fcd1c(sNetworkManage::getInstance()->FUN_005e2e24())->getDTI()->mID & ID_CHARACTER_MASK) {
+        case ID_PL_CHRIS:
+            break;
+        case ID_PL_JILL:
+            no = 1;
+            break;
+        case ID_PL_REBECCA:
+            no = 2;
+            break;
+        case ID_PL_CLAIRE:
+            no = 3;
+            break;
+        case ID_PL_HUNK:
+            no = 4;
+            break;
+        case ID_PL_BARRY:
+            no = 5;
+            break;
+        case ID_PL_KRAUSER:
+            no = 6;
+            break;
+        case ID_PL_WESKER:
+            no = 7;
+            break;
+    }
+    FUN_004fbbc4(table[no], table[no]);
+}
+
 #ifdef NON_MATCHING
-// Here FUN_004fcd1c is inlined, which the original calls.
+// The original reads unk1362 with an offset out of its constants, one word more than the read off a base address here.
 void uMerceEnemy::FUN_004fc1f8() {
     uCharaBase* player = FUN_004fcd1c(sNetworkManage::getInstance()->FUN_005e2e24());
     if (player && unk12BC.unk05 == 2) {
         if (unk136C.unk10 && unk1362 && static_cast<uPlayer*>(player)->FUN_0070db2c() && unk1360 && unk1361) {
-            FUN_004fbbc4();
+            FUN_004fbbc4(unk1360, unk1361);
         }
         unk136C.unk10++;
     }

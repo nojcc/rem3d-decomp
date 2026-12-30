@@ -2955,14 +2955,15 @@ vaddr,name,mangled
 004fb7ac,mercs::uMerceEnemy::FUN_004fb7ac,_ZN5mercs11uMerceEnemy12FUN_004fb7acEv
 004fb7c0,mercs::uCharaBase::FUN_004fb7c0,_ZN5mercs10uCharaBase12FUN_004fb7c0Ej
 004fb83c,mercs::uMerceEnemy::FUN_004fb83c,_ZN5mercs11uMerceEnemy12FUN_004fb83cEv
-004fb868,mercs::uEnemyBase::FUN_004fb868,_ZN5mercs10uEnemyBase12FUN_004fb868EjRK9MtVector3
+004fb868,mercs::uMerceEnemy::FUN_004fb868,_ZN5mercs11uMerceEnemy12FUN_004fb868EjRK9MtVector3
 004fb924,mercs::uMerceEnemy::FUN_004fb924,_ZN5mercs11uMerceEnemy12FUN_004fb924Ev
 004fb93c,mercs::uMerceEnemy::FUN_004fb93c,_ZN5mercs11uMerceEnemy12FUN_004fb93cEv
 004fb96c,mercs::uMerceEnemy::FUN_004fb96c,_ZN5mercs11uMerceEnemy12FUN_004fb96cEv
 004fb998,mercs::uMerceEnemy::FUN_004fb998,_ZN5mercs11uMerceEnemy12FUN_004fb998Ev
 004fb9c4,mercs::uMerceEnemy::FUN_004fb9c4,_ZN5mercs11uMerceEnemy12FUN_004fb9c4Ev
 004fb9dc,mercs::uMerceEnemy::FUN_004fb9dc,_ZN5mercs11uMerceEnemy12FUN_004fb9dcEj
-004fbee4,mercs::uCharaBase::FUN_004fbee4,_ZN5mercs10uCharaBase12FUN_004fbee4Ejj
+004fbbc4,mercs::uMerceEnemy::FUN_004fbbc4,_ZN5mercs11uMerceEnemy12FUN_004fbbc4Ehh
+004fbee4,mercs::uMerceEnemy::FUN_004fbee4,_ZN5mercs11uMerceEnemy12FUN_004fbee4EPKhb
 004fc1f8,mercs::uMerceEnemy::FUN_004fc1f8,_ZN5mercs11uMerceEnemy12FUN_004fc1f8Ev
 004fc284,mercs::uMerceEnemy::FUN_004fc284,_ZN5mercs11uMerceEnemy12FUN_004fc284Eff
 004fc2cc,mercs::uMerceEnemy::vf100,_ZN5mercs11uMerceEnemy5vf100Ejj
@@ -4398,6 +4399,7 @@ vaddr,name,mangled
 005b9790,mercs::rCameraBase::~rCameraBase,_ZN5mercs11rCameraBaseD2Ev
 005b989c,mercs::sGameCamera::FUN_005b989c,_ZN5mercs11sGameCamera12FUN_005b989cEv
 005b9a1c,mercs::sGameCamera::FUN_005b9a1c,_ZN5mercs11sGameCamera12FUN_005b9a1cEv
+005b9d40,mercs::sGameCamera::FUN_005b9d40,_ZN5mercs11sGameCamera12FUN_005b9d40Ev
 005bb19c,mercs::rScopeCamera::vf44,_ZN5mercs12rScopeCamera4vf44EP14MtPropertyList
 005bb2d0,mercs::rScopeCamera::vf2C,_ZN5mercs12rScopeCamera4vf2CER8MtStream
 005bb4d4,mercs::rScopeCamera::MyDTI::~MyDTI,_ZN5mercs12rScopeCamera5MyDTID1Ev

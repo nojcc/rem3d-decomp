@@ -41,7 +41,6 @@ class uEnemyBase : public uCharaBase {
     void FUN_004f20a0();                 // what mStageAdj calls
     void FUN_004f20c8(u32 flags);        // probably clears flags of unkD34
     void FUN_004f1fb8();
-    void FUN_004fb868(u32 request, const MtVector3& pos);
     UnkValue getUnk110C() const {
         return unk110C;
     }

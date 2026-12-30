@@ -25,9 +25,9 @@ class uMerceChainSaw : public uMerceEnemy {
     virtual bool vfD0(const Unk00498bf0& hit);
     virtual f32 vfD8(const Unk00498bf0& hit, f32 value);
     virtual void vfDC(u32 state, u32 arg1);
-    virtual u32 vf114();
-    virtual u32 vf118();
-    virtual u32 vf11C();
+    virtual const u8* vf114();
+    virtual const u8* vf118();
+    virtual const u8* vf11C();
     // The original has zero in the slot of vf120: nothing is known of its body.
     virtual void vf120();
 

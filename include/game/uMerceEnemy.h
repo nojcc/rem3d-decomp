@@ -96,7 +96,9 @@ class uMerceEnemy : public uEnemyBase {
     bool FUN_004fb93c();
     void FUN_004fb96c();      // sets the fourth
     u32 FUN_004fab1c(u32 no); // probably what of sequence no of its motion has just been set
-    void FUN_004fbbc4();
+    void FUN_004fbbc4(u8 arg1, u8 arg2);
+    void FUN_004fbee4(const u8* table, bool own);
+    bool FUN_004fb868(u32 no, const MtVector3& pos);
     void FUN_004fc1f8();
     static f32 FUN_004fc284(f32 from, f32 to); // to, turned to lie within half a turn of from
     // The accessors of mCameraList as a property.
