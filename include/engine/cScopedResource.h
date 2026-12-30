@@ -29,6 +29,13 @@ template <class T> class cScopedResource : public MtObject {
         return mp ? &cScopedResource::FUN_007fd758 : 0;
     }
 
+    // Exchanges what two holders hold. The name is ours.
+    void swap(cScopedResource& other) {
+        T* resource = mp;
+        mp = other.mp;
+        other.mp = resource;
+    }
+
     T* mp;
 
   private:
@@ -56,9 +63,11 @@ template <class T> inline void setHeldResource(cScopedResource<T>* holders, u32 
     }
 }
 
-// The same for a single holder.
+// The same for a single holder, by way of a second holder that takes the old resource with it.
 template <class T> inline void setHeldResource(cScopedResource<T>& holder, cResource* resource) {
-    setHeldResource(&holder, 0, resource);
+    if (holder.mp != resource) {
+        cScopedResource<T>(static_cast<T*>(resource)).swap(holder);
+    }
 }
 
 #endif

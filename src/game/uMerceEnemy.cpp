@@ -359,10 +359,10 @@ uCharaBase* uMerceEnemy::FUN_004fb67c() {
 }
 
 #ifdef NON_MATCHING
-// The original has the holder's address and the resource in each other's register; 6 of 18 words differ.
+// The original adds the number's offset to the object before the array's; 2 of 18 words differ.
 void uMerceEnemy::FUN_004fb744(cResource* resource, u32 no) {
     if (no < 3) {
-        setHeldResource(mCameraList[no], resource);
+        setHeldResource(mCameraList, no, resource);
     }
 }
 #endif
