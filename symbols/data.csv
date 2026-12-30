@@ -219,6 +219,7 @@ vaddr,name,unit
 0083f714,.constdata,src/engine/MtNetObject
 0083f748,.constdata,src/engine/cAIPacket
 0083f8dc,.constdata,src/engine/cAITask
+0083f9f8,.constdata,src/engine/CoprocessorObject
 0083fa38,.constdata,src/engine/cGUIFontFilter
 0083fc40,.constdata,src/engine/cPrimTexHandleManager
 0083fc50,.constdata,src/engine/cWind

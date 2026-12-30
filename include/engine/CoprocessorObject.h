@@ -14,12 +14,13 @@ class CoprocessorObject : public MtObject {
     virtual void vf1C() = 0;
     virtual void vf20() = 0;
 
-    // Sets unk404. The name is ours.
+    // Sets mBehavior. The name is ours.
     void setUnk404(u32 value);
 
     char unk04[0x400];
-    u32 unk404;
-    char unk408[0x47C];
+    u32 mBehavior;
+    u32 mSizeLS;
+    char unk40C[0x478];
 };
 
 #endif

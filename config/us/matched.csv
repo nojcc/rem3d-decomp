@@ -1003,6 +1003,7 @@ address,name,unit
 0025e244,_ZN16cParticleManagerC2Ev,src/engine/cParticleManager
 0025e394,_ZN16cParticleManagerD0Ev,src/engine/cParticleManager
 0025e3bc,_ZN16cParticleManagerD2Ev,src/engine/cParticleManager
+00267294,_ZN17CoprocessorObject4vf10EP14MtPropertyList,src/engine/CoprocessorObject
 002674a0,_ZN17CoprocessorObjectD0Ev,src/engine/CoprocessorObject
 002676a4,_ZN17MtGeomLineSegment4vf10EP14MtPropertyList,src/engine/MtGeomLineSegment
 0026799c,_ZN17MtGeomLineSegment4vf30ERK10MtGeometry,src/engine/MtGeomLineSegment
