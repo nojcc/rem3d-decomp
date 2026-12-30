@@ -12,7 +12,7 @@ struct Unk005861f4;
 struct Unk00586298;
 
 // The names of the members of the three calls are ours.
-class cPlayerDyingSyncData : public cRemoteCall {
+class cPlayerDyingSyncData : public cRemoteCallWithUnk04<1> {
     MT_CLASS(cPlayerDyingSyncData)
 
     virtual void vf10(MtPropertyList* list);
@@ -20,7 +20,6 @@ class cPlayerDyingSyncData : public cRemoteCall {
     virtual void vf1C();
 
     cPlayerDyingSyncData() : unk08(0) {
-        unk04 = 1;
     }
     virtual ~cPlayerDyingSyncData() {
     }
@@ -42,14 +41,10 @@ class cPlayerRecoverySyncData : public cRemoteCall {
     u16 unk08;
 };
 
-class cPlayerForceReloadSyncData : public cRemoteCall {
+class cPlayerForceReloadSyncData : public cRemoteCallWithUnk04<1> {
     MT_CLASS(cPlayerForceReloadSyncData)
 
     virtual void vf10(MtPropertyList* list);
-
-    cPlayerForceReloadSyncData() {
-        unk04 = 1;
-    }
 };
 
 // What a player holds to send calls to the same player on the other consoles, and to take theirs. It has no

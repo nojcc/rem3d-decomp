@@ -17,4 +17,13 @@ class cRemoteCall : public MtObject {
     u32 unk04;
 };
 
+// The calls that set unk04 to 1 or 2 store it before their own vtable's pointer, as a base's constructor would, and
+// those that set 0 store it after. This layer has no registration; the name is ours.
+template <u32 VALUE> class cRemoteCallWithUnk04 : public cRemoteCall {
+  public:
+    cRemoteCallWithUnk04() {
+        unk04 = VALUE;
+    }
+};
+
 #endif

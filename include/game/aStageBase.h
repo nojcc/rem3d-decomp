@@ -39,20 +39,15 @@ class aStageBase : public cFlowManageArea {
     class cNetSyncData : public cRemoteProcedure {
       public:
         // A player has loaded.
-        class cLoadEndSyncData : public cRemoteCall {
+        class cLoadEndSyncData : public cRemoteCallWithUnk04<2> {
             MT_CLASS(cLoadEndSyncData)
-
-            cLoadEndSyncData() {
-                unk04 = 2;
-            }
         };
 
         // Everyone has loaded: a value for each player.
-        class cLoadEndData : public cRemoteCall {
+        class cLoadEndData : public cRemoteCallWithUnk04<2> {
             MT_CLASS(cLoadEndData)
 
             cLoadEndData() : unk08(false), unk09(false) {
-                unk04 = 2;
             }
 
             bool unk08;

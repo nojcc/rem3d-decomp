@@ -90,6 +90,13 @@ void Unk0089211c::FUN_00582374(const Unk00586298& data) {
     }
 }
 
+void Unk0089211c::FUN_00582388() {
+    if (mpPlayer && sNetworkManage::getInstance()->FUN_005e37fc()) {
+        cPlayerForceReloadSyncData data;
+        FUN_0025e3c0(unk2C, data, 16);
+    }
+}
+
 void Unk0089211c::FUN_005823f0(const Unk00583d28& data) {
     if (mpPlayer) {
         mpPlayer->FUN_00583d28(data);
@@ -272,8 +279,8 @@ void uPlayer::vfAC(u32 no) {
     mUpperStateManager.FUN_00517a84(no);
 }
 
-// The original sets unk04 of the call before its vtable pointer, and stores cRemoteCall's vtable pointer into it again
-// after the send.
+// The original stores cRemoteCall's vtable pointer into the call again after the send; here that store is missing,
+// which leaves this 3 words short of the 61.
 void Unk0089211c::FUN_00582054(u8 state) {
     if (mpPlayer && sNetworkManage::getInstance()->FUN_005e37fc()) {
         switch (state) {
@@ -302,14 +309,6 @@ void Unk0089211c::FUN_00582054(u8 state) {
         }
         cPlayerDyingSyncData data;
         data.unk08 = state;
-        FUN_0025e3c0(unk2C, data, 16);
-    }
-}
-
-// The original sets unk04 of the call before its vtable pointer.
-void Unk0089211c::FUN_00582388() {
-    if (mpPlayer && sNetworkManage::getInstance()->FUN_005e37fc()) {
-        cPlayerForceReloadSyncData data;
         FUN_0025e3c0(unk2C, data, 16);
     }
 }

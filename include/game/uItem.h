@@ -29,12 +29,8 @@ class uItem : public uCharaBase {
     class cNetSyncData : public cRemoteProcedure {
       public:
         // A player has taken it.
-        class cGetItemSyncData : public cRemoteCall {
+        class cGetItemSyncData : public cRemoteCallWithUnk04<2> {
             MT_CLASS(cGetItemSyncData)
-
-            cGetItemSyncData() {
-                unk04 = 2;
-            }
         };
 
         cNetSyncData(uItem* item) : mpItem(item) {
