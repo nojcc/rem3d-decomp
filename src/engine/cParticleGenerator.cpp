@@ -1674,7 +1674,7 @@ bool cParticleGenerator::FUN_00275bdc(Unk0029262c* particle, f32 rate) {
     FUN_0029c298(record, 0);
     switch (unk3C_20) {
         case 0:
-            FUN_0029183c(particle, record, &info, 0);
+            FUN_0029183c(particle, pointRecord(particle), &info, 0);
             break;
         case 1:
             FUN_002891d4(particle, record, 0);
@@ -1989,5 +1989,99 @@ void cParticleGenerator::FUN_002dbcb0() {
             FUN_002a4340(particle);
             particle = particle->unk04;
         }
+    }
+}
+
+#ifdef NON_MATCHING
+// The original shifts the count down and then clears its top bits, where this masks it with a constant.
+void cParticleGenerator::FUN_0029183c(Unk0029262c* particle, Unk0029183c* record, Unk002798bc* info, uEffect* effect) {
+    memcpy(&record->unk20, static_cast<const Unk0027d638*>(info), sizeof(Unk0027d638));
+    const u32 flags = particle->unk0C_0;
+    if (flags & 0x180) {
+        if (effect) {
+            const MtRange& range = static_cast<const Unk0025d194*>(unk2C)->unk80;
+            record->unk00 *= range.at(DAT_008ba588[(effect->unk20E += 1) & 0xfff]);
+        } else {
+            record->unk00 *= static_cast<const Unk0025d194*>(unk2C)->unk80.at(randomRate());
+        }
+        record->unk20.unk10_24 = (flags & 0x80) != 0;
+        record->unk20.unk10_25 = (flags & 0x100) != 0;
+    } else {
+        record->unk20.unk10_24 = record->unk20.unk10_25 = 0;
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+// Several values have other registers, and the original sets the null address of the keys with an instruction of its
+// own.
+void cParticleGenerator::FUN_00282b38(Unk002779c4* particle, f32 limit) {
+    const Unk0065197c* keys = unk30->getKeys(unk30->unk38_16);
+    f32 size;
+    f32 change;
+    if (keys) {
+        change = otherRandomRate();
+        size = keys->FUN_0065197c(mpEffect->FUN_0071ac28(keys, this, particle), change);
+        if (size < limit) {
+            size = limit;
+        }
+        if (static_cast<s32>(keys->unk00) >= 0) {
+            particle->unk10 |= 0x100000;
+        } else {
+            change = unk30->unk30.at(otherRandomRate());
+            if (change != 0.0f) {
+                particle->unk10 |= 0x100;
+            }
+        }
+    } else {
+        size = unk30->unk28.at(otherRandomRate());
+        if (size < limit) {
+            size = limit;
+        }
+        change = unk30->unk30.at(otherRandomRate());
+        if (change != 0.0f) {
+            particle->unk10 |= 0x100;
+        }
+    }
+    particle->unk40[0] = particle->unk40[1] = size;
+    particle->unk48 = change;
+}
+#endif
+
+#ifdef NON_MATCHING
+// The original loads the address of the table of numbers later.
+void cParticleGenerator::FUN_002ad5b8(Unk002c9ff8* particle, const MtRange& speed, const Unk0027d638& point) {
+    MtVector3* points = linePoints(particle);
+    const u32 count = particle->unk7C_8;
+    MtVector3* history = points + count * 2;
+    Unk002798bc* start =
+        reinterpret_cast<Unk002798bc*>(reinterpret_cast<u8*>(points) + ((count * 3 * sizeof(MtVector3) + 15) & ~15));
+    start->unk20 = speed.at(otherRandomRate());
+    const MtVector3 head = particle->unk20[particle->unk0C_24];
+    for (u32 i = 0; i < count; i++) {
+        points[i] = points[count + i] = DAT_008edab0;
+        history[i] = head;
+    }
+    memcpy(static_cast<Unk0027d638*>(start), &point, sizeof(Unk0027d638));
+    start->unk10_16 = start->unk20 > 0.0f;
+}
+#endif
+
+void cParticleGenerator::FUN_002af978(Unk002c9ff8* particle) {
+    const u32 count = particle->unk7C_8;
+    MtVector3* points = linePoints(particle);
+    MtVector3* history = points + count * 2;
+    const MtVector3 head = particle->unk20[particle->unk0C_24];
+    u32 i = count - 1;
+    while (i > 0) {
+        history[i] = history[i - 1];
+        --i;
+    }
+    history[0] = head;
+    if (particle->unk0C_24) {
+        points += count;
+    }
+    for (u32 i = 0; i < count; i++) {
+        points[i] = history[i] - head;
     }
 }

@@ -72,7 +72,8 @@ class cParticleManager : public MtObject {
         // parent's model where it has one.
         u32 unk7C_8 : 8;
         u32 unk7C_16 : 16; // which part
-        char unk80[0x2c];
+        MtRange unk80;     // probably what the speed of a particle that keeps its start is multiplied by
+        char unk88[0x24];
         u32 unkAC; // the frames a trail waits before it starts again, and the range above them
     };
 
@@ -123,6 +124,11 @@ class cParticleManager : public MtObject {
     // The next of the numbers from 0 to 1. The name is ours.
     f32 randomRate() {
         return DAT_008ba588[++unk44 & 0xfff];
+    }
+
+    // The same from a second count, which other parts of a particle's start are drawn with. The name is ours.
+    f32 otherRandomRate() {
+        return DAT_008ba588[++unk48 & 0xfff];
     }
 
     // The next of the whole numbers. The name is ours.

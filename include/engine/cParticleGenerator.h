@@ -429,6 +429,13 @@ struct Unk002eb2f4State {
     Unk00277dac unk20;
 };
 
+// The record that moves a particle which keeps the point of the shape it started at. The name is ours.
+struct Unk0029183c {
+    MtVector3 unk00; // probably which way it is going
+    char unk10[0x10];
+    Unk0027d638 unk20;
+};
+
 // What the generator keeps for one joint that it follows. The name is ours.
 struct Unk00296888 {
     MtVector3 unk00;    // probably a point beside the joint
@@ -521,6 +528,11 @@ class cParticleGenerator : public cParticleManager {
     void FUN_002c9ff8(const rEffectList::Unk00297b40* line); // steps particles that have lines
     void FUN_002ca104();
     void FUN_002dbcb0();
+    void FUN_00282b38(Unk002779c4* particle, f32 limit); // starts a particle's size, at the least the limit
+    // Starts a line with all its points at where the particle is, and keeps the point of the shape after them.
+    void FUN_002ad5b8(Unk002c9ff8* particle, const MtRange& speed, const Unk0027d638& point);
+    // Adds where the particle is to the places it has been, and makes the line of them.
+    void FUN_002af978(Unk002c9ff8* particle);
     void FUN_002dbdbc();
 
     // Steps every live particle of one of the movements; false takes the particle out.
@@ -566,7 +578,9 @@ class cParticleGenerator : public cParticleManager {
     // The starts of a particle, one for each way of starting.
     void FUN_002891d4(Unk0029262c* particle, Unk0028b260* record, u32 arg);
     void FUN_002899b0(Unk0029262c* particle, Unk0028b260* record, u32 arg);
-    void FUN_0029183c(Unk0029262c* particle, Unk0028b260* record, Unk002798bc* info, u32 arg);
+    // Keeps the point a particle starts at in its record and draws its speed, from the effect's numbers where one
+    // is given.
+    void FUN_0029183c(Unk0029262c* particle, Unk0029183c* record, Unk002798bc* info, uEffect* effect);
     void FUN_002a3060(Unk0029262c* particle, Unk0028b260* record, u32 arg);
     void FUN_002a3360(Unk0029262c* particle, Unk0028b260* record, u32 arg);
     void FUN_002a980c(Unk0029262c* particle, Unk0028b260* record, Unk002798bc* info, u32 arg);
@@ -700,6 +714,10 @@ class cParticleGenerator : public cParticleManager {
     // The record that moves a particle, in the memory at unk20. The name is ours.
     Unk0028b260* moveRecord(const Unk0029262c* particle) const {
         return reinterpret_cast<Unk0028b260*>(unk20 + (unkC0 + unkD0_16 * particle->unk08_0));
+    }
+
+    Unk0029183c* pointRecord(const Unk0029262c* particle) const { // the name is ours
+        return reinterpret_cast<Unk0029183c*>(moveRecord(particle));
     }
 
     // Where the animation of a particle has got to, in the same memory. The name is ours.
