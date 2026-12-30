@@ -1,6 +1,11 @@
 // The weapons.
 #include "game/uWeapon.h"
+#include "engine/MtGeomSphere.h"
+#include "engine/sCollision.h"
+#include "game/cAttackParam.h"
+#include "game/cHitInfoPool.h"
 #include "game/classId.h"
+#include "game/cFightCollision.h"
 #include "game/sNetworkManage.h"
 #include "game/uBioSoundMotionSe.h"
 #include "game/cCharaEffect.h"
@@ -373,6 +378,23 @@ void uWeapon::FUN_0058ce08(u32 type, s32 arg2) {
     }
 }
 
+// NON_MATCHING: the original calls no destructor for the sphere, and keeps 0 in a saved register while it passes the
+// last arguments. 66 words against 64, 44 off.
+#ifdef NON_MATCHING
+void uWeapon::FUN_0058e6c4(uCharaBase* owner) {
+    if ((unkE34 & 0x10) && mAttackCollision->unk10 <= 0) {
+        MtVector3 center(0.0f, 0.0f, 0.0f);
+        MtSphere bounds;
+        bounds.set(center, vfCC());
+        MtGeomSphere sphere;
+        sphere.mSphere = bounds;
+        mAttackCollision->FUN_005ed954(true);
+        mAttackCollision->FUN_005ed3a0(1, 3, &sphere, 1, 0, 0, this, 0, owner, -1, 0, 0);
+        mAttackCollision->FUN_005ed954(false);
+    }
+}
+#endif
+
 void uWeapon::FUN_0058e7c4() {
     cCharaEffect::Handle effect;
     MtMatrix matrix;
@@ -428,6 +450,46 @@ void uWeapon::FUN_0058ed20(u32 type, s32 arg2) {
         mMotionSe->FUN_005ace84(id, pos);
     }
 }
+
+// NON_MATCHING: the original scales the direction into unkE40 without a copy on the stack, keeps 1 in a saved
+// register from the start and calls the last function as a tail call. 144 words against 140, 66 off.
+#ifdef NON_MATCHING
+void uWeapon::FUN_0058ee88(uCharaBase* owner, const MtVector3* pos, const MtVector3* dir, u32 attackNo) {
+    if (!(unkE34 & 0x10) || !owner) {
+        return;
+    }
+    FUN_005911e0(owner, 0, pos, dir);
+    unkE34 |= 4;
+    unkF08 = owner;
+    unkD48.mValue = 1;
+    mPos = *pos;
+    FUN_00639878(DAT_008edab0);
+    unkE40 = *dir * 3000.0f;
+    Unk005ed758* hit = mAttackCollision->FUN_005ed758(0);
+    if (hit) {
+        rAttackParam::AttackParam* attack = owner->mAttackParam->FUN_005ad4e4(attackNo);
+        if (attack) {
+            hit->unkEC = owner;
+            hit->FUN_005e5a20(attack);
+            hit->unkC0 = 1.0f;
+            hit->unk2CC = 0.5f;
+            hit->unkE9 = 0;
+        }
+    }
+    unkE38 = 1;
+    unkEAC = 0;
+    unkE3C = 10000.0f;
+    if (FUN_005f0910(sCollision::getInstance(), *pos, *pos + *dir * unkE3C, &unkEF8, 1, &unkEB0, 12,
+                     sCollision::ATTRIBUTE_BITS)) {
+        unkE3C = (unkEF8 - *pos).length();
+        unkEAC = 1;
+    }
+    putMove(true);
+    putDraw(true);
+    unkF98 = owner;
+    mHitInfoPool->FUN_00498db0();
+}
+#endif
 
 f32 uWeapon::vfC8() {
     if (!vfC4()) {

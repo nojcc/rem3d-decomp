@@ -1,8 +1,11 @@
 #ifndef GAME_C_FIGHT_COLLISION_H
 #define GAME_C_FIGHT_COLLISION_H
 
+#include "engine/MtGeometry.h"
 #include "engine/MtObject.h"
 #include "game/rAttackParam.h"
+
+class uCoord;
 
 namespace mercs {
 
@@ -16,12 +19,16 @@ struct Unk005ed758 {
     void FUN_005e5a20(const rAttackParam::AttackParam* attack);
     Unk005e5688* FUN_005e5688(s32 no); // probably the no-th of 16 that it holds
 
-    char unk00[0xe9];
+    char unk00[0xc0];
+    f32 unkC0;
+    char unkC4[0x25];
     u8 unkE9;
     u8 unkEA;
     char unkEB[0x1];
     uCharaBase* unkEC;
-    char unkF0[0x1e8];
+    char unkF0[0x1dc];
+    f32 unk2CC;
+    char unk2D0[8];
     s8 unk2D8;
     char unk2D9[3];
     f32 unk2DC; // probably the attack's power
@@ -50,6 +57,9 @@ class cFightCollision : public MtObject {
     }
     void FUN_005ed954(bool on);
     Unk005ed758* FUN_005ed758(u32 id);
+    // Probably adds parts of one shape.
+    void FUN_005ed3a0(s32 num, u32 arg2, const MtGeometry* shape, u32 arg4, u32 arg5, u32 arg6, uCoord* arg7, u32 arg8,
+                      uCharaBase* owner, s32 arg10, u32 arg11, u32 arg12);
 
     u32 unk04; // probably how many it holds
     char unk08[8];

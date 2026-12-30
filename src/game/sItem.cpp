@@ -1,6 +1,9 @@
 // The game's items.
 #include "game/sItem.h"
 #include "game/classId.h"
+#include "game/uWpBullet.h"
+#include "game/uLaserSight.h"
+#include "engine/MtDTI.h"
 #include "engine/sUnit.h"
 #include "game/sNetworkManage.h"
 #include "game/Unk005d224c.h"
@@ -240,6 +243,89 @@ uWeapon* sItem::UnkE4::FUN_0055faf8(u32 id, uCharaBase* owner, uCoord* parent, s
     return item;
 }
 #endif
+
+// NON_MATCHING: the original stores the new bullet's vtable pointer before it forms the address of its link; here the
+// address is formed first. 6 words of 116 differ.
+#ifdef NON_MATCHING
+// Whether a class is made like a shot: the first of these holds the players' and the plain bullet, the second the
+// enemies' arrows and rockets. The names are ours.
+inline bool unkIsShot(u32 no) {
+    switch (no) {
+        case ID_WP_GND_LAUNCHER_EXP_SHELL:
+        case ID_WP_GND_LAUNCHER_FLH_SHELL:
+        case ID_WP_GND_LAUNCHER_ELE_SHELL:
+        case ID_WP_RKT_LAUNCHER_SHELL:
+        case ID_WP_ARCHERY_ARROW:
+        case ID_WP_ARROW:
+        case ID_WP_BULLET:
+            return true;
+    }
+    return false;
+}
+
+inline bool unkIsEnemyShot(u32 no) {
+    switch (no) {
+        case ID_WP_ARROW:
+        case ID_WP_ROCKET_EM:
+        case ID_WP_ARROW2:
+        case ID_WP_ROCKET_EM2:
+            return true;
+    }
+    return false;
+}
+
+uWeapon* sItem::FUN_0055e994(u32 id, uCoord* parent, s32 joint, u32 unused) {
+    uWeapon* item = 0;
+    u32 no = id & ID_CLASS_MASK;
+    if (unkIsShot(no) || unkIsEnemyShot(no)) {
+        MtDTI* dti = FUN_00478c4c(id);
+        if (dti) {
+            item = static_cast<uWeapon*>(dti->newInstance());
+        } else if (id == ID_WP_BULLET) {
+            item = new (16) uWpBullet;
+        }
+        if (item) {
+            item->vf40(parent, joint);
+            item->mPos = MtVector3(0.0f, 0.0f, 0.0f);
+            item->FUN_00639878(MtVector3(0.0f, 0.0f, 0.0f));
+            item->putMove(false);
+            item->putDraw(false);
+            item->unkD54 = FUN_0055e408(id);
+            sUnit::mpInstance->FUN_0060abd4(12, item, 0);
+        }
+    }
+    return item;
+}
+#endif
+
+uWeapon* sItem::FUN_0055eb64(u32 id, uCoord* parent, s32 joint, u32 unused, u32 level) {
+    uWeapon* item = 0;
+    if (isWeaponId(id) || id == ID_LASER_SIGHT) {
+        MtDTI* dti = FUN_00478c4c(id);
+        if (dti) {
+            item = static_cast<uWeapon*>(dti->newInstance());
+        } else if (id == ID_LASER_SIGHT) {
+            item = new (16) uLaserSight;
+        }
+        if (item) {
+            item->vf40(parent, joint);
+            item->mPos = MtVector3(0.0f, 0.0f, 0.0f);
+            item->FUN_00639878(MtVector3(0.0f, 0.0f, 0.0f));
+            item->putMove(false);
+            item->putDraw(false);
+            rItemParam::ItemParam* param = FUN_0055e408(id);
+            if (param) {
+                item->unkD54 = param;
+                item->unkE30 = param->mFlag & 0x387e0;
+                if (level < param->mValueNum) {
+                    item->unkD48.mValue = static_cast<s32>(param->mpValue[level]);
+                }
+            }
+            sUnit::mpInstance->FUN_0060abd4(12, item, 0);
+        }
+    }
+    return item;
+}
 
 s32 sItem::UnkE4::FUN_0055fa24(uCharaBase* owner) {
     if (!unk04 || !owner) {

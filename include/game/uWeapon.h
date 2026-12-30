@@ -6,6 +6,8 @@
 #include "game/cEventCollision.h"
 #include "game/uItem.h"
 
+class sCollision;
+
 namespace mercs {
 
 class uWeapon : public uItem {
@@ -103,6 +105,9 @@ class uWeapon : public uItem {
     void FUN_0058f55c(uCharaBase* owner, uWeapon* weapon, const MtVector3* pos, const MtVector3* dir, u32 arg);
     void FUN_0058ce08(u32 type, s32 arg2); // probably plays the sound of a launcher's shell
     void FUN_0058e7c4();                   // probably starts an effect where it breaks
+    void FUN_005911e0(uCharaBase* owner, uWeapon* weapon, const MtVector3* pos, const MtVector3* dir);
+    // Probably fires it for its owner, from a place in a direction.
+    void FUN_0058ee88(uCharaBase* owner, const MtVector3* pos, const MtVector3* dir, u32 attackNo);
     void FUN_0058ed20(u32 type, s32 arg2); // probably plays a grenade's sound
 
     OwnedPtr<cRemoteProcedure> unkE2C; // probably its cNetSyncData
@@ -123,7 +128,7 @@ class uWeapon : public uItem {
     u8 unkEAC;
     UnkEB0 unkEB0;
     MtVector3 unkEF8;
-    u32 unkF08;
+    uCharaBase* unkF08;
     u8 unkF0C; // set when a player sets up the attacks of a knife
     MtMatrix unkF10;
     Unk005e535c unkF50; // a timer
@@ -141,6 +146,10 @@ class uWeapon : public uItem {
     MtVector3 unkFB8;
     MtMatrix unkFC8;
 };
+
+// Probably casts a ray from one place to another, and tells whether it met something.
+bool FUN_005f0910(sCollision* collision, const MtVector3& from, const MtVector3& to, MtVector3* hitPos, u32 arg4,
+                  uWeapon::UnkEB0* result, u32 arg6, u32 mask);
 
 } // namespace mercs
 
