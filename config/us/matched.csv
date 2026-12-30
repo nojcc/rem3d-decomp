@@ -3386,6 +3386,7 @@ address,name,unit
 006647c4,_ZN7uEffect12FUN_006647c4EP11rEffectListjj,src/engine/uEffect
 006647ec,_ZN7uEffect12FUN_006647ecEP11rEffectListjjPS_if,src/engine/uEffect
 00664824,_ZN7uEffect16setUGInvalidModeEb,src/engine/uEffect
+0066483c,_ZN7uEffect12FUN_0066483cEv,src/engine/uEffect
 00664924,_ZN7uEffect4vfBCEjjRK9MtVector3,src/engine/uEffect
 00664950,_ZN7uEffect17setChainResetFlagEb,src/engine/uEffect
 00664968,_ZN7uEffect17setChildLifeFrameEj,src/engine/uEffect

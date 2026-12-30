@@ -49,8 +49,9 @@ class uEffect : public uBaseEffect {
             unkD0 = value;
         }
 
-        char unk00[0xd0];
-        MtVector3 unkD0;
+        MtMatrix unk00; // probably the matrix of the joint, the last row where it is
+        char unk40[0x90];
+        MtVector3 unkD0; // probably where the joint was
         char unkE0[0x24];
         Unk104* unk104;
         u32 unk108;
@@ -90,8 +91,8 @@ class uEffect : public uBaseEffect {
     virtual bool vf90();
     virtual bool vf94(u32 no);
     virtual void vf98();
-    virtual void vf9C(); // arguments not known
-    virtual void vfA0(); // arguments not known
+    virtual void vf9C();              // arguments not known
+    virtual void vfA0(Unk1F4* joint); // probably works out the joint
     // Both are getParentMatrix.
     virtual const MtMatrix& vfA4(s32 no, bool mirror) const;
     virtual const MtMatrix& vfA8(s32 no, bool mirror) const;
@@ -121,6 +122,8 @@ class uEffect : public uBaseEffect {
 
     // The direction of one of the axes, both ways, turned by angles.
     static MtVector3 FUN_006672cc(const MtVector3& angles, u32 order, u32 axis);
+    // Probably works out the joints that are in use, keeping how far each was from unkD0.
+    void FUN_0066483c();
     void FUN_00664980(const uEffect* source); // counts itself one level below source
     bool FUN_0071acf0() const;                // whether another level may be made below this one
     // These two store what the effect is set up with and then call setEffectList.

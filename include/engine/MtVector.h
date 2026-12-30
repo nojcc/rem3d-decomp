@@ -8,6 +8,7 @@
 #include <math.h>
 
 struct MtVector3;
+struct MtVector4;
 
 // Vectors as the engine copies them: component by component, the three-component one with its padding zeroed.
 struct MtFloat3 {
@@ -79,6 +80,7 @@ struct __attribute__((aligned(8))) MtVector3 {
     }
     MtVector3(const MtVector3& v) : x(v.x), y(v.y), z(v.z), pad(0.0f) {
     }
+    explicit MtVector3(const MtVector4& v); // its x, y and z
     MtVector3& operator=(const MtVector3& v) {
         x = v.x;
         y = v.y;
@@ -213,6 +215,9 @@ struct __attribute__((aligned(8))) MtVector4 {
         return x != v.x || y != v.y || z != v.z || w != v.w;
     }
 };
+
+inline MtVector3::MtVector3(const MtVector4& v) : x(v.x), y(v.y), z(v.z), pad(0.0f) {
+}
 
 inline MtFloat3::MtFloat3(const MtVector3& v) {
     x = v.x;

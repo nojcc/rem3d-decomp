@@ -773,6 +773,19 @@ bool uEffect::vf30(MtSphere* sphere) {
     return true;
 }
 
+void uEffect::FUN_0066483c() {
+    for (u32 i = 0; i < mJointNum; i++) {
+        Unk1F4* joint = &unk1F4[i];
+        if (joint->unk10C_0 && joint->unk110_7) {
+            MtVector3 offset = MtVector3(joint->unk00.v[3]) - joint->unkD0;
+            if (!unk118_25 && ((mFlag & 0x8000) || !(mFlag & 0x4000))) {
+                vfA0(joint);
+            }
+            joint->unkD0 = MtVector3(joint->unk00.v[3]) - offset;
+        }
+    }
+}
+
 #ifdef NON_MATCHING
 static inline MtVector3 axisDirection(u32 axis) {
     switch (axis) {

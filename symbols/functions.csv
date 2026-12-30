@@ -4484,6 +4484,7 @@ vaddr,name,mangled
 006647c4,uEffect::FUN_006647c4,_ZN7uEffect12FUN_006647c4EP11rEffectListjj
 006647ec,uEffect::FUN_006647ec,_ZN7uEffect12FUN_006647ecEP11rEffectListjjPS_if
 00664824,uEffect::setUGInvalidMode,_ZN7uEffect16setUGInvalidModeEb
+0066483c,uEffect::FUN_0066483c,_ZN7uEffect12FUN_0066483cEv
 00664924,uEffect::vfBC,_ZN7uEffect4vfBCEjjRK9MtVector3
 00664950,uEffect::setChainResetFlag,_ZN7uEffect17setChainResetFlagEb
 00664968,uEffect::setChildLifeFrame,_ZN7uEffect17setChildLifeFrameEj
