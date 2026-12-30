@@ -93,7 +93,8 @@
     {"file": "include/game/aStageBase.h", "symbol": "mercs::aStageBase::cNetSyncData", "kind": "layout", "reason": "A stage's remote procedure and an item's are two classes with their own vtables: each is the base and a pointer to its owner."},
     {"file": "include/game/uItem.h", "symbol": "mercs::uItem::cNetSyncData", "kind": "layout", "reason": "A stage's remote procedure and an item's are two classes with their own vtables: each is the base and a pointer to its owner."},
     {"file": "include/game/cCharaStateManager.h", "symbol": "mercs::Unk00517414", "kind": "layout", "reason": "A state manager's remote procedure has its own vtable, whose handler takes cStateSyncData; like a stage's and an item's it is the base and a pointer."},
-    {"file": "include/game/Unk0089211c.h", "symbol": "mercs::Unk0089211c", "kind": "layout", "reason": "A player's remote procedure has its own vtable and passes its calls to the player; like a stage's, an item's and a state manager's it is the base and a pointer."}
+    {"file": "include/game/Unk0089211c.h", "symbol": "mercs::Unk0089211c", "kind": "layout", "reason": "A player's remote procedure has its own vtable and passes its calls to the player; like a stage's, an item's and a state manager's it is the base and a pointer."},
+    {"file": "include/sdk/snd.h", "symbol": "Unk003a4fec", "kind": "layout", "reason": "The levels a voice of the sound library is mixed at, which the library's constructor clears; nothing shows that they are the three axes of four points or a triangle."}
   ],
   "offsets": [
     {"file": "src/engine/uEffect.cpp", "symbol": "uEffect::FUN_006649a0", "kind": "reinterpret-cast", "reason": "One block of raw memory holds the joints and after them the generators' buffers."},
