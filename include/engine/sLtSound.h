@@ -121,6 +121,12 @@ class sLtSound : public cSystem {
         u32 unk10;
     };
 
+    // The same block for a request that carries one number. The names are ours.
+    struct ValueParam {
+        s32 mValue;
+        char unk4[0x10];
+    };
+
     // Something asked of the sound system, kept in a ring until it is run. The names are ours.
     struct Request {
         Request();
@@ -451,6 +457,11 @@ class sLtSound : public cSystem {
     // Probably asks for a change of one of the reverbs.
     void FUN_00684884(u32 value, u32 bus, u32 time);
     void FUN_00687c80(); // not written
+    void FUN_0068c16c(cResource* se, u32 id, MtObject* owner, s32 value, u32 unk);
+    // Probably stop the sound effects and the streams that are asked for, as FUN_00687a9c asks: no resource and -1 ask
+    // for any. The buttons "SE All Stop" and "Stream All Stop" ask for every one. Neither is written.
+    void FUN_00685a90(const cResource* se, s32 id, s32 owner, bool unk);
+    void FUN_00688144(const cResource* se, s32 id, s32 owner, bool unk);
     void FUN_0068d0c0(); // not written
 
     void FUN_0068f400(u32 no, bool enable);

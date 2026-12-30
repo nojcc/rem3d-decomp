@@ -696,6 +696,21 @@ void sLtSound::FUN_00685a24(cResource* se, u32 id, MtObject* owner, u32 unk) {
     FUN_00687978(se, id, owner, &param, unk, 5, -1, 0, 0);
 }
 
+void sLtSound::FUN_0068c16c(cResource* se, u32 id, MtObject* owner, s32 value, u32 unk) {
+    ValueParam param;
+    memset(&param, 0, sizeof(param));
+    param.mValue = value;
+    FUN_00687978(se, id, owner, &param, unk, 6, 20, 0, 0);
+}
+
+void sLtSound::FUN_0068651c() {
+    FUN_00688144(0, -1, -1, false);
+}
+
+void sLtSound::FUN_00691ac8() {
+    FUN_00685a90(0, -1, -1, false);
+}
+
 void sLtSound::FUN_00689304(cResource* se, u32 id, MtObject* owner, s32 pitch, u32 unk) {
     FUN_00687978(se, id, owner, &pitch, unk, 6, 10, 0, 0);
 }
