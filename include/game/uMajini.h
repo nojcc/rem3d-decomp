@@ -1,32 +1,220 @@
 #ifndef GAME_U_MAJINI_H
 #define GAME_U_MAJINI_H
 
+#include "engine/cRemoteProcedure.h"
+#include "game/Owned.h"
+#include "game/cCharaEffect.h"
 #include "game/cNeckControl.h"
+#include "game/uCnsWaistControl.h"
 #include "game/uMerceEnemy.h"
 
 namespace mercs {
 
+class uWeapon;
+
+// The member names that are words are the game's, from the property list; comments give the labels that are in
+// Japanese.
 class uMajini : public uMerceEnemy {
     MT_CLASS(uMajini)
 
+    uMajini();
+    virtual ~uMajini();
+    virtual void vf10(MtPropertyList* list);
     virtual void vf3C();
+    virtual Unk004e8b24List vf70() const;
     virtual bool vf74(cResource* resource, u32 no);
     virtual void vf78();
-    virtual void vf8C();
-    virtual void vfC0(s32 state);
     virtual void vf88();
+    virtual void vf8C();
     virtual void vf90();
+    virtual u32 vf94(const Unk00498bf0& hit);
     virtual f32 vf98(const Unk00498bf0& hit);
+    virtual MtVector3 vfA0() const;
+    virtual u32 vfB0() const;
+    virtual void vfB4(const Unk00498bf0& hit, cCharaEffect::Handle& effect);
+    virtual void vfC0(s32 state);
+    virtual void vfC4();
     virtual void vfDC(u32 state, u32 arg1);
     virtual bool vfE0();
     virtual bool vfF4();
+    virtual void vf114();
+    virtual void vf118();
+    virtual void vf11C();
+    virtual void vf120();
+    // The original has zero in the slot of vf124: nothing is known of its body.
+    virtual void vf124();
+    virtual void vf128();
+    virtual void vf12C();
+    virtual void vf130();
+    virtual void vf134();
+    virtual void vf138();
+    virtual void vf13C();
 
-    u32 mDominantArm;
-    char unk1388[0x88];
-    u32 unk1410; // flags
-    char unk1414[0x64];
+    s32 mDominantArm;
+    uWeapon* mpWeapon;
+    uWeapon* unk138C; // probably the second weapon
+    uWeapon* unk1390;
+    u32 unk1394; // "メイン武器" (main weapon)
+    u32 unk1398; // "サブ武器" (second weapon)
+    u32 unk139C;
+    u32 unk13A0;
+    u32 unk13A4[16];
+    u8 unk13E4;
+    bool mForcePlaga;
+    uModel* mpPlaga;
+    uModel* unk13EC;
+    u8 unk13F0;
+    bool unk13F1;
+    MtVector3 mAimOffset;
+    cCharaEffect::Handle unk1408;
+    u32 unk1410; // "ステータス" (status), flags
+    u32 unk1414;
+    u32 unk1418;
+    u32 unk141C;
+    u8 unk1420;
+    u32 unk1424;
+    f32 mNotAttackTimer;
+    f32 mNotFarAttackTimer;
+    f32 unk1430;
+    f32 unk1434;
+    f32 unk1438;  // "基本待機時間" (base waiting time)
+    f32 unk143C;  // "指定待機時間" (given waiting time)
+    f32 unk1440;  // "通常地形モーション速度" (motion speed on usual ground)
+    u32 unk1444;  // "ヒット段数" (number of hits in a combination)
+    bool unk1448; // "初回は前方" (the first from the front)
+    bool unk1449; // "初回は２Ｐ" (the first on the second player)
+    MtVector3 unk1450;
+    u32 unk1460;
+    f32 unk1464;
+    OwnedPtr<uCnsWaistControl> mWaistControl;
+    MtVector2 mWaistRotate;
     cNeckControl unk1478; // turns the neck
-    char unk1570[0x1d0];
+    u32 unk1570;
+    OwnedPtr<cRemoteProcedure> unk1574;
+    u32 unk1578;
+    f32 mCheckRetreatRange;
+    f32 mCheckTurn180Angle;
+    f32 mCheckRunRange;
+    f32 unk1588; // "攻撃範囲下限" (least range of attack), of the bowgun
+    f32 unk158C; // "攻撃範囲上限" (greatest range of attack), of the bowgun
+    f32 mCheckSideModeRange;
+    f32 mCheckSideModeAngle;
+    f32 mCheckSideModeAngleFront;
+    u32 mCheckSideModeRateFront;
+    u32 mCheckSideModeRateBack;
+    f32 unk15A4; // "基本速度" (base speed) of the waiting motion
+    f32 unk15A8; // "速度単位" (step of the speed)
+    u32 unk15AC; // "範囲" (spread)
+    f32 unk15B0; // "武器攻撃角度" (angle of attack with a weapon)
+    f32 unk15B4;
+    // "片手" (one hand): the near attack, the throw, the second throw and the far attack
+    f32 unk15B8; // "近距離範囲下限"
+    f32 unk15BC; // "近距離攻撃角度"
+    u32 unk15C0; // "近距離攻撃確率"
+    f32 unk15C4; // "遠距離範囲下限"
+    f32 unk15C8; // "遠距離範囲上限"
+    f32 unk15CC; // "遠距離攻撃角度"
+    u32 unk15D0; // "遠距離攻撃確率"
+    f32 unk15D4; // "投擲範囲下限"
+    f32 unk15D8; // "投擲範囲上限"
+    f32 unk15DC; // "投擲攻撃角度"
+    u32 unk15E0; // "投擲攻撃確率"
+    f32 unk15E4; // "投擲の垂直角度"
+    f32 unk15E8; // "サブ投擲範囲下限"
+    f32 unk15EC; // "サブ投擲範囲上限"
+    f32 unk15F0; // "サブ投擲攻撃角度"
+    u32 unk15F4; // "サブ投擲攻撃確率"
+    f32 unk15F8; // "サブ投擲の垂直角度"
+    // "両手" (both hands)
+    f32 unk15FC; // "近距離範囲下限"
+    f32 unk1600; // "近距離攻撃角度"
+    u32 unk1604; // "近距離攻撃確率"
+    f32 unk1608; // "遠距離範囲下限"
+    f32 unk160C; // "遠距離範囲上限"
+    f32 unk1610; // "遠距離攻撃角度", also that of the grab
+    u32 unk1614; // "遠距離攻撃確率"
+    f32 unk1618; // "大鎌投擲攻撃角度" (throw of the scythe)
+    u32 unk161C; // "大鎌投擲攻撃確率"
+    f32 unk1620; // "大鎌投擲の垂直角度"
+    f32 unk1624; // "大鎌投擲範囲の下限"
+    f32 unk1628; // "大鎌投擲範囲の上限"
+    // "ボウガン" (bowgun)
+    f32 unk162C; // "狙う時間" (time of aiming)
+    f32 unk1630; // "範囲下限"
+    f32 unk1634; // "範囲上限"
+    f32 unk1638; // "攻撃角度"
+    u32 unk163C; // "攻撃確率"
+    // "ロケラン" (rocket launcher)
+    f32 unk1640; // "範囲下限"
+    f32 unk1644; // "範囲上限"
+    f32 unk1648; // "攻撃角度"
+    u32 unk164C; // "攻撃確率"
+    f32 unk1650; // "殴り範囲下限" (striking)
+    f32 unk1654; // "殴り範囲上限"
+    f32 unk1658; // "殴り攻撃角度"
+    u32 unk165C; // "殴り攻撃確率"
+    f32 unk1660; // "狙い時間" (time of aiming)
+    // "シールド" (shield): the tackle of the armed and that of the cultist
+    f32 unk1664; // "武装タックル範囲下限"
+    f32 unk1668; // "武装タックル範囲上限"
+    f32 unk166C; // "武装タックル攻撃角度"
+    u32 unk1670; // "武装タックル攻撃確率"
+    f32 unk1674; // "邪教徒タックル範囲下限"
+    f32 unk1678; // "邪教徒タックル範囲上限"
+    f32 unk167C; // "邪教徒タックル攻撃角度"
+    u32 unk1680; // "邪教徒タックル攻撃確率"
+    // "ダイナマイト" (dynamite)
+    f32 unk1684; // "範囲下限"
+    f32 unk1688; // "範囲上限"
+    f32 unk168C; // "攻撃角度"
+    u32 unk1690; // "攻撃確率"
+    f32 unk1694; // "つかみ範囲" (range of the grab)
+    f32 unk1698; // "投げ角度" (angle of the throw)
+    f32 unk169C; // "投げ速さ" (speed of the throw)
+    // "掴み" (grab)
+    f32 unk16A0; // "近距離範囲下限"
+    f32 unk16A4; // "近距離範囲上限"
+    f32 unk16A8; // "近距離攻撃角度"
+    u32 unk16AC; // "近距離攻撃確率"
+    f32 unk16B0; // "遠距離範囲下限"
+    f32 unk16B4; // "遠距離範囲上限"
+    f32 unk16B8;
+    u32 unk16BC; // "遠距離攻撃確率"
+    // "キック" (kick)
+    f32 unk16C0; // "範囲下限"
+    f32 unk16C4; // "範囲上限"
+    u32 unk16C8; // "攻撃角度"
+    f32 unk16CC; // "攻撃確率"
+    // "ケファロ" (cephalo)
+    f32 unk16D0; // "範囲下限"
+    f32 unk16D4; // "範囲上限"
+    f32 unk16D8; // "攻撃角度"
+    u32 unk16DC; // "攻撃確率"
+    f32 unk16E0; // "歩きの範囲" (range of walking)
+    // "デュバリア" (duvalia)
+    f32 unk16E4; // "近距離範囲下限"
+    f32 unk16E8; // "近距離範囲上限"
+    f32 unk16EC; // "遠距離範囲下限"
+    f32 unk16F0; // "遠距離範囲上限"
+    f32 unk16F4; // "背後範囲下限" (from behind)
+    f32 unk16F8; // "背後範囲上限"
+    u32 unk16FC; // "噛みつき確率" (chance of a bite)
+    u32 unk1700; // "背後噛みつき確率"
+    f32 unk1704; // "歩きの範囲"
+    f32 unk1708; // "回避範囲下限" (evasion)
+    f32 unk170C; // "回避範囲上限"
+    f32 unk1710; // "瀕死時の待ち時間" (waiting time when dying)
+    f32 unk1714;
+    f32 unk1718;
+    f32 unk171C;
+    // "部位ダメージ倍率" (damage rates of the parts)
+    f32 unk1720; // "Head"
+    f32 unk1724; // "Body"
+    f32 unk1728; // "Arm"
+    f32 unk172C; // "Leg"
+    f32 unk1730; // "Weak"
+    f32 unk1734;
+    f32 unk1738;
 };
 
 } // namespace mercs

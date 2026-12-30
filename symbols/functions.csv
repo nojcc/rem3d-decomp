@@ -3425,6 +3425,9 @@ vaddr,name,mangled
 0057149c,mercs::sEnemy::FUN_0057149c,_ZN5mercs6sEnemy12FUN_0057149cEv
 00572f68,mercs::sPlayer::FUN_00572f68,_ZN5mercs7sPlayer12FUN_00572f68ERK9MtVector3
 00572fec,mercs::sPlayer::FUN_00572fec,_ZN5mercs7sPlayer12FUN_00572fecEP8MtObject
+005763f0,mercs::uMajini::vfF4,_ZN5mercs7uMajini4vfF4Ev
+00577b84,mercs::uMajini::vf94,_ZN5mercs7uMajini4vf94ERKNS_11Unk00498bf0E
+00581434,mercs::uMajini::uMajini,_ZN5mercs7uMajiniC1Ev
 005819f4,mercs::uPlayer::vf98,_ZN5mercs7uPlayer4vf98ERKNS_11Unk00498bf0E
 00581b3c,mercs::uPlayer::FUN_00581b3c,_ZN5mercs7uPlayer12FUN_00581b3cEb
 00582148,mercs::Unk0089211c::FUN_00582148,_ZN5mercs11Unk0089211c12FUN_00582148Et
@@ -6209,6 +6212,7 @@ vaddr,name,mangled
 0070c160,mercs::FlyOut::MyDTI::newInstance,_ZNK5mercs6FlyOut5MyDTI11newInstanceEv
 0070c1b0,mercs::FlyOut::getDTI,_ZNK5mercs6FlyOut6getDTIEv
 0070c1bc,mercs::ClimbOver::MyDTI::newInstance,_ZNK5mercs9ClimbOver5MyDTI11newInstanceEv
+0070d3cc,mercs::uMajini::MyDTI::newInstance,_ZNK5mercs7uMajini5MyDTI11newInstanceEv
 0070d710,mercs::uPlayer::FUN_0070d710,_ZNK5mercs7uPlayer12FUN_0070d710Ev
 0070d894,mercs::uPlayer::FUN_0070d894,_ZNK5mercs7uPlayer12FUN_0070d894Ej
 0070d968,mercs::uPlayer::FUN_0070d968,_ZNK5mercs7uPlayer12FUN_0070d968Ev

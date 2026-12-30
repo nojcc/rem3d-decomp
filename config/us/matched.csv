@@ -2622,6 +2622,9 @@ address,name,unit
 0056de14,_ZN5mercs6FlyOut5MyDTID1Ev,src/game/PlayerActionState
 0056e0e4,_ZN5mercs9ClimbOver5MyDTID1Ev,src/game/PlayerActionState
 0056e230,_ZN5mercs9ClimbOver4vf2CEPNS_10uCharaBaseE,src/game/PlayerActionState
+005763f0,_ZN5mercs7uMajini4vfF4Ev,src/game/uMajini
+00577b84,_ZN5mercs7uMajini4vf94ERKNS_11Unk00498bf0E,src/game/uMajini
+00581434,_ZN5mercs7uMajiniC1Ev,src/game/uMajini
 005819f4,_ZN5mercs7uPlayer4vf98ERKNS_11Unk00498bf0E,src/game/uPlayer
 00581b3c,_ZN5mercs7uPlayer12FUN_00581b3cEb,src/game/uPlayer
 00582148,_ZN5mercs11Unk0089211c12FUN_00582148Et,src/game/uPlayer
@@ -4951,6 +4954,7 @@ address,name,unit
 0070bd7c,_ZNK5mercs25GrappleActionCommandState5MyDTI11newInstanceEv,src/game/PlayerActionState
 0070c160,_ZNK5mercs6FlyOut5MyDTI11newInstanceEv,src/game/PlayerActionState
 0070c1bc,_ZNK5mercs9ClimbOver5MyDTI11newInstanceEv,src/game/PlayerActionState
+0070d3cc,_ZNK5mercs7uMajini5MyDTI11newInstanceEv,src/game/uMajini
 0070d710,_ZNK5mercs7uPlayer12FUN_0070d710Ev,src/game/uPlayer
 0070d894,_ZNK5mercs7uPlayer12FUN_0070d894Ej,src/game/uPlayer
 0070d968,_ZNK5mercs7uPlayer12FUN_0070d968Ev,src/game/uPlayer
