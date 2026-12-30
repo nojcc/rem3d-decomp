@@ -336,6 +336,28 @@ bool cAINavPathTrace::FUN_0024a048(const MtLineSegment& a, const MtLineSegment& 
     return !(sideStart * sideEnd <= 0.0f && otherStart * otherEnd <= 0.0f);
 }
 
+void cAINavMultiPathTrace::FUN_003007b8(const cAISvPathFinding::Node* node, const cAISvPathManager::Entry* entry,
+                                        cAISvPathFinding::Node* out) {
+    out->unk06 = node->unk06;
+    out->unk10 = node->unk10;
+    out->reshapeFirst(node);
+    out->reshapeLinks(node);
+    out->unk04 = node->unk04;
+    for (u32 i = 0; i < node->unk04; i++) {
+        out->unk08[i] = entry->unk04[i];
+    }
+    out->unk05 = node->unk05;
+    for (u32 i = 0; i < node->unk05; i++) {
+        out->unk0C[i].unk04 = node->unk0C[i].unk04;
+        out->unk0C[i].unk08 = node->unk0C[i].unk08;
+        out->unk0C[i].unk00 = node->unk0C[i].unk00;
+        out->unk0C[i].unk10 = entry->unk0C[i].unk02;
+        for (u32 j = 0; j < out->unk0C[i].unk10; j++) {
+            out->unk0C[i].unk0C[j] = entry->unk0C[i].unk04[j];
+        }
+    }
+}
+
 void cAINavMultiPathTrace::FUN_002fe41c() {
     if (unk120 == 1 || unk120 == 4) {
         cAISvPathManager* manager =
