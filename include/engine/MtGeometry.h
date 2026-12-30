@@ -136,7 +136,11 @@ class MtGeomConvex : public MtGeometry {
 class MtGeomAABB : public MtGeomConvex {
     MT_CLASS(MtGeomAABB)
 
-    virtual ~MtGeomAABB();
+    MtGeomAABB() : MtGeomConvex(7) {
+    }
+    virtual ~MtGeomAABB() {
+    }
+    virtual void vf10(MtPropertyList* list);
     virtual void vf30(const MtGeometry& other);
 
     MtAABB unk10;
