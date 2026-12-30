@@ -11,6 +11,7 @@ class sGameCamera : public sCamera {
     MT_CLASS(sGameCamera)
 
     void FUN_005b9a1c();
+    void FUN_005ba050();
     uCamera* FUN_005b989c();       // probably the camera of the screen that is being handled
     uCameraManage* FUN_005b9d40(); // probably that camera, if it is a uCameraManage
 

@@ -195,7 +195,8 @@ class uMerceEnemy : public uEnemyBase {
     bool FUN_004f1ea0(const MtVector3& from, const MtVector3& to);
     void FUN_004f90e0();
     void FUN_004f9e5c();
-    void FUN_004fa7a0(u32 arg1, u32 arg2, u32 arg3);
+    // Probably plays camera motion no of list type for the player who strikes it, or for the screen's player.
+    bool FUN_004fa7a0(u32 type, u32 no, uCharaBase* target);
     void FUN_004f9de0();
     void FUN_004f8160();
     void FUN_004ed208(f32 value);

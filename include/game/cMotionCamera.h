@@ -10,6 +10,9 @@ namespace mercs {
 class cMotionCamera : public cCameraBase {
     MT_CLASS(cMotionCamera)
 
+    // Probably plays entry no of the list from a place; false when it cannot.
+    virtual bool vf54(rCameraList* list, u32 no, bool arg, f32 x, f32 y, f32 z);
+
     // Whether unkA8's camera list has an entry for the cut it is at, probably.
     bool FUN_0071259c() const;
 

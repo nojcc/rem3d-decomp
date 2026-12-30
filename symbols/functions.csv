@@ -3233,7 +3233,7 @@ vaddr,name,mangled
 004fa190,mercs::uMerceEnemy::FUN_004fa190,_ZN5mercs11uMerceEnemy12FUN_004fa190EjRKNS_11Unk00498bf0ERNS_12cCharaEffect6HandleE
 004fa5fc,mercs::uMerceEnemy::FUN_004fa5fc,_ZN5mercs11uMerceEnemy12FUN_004fa5fcEv
 004fa67c,mercs::uMerceEnemy::vfC0,_ZN5mercs11uMerceEnemy4vfC0Ei
-004fa7a0,mercs::uMerceEnemy::FUN_004fa7a0,_ZN5mercs11uMerceEnemy12FUN_004fa7a0Ejjj
+004fa7a0,mercs::uMerceEnemy::FUN_004fa7a0,_ZN5mercs11uMerceEnemy12FUN_004fa7a0EjjPNS_10uCharaBaseE
 004faa10,mercs::uMerceEnemy::FUN_004faa10,_ZN5mercs11uMerceEnemy12FUN_004faa10Ev
 004faa68,mercs::uMerceEnemy::FUN_004faa68,_ZN5mercs11uMerceEnemy12FUN_004faa68Ev
 004faac8,mercs::uMerceEnemy::FUN_004faac8,_ZN5mercs11uMerceEnemy12FUN_004faac8Ev
@@ -4716,6 +4716,7 @@ vaddr,name,mangled
 005b989c,mercs::sGameCamera::FUN_005b989c,_ZN5mercs11sGameCamera12FUN_005b989cEv
 005b9a1c,mercs::sGameCamera::FUN_005b9a1c,_ZN5mercs11sGameCamera12FUN_005b9a1cEv
 005b9d40,mercs::sGameCamera::FUN_005b9d40,_ZN5mercs11sGameCamera12FUN_005b9d40Ev
+005ba050,mercs::sGameCamera::FUN_005ba050,_ZN5mercs11sGameCamera12FUN_005ba050Ev
 005bb19c,mercs::rScopeCamera::vf44,_ZN5mercs12rScopeCamera4vf44EP14MtPropertyList
 005bb2d0,mercs::rScopeCamera::vf2C,_ZN5mercs12rScopeCamera4vf2CER8MtStream
 005bb4d4,mercs::rScopeCamera::MyDTI::~MyDTI,_ZN5mercs12rScopeCamera5MyDTID1Ev

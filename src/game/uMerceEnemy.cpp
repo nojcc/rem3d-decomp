@@ -9,6 +9,7 @@
 #include "game/classId.h"
 #include "game/cAttackParam.h"
 #include "game/cFightCollision.h"
+#include "game/cMotionCamera.h"
 #include "game/cMotionBlendProc.h"
 #include "game/cCharaStateManager.h"
 #include "game/sEnemy.h"
@@ -906,6 +907,49 @@ uCharaBase* uMerceEnemy::FUN_004fcd1c(u32 no) {
 
 void uMerceEnemy::vfDC(u32 state, u32 arg1) {
     mStateManager->FUN_00518514(state, arg1, 0);
+}
+
+bool uMerceEnemy::FUN_004fa7a0(u32 type, u32 no, uCharaBase* target) {
+    bool result = false;
+    uCharaBase* who = target ? target : static_cast<uCharaBase*>(mpTarget);
+    Unk00899464<uPlayer>& players = sPlayer::getInstance()->unk18;
+    for (Unk00899464<uPlayer>::Iterator it = players.begin(); it != players.end(); ++it) {
+        if ((*it)->unkCB0.test(0) || (*it)->unkCB0.test(31)) {
+            uCameraManage* camera = static_cast<sGameCamera*>(DAT_008be7a8)->FUN_005b9d40();
+            if ((*it)->FUN_005861c4() == camera) {
+                if (*it == who) {
+                    rCameraList* list = FUN_006fd4a0(type);
+                    if (list && camera->FUN_005bdb10()->vf54(list, no, true, 0.0f, 0.0f, 1.0f)) {
+                        camera->FUN_005bd1e8(camera->unk154);
+                        unk1194 |= 0x200000;
+                        result = true;
+                    }
+                }
+                return result;
+            }
+        }
+    }
+    bool own = unkIsOwnPlayer(who);
+    if (!own) {
+        if (who->unkCB0.test(0)) {
+            static_cast<sGameCamera*>(DAT_008be7a8)->FUN_005ba050();
+        }
+        uCameraManage* other = static_cast<sGameCamera*>(DAT_008be7a8)->unkD90;
+        if (other) {
+            other->vf20();
+        }
+    }
+    sGameCamera* cameras = static_cast<sGameCamera*>(DAT_008be7a8);
+    uCameraManage* camera = unkIsOwnPlayer(who) ? cameras->unkD8C : cameras->unkD90;
+    if (camera) {
+        rCameraList* list = FUN_006fd4a0(type);
+        if (list && camera->FUN_005bdb10()->vf54(list, no, true, 0.0f, 0.0f, 1.0f)) {
+            camera->FUN_005bd1e8(camera->unk154);
+            unk1194 |= 0x200000;
+            result = true;
+        }
+    }
+    return result;
 }
 
 rCameraList* uMerceEnemy::FUN_006fd4a0(u32 no) const {
