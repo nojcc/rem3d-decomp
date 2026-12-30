@@ -38,8 +38,11 @@ class uEnemyBase : public uCharaBase {
     bool FUN_004f3654(uCharaBase* target, f32 time, f32 time2);
     void FUN_004f380c();                 // probably chooses the level of detail
     bool FUN_004f39f0(const char* path); // reads the values of its kind from an rEnemyParam
-    void FUN_004f20a0();                 // what mStageAdj calls
-    void FUN_004f20c8(u32 flags);        // probably clears flags of unkD34
+    void FUN_004f1da8(uCharaBase* arg1, uCharaBase* arg2);
+    void FUN_004f1e90(u32 flags); // sets bits of unkD34
+    void FUN_004f20a0();          // what mStageAdj calls
+    void FUN_004f20c8(u32 flags); // probably clears flags of unkD34
+    bool FUN_004f20fc();          // probably whether this player is the one targeted
     void FUN_004f1fb8();
     UnkValue getUnk110C() const {
         return unk110C;

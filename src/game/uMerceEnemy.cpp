@@ -281,6 +281,14 @@ bool uMerceEnemy::FUN_004fadcc(const Unk00498bf0* hit) {
 }
 #endif
 
+bool uMerceEnemy::vf110() {
+    if (FUN_004fcd1c(sNetworkManage::getInstance()->FUN_005e2e24()) &&
+        (unk12BC.unk05 == 2 || unk12BC.unk05 == 3 || (getMotion(0)->mSequence[0] & 0x100000))) {
+        return true;
+    }
+    return false;
+}
+
 void uMerceEnemy::FUN_004fae64() {
 }
 

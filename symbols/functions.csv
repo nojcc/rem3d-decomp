@@ -3329,10 +3329,12 @@ vaddr,name,mangled
 004f1670,mercs::uCharaBase::uCharaBase,_ZN5mercs10uCharaBaseC1Ev
 004f1b70,mercs::uCharaBase::~uCharaBase,_ZN5mercs10uCharaBaseD1Ev
 004f1d80,mercs::uCharaBase::operator delete,_ZN5mercs10uCharaBasedlEPv
-004f1e90,mercs::uMerceEnemy::FUN_004f1e90,_ZN5mercs11uMerceEnemy12FUN_004f1e90Ej
+004f1da8,mercs::uEnemyBase::FUN_004f1da8,_ZN5mercs10uEnemyBase12FUN_004f1da8EPNS_10uCharaBaseES2_
+004f1e90,mercs::uEnemyBase::FUN_004f1e90,_ZN5mercs10uEnemyBase12FUN_004f1e90Ej
 004f1ea0,mercs::uMerceEnemy::FUN_004f1ea0,_ZN5mercs11uMerceEnemy12FUN_004f1ea0ERK9MtVector3S3_
 004f20a0,mercs::uEnemyBase::FUN_004f20a0,_ZN5mercs10uEnemyBase12FUN_004f20a0Ev
 004f20c8,mercs::uEnemyBase::FUN_004f20c8,_ZN5mercs10uEnemyBase12FUN_004f20c8Ej
+004f20fc,mercs::uEnemyBase::FUN_004f20fc,_ZN5mercs10uEnemyBase12FUN_004f20fcEv
 004f2154,mercs::uEnemyBase::vf74,_ZN5mercs10uEnemyBase4vf74EP9cResourcej
 004f2214,mercs::uEnemyBase::vf10,_ZN5mercs10uEnemyBase4vf10EP14MtPropertyList
 004f2cfc,mercs::uEnemyBase::FUN_004f2cfc,_ZN5mercs10uEnemyBase12FUN_004f2cfcEPNS_10uCharaBaseE
@@ -3398,6 +3400,7 @@ vaddr,name,mangled
 004f8f6c,mercs::uMerceEnemy::FUN_004f8f6c,_ZN5mercs11uMerceEnemy12FUN_004f8f6cERKNS_11Unk00498bf0Ej
 004f90c4,mercs::uMerceEnemy::FUN_004f90c4,_ZN5mercs11uMerceEnemy12FUN_004f90c4Ev
 004f90e0,mercs::uMerceEnemy::FUN_004f90e0,_ZN5mercs11uMerceEnemy12FUN_004f90e0Ev
+004f97c4,mercs::uMerceEnemy::vf110,_ZN5mercs11uMerceEnemy5vf110Ev
 004f9824,mercs::uMerceEnemy::vf10C,_ZN5mercs11uMerceEnemy5vf10CEv
 004f9c58,mercs::uMerceEnemy::FUN_004f9c58,_ZN5mercs11uMerceEnemy12FUN_004f9c58Ev
 004f9cec,mercs::uMerceEnemy::FUN_004f9cec,_ZN5mercs11uMerceEnemy12FUN_004f9cecEjjb

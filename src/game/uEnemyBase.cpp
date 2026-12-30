@@ -1,5 +1,6 @@
 // The base of the enemies.
 #include "game/uEnemyBase.h"
+#include "engine/MtNullptr.h"
 #include "engine/MtPropertyList.h"
 #include "engine/sMain.h"
 #include "game/cStageAdjust.h"
@@ -121,11 +122,30 @@ void uEnemyBase::FUN_004f3bbc(uCharaBase* target) {
     }
 }
 
+void uEnemyBase::FUN_004f1e90(u32 flags) {
+    unkD34 |= flags;
+}
+
+void uEnemyBase::FUN_004f20a0() {
+    FUN_004f1da8(nullptr, nullptr);
+    vf3C();
+}
+
 void uEnemyBase::FUN_004f20c8(u32 flags) {
     if (!sNetworkManage::getInstance()->FUN_005e35cc()) {
         flags &= ~0x40;
     }
     unkD34 &= ~flags;
+}
+
+bool uEnemyBase::FUN_004f20fc() {
+    bool result = false;
+    uCharaBase* target = static_cast<uCharaBase*>(mpTarget);
+    if (target && isPlayerId(target->FUN_006fc83c()) &&
+        target->getSerialID() == sNetworkManage::getInstance()->FUN_005e2e24()) {
+        result = true;
+    }
+    return result;
 }
 
 // NON_MATCHING: 8 words off besides the two inlined setter calls: the two singletons' addresses are in each

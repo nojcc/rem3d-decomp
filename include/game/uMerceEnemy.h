@@ -181,8 +181,7 @@ class uMerceEnemy : public uEnemyBase {
     void FUN_004faac8();
     // Probably looks for a wall in front, within a length and at a height.
     bool FUN_004ef5f0(u32 kind, UnkWallHit* hit, MtVector3* pos, f32 length, f32 height);
-    void FUN_004f1e90(u32 flags); // sets bits of the word at 0xd34
-    uCharaBase* FUN_004fb67c();   // the nearest drum or gas cylinder, or zero
+    uCharaBase* FUN_004fb67c(); // the nearest drum or gas cylinder, or zero
     // Probably the side of the enemy a point is on, as one of four.
     u32 FUN_004fc714(const MtVector3& from, const MtVector3& to, f32 angle);
     bool FUN_004fb9c4();
