@@ -239,6 +239,7 @@ vaddr,name,unit
 00841024,.constdata,src/engine/sCollisionSbcObject
 00841054,.constdata,src/engine/sVibration
 00841124,.constdata,src/engine/uCnsGroup
+00841464,.constdata,src/engine/uEffectEmitter
 00841768,.constdata,src/engine/uFog
 00841958,.constdata,src/engine/uSimpleEffect
 00841aa0,configuration_table,src/zlib/1.2.1/deflate

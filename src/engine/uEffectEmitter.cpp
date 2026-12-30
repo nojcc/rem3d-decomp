@@ -168,26 +168,23 @@ void uEffectEmitter::FUN_002383b4() {
     }
 }
 
-#ifdef NON_MATCHING
-// Not matching: the compiler here allocates the registers for the table and the zero differently
-// (5096 bytes to the original 5068).
 void uEffectEmitter::vf10(MtPropertyList* list) {
     cUnit::vf10(list);
     list->FUN_002234b8(MtProperty(this, "mEmitFlag", &mEmitFlag));
     list->FUN_002234b8(MtProperty(this, "mControlFlag", &mControlFlag));
-    list->FUN_002234b8(MtProperty(this, "ResourceFlag", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "ResourceFlag", MtProperty::TYPE_GROUP));
     list->FUN_002234b8(MtProperty(this, "Group", MtProperty::TYPE_BOOL, &uEffectEmitter::FUN_006c5b4c,
                                   &uEffectEmitter::FUN_00236b20, 0, &uEffectEmitter::FUN_006c5b44,
                                   &uEffectEmitter::FUN_002356e4));
     list->FUN_002234b8(MtProperty(this, "Material", MtProperty::TYPE_BOOL, &uEffectEmitter::FUN_006c5bc4,
                                   &uEffectEmitter::FUN_002377c4, 0, &uEffectEmitter::FUN_006c5b44,
                                   &uEffectEmitter::FUN_002356e4));
-    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
     list->FUN_002234b8(MtProperty(this, "Resource", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
-    list->FUN_002234b8(MtProperty(this, "mpEffectList", "rEffectList",
+    list->FUN_002234b8(MtProperty(this, "mpEffectList", "resource",
                                   reinterpret_cast<MtProperty::GetResource>(&uEffectEmitter::getEffectList),
                                   reinterpret_cast<MtProperty::SetResource>(&uEffectEmitter::setEffectList)));
-    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
     list->FUN_002234b8(MtProperty(this, "Create", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mEffectMoveLine", MtProperty::TYPE_U32, &uEffectEmitter::getEffectMoveLine,
                                   &uEffectEmitter::setEffectMoveLine));
@@ -217,7 +214,7 @@ void uEffectEmitter::vf10(MtPropertyList* list) {
                                   &uEffectEmitter::setLifeFrame));
     list->FUN_002234b8(MtProperty(this, "mWaitFrame", MtProperty::TYPE_U32, &uEffectEmitter::getWaitFrame,
                                   &uEffectEmitter::setWaitFrame));
-    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
     list->FUN_002234b8(MtProperty(this, "Control", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mChainResetFlag", &mChainResetFlag));
     list->FUN_002234b8(MtProperty(this, "mEffectTrans", &mEffectTrans));
@@ -241,10 +238,9 @@ void uEffectEmitter::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mAngle", MtProperty::TYPE_VECTOR3, &uEffectEmitter::getAngle,
                                   &uEffectEmitter::setAngle, MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "mDir", &mDir));
-    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
     list->FUN_002234b8(MtProperty(this, "mShowMatrix", &mShowMatrix));
     list->FUN_002234b8(MtProperty(this, "mShowSize", &mShowSize));
 }
-#endif
 
 MT_NEW_INSTANCE(uEffectEmitter)
