@@ -355,7 +355,7 @@ void sItem::FUN_0055e584(uItem* item, s32 num) {
 }
 
 // NON_MATCHING: the original stores the new bullet's vtable pointer before it forms the address of its link; here the
-// address is formed first. 6 words of 116 differ.
+// address is formed first. It also gives the parts of the zero vector other registers. 10 words of 116 differ.
 #ifdef NON_MATCHING
 uWeapon* sItem::FUN_0055e994(u32 id, uCoord* parent, s32 joint, u32 unused) {
     uWeapon* item = 0;
@@ -724,8 +724,8 @@ uWeapon* sItem::FUN_00560aa4(uCharaBase* owner, uWeapon* weapon, const MtVector3
 }
 #endif
 
-// NON_MATCHING: the original keeps the link in r0 from the start and returns what find gives through memory. 33 words
-// against 40.
+// NON_MATCHING: the original keeps the link in r0 from the start and returns what find gives through memory. 39 words
+// against 40, 22 off.
 #ifdef NON_MATCHING
 void sItem::FUN_00560508(Unk00899590<uItem>* link) {
     if (unk1C.find(link) != unk1C.sNone) {
