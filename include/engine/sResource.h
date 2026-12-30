@@ -116,12 +116,11 @@ class sResource : public cSystem {
 
     // What is kept of a class of resources, or zero. The name is ours.
     TypeInfo* findTypeInfo(const MtDTI* dti) {
-        u32 i = 0;
-        while (i < mTypeNum) {
-            if (mTypeInfo[i].mpDTI == dti) {
+        for (u32 i = 0; i < mTypeNum; ++i) {
+            const MtDTI* entry = mTypeInfo[i].mpDTI;
+            if (entry == dti) {
                 return &mTypeInfo[i];
             }
-            ++i;
         }
         return 0;
     }

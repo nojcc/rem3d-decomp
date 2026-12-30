@@ -97,9 +97,6 @@ void sResource::RemoteInfo::vf10(MtPropertyList* list) {
                                   &sResource::RemoteInfo::setFolderName));
 }
 
-// 006a3634. Not matched: the original keeps the count in r3 and the address of the entry in r2 in the search, here the
-// two are exchanged, and it puts the path in place before the mode for the call.
-#ifdef NON_MATCHING
 cResource* FUN_006a3634(sResource* resources, cResource* resource, u32 mode) {
     if (resource && (resource->mAttr & 8)) {
         const MtDTI* dti = resource->getDTI()->mpParent;
@@ -114,14 +111,14 @@ cResource* FUN_006a3634(sResource* resources, cResource* resource, u32 mode) {
         }
         sResource::TypeInfo* info = resources->findTypeInfo(dti);
         if (info && (info->mAttr & 0x10)) {
-            if (cResource* other = resources->vf30(*dti, resource->mPath, mode)) {
+            const char* path = resource->mPath;
+            if (cResource* other = resources->vf30(*dti, path, mode)) {
                 return other;
             }
         }
     }
     return 0;
 }
-#endif
 
 void sResource::FUN_006a3348(cResource* resource, u32 probe) {
     if (resource->mAttr & 0x8000) {
