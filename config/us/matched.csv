@@ -1122,6 +1122,8 @@ address,name,unit
 002458a4,_ZN15MtHeapAllocatorD0Ev,src/engine/MtAllocator
 00245e84,_ZN15cAINavPathTrace4vf18EP18cAITaskJobPrimList,src/engine/cAIPathTrace
 00245fd0,_ZN15cAINavPathTrace4vf24Ej,src/engine/cAIPathTrace
+00246024,_ZN15cAINavPathTrace12FUN_00246024Ev,src/engine/cAIPathTrace
+00246154,_ZN15cAINavPathTrace12FUN_00246154Ev,src/engine/cAIPathTrace
 00246288,_ZN15cAINavPathTrace4vf4CEPK8MtObjectS2_PbS3_S2_,src/engine/cAIPathTrace
 002462ec,_ZN15cAINavPathTrace4vf50EPtPK11Unk0066ee18j,src/engine/cAIPathTrace
 0024a044,_ZN15cAINavPathTrace5MyDTID1Ev,src/engine/cAIPathTrace
@@ -4062,6 +4064,7 @@ address,name,unit
 0064e7d4,_ZN7cAITask12FUN_0064e7d4Ev,src/engine/cAITask
 0064e8b8,_ZN7cAITask5MyDTID1Ev,src/engine/cAITask
 0064e8bc,_ZN7cAITask12FUN_0064e8bcEv,src/engine/cAITask
+0064e8d8,_ZN15cAINavPathTrace12FUN_0064e8d8Ev,src/engine/cAIPathTrace
 0064e938,_ZN7cAITask12FUN_0064e938Ev,src/engine/cAITask
 0064ec90,_ZN7cAITaskC1Ev,src/engine/cAITask
 0064ed24,_ZN7cAITaskD0Ev,src/engine/cAITask

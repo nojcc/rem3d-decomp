@@ -19,11 +19,18 @@ class cAINavPathTrace : public cAIPathTrace {
     virtual bool vf4C(const MtObject* from, const MtObject* to, bool* foundFrom, bool* foundTo, const MtObject* range);
     virtual void vf50(u16* marks, const Unk0066ee18* items, u32 num);
 
+    // Takes the search further, and notes why it cannot go on. The name is ours.
+    bool searchOn();
+
     // The jobs of the search.
     void FUN_002466bc();
     void FUN_00246024();
     void FUN_00246154();
     void FUN_0064e8d8();
+    // Make the walk's points from the path found, starting at a position; the second also keeps off the mesh's edges
+    // by the width set. Not written.
+    void FUN_00247214(const MtVector3& start);
+    void FUN_002488d0(const MtVector3& start);
 
     f32 mHeight;
     // The same for any other node. The signatures are stand-ins.

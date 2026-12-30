@@ -1847,6 +1847,7 @@ vaddr,name,unit
 0090e198,_ZN20cAINavMultiPathTrace15MultiTracePoint3DTIE,
 0090e228,_ZN17cAIFieldPathTrace15FieldTracePoint3DTIE,
 0090e270,_ZN16cAISvPathFinding4Node3DTIE,
+0090e294,_ZN19cAISvNavPathFinding3DTIE,
 0090e3b4,_ZN23cAIUserProcessContainer3DTIE,
 0090e3d8,_ZN14cAIUserProcess3DTIE,
 0090e3fc,_ZN22cAIUserProcessCallback3DTIE,

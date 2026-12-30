@@ -4,6 +4,7 @@
 #include "engine/cAINavPathTrace.h"
 #include "engine/cAIPathTrace.h"
 #include "engine/cAISvDynamicPathFinding.h"
+#include "engine/cAISvNavPathFinding.h"
 #include "engine/cAISvPathFinding.h"
 #include "engine/cAIWayGraphTrace.h"
 #include "engine/cAIWayPathTrace.h"
@@ -124,6 +125,109 @@ void cAINavPathTrace::vf18(cAITaskJobPrimList* list) {
                            cAITaskJobPrim(this, static_cast<void (MtObject::*)()>(&cAINavPathTrace::FUN_00246154), 2));
     list->FUN_00273e18(new (16)
                            cAITaskJobPrim(this, static_cast<void (MtObject::*)()>(&cAINavPathTrace::FUN_0064e8d8), 3));
+}
+
+inline bool cAINavPathTrace::searchOn() {
+    if (FUN_0066f304(mpStartNode, mpEndNode, unk120, false)) {
+        return true;
+    }
+    unk120 = mpStartNode && mpEndNode ? 0x110 : 0x90;
+    return false;
+}
+
+void cAINavPathTrace::FUN_00246024() {
+    if (unk120 == 1) {
+        bool set = false;
+        cAISvPathFinding* service = unk158;
+        if (!service) {
+            service = static_cast<cAISvPathFinding*>(sAI::getInstance()->FUN_00467908(&cAISvNavPathFinding::DTI, 0));
+        }
+        if (service) {
+            const u32 areas = service->unk30 ? service->unk30->unk60 : 0;
+            unk60 = areas;
+            if (unk60 < 2) {
+                FUN_0064e8bc();
+                return;
+            }
+            set = FUN_0066f004(mpStartNode, mpEndNode, service->unk30->getArea(0));
+            if (!set) {
+                unk120 = mpStartNode && mpEndNode ? 0x110 : 0x90;
+            }
+        }
+        if (!set) {
+            FUN_0064e938();
+        }
+    } else if (unk120 == 2) {
+        if (unk18D == true) {
+            FUN_0064e938();
+        } else {
+            FUN_0064e8bc();
+        }
+        return;
+    }
+    unk120 = FUN_0066f6bc();
+    if (unk120 == 2) {
+        unk120 = 4;
+        FUN_0064e8bc();
+    }
+    if (unk120 & 0x10) {
+        unk120 = 0x210;
+        FUN_0064e938();
+    }
+}
+
+void cAINavPathTrace::FUN_00246154() {
+    if (unk120 == 1 || unk120 == 4) {
+        cAISvPathFinding* service = unk158;
+        if (!service) {
+            service = static_cast<cAISvPathFinding*>(sAI::getInstance()->FUN_00467908(&cAISvNavPathFinding::DTI, 0));
+        }
+        if (!service) {
+            FUN_0064e938();
+            return;
+        }
+        unk58 = service->unk30 ? service->unk30->unk58 : 0;
+        if (!searchOn()) {
+            FUN_0064e938();
+            return;
+        }
+    } else if (unk120 == 2) {
+        if (unk18D != true) {
+            FUN_0064e8bc();
+        } else {
+            FUN_0064e938();
+        }
+        return;
+    }
+    unk120 = FUN_0066f6bc();
+    if (unk120 == 2) {
+        if (unk18D == true) {
+            FUN_0064e938();
+        } else {
+            FUN_0064e8bc();
+        }
+    }
+    if (unk120 & 0x10) {
+        if (mpStartNode == mpEndNode) {
+            unk120 = 0x50;
+        }
+        FUN_0064e938();
+    }
+}
+
+void cAINavPathTrace::FUN_0064e8d8() {
+    if (unk120 == 2) {
+        if (mEnableWidthRev) {
+            FUN_002488d0(mStartPos);
+        } else {
+            FUN_00247214(mStartPos);
+        }
+        if (mEnableCurve == true) {
+            FUN_001e88d4();
+        }
+        unk104 = 1;
+    }
+    FUN_0064e938();
 }
 
 void cAINavMultiPathTrace::vf18(cAITaskJobPrimList* list) {

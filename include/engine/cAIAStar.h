@@ -57,6 +57,11 @@ class cAIAStar : public cAIGraph {
     virtual void vf18(cAITaskJobPrimList* list);
 
     void FUN_0066fe40(); // not written; the job
+    // Sets a search up and runs a step of it. Not written; what the arguments after the two nodes are for is not
+    // known.
+    bool FUN_0066f004(cAIGraph::Node* start, cAIGraph::Node* end, cAIGraph::Area* area);
+    bool FUN_0066f304(cAIGraph::Node* start, cAIGraph::Node* end, u32 state, bool unk);
+    u32 FUN_0066f6bc(); // returns the state the search is left in
     // The node at a place of the path found, or its data. 0 if there is none.
     MtObject* FUN_0066fe08(u32 index, bool data);
 

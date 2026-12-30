@@ -1006,6 +1006,7 @@ vaddr,name,mangled
 001e6d3c,Unk001e6d3c::FUN_001e6d3c,_ZN11Unk001e6d3c12FUN_001e6d3cER8MtStreamjP8MtObjectj
 001e8860,cAIPathTrace::TracePoint::MyDTI::~MyDTI,_ZN12cAIPathTrace10TracePoint5MyDTID1Ev
 001e88ac,cAIPathTrace::TracePoint::~TracePoint,_ZN12cAIPathTrace10TracePointD0Ev
+001e88d4,cAIPathTrace::FUN_001e88d4,_ZN12cAIPathTrace12FUN_001e88d4Ev
 001e92f0,cAIPathTrace::vf48,_ZN12cAIPathTrace4vf48Ev
 001e93c4,cAIPathTrace::vf10,_ZN12cAIPathTrace4vf10EP14MtPropertyList
 001e9ba8,cAIPathTrace::vf54,_ZN12cAIPathTrace4vf54Ev
@@ -1508,6 +1509,8 @@ vaddr,name,mangled
 00246380,cAINavPathTrace::vf10,_ZN15cAINavPathTrace4vf10EP14MtPropertyList
 002465e8,cAINavPathTrace::vf44,_ZN15cAINavPathTrace4vf44EP8MtObjectS1_
 002466bc,cAINavPathTrace::FUN_002466bc,_ZN15cAINavPathTrace12FUN_002466bcEv
+00247214,cAINavPathTrace::FUN_00247214,_ZN15cAINavPathTrace12FUN_00247214ERK9MtVector3
+002488d0,cAINavPathTrace::FUN_002488d0,_ZN15cAINavPathTrace12FUN_002488d0ERK9MtVector3
 0024a044,cAINavPathTrace::MyDTI::~MyDTI,_ZN15cAINavPathTrace5MyDTID1Ev
 0024a1cc,cAINavPathTrace::~cAINavPathTrace,_ZN15cAINavPathTraceD0Ev
 0024a1f8,cAIWayPathTrace::FUN_0024a1f8,_ZN15cAIWayPathTrace12FUN_0024a1f8Ev
@@ -5473,7 +5476,9 @@ vaddr,name,mangled
 0064e3cc,cAITask::vf18,_ZN7cAITask4vf18EP18cAITaskJobPrimList
 0064e3d4,cAITask::vf10,_ZN7cAITask4vf10EP14MtPropertyList
 0064e8b8,cAITask::MyDTI::~MyDTI,_ZN7cAITask5MyDTID1Ev
+0064e8bc,cAITask::FUN_0064e8bc,_ZN7cAITask12FUN_0064e8bcEv
 0064e8d8,cAINavPathTrace::FUN_0064e8d8,_ZN15cAINavPathTrace12FUN_0064e8d8Ev
+0064e938,cAITask::FUN_0064e938,_ZN7cAITask12FUN_0064e938Ev
 0064ec90,cAITask::cAITask,_ZN7cAITaskC2Ev
 0064ed24,cAITask::~cAITask,_ZN7cAITaskD0Ev
 0064edc4,cAITask::~cAITask,_ZN7cAITaskD2Ev
@@ -5629,7 +5634,10 @@ vaddr,name,mangled
 0066ede0,MtThread::operator new,_ZN8MtThreadnwEjj
 0066ee38,Unk0066ee18::~Unk0066ee18,_ZN11Unk0066ee18D1Ev
 0066ef98,cAIAStar::vf18,_ZN8cAIAStar4vf18EP18cAITaskJobPrimList
+0066f004,cAIAStar::FUN_0066f004,_ZN8cAIAStar12FUN_0066f004EPN8cAIGraph4NodeES2_PNS0_4AreaE
 0066f278,cAIAStar::vf10,_ZN8cAIAStar4vf10EP14MtPropertyList
+0066f304,cAIAStar::FUN_0066f304,_ZN8cAIAStar12FUN_0066f304EPN8cAIGraph4NodeES2_jb
+0066f6bc,cAIAStar::FUN_0066f6bc,_ZN8cAIAStar12FUN_0066f6bcEv
 0066fe08,cAIAStar::FUN_0066fe08,_ZN8cAIAStar12FUN_0066fe08Ejb
 0066fe40,cAIAStar::FUN_0066fe40,_ZN8cAIAStar12FUN_0066fe40Ev
 0066fe68,cAIAStar::cAIAStar,_ZN8cAIAStarC1Ev

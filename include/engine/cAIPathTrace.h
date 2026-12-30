@@ -58,6 +58,8 @@ class cAIPathTrace : public cAIAStar {
     virtual void vf50(u16* marks, const Unk0066ee18* items, u32 num);
     virtual void vf54();
 
+    void FUN_001e88d4(); // makes the curve through the walk's points; not written
+
     u32 unk104;
     MtArray unk108; // the points of the walk
     u32 unk11C;
@@ -68,7 +70,7 @@ class cAIPathTrace : public cAIAStar {
     MtVector3 mEndPos;
     f32 unk150;
     f32 unk154;
-    u32 unk158;
+    cAISvPathFinding* unk158; // the service asked, if set; otherwise one is looked up
     u32 unk15C;
     // What is told of and asked about a node of a path finding service. The signatures are stand-ins.
     Call<void (MtObject::*)(cAISvPathFinding::Node*, f32*)> unk160;

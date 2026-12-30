@@ -1,6 +1,7 @@
 #ifndef ENGINE_C_AI_SV_PATH_FINDING_H
 #define ENGINE_C_AI_SV_PATH_FINDING_H
 
+#include "engine/cAIGraph.h"
 #include "engine/cAIService.h"
 
 // A service that finds paths.
@@ -21,7 +22,9 @@ class cAISvPathFinding : public cAIService {
         char unk08[0x40];
     };
 
-    char unk20[0x38];
+    char unk20[0x10];
+    cAIGraph* unk30; // the graph searched
+    char unk34[0x24];
 };
 
 #endif
