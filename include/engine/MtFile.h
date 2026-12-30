@@ -3,32 +3,105 @@
 
 #include "engine/MtObject.h"
 
-// Probably a file. Only what MtFileStream calls is known of the virtual functions: what each is said to do is
-// taken from the MtFileStream function that forwards to it.
+class MtThread;
+
+// Probably what the SDK gives for an open file: only what MtFile calls is declared. The name of the class and those
+// of its members are ours, and what each function does is probably what its comment says.
+class MtFileHandle {
+  public:
+    virtual ~MtFileHandle();
+    virtual s32 vf08(s64 offset, s32 origin);  // moves and returns a result
+    virtual void vf0C(s64 offset, s32 origin); // moves
+    virtual void vf10();
+    virtual void vf14();
+    virtual void vf18();
+    virtual void vf1C();
+    virtual s32 vf20(s64* size);                    // gives the length and returns a result
+    virtual u32 vf24();                             // the length
+    virtual s32 vf28(s32* done, u8* dst, u32 size); // reads and returns a result
+    virtual u32 vf2C(u8* dst, u32 size);            // reads
+    virtual void vf30();
+    virtual s32 vf34(s32* done, const u8* src, u32 size, bool flush); // writes and returns a result
+    virtual void vf38();
+    virtual s32 vf3C(s64 size); // sets the length and returns a result
+
+    void close();
+
+    char unk04[4]; // probably the vtable of a second base
+    u32 unk08;     // probably the system's handle, whose lowest bit says that it is not this object's to close
+};
+
+// Probably closes a handle of the system.
+void FUN_00808008(u32 handle);
+
+// Probably a file.
 class MtFile : public MtObject {
     MT_CLASS(MtFile)
 
-    // With a path it also opens the file. In the mode, bit 0 asks to read and bit 1 to write.
+    class ReaderThread; // reads on another thread
+
+    // With a path it also opens the file. In the mode, bit 0 asks to read, bit 1 to write and bit 2 to read on
+    // another thread.
     MtFile(const char* path = 0, u32 mode = 0);
     virtual ~MtFile();
-    virtual void vf18();
-    virtual void vf1C();                   // closes it
-    virtual u32 vf20(void* dst, u32 size); // reads
-    virtual u32 vf24(void* dst, u32 size);
-    virtual void vf28();
-    virtual u32 vf2C(const void* src, u32 size); // writes
-    virtual u32 vf30(s32 offset, u32 origin);    // moves the position, from origin 1 start, 2 current, 3 end
-    virtual u32 vf34();                          // the position
-    virtual u32 vf38();                          // the length
+    virtual bool vf18(const char* path, u32 mode); // probably opens the file, and says whether it did
+    virtual void vf1C();                           // closes it
+    virtual u32 vf20(void* dst, u32 size);         // reads
+    virtual u32 vf24(void* dst, u32 size);         // reads on another thread, where the mode asks for it
+    virtual void vf28();                           // ends the thread that reads
+    virtual u32 vf2C(const void* src, u32 size);   // writes
+    virtual u32 vf30(s32 offset, u32 origin);      // moves the position, from origin 1 start, 2 current, 3 end
+    virtual u32 vf34();                            // the position
+    virtual u32 vf38();                            // the length
     virtual void vf3C();
     virtual bool vf40(); // whether it can be read
     virtual bool vf44(); // whether it can be written
-    virtual void vf48();
+    virtual bool vf48(); // whether it reads on another thread
 
-    // Probably opens the file of that path, and says whether it did.
-    bool FUN_006101ec(const char* path, u32 mode);
+    // What the path begins with: 1 for "sdmc:", 2 for "data:", 3 for "extdata:", else 0.
+    static u32 FUN_0060f124(const char* path);
+    // Probably renames a file on a device other than 0, by copying it, and says whether it did.
+    static bool FUN_0061019c(const char* from, const char* to);
+    // Probably copies a file and returns an error.
+    static s32 FUN_00610848(const char* from, const char* to);
+    // Probably turns a result of the SDK into an error of its own, by the device.
+    static s32 FUN_0060f81c(s32 result, u32 device);
 
-    char unk04[0x130];
+    s32 FUN_0060f4b0(u32 size); // probably sets the length, and returns an error
+    void FUN_0060f4f8();        // what the thread that reads does
+
+    // The names of the members are ours.
+    MtFileHandle* mpHandle;
+    u32 mMode;
+    u32 mSize;
+    u32 mPosition;
+    char mPath[264];
+    u32 mDevice; // as FUN_0060f124 gives it, 4 while nothing is open
+    MtThread* mpReadThread;
+    u8* mpReadBuffer;
+    u32 mReadSize;
+    u32 mReadPosition;
+    bool mSeekDue;   // probably that the handle's position has to be set before the next use
+    bool mReading;   // probably that the thread has been started
+    bool mReadWhole; // probably that the thread reads with the calls of device 0
+
+  private:
+    // What each function does is probably what its comment says.
+    bool FUN_00610520(const char* path, u32 mode); // opens, device 0
+    s32 FUN_00610ad8(const char* path, u32 mode);  // opens, any other device; returns an error
+    u32 FUN_006106ac(u8* dst, u32 size);           // reads, device 0
+    s32 FUN_00610cdc(u8* dst, u32 size);           // reads, any other device
+    u32 FUN_0061077c(s32 offset, u32 origin);      // moves, device 0
+    s32 FUN_00610e04(s32 offset, u32 origin);      // moves, any other device
+    u32 FUN_0060f1dc(u8* dst, u32 size);           // starts a read, device 0
+    s32 FUN_0060f368(u8* dst, u32 size);           // starts a read, any other device
+    s32 FUN_0061177c(const u8* src, u32 size);     // writes, any device but 0
+
+    void waitForRead() {
+        if (mMode & 4) {
+            vf28();
+        }
+    }
 };
 
 #endif

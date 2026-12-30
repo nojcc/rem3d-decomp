@@ -169,6 +169,7 @@ vaddr,name,unit
 00817c28,.constdata,src/game/uFade
 008181cc,.constdata,src/engine/MtAllocator
 0081829c,DAT_0081829c,
+00838348,.constdata,src/engine/MtFile
 008385ac,.constdata,src/engine/MtGeomCapsule
 008385ec,.constdata,src/engine/MtGeomOBB
 0083862c,.constdata,src/engine/MtGeomSphere
@@ -436,6 +437,7 @@ vaddr,name,unit
 0085e088,_ZTV5sArea,
 0085e0c0,_ZTV5sMain,
 0085e158,_ZTV5sUnit,
+0085e1dc,_ZTV6MtFile,
 0085e288,_ZTV6cAIFSM,
 0085e2dc,_ZTV6rAIFSM,
 0085e328,_ZTV6rCnsIK,
@@ -1149,6 +1151,7 @@ vaddr,name,unit
 0089a8dc,_ZTVN5sUnit8MoveLineE,
 0089a8fc,_ZTVN5sUnit9UnitGroup5MyDTIE,
 0089a910,_ZTVN5sUnit9UnitGroupE,
+0089aa34,_ZTVN6MtFile12ReaderThreadE,
 0089ab34,_ZTVN6cAIFSM4Core11ClusterInfoE,
 0089ab68,_ZTVN6cAIFSM4CoreE,
 0089abc4,_ZTVN6rCnsIK5MyDTIE,
@@ -1667,6 +1670,7 @@ vaddr,name,unit
 008e4bc8,_ZN16MtBlockAllocator3DTIE,
 008e4bec,_ZN18MtVirtualAllocator3DTIE,
 008e4cc4,_ZN7MtArray3DTIE,
+008e5780,_ZN6MtFile3DTIE,
 008e58dc,_ZN13MtGeomCapsule3DTIE,
 008e5900,_ZN9MtGeomOBB3DTIE,
 008e5924,_ZN12MtGeomSphere3DTIE,
