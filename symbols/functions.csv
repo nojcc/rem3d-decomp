@@ -3336,7 +3336,8 @@ vaddr,name,mangled
 004f1d80,mercs::uCharaBase::operator delete,_ZN5mercs10uCharaBasedlEPv
 004f1da8,mercs::uEnemyBase::FUN_004f1da8,_ZN5mercs10uEnemyBase12FUN_004f1da8EPNS_10uCharaBaseES2_
 004f1e90,mercs::uEnemyBase::FUN_004f1e90,_ZN5mercs10uEnemyBase12FUN_004f1e90Ej
-004f1ea0,mercs::uMerceEnemy::FUN_004f1ea0,_ZN5mercs11uMerceEnemy12FUN_004f1ea0ERK9MtVector3S3_
+004f1ea0,mercs::uEnemyBase::FUN_004f1ea0,_ZN5mercs10uEnemyBase12FUN_004f1ea0ERK9MtVector3S3_
+004f1fb8,mercs::uEnemyBase::FUN_004f1fb8,_ZN5mercs10uEnemyBase12FUN_004f1fb8Ev
 004f20a0,mercs::uEnemyBase::FUN_004f20a0,_ZN5mercs10uEnemyBase12FUN_004f20a0Ev
 004f20c8,mercs::uEnemyBase::FUN_004f20c8,_ZN5mercs10uEnemyBase12FUN_004f20c8Ej
 004f20fc,mercs::uEnemyBase::FUN_004f20fc,_ZN5mercs10uEnemyBase12FUN_004f20fcEv
@@ -5134,6 +5135,7 @@ vaddr,name,mangled
 005ef484,mercs::rCollisionAdjust::vf10,_ZN5mercs16rCollisionAdjust4vf10EP14MtPropertyList
 005efcb4,mercs::rCollisionAdjust::MyDTI::~MyDTI,_ZN5mercs16rCollisionAdjust5MyDTID1Ev
 005f0910,mercs::FUN_005f0910,_ZN5mercs12FUN_005f0910EP10sCollisionRK9MtVector3S4_PS2_jPNS_7uWeapon6UnkEB0Ejj
+005f0b48,mercs::FUN_005f0b48,_ZN5mercs12FUN_005f0b48EP10sCollisionRK13MtLineSegment
 005f205c,mercs::FUN_005f205c,_ZN5mercs12FUN_005f205cEPKciS1_
 005f2150,mercs::FUN_005f2150,_ZN5mercs12FUN_005f2150Ef
 005f2154,mercs::UnkHalf::set,_ZN5mercs7UnkHalf3setEf

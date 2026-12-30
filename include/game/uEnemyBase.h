@@ -40,6 +40,8 @@ class uEnemyBase : public uCharaBase {
     bool FUN_004f39f0(const char* path); // reads the values of its kind from an rEnemyParam
     void FUN_004f1da8(uCharaBase* arg1, uCharaBase* arg2);
     void FUN_004f1e90(u32 flags); // sets bits of unkD34
+    // Probably whether something stands between two points; far apart ones count as blocked.
+    bool FUN_004f1ea0(const MtVector3& from, const MtVector3& to);
     void FUN_004f20a0();          // what mStageAdj calls
     void FUN_004f20c8(u32 flags); // probably clears flags of unkD34
     bool FUN_004f20fc();          // probably whether this player is the one targeted

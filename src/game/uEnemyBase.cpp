@@ -2,12 +2,15 @@
 #include "game/uEnemyBase.h"
 #include "engine/MtNullptr.h"
 #include "engine/MtPropertyList.h"
+#include "engine/sCollision.h"
 #include "engine/sMain.h"
 #include "game/cStageAdjust.h"
 #include "game/classId.h"
+#include "game/getDistanceSq.h"
 #include "game/rEnemyParam.h"
 #include "game/sEnemy.h"
 #include "game/sNetworkManage.h"
+#include "game/uWeapon.h"
 
 namespace mercs {
 
@@ -125,6 +128,56 @@ void uEnemyBase::FUN_004f3bbc(uCharaBase* target) {
 void uEnemyBase::FUN_004f1e90(u32 flags) {
     unkD34 |= flags;
 }
+
+#ifdef NON_MATCHING
+// The original reads unkE65 and unk10D8 as signed bytes and returns them as they are; the callers take a bool. It
+// also forms this + 0xe00 on entry for the read of unkE65.
+bool uEnemyBase::FUN_004f1ea0(const MtVector3& from, const MtVector3& to) {
+    if (!unkE64) {
+        MtVector3 a(from);
+        MtVector3 b(to);
+        a.y += 30.0f;
+        b.y += 30.0f;
+        unkE68 = a;
+        unkE78 = b;
+        if (b.y - a.y >= 200.0f || getDistanceSq(a, b) >= 4000000.0f) {
+            unkD34 |= 0x10;
+            return true;
+        }
+        if (!(unkD34 & 4)) {
+            unkD34 |= 4;
+            Unk00899590<uEnemyBase>* link = &unkE3C;
+            sEnemy::getInstance()->FUN_005702d0(link);
+        }
+        if (!(unkD34 & 8)) {
+            return unk10D8;
+        }
+    }
+    return unkE65;
+}
+#endif
+
+#ifdef NON_MATCHING
+// The original loads the ray's type and mask before the instance of sCollision, and takes the segment's address
+// before it fills it.
+void uEnemyBase::FUN_004f1fb8() {
+    MtVector3 hitPos;
+    s8 blocked;
+    if (FUN_005f0910(sCollision::getInstance(), unkE68, unkE78, &hitPos, 1, 0, 3, sCollision::ATTRIBUTE_BITS) &
+        0x800003bf) {
+        blocked = 1;
+    } else {
+        MtLineSegment segment;
+        segment.p0 = unkE68;
+        segment.p1 = unkE78;
+        blocked = FUN_005f0b48(sCollision::getInstance(), segment);
+    }
+    unkE65 = blocked;
+    unkE64 = 1;
+    unk10D8 = blocked;
+    unkD34 |= 0x10;
+}
+#endif
 
 void uEnemyBase::FUN_004f20a0() {
     FUN_004f1da8(nullptr, nullptr);

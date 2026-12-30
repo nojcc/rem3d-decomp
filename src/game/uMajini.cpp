@@ -604,12 +604,11 @@ bool uMajini::FUN_00576408(u32 no, u32 attr, f32 interp, f32 frame, f32 speed) {
 // this file calls this one.
 void uMajini::FUN_00577bb8() {
     if (mpWeapon) {
-        if (mpWeapon->mBeFlag == 2 || mpWeapon->mBeFlag == 1) {
+        if (mpWeapon->cUnit::vf0C()) {
             mpWeapon->vf3C();
         }
-        uWeapon* none = 0;
-        mpWeapon->vf40(none, -1);
-        mpWeapon = none;
+        mpWeapon->vf40(nullptr, -1);
+        mpWeapon = nullptr;
     }
     unk1394 = ID_NONE;
     mSwitchParts->FUN_00501ac8("BareHand", 2);
@@ -1142,23 +1141,22 @@ void uMajini::FUN_0057d93c() {
 #endif
 
 #ifdef NON_MATCHING
-// The original keeps the part sets' names beside the code. The compiler does that here once one more function of
-// this file calls this one.
+// The code is the original's while enough functions of this file call this one and FUN_0057e2f0. Until then the
+// compiler puts FUN_0057e2f0 in place here and loads the part sets' names from the literal pool.
 void uMajini::FUN_0057e0e8() {
-    uWeapon* none = 0;
     if (mpWeapon) {
-        if (mpWeapon->mBeFlag == 2 || mpWeapon->mBeFlag == 1) {
+        if (mpWeapon->cUnit::vf0C()) {
             mpWeapon->vf3C();
         }
-        mpWeapon->vf40(none, -1);
-        mpWeapon = none;
+        mpWeapon->vf40(nullptr, -1);
+        mpWeapon = nullptr;
     }
     if (unk138C) {
-        if (unk138C->mBeFlag == 2 || unk138C->mBeFlag == 1) {
+        if (unk138C->cUnit::vf0C()) {
             unk138C->vf3C();
         }
-        unk138C->vf40(none, -1);
-        unk138C = none;
+        unk138C->vf40(nullptr, -1);
+        unk138C = nullptr;
     }
     unk1394 = ID_NONE;
     unk1398 = ID_NONE;

@@ -196,6 +196,8 @@ inline bool unkIsEnemyShot(u32 no) {
 // Probably casts a ray from one place to another. What it returns is not 0 where it met something.
 u32 FUN_005f0910(sCollision* collision, const MtVector3& from, const MtVector3& to, MtVector3* hitPos, u32 arg4,
                  uWeapon::UnkEB0* result, u32 arg6, u32 mask);
+// Probably whether something in the stage stands on the segment.
+bool FUN_005f0b48(sCollision* collision, const MtLineSegment& segment);
 
 } // namespace mercs
 
