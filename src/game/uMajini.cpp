@@ -11,7 +11,9 @@
 #include "game/cAttackParam.h"
 #include "game/cCharaStateManager.h"
 #include "game/cFightCollision.h"
+#include "game/cGameFlags.h"
 #include "game/cHitInfoPool.h"
+#include "game/cMajiniStateNet.h"
 #include "game/cSwitchParts.h"
 #include "game/classId.h"
 #include "game/getDistance.h"
@@ -31,6 +33,7 @@
 #include <string.h>
 
 extern template class MtSingleton<mercs::sAchievement>;
+extern template class MtSingleton<mercs::Unk008d5820>;
 
 namespace mercs {
 
@@ -701,9 +704,6 @@ void uMajini::FUN_0057413c() {
 }
 #endif
 
-#ifdef NON_MATCHING
-// The original puts the offset of unk13F0 in a register to read it, and holds unkCB0 and the members' base in other
-// registers.
 void uMajini::FUN_00575bd4() {
     s32 state = mStateManager->unk3C;
     if (unkCB0.test(1) && static_cast<u32>(state) <= 8) {
@@ -734,7 +734,6 @@ void uMajini::FUN_00575bd4() {
         }
     }
 }
-#endif
 
 f32 uMajini::FUN_005763b4() {
     u32 rank = unk1224;
@@ -785,6 +784,232 @@ bool uMajini::FUN_005779dc() {
         }
     }
     return result;
+}
+
+void uMajini::FUN_00577dbc(u32 state, u32 arg1) {
+    if (!vfE0(state)) {
+        return;
+    }
+    if (unkCB0.test(0) && unk13F0 && (unk1410 & 0x100000)) {
+        if (!isLowUnk1194()) {
+            unk13F0 = false;
+            switch (state) {
+                case 9:
+                case 58:
+                case 59:
+                    break;
+                default:
+                    arg1 = 0;
+                    state = 86;
+                    break;
+            }
+        }
+    } else if (Unk008d5820::getInstance()->find<Enemy>()->vf28(0)) {
+        switch (state) {
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+            case 6:
+            case 7:
+            case 8:
+            case 11:
+            case 12:
+            case 13:
+            case 14:
+            case 15:
+            case 16:
+            case 17:
+            case 18:
+            case 19:
+            case 20:
+            case 21:
+            case 22:
+            case 23:
+            case 24:
+            case 25:
+            case 26:
+            case 27:
+            case 28:
+            case 29:
+            case 30:
+            case 31:
+            case 32:
+            case 33:
+            case 34:
+            case 35:
+            case 36:
+            case 37:
+            case 38:
+            case 39:
+            case 40:
+            case 41:
+            case 92:
+            case 93:
+            case 94:
+            case 95:
+            case 96:
+            case 97:
+                state = 1;
+                break;
+        }
+    }
+    if (state == 0 && mVitality <= 0.0f) {
+        return;
+    }
+    switch (state) {
+        case 0:
+        case 1:
+        case 2:
+        case 5:
+        case 6:
+        case 23:
+        case 92:
+        case 93:
+        case 102:
+        case 103:
+        case 104:
+        case 105:
+        case 106:
+        case 107:
+        case 108:
+        case 109:
+        case 110:
+        case 111:
+        case 112:
+        case 113:
+        case 114:
+        case 115:
+        case 116:
+        case 117:
+        case 118:
+        case 119:
+        case 120: {
+            cMajiniStateBaseNet param;
+            param.unk04 = DAT_0090dc70.FUN_0066dd6c();
+            mStateManager->FUN_00518514(state, arg1, &param);
+            break;
+        }
+        case 12:
+        case 13:
+        case 14:
+        case 15:
+        case 16:
+        case 17:
+        case 18:
+        case 19:
+        case 66: {
+            cMajiniStateGeoMoveBaseNet param;
+            param.unk04 = DAT_0090dc70.FUN_0066dd6c();
+            param.unk10 = MtVector3(unk1128);
+            param.unk20 = unk1124;
+            mStateManager->FUN_00518514(state, arg1, &param);
+            break;
+        }
+        case 3:
+        case 4: {
+            u32 side = DAT_0090dc70.FUN_0066dd6c() % 3;
+            u32 turn = 0;
+            if (fabsf(static_cast<uCharaBase*>(mpTarget)->FUN_004e6cb4(getPos()) * MT_RAD_TO_DEG) > 45.0f) {
+                if (DAT_0090dc70.FUN_0066dd6c() % 10 == 0) {
+                    turn = 1;
+                }
+            }
+            cMajiniStateSideMoveBaseNet param;
+            param.unk04 = side;
+            param.unk08 = turn;
+            mStateManager->FUN_00518514(state, arg1, &param);
+            break;
+        }
+        case 42:
+        case 43:
+        case 44:
+        case 45:
+        case 46:
+        case 47:
+        case 48:
+        case 49:
+        case 50:
+        case 51:
+        case 53:
+        case 54:
+        case 55:
+        case 67:
+        case 69:
+        case 80:
+        case 85:
+        case 86:
+        case 89: {
+            cMajiniStateDamageBaseNet param;
+            param.unk04 = DAT_0090dc70.FUN_0066dd6c();
+            param.unk08 = DAT_0090dc70.FUN_0066dd6c() % 3;
+            param.FUN_0053eb5c(this);
+            mStateManager->FUN_00518514(state, arg1, &param);
+            break;
+        }
+        case 52:
+        case 57:
+        case 58:
+        case 59:
+        case 60:
+        case 63:
+        case 64:
+        case 65:
+        case 75:
+        case 76:
+        case 81:
+        case 82:
+        case 87:
+        case 90:
+        case 91: {
+            cMajiniStateDamageBaseNet param;
+            param.unk04 = DAT_0090dc70.FUN_0066dd6c();
+            param.unk08 = DAT_0090dc70.FUN_0066dd6c() % 3;
+            mStateManager->FUN_00518514(state, arg1, &param);
+            break;
+        }
+        case 73:
+        case 74: {
+            cMajiniStateDamageBaseNet param;
+            param.unk04 = DAT_0090dc70.FUN_0066dd6c();
+            param.unk08 = DAT_0090dc70.FUN_0066dd6c() % 3;
+            bool on = mStateManager->unk3C != 9;
+            if (on) {
+                param.unk0C |= 1;
+            } else {
+                param.unk0C &= ~1;
+            }
+            mStateManager->FUN_00518514(state, arg1, &param);
+            break;
+        }
+        case 56:
+        case 68:
+        case 78:
+        case 79: {
+            cMajiniStateDamageActionNet param;
+            param.unk04 = DAT_0090dc70.FUN_0066dd6c();
+            param.unk08 = DAT_0090dc70.FUN_0066dd6c() % 3;
+            param.FUN_0053eb5c(this);
+            param.unk10 = unk1444;
+            param.unk15 = unk1449;
+            param.unk14 = unk1448;
+            mStateManager->FUN_00518514(state, arg1, &param);
+            break;
+        }
+        case 61:
+        case 62: {
+            cMajiniStateDamageActionNet param;
+            param.unk04 = DAT_0090dc70.FUN_0066dd6c();
+            param.unk08 = DAT_0090dc70.FUN_0066dd6c() % 3;
+            param.unk10 = unk1444;
+            param.unk15 = unk1449;
+            mStateManager->FUN_00518514(state, arg1, &param);
+            break;
+        }
+        default:
+            mStateManager->FUN_00518514(state, arg1, 0);
+            break;
+    }
 }
 
 u32 uMajini::FUN_00578564(u32* kind) {

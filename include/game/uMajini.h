@@ -165,7 +165,7 @@ class uMajini : public uMerceEnemy {
     bool mForcePlaga;
     uCharaBase* mpPlaga; // the parasite that has come out of it
     uModel* unk13EC;
-    u8 unk13F0;
+    bool unk13F0;
     bool unk13F1;
     MtVector3 mAimOffset;
     cCharaEffect::Handle unk1408;

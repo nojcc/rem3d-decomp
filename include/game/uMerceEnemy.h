@@ -210,6 +210,16 @@ class uMerceEnemy : public uEnemyBase {
     void FUN_004fcc18(u32 arg, const MtVector3& pos, f32 value1, f32 value2);
     bool FUN_004fc3f4();
 
+    // Whether any of the four lowest flags of unk1194 is set. The name is ours.
+    bool isLowUnk1194() const {
+        for (u32 i = 0; i < 4; i++) {
+            if (unk1194 & (1 << i)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     // Where the enemy is to be placed in addition, probably. The names are ours.
     struct AddPlacement {
         AddPlacement() : unk10(0) {
