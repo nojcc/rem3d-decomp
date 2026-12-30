@@ -4,6 +4,7 @@
 #include "engine/cSystem.h"
 #include "engine/uSoundSequence.h"
 #include "engine/MtMatrix.h"
+#include "engine/MtVector.h"
 #include "engine/MtAllocator.h"
 #include "engine/MtPropertyList.h"
 #include "engine/MtSingleton.h"
@@ -198,7 +199,9 @@ class sLtSound : public cSystem {
         u32 unk4;
         bool unk8;
         f32 unkC; // probably the time the change takes
-        char unk10[0xb4];
+        char unk10[0x8];
+        u32 unk18;
+        char unk1C[0xa8];
     };
 
     static const u32 REVERB_COUNT = 2;
@@ -213,6 +216,11 @@ class sLtSound : public cSystem {
             if (mpReverb && bus < REVERB_COUNT) {
                 mChange[bus].set(value, time);
             }
+        }
+
+        ReverbControl() : mpReverb(0) {
+            mChange[1].unk18 = 1; // probably the bus each is for
+            mChange[0].unk18 = 0;
         }
 
         cResource* mpReverb;
@@ -253,6 +261,17 @@ class sLtSound : public cSystem {
 
     // One playing sound; the two kinds below derive from it. The types and the names are ours.
     struct Voice {
+        static const s32 PRIORITY = 128; // the names of the two are ours
+        static const s32 SE_PRIORITY = 0x7fff;
+
+        Voice() {
+            unk1F0 = PRIORITY;
+            mpSndVoice[0] = 0;
+            mpSndVoice[1] = 0;
+            mpSource = 0;
+            mSndVoiceNum = 0;
+            unk1FC_2 = 0;
+        }
         virtual ~Voice() {
             releaseResource(mpSource);
         }
@@ -334,7 +353,9 @@ class sLtSound : public cSystem {
         s32 mOwner; // probably
         char unk14[0x20];
         u32 unk34;
-        char unk38[0x38];
+        MtVector3 unk38;
+        MtVector3 unk48;
+        char unk58[0x18];
         f32 unk70; // probably the left volume, and unk84 the right one
         char unk74[0x10];
         f32 unk84;
@@ -342,21 +363,26 @@ class sLtSound : public cSystem {
         u32 unkA4; // probably why it is paused
         char unkA8[0xc];
         f32 unkB4; // probably the pitch
-        char unkB8[0x38];
+        char unkB8[0x2c];
+        u8 unkE4; // probably 1 for a sound effect and 0 for a stream
+        char unkE5[0xb];
         u32 unkF0; // probably the time it started at
         u32 unkF4; // probably the time it was paused at
         u32 unkF8;
         u32 unkFC; // flags
-        char unk100[0x8c];
+        char unk100[0x2c];
+        Unk003a4fec unk12C[2];
         Unk0068a1dc mVoiceFilter[2]; // one for each channel
         rLtSoundSource* mpSource;    // the samples it plays
-        char unk1F0[0x4];
-        SndVoice* mpSndVoice[2]; // the library's voices, one for each channel
+        s32 unk1F0;                  // probably the priority of the library's voices
+        SndVoice* mpSndVoice[2];     // the library's voices, one for each channel
         u32 mSndVoiceNum : 2;
+        u32 unk1FC_2 : 1; // nothing is known of it
     };
 
     // Probably a sound that is streamed from a file.
     struct StrmVoice : public Voice {
+        StrmVoice();
         virtual ~StrmVoice();
         virtual void vf08(); // probably starts it
         virtual void vf0C();
@@ -389,7 +415,10 @@ class sLtSound : public cSystem {
         f32 unk278;
         f32 unk27C;
         cResource* unk280;
-        char unk284[0x7c];
+        Unk003a1b24 unk284[2];
+        char unk2B4[0xc];
+        Unk003a1b24 unk2C0[2];
+        char unk2F0[0x10];
     };
 
     // Probably a sound effect held in memory.
@@ -397,6 +426,7 @@ class sLtSound : public cSystem {
         static const u32 FLAG_UNK1 = 1; // nothing is known of it; the names of the two are ours
         static const u32 FLAG_HAS_ADPCM_STATE = 2;
 
+        SoundEffect();
         virtual ~SoundEffect();
         virtual void vf08(); // probably starts it
         virtual void vf0C();
@@ -466,7 +496,7 @@ class sLtSound : public cSystem {
         u32 unk24C_12 : 4;
         u32 unk24C_16 : 1;
         Unk00267658 unk250;
-        char unk25C[0xc0];
+        Unk003a1b24 unk25C[8];
         u8* unk31C; // from the allocator
         u32 unk320;
         u32 unk324;
@@ -486,17 +516,25 @@ class sLtSound : public cSystem {
     // The two threads, named after their vtables. The first probably runs the sounds' updates.
     class Unk0089c37c : public MtThread {
       public:
+        Unk0089c37c() : MtThread(0x1000, 0, 0) {
+            FUN_00806910(3);
+        }
         virtual void vf18(); // not written; the thread's loop
     };
 
     class Unk0089c334 : public MtThread {
       public:
+        Unk0089c334() : MtThread(0x4000, 0, 0) {
+            FUN_00806910(4);
+        }
         virtual void vf18(); // not written; the thread's loop
     };
 
     static const u32 CATEGORY_FILTER_COUNT = 4;
     // The category filter settings and the changes asked for. The type and its names are ours.
     struct FilterControl {
+        FilterControl() : mpCategoryFilter(0) {
+        }
         ~FilterControl() {
             releaseResource(mpCategoryFilter);
         }
@@ -508,9 +546,9 @@ class sLtSound : public cSystem {
     static const u32 STREAM_VOICE_COUNT = 32;
     static const u32 SE_VOICE_COUNT = 8;
 
-    // The names of the members are ours.
-    struct Listener {
-        char unk00[0x10];
+    // Probably a listener. Named after its constructor; the names of its members are ours.
+    struct Unk006911b4 {
+        MtVector3 unk00;
         MtMatrix mMatrix; // the listening matrix
         char unk50[0x40];
     };
@@ -523,6 +561,7 @@ class sLtSound : public cSystem {
 
     static const u32 TASK_COUNT = 8;
 
+    sLtSound();
     virtual ~sLtSound();
     virtual void vf10(MtPropertyList* list);
     virtual void vf18();
@@ -630,6 +669,7 @@ class sLtSound : public cSystem {
     void FUN_00685a90(const cResource* se, s32 id, s32 owner, bool unk);
     void FUN_00688144(const cResource* se, s32 id, s32 owner, bool unk);
     void FUN_0068d0c0(); // not written
+    void FUN_0069155c(); // not written
 
     void FUN_0068f400(u32 no, bool enable);
     // The listening matrix of a listener, and setting it.
@@ -710,19 +750,24 @@ class sLtSound : public cSystem {
     f32 mSystemMasterVol;
     f32 mEventMasterVol;
     char unk957C[0x4];
-    Listener mListener[4];
+    Unk006911b4 mListener[4];
     u32 mListenerNo;
     s8 mCorrectVolume;
-    char unk97C5[0x7];
+    char unk97C5[0x3];
+    f32 unk97C8;
     u32 unk97CC;
     u32 unk97D0; // probably what unk97CC was after the last update
     u32 unk97D4; // probably the time, as FUN_00271744 gives it
-    char unk97D8[0x4];
+    u32 unk97D8;
     bool unk97DC; // probably, like the next, holds the pause that keeps the requests where they are
     bool unk97DD;
     char unk97DE[0x2];
     u8* unk97E0; // 0xc800 bytes of the sound library's memory
-    char unk97E4[0x14];
+    f32 unk97E4; // probably, like the next, a pitch in cents
+    f32 unk97E8;
+    u32 unk97EC;
+    u32 unk97F0;
+    s32 unk97F4;
     Unk0089c37c mUpdateThread; // the names of the two threads and of mTaskLock are ours
     Unk00267658 unk9870;
     Unk00267658 mTaskLock;

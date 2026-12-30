@@ -1553,6 +1553,8 @@ vaddr,name,mangled
 00329a98,Unk00329b1c::FUN_00329a98,_ZN11Unk00329b1c12FUN_00329a98Ei
 00329b1c,Unk00329b1c::Unk00329b1c,_ZN11Unk00329b1cC1EP11Unk00915148
 0039b810,nn::nex::Unk0039b810::Unk0039b810,_ZN2nn3nex11Unk0039b810C1Eiiiiii
+003a1b24,Unk003a1b24::Unk003a1b24,_ZN11Unk003a1b24C1Ev
+003a4fec,Unk003a4fec::Unk003a4fec,_ZN11Unk003a4fecC1Ev
 003a502c,Unk0091bd2c::FUN_003a502c,_ZN11Unk0091bd2c12FUN_003a502cEP8SndVoice
 003ada8c,Unk003ada8c::FUN_003ada8c,_ZN11Unk003ada8c12FUN_003ada8cEss
 003b6138,cGUIFontFilterGradationOverlay::vf1C,_ZN30cGUIFontFilterGradationOverlay4vf1CER4DrawRK13cGUITextState
@@ -5049,6 +5051,7 @@ vaddr,name,mangled
 00684318,sLtSound::SoundEffect::vf10,_ZN8sLtSound11SoundEffect4vf10Ev
 006845bc,sLtSound::SoundEffect::FUN_006845bc,_ZN8sLtSound11SoundEffect12FUN_006845bcEv
 00684660,sLtSound::SoundEffect::vf14,_ZN8sLtSound11SoundEffect4vf14Ev
+006846e0,sLtSound::SoundEffect::SoundEffect,_ZN8sLtSound11SoundEffectC1Ev
 006847bc,sLtSound::SoundEffect::~SoundEffect,_ZN8sLtSound11SoundEffectD1Ev
 00684818,sLtSound::FUN_00684818,_ZN8sLtSound12FUN_00684818EP9cResourcejP8MtObjectj
 00684884,sLtSound::FUN_00684884,_ZN8sLtSound12FUN_00684884Ejjj
@@ -5062,6 +5065,7 @@ vaddr,name,mangled
 0068651c,sLtSound::FUN_0068651c,_ZN8sLtSound12FUN_0068651cEv
 0068653c,sLtSound::CategoryFilter::vf10,_ZN8sLtSound14CategoryFilter4vf10EP14MtPropertyList
 00686738,sLtSound::CategoryFilter::MyDTI::~MyDTI,_ZN8sLtSound14CategoryFilter5MyDTID1Ev
+0068673c,sLtSound::CategoryFilter::CategoryFilter,_ZN8sLtSound14CategoryFilterC1Ev
 00686778,sLtSound::CategoryFilter::~CategoryFilter,_ZN8sLtSound14CategoryFilterD0Ev
 00686cc0,sLtSound::vf10,_ZN8sLtSound4vf10EP14MtPropertyList
 00687978,sLtSound::FUN_00687978,_ZN8sLtSound12FUN_00687978EP9cResourcejP8MtObjectPKvjjjjj
@@ -5160,6 +5164,7 @@ vaddr,name,mangled
 00690d40,sLtSound::StrmVoice::vf14,_ZN8sLtSound9StrmVoice4vf14Ev
 00690e64,sLtSound::StrmVoice::~StrmVoice,_ZN8sLtSound9StrmVoiceD1Ev
 00690f18,sLtSound::FUN_00690f18,_ZN8sLtSound12FUN_00690f18EiPN14uSoundSequence7ChannelE
+006911b4,sLtSound::Unk006911b4::Unk006911b4,_ZN8sLtSound11Unk006911b4C1Ev
 006911f8,Unk006911c4::FUN_006911f8,_ZN11Unk006911c412FUN_006911f8ERKNS_5ParamE
 00691690,sLtSound::FUN_00691690,_ZN8sLtSound12FUN_00691690EP12rLtSoundBankjjijPN14uSoundSequence7ChannelEjjjff
 006917b8,sLtSound::FUN_006917b8,_ZN8sLtSound12FUN_006917b8EP9cResourcejP8MtObjectjj

@@ -3829,6 +3829,7 @@ address,name,unit
 006842f8,_ZN8sLtSound11SoundEffect4vf18Ev,src/engine/sLtSound
 006845bc,_ZN8sLtSound11SoundEffect12FUN_006845bcEv,src/engine/sLtSound
 00684660,_ZN8sLtSound11SoundEffect4vf14Ev,src/engine/sLtSound
+006846e0,_ZN8sLtSound11SoundEffectC1Ev,src/engine/sLtSound
 006847bc,_ZN8sLtSound11SoundEffectD1Ev,src/engine/sLtSound
 00684818,_ZN8sLtSound12FUN_00684818EP9cResourcejP8MtObjectj,src/engine/sLtSound
 00684884,_ZN8sLtSound12FUN_00684884Ejjj,src/engine/sLtSound

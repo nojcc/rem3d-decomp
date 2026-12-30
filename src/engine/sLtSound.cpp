@@ -6,6 +6,50 @@
 sLtSound::CategoryFilter::~CategoryFilter() {
 }
 
+#ifdef NON_MATCHING
+// A frequency ratio as a pitch. The name is ours.
+static inline f32 ratioToCents(f64 ratio) {
+    return static_cast<f32>(log(ratio)) / logf(2.0f) * 1200.0f;
+}
+
+// 00691ae8. Not matched: the original calls FUN_0068402c in the second loop; with only two calls of it in the file the
+// compiler puts it in place here.
+sLtSound::sLtSound() {
+    for (u32 i = 0; i < STREAM_VOICE_COUNT; ++i) {
+        mStreamVoice[i].FUN_00690634();
+    }
+    for (u32 i = 0; i < SE_VOICE_COUNT; ++i) {
+        mSeVoice[i].FUN_0068402c();
+    }
+    unk990C = static_cast<u8*>(DTI.FUN_008048e0()->memAlloc(0x4000, 16));
+    unk97E0 = static_cast<u8*>(DAT_008ee120[21]->memAlloc(0xc800, 16));
+    unk97E4 = ratioToCents(0.8604253238816916);
+    unk97E8 = ratioToCents(0.0033610364214128577);
+    mpInstance = this;
+    unk97C8 = 1.0f;
+    unk97D0 = -1;
+    unk97CC = 0;
+    unk97D4 = FUN_00271744();
+    unk97D8 = 0;
+    unk97DC = false;
+    unk97DD = false;
+    mStreamVoiceNum = STREAM_VOICE_COUNT;
+    mSeVoiceNum = SE_VOICE_COUNT;
+    mCorrectVolume = 0;
+    unk97EC = 0;
+    unk97F4 = -1;
+    unk97F0 = 0;
+    mpRequestRead = mpRequestWrite = unk9330 = mRequest;
+    mpStreamRequestRead = mpStreamRequestWrite = unk933C = mStreamRequest;
+    mPauseRequest = false;
+    mPaused = false;
+    FUN_0068d0c0();
+    FUN_0069155c();
+    mUpdateThread.FUN_00806958();
+    mThread.FUN_00806958();
+}
+#endif
+
 // 00691ec0. Not matched: the original releases mpCurveSet and mpDirectionalSet through offsets from the register that
 // still holds the address of this part of the object, where each one's address is computed first here. It also has
 // the sleep's constant, the second loop's counter and the zero it stores in other registers.
@@ -172,6 +216,29 @@ void sLtSound::StrmVoice::FUN_00690634() {
     unk278 = 0.0f;
     unk27C = 1.0f;
 }
+
+sLtSound::SoundEffect::SoundEffect() {
+    unk31C = 0;
+    unk320 = 0;
+    unk324 = 0;
+    unk328 = 0;
+    unk1F0 = SE_PRIORITY;
+    unk23C = 0;
+    unkE4 = 1;
+    FUN_0068402c();
+}
+
+// 00690d94. Not matched: the original calls FUN_00690634 here; with only this call and the one in the system's
+// constructor the compiler puts it in place.
+#ifdef NON_MATCHING
+sLtSound::StrmVoice::StrmVoice() {
+    unk200 = 0;
+    unk1F0 = PRIORITY;
+    unk280 = 0;
+    unkE4 = 0;
+    FUN_00690634();
+}
+#endif
 
 sLtSound::SoundEffect::~SoundEffect() {
     releaseResource(unk23C);
