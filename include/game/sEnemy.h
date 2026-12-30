@@ -64,9 +64,14 @@ class sEnemy : public cSystem, public Unk00899720<sEnemy> {
     void FUN_0057086c(Unk00899590<uEnemyBase>* link); // probably adds the link to a list
     void FUN_005709c8(Unk00899590<uEnemyBase>* link); // probably takes it out
     bool FUN_00570f5c(uCharaBase* target, uEnemyBase* enemy, f32 time, f32 time2);
-    bool FUN_005712bc(); // whether unk74 has no free place
-    bool FUN_005712f8(); // whether unk70 has no free place
-    bool FUN_00571334(); // whether mThinkCharaMax enemies are in the list unk5C
+    // Probably these make room for one more enemy to notice the target: when there is none, the farthest of those
+    // that may stops noticing. The second takes no account of their times.
+    bool FUN_0057154c(uCharaBase* target);
+    bool FUN_00571794(uCharaBase* target);
+    void FUN_00571370(uEnemyBase* enemy); // probably passes the enemy's turn to another of its kind that is nearer
+    bool FUN_005712bc();                  // whether unk74 has no free place
+    bool FUN_005712f8();                  // whether unk70 has no free place
+    bool FUN_00571334();                  // whether mThinkCharaMax enemies are in the list unk5C
     bool FUN_0057149c();
     void FUN_005714f0();
     void FUN_0057153c();

@@ -2823,6 +2823,8 @@ address,name,unit
 00570b50,_ZN5mercs6sEnemy12FUN_00570b50Ev,src/game/sEnemy
 00570b90,_ZN5mercs6sEnemy12FUN_00570b90Ejjb,src/game/sEnemy
 00570ed8,_ZN5mercs6sEnemy12FUN_00570ed8Ejj,src/game/sEnemy
+00570f5c,_ZN5mercs6sEnemy12FUN_00570f5cEPNS_10uCharaBaseEPNS_10uEnemyBaseEff,src/game/sEnemy
+00571224,_ZN5mercs6sEnemy12FUN_00571224EPNS_11Unk00899590INS0_11Unk008919e0EEE,src/game/sEnemy
 005712bc,_ZN5mercs6sEnemy12FUN_005712bcEv,src/game/sEnemy
 005712f8,_ZN5mercs6sEnemy12FUN_005712f8Ev,src/game/sEnemy
 00571334,_ZN5mercs6sEnemy12FUN_00571334Ev,src/game/sEnemy

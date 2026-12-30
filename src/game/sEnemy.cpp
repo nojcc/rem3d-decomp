@@ -14,6 +14,7 @@ namespace mercs {
 // Declared only: the file's static initialiser, which sets them, is not written.
 extern template class Unk00899720<sEnemy>;
 extern template Unk00899464<uEnemyBase>::Iterator Unk00899464<uEnemyBase>::sNone;
+extern template Unk00899464<sEnemy::Unk008919e0>::Iterator Unk00899464<sEnemy::Unk008919e0>::sNone;
 
 // NON_MATCHING: the original also stores Unk00899554's vtable into the link. It would with a body in that class's
 // destructor that does nothing, but an empty one leaves the store out. 19 words against 23.
@@ -26,6 +27,11 @@ sEnemy::Unk008919e0::~Unk008919e0() {
 static inline bool isNoticeable(const uCharaBase* chara) {
     return !chara->unkCB0.test(1) && !chara->unkCB0.test(0) && !chara->unkCB0.test(5) && !chara->unkCB0.test(6) &&
            !chara->unkCB0.test(8) && !chara->unkCB0.test(9);
+}
+
+// Whether a time that is counted down has yet to run out. The name is ours.
+static inline bool isRunning(f32 time) {
+    return time > 0.0f;
 }
 
 sEnemy::sEnemy() : unk70(0), unk74(0) {
@@ -216,6 +222,38 @@ bool sEnemy::FUN_00570ed8(u32 player, u32 enemy) {
     return result;
 }
 
+bool sEnemy::FUN_00570f5c(uCharaBase* target, uEnemyBase* enemy, f32 time, f32 time2) {
+    bool result = true;
+    if (sNetworkManage::getInstance()->FUN_005e37fc() && (!FUN_005712f8() || !FUN_005712bc())) {
+        return false;
+    }
+    for (Unk00899464<uEnemyBase>::Iterator it = unk5C.begin(); it != unk5C.end(); ++it) {
+        if (it.getLink() == Unk00899464<uEnemyBase>::sNone.getLink()) {
+            break;
+        }
+        if (*it != enemy && isRunning((*it)->unk1100)) {
+            result = false;
+            break;
+        }
+    }
+    if (result) {
+        if (!FUN_0057154c(target)) {
+            result = false;
+        } else {
+            enemy->FUN_004f2e04(target, time);
+            enemy->unk1100 = time2;
+        }
+    }
+    return result;
+}
+
+void sEnemy::FUN_00571224(Unk00899590<Unk008919e0>* link) {
+    Unk00899464<Unk008919e0>::Iterator it = unkB0.find(link);
+    if (it != Unk00899464<Unk008919e0>::sNone) {
+        unkB0.erase(it);
+    }
+}
+
 bool sEnemy::FUN_005712bc() {
     s32 i = 0;
     while (i < mThinkNetGestMax) {
@@ -249,6 +287,32 @@ bool sEnemy::FUN_00571334() {
     return false;
 }
 
+#ifdef NON_MATCHING
+// NON_MATCHING: the original keeps the place of the target in r2 where this has it in r1, and the enemy's kind and the
+// other's trade registers. 14 words of 75 differ.
+void sEnemy::FUN_00571370(uEnemyBase* enemy) {
+    bool found = false;
+    if ((enemy->unk10FC & 0xff00) && enemy->mpTarget) {
+        Unk00899464<uEnemyBase>::Iterator best = Unk00899464<uEnemyBase>::sNone;
+        f32 nearest = (static_cast<uCoord*>(enemy->mpTarget)->mPos - enemy->mPos).lengthSq();
+        for (Unk00899464<uEnemyBase>::Iterator it = unk5C.begin(); it != unk5C.end(); ++it) {
+            if (it.getLink() == Unk00899464<uEnemyBase>::sNone.getLink()) {
+                break;
+            }
+            if (*it != enemy && (*it)->mpTarget && enemy->unk10FC == (*it)->unk10FC &&
+                (static_cast<uCoord*>((*it)->mpTarget)->mPos - (*it)->mPos).lengthSq() < nearest) {
+                best = it;
+                found = true;
+            }
+        }
+        if (found) {
+            enemy->FUN_004f20c8(0x100);
+            static_cast<uMerceEnemy*>(*best)->FUN_004f1e90(0x100);
+        }
+    }
+}
+#endif
+
 bool sEnemy::FUN_0057149c() {
     bool found = false;
     for (Unk00899464<uEnemyBase>::Iterator it = unk5C.begin(); it != unk5C.end(); ++it) {
@@ -274,6 +338,100 @@ void sEnemy::FUN_005714f0() {
 void sEnemy::FUN_0057153c() {
     unk88 = 30.0f;
 }
+
+#ifdef NON_MATCHING
+// Whether one of the places holds the enemy, or one with its serial ID. The name is ours.
+static inline bool isAmong(uEnemyBase** places, s32 num, const uEnemyBase* enemy) {
+    for (s32 i = 0; i < num; i++) {
+        if (places[i] && places[i]->getSerialID() == enemy->getSerialID()) {
+            return true;
+        }
+    }
+    return false;
+}
+
+// NON_MATCHING: the original puts the 0 that each search starts from in r0 before the branch between them, reads each
+// array only once it knows there is a place, and adds the position's offset to the other enemy's pointer.
+// 29 words of 146 differ.
+bool sEnemy::FUN_0057154c(uCharaBase* target) {
+    bool found = false;
+    if (!sNetworkManage::getInstance()->FUN_005e37fc()) {
+        if (!FUN_00571334()) {
+            return true;
+        }
+    } else if (!FUN_00571334() && FUN_005712f8() && FUN_005712bc()) {
+        return true;
+    }
+    f32 farthest = -1.0f;
+    Unk00899464<uEnemyBase>::Iterator best = Unk00899464<uEnemyBase>::sNone;
+    for (Unk00899464<uEnemyBase>::Iterator it = unk5C.begin(); it != unk5C.end(); ++it) {
+        if (it.getLink() == Unk00899464<uEnemyBase>::sNone.getLink()) {
+            break;
+        }
+        if (sNetworkManage::getInstance()->FUN_005e37fc()) {
+            if (target == sNetworkManage::getInstance()->FUN_005e3894(0)) {
+                if (isAmong(unk74, mThinkNetGestMax, *it)) {
+                    continue;
+                }
+            } else if (isAmong(unk70, mThinkNetHostMax, *it)) {
+                continue;
+            }
+        }
+        if ((*it)->unk10F8 <= 0.0f && (*it)->unk1100 <= 0.0f) {
+            const uCoord* other = *it;
+            f32 distance = (target->getPos() - other->mPos).lengthSq();
+            if (farthest < distance || farthest == -1.0f) {
+                farthest = distance;
+                best = it;
+                found = true;
+            }
+        }
+    }
+    if (found) {
+        (*best)->FUN_004f2f14();
+    }
+    return found;
+}
+
+// NON_MATCHING: differs as FUN_0057154c does. 53 words of 136 differ.
+bool sEnemy::FUN_00571794(uCharaBase* target) {
+    bool found = false;
+    if (!sNetworkManage::getInstance()->FUN_005e37fc()) {
+        if (!FUN_00571334()) {
+            return true;
+        }
+    } else if (!FUN_00571334() && FUN_005712f8() && FUN_005712bc()) {
+        return true;
+    }
+    f32 farthest = -1.0f;
+    Unk00899464<uEnemyBase>::Iterator best = Unk00899464<uEnemyBase>::sNone;
+    for (Unk00899464<uEnemyBase>::Iterator it = unk5C.begin(); it != unk5C.end(); ++it) {
+        if (it.getLink() == Unk00899464<uEnemyBase>::sNone.getLink()) {
+            break;
+        }
+        if (sNetworkManage::getInstance()->FUN_005e37fc()) {
+            if (target == sNetworkManage::getInstance()->FUN_005e3894(0)) {
+                if (isAmong(unk74, mThinkNetGestMax, *it)) {
+                    continue;
+                }
+            } else if (isAmong(unk70, mThinkNetHostMax, *it)) {
+                continue;
+            }
+        }
+        const uCoord* other = *it;
+        f32 distance = (target->getPos() - other->mPos).lengthSq();
+        if (farthest < distance || farthest == -1.0f) {
+            farthest = distance;
+            best = it;
+            found = true;
+        }
+    }
+    if (found) {
+        (*best)->FUN_004f2f14();
+    }
+    return found;
+}
+#endif
 
 #ifdef NON_MATCHING
 // Counts a time in frames down, and returns whether it had run out before. The name is ours.
