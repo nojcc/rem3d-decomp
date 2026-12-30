@@ -47,7 +47,9 @@ class cParticleManager : public MtObject {
 
     // The record at unk2C as the particles have it. The name is ours.
     struct Unk0025d194 : public rEffectList::Unk00 {
-        char unk14[0x98];
+        char unk14[0x2c];
+        MtRange unk40;
+        char unk48[0x64];
         u32 unkAC; // the frames a trail waits before it starts again, and the range above them
     };
 
@@ -89,6 +91,11 @@ class cParticleManager : public MtObject {
     bool FUN_0025d53c(Unk0029262c* particle, Unk0025d224* state);
     bool FUN_0025d964(Unk0029262c* particle, Unk0025d224* state);
     bool FUN_0025dd84(Unk0029262c* particle, Unk0025d224* state);
+
+    // The next of the numbers from 0 to 1. The name is ours.
+    f32 randomRate() {
+        return DAT_008ba588[++unk44 & 0xfff];
+    }
 
     // A number out of the range in two halves: the low one, and up to the high one above it. The name is ours.
     u32 randomIn(const u32& range) {

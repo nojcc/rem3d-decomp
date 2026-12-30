@@ -2,10 +2,12 @@
 #define ENGINE_R_EFFECT_LIST_H
 
 #include "engine/MtColor.h"
+#include "engine/MtMatrix.h"
 #include "engine/MtVector.h"
 #include "engine/cResource.h"
 
 class rEffectAnim;
+class rTexture;
 
 // A list of effects, declared as far as its users need. The names of the members and of the structures are ours.
 class rEffectList : public cResource {
@@ -15,7 +17,7 @@ class rEffectList : public cResource {
     struct Unk6C {
         u32 unk00;
         u32 unk04;
-        u32 unk08;
+        rTexture* unk08;
         u32 unk0C;
         u32 unk10;
         rEffectAnim* unk14;
@@ -78,7 +80,8 @@ class rEffectList : public cResource {
         u32 unk18_0 : 12;
         u32 unk18_12 : 4;
         u32 unk18_16 : 16;
-        char unk1C[0xc];
+        char unk1C[4];
+        MtRange unk20;
         MtRange unk28; // probably the size
         char unk30[0xc];
         u32 unk3C_0 : 16;
@@ -93,7 +96,7 @@ class rEffectList : public cResource {
         u32 unk54_0 : 16; // a number and the range above it
         u32 unk54_16 : 16;
         f32 unk58; // probably the animation's speed
-        char unk5C[0x114];
+        f32 unk5C;
 
         // The most that the number at unk14_16 can come to is above nothing.
         bool hasUnk14() const {
@@ -105,12 +108,14 @@ class rEffectList : public cResource {
     };
 
     struct ParticleParam0 : public ParticleParam {
+        char unk60[0x110];
         MtRange unk170;
         char unk178[8];
         MtRange unk180;
     };
 
     struct ParticleParam2 : public ParticleParam {
+        char unk60[0x110];
         MtRange unk170[3];
         char unk188[0x18];
         u32 unk1A0; // flags
@@ -120,6 +125,7 @@ class rEffectList : public cResource {
     };
 
     struct ParticleParam20 : public ParticleParam {
+        char unk60[0x110];
         MtRange unk170;
         char unk178[8];
         MtRange unk180;
@@ -127,6 +133,18 @@ class rEffectList : public cResource {
         MtRange unk190;
         char unk198[8];
         MtVector2 unk1A0; // what the two sizes are multiplied by
+    };
+
+    // What a trail is made from.
+    struct TrailParam : public ParticleParam {
+        char unk60[0x80];
+        MtMatrix unkE0[4];
+        u32 unk1E0[4];
+        u32 unk1F0; // flags
+        u32 unk1F4_0 : 16;
+        u32 unk1F4_16 : 16; // probably the frames its alpha takes to reach the whole
+        u32 unk1F8_0 : 8;
+        u32 unk1F8_8 : 24;
     };
 
     // What the table of offsets at unk74_16 points at.

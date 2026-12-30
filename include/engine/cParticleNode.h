@@ -52,10 +52,9 @@ class cParticleNode : public cParticleManager {
     }
 
     MtMatrix unkA8[4];
-    MtMatrix unk1A8; // probably its joint's matrix, scaled
-    u32 unk1E8;
-    u32 unk1EC;
-    u32 unk1F0_0 : 16; // probably how many points the trail has
+    MtMatrix unk1A8;                // probably its joint's matrix, scaled
+    cPrimTagList::Tag::Head unk1E8; // the first words of its primitive
+    u32 unk1F0_0 : 16;              // probably how many points the trail has
     u32 unk1F0_16 : 16;
     f32 unk1F4;
     f32 unk1F8;
@@ -63,7 +62,7 @@ class cParticleNode : public cParticleManager {
     f32 unk200;
     u32 unk204_0 : 16; // the frames it still waits
     u32 unk204_16 : 16;
-    char unk208[0x10];
+    u32 unk208[4];
     f32 unk218; // where along a step the trail is
     u32 unk21C_0 : 16;
     u32 unk21C_16 : 16; // the steps that are left

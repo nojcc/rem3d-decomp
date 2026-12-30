@@ -1,11 +1,13 @@
 #include "engine/cParticleNode.h"
+#include "engine/rEffectAnim.h"
+#include "engine/rTexture.h"
 #include "engine/uEffect.h"
 
 cParticleNode::MyDTI cParticleNode::DTI("cParticleNode", dtiOf<cParticleManager>(), sizeof(cParticleNode));
 
 cParticleNode::cParticleNode(u32 type) {
-    unk1E8 = 0;
-    unk1EC = 0;
+    unk1E8.unk0 = 0;
+    unk1E8.unk4 = 0;
     unk3C_29 = 1;
     for (u32 i = 0; i < 4; ++i) {
         unkA8[i] = DAT_008edb40;
@@ -58,6 +60,56 @@ bool cParticleNode::vf18(uEffect* effect, u32 no, u32 joint) {
     unk1C = ((FUN_006c9750() + 15) & ~15) + 0x60;
     return true;
 }
+
+#ifdef NON_MATCHING
+// Not matching: the original does not call FUN_001d1788 here but has its body in place. With it in place, the
+// original still holds a zero in a register from before the animation is looked at, so the arm of countDown that
+// stores it is made of conditional instructions, and some other registers differ.
+void cParticleNode::vf20() {
+    cParticleManager::vf20();
+    unk1F8 = static_cast<const Unk0025d194*>(unk2C)->unk40.at(randomRate());
+    const rEffectList::TrailParam* param = static_cast<const rEffectList::TrailParam*>(unk30);
+    unk22C_16 = static_cast<u32>(param->unk20.at(randomRate()) * 256.0f);
+    unk1FC = 1.0f;
+    for (u32 i = 0; i < 4; ++i) {
+        unkA8[i] = param->unkE0[i];
+    }
+    for (u32 i = 0; i < 4; ++i) {
+        unk208[i] = param->unk1E0[i];
+    }
+    unk1E8.set(uBaseEffect::FUN_001d1788(param->unk00_24, param->unk50_0, 0));
+    unk1E8.bits.unk0_26 = param->unk18_12;
+    unk200 = param->unk1F4_16 ? 2.0f / param->unk1F4_16 : 1.0f;
+    if (unk24->unk14) {
+        unk230_22 = (param->unk1F0 & 2) != 0;
+        if (unk230_22) {
+            const rEffectAnim::Sequence* sequence = unk24->unk14->getSequence(param->unk50_16);
+            unk220 = sequence->unk10;
+            unk228_0 = sequence->unk1C_0;
+            unk228_16 = sequence->unk18_0;
+            unk22C_0 = sequence->unk18_16;
+        } else {
+            const rEffectAnim::Frame* frame = unk24->unk14->getFrame(param->unk50_16, param->unk54_0);
+            unk220.x = frame->unk00;
+            unk220.y = frame->unk02;
+            unk228_0 = frame->unk04;
+            unk228_16 = 1;
+            unk22C_0 = 1;
+        }
+    } else {
+        unk220 = DAT_008bfd00;
+        unk228_0 = unk24->unk08->unkD8;
+        unk228_16 = 1;
+        unk22C_0 = 1;
+        unk230_22 = 0;
+    }
+    unk21C_0 = param->unk1F4_0;
+    unk230_0 = !param->unk1F8_0 ? (unk230_22 ? 2 : 0) : (unk230_22 ? 3 : 1);
+    unk230_21 = param->unk1F0 & 1;
+    unk230_8 = static_cast<u32>(param->unk5C);
+    countDown();
+}
+#endif
 
 void cParticleNode::vf24() {
     cParticleManager::vf24();
