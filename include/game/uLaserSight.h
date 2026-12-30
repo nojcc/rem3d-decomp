@@ -17,8 +17,8 @@ class uLaserSight : public uWeapon {
     virtual void vf2C(cDraw* context);
     virtual void vf8C();
 
-    // Probably a way out of the sight that is radius off its line, angle round it.
-    MtVector3 FUN_004f5f3c(f32 radius, f32 angle);
+    // Probably a way out of the sight that is turned from its line by spread, angle round it.
+    MtVector3 FUN_004f5f3c(f32 spread, f32 angle);
     void FUN_004f5198();                                    // probably moves the sight to its weapon
     MtVector3 FUN_004f5e70();                               // probably which way its ray goes
     MtVector3 FUN_004f5ea0();                               // probably where the ray starts

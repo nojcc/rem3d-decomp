@@ -5,6 +5,7 @@
 #include "engine/MtGeomCapsule.h"
 #include "engine/MtIntersect.h"
 #include "engine/MtLine.h"
+#include "engine/MtMatrix.h"
 #include "engine/MtNullptr.h"
 #include "engine/MtPropertyList.h"
 #include "engine/MtSphere.h"
@@ -103,6 +104,26 @@ void uLaserSight::FUN_004f5ee8(bool on) {
     }
     putMove(on);
 }
+
+// NON_MATCHING: the original builds the two matrices and adds up the rows with other registers, and copies the
+// vector fewer times. 239 words against 220, 114 off.
+#ifdef NON_MATCHING
+MtVector3 uLaserSight::FUN_004f5f3c(f32 spread, f32 angle) {
+    MtVector3 dir(0.0f, 0.0f, 0.0f);
+    if (unk1008) {
+        MtMatrix joint = unk1008->getJoint(0)->unk08;
+        dir = unk1008->vfF0() - unk1008->vfF4();
+        MtMatrix turn;
+        rotationY(spread, turn);
+        MtMatrix roll;
+        rotationX(angle, roll);
+        dir = transform(turn, dir);
+        dir = transform(roll, dir);
+        dir = rotate(dir, joint);
+    }
+    return dir;
+}
+#endif
 
 void uLaserSight::FUN_004f78d4(uCharaBase* owner) {
     unk100C = owner;
