@@ -3,16 +3,20 @@
 #include "engine/MtNullptr.h"
 #include "engine/Unk0066de50.h"
 #include "engine/sUnit.h"
+#include "game/FrameTime.h"
 #include "game/Unk004e6120.h"
 #include "game/cAttackParam.h"
 #include "game/cCharaStateManager.h"
-#include "game/classId.h"
+#include "game/cFightCollision.h"
+#include "game/cHitInfoPool.h"
 #include "game/cSwitchParts.h"
+#include "game/classId.h"
 #include "game/getDistance.h"
 #include "game/getDistanceSq.h"
 #include "game/rCnsWaistControl.h"
 #include "game/sAchievement.h"
 #include "game/sItem.h"
+#include "game/sNetworkManage.h"
 #include "game/uBioSoundMotionSe.h"
 #include "game/uLaserSight.h"
 #include "game/uCameraManage.h"
@@ -286,6 +290,78 @@ void uMajini::vf88() {
     if (unk138C) {
         if (!unk138C->cUnit::vf0C() || unk138C->getMoveLine() == 127) {
             unk138C = nullptr;
+        }
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+// The original reads the number of hits into r0 and reloads the pool after it, swaps two registers in the second
+// timer, loads the wait before the division and puts the message's base table back after it is sent.
+void uMajini::vf8C() {
+    if (unk1414) {
+        startNextState();
+        if (FUN_004f90c4()) {
+            FUN_004fad00();
+        }
+    }
+    if (vfE0(121)) {
+        mDamageCollision->FUN_005ed648();
+        Unk00498bf0* last = nullptr;
+        if (FUN_006fcb10()) {
+            if (mHitInfoPool->unk14 > 0) {
+                for (Unk00498bf0* hit = mHitInfoPool->FUN_006f20c4(); hit != mHitInfoPool->FUN_006f203c(); hit++) {
+                    FUN_0057b900(hit);
+                    last = hit;
+                }
+            }
+            if (mVitality <= 0.0f && FUN_0057607c()) {
+                if (last && last->unk3C && isPlayerId(last->unk3C->FUN_006fc83c())) {
+                    unk1424 = last->unk3C;
+                }
+                if (unk1414 && !(unk1410 & 0x40000)) {
+                    unk1410 |= 0x40000;
+                    FUN_004f1da8(last, mpPlaga);
+                }
+            }
+            if (unk1414) {
+                FUN_00578718(unk1414);
+                startNextState();
+                unk1420 = 0;
+                if (FUN_004f90c4()) {
+                    FUN_004fad00();
+                }
+            }
+        }
+    }
+    uMerceEnemy::vf8C();
+    unk1410 &= ~0x200000;
+    if (mNotAttackTimer > 0.0f) {
+        mNotAttackTimer -= toSeconds(mDeltaTime);
+    }
+    if (mNotFarAttackTimer > 0.0f) {
+        mNotFarAttackTimer -= toSeconds(mDeltaTime);
+    }
+    if (unk1430 > 0.0f) {
+        unk1430 -= mDeltaTime;
+    }
+    if (unk1434 > 0.0f) {
+        unk1434 -= mDeltaTime;
+    }
+    if (sNetworkManage::getInstance()->FUN_005e37fc() && sNetworkManage::getInstance()->FUN_005e35cc()) {
+        if (!FUN_006fcb10()) {
+            sMain* main = sMain::getInstance();
+            unk1734 += 1.0f / (main->mFps * main->mDeltaTime);
+            if (unk1734 >= 10.0f) {
+                unk1734 = 0.0f;
+                cRemoteProcedure* sender = unk1574.get();
+                if (sender) {
+                    cNetSyncData::cCheckOriginalData data;
+                    sender->FUN_0025e3c0(sender->unk2C, data, 16);
+                }
+            }
+        } else {
+            unk1734 = 0.0f;
         }
     }
 }

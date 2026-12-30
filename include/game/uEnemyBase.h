@@ -38,7 +38,8 @@ class uEnemyBase : public uCharaBase {
     bool FUN_004f3654(uCharaBase* target, f32 time, f32 time2);
     void FUN_004f380c();                 // probably chooses the level of detail
     bool FUN_004f39f0(const char* path); // reads the values of its kind from an rEnemyParam
-    void FUN_004f1da8(uCharaBase* arg1, uCharaBase* arg2);
+    // Probably what follows from being struck: tells what struck and counts it for the mission, once.
+    void FUN_004f1da8(const Unk00498bf0* hit, uCharaBase* other);
     void FUN_004f1e90(u32 flags); // sets bits of unkD34
     // Probably whether something stands between two points; far apart ones count as blocked.
     bool FUN_004f1ea0(const MtVector3& from, const MtVector3& to);

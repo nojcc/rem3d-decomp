@@ -5,14 +5,21 @@
 
 namespace mercs {
 
-// Nothing of it is declared yet but its registered size, 0x1c.
+struct Unk00498bf0;
+
+// The hits a character has taken. Only what is used is declared; the registered size is 0x1c.
 class cHitInfoPool : public MtObject {
     MT_CLASS(cHitInfoPool)
 
     virtual ~cHitInfoPool();
     void FUN_00498db0();
+    Unk00498bf0* FUN_006f20c4(); // the first hit
+    Unk00498bf0* FUN_006f203c(); // past the last one
 
-    u8 unk04[0x18];
+    Unk00498bf0* unk04;
+    u8 unk08[0xc];
+    s32 unk14; // probably the number of hits
+    u8 unk18[4];
 };
 
 } // namespace mercs

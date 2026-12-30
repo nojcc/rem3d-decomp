@@ -3433,7 +3433,7 @@ vaddr,name,mangled
 004f1670,mercs::uCharaBase::uCharaBase,_ZN5mercs10uCharaBaseC1Ev
 004f1b70,mercs::uCharaBase::~uCharaBase,_ZN5mercs10uCharaBaseD1Ev
 004f1d80,mercs::uCharaBase::operator delete,_ZN5mercs10uCharaBasedlEPv
-004f1da8,mercs::uEnemyBase::FUN_004f1da8,_ZN5mercs10uEnemyBase12FUN_004f1da8EPNS_10uCharaBaseES2_
+004f1da8,mercs::uEnemyBase::FUN_004f1da8,_ZN5mercs10uEnemyBase12FUN_004f1da8EPKNS_11Unk00498bf0EPNS_10uCharaBaseE
 004f1e90,mercs::uEnemyBase::FUN_004f1e90,_ZN5mercs10uEnemyBase12FUN_004f1e90Ej
 004f1ea0,mercs::uEnemyBase::FUN_004f1ea0,_ZN5mercs10uEnemyBase12FUN_004f1ea0ERK9MtVector3S3_
 004f1fb8,mercs::uEnemyBase::FUN_004f1fb8,_ZN5mercs10uEnemyBase12FUN_004f1fb8Ev
@@ -4572,6 +4572,7 @@ vaddr,name,mangled
 005763b4,mercs::uMajini::FUN_005763b4,_ZN5mercs7uMajini12FUN_005763b4Ev
 005763f0,mercs::uMajini::vfF4,_ZN5mercs7uMajini4vfF4Ev
 00576408,mercs::uMajini::FUN_00576408,_ZN5mercs7uMajini12FUN_00576408Ejjfff
+00576a28,mercs::uMajini::cNetSyncData::cCheckOriginalData::~cCheckOriginalData,_ZN5mercs7uMajini12cNetSyncData18cCheckOriginalDataD0Ev
 005779dc,mercs::uMajini::FUN_005779dc,_ZN5mercs7uMajini12FUN_005779dcEv
 00577af4,mercs::uMajini::vf128,_ZN5mercs7uMajini5vf128Ev
 00577b84,mercs::uMajini::vf94,_ZN5mercs7uMajini4vf94ERKNS_11Unk00498bf0E
@@ -4611,6 +4612,7 @@ vaddr,name,mangled
 0057f7b8,mercs::uMajini::FUN_0057f7b8,_ZN5mercs7uMajini12FUN_0057f7b8Ev
 005803dc,mercs::uMajini::vf88,_ZN5mercs7uMajini4vf88Ev
 005804b0,mercs::uMajini::vf12C,_ZN5mercs7uMajini5vf12CEv
+00580724,mercs::uMajini::vf8C,_ZN5mercs7uMajini4vf8CEv
 00580b4c,mercs::uMajini::vfDC,_ZN5mercs7uMajini4vfDCEjj
 00580ca0,mercs::uMajini::FUN_00580ca0,_ZN5mercs7uMajini12FUN_00580ca0Ev
 00580d68,mercs::uMajini::vfB4,_ZN5mercs7uMajini4vfB4ERKNS_11Unk00498bf0ERNS_12cCharaEffect6HandleE
@@ -7995,6 +7997,7 @@ vaddr,name,mangled
 0070c1bc,mercs::ClimbOver::MyDTI::newInstance,_ZNK5mercs9ClimbOver5MyDTI11newInstanceEv
 0070c33c,mercs::sEnemy::MyDTI::newInstance,_ZNK5mercs6sEnemy5MyDTI11newInstanceEv
 0070c37c,mercs::sEnemy::getDTI,_ZNK5mercs6sEnemy6getDTIEv
+0070c6b8,mercs::uMajini::cNetSyncData::cCheckOriginalData::getDTI,_ZNK5mercs7uMajini12cNetSyncData18cCheckOriginalData6getDTIEv
 0070d3cc,mercs::uMajini::MyDTI::newInstance,_ZNK5mercs7uMajini5MyDTI11newInstanceEv
 0070d464,mercs::uPlayer::vfA4,_ZNK5mercs7uPlayer4vfA4Ev
 0070d710,mercs::uPlayer::FUN_0070d710,_ZNK5mercs7uPlayer12FUN_0070d710Ev

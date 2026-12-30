@@ -1,6 +1,7 @@
 #ifndef GAME_U_MAJINI_H
 #define GAME_U_MAJINI_H
 
+#include "engine/MtNullptr.h"
 #include "engine/cRemoteProcedure.h"
 #include "game/Owned.h"
 #include "game/cCharaEffect.h"
@@ -21,6 +22,15 @@ class uLaserSight;
 // Japanese.
 class uMajini : public uMerceEnemy {
     MT_CLASS(uMajini)
+
+    // What the players of a session tell each other about one; only what is used is declared.
+    class cNetSyncData {
+      public:
+        // Probably sent every ten seconds by a console that does not run the character.
+        class cCheckOriginalData : public cRemoteCallWithAttribute<2> {
+            MT_CLASS(cCheckOriginalData)
+        };
+    };
 
     uMajini();
     virtual ~uMajini();
@@ -68,8 +78,21 @@ class uMajini : public uMerceEnemy {
     bool FUN_00578f30(); // probably whether the target is within walking range of a parasite
     void FUN_00577dbc(u32 state, u32 arg1);
     void FUN_00578718(u32 state); // probably turns it to where a state starts
-    bool FUN_0057336c();          // probably whether it is to dodge the sight of its target
-    void FUN_005734e4();          // probably hides its parasite
+    // Goes to the state that waits in unk1414 and clears it. The name is ours.
+    void startNextState() {
+        if (unk1424) {
+            FUN_004f3bbc(unk1424);
+            unk1424 = nullptr;
+        }
+        vfDC(unk1414, unk141C);
+        unk1414 = 0;
+        unk1418 = 0;
+        unk141C = 0;
+    }
+    bool FUN_0057607c();
+    void FUN_0057b900(const Unk00498bf0* hit); // probably what it does about a hit
+    bool FUN_0057336c();                       // probably whether it is to dodge the sight of its target
+    void FUN_005734e4();                       // probably hides its parasite
     // Probably picks whether it is to step to a side of its target, and which way.
     u32 FUN_00578564(u32* kind);
     bool FUN_005779dc();          // probably whether it is to draw back from its target
@@ -134,7 +157,7 @@ class uMajini : public uMerceEnemy {
     u32 unk1418;
     u32 unk141C;
     u8 unk1420;
-    u32 unk1424;
+    uCharaBase* unk1424; // probably the player whose hit brought it down
     f32 mNotAttackTimer;
     f32 mNotFarAttackTimer;
     f32 unk1430;
