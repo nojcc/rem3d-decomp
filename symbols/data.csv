@@ -503,6 +503,7 @@ vaddr,name,unit
 0085f354,_ZTV9cAIPacket,
 0085f374,_ZTV9cGUIObj2D,
 0085f564,_ZTV9sLtRender,
+0085f618,_ZTV9sSaveData,
 0085f680,_ZTV9uCnsGroup,
 0085f718,_ZTV9uColorFog,
 0085f764,_ZTV9uEffect2D,
@@ -1298,6 +1299,7 @@ vaddr,name,unit
 0089c664,_ZTVN9sResource5MyDTIE,
 0089c694,_ZTVN9sResource8TypeInfo5MyDTIE,
 0089c6a8,_ZTVN9sResource8TypeInfoE,
+0089c6c8,_ZTVN9sSaveData12WorkerThreadE,
 0089c748,_ZTVN9uCnsGroup5MyDTIE,
 0089c75c,_ZTVN9uCnsGroup5cNode5MyDTIE,
 0089c770,_ZTVN9uCnsGroup5cNodeE,
@@ -1402,6 +1404,7 @@ vaddr,name,unit
 008b5968,.data,src/game/cEventCollision
 008b5970,.data,src/game/rEventCollision
 008b6368,.data,src/game/cKillCount
+008b6440,_ZN9sSaveData10mpInstanceE,
 008b6488,DAT_008b6488,
 008b6490,DAT_008b6490,
 008b6494,DAT_008b6494,
@@ -1760,6 +1763,7 @@ vaddr,name,unit
 008e100c,_ZN5mercs11rSkillParam10SkillParam3DTIE,
 008e1030,_ZN5mercs12cSkillEffect3DTIE,
 008e1150,_ZN5mercs5uFade3DTIE,
+008e4b14,_ZN9sSaveData3DTIE,
 008e4b5c,_ZN11MtAllocator3DTIE,
 008e4b80,_ZN18MtDefaultAllocator3DTIE,
 008e4ba4,_ZN15MtHeapAllocator3DTIE,

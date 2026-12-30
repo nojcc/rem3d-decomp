@@ -4386,6 +4386,14 @@ address,name,unit
 006a59d4,_ZN9sResource8TypeInfoD0Ev,src/engine/sResource
 006a59fc,_ZN9sResource8TypeInfoD1Ev,src/engine/sResource
 006a5a00,_ZN9sResource12FUN_006a5a00Eyj,src/engine/sResource
+006a6910,_ZN9sSaveData12FUN_006a6910ENS_4FileEjb,src/engine/sSaveData
+006a6954,_ZN9sSaveData12FUN_006a6954Ev,src/engine/sSaveData
+006a6984,_ZN9sSaveData12FUN_006a6984Ev,src/engine/sSaveData
+006a73fc,_ZN9sSaveData4vf10EP14MtPropertyList,src/engine/sSaveData
+006a897c,_ZN9sSaveData4vf1CEv,src/engine/sSaveData
+006a9314,_ZN9sSaveData12FUN_006a9314ENS_4FileEj,src/engine/sSaveData
+006a957c,_ZN9sSaveData12FUN_006a957cEjPKNS_4FileEjj,src/engine/sSaveData
+006a982c,_ZN9sSaveDataD0Ev,src/engine/sSaveData
 006a9db4,_ZN9uCnsGroup4vf80Ej,src/engine/uCnsGroup
 006a9e10,_ZN9uCnsGroup12FUN_006a9e10Ev,src/engine/uCnsGroup
 006a9e18,_ZN9uCnsGroup4vf64Ev,src/engine/uCnsGroup
@@ -6256,6 +6264,8 @@ address,name,unit
 0072036c,_ZNK9sResource8TypeInfo7getNameEv,src/engine/sResource
 00720378,_ZNK9sResource8TypeInfo7getSizeEv,src/engine/sResource
 0072038c,_ZNK9sResource8TypeInfo8getSuperEv,src/engine/sResource
+00720404,_ZNK9sSaveData5MyDTI11newInstanceEv,src/engine/sSaveData
+0072044c,_ZNK9sSaveData6getDTIEv,src/engine/sSaveData
 00720534,_ZNK9uCnsGroup5MyDTI11newInstanceEv,src/engine/uCnsGroup
 007205ac,_ZNK9uCnsGroup5cNode5MyDTI11newInstanceEv,src/engine/uCnsGroup
 007205f8,_ZNK9uCnsGroup5cNode6getDTIEv,src/engine/uCnsGroup

@@ -9,6 +9,13 @@ class Unk008083fc {
     void FUN_008083fc(); // probably raises it
     void FUN_0080d4d8(); // probably waits for it
 
+    // Writes -1, probably leaving it not raised. The name is ours.
+    void initialize() {
+        do {
+            __ldrex(&unk00);
+        } while (__strex(~0u, &unk00));
+    }
+
     s32 unk00;
 };
 

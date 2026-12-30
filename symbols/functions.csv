@@ -5473,6 +5473,7 @@ vaddr,name,mangled
 0066e958,MtString::FUN_0066e958,_ZN8MtString12FUN_0066e958EPKc
 0066ea0c,MtString::FUN_0066ea0c,_ZN8MtString12FUN_0066ea0cEPKc
 0066ed48,MtThread::~MtThread,_ZN8MtThreadD1Ev
+0066ede0,MtThread::operator new,_ZN8MtThreadnwEjj
 0066ee38,Unk0066ee18::~Unk0066ee18,_ZN11Unk0066ee18D1Ev
 0066ef98,cAIAStar::vf18,_ZN8cAIAStar4vf18EP18cAITaskJobPrimList
 0066f278,cAIAStar::vf10,_ZN8cAIAStar4vf10EP14MtPropertyList
@@ -5814,6 +5815,21 @@ vaddr,name,mangled
 006a59fc,sResource::TypeInfo::~TypeInfo,_ZN9sResource8TypeInfoD1Ev
 006a5a00,sResource::FUN_006a5a00,_ZN9sResource12FUN_006a5a00Eyj
 006a5e60,sResource::sResource,_ZN9sResourceC1Ejj
+006a6910,sSaveData::FUN_006a6910,_ZN9sSaveData12FUN_006a6910ENS_4FileEjb
+006a6954,sSaveData::FUN_006a6954,_ZN9sSaveData12FUN_006a6954Ev
+006a6984,sSaveData::FUN_006a6984,_ZN9sSaveData12FUN_006a6984Ev
+006a711c,sSaveData::FUN_006a711c,_ZN9sSaveData12FUN_006a711cEi
+006a73fc,sSaveData::vf10,_ZN9sSaveData4vf10EP14MtPropertyList
+006a7fcc,sSaveData::FUN_006a7fcc,_ZN9sSaveData12FUN_006a7fccEv
+006a832c,sSaveData::FUN_006a832c,_ZN9sSaveData12FUN_006a832cEv
+006a897c,sSaveData::vf1C,_ZN9sSaveData4vf1CEv
+006a9244,sSaveData::FUN_006a9244,_ZN9sSaveData12FUN_006a9244Eh
+006a9314,sSaveData::FUN_006a9314,_ZN9sSaveData12FUN_006a9314ENS_4FileEj
+006a9350,sSaveData::FUN_006a9350,_ZN9sSaveData12FUN_006a9350ENS_4FileEjbb
+006a939c,sSaveData::FUN_006a939c,_ZN9sSaveData12FUN_006a939cEj
+006a957c,sSaveData::FUN_006a957c,_ZN9sSaveData12FUN_006a957cEjPKNS_4FileEjj
+006a9684,sSaveData::sSaveData,_ZN9sSaveDataC1Ejj
+006a982c,sSaveData::~sSaveData,_ZN9sSaveDataD0Ev
 006a9db4,uCnsGroup::vf80,_ZN9uCnsGroup4vf80Ej
 006a9e10,uCnsGroup::FUN_006a9e10,_ZN9uCnsGroup12FUN_006a9e10Ev
 006a9e18,uCnsGroup::vf64,_ZN9uCnsGroup4vf64Ev
@@ -7822,6 +7838,8 @@ vaddr,name,mangled
 0072036c,sResource::TypeInfo::getName,_ZNK9sResource8TypeInfo7getNameEv
 00720378,sResource::TypeInfo::getSize,_ZNK9sResource8TypeInfo7getSizeEv
 0072038c,sResource::TypeInfo::getSuper,_ZNK9sResource8TypeInfo8getSuperEv
+00720404,sSaveData::MyDTI::newInstance,_ZNK9sSaveData5MyDTI11newInstanceEv
+0072044c,sSaveData::getDTI,_ZNK9sSaveData6getDTIEv
 00720534,uCnsGroup::MyDTI::newInstance,_ZNK9uCnsGroup5MyDTI11newInstanceEv
 007205ac,uCnsGroup::cNode::MyDTI::newInstance,_ZNK9uCnsGroup5cNode5MyDTI11newInstanceEv
 007205f8,uCnsGroup::cNode::getDTI,_ZNK9uCnsGroup5cNode6getDTIEv
@@ -8059,6 +8077,7 @@ vaddr,name,mangled
 00806910,MtThread::FUN_00806910,_ZN8MtThread12FUN_00806910Ei
 00806958,MtThread::FUN_00806958,_ZN8MtThread12FUN_00806958Ev
 008069d0,MtThread::MtThread,_ZN8MtThreadC1EjP8MtObjectPKc
+00807058,FUN_00807058,_Z12FUN_00807058PcPKc
 0080723c,FUN_0080723c,_Z12FUN_0080723cPj6Handle
 00807268,__2snprintf,__2snprintf
 008073fc,strcpy,strcpy
