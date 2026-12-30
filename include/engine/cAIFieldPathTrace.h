@@ -7,6 +7,17 @@
 class cAIFieldPathTrace : public cAIWayPathTrace {
     MT_CLASS(cAIFieldPathTrace)
 
+    // A point of a walk over a field.
+    class FieldTracePoint : public TracePoint {
+        MT_CLASS(FieldTracePoint)
+
+        FieldTracePoint() : unk20(false) {
+        }
+        virtual ~FieldTracePoint();
+
+        bool unk20;
+    };
+
     virtual ~cAIFieldPathTrace();
     virtual void vf18(cAITaskJobPrimList* list);
 

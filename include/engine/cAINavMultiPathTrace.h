@@ -61,6 +61,18 @@ class Unk002fe26c : public MtObject {
 class cAINavMultiPathTrace : public cAINavPathTrace {
     MT_CLASS(cAINavMultiPathTrace)
 
+    // A point of a walk to several goals.
+    class MultiTracePoint : public TracePoint {
+        MT_CLASS(MultiTracePoint)
+
+        MultiTracePoint() : unk20(false), unk21(false) {
+        }
+        virtual ~MultiTracePoint();
+
+        bool unk20;
+        bool unk21;
+    };
+
     cAINavMultiPathTrace();
     virtual ~cAINavMultiPathTrace();
     virtual void vf18(cAITaskJobPrimList* list);

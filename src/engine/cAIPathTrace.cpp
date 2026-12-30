@@ -9,6 +9,23 @@
 #include "engine/cAIWayPathTrace.h"
 #include "engine/sAI.h"
 
+cAIPathTrace::TracePoint::~TracePoint() {
+}
+
+cAINavMultiPathTrace::MultiTracePoint::~MultiTracePoint() {
+}
+
+cAIFieldPathTrace::FieldTracePoint::~FieldTracePoint() {
+}
+
+#ifdef NON_MATCHING
+// These call the constructor of TracePoint in the original, and have it inlined here: the compiler calls it once
+// the file has the many other callers that the original's has.
+MT_NEW_INSTANCE(cAIPathTrace::TracePoint)
+MT_NEW_INSTANCE(cAINavMultiPathTrace::MultiTracePoint)
+MT_NEW_INSTANCE(cAIFieldPathTrace::FieldTracePoint)
+#endif
+
 cAIPathTrace::cAIPathTrace() : unk108(false), unk198(false) {
     unkA0.mFunction = static_cast<void (MtObject::*)()>(&cAIPathTrace::vf48);
     unkA0.mpObject = this;
@@ -216,8 +233,8 @@ MtObject* cAINavPathTrace::vf24(u32 no) {
 }
 
 bool cAINavPathTrace::vf4C(const MtObject* a, const MtObject* b, bool* foundFrom, bool* foundTo, const MtObject* c) {
-    const TracePoint* from = static_cast<const TracePoint*>(a);
-    const TracePoint* to = static_cast<const TracePoint*>(b);
+    const cAISvPathFinding::Node* from = static_cast<const cAISvPathFinding::Node*>(a);
+    const cAISvPathFinding::Node* to = static_cast<const cAISvPathFinding::Node*>(b);
     const Range* range = static_cast<const Range*>(c);
     if (range->unk0C <= from->unk06 && range->unk10 > from->unk06) {
         *foundFrom = true;

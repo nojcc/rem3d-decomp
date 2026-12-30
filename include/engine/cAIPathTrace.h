@@ -14,10 +14,16 @@ class cAIPathTrace : public cAIAStar {
     class TracePoint : public MtObject {
         MT_CLASS(TracePoint)
 
-        u16 unk04;
-        u16 unk06; // probably the number of its place
-        u32 unk08; // probably the place in the path found
-        char unk0C[0x14];
+        TracePoint() {
+            unk10 = DAT_008edab0;
+            unk08 = 0;
+            unk04 = 0;
+        }
+        virtual ~TracePoint();
+
+        u32 unk04;
+        u32 unk08;       // probably the place in the path found
+        MtVector3 unk10; // probably where it is
     };
 
     // A run of numbers that a node's data holds. The name and what the run counts are not known.
