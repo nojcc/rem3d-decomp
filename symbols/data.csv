@@ -241,6 +241,7 @@ vaddr,name,unit
 0083d0d4,.constdata,src/engine/uCoord
 0083d270,.constdata,src/engine/uEffect
 0083d660,.constdata,src/engine/uGUI
+0083d760,.constdata,src/engine/uGas
 0083d9e4,.constdata,src/engine/uGsParticle
 0083ddfc,.constdata,src/engine/uImagePlaneFilter
 0083dfa4,.constdata,src/engine/uShadow
@@ -470,6 +471,7 @@ vaddr,name,unit
 0085dd9c,_ZTV4sPad,
 0085ddcc,_ZTV4uFog,
 0085de18,_ZTV4uGUI,
+0085ded0,_ZTV4uGas,
 0085df18,_ZTV5MtDTI,
 0085df4c,_ZTV5cArea,
 0085dfa4,_ZTV5cPrim,
@@ -854,6 +856,7 @@ vaddr,name,unit
 00878f54,_ZTVN4sPad5MyDTIE,
 00878f68,_ZTVN4uFog5MyDTIE,
 00878f7c,_ZTVN4uGUI5MyDTIE,
+00878f90,_ZTVN4uGas5MyDTIE,
 00879754,_ZTVN5cArea5MyDTIE,
 0087977c,_ZTVN5cPrim5MyDTIE,
 008797a0,_ZTVN5cUnit5MyDTIE,
@@ -1788,6 +1791,7 @@ vaddr,name,unit
 008e4bc8,_ZN16MtBlockAllocator3DTIE,
 008e4bec,_ZN18MtVirtualAllocator3DTIE,
 008e4cc4,_ZN7MtArray3DTIE,
+008e5740,DAT_008e5740,
 008e5780,_ZN6MtFile3DTIE,
 008e57a4,DAT_008e57a4,
 008e58b8,_ZN6MtFile8FileInfo3DTIE,
