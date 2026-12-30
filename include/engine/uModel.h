@@ -19,24 +19,7 @@ class uModel : public uBaseModel {
     MT_CLASS(uModel)
 
     class Joint;
-
-    // What places a joint in place of its motion. Its factory makes nothing.
-    class Constraint : public MtObject {
-        MT_CLASS(Constraint)
-
-        virtual void vf18(Joint* joint, uModel* model) = 0; // sets the joint's matrix
-        virtual u32 vf1C() {                                // probably how many targets it has
-            return 0;
-        }
-        virtual Joint* vf20(u32 no) { // the joint of target no
-            return 0;
-        }
-        // Zero in every vtable in the image: removed.
-        // The original has zero in the slots of vf24, vf28 and vf2C: nothing is known of their bodies.
-        virtual void vf24();
-        virtual void vf28();
-        virtual void vf2C();
-    };
+    class Constraint;
 
     // Probably one motion being played on the model.
     class Motion : public MtObject {
@@ -159,6 +142,24 @@ class uModel : public uBaseModel {
         u32 mChildNum : 8;
         u32 unk98_16 : 1;
         uModel* unk9C; // probably the model the joint belongs to
+    };
+
+    // What places a joint in place of its motion. Its factory makes nothing.
+    class Constraint : public MtObject {
+        MT_CLASS(Constraint)
+
+        virtual void vf18(Joint* joint, uModel* model) = 0; // sets the joint's matrix
+        virtual u32 vf1C() {                                // probably how many targets it has
+            return 0;
+        }
+        virtual Joint* vf20(u32 no) { // the joint of target no
+            return 0;
+        }
+        // Zero in every vtable in the image: removed.
+        // The original has zero in the slots of vf24, vf28 and vf2C: nothing is known of their bodies.
+        virtual void vf24();
+        virtual void vf28();
+        virtual void vf2C();
     };
 
     // What is worked out for one of the joints while the model is drawn or moved; only the size is known.

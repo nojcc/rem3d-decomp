@@ -3286,8 +3286,10 @@ address,name,unit
 0063a118,_ZN6uCoordD1Ev,src/engine/uCoord
 0063aff0,_ZN6uModel10Constraint4vf20Ej,src/engine/uActorModel
 0063aff8,_ZN6uModel10Constraint4vf1CEv,src/engine/uActorModel
+0063b000,_ZN6uModel10Constraint5MyDTID1Ev,src/engine/uModel
 0063b1fc,_ZN6uModel12FUN_0063b1fcEj,src/engine/uModel
 0063b2f4,_ZN6uModel12FUN_0063b2f4Ej,src/engine/uModel
+0063c258,_ZN6uModel12JointDAGNode5MyDTID1Ev,src/engine/uModel
 0063ce68,_ZN6uModel12FUN_0063ce68Ej,src/engine/uModel
 0063d910,_ZN6uModel4vf10EP14MtPropertyList,src/engine/uModelProperty
 0063f6cc,_ZN6uModel12FUN_0063f6ccEv,src/engine/uModel
@@ -5574,6 +5576,7 @@ address,name,unit
 0074daa4,__sti___15_sGameConfig_cpp,src/game/sGameConfig
 0074dbc0,__sti___15_sGameConfig_cpp,src/demo/sGameConfig
 0074e534,__sti___15_uConstraint_cpp,src/engine/uConstraint
+0074f70c,__sti___10_uModel_cpp,src/engine/uModel
 00751b54,__sti___16_PlayerStates_cpp,src/game/PlayerStates
 00755458,__sti___16_cNeckControl_cpp,src/game/cNeckControl
 00755590,__sti___16_cNeckControl_cpp,src/demo/cNeckControl

@@ -4342,10 +4342,12 @@ vaddr,name,mangled
 0063a118,uCoord::~uCoord,_ZN6uCoordD1Ev
 0063aff0,uModel::Constraint::vf20,_ZN6uModel10Constraint4vf20Ej
 0063aff8,uModel::Constraint::vf1C,_ZN6uModel10Constraint4vf1CEv
+0063b000,uModel::Constraint::MyDTI::~MyDTI,_ZN6uModel10Constraint5MyDTID1Ev
 0063b004,uModel::FUN_0063b004,_ZN6uModel12FUN_0063b004Ev
 0063b1fc,uModel::FUN_0063b1fc,_ZN6uModel12FUN_0063b1fcEj
 0063b2f4,uModel::FUN_0063b2f4,_ZN6uModel12FUN_0063b2f4Ej
 0063b2f8,uModel::vf68,_ZN6uModel4vf68Ejjjfff
+0063c258,uModel::JointDAGNode::MyDTI::~MyDTI,_ZN6uModel12JointDAGNode5MyDTID1Ev
 0063c708,uModel::FUN_0063c708,_ZN6uModel12FUN_0063c708EPNS_5JointEj
 0063ce68,uModel::FUN_0063ce68,_ZN6uModel12FUN_0063ce68Ej
 0063ceb4,uModel::FUN_0063ceb4,_ZN6uModel12FUN_0063ceb4EP11rMotionListj
@@ -6840,6 +6842,7 @@ vaddr,name,mangled
 0074a5c4,__sti___14_uScheduler_cpp,__sti___14_uScheduler_cpp
 0074c518,__sti___15_nDrawBuffer_cpp,__sti___15_nDrawBuffer_cpp
 0074c8f4,__sti___15_rCameraBase_cpp,__sti___15_rCameraBase_cpp
+0074f70c,__sti___10_uModel_cpp,__sti___10_uModel_cpp
 00757ed0,__sti___16_nDrawTexture_cpp,__sti___16_nDrawTexture_cpp
 00758790,__sti___16_rScopeCamera_cpp,__sti___16_rScopeCamera_cpp
 0075e5e0,__sti___17_nDrawResource_cpp,__sti___17_nDrawResource_cpp
