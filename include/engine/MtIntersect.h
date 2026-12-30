@@ -83,6 +83,9 @@ class Unk001a0bcc {
     static bool FUN_001bd914(const MtCylinder& cylinder, const MtPlane& plane);
     static bool FUN_001bbfe8(const MtCylinder& cylinder, const MtTriangle& triangle);
 
+    // Probably whether the position is on the plane; the point of the plane nearest to it is told.
+    static bool FUN_001b4e14(const MtPlane& plane, const MtVector3& pos, MtRayHit* hit);
+
     // The same, telling where.
     static bool FUN_001a9f90(const MtTriangle& triangle, const MtSphere& sphere, MtRayHit* hit, MtRayHit* sphereHit);
     static bool FUN_001ad978(const MtOBB& box, const MtSphere& sphere, MtRayHit* hit, MtRayHit* sphereHit);
