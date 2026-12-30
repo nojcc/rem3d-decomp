@@ -177,6 +177,30 @@ void uCnsTinyChain::cChainGroup::FUN_00210068(u32 no) {
 }
 #endif
 
+// NON_MATCHING: the original keeps the values in other float registers throughout and stores the inverse of m in
+// another order; the size is the same (0x20ed58).
+#ifdef NON_MATCHING
+void uCnsTinyChain::cChainGroup::FUN_0020ed58(const MtVector3& from, MtVector3& pos, const MtVector3& normal) {
+    MtVector3 back = from - pos;
+    if (MtDot(normal, back) < 0.0f) {
+        MtMatrix inv;
+        MtMatrix m = DAT_008edb80;
+        MtVector3 n = normal.getNormalized();
+        MtVector3 t = MtCross(back, n).getNormalized();
+        MtVector3 b = MtCross(t, n);
+        m.v[0] = MtVector4(b.x, b.y, b.z, 0.0f);
+        m.v[1] = MtVector4(n.x, n.y, n.z, 0.0f);
+        m.v[2] = MtVector4(t.x, t.y, t.z, 0.0f);
+        MtVector3 moved = pos - from;
+        inv = inverseRigid(m);
+        MtVector3 local = rotate(moved, inv);
+        MtVector3 mirrored = rotate(MtVector3(local.x, -local.y, local.z), m);
+        MtVector3 along = rotate(MtVector3(0.0f, local.y, 0.0f), m);
+        pos = from + mirrored + normal + along * (1.0f - mReflectCoef * mpChainOwner->mReflectScaling);
+    }
+}
+#endif
+
 // NON_MATCHING: the original saves only r4 where ours saves r4, r5 and d8 (0x20f09c), loads the two positions in
 // another order and uses other float registers; ours is one word shorter.
 #ifdef NON_MATCHING
