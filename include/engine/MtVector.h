@@ -82,6 +82,10 @@ struct __attribute__((aligned(8))) MtVector3 {
 
     MtVector3() : pad(0.0f) {
     }
+    explicit MtVector3(f32 v) {
+        x = y = z = v;
+        pad = 0.0f;
+    }
     MtVector3(f32 x, f32 y, f32 z) : x(x), y(y), z(z), pad(0.0f) {
     }
     MtVector3(const MtVector3& v) : x(v.x), y(v.y), z(v.z), pad(0.0f) {
