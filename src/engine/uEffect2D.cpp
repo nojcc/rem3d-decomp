@@ -174,9 +174,8 @@ void uEffect2D::FUN_006ac844() {
 }
 
 #ifdef NON_MATCHING
-// 448 of 1234 words differ. The properties and the table of member pointers they are made from are the
-// original's. Registers are given out differently (the table's address and zero swap, and so do the constants for
-// a type and for an attribute), and the original is two words longer.
+// 37 of 1234 words differ. From the third count of the generators on, the register that holds the address of the
+// constant member pointers and the one that holds zero are the other way round.
 void uEffect2D::vf10(MtPropertyList* list) {
     cUnit::vf10(list);
     list->FUN_002234b8(MtProperty(this, "Coord", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
@@ -238,11 +237,9 @@ void uEffect2D::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 0));
     list->FUN_002234b8(MtProperty(this, "ResourceFlag", MtProperty::TYPE_GROUP, 0));
     list->FUN_002234b8(MtProperty(this, "Group", MtProperty::TYPE_BOOL, &uEffect2D::FUN_00720844,
-                                  &uEffect2D::FUN_006ae3dc, MtProperty::ATTR_GROUP, &uEffect2D::FUN_00720810,
-                                  &uEffect2D::FUN_006abf50));
+                                  &uEffect2D::FUN_006ae3dc, &uEffect2D::FUN_00720810, &uEffect2D::FUN_006abf50));
     list->FUN_002234b8(MtProperty(this, "Material", MtProperty::TYPE_BOOL, &uEffect2D::FUN_007209b0,
-                                  &uEffect2D::FUN_006ae744, MtProperty::ATTR_GROUP, &uEffect2D::FUN_00720810,
-                                  &uEffect2D::FUN_006abf50));
+                                  &uEffect2D::FUN_006ae744, &uEffect2D::FUN_00720810, &uEffect2D::FUN_006abf50));
     list->FUN_002234b8(MtProperty(this, "mGroupFlag", &mGroupFlag));
     list->FUN_002234b8(MtProperty(this, "mMaterialFlag", &mMaterialFlag));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 0));
