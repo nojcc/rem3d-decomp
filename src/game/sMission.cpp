@@ -1,5 +1,7 @@
 #include "game/sMission.h"
+#include "engine/cAIFSM.h"
 #include "engine/sLtSound.h"
+#include "game/cFsmAction.h"
 #include "game/sEnemy.h"
 #include "game/sGameConfig.h"
 #include "game/sSoundManager.h"
@@ -131,6 +133,33 @@ void sMission::FUN_005df3e4() {
     FUN_005dd864();
     setHeldResource(unk54, 0);
     setHeldResource(unk5C, 0);
+}
+#endif
+
+#ifdef NON_MATCHING
+// Makes an object of the class of that name, or nothing if it is not a T. The name is ours.
+template <class T> static inline T* createObject(const char* name) {
+    MtObject* object = FUN_008092d8(name, &DAT_008e5258)->newInstance();
+    if (!object || !isA<T>(object)) {
+        return 0;
+    }
+    return static_cast<T*>(object);
+}
+
+// Only the choice of registers differs, in the class test and in the growing of the two arrays.
+void sMission::FUN_005df42c(rAIFSM* fsm) {
+    if (!fsm) {
+        return;
+    }
+    cFsmAction* action = createObject<cFsmAction>(fsm->mOwnerObjectName.c_str());
+    if (action) {
+        unkD4.push(action);
+        cAIFSM* machine = new (16) cAIFSM;
+        if (machine) {
+            mFsm.push(machine);
+            machine->FUN_00613514(action, fsm, 0, 0);
+        }
+    }
 }
 #endif
 

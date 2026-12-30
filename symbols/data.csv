@@ -1813,6 +1813,7 @@ vaddr,name,unit
 008de288,_ZN5mercs16rEffectListTable3DTIE,
 008de2d0,_ZN5mercs16rEffectParamList3DTIE,
 008de2f4,_ZN5mercs16rEffectParamList11EffectParam3DTIE,
+008de3a8,_ZN5mercs10cFsmAction3DTIE,
 008de7e0,_ZN5mercs17cArrangeListParam3DTIE,
 008de804,_ZN5mercs17cArrangeListParam12cArrangeList3DTIE,
 008def9c,_ZN5mercs11sGameConfig3DTIE,

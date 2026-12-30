@@ -5033,6 +5033,7 @@ vaddr,name,mangled
 005deb9c,mercs::sMission::vf1C,_ZN5mercs8sMission4vf1CEv
 005df1c8,mercs::sMission::vf18,_ZN5mercs8sMission4vf18Ev
 005df3e4,mercs::sMission::FUN_005df3e4,_ZN5mercs8sMission12FUN_005df3e4Ev
+005df42c,mercs::sMission::FUN_005df42c,_ZN5mercs8sMission12FUN_005df42cEP6rAIFSM
 005df694,mercs::sMission::FUN_005df694,_ZN5mercs8sMission12FUN_005df694Ev
 005df8bc,mercs::sMission::sMission,_ZN5mercs8sMissionC1Ev
 005df958,mercs::sMission::~sMission,_ZN5mercs8sMissionD0Ev
@@ -5455,6 +5456,7 @@ vaddr,name,mangled
 00613650,cAIFSM::cAIFSM,_ZN6cAIFSMC1Ev
 006137b4,cAIFSM::~cAIFSM,_ZN6cAIFSMD0Ev
 00613838,cAIFSM::~cAIFSM,_ZN6cAIFSMD1Ev
+0061389c,cAIFSM::operator new,_ZN6cAIFSMnwEjj
 00613e54,uChain::Unk00613e54::Unk00613e54,_ZN6uChain11Unk00613e54C1Ev
 00613e7c,uChain::Unk00613e54::~Unk00613e54,_ZN6uChain11Unk00613e54D1Ev
 00613eac,uChain::Unk00613eac::Unk00613eac,_ZN6uChain11Unk00613eacC1Ev

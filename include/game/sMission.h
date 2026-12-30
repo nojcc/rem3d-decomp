@@ -9,6 +9,8 @@
 #include "game/rMission.h"
 #include "game/rStartPosition.h"
 
+class rAIFSM;
+
 namespace mercs {
 
 // The high byte and the low byte of a mission's ID, -1 for no mission. Probably its group and its place in it.
@@ -43,6 +45,7 @@ class sMission : public MtSingleton<sMission> {
     void FUN_005dea9c();                   // probably starts the music of the result
     // Takes a start position of the stage and returns its number; a set mark keeps others from taking it.
     u32 FUN_005deadc(u32 mark);
+    void FUN_005df42c(rAIFSM* fsm);              // starts a state machine of the mission
     void FUN_005df694();                         // probably changes the music as the time runs
     void FUN_005df3e4();                         // probably frees what the mission loaded
     void FUN_005df7b4(s32 score);                // adds to the score
