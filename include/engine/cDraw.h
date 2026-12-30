@@ -1,8 +1,10 @@
 #ifndef ENGINE_C_DRAW_H
 #define ENGINE_C_DRAW_H
 
+#include "engine/MtColor.h"
 #include "engine/MtMatrix.h"
 #include "engine/MtObject.h"
+#include "engine/MtRect.h"
 #include "engine/MtVector.h"
 #include "engine/cDrawCommand.h"
 #include "engine/nDrawResource.h"
@@ -21,7 +23,14 @@ class cDraw : public MtObject {
     MT_CLASS(cDraw)
 
     // What FUN_0048d374 looks a blend state up in; probably.
-    struct Unk1FC;
+    struct Unk1FC {
+        char unk00[0x10];
+        u32 unk10_0 : 17;
+        u32 unk10_17 : 1; // a gas is drawn only when it is set
+        u32 unk10_18 : 14;
+        char unk14[0x8c];
+        nDraw::Texture* unkA0; // probably the depth of what has been drawn
+    };
 
     typedef cDrawBlock Block;
     typedef cDrawCommand Command;
@@ -30,12 +39,15 @@ class cDraw : public MtObject {
     enum {
         STATE_06A = 0x6a,
         STATE_06B = 0x6b,
+        STATE_089 = 0x89,
+        STATE_0B9 = 0xb9,
         STATE_VECTORS = 0x6c,        // the address of a Vectors block, with flags in the low four bits
         STATE_MATRICES = 0x6d,       // the same of a Matrices block
         STATE_SHADOW_SAMPLER = 0xfb, // probably the sampler of the shadow map
         STATE_0FC = 0xfc,
         STATE_13F = 0x13f,       // memory for constants, taken as allocConstants takes it
         STATE_CONSTANTS = 0x142, // the memory for the constants of the shader that is set
+        STATE_15A = 0x15a,       // a texture
         STATE_172 = 0x172,
         STATE_TEXTURE = 0x178,
         STATE_NUM = 0x400
@@ -43,7 +55,10 @@ class cDraw : public MtObject {
 
     // What the units are drawn with: the context has one in use and keeps saved copies of it; the name is ours.
     struct State {
-        char unk00[0x54];
+        char unk00[0xc];
+        MtRect unk0C; // probably the area that is drawn into
+        char unk1C[0x34];
+        u32 unk50; // the colour that goes with unk58; probably
         u32 unk54_0 : 8;
         u32 unk54_8 : 22;
         u32 unk54_30 : 2; // probably set when the state has to be sent again
@@ -113,23 +128,51 @@ class cDraw : public MtObject {
     f32 FUN_0048f528();
     const MtMatrix* FUN_0048f538();
     void FUN_0048fdf4(); // probably finishes what is pending
+    void FUN_0048afdc(u32 arg);
+    void FUN_0048d1ac(u32 arg);
 
-    void setTexture(nDraw::Texture* texture) {
-        if (mState.unk108[STATE_TEXTURE] != reinterpret_cast<u32>(texture)) {
+    void setTexture(u32 state, nDraw::Texture* texture) {
+        if (mState.unk108[state] != reinterpret_cast<u32>(texture)) {
             if (texture) {
                 texture->mRefFrame = DAT_008bfd2c + 1;
+                mState.unk108[state] = reinterpret_cast<u32>(texture);
+            } else {
+                mState.unk108[state] = 0;
             }
-            mState.unk108[STATE_TEXTURE] = reinterpret_cast<u32>(texture);
+            mState.mDirty |= 1;
+        }
+    }
+    void setTexture(nDraw::Texture* texture) {
+        setTexture(STATE_TEXTURE, texture);
+    }
+    // Probably the blend state and the colour that goes with it. The names of this and of setDepthState are ours.
+    void setBlendState(u32 name, MtColor color) {
+        u32 state = mState.unk108[name & 0xfff];
+        if (mState.unk58 != state || color.rgba != mState.unk50) {
+            mState.unk50 = color.rgba;
+            mState.unk58 = state;
+            mState.unk54_30 = 1;
+        }
+    }
+    // Probably the depth and stencil state and the stencil reference.
+    void setDepthState(u32 name, u8 ref) {
+        u32 state = mState.unk108[name & 0xfff];
+        if (mState.unk5C != state || mState.unk54_0 != ref) {
+            mState.unk5C = state;
+            mState.unk54_0 = ref;
+            mState.unk54_30 = 1;
+        }
+    }
+    void setUnk84(const Unk006ab59c* p) {
+        if (mState.unk84 != p) {
+            mState.unk84 = p;
             mState.mDirty |= 1;
         }
     }
     // Takes what the fogs hand over; probably.
     void setUnkE4(const Unk006ab59c* p) {
         mState.unkE4 = p;
-        if (mState.unk84 != p) {
-            mState.unk84 = p;
-            mState.mDirty |= 1;
-        }
+        setUnk84(p);
     }
     // Memory for the constants of the shader that is set.
     f32* allocConstants();

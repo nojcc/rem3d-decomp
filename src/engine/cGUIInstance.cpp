@@ -432,13 +432,9 @@ void cGUIInstNull::FUN_001ed338(Draw* context) {
     }
     context->mDepthState = depth;
     cDraw* device = context->mpDraw;
-    u32 state = device->mState.unk108[DAT_008bfddc[context->mDepthState][context->unk08_16] & 0xfff];
+    u32 state = DAT_008bfddc[context->mDepthState][context->unk08_16];
     u8 ref = context->unk18_18 + context->unk18_2;
-    if (device->mState.unk5C != state || device->mState.unk54_0 != ref) {
-        device->mState.unk5C = state;
-        device->mState.unk54_0 = ref;
-        device->mState.unk54_30 = 1;
-    }
+    device->setDepthState(state, ref);
 }
 #endif
 
