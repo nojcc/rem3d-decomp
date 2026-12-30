@@ -549,14 +549,14 @@ sCollision::~sCollision() {
 }
 
 #ifdef NON_MATCHING
-// 0015e7f4. The original tests the index of getSbc with conditional loads where this branches past the body, and
-// makes the constant true earlier; the registers after it differ with it.
+// 0015e7f4. Same size, 32 words off: the original makes the constant true before the list of sbcs is freed, and the
+// last loop uses three registers the other way round.
 void sCollision::FUN_0015e7f4() {
     if (mUpdateLock) {
         FUN_0014cdd0();
     }
     for (u32 i = 0; i < mSbcArray.mLength; i++) {
-        releaseSbc(getSbc(i));
+        FUN_00157a74(i);
     }
     if (mSbcArray.mAutoDelete) {
         MtObject** sbcs = mSbcArray.mpArray;
