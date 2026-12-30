@@ -1247,8 +1247,21 @@ vaddr,name,mangled
 00201df8,cAIFSMCluster::~cAIFSMCluster,_ZN13cAIFSMClusterD0Ev
 00201e3c,cAIPacketList::vf10,_ZN13cAIPacketList4vf10EP14MtPropertyList
 00201f24,cAIPacketList::~cAIPacketList,_ZN13cAIPacketListD0Ev
+00201f50,Unk00201f50::Unk00201f50,_ZN11Unk00201f50C1Ev
+00202024,cBVHCollision::vf10,_ZN13cBVHCollision4vf10EP14MtPropertyList
+00202028,cBVHCollision::Node::Node,_ZN13cBVHCollision4NodeC1Ev
+00202094,cBVHCollision::Node::~Node,_ZN13cBVHCollision4NodeD1Ev
+00202118,cBVHCollision::FUN_00202118,_ZN13cBVHCollision12FUN_00202118ERK6MtAABBPS0_j
+00202190,cBVHCollision::FUN_00202190,_ZN13cBVHCollision12FUN_00202190Ejjbb
+00202b8c,cBVHCollision::FUN_00202b8c,_ZN13cBVHCollision12FUN_00202b8cEv
+00202c9c,cBVHCollision::FUN_00202c9c,_ZN13cBVHCollision12FUN_00202c9cEv
+00202cdc,cBVHCollision::FUN_00202cdc,_ZN13cBVHCollision12FUN_00202cdcEPNS_4NodeE
+00202d1c,cBVHCollision::FUN_00202d1c,_ZN13cBVHCollision12FUN_00202d1cEv
+00202d9c,cBVHCollision::FUN_00202d9c,_ZN13cBVHCollision12FUN_00202d9cEv
+002052b4,cBVHCollision::FUN_002052b4,_ZN13cBVHCollision12FUN_002052b4Ev
 002054d8,cBVHCollision::FUN_002054d8,_ZN13cBVHCollision12FUN_002054d8ER11Unk001de250
 00205614,cBVHCollision::cBVHCollision,_ZN13cBVHCollisionC1Ev
+002056e0,cBVHCollision::~cBVHCollision,_ZN13cBVHCollisionD0Ev
 0020571c,cBVHCollision::operator new,_ZN13cBVHCollisionnwEjj
 00205754,cParticleNode::vf24,_ZN13cParticleNode4vf24Ev
 002057b8,cParticleNode::vf3C,_ZN13cParticleNode4vf3CEv
@@ -7261,6 +7274,8 @@ vaddr,name,mangled
 006c18b8,cAIFSMCluster::getDTI,_ZNK13cAIFSMCluster6getDTIEv
 006c18c4,cAIPacketList::MyDTI::newInstance,_ZNK13cAIPacketList5MyDTI11newInstanceEv
 006c1914,cAIPacketList::getDTI,_ZNK13cAIPacketList6getDTIEv
+006c196c,cBVHCollision::MyDTI::newInstance,_ZNK13cBVHCollision5MyDTI11newInstanceEv
+006c19b0,cBVHCollision::getDTI,_ZNK13cBVHCollision6getDTIEv
 006c20a4,cParticleNode::MyDTI::newInstance,_ZNK13cParticleNode5MyDTI11newInstanceEv
 006c2188,rCnsTinyChain::MyDTI::newInstance,_ZNK13rCnsTinyChain5MyDTI11newInstanceEv
 006c2214,rCnsTinyChain::getDTI,_ZNK13rCnsTinyChain6getDTIEv

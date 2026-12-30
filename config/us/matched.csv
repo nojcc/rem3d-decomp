@@ -928,6 +928,18 @@ address,name,unit
 00201df8,_ZN13cAIFSMClusterD0Ev,src/engine/rAIFSM
 00201e3c,_ZN13cAIPacketList4vf10EP14MtPropertyList,src/engine/cAIPacket
 00201f24,_ZN13cAIPacketListD0Ev,src/engine/cAIPacket
+00202024,_ZN13cBVHCollision4vf10EP14MtPropertyList,src/engine/cBVHCollision
+00202028,_ZN13cBVHCollision4NodeC1Ev,src/engine/cBVHCollision
+00202094,_ZN13cBVHCollision4NodeD1Ev,src/engine/cBVHCollision
+00202118,_ZN13cBVHCollision12FUN_00202118ERK6MtAABBPS0_j,src/engine/cBVHCollision
+00202190,_ZN13cBVHCollision12FUN_00202190Ejjbb,src/engine/cBVHCollision
+00202b8c,_ZN13cBVHCollision12FUN_00202b8cEv,src/engine/cBVHCollision
+00202c9c,_ZN13cBVHCollision12FUN_00202c9cEv,src/engine/cBVHCollision
+00202cdc,_ZN13cBVHCollision12FUN_00202cdcEPNS_4NodeE,src/engine/cBVHCollision
+00202d9c,_ZN13cBVHCollision12FUN_00202d9cEv,src/engine/cBVHCollision
+002052b4,_ZN13cBVHCollision12FUN_002052b4Ev,src/engine/cBVHCollision
+002056e0,_ZN13cBVHCollisionD0Ev,src/engine/cBVHCollision
+0020571c,_ZN13cBVHCollisionnwEjj,src/engine/cBVHCollision
 00205754,_ZN13cParticleNode4vf24Ev,src/engine/cParticleNode
 002057b8,_ZN13cParticleNode4vf3CEv,src/engine/cParticleNode
 002057c0,_ZN13cParticleNode4vf4CEv,src/engine/cParticleNode
@@ -5501,6 +5513,8 @@ address,name,unit
 006c18b8,_ZNK13cAIFSMCluster6getDTIEv,src/engine/rAIFSM
 006c18c4,_ZNK13cAIPacketList5MyDTI11newInstanceEv,src/engine/cAIPacket
 006c1914,_ZNK13cAIPacketList6getDTIEv,src/engine/cAIPacket
+006c196c,_ZNK13cBVHCollision5MyDTI11newInstanceEv,src/engine/cBVHCollision
+006c19b0,_ZNK13cBVHCollision6getDTIEv,src/engine/cBVHCollision
 006c20a4,_ZNK13cParticleNode5MyDTI11newInstanceEv,src/engine/cParticleManager
 006c2188,_ZNK13rCnsTinyChain5MyDTI11newInstanceEv,src/engine/rCnsTinyChain
 006c2214,_ZNK13rCnsTinyChain6getDTIEv,src/engine/rCnsTinyChain
