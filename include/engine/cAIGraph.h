@@ -74,6 +74,11 @@ class cAIGraph : public cAITask {
     virtual ~cAIGraph();
     virtual void vf10(MtPropertyList* list);
 
+    // The area at a place, or 0 past the last. The name is ours.
+    Area* getArea(u32 no) const {
+        return no < unk60 ? &unk70[no] : 0;
+    }
+
     cAIGraph() {
         unk54 = 0;
         unk58 = 0;
