@@ -145,6 +145,9 @@ class Texture : public Buffer {
     // One argument more; here the kind of texture comes from arg2 and the mode argument.
     Texture(u32 width, u32 height, u32 arg2, u32 format, u32 arg4, u32 arg5, u32 arg6, u32 arg7, u32 arg8, u32 arg9,
             const void* data);
+    // One whose memory goes by the two names; probably.
+    Texture(const char* owner, const char* name, u32 width, u32 height, u32 arg4, u32 arg5, u32 arg6, u32 arg7,
+            u32 arg8, u32 arg9);
     virtual ~Texture();
     virtual void vf10(MtPropertyList* list);
 
@@ -176,6 +179,9 @@ class Texture : public Buffer {
     u32 getMiscFlags() const {
         return mMisc;
     }
+    RenderTargetView* getRenderTargetView(u32 no) const { // the name is ours
+        return unk34 ? unk34[no] : 0;
+    }
 
     u32 getMSAAMode();
     void setMSAAMode(u32 mode);
@@ -185,6 +191,7 @@ class Texture : public Buffer {
     void setEncodeMode(u32 mode);
 
     static u32 FUN_005fdc68(u32 format); // probably the bits of a pixel
+    static u32 FUN_005fec1c(u32 value);  // the number of bits of a value
     static Unk005fdd54 FUN_005fdd54(u32 width, u32 height, u32 level, u32 format);
 
     void FUN_005ff4ac(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, u32 arg6, u32 arg7, u32 arg8,
