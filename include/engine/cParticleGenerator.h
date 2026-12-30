@@ -8,25 +8,6 @@
 class cParticleGenerator : public cParticleManager {
     MT_CLASS(cParticleGenerator)
 
-    // One particle: what is drawn of it. The particles lie in the memory at unk20, unkCC_16 bytes each. The name is
-    // ours.
-    struct Unk0029262c {
-        void FUN_0069743c(); // probably lets go of what the particle holds
-
-        Unk0029262c* unk00; // the one before it in its list
-        Unk0029262c* unk04; // the next
-        u32 unk08_0 : 16;   // its number
-        u32 unk08_16 : 16;
-        u32 unk0C_0 : 16; // flags
-        u32 unk0C_16 : 8;
-        u32 unk0C_24 : 1; // which of the two positions is written
-        u32 unk0C_25 : 1;
-        u32 unk0C_26 : 1;
-        u32 unk0C_27 : 5;
-        char unk10[0x10];
-        MtVector4 unk20[2];
-    };
-
     // The record that moves one particle, unkD0_16 bytes each. The name is ours.
     struct Unk0028b260 {
         MtVector3 unk00; // probably which way it is going

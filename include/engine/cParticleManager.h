@@ -18,6 +18,39 @@ inline f32 rateOf256ths(s32 value) {
 class cParticleManager : public MtObject {
     MT_CLASS(cParticleManager)
 
+    // The start of what is kept of a particle or of a trail, in the memory at unk20. The name is ours.
+    struct Unk0029262c {
+        void FUN_0069743c(); // probably lets go of what the particle holds
+
+        Unk0029262c* unk00; // the one before it in its list
+        Unk0029262c* unk04; // the next
+        u32 unk08_0 : 16;   // its number
+        u32 unk08_16 : 16;
+        u32 unk0C_0 : 16; // flags
+        u32 unk0C_16 : 8;
+        u32 unk0C_24 : 1; // which of the two positions is written
+        u32 unk0C_25 : 1;
+        u32 unk0C_26 : 1;
+        u32 unk0C_27 : 1;
+        u32 unk0C_28 : 4;
+        u32 unk10;
+        u32 unk14; // the steps it has taken
+        char unk18[8];
+        MtVector3 unk20[2];
+    };
+
+    // Where the animation of a particle has got to. The name is ours.
+    struct Unk0025d224 {
+        f32 unk00; // probably its alpha
+        char unk04[0xc];
+    };
+
+    // The record at unk2C as the particles have it. The name is ours.
+    struct Unk0025d194 : public rEffectList::Unk00 {
+        char unk14[0x98];
+        u32 unkAC; // the frames a trail waits before it starts again, and the range above them
+    };
+
     cParticleManager();
     virtual ~cParticleManager();
     virtual bool vf18(uEffect* effect, u32 no, u32 joint); // probably sets it up
@@ -49,6 +82,20 @@ class cParticleManager : public MtObject {
     u32 FUN_006c9750() const;                // probably the bytes of an animation's state
     bool FUN_006c9868(cDraw* context) const; // probably whether it is left out of a drawing
 
+    // These start the animation of a particle, and the ones after them step it; a pair for each way of animating.
+    void FUN_0025d224(Unk0029262c* particle, Unk0025d224* state);
+    void FUN_0025d874(Unk0029262c* particle, Unk0025d224* state);
+    void FUN_0025da84(Unk0029262c* particle, Unk0025d224* state);
+    bool FUN_0025d53c(Unk0029262c* particle, Unk0025d224* state);
+    bool FUN_0025d964(Unk0029262c* particle, Unk0025d224* state);
+    bool FUN_0025dd84(Unk0029262c* particle, Unk0025d224* state);
+
+    // A number out of the range in two halves: the low one, and up to the high one above it. The name is ours.
+    u32 randomIn(const u32& range) {
+        const u32 value = DAT_008b6588[++unk44 & 0xfff];
+        return range >> 16 ? (range & 0xffff) + value % ((range >> 16) + 1) : range & 0xffff;
+    }
+
     // Whether it is in one of the states in which its particles run. The name is ours.
     bool isRunning() const {
         return unk40_24 == 3 || unk40_24 == 5;
@@ -77,7 +124,9 @@ class cParticleManager : public MtObject {
     u32 unk3C_20 : 4;
     u32 unk3C_24 : 4;
     u32 unk3C_28 : 1;
-    u32 unk3C_29 : 3;
+    u32 unk3C_29 : 1;
+    u32 unk3C_30 : 1; // whether the alpha is squared
+    u32 unk3C_31 : 1;
     u32 unk40_0 : 8;  // probably the views it is drawn in
     u32 unk40_8 : 8;  // probably how it is blended
     u32 unk40_16 : 8; // which function draws it

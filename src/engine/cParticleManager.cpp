@@ -26,6 +26,8 @@ cParticleManager::cParticleManager() {
     unk3C_24 = 0;
     unk3C_28 = 0;
     unk3C_29 = 0;
+    unk3C_30 = 0;
+    unk3C_31 = 0;
     unk40_0 = 0;
     unk40_8 = 6;
     unk40_16 = 53;

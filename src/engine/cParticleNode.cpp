@@ -6,7 +6,7 @@ cParticleNode::MyDTI cParticleNode::DTI("cParticleNode", dtiOf<cParticleManager>
 cParticleNode::cParticleNode(u32 type) {
     unk1E8 = 0;
     unk1EC = 0;
-    unk3C_29 |= 1;
+    unk3C_29 = 1;
     for (u32 i = 0; i < 4; ++i) {
         unkA8[i] = DAT_008edb40;
     }
@@ -119,6 +119,121 @@ void cParticleNode::vf40() {
         unk0C &= ~0x10000;
     }
 }
+
+#ifdef NON_MATCHING
+// 7 words differ. In the case that starts the animation, the original holds the flags that choose its way in r2 and
+// the particle memory in r0, and here they are the other way round (5 words). The original also calls an empty member
+// function, which it does not keep, before the wait ends and before it says it is done (2 words).
+bool cParticleNode::vf48() {
+    vf40();
+    switch (unk40_24) {
+        case 0:
+            unk204_0 = unk14->unk11C;
+            unk40_24 = 1;
+        case 1:
+            if (unk204_0) {
+                --unk204_0;
+                break;
+            }
+            unk40_24 = 2;
+        case 2: {
+            countDown();
+            Unk00208c44* trail = getTrail();
+            trail->unk08_16 = 0;
+            trail->unk0C_24 = 0;
+            trail->unk0C_25 = 1;
+            trail->unk0C_26 = 1;
+            trail->unk14 = 0;
+            trail->unk10 = 0;
+            trail->unk4C = 0;
+            trail->unk0C_16 = 0;
+            trail->unk0C_27 = 0;
+            Unk0025d224* state = &getTrail()->unk60;
+            switch (unk3C_12) {
+                case 1:
+                case 2:
+                    FUN_0025d224(trail, state);
+                    break;
+                case 3:
+                case 4:
+                    FUN_0025d874(trail, state);
+                    break;
+                case 5:
+                case 6:
+                    FUN_0025da84(trail, state);
+                    break;
+                default:
+                    state->unk00 = 1.0f;
+                    break;
+            }
+            if (unk3C_30) {
+                state->unk00 *= state->unk00;
+            }
+            unk40_24 = 3;
+        }
+        case 3:
+        case 5: {
+            Unk00208c44* trail = getTrail();
+            trail->unk0C_24 ^= 1;
+            trail->unk0C_25 ^= 1;
+            trail->unk20[trail->unk0C_24] = trail->unk20[trail->unk0C_25];
+            trail->unk0C_0 = 0;
+            ++trail->unk14;
+            Unk0025d224* state = &getTrail()->unk60;
+            bool alive = true;
+            switch (unk3C_12) {
+                case 1:
+                case 2:
+                    alive = FUN_0025d53c(trail, state);
+                    break;
+                case 3:
+                case 4:
+                    alive = FUN_0025d964(trail, state);
+                    break;
+                case 5:
+                case 6:
+                    alive = FUN_0025dd84(trail, state);
+                    break;
+            }
+            if (unk3C_30) {
+                state->unk00 *= state->unk00;
+            }
+            unk1F4 = state->unk00;
+            if (alive) {
+                if (unk230_20 || unk21C_16) {
+                    u32 count = unk0C & 4;
+                    if (count) {
+                        count = unk1F0_0;
+                    }
+                    unk1F0_16 = count;
+                    break;
+                }
+                if (unk218 < 1.0f) {
+                    u32 count = unk0C & 4;
+                    if (count) {
+                        count = unk1F0_0;
+                    }
+                    unk1F0_16 = count;
+                    break;
+                }
+            }
+            unk1F0_16 = 0;
+            vf2C(0);
+            break;
+        }
+        case 6:
+            unk204_0 = randomIn(static_cast<const Unk0025d194*>(unk2C)->unkAC);
+            unk40_24 = 1;
+            break;
+    }
+    unk0C &= ~0x60000000;
+    if (!unk1F0_16 && (unk0C & 0x80000000) && (unk0C & 4)) {
+        unk0C &= ~7;
+        return false;
+    }
+    return true;
+}
+#endif
 
 void cParticleNode::vf4C() {
     vf40();

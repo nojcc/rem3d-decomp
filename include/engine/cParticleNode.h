@@ -9,6 +9,14 @@
 class cParticleNode : public cParticleManager {
     MT_CLASS(cParticleNode)
 
+    // What is kept of a trail, at unk20. The name is ours.
+    struct Unk00208c44 : public Unk0029262c {
+        char unk40[0xc];
+        u32 unk4C;
+        char unk50[0x10];
+        Unk0025d224 unk60;
+    };
+
     cParticleNode(u32 type);
     virtual ~cParticleNode();
     virtual bool vf18(uEffect* effect, u32 no, u32 joint);
@@ -26,6 +34,9 @@ class cParticleNode : public cParticleManager {
     virtual void vf50();
     virtual void vf54(cDraw* context, s32 alpha, void* buffer);
 
+    Unk00208c44* getTrail() { // the name is ours
+        return reinterpret_cast<Unk00208c44*>(unk20);
+    }
     void FUN_002057cc(cDraw* context, f32 alpha); // draws the trail
 
     // Counts down the steps that are left, and puts the place along the trail back. The name is ours.
@@ -50,7 +61,9 @@ class cParticleNode : public cParticleManager {
     f32 unk1F8;
     f32 unk1FC;
     f32 unk200;
-    char unk204[0x14];
+    u32 unk204_0 : 16; // the frames it still waits
+    u32 unk204_16 : 16;
+    char unk208[0x10];
     f32 unk218; // where along a step the trail is
     u32 unk21C_0 : 16;
     u32 unk21C_16 : 16; // the steps that are left
