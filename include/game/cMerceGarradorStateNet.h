@@ -2,16 +2,25 @@
 #define GAME_C_MERCE_GARRADOR_STATE_NET_H
 
 #include "engine/MtObject.h"
+#include "game/UnkHalf.h"
 
 namespace mercs {
 
-// What a state of the Garrador is entered with. Only the size is declared.
+// What a state of the Garrador is entered with. Only the first members are declared.
 class cMerceGarradorStateBaseNet : public MtObject {
     MT_CLASS(cMerceGarradorStateBaseNet)
 
+    // A position as it is sent. The name is ours.
+    struct NetPosition : UnkHalfVector3 {
+        MtVector3 FUN_007055b8() const;
+    };
+
     virtual void vf10(MtPropertyList* list);
 
-    char unk04[0x20];
+    NetPosition unk04;
+    UnkHalf unk0A; // probably a direction
+    NetPosition unk0C;
+    char unk12[0x12];
 };
 
 // What it is entered with after a critical hit. Only the size is declared.

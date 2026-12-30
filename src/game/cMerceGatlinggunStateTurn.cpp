@@ -1,5 +1,5 @@
 #include "game/cMerceGatlinggunState.h"
-#include "game/Unk00707650.h"
+#include "game/cMerceGatlinggunStateNet.h"
 #include "game/uMerceEnemy.h"
 
 namespace mercs {
@@ -7,7 +7,7 @@ namespace mercs {
 void cMerceGatlinggunStateTurn::vf18(uCharaBase* chara, u32 arg, const void* param) {
     cMerceState::vf18(chara, arg, param);
     uMerceEnemy* enemy = static_cast<uMerceEnemy*>(chara);
-    const Unk00707650* packed = static_cast<const Unk00707650*>(param);
+    const cMerceGatlinggunStateBaseNet* packed = static_cast<const cMerceGatlinggunStateBaseNet*>(param);
     unk10 = enemy;
     unk14 = false;
     MtVector3 pos = packed->unk04.FUN_00707650();

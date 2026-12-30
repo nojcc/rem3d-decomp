@@ -1,7 +1,7 @@
 #ifndef GAME_C_MERCE_CHICKEN_STATE_H
 #define GAME_C_MERCE_CHICKEN_STATE_H
 
-#include "game/UnkHalf.h"
+#include "game/cMerceChickenStateNet.h"
 #include "game/cMerceState.h"
 #include "game/uMerceChicken.h"
 
@@ -10,13 +10,6 @@ namespace mercs {
 // What the states of the chicken derive from.
 class cMerceChickenState : public cMerceState {
     MT_CLASS(cMerceChickenState)
-
-    // What a command hands to a state it enters; the name is ours.
-    struct Param {
-        u32 unk00;
-        UnkHalfVector3 unk04; // probably where the chicken is
-        UnkHalf unk0A;        // probably the direction it faces
-    };
 
     cMerceChickenState(u8 unk0C) : cMerceState(unk0C) {
     }

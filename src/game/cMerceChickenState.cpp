@@ -23,7 +23,7 @@ MT_NEW_INSTANCE(cMerceChickenStateDieAir)
 void cMerceChickenState::vf18(uCharaBase* chara, u32 arg, const void* param) {
     cMerceState::vf18(chara, arg, param);
     uMerceEnemy* enemy = static_cast<uMerceEnemy*>(chara);
-    const Param* entry = static_cast<const Param*>(param);
+    const cMerceChickenStateBaseNet* entry = static_cast<const cMerceChickenStateBaseNet*>(param);
     if (entry) {
         enemy->setUnk1128(entry->unk04.FUN_007048c8());
         enemy->setUnk1124(entry->unk0A.toFloat());

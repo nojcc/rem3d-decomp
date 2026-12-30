@@ -61,11 +61,25 @@ struct UnkHalf {
     }
 };
 
+// Three of them. Each class that sends a position packs it in a type of its own, which derives from this.
 struct UnkHalfVector3 {
     UnkHalf x, y, z;
 
-    MtVector3 FUN_007048c8() const;                   // the three as a vector
-    UnkHalfVector3& FUN_00548e0c(const MtVector3& v); // makes the three those of a vector
+    // the three as a vector
+    MtVector3 toVector() const {
+        MtVector3 v;
+        v.x = x.toFloat();
+        v.y = y.toFloat();
+        v.z = z.toFloat();
+        return v;
+    }
+    // makes the three those of a vector
+    void set(const MtVector3& v) {
+        UnkHalf half;
+        x = half.set(v.x);
+        y = half.set(v.y);
+        z = half.set(v.z);
+    }
 };
 
 } // namespace mercs
