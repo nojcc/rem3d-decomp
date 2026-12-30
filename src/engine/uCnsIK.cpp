@@ -334,6 +334,86 @@ void uCnsIK::FUN_00632808(u32 no) {
     unkCBC = no;
 }
 
+// The two tests that let go of a target model are branches in the image and conditional code here, and the
+// registers of the copies that follow differ with it. The image stores the limit coordinate as a word.
+#ifdef NON_MATCHING
+void uCnsIK::vf60(cResource* res) {
+    bool ok = true;
+    if (res) {
+        ok = res->getDTI()->isKindOf(rCnsIK::DTI);
+    }
+    if (ok) {
+        releaseResource(mpCnsIKRes);
+        if (res) {
+            res->FUN_00697924();
+            mpCnsIKRes = static_cast<rCnsIK*>(res);
+            uConstraint::vf60(res);
+            for (s32 i = 0; i < 4; i++) {
+                mJointInfo[i].FUN_00634dbc(-1);
+            }
+            for (s32 i = 0; i < static_cast<rCnsIK*>(res)->mJointNum; i++) {
+                mJointInfo[i].FUN_00634dbc(mpCnsIKRes->mJoint[i].mJntNo);
+                mJointInfo[i].mRotMin = mpCnsIKRes->mJoint[i].mRotMin;
+                mJointInfo[i].mRotMax = mpCnsIKRes->mJoint[i].mRotMax;
+                mJointInfo[i].mReverse = mpCnsIKRes->mJoint[i].mReverse;
+                mJointInfo[i].mOffset = mpCnsIKRes->mJoint[i].mOffset;
+                mJointInfo[i].mScaleOffset = mpCnsIKRes->mJoint[i].mScaleOffset;
+            }
+            mUseScale = mpCnsIKRes->mUseScale;
+            unk16C = mpCnsIKRes->mDir;
+            unk170 = mpCnsIKRes->mUp;
+            mFitDir = mpCnsIKRes->mFitDir;
+            mFitUp = mpCnsIKRes->mFitUp;
+            mEffectorLimitEnable = mpCnsIKRes->mEffectorLimitEnable;
+            mEffPitchMin = mpCnsIKRes->mEffPitchMin;
+            mEffPitchMax = mpCnsIKRes->mEffPitchMax;
+            mEffRotMin = mpCnsIKRes->mEffRotMin;
+            mEffRotMax = mpCnsIKRes->mEffRotMax;
+            mEffDistMin = mpCnsIKRes->mEffDistMin;
+            mEffDistMax = mpCnsIKRes->mEffDistMax;
+            mJointLimitEnable = mpCnsIKRes->mJointLimitEnable;
+            mEffectorTargetModelEnable = mpCnsIKRes->mEffectorTargetModelEnable;
+            unkCB4 = mpCnsIKRes->mEffectorTargetJointNo;
+            if (mpCnsIKRes->mEffectorTargetModel) {
+                unkCB0 = 0;
+                unkCC4 = false;
+            }
+            mUpVectorTargetModelEnable = mpCnsIKRes->mUpVectorTargetModelEnable;
+            unkCBC = mpCnsIKRes->mUpVectorTargetJointNo;
+            if (mpCnsIKRes->mUpVectorTargetModel) {
+                unkCB8 = 0;
+                unkCC6 = false;
+            }
+            mCollisionEnable = mpCnsIKRes->mCollisionEnable;
+            mHeelOffset = mpCnsIKRes->mHeelOffset;
+            mHeelHeight = MtMax(mpCnsIKRes->mHeelHeight, 0.0f);
+            unkAE8 = mpCnsIKRes->mFit;
+            unkAEC = mpCnsIKRes->mCheckGroundLengthUpper;
+            unkAF0 = mpCnsIKRes->mCheckGroundLengthLower;
+            unkB0C = mpCnsIKRes->mGroundLevel;
+            unkAE9 = mpCnsIKRes->mGroundDistAdapt;
+            unkB18 = mpCnsIKRes->mEffLimitMode;
+            unkB1C = mpCnsIKRes->mJointLimitMode;
+            unkB20 = mpCnsIKRes->mCollisionMode;
+            unkB24 = mpCnsIKRes->mEffectorBehavior;
+            unkC88 = mpCnsIKRes->unk288;
+            unkC8C = mpCnsIKRes->unk28C;
+            unkB28 = mpCnsIKRes->mLimitCoord;
+            unkB30 = mpCnsIKRes->mLimitCoordOffset;
+            mEffectorControl = mpCnsIKRes->mEffectorControl;
+            const MtMatrix& offset = mpCnsIKRes->mOffsetMat;
+            mOffsetMat.v[0] = offset.v[0];
+            mOffsetMat.v[1] = offset.v[1];
+            mOffsetMat.v[2] = offset.v[2];
+            mOffsetMat.v[3] = offset.v[3];
+            mCenterRefJntNo = mpCnsIKRes->mCenterRefJntNo;
+            mCenterPosOffset = mpCnsIKRes->mCenterPosOffset;
+            mTransScale = mpCnsIKRes->mTransScale;
+        }
+    }
+}
+#endif
+
 cResource* uCnsIK::vf64() {
     return mpCnsIKRes;
 }

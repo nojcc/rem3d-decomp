@@ -5,6 +5,7 @@
 #include "engine/Unk0017b300.h"
 #include "engine/MtVector.h"
 #include "engine/cResource.h"
+#include "engine/rCnsIK.h"
 #include "engine/sCollision.h"
 #include "engine/uConstraint.h"
 
@@ -143,7 +144,7 @@ class uCnsIK : public uConstraint {
 
     MtMatrix unk68; // the effector's rotation
     MtVector3 unkA8;
-    cResource* mpCnsIKRes;
+    rCnsIK* mpCnsIKRes;
     u32 unkBC;     // "IK Status"
     s32 mJointNum; // the number of joints in use, from the first
     s32 mEffNo;    // the last of them
@@ -186,8 +187,7 @@ class uCnsIK : public uConstraint {
     u8 unkB20Pad[3];
     u8 unkB24; // "Effector Behavior"
     u8 unkB24Pad[3];
-    u8 unkB28; // "Limit Coordinate"
-    u8 unkB28Pad[3];
+    s32 unkB28;       // "Limit Coordinate"
     MtVector3 unkB30; // "Limit Coordinate Offset"
     u32 mEffectorControl;
     u32 unkB44;
