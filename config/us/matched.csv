@@ -3553,6 +3553,7 @@ address,name,unit
 0062ea28,_ZN6uCnsIK12FUN_0062ea28Ej,src/engine/uCnsIK
 0062ea3c,_ZN6uCnsIK12FUN_0062ea3cEfff,src/engine/uCnsIK
 0062eeb8,_ZN6uCnsIK4vf10EP14MtPropertyList,src/engine/uCnsIK
+00630184,_ZN6uCnsIK12FUN_00630184Ev,src/engine/uCnsIK
 00630234,_ZN6uCnsIK12FUN_00630234ERK8MtMatrix,src/engine/uCnsIK
 006324bc,_ZN6uCnsIK12FUN_006324bcEv,src/engine/uCnsIK
 006324c4,_ZN6uCnsIK12FUN_006324c4Ej,src/engine/uCnsIK

@@ -276,19 +276,15 @@ u32 uCnsIK::FUN_006352f4() {
     return unkBC;
 }
 
-// The image loads the constant 1 before it stores y.
-#ifdef NON_MATCHING
 MtMatrix uCnsIK::FUN_00630184() {
     MtMatrix m;
     m.v[0] = unk68.v[0];
     m.v[1] = unk68.v[1];
     m.v[2] = unk68.v[2];
     m.v[3] = unk68.v[3];
-    const MtVector3& pos = mEffectorPos;
-    m.v[3] = MtVector4(pos.x, pos.y, pos.z, 1.0f);
+    m.v[3] = MtVector4(mEffectorPos, 1.0f);
     return m;
 }
-#endif
 
 void uCnsIK::FUN_00630234(const MtMatrix& m) {
     MtMatrix& d = unk68;
