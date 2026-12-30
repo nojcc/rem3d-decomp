@@ -48,7 +48,7 @@ class uMerceEnemy : public uEnemyBase {
     virtual void vfD4(const Unk00498bf0& hit);           // probably counts the hit's damage
     virtual f32 vfD8(const Unk00498bf0& hit, f32 value); // probably changes the damage
     virtual void vfDC(u32 state, u32 arg1);              // enters the state of a number
-    virtual bool vfE0();
+    virtual bool vfE0(u32 state);
     virtual void vfE4();
     virtual void vfE8();
     virtual void vfEC();

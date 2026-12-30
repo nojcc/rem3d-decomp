@@ -1204,6 +1204,14 @@ vaddr,name,unit
 008aba60,.data,src/game/uCameraManage
 008aba70,.data,src/game/cCharaStateBase
 008abad8,.data,src/game/cNeckControl
+008abb98,_ZN5mercs7uMajini12DAT_008abb98E,
+008abb9c,_ZN5mercs7uMajini12DAT_008abb9cE,
+008abba0,_ZN5mercs7uMajini12DAT_008abba0E,
+008abba4,_ZN5mercs7uMajini12DAT_008abba4E,
+008abba8,_ZN5mercs7uMajini12DAT_008abba8E,
+008abbac,_ZN5mercs7uMajini12DAT_008abbacE,
+008abbb0,_ZN5mercs7uMajini12DAT_008abbb0E,
+008abbb4,_ZN5mercs7uMajini12DAT_008abbb4E,
 008ac000,.data,src/game/cMerceState
 008ac680,DAT_008ac680,
 008ac684,DAT_008ac684,

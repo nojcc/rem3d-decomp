@@ -389,7 +389,7 @@ bool uMerceEnemy::vfF4() {
     return false;
 }
 
-bool uMerceEnemy::vfE0() {
+bool uMerceEnemy::vfE0(u32 state) {
     return true;
 }
 

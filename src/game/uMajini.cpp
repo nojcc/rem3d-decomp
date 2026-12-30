@@ -1,8 +1,21 @@
 #include "game/uMajini.h"
+#include "game/classId.h"
+#include "game/getDistanceSq.h"
+#include "game/sItem.h"
+#include "game/uWeapon.h"
 
 #include <string.h>
 
 namespace mercs {
+
+f32 uMajini::DAT_008abb98 = 1.0f;
+f32 uMajini::DAT_008abb9c = 2.0f;
+f32 uMajini::DAT_008abba0 = 1.6f;
+f32 uMajini::DAT_008abba4 = 1.3f;
+f32 uMajini::DAT_008abba8 = 1.2f;
+f32 uMajini::DAT_008abbac = 1.3f;
+f32 uMajini::DAT_008abbb0 = 1.3f;
+f32 uMajini::DAT_008abbb4 = 1.2f;
 
 MT_NEW_INSTANCE(uMajini)
 
@@ -156,8 +169,288 @@ u32 uMajini::vf94(const Unk00498bf0& hit) {
     return 2;
 }
 
+void uMajini::vfC0(s32 state) {
+    u32 no = 0;
+    switch (state) {
+        case 1:
+            no = 102;
+            break;
+        case 2:
+            no = 103;
+            break;
+        case 3:
+        case 15:
+            no = 106;
+            break;
+        case 4:
+            no = 107;
+            break;
+        case 5:
+            no = 108;
+            break;
+        case 6:
+            no = 109;
+            break;
+        case 7:
+            no = 110;
+            break;
+        case 8:
+            no = 111;
+            break;
+        case 9:
+            no = 112;
+            break;
+        case 10:
+            no = 113;
+            break;
+        case 11:
+            no = 114;
+            break;
+        case 12:
+            no = 115;
+            break;
+        case 13:
+            no = 104;
+            break;
+        case 14:
+            no = 105;
+            break;
+        case 16:
+            no = 116;
+            break;
+        case 17:
+            no = 117;
+            break;
+        case 18:
+            no = 118;
+            break;
+        case 19:
+            no = 119;
+            break;
+        case 20:
+            no = 120;
+            break;
+    }
+    vfDC(no, 0);
+}
+
+u32 uMajini::vfC4(s32 state) {
+    u32 result = 0;
+    switch (state) {
+        case 11:
+        case 12:
+            result = 3;
+            break;
+        case 1:
+            result = 1;
+            break;
+        case 6:
+        case 7:
+            result = 4;
+            break;
+        case 16:
+        case 17:
+            result = 6;
+            break;
+        case 4:
+            result = 2;
+            break;
+        case 20:
+        case 21:
+            result = 5;
+            break;
+    }
+    return result;
+}
+
+bool uMajini::vfE0(u32 state) {
+    bool result = true;
+    if (state != 87 && state != 89) {
+        s32 now = mStateManager->unk3C;
+        if (now >= 83 && now <= 91) {
+            result = false;
+        }
+    }
+    return result;
+}
+
 bool uMajini::vfF4() {
     return unk1444 == 2;
+}
+
+#ifdef NON_MATCHING
+// The original keeps one zero in a register across the call, for the argument and for the pointer.
+void uMajini::FUN_005740cc() {
+    if (unk1398 == ID_WP_GND_HAND_EM || unk1398 == ID_WP_GND_FLASH_EM) {
+        if (unk138C) {
+            if (unk138C->mBeFlag == 2 || unk138C->mBeFlag == 1) {
+                unk138C->vf3C();
+            }
+            unk138C->vf40(0, -1);
+            unk138C = 0;
+        }
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+// The original puts the offset of unk13F0 in a register to read it, and holds unkCB0 and the members' base in other
+// registers.
+void uMajini::FUN_00575bd4() {
+    s32 state = mStateManager->unk3C;
+    if (unkCB0.test(1) && static_cast<u32>(state) <= 8) {
+        unkCB0.reset(1);
+    }
+    if (unkCB0.test(0) && unk1414 == 0) {
+        if (unk13F0 && (unk1410 & 0x100000) && state != 0 && state != 1) {
+            return;
+        }
+        switch (state) {
+            case -1:
+            case 9:
+            case 58:
+            case 59:
+            case 83:
+            case 84:
+            case 85:
+            case 86:
+            case 87:
+            case 88:
+            case 89:
+            case 90:
+            case 91:
+                break;
+            default:
+                unkCB0.reset(0);
+                break;
+        }
+    }
+}
+#endif
+
+bool uMajini::FUN_00576408(u32 no, u32 attr, f32 interp, f32 frame, f32 speed) {
+    return uCharaBase::vf68(0, FUN_005788e4(no), attr, interp, frame, speed);
+}
+
+u32 uMajini::FUN_005788e4(u32 no) {
+    if ((unk1410 & 0x100) && static_cast<u8>(no >> 8) == 0) {
+        no = (no & 0xff) | 0x100;
+    }
+    if (unk1394 == ID_WP_SCYTHE && static_cast<u8>(no >> 8) == 0) {
+        no = (no & 0xff) | 0x200;
+    }
+    return no;
+}
+
+#ifdef NON_MATCHING
+// The original returns through ip and reads unk13E4 by adding to this; here the result is in r3.
+bool uMajini::FUN_00578f30() {
+    bool near = false;
+    if (mpTarget) {
+        f32 rangeSq = unk16E0 * unk16E0;
+        if (unk13E4 == 2) {
+            rangeSq = unk1704 * unk1704;
+        }
+        if (getDistanceSq(mPos, static_cast<uCharaBase*>(mpTarget)->mPos) < rangeSq) {
+            near = true;
+        }
+    }
+    return near;
+}
+#endif
+
+void uMajini::FUN_0057d4b8(u32 id) {
+    switch (id) {
+        case ID_WP_SHIELD_METAL:
+            if (unk1394 == ID_WP_STUN_ROD) {
+                unk1398 = id;
+            }
+            break;
+        case ID_WP_GND_HAND_EM:
+        case ID_WP_GND_FLASH_EM:
+            if (unk1394 == ID_WP_STUN_ROD || unk1394 == ID_WP_COMBAT_KNIFE) {
+                unk1398 = id;
+            }
+            break;
+        case ID_WP_SHIELD_WOOD:
+            if (unk1394 == ID_WP_FLAIL) {
+                unk1398 = id;
+            }
+            break;
+        default:
+            unk1398 = ID_NONE;
+            break;
+    }
+}
+
+void uMajini::FUN_0057e2f0(bool on) {
+    if (on) {
+        if (unk1394 == ID_WP_STUN_ROD) {
+            mCharaEffect->FUN_005c4e58(21, -1, &unk1408);
+        } else if (unk1410 & 0x20) {
+            mCharaEffect->FUN_005c4e58(22, -1, &unk1408);
+        }
+    } else {
+        unk1408.FUN_005c6668();
+    }
+}
+
+u32 uMajini::FUN_0057e424() {
+    return unk13E4;
+}
+
+void uMajini::FUN_0057e630(u32 type) {
+    unk13E4 = type;
+}
+
+#ifdef NON_MATCHING
+// The original loads the instance of sItem before it puts 13 on the stack.
+void uMajini::FUN_0057e77c(bool move) {
+    unk138C = sItem::getInstance()->FUN_0055f574(this, unk1398, move, 13);
+    unk138C->putDraw(true);
+}
+#endif
+
+f32 uMajini::FUN_0057e9c8() {
+    f32 speed = DAT_008abb98;
+    switch (mStateManager->unk3C) {
+        case 2:
+            if (DAT_008abb9c != 1.0f) {
+                speed = DAT_008abb9c;
+            }
+            break;
+        case 6:
+            if (DAT_008abba0 != 1.0f) {
+                speed = DAT_008abba0;
+            }
+            break;
+        case 11:
+            if (DAT_008abba4 != 1.0f) {
+                speed = DAT_008abba4;
+            }
+            break;
+        case 16:
+            if (DAT_008abbac != 1.0f) {
+                speed = DAT_008abbac;
+            }
+            break;
+        case 17:
+            if (DAT_008abbb0 != 1.0f) {
+                speed = DAT_008abbb0;
+            }
+            break;
+        case 13:
+            if (DAT_008abba8 != 1.0f) {
+                speed = DAT_008abba8;
+            }
+            break;
+        case 18:
+            if (DAT_008abbb4 != 1.0f) {
+                speed = DAT_008abbb4;
+            }
+            break;
+    }
+    return speed;
 }
 
 } // namespace mercs

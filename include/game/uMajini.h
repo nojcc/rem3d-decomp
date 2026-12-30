@@ -33,9 +33,9 @@ class uMajini : public uMerceEnemy {
     virtual u32 vfB0() const;
     virtual void vfB4(const Unk00498bf0& hit, cCharaEffect::Handle& effect);
     virtual void vfC0(s32 state);
-    virtual void vfC4();
+    virtual u32 vfC4(s32 state);
     virtual void vfDC(u32 state, u32 arg1);
-    virtual bool vfE0();
+    virtual bool vfE0(u32 state);
     virtual bool vfF4();
     virtual void vf114();
     virtual void vf118();
@@ -49,6 +49,28 @@ class uMajini : public uMerceEnemy {
     virtual void vf134();
     virtual void vf138();
     virtual void vf13C();
+
+    void FUN_00575bd4(); // probably clears flags of unkCB0 by the state
+    void FUN_005740cc(); // probably puts the second weapon away if it is a grenade
+    bool FUN_00576408(u32 no, u32 attr, f32 interp, f32 frame, f32 speed); // probably plays a motion
+    u32 FUN_005788e4(u32 no);     // probably the number of a motion in the bank it uses
+    bool FUN_00578f30();          // probably whether the target is within walking range of a parasite
+    void FUN_0057d4b8(u32 id);    // probably sets the second weapon, if the first allows it
+    void FUN_0057e2f0(bool on);   // probably starts or ends the effects of its weapon
+    u32 FUN_0057e424();           // the getter of "PlagaType"
+    void FUN_0057e630(u32 type);  // the setter of "PlagaType"
+    void FUN_0057e77c(bool move); // probably takes the second weapon out
+    f32 FUN_0057e9c8();           // probably the speed of the motion of the state
+
+    // The speeds of the property list's group "追加配置モーション速度", motion speeds for added placements.
+    static f32 DAT_008abb98; // "デフォルト速度" (default)
+    static f32 DAT_008abb9c; // "歩き速度" (walking)
+    static f32 DAT_008abba0; // "走り速度" (running)
+    static f32 DAT_008abba4; // "よじ登り速度" (climbing up)
+    static f32 DAT_008abba8; // "飛び降り速度" (jumping down)
+    static f32 DAT_008abbac; // "壁のぼり速度" (climbing a wall)
+    static f32 DAT_008abbb0; // "壁越え速度" (crossing a wall)
+    static f32 DAT_008abbb4; // "窓飛び降り速度" (jumping from a window)
 
     s32 mDominantArm;
     uWeapon* mpWeapon;

@@ -25,7 +25,7 @@ class uEnemyBase : public uCharaBase {
     virtual void vf90();
     // The original has zero in the slots of vfC0 and vfC4: nothing is known of these bodies.
     virtual void vfC0(s32 state);
-    virtual void vfC4();
+    virtual u32 vfC4(s32 state);
 
     // Targets a character, or no one.
     void FUN_004f3bbc(uCharaBase* target);
