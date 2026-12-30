@@ -2584,6 +2584,7 @@ address,name,unit
 00582374,_ZN5mercs11Unk0089211c12FUN_00582374ERKNS_11Unk00586298E,src/game/uPlayer
 005823f0,_ZN5mercs11Unk0089211c12FUN_005823f0ERKNS_11Unk00583d28E,src/game/uPlayer
 00582404,_ZN5mercs11Unk0089211c12FUN_00582404Ev,src/game/uPlayer
+00583098,_ZN5mercs7uPlayer4vf94ERKNS_11Unk00498bf0E,src/game/uPlayer
 005830f8,_ZN5mercs7uPlayer4vfBCERKNS_11Unk00498bf0E,src/game/uPlayer
 0058428c,_ZN5mercs7uPlayer12FUN_0058428cEb,src/game/uPlayer
 005861c4,_ZN5mercs7uPlayer12FUN_005861c4Ev,src/game/uPlayer

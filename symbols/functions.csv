@@ -2725,6 +2725,7 @@ vaddr,name,mangled
 00515b00,mercs::uMerceChainSawRed::~uMerceChainSawRed,_ZN5mercs17uMerceChainSawRedD0Ev
 00517414,mercs::Unk00517414::Unk00517414,_ZN5mercs11Unk00517414C1EPNS_10uCharaBaseEj
 005175e0,mercs::cCharaStateManager::FUN_005175e0,_ZN5mercs18cCharaStateManager12FUN_005175e0EPK5MtDTIjPKv
+00517a60,mercs::uPlayer::vfAC,_ZN5mercs7uPlayer4vfACEj
 00517a84,mercs::cCharaStateManager::FUN_00517a84,_ZN5mercs18cCharaStateManager12FUN_00517a84Ej
 005180e4,mercs::cCharaStateManager::FUN_005180e4,_ZN5mercs18cCharaStateManager12FUN_005180e4EPNS_11Unk00517414E
 00518108,mercs::cCharaStateManager::FUN_00518108,_ZN5mercs18cCharaStateManager12FUN_00518108Ev
@@ -3389,6 +3390,7 @@ vaddr,name,mangled
 00582374,mercs::Unk0089211c::FUN_00582374,_ZN5mercs11Unk0089211c12FUN_00582374ERKNS_11Unk00586298E
 005823f0,mercs::Unk0089211c::FUN_005823f0,_ZN5mercs11Unk0089211c12FUN_005823f0ERKNS_11Unk00583d28E
 00582404,mercs::Unk0089211c::FUN_00582404,_ZN5mercs11Unk0089211c12FUN_00582404Ev
+00583098,mercs::uPlayer::vf94,_ZN5mercs7uPlayer4vf94ERKNS_11Unk00498bf0E
 005830f8,mercs::uPlayer::vfBC,_ZN5mercs7uPlayer4vfBCERKNS_11Unk00498bf0E
 0058322c,mercs::uPlayer::FUN_0058322c,_ZN5mercs7uPlayer12FUN_0058322cEv
 00583d28,mercs::uPlayer::FUN_00583d28,_ZN5mercs7uPlayer12FUN_00583d28ERKNS_11Unk00583d28E

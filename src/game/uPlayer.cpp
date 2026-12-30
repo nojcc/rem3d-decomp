@@ -98,6 +98,16 @@ void uPlayer::FUN_0058428c(bool on) {
     }
 }
 
+u32 uPlayer::vf94(const Unk00498bf0& hit) {
+    u32 result = 0;
+    if (unkCC0 != 1) {
+        result = 2;
+    } else if (!vfA4()) {
+        result = mStateManager->unk14 && mPlayerFlag.test(0) ? 2 : 1;
+    }
+    return result;
+}
+
 uCameraManage* uPlayer::FUN_005861c4() {
     return unkCC0 == 3 ? static_cast<sGameCamera*>(DAT_008be7a8)->unkD90
                        : static_cast<sGameCamera*>(DAT_008be7a8)->unkD8C;
@@ -244,6 +254,12 @@ void uPlayer::vf8C() {
         mUpperStatus = 0;
     }
     mUpperStateManager.FUN_005181e8();
+}
+
+// The original forms the address of mUpperStateManager before it moves the number into r1.
+void uPlayer::vfAC(u32 no) {
+    uCharaBase::vfAC(no);
+    mUpperStateManager.FUN_00517a84(no);
 }
 
 // The original calls FUN_0070d710 at the end of this; here the compiler inlines it instead.
