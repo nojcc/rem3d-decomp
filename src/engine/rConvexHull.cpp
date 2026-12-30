@@ -92,14 +92,6 @@ void rConvexHull::vf3C() {
     mSphere.r = 0.0f;
 }
 
-// The point through the matrix and divided by its fourth number, or 0 where that is 0. The name is ours.
-static inline MtVector3 project(const MtMatrix& m, const MtVector3& p) {
-    f32 w = m.v[0].w * p.x + m.v[3].w + (m.v[1].w * p.y + m.v[2].w * p.z);
-    f32 inverse = w == 0.0f ? 0.0f : 1.0f / w;
-    MtVector3 moved = transform(m, p);
-    return MtVector3(moved.x * inverse, moved.y * inverse, moved.z * inverse);
-}
-
 cResource* cGeomConvexHull::getResource() {
     return mpResource;
 }

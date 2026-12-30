@@ -120,4 +120,22 @@ inline MtVector3 transform(const MtMatrix& m, const MtVector3& p) {
                      m.v[0].z * x + m.v[1].z * y + m.v[2].z * z + m.v[3].z);
 }
 
+// The product of two matrices, a row at a time. The name is ours.
+static inline MtMatrix product(const MtMatrix& a, const MtMatrix& b) {
+    MtMatrix out;
+    out.v[0] = rowTimes(a.v[0], b);
+    out.v[1] = rowTimes(a.v[1], b);
+    out.v[2] = rowTimes(a.v[2], b);
+    out.v[3] = rowTimes(a.v[3], b);
+    return out;
+}
+
+// The point through the matrix and divided by its fourth number, or 0 where that is 0. The name is ours.
+static inline MtVector3 project(const MtMatrix& m, const MtVector3& p) {
+    f32 w = m.v[0].w * p.x + m.v[3].w + (m.v[1].w * p.y + m.v[2].w * p.z);
+    f32 inverse = w == 0.0f ? 0.0f : 1.0f / w;
+    MtVector3 moved = transform(m, p);
+    return MtVector3(moved.x * inverse, moved.y * inverse, moved.z * inverse);
+}
+
 #endif

@@ -5,16 +5,6 @@
 
 #include <math.h>
 
-// The product of two matrices, a row at a time. The name is ours.
-static inline MtMatrix product(const MtMatrix& a, const MtMatrix& b) {
-    MtMatrix out;
-    out.v[0] = rowTimes(a.v[0], b);
-    out.v[1] = rowTimes(a.v[1], b);
-    out.v[2] = rowTimes(a.v[2], b);
-    out.v[3] = rowTimes(a.v[3], b);
-    return out;
-}
-
 MT_NEW_INSTANCE(MtGeomOBB)
 
 MtGeomOBB::~MtGeomOBB() {
