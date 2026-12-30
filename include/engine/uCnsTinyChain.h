@@ -124,7 +124,7 @@ class uCnsTinyChain : public uCnsGroup {
         MtVector4 unkD0;
         MtVector3 unkE0; // probably the direction to the next joint at rest
         f32 mLen;
-        u32 unkF4;
+        f32 unkF4; // probably how far the next joint is now
         u32 unkF8; // probably set for a joint that does not swing
         f32 unkFC;
         f32 unk100;
@@ -158,6 +158,7 @@ class uCnsTinyChain : public uCnsGroup {
         void FUN_002114e4(u32 no); // tests the link from joint no to the next against mpModelColRes
         void FUN_002102bc();       // gives mNode the chain's shapes
         void FUN_0020f088();       // keeps neighbouring joints their length apart
+        void FUN_0020f3b4();       // turns each swinging joint to face the next one
 
         // The accessors of the properties "AttrCollision" and "AttrForce". The names are ours.
         u32 FUN_0021192c() {

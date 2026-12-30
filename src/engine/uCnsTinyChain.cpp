@@ -137,6 +137,75 @@ void uCnsTinyChain::cChainGroup::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }
 
+// The turn that takes one direction of length 1 to another. The name is ours.
+static inline MtQuaternion rotationBetween(const MtVector3& from, const MtVector3& to) {
+    MtQuaternion q;
+    f32 dot = MtDot(to, from);
+    if (dot < -0.999f) {
+        // half a turn about any axis square to from
+        const MtVector3 other = fabsf(from.x) < 0.01f   ? DAT_008edae0
+                                : fabsf(from.y) < 0.01f ? DAT_008edaf0
+                                                        : DAT_008edb00;
+        MtVector3 axis = MtCross(from, other);
+        axis *= 1.0f / axis.length();
+        const f32 half = MT_PI * 0.5f;
+        q.w = cosf(half);
+        const f32 s = sinf(half);
+        q.x = axis.x * s;
+        q.y = axis.y * s;
+        q.z = axis.z * s;
+    } else {
+        const f32 s = sqrtf((dot + 1.0f) * 2.0f);
+        const MtVector3 axis = MtCross(from, to);
+        const f32 scale = 1.0f / s;
+        q.x = axis.x * scale;
+        q.y = axis.y * scale;
+        q.z = axis.z * scale;
+        q.w = s * 0.5f;
+    }
+    return q;
+}
+
+// NON_MATCHING: the original has the whole product of the two matrices in place, where ours calls rowTimes, picks the
+// axis for a half turn with branches and keeps other values in other registers (0x20f3b4).
+#ifdef NON_MATCHING
+void uCnsTinyChain::cChainGroup::FUN_0020f3b4() {
+    if (!unk18) {
+        return;
+    }
+    for (u32 i = 1; i < mNodeNum; i++) {
+        cChainNode* node = mpChainNodes[i - 1];
+        if (node->mRotMode != 0) {
+            continue;
+        }
+        cChainNode* next = mpChainNodes[i];
+        MtVector3 dir = MtVector3(next->mMat.v[3]) - MtVector3(node->mMat.v[3]);
+        next->unkF4 = dir.length();
+        MtQuaternion q;
+        if (next->unkF4 > FLT_EPSILON) {
+            MtVector3 rest = rotate(node->unkE0, unk68);
+            rest *= 1.0f / rest.length();
+            dir *= 1.0f / next->unkF4;
+            q = rotationBetween(rest, dir);
+        } else {
+            q = DAT_008edca0;
+        }
+        const MtVector4 pos = node->mMat.v[3];
+        quatToMatrix(q, node->mMat);
+        node->mMat = product(unk68, node->mMat);
+        node->mMat.v[3] = pos;
+    }
+    if (mNodeNum >= 2) {
+        cChainNode* last = mpChainNodes[mNodeNum - 1];
+        if (last->mRotMode == 0) {
+            last->mMat.v[0] = mpChainNodes[mNodeNum - 2]->mMat.v[0];
+            last->mMat.v[1] = mpChainNodes[mNodeNum - 2]->mMat.v[1];
+            last->mMat.v[2] = mpChainNodes[mNodeNum - 2]->mMat.v[2];
+        }
+    }
+}
+#endif
+
 // NON_MATCHING: ours inlines FUN_002165cc and FUN_00216238, which the original calls (0x210068). Where they are
 // called, mR is loaded after the centre's z is stored, not before it.
 #ifdef NON_MATCHING
