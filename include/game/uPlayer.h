@@ -84,6 +84,8 @@ class uPlayer : public uCharaBase {
     void FUN_00581b54(const MtVector3& target, f32 time); // probably turns to face a point
     void FUN_00581bfc(f32 angle, f32 time);               // probably turns to an angle
     void FUN_00588270();
+    void FUN_00585588(); // probably what is done once it has been hit
+    void FUN_00586b24();
     u32 FUN_0058a378(); // zero
     bool FUN_00589400();
     void FUN_0058446c(f32 angle);                   // turns the waist up or down

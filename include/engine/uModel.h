@@ -7,11 +7,11 @@
 #include "engine/MtMatrix.h"
 #include "engine/MtQuaternion.h"
 #include "engine/Unk0066def8.h"
+#include "engine/rMotionList.h"
 #include "engine/uBaseModel.h"
 
 class cDraw;
 class cResource;
-class rMotionList;
 
 // A model in the world, with joints that motions move. Members declared as properties have the engine's names; the
 // others are named after their offsets or have names of ours.
@@ -282,11 +282,12 @@ class uModel : public uBaseModel {
     void FUN_0063febc();        // sorts unk264 by the joints' depths
     u32 FUN_0063f6cc();         // how many motion lists there are
     void FUN_0063f6d4(u32 num); // does nothing: the motion lists' resize
-    rMotionList* FUN_0063ff84(u32 bank);            // the motion list of a bank
-    u32 FUN_00640ea0(JointDAGNode* node);           // the node's depth, working out those below it
-    void FUN_00640f40();                            // "Update Joint Dependency"
-    Joint* FUN_006428b8(u32 index);                 // one of unk25C
-    void FUN_0063ceb4(rMotionList* list, u32 bank); // probably sets the motion list of a bank
+    rMotionList* FUN_0063ff84(u32 bank);             // the motion list of a bank
+    u32 FUN_00640ea0(JointDAGNode* node);            // the node's depth, working out those below it
+    void FUN_00640f40();                             // "Update Joint Dependency"
+    Joint* FUN_006428b8(u32 index);                  // one of unk25C
+    const rMotionList::Motion* FUN_0063ce68(u32 no); // the motion of that number, or none
+    void FUN_0063ceb4(rMotionList* list, u32 bank);  // probably sets the motion list of a bank
 };
 
 #endif

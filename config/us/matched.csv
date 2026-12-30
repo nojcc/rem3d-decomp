@@ -4851,6 +4851,7 @@ address,name,unit
 0070c160,_ZNK5mercs6FlyOut5MyDTI11newInstanceEv,src/game/PlayerActionState
 0070c1bc,_ZNK5mercs9ClimbOver5MyDTI11newInstanceEv,src/game/PlayerActionState
 0070d710,_ZNK5mercs7uPlayer12FUN_0070d710Ev,src/game/uPlayer
+0070d894,_ZNK5mercs7uPlayer12FUN_0070d894Ej,src/game/uPlayer
 0070d968,_ZNK5mercs7uPlayer12FUN_0070d968Ev,src/game/uPlayer
 0070d9fc,_ZNK5mercs7uPlayer12FUN_0070d9fcEv,src/game/uPlayer
 0070da70,_ZNK5mercs7uPlayer12FUN_0070da70Eb,src/game/uPlayer

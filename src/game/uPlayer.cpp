@@ -1,5 +1,7 @@
 #include "game/uPlayer.h"
+#include "engine/sMain.h"
 #include "engine/sPad.h"
+#include "game/PlayerActionState.h"
 #include "game/Unk004e6120.h"
 #include "game/Unk0089211c.h"
 #include "game/cAttackParam.h"
@@ -188,6 +190,62 @@ void uPlayer::FUN_0058852c(cResource* resource, u32 no) {
 }
 
 #ifdef NON_MATCHING
+// The original keeps the 1 it stores to unkF4A and the 0 of the other stores in saved registers from before the first
+// test on, reads the motion's unk9C before the branch on the motion, and tests the address of mMotion[1] in one
+// register while it forms the address of its mBlend from this plus one motion's size.
+void uPlayer::vf8C() {
+    f32 time = 1.0f / sMain::mpInstance->getFps() * getDeltaTime();
+    if (unkF40 > 0.0f) {
+        unkF40 -= time;
+        if (unkF40 <= 0.0f) {
+            unkF40 = 0.0f;
+            unkF3C = 0;
+        }
+    }
+    if (FUN_006fcb84()) {
+        FUN_00585588();
+    } else if (unkF48) {
+        unkF4A = 0;
+        u32 state = unkF48;
+        u32 old = state;
+        if (mSkillManager->FUN_005aa234()) {
+            switch (state) {
+                case 1:
+                case 2:
+                case 4:
+                    state = 6;
+                    break;
+                case 3:
+                case 5:
+                    state = 7;
+                    break;
+            }
+        }
+        unkF48 = state;
+        if (unkF48 != old) {
+            unkF4A = 1;
+        }
+        const rMotionList::Motion* motion = FUN_0063ce68(unkF48 + 0x100);
+        if (motion) {
+            u32 next = motion->unk9C ? 17 : 16;
+            ActionCommandParam param;
+            param.mTargetSerialID = unkF44;
+            mStateManager->FUN_00518514(next, unkF48, &param);
+        }
+        unkF44 = -1;
+        unkF48 = 0;
+    }
+    FUN_00586b24();
+    uCharaBase::vf8C();
+    if (mUpperStatus == 4) {
+        if (getMotion(1)) {
+            getMotion(1)->mBlend = 1.0f;
+        }
+        mUpperStatus = 0;
+    }
+    mUpperStateManager.FUN_005181e8();
+}
+
 // The original calls FUN_0070d710 at the end of this; here the compiler inlines it instead.
 bool uPlayer::FUN_0058a9e4() {
     if (unkED0 != 2) {
@@ -359,6 +417,27 @@ bool uPlayer::FUN_0070d710() const {
         return false;
     }
     return true;
+}
+
+bool uPlayer::FUN_0070d894(u32 no) const {
+    if (!sPad::mpInstance->FUN_006f85b8() || mActiveStatus == 3 || unkED0 == 2) {
+        return false;
+    }
+    if (FUN_006fcb84()) {
+        return false;
+    }
+    if ((mUpperStatus == 2 || mLowerStatus == 8) && !isSequence<0x4000000>(this)) {
+        return false;
+    }
+    bool result = false;
+    switch (no) {
+        case 0:
+            return mActiveStatus != 2 && !unkCB0.test(0);
+        case 1:
+            result = !unkCB0.test(0);
+            break;
+    }
+    return result;
 }
 
 bool uPlayer::FUN_0070d968() const {

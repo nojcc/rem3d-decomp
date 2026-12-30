@@ -3384,9 +3384,11 @@ vaddr,name,mangled
 0058322c,mercs::uPlayer::FUN_0058322c,_ZN5mercs7uPlayer12FUN_0058322cEv
 00583d28,mercs::uPlayer::FUN_00583d28,_ZN5mercs7uPlayer12FUN_00583d28ERKNS_11Unk00583d28E
 0058428c,mercs::uPlayer::FUN_0058428c,_ZN5mercs7uPlayer12FUN_0058428cEb
+00585588,mercs::uPlayer::FUN_00585588,_ZN5mercs7uPlayer12FUN_00585588Ev
 005861c4,mercs::uPlayer::FUN_005861c4,_ZN5mercs7uPlayer12FUN_005861c4Ev
 005861f4,mercs::uPlayer::FUN_005861f4,_ZN5mercs7uPlayer12FUN_005861f4ERKNS_11Unk005861f4E
 00586298,mercs::uPlayer::FUN_00586298,_ZN5mercs7uPlayer12FUN_00586298ERKNS_11Unk00586298E
+00586b24,mercs::uPlayer::FUN_00586b24,_ZN5mercs7uPlayer12FUN_00586b24Ev
 0058789c,mercs::uCharaBase::FUN_0058789c,_ZN5mercs10uCharaBase12FUN_0058789cEv
 005878ec,mercs::uPlayer::FUN_005878ec,_ZN5mercs7uPlayer12FUN_005878ecEP9cResourcej
 005879a0,mercs::uPlayer::FUN_005879a0,_ZN5mercs7uPlayer12FUN_005879a0Ev
@@ -3407,6 +3409,7 @@ vaddr,name,mangled
 005893fc,mercs::uPlayer::MyDTI::~MyDTI,_ZN5mercs7uPlayer5MyDTID1Ev
 0058a378,mercs::uPlayer::FUN_0058a378,_ZN5mercs7uPlayer12FUN_0058a378Ev
 0058a380,mercs::uPlayer::vfC0,_ZN5mercs7uPlayer4vfC0Ev
+0058a388,mercs::uPlayer::vf8C,_ZN5mercs7uPlayer4vf8CEv
 0058a950,mercs::uPlayer::FUN_0058a950,_ZN5mercs7uPlayer12FUN_0058a950Eb
 0058b810,mercs::uWeapon::FUN_0058b810,_ZN5mercs7uWeapon12FUN_0058b810Ev
 0058ba38,mercs::uWeapon::vfC8,_ZN5mercs7uWeapon4vfC8Ev
@@ -3574,6 +3577,7 @@ vaddr,name,mangled
 005a99a0,mercs::uCharaBase::FUN_005a99a0,_ZN5mercs10uCharaBase12FUN_005a99a0Ev
 005a9dbc,mercs::cSkillManager::FUN_005a9dbc,_ZN5mercs13cSkillManager12FUN_005a9dbcEv
 005aa11c,mercs::cSkillManager::FUN_005aa11c,_ZN5mercs13cSkillManager12FUN_005aa11cEv
+005aa234,mercs::cSkillManager::FUN_005aa234,_ZN5mercs13cSkillManager12FUN_005aa234Ev
 005aa2b8,mercs::cSkillManager::vf10,_ZN5mercs13cSkillManager4vf10EP14MtPropertyList
 005aa2bc,mercs::cSkillManager::FUN_005aa2bc,_ZN5mercs13cSkillManager12FUN_005aa2bcEj
 005aa374,mercs::cSkillManager::FUN_005aa374,_ZN5mercs13cSkillManager12FUN_005aa374Ev
@@ -4265,6 +4269,7 @@ vaddr,name,mangled
 0063b2f4,uModel::FUN_0063b2f4,_ZN6uModel12FUN_0063b2f4Ej
 0063b2f8,uModel::vf68,_ZN6uModel4vf68Ejjjfff
 0063c708,uModel::FUN_0063c708,_ZN6uModel12FUN_0063c708EPNS_5JointEj
+0063ce68,uModel::FUN_0063ce68,_ZN6uModel12FUN_0063ce68Ej
 0063ceb4,uModel::FUN_0063ceb4,_ZN6uModel12FUN_0063ceb4EP11rMotionListj
 0063cf84,uModel::vf50,_ZN6uModel4vf50EP6rModel
 0063d7a0,uModel::FUN_0063d7a0,_ZN6uModel12FUN_0063d7a0Ev
