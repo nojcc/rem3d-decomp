@@ -1,4 +1,5 @@
 #include "game/uMerceGatlinggunThink.h"
+#include "engine/MtNullptr.h"
 #include "game/FrameTime.h"
 #include "game/cCharaStateManager.h"
 #include "game/cFightCollision.h"
@@ -59,13 +60,10 @@ void uMerceGatlinggunThink::vf5C() {
 void uMerceGatlinggunThink::vf54() {
 }
 
-#ifdef NON_MATCHING
-// One instruction more: the original stores the zero it keeps for none in unk94.
 bool uMerceGatlinggunThink::FUN_00530234() {
-    uCharaBase* none = 0;
     if (unk68->unkD34 & 0x40) {
-        vf4C(1, 0, none);
-        unk68->FUN_004f3bbc(none);
+        vf4C(1, 0, nullptr);
+        unk68->FUN_004f3bbc(nullptr);
         return false;
     }
     unk94++;
@@ -85,17 +83,16 @@ bool uMerceGatlinggunThink::FUN_00530234() {
         return false;
     }
     if (unk68->mpTarget && !(unkA0 >= 0.0f)) {
-        MtVector3 from(unk68->unkB0.v[3]);
+        MtVector3 from = copyPosition(unk68);
         uCharaBase* target = static_cast<uCharaBase*>(unk68->mpTarget);
-        MtVector3 to(target->unkB0.v[3]);
+        MtVector3 to = copyPosition(target);
         unk9C = unk68->FUN_004f1ea0(from, to);
         unkA0 = 5.0f;
-        vf4C(2, 0, none);
+        vf4C(2, 0, nullptr);
         return true;
     }
     return FUN_004fd9f4(unk68, 2);
 }
-#endif
 
 bool uMerceGatlinggunThink::vf80(u32& no) {
     bool changed = false;
@@ -130,14 +127,10 @@ bool uMerceGatlinggunThink::vf80(u32& no) {
     return changed;
 }
 
-#ifdef NON_MATCHING
-// Two instructions more: the original stores the zero it keeps for none in unk94, and copies where the target is
-// without taking the address of the row first.
 bool uMerceGatlinggunThink::FUN_005306e4() {
-    uCharaBase* none = 0;
     if (unk68->unkD34 & 0x40) {
-        vf4C(1, 0, none);
-        unk68->FUN_004f3bbc(none);
+        vf4C(1, 0, nullptr);
+        unk68->FUN_004f3bbc(nullptr);
         return false;
     }
     unk94++;
@@ -154,17 +147,16 @@ bool uMerceGatlinggunThink::FUN_005306e4() {
         }
     }
     if (!FUN_0052f7b0() && unk68->mpTarget && !(unkA0 >= 0.0f)) {
-        MtVector3 from(unk68->unkB0.v[3]);
+        MtVector3 from = copyPosition(unk68);
         uCharaBase* target = static_cast<uCharaBase*>(unk68->mpTarget);
-        MtVector3 to(target->unkB0.v[3]);
+        MtVector3 to = copyPosition(target);
         unk9C = unk68->FUN_004f1ea0(from, to);
         unkA0 = 5.0f;
-        vf4C(2, 0, none);
+        vf4C(2, 0, nullptr);
         return true;
     }
     return false;
 }
-#endif
 
 void uMerceGatlinggunThink::vf10(MtPropertyList* list) {
     uMerceThink::vf10(list);
@@ -204,7 +196,8 @@ void uMerceGatlinggunThink::vf74() {
 #endif
 
 #ifdef NON_MATCHING
-// The same number of instructions: the original loads 1.0 earlier and the two places into other registers.
+// The same number of instructions: the original loads the 1.0 of toSeconds before the number of frames and uses
+// other registers for the two places.
 void uMerceGatlinggunThink::FUN_005308fc() {
     f32 frames = unk68->getDeltaTime();
     unk48 += frames;
@@ -228,7 +221,7 @@ void uMerceGatlinggunThink::FUN_005308fc() {
         unkA0 -= toSeconds(unk68->getDeltaTime());
     }
     if (unk68->mpTarget) {
-        unk70 = (getPosition(unk68) - getPosition(static_cast<uCharaBase*>(unk68->mpTarget))).length();
+        unk70 = (copyPosition(unk68) - copyPosition(static_cast<uCharaBase*>(unk68->mpTarget))).length();
     }
 }
 #endif
@@ -314,17 +307,19 @@ bool uMerceGatlinggunThink::FUN_00530d74() {
 #endif
 
 #ifdef NON_MATCHING
-// One instruction short: the original branches around the second test of case 29 where this makes its
-// instructions conditional.
+// The original sets the zero of the last argument of vf4C before the switch tests for 29, and copies that register
+// in case 29.
 void uMerceGatlinggunThink::vf60() {
     unk6C = unk68->mStateManager->unk3C;
     switch (unk6C) {
         case 29:
-            if ((unk68->unk1194 & 0x800000) && (unk68->getMotion(0)->mSequence[0] & 0x800000)) {
+            if (unk68->unk1194 & 0x800000) {
                 const MtObject* none = 0;
-                unk68->mDamageCollision->FUN_005ed648();
-                if (unk68->FUN_006fcb84()) {
-                    vf4C(30, 0, none);
+                if (unk68->getMotion(0)->mSequence[0] & 0x800000) {
+                    unk68->mDamageCollision->FUN_005ed648();
+                    if (unk68->FUN_006fcb84()) {
+                        vf4C(30, 0, none);
+                    }
                 }
             }
             break;
@@ -333,7 +328,7 @@ void uMerceGatlinggunThink::vf60() {
             break;
         default:
             if (unk68->unk1150) {
-                vf4C(29, 0, 0);
+                vf4C(29, 0, nullptr);
             }
             break;
     }
@@ -349,8 +344,8 @@ void uMerceGatlinggunThink::vf68() {
 }
 
 #ifdef NON_MATCHING
-// The original tests the flags 0x1000 and 0x2000 one after the other where this tests both at once, and keeps
-// the zero and the one that it stores in each other's registers.
+// The original tests the flags 0x1000 and 0x2000 one after the other where this tests both at once, keeps the zero
+// and the one that it stores in each other's registers, and returns 25 to 27 through one common end.
 u32 uMerceGatlinggunThink::vf6C() {
     u32 no = -1;
     if (unk68->unk1194 & 0x100) {

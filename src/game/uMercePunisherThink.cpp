@@ -121,11 +121,22 @@ bool uMercePunisherThink::FUN_00522acc() {
 }
 #endif
 
-// NON_MATCHING: the original copies the angles as a block, though uCoord::getAngle returns them in an MtVector3,
-// keeps the zero of the last argument of vf4C in a saved register, and swaps the registers where 30 is added.
+// NON_MATCHING: the original sets up the other arguments of FUN_007f8288 before it raises the two places, this
+// after.
 #ifdef NON_MATCHING
+// Whether something is between the two places once both are raised. The name is ours.
+static inline bool isBlocked(MtVector3& from, MtVector3& to, f32 height) {
+    from.y += height;
+    to.y += height;
+    MtLineEnds line;
+    line.unk00 = from;
+    line.unk10 = to;
+    return sCollision::getInstance()->FUN_007f8288(line, 3, 0x3fffffff);
+}
+
 void uMercePunisherThink::FUN_00523b48() {
     u32 no;
+    const MtObject* none = 0;
     switch (unk40) {
         case 0:
             no = 0;
@@ -140,14 +151,8 @@ void uMercePunisherThink::FUN_00523b48() {
             }
             MtVector3 from = unk68->mPos;
             MtVector3 to = static_cast<uCoord*>(unk68->mpTarget)->mPos;
-            UnkAngle angle = unk68->getAngle();
-            if (unk68->FUN_004fc714(from, to, angle.y) == 3) {
-                from.y += 30.0f;
-                to.y += 30.0f;
-                MtLineEnds line;
-                line.unk00 = from;
-                line.unk10 = to;
-                if (!sCollision::getInstance()->FUN_007f8288(line, 3, 0x3fffffff)) {
+            if (unk68->FUN_004fc714(from, to, unk68->getAngle().y) == 3) {
+                if (!isBlocked(from, to, 30.0f)) {
                     no = 3;
                     break;
                 }
@@ -159,13 +164,10 @@ void uMercePunisherThink::FUN_00523b48() {
             no = 0;
             break;
     }
-    vf4C(no, 0, 0);
+    vf4C(no, 0, none);
 }
 #endif
 
-// NON_MATCHING: three words. The original sets the register of turned to zero a second time to store no, and passes
-// that register to FUN_004f3bbc.
-#ifdef NON_MATCHING
 bool uMercePunisherThink::vf80(u32& no) {
     bool turned = false;
     switch (no) {
@@ -188,7 +190,7 @@ bool uMercePunisherThink::vf80(u32& no) {
                 if (other && static_cast<uCharaBase*>(unk68->mpTarget) != other) {
                     no = 0;
                     unk68->FUN_004f1e90(0x800);
-                    unk68->FUN_004f3bbc(0);
+                    unk68->FUN_004f3bbc(nullptr);
                     vf48();
                     turned = true;
                 }
@@ -197,13 +199,12 @@ bool uMercePunisherThink::vf80(u32& no) {
     }
     return turned;
 }
-#endif
 
 void uMercePunisherThink::vf44(uCharaBase* target) {
 }
 
-// NON_MATCHING: the original copies the angles as a block, though uCoord::getAngle returns them in an MtVector3, so
-// its frame is 16 bytes larger and it calls FUN_004fd9f4 at the end where this branches to it.
+// NON_MATCHING: the original holds the 1 that it stores in unk1150 in r2 and sets it before it tests the flag, this
+// in r1 and after.
 #ifdef NON_MATCHING
 bool uMercePunisherThink::FUN_00523fc0() {
     if (unk68->unkD34 & 0x800) {
@@ -226,18 +227,16 @@ bool uMercePunisherThink::FUN_00523fc0() {
     if (FUN_00522eac()) {
         return false;
     }
-    if (FUN_004fd278(target->unkCBC) < 200.0f * 200.0f) {
-        UnkAngle angle = unk68->getAngle();
-        if (unk68->FUN_004fc714(unk68->mPos, target->mPos, angle.y) == 0) {
-            return false;
-        }
+    if (FUN_004fd278(target->unkCBC) < 200.0f * 200.0f &&
+        unk68->FUN_004fc714(unk68->mPos, target->mPos, unk68->getAngle().y) == 0) {
+        return false;
     }
     return FUN_004fd9f4(unk68, 19);
 }
 #endif
 
-// NON_MATCHING: the original copies the angles as a block, though uCoord::getAngle returns them in an MtVector3, and
-// keeps a zero in a saved register for the last argument of vf4C. The frame and the registers differ with that.
+// NON_MATCHING: in the comparison with what FUN_004fd278 returns, the original has the limit in r0 and the distance
+// in r1, this the other way round.
 #ifdef NON_MATCHING
 bool uMercePunisherThink::FUN_00524118() {
     if (FUN_00522eac()) {
@@ -245,9 +244,8 @@ bool uMercePunisherThink::FUN_00524118() {
     }
     uCharaBase* target = static_cast<uCharaBase*>(unk68->mpTarget);
     if (target && FUN_004fd278(target->unkCBC) < 200.0f * 200.0f) {
-        UnkAngle angle = unk68->getAngle();
-        if (unk68->FUN_004fc714(unk68->mPos, target->mPos, angle.y) == 0) {
-            vf4C(0, 0, 0);
+        if (unk68->FUN_004fc714(unk68->mPos, target->mPos, unk68->getAngle().y) == 0) {
+            vf4C(0, 0, nullptr);
             return false;
         }
     }
@@ -255,11 +253,11 @@ bool uMercePunisherThink::FUN_00524118() {
         return false;
     }
     if (unk68->mpTarget) {
-        MtVector3 from = getPosition(unk68);
-        MtVector3 to = getPosition(static_cast<uCoord*>(unk68->mpTarget));
+        MtVector3 from = copyPosition(unk68);
+        MtVector3 to = copyPosition(static_cast<uCoord*>(unk68->mpTarget));
         if (mSearchTimer < 0.0f) {
             mUsesPath = unk68->FUN_004f1ea0(from, to);
-            vf4C(unk6C, 0, 0);
+            vf4C(unk6C, 0, nullptr);
             return true;
         }
     }
@@ -458,17 +456,20 @@ u32 uMercePunisherThink::vf7C(u32 no) {
     return no;
 }
 
-// NON_MATCHING: the original keeps the zero of the last argument of vf4C in a saved register, does not make the
-// second test of case 29 conditional instructions, and splits the offset of unk1150 in another way.
+// NON_MATCHING: the original sets the zero of the last argument of vf4C before the switch tests for 29, and copies
+// that register in case 29.
 #ifdef NON_MATCHING
 void uMercePunisherThink::vf60() {
     unk6C = unk68->mStateManager->unk3C;
     switch (unk6C) {
         case 29:
-            if ((unk68->unk1194 & 0x800000) && (unk68->getMotion(0)->mSequence[0] & 0x800000)) {
-                unk68->mDamageCollision->FUN_005ed648();
-                if (unk68->FUN_006fcb84()) {
-                    vf4C(30, 0, 0);
+            if (unk68->unk1194 & 0x800000) {
+                const MtObject* none = 0;
+                if (unk68->getMotion(0)->mSequence[0] & 0x800000) {
+                    unk68->mDamageCollision->FUN_005ed648();
+                    if (unk68->FUN_006fcb84()) {
+                        vf4C(30, 0, none);
+                    }
                 }
             }
             break;
@@ -477,7 +478,7 @@ void uMercePunisherThink::vf60() {
             break;
         default:
             if (unk68->unk1150) {
-                vf4C(29, 0, 0);
+                vf4C(29, 0, nullptr);
             }
             break;
     }
