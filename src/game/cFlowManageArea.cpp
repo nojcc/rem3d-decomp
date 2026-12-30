@@ -1,5 +1,6 @@
 #include "game/aStageBase.h"
 
+#include "engine/MtPropertyList.h"
 #include "engine/sMain.h"
 
 namespace mercs {
@@ -11,6 +12,11 @@ cFlowManageArea::cFlowManageArea() {
 }
 
 cFlowManageArea::~cFlowManageArea() {
+}
+
+void cFlowManageArea::vf10(MtPropertyList* list) {
+    cArea::vf10(list);
+    list->FUN_002234b8(MtProperty(this, "mStateManager", mStateManager));
 }
 
 void cFlowManageArea::vf1C() {

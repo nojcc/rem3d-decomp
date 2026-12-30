@@ -1745,6 +1745,7 @@ address,name,unit
 004e2088,_ZN5mercs6aS00004vf3CEv,src/game/aS0000
 004e208c,_ZN5mercs12aMercenaries4vf3CEv,src/game/aMercenaries
 004e2238,_ZN5mercs12aMercenariesD0Ev,src/game/aMercenaries
+004e3878,_ZN5mercs15cFlowManageArea4vf10EP14MtPropertyList,src/game/cFlowManageArea
 004e3944,_ZN5mercs15cFlowManageArea4vf20Ev,src/game/cFlowManageArea
 004e3980,_ZN5mercs15cFlowManageArea5MyDTID1Ev,src/game/cFlowManageArea
 004e3984,_ZN5mercs15cFlowManageAreaC1Ev,src/game/cFlowManageArea
