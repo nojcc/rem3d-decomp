@@ -89,6 +89,8 @@ class uMajini : public uMerceEnemy {
     u32 FUN_0057ebb0();           // of its rank
     u32 FUN_0057ebc8();           // of its rank and of whether it is a believer
     void FUN_00580f18(bool on);
+    void FUN_00578d54(f32 damage);
+    bool FUN_0057daf8(const Unk00498bf0& hit); // probably whether the hit is on its parasite
     bool FUN_0057f7b8();
 
     // The speeds of the property list's group "追加配置モーション速度", motion speeds for added placements.

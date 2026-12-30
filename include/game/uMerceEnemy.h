@@ -200,6 +200,9 @@ class uMerceEnemy : public uEnemyBase {
     bool FUN_004f8124(u32 shift); // probably a random check
     bool FUN_004f20fc();
     u32 FUN_004fcd9c(u32 no); // entry no of unk119C, or zero
+    // Probably these play the effects of a hit, of an explosion and of a number.
+    void FUN_004fb1a8(const Unk00498bf0& hit, cCharaEffect::Handle& effect);
+    void FUN_004fa190(u32 no, const Unk00498bf0& hit, cCharaEffect::Handle& effect);
     void FUN_004fcc18(u32 arg, const MtVector3& pos, f32 value1, f32 value2);
     bool FUN_004fc3f4();
 

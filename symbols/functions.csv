@@ -2774,6 +2774,7 @@ vaddr,name,mangled
 004f026c,mercs::uEnemyBase::vf90,_ZN5mercs10uEnemyBase4vf90Ev
 004f0270,mercs::uCharaBase::vf90,_ZN5mercs10uCharaBase4vf90Ev
 004f038c,mercs::uCharaBase::vf7C,_ZN5mercs10uCharaBase4vf7CEv
+004f0390,mercs::uCharaBase::vfB4,_ZN5mercs10uCharaBase4vfB4ERKNS_11Unk00498bf0ERNS_12cCharaEffect6HandleE
 004f1458,mercs::uCharaBase::vfB8,_ZN5mercs10uCharaBase4vfB8ERKNS_11Unk00498bf0EPS0_
 004f1460,mercs::uCharaBase::vf24,_ZN5mercs10uCharaBase4vf24Ev
 004f1670,mercs::uCharaBase::uCharaBase,_ZN5mercs10uCharaBaseC1Ev
@@ -2851,6 +2852,7 @@ vaddr,name,mangled
 004f9f58,mercs::uCharaBase::FUN_004f9f58,_ZN5mercs10uCharaBase12FUN_004f9f58Ev
 004f9f94,mercs::uMerceEnemy::FUN_004f9f94,_ZN5mercs11uMerceEnemy12FUN_004f9f94Ev
 004f9fc0,mercs::uMerceEnemy::FUN_004f9fc0,_ZN5mercs11uMerceEnemy12FUN_004f9fc0Ev
+004fa190,mercs::uMerceEnemy::FUN_004fa190,_ZN5mercs11uMerceEnemy12FUN_004fa190EjRKNS_11Unk00498bf0ERNS_12cCharaEffect6HandleE
 004fa5fc,mercs::uMerceEnemy::FUN_004fa5fc,_ZN5mercs11uMerceEnemy12FUN_004fa5fcEv
 004fa67c,mercs::uMerceEnemy::vfC0,_ZN5mercs11uMerceEnemy4vfC0Ei
 004fa7a0,mercs::uMerceEnemy::FUN_004fa7a0,_ZN5mercs11uMerceEnemy12FUN_004fa7a0Ejjj
@@ -2872,6 +2874,7 @@ vaddr,name,mangled
 004fb004,mercs::uMerceEnemy::FUN_004fb004,_ZN5mercs11uMerceEnemy12FUN_004fb004Ev
 004fb04c,mercs::uCharaBase::FUN_004fb04c,_ZN5mercs10uCharaBase12FUN_004fb04cEjj
 004fb0e0,mercs::uMerceEnemy::FUN_004fb0e0,_ZN5mercs11uMerceEnemy12FUN_004fb0e0Ev
+004fb1a8,mercs::uMerceEnemy::FUN_004fb1a8,_ZN5mercs11uMerceEnemy12FUN_004fb1a8ERKNS_11Unk00498bf0ERNS_12cCharaEffect6HandleE
 004fb548,mercs::uCharaBase::FUN_004fb548,_ZN5mercs10uCharaBase12FUN_004fb548Ejj
 004fb608,mercs::uMerceEnemy::FUN_004fb608,_ZN5mercs11uMerceEnemy12FUN_004fb608EPKfj
 004fb674,mercs::uMerceEnemy::FUN_004fb674,_ZN5mercs11uMerceEnemy12FUN_004fb674Ev
@@ -2996,6 +2999,7 @@ vaddr,name,mangled
 0050783c,mercs::uCnsGlobalRotX::~uCnsGlobalRotX,_ZN5mercs14uCnsGlobalRotXD1Ev
 00507874,mercs::uMerceChainSaw::vfD8,_ZN5mercs14uMerceChainSaw4vfD8ERKNS_11Unk00498bf0Ef
 005078dc,mercs::uMerceChainSaw::vfD0,_ZN5mercs14uMerceChainSaw4vfD0ERKNS_11Unk00498bf0E
+00508568,mercs::uMerceChainSaw::vfB4,_ZN5mercs14uMerceChainSaw4vfB4ERKNS_11Unk00498bf0ERNS_12cCharaEffect6HandleE
 005085e4,mercs::uMerceChainSaw::uMerceChainSaw,_ZN5mercs14uMerceChainSawC1Ev
 005086f0,mercs::uMerceChainSaw::~uMerceChainSaw,_ZN5mercs14uMerceChainSawD0Ev
 0050874c,mercs::uMerceGarrador::vfD4,_ZN5mercs14uMerceGarrador4vfD4ERKNS_11Unk00498bf0E
@@ -3886,6 +3890,7 @@ vaddr,name,mangled
 005728ac,mercs::sEnemy::~sEnemy,_ZN5mercs6sEnemyD1Ev
 00572f68,mercs::sPlayer::FUN_00572f68,_ZN5mercs7sPlayer12FUN_00572f68ERK9MtVector3
 00572fec,mercs::sPlayer::FUN_00572fec,_ZN5mercs7sPlayer12FUN_00572fecEP8MtObject
+0057318c,mercs::uMajini::vf98,_ZN5mercs7uMajini4vf98ERKNS_11Unk00498bf0E
 0057336c,mercs::uMajini::FUN_0057336c,_ZN5mercs7uMajini12FUN_0057336cEv
 005734e4,mercs::uMajini::FUN_005734e4,_ZN5mercs7uMajini12FUN_005734e4Ev
 005740cc,mercs::uMajini::FUN_005740cc,_ZN5mercs7uMajini12FUN_005740ccEv
@@ -3906,11 +3911,13 @@ vaddr,name,mangled
 00578934,mercs::uMajini::vf74,_ZN5mercs7uMajini4vf74EP9cResourcej
 00578a58,mercs::uMajini::FUN_00578a58,_ZN5mercs7uMajini12FUN_00578a58Ef
 00578c80,mercs::uMajini::FUN_00578c80,_ZN5mercs7uMajini12FUN_00578c80Ejjfff
+00578d54,mercs::uMajini::FUN_00578d54,_ZN5mercs7uMajini12FUN_00578d54Ef
 00578f30,mercs::uMajini::FUN_00578f30,_ZN5mercs7uMajini12FUN_00578f30Ev
 0057d4b8,mercs::uMajini::FUN_0057d4b8,_ZN5mercs7uMajini12FUN_0057d4b8Ej
 0057d538,mercs::uMajini::vf134,_ZN5mercs7uMajini5vf134Ev
 0057d7fc,mercs::uMajini::FUN_0057d7fc,_ZN5mercs7uMajini12FUN_0057d7fcEv
 0057d93c,mercs::uMajini::FUN_0057d93c,_ZN5mercs7uMajini12FUN_0057d93cEv
+0057daf8,mercs::uMajini::FUN_0057daf8,_ZN5mercs7uMajini12FUN_0057daf8ERKNS_11Unk00498bf0E
 0057de8c,mercs::uMajini::vf138,_ZN5mercs7uMajini5vf138Ev
 0057e0e8,mercs::uMajini::FUN_0057e0e8,_ZN5mercs7uMajini12FUN_0057e0e8Ev
 0057e1e4,mercs::uMajini::vfC0,_ZN5mercs7uMajini4vfC0Ei
@@ -3931,6 +3938,7 @@ vaddr,name,mangled
 005804b0,mercs::uMajini::vf12C,_ZN5mercs7uMajini5vf12CEv
 00580b4c,mercs::uMajini::vfDC,_ZN5mercs7uMajini4vfDCEjj
 00580ca0,mercs::uMajini::FUN_00580ca0,_ZN5mercs7uMajini12FUN_00580ca0Ev
+00580d68,mercs::uMajini::vfB4,_ZN5mercs7uMajini4vfB4ERKNS_11Unk00498bf0ERNS_12cCharaEffect6HandleE
 00580f18,mercs::uMajini::FUN_00580f18,_ZN5mercs7uMajini12FUN_00580f18Eb
 005810ac,mercs::uMajini::vf11C,_ZN5mercs7uMajini5vf11CEv
 00581434,mercs::uMajini::uMajini,_ZN5mercs7uMajiniC1Ev

@@ -417,6 +417,71 @@ bool uMajini::vf12C() {
 }
 
 #ifdef NON_MATCHING
+// The original reads the first two flags from a base address of their own, one instruction more than here.
+f32 uMajini::vf98(const Unk00498bf0& hit) {
+    if (unk1272) {
+        unk1272 = 0;
+        if (unk1271 == 1) {
+            return 0.0f;
+        }
+    } else if (FUN_0057daf8(hit)) {
+        return 0.0f;
+    }
+    if (hit.unk38) {
+        u32 id = hit.unk38->getDTI()->mID;
+        if (id == ID_MERCE_PUNISHER || id == ID_MERCE_PUNISHER_RED) {
+            return 0.0f;
+        }
+    }
+    f32 damage = hit.unk48;
+    if ((hit.unk5C & 4) && FUN_006fc83c() != ID_MAJINI_BIGMAN) {
+        if (mMaxVitality > damage) {
+            damage = mMaxVitality;
+        }
+    } else {
+        if (mpPlaga && unk13E4 == 1 && (hit.unk58 & 0x20000)) {
+            damage *= 6.0f;
+        }
+        u32 no = FUN_004fcd9c(hit.unk44);
+        if (no) {
+            u32 part = no - 1;
+            damage = unkD54[part] * damage;
+        }
+        FUN_00578d54(damage);
+        bool stagger = false;
+        if (FUN_006fc83c() == ID_MAJINI_BIGMAN && hit.unk3C) {
+            if (isPlayerId(hit.unk3C->FUN_006fc83c())) {
+                if (hit.unk58 & 0x200) {
+                    stagger = true;
+                }
+                if (hit.unk58 & 0x400) {
+                    stagger = true;
+                }
+                if (hit.unk58 & 0x8000) {
+                    stagger = true;
+                }
+                if (hit.unk58 & 0x20000) {
+                    stagger = true;
+                }
+            } else {
+                if (hit.unk58 & 0x42000) {
+                    stagger = true;
+                }
+                if (hit.unk58 & 0x20000) {
+                    stagger = true;
+                }
+            }
+            if (stagger) {
+                unk1168 = 0.0f;
+                unk1410 |= 0x200000;
+            }
+        }
+    }
+    return damage;
+}
+#endif
+
+#ifdef NON_MATCHING
 // The original copies all four words of what getAngle returns to a second place on the stack and reads y from the
 // copy. 16 bytes shorter here.
 bool uMajini::FUN_0057336c() {
@@ -1185,6 +1250,42 @@ u32 uMajini::FUN_0057ebc8() {
     u32 rank = unk1224;
     const u32* values = (FUN_006fc83c() & ID_CHARACTER_MASK) == ID_MAJINI_EVIL_BELIEVER ? DAT_00813c58 : DAT_00813c2c;
     return values[rank];
+}
+
+void uMajini::vfB4(const Unk00498bf0& hit, cCharaEffect::Handle& effect) {
+    if (FUN_0057daf8(hit)) {
+        if (!(hit.unk58 & 0x8000)) {
+            cCharaEffect::Handle handle;
+            if (hit.unk58 & 0x1000) {
+                FUN_004fb1a8(hit, handle);
+            }
+            if ((FUN_006fc83c() & ID_CHARACTER_MASK) == ID_MAJINI_ARMED) {
+                if (hit.unk58 & 0x1000) {
+                    mMotionSe->FUN_005ac85c(46, getPos());
+                } else {
+                    FUN_004fa190(24, hit, handle);
+                    mMotionSe->FUN_005ac85c(45, getPos());
+                }
+            } else if ((FUN_006fc83c() & ID_CHARACTER_MASK) == ID_MAJINI_EVIL_BELIEVER) {
+                FUN_004fa190(28, hit, handle);
+            }
+        }
+    } else {
+        if (hit.unk58 & 0x1000) {
+            mMotionSe->FUN_005ac85c(43, getPos());
+        } else if (hit.unk58 & 0x7f) {
+            mMotionSe->FUN_005ac85c(42, getPos());
+        }
+        cCharaEffect::Handle* none = 0;
+        if (hit.unk58 & 0x20000) {
+            mCharaEffect->FUN_005c4e58(0, -1, none);
+            FUN_004faa68();
+        } else if (hit.unk58 & 0x20107f) {
+            if (!(!mpPlaga && unk13E4 == 1 && mVitality <= 0.0f)) {
+                uEnemyBase::vfB4(hit, effect);
+            }
+        }
+    }
 }
 
 // Probably makes its first body shape larger or small again, for the parasite.

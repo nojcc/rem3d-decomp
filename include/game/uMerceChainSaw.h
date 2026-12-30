@@ -21,6 +21,7 @@ class uMerceChainSaw : public uMerceEnemy {
     virtual void vf7C();
     virtual void vf8C();
     virtual u32 vfB0() const;
+    virtual void vfB4(const Unk00498bf0& hit, cCharaEffect::Handle& effect);
     virtual bool vfD0(const Unk00498bf0& hit);
     virtual f32 vfD8(const Unk00498bf0& hit, f32 value);
     virtual void vfDC(u32 state, u32 arg1);
