@@ -10,6 +10,7 @@
 #include "game/cAttackParam.h"
 #include "game/cDyingControl.h"
 #include "game/cFightCollision.h"
+#include "game/cGameFlags.h"
 #include "game/classId.h"
 #include "game/sActionCommand.h"
 #include "game/sGameCamera.h"
@@ -29,6 +30,7 @@ extern template class MtSingleton<mercs::sActionCommand>;
 extern template class MtSingleton<mercs::sGameConfig>;
 extern template class MtSingleton<mercs::sGameEffect>;
 extern template class MtSingleton<mercs::sIDCockpit>;
+extern template class MtSingleton<mercs::Unk008d5820>;
 extern template class MtSingleton<mercs::sNetworkManage>;
 extern template class MtSingleton<mercs::sSoundManager>;
 
@@ -1028,6 +1030,20 @@ s32 uPlayer::FUN_0070dce8(bool arg) const {
         no = 0xd00;
     }
     return no;
+}
+#endif
+
+#ifdef NON_MATCHING
+// The original reads the ID of an object's class into r1 and the ID looked for into r0; here the registers are the
+// other way around.
+bool uPlayer::vfA4() const {
+    if (uCharaBase::vfA4()) {
+        return true;
+    }
+    if (Unk008d5820::getInstance()->find(cGameFlags<Player>::DTI)->vf28(0)) {
+        return true;
+    }
+    return false;
 }
 #endif
 

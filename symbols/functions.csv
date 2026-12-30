@@ -6614,6 +6614,7 @@ vaddr,name,mangled
 0070c1bc,mercs::ClimbOver::MyDTI::newInstance,_ZNK5mercs9ClimbOver5MyDTI11newInstanceEv
 0070c37c,mercs::sEnemy::getDTI,_ZNK5mercs6sEnemy6getDTIEv
 0070d3cc,mercs::uMajini::MyDTI::newInstance,_ZNK5mercs7uMajini5MyDTI11newInstanceEv
+0070d464,mercs::uPlayer::vfA4,_ZNK5mercs7uPlayer4vfA4Ev
 0070d710,mercs::uPlayer::FUN_0070d710,_ZNK5mercs7uPlayer12FUN_0070d710Ev
 0070d894,mercs::uPlayer::FUN_0070d894,_ZNK5mercs7uPlayer12FUN_0070d894Ej
 0070d968,mercs::uPlayer::FUN_0070d968,_ZNK5mercs7uPlayer12FUN_0070d968Ev
