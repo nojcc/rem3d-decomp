@@ -10,6 +10,29 @@
 extern u32 DAT_008bfd20;             // probably how much of the work memory is in use
 extern Unk00201f50* DAT_008bfd24[2]; // the work memory of each thread
 
+// A box that holds everything; the name is ours.
+static inline MtAABB wholeBox() {
+    MtAABB box;
+    box.min = DAT_008edb10;
+    box.max = DAT_008edb20;
+    return box;
+}
+
+MT_NEW_INSTANCE(cBVHCollision::cNodeOuadWork)
+
+#ifdef NON_MATCHING
+// 00201f58. The original calls FUN_0020543c; here it is inlined.
+cBVHCollision::cNodeOuadWork::cNodeOuadWork() {
+    mNode.FUN_0020543c(wholeBox());
+    memset(unk78, 0, sizeof(unk78));
+    memset(unk88, 0, sizeof(unk88));
+    unk98 = 0;
+}
+#endif
+
+cBVHCollision::cNodeOuadWork::~cNodeOuadWork() {
+}
+
 MT_NEW_INSTANCE(cBVHCollision)
 MT_ALIGNED_NEW(cBVHCollision)
 
@@ -150,33 +173,26 @@ void cBVHCollision::FUN_002052b4() {
     freeBuffer(unkDC);
 }
 
-#ifdef NON_MATCHING
-// 0020543c. The same stores. The original reads each bound of the box once for every four of them.
-cBVHCollision::Node4::Node4(const MtAABB& box) {
-    for (u32 i = 0; i < 4; i++) {
-        mMinX[i] = box.min.x;
-    }
-    for (u32 i = 0; i < 4; i++) {
-        mMinY[i] = box.min.y;
-    }
-    for (u32 i = 0; i < 4; i++) {
-        mMinZ[i] = box.min.z;
-    }
-    for (u32 i = 0; i < 4; i++) {
-        mMaxX[i] = box.max.x;
-    }
-    for (u32 i = 0; i < 4; i++) {
-        mMaxY[i] = box.max.y;
-    }
-    for (u32 i = 0; i < 4; i++) {
-        mMaxZ[i] = box.max.z;
-    }
+// The four bounds that a Node4 holds for one side; the name is ours.
+static inline void set4(f32* bounds, f32 value) {
+    bounds[0] = value;
+    bounds[1] = value;
+    bounds[2] = value;
+    bounds[3] = value;
+}
+
+void cBVHCollision::Node4::FUN_0020543c(const MtAABB& box) {
+    set4(mMinX, box.min.x);
+    set4(mMinY, box.min.y);
+    set4(mMinZ, box.min.z);
+    set4(mMaxX, box.max.x);
+    set4(mMaxY, box.max.y);
+    set4(mMaxZ, box.max.z);
     for (u32 i = 0; i < 4; i++) {
         unk04[i] = 0;
     }
     unk00 = 0;
 }
-#endif
 
 #ifdef NON_MATCHING
 // 002054d8. The original runs on into FUN_002054e0 instead of having its body.

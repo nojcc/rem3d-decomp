@@ -1268,6 +1268,9 @@ vaddr,name,mangled
 00201e3c,cAIPacketList::vf10,_ZN13cAIPacketList4vf10EP14MtPropertyList
 00201f24,cAIPacketList::~cAIPacketList,_ZN13cAIPacketListD0Ev
 00201f50,Unk00201f50::Unk00201f50,_ZN11Unk00201f50C1Ev
+00201f54,cBVHCollision::cNodeOuadWork::MyDTI::~MyDTI,_ZN13cBVHCollision13cNodeOuadWork5MyDTID1Ev
+00201f58,cBVHCollision::cNodeOuadWork::cNodeOuadWork,_ZN13cBVHCollision13cNodeOuadWorkC1Ev
+00201ffc,cBVHCollision::cNodeOuadWork::~cNodeOuadWork,_ZN13cBVHCollision13cNodeOuadWorkD0Ev
 00202024,cBVHCollision::vf10,_ZN13cBVHCollision4vf10EP14MtPropertyList
 00202028,cBVHCollision::Node::Node,_ZN13cBVHCollision4NodeC1Ev
 00202094,cBVHCollision::Node::~Node,_ZN13cBVHCollision4NodeD1Ev
@@ -1278,7 +1281,9 @@ vaddr,name,mangled
 00202cdc,cBVHCollision::FUN_00202cdc,_ZN13cBVHCollision12FUN_00202cdcEPNS_4NodeE
 00202d1c,cBVHCollision::FUN_00202d1c,_ZN13cBVHCollision12FUN_00202d1cEv
 00202d9c,cBVHCollision::FUN_00202d9c,_ZN13cBVHCollision12FUN_00202d9cEv
+002052b0,cBVHCollision::MyDTI::~MyDTI,_ZN13cBVHCollision5MyDTID1Ev
 002052b4,cBVHCollision::FUN_002052b4,_ZN13cBVHCollision12FUN_002052b4Ev
+0020543c,cBVHCollision::Node4::FUN_0020543c,_ZN13cBVHCollision5Node412FUN_0020543cERK6MtAABB
 002054d8,cBVHCollision::FUN_002054d8,_ZN13cBVHCollision12FUN_002054d8ER11Unk001de250
 00205614,cBVHCollision::cBVHCollision,_ZN13cBVHCollisionC1Ev
 002056e0,cBVHCollision::~cBVHCollision,_ZN13cBVHCollisionD0Ev
@@ -7366,6 +7371,8 @@ vaddr,name,mangled
 006c18b8,cAIFSMCluster::getDTI,_ZNK13cAIFSMCluster6getDTIEv
 006c18c4,cAIPacketList::MyDTI::newInstance,_ZNK13cAIPacketList5MyDTI11newInstanceEv
 006c1914,cAIPacketList::getDTI,_ZNK13cAIPacketList6getDTIEv
+006c1920,cBVHCollision::cNodeOuadWork::MyDTI::newInstance,_ZNK13cBVHCollision13cNodeOuadWork5MyDTI11newInstanceEv
+006c1960,cBVHCollision::cNodeOuadWork::getDTI,_ZNK13cBVHCollision13cNodeOuadWork6getDTIEv
 006c196c,cBVHCollision::MyDTI::newInstance,_ZNK13cBVHCollision5MyDTI11newInstanceEv
 006c19b0,cBVHCollision::getDTI,_ZNK13cBVHCollision6getDTIEv
 006c20a4,cParticleNode::MyDTI::newInstance,_ZNK13cParticleNode5MyDTI11newInstanceEv

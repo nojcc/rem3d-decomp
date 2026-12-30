@@ -82,7 +82,7 @@ class cBVHCollision : public MtObject {
 
     // A node with four boxes, each bound in an array of its own.
     struct Node4 {
-        Node4(const MtAABB& box);
+        void FUN_0020543c(const MtAABB& box); // sets all four boxes to box, and clears the rest
 
         u32 unk00;
         u16 unk04[4];
@@ -93,6 +93,21 @@ class cBVHCollision : public MtObject {
         f32 mMaxX[4];
         f32 mMaxY[4];
         f32 mMaxZ[4];
+    };
+
+    // Probably what a walk through a tree of nodes with four boxes works with. The name is the game's, spelled so.
+    class cNodeOuadWork : public MtObject {
+        MT_CLASS(cNodeOuadWork)
+
+        cNodeOuadWork();
+        virtual ~cNodeOuadWork();
+
+        u32 unk04;
+        Node4 mNode;
+        u32 unk78[4];
+        u32 unk88[4];
+        u32 unk98;
+        char unk9C[0x4];
     };
 
     // The other kind of node that a file gives. Only the size is known.
