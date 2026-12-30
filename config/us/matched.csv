@@ -3348,6 +3348,7 @@ address,name,unit
 006026d8,_ZN5nPrim10PrimVertex4vf10EP14MtPropertyList,src/engine/nPrim
 00602a80,_ZN5nPrim10PrimVertex5MyDTID1Ev,src/engine/nPrim
 00602a84,_ZN5nPrim10PrimVertexD0Ev,src/engine/nPrim
+00602adc,_ZN5nPrim12FUN_00602adcERK9MtVector3RK9MtVector4f,src/engine/nPrim
 00602d0c,_ZN5nZone10cZoneShape5MyDTID1Ev,src/engine/nZone
 00602d10,_ZN5nZone10cZoneShapeD0Ev,src/engine/nZone
 00602d64,_ZN5nZone12ShapeInfoOBB4vf38ERK9MtVector3,src/engine/nZone

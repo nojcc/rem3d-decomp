@@ -4440,7 +4440,7 @@ vaddr,name,mangled
 006026d8,nPrim::PrimVertex::vf10,_ZN5nPrim10PrimVertex4vf10EP14MtPropertyList
 00602a80,nPrim::PrimVertex::MyDTI::~MyDTI,_ZN5nPrim10PrimVertex5MyDTID1Ev
 00602a84,nPrim::PrimVertex::~PrimVertex,_ZN5nPrim10PrimVertexD0Ev
-00602adc,nPrim::FUN_00602adc,_ZN5nPrim12FUN_00602adcERK9MtVector4S2_f
+00602adc,nPrim::FUN_00602adc,_ZN5nPrim12FUN_00602adcERK9MtVector3RK9MtVector4f
 00602c84,nZone::cZoneShape::vf10,_ZN5nZone10cZoneShape4vf10EP14MtPropertyList
 00602d0c,nZone::cZoneShape::MyDTI::~MyDTI,_ZN5nZone10cZoneShape5MyDTID1Ev
 00602d10,nZone::cZoneShape::~cZoneShape,_ZN5nZone10cZoneShapeD0Ev

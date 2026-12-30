@@ -182,7 +182,7 @@ s32 cParticleManager::FUN_0025ce5c(cDraw* context, cPrim* primitive) {
         back.unk0 = 0x7fff - depth;
         key = 0x7fff - back.unk0;
     } else {
-        key = nPrim::FUN_00602adc(position, primitive->unk40, 1.0f);
+        key = nPrim::FUN_00602adc(MtVector3(position), primitive->unk40, 1.0f);
     }
     if (key >= DAT_00839974 || (unk88 & 0x40)) {
         key -= mpEffect->mDrawDepthBias >> 12;
