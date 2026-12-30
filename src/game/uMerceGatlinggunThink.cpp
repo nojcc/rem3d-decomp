@@ -1,11 +1,14 @@
 #include "game/uMerceGatlinggunThink.h"
+
+#include "engine/MtMath.h"
 #include "engine/MtNullptr.h"
-#include "game/FrameTime.h"
+#include "engine/Unk0066de50.h"
 #include "game/cCharaStateManager.h"
 #include "game/cFightCollision.h"
 #include "game/classId.h"
+#include "game/FrameTime.h"
 #include "game/getPosition.h"
-#include "engine/MtMath.h"
+#include "game/Unk004e6120.h"
 #include "game/uPlayer.h"
 
 namespace mercs {
@@ -58,6 +61,80 @@ void uMerceGatlinggunThink::vf5C() {
 }
 
 void uMerceGatlinggunThink::vf54() {
+}
+
+void uMerceGatlinggunThink::FUN_0052f530() {
+    u32 no = 0;
+    switch (unk40) {
+        case 7:
+            no = unk68->mStateManager->unk3C;
+            break;
+        default:
+            no = unk40;
+            break;
+        case 6: {
+            if (FUN_0052f058() && unk40 != 6) {
+                no = unk40;
+                break;
+            }
+            unk74 = false;
+            if (!unk68->mpTarget) {
+                break;
+            }
+            unk74 = !unk68->FUN_004f1ea0(unk68->mPos, static_cast<uCoord*>(unk68->mpTarget)->mPos);
+            MtVector3 pos = copyPosition(unk68);
+            MtVector3 targetPos = copyPosition(static_cast<uCoord*>(unk68->mpTarget));
+            f32 height = fabsf(pos.y - targetPos.y);
+            if (unk74 == true && height <= 180.0f) {
+                if (unk68->FUN_004fc714(pos, targetPos, unk68->getAngle().y) == 3) {
+                    no = 5;
+                    break;
+                }
+                if (unk70 <= 120.0f) {
+                    no = 4;
+                    break;
+                }
+                if (unk70 <= 45.0f && DAT_0090dc70.FUN_0066dd6c() & 1) {
+                    no = 4;
+                    break;
+                }
+                if (unk70 <= 310.0f) {
+                    DAT_0090dc70.FUN_0066dd6c();
+                }
+            }
+            if (unk70 > 630.0f) {
+                if (unk70 > 1000.0f) {
+                    no = 3;
+                    unk91 = 1;
+                    break;
+                }
+                if (FUN_004e6bec(pos, targetPos, static_cast<uCoord*>(unk68->mpTarget)->getAngle().y,
+                                 160.0f * MT_DEG_TO_RAD)) {
+                    if (unk91) {
+                        no = 3;
+                        break;
+                    }
+                    if (!unk90) {
+                        unk8C = 240.0f;
+                        unk90 = 1;
+                    }
+                } else {
+                    unk90 = 0;
+                    unk91 = 0;
+                }
+            } else {
+                unk90 = 0;
+                unk91 = 0;
+            }
+            if (unk70 > 630.0f) {
+                no = 3;
+                break;
+            }
+            no = 2;
+            break;
+        }
+    }
+    vf4C(no, 0, nullptr);
 }
 
 bool uMerceGatlinggunThink::FUN_00530234() {

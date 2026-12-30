@@ -33,7 +33,7 @@ class uMerceGatlinggunThink : public uMerceThink {
     bool FUN_0052e830();      // probably picks what to do after the current action
     u32 FUN_0052ee00(u32 no); // turns the enemy for the action of a number; returns the number
     bool FUN_0052f058();
-    void FUN_0052f530();
+    void FUN_0052f530(); // picks the next action
     bool FUN_0052f7b0();
     bool FUN_00530234(); // probably looks for the target now and then
     void FUN_005308fc(); // counts the timers

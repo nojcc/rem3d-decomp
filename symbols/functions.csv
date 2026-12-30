@@ -3033,6 +3033,7 @@ vaddr,name,mangled
 0052e760,mercs::cMercePopokarimuState::vf18,_ZN5mercs21cMercePopokarimuState4vf18EPNS_10uCharaBaseEjPKv
 0052ed18,mercs::uMerceGatlinggunThink::vf58,_ZN5mercs21uMerceGatlinggunThink4vf58Ev
 0052eda0,mercs::uMerceGatlinggunThink::vf5C,_ZN5mercs21uMerceGatlinggunThink4vf5CEv
+0052f530,mercs::uMerceGatlinggunThink::FUN_0052f530,_ZN5mercs21uMerceGatlinggunThink12FUN_0052f530Ev
 00530230,mercs::uMerceGatlinggunThink::vf54,_ZN5mercs21uMerceGatlinggunThink4vf54Ev
 005303c4,mercs::uMerceGatlinggunThink::vf80,_ZN5mercs21uMerceGatlinggunThink4vf80ERj
 0053042c,mercs::uMerceGatlinggunThink::vf4C,_ZN5mercs21uMerceGatlinggunThink4vf4CEjjPKv
