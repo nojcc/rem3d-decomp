@@ -15,6 +15,7 @@ vaddr,name,mangled
 001254cc,FUN_001254cc,_Z12FUN_001254ccPx
 001254e4,FUN_001254e4,_Z12FUN_001254e4Px
 00125cd0,FUN_00125cd0,_Z12FUN_00125cd0Pc
+00126320,Unk00126320::Unk00126320,_ZN11Unk00126320C1EPKc
 0012669c,MtGeomAABB::vf30,_ZN10MtGeomAABB4vf30ERK10MtGeometry
 001267b0,MtGeomAABB::~MtGeomAABB,_ZN10MtGeomAABBD1Ev
 001267b4,MtGeomAABB::operator new,_ZN10MtGeomAABBnwEjj
@@ -4906,6 +4907,7 @@ vaddr,name,mangled
 0060f76c,MtFile::SdmcEventThread::vf18,_ZN6MtFile15SdmcEventThread4vf18EP8MtObject
 0060f7e0,MtFile::SdmcEventThread::~SdmcEventThread,_ZN6MtFile15SdmcEventThreadD0Ev
 0060f81c,MtFile::translateNativeError,_ZN6MtFile20translateNativeErrorEij
+0060fc58,MtFile::FUN_0060fc58,_ZN6MtFile12FUN_0060fc58EPKc
 0061019c,MtFile::FUN_0061019c,_ZN6MtFile12FUN_0061019cEPKcS1_
 006101ec,MtFile::vf18,_ZN6MtFile4vf18EPKcj
 00610250,MtFile::vf20,_ZN6MtFile4vf20EPvj
@@ -4914,6 +4916,7 @@ vaddr,name,mangled
 00610340,MtFile::vf2C,_ZN6MtFile4vf2CEPKvj
 00610364,MtFile::vf38,_ZN6MtFile4vf38Ev
 00610424,MtFile::FUN_00610424,_ZN6MtFile12FUN_00610424EPKc
+00610488,MtFile::FUN_00610488,_ZN6MtFile12FUN_00610488EPKc
 00610520,MtFile::FUN_00610520,_ZN6MtFile12FUN_00610520EPKcj
 006106ac,MtFile::FUN_006106ac,_ZN6MtFile12FUN_006106acEPhj
 0061077c,MtFile::FUN_0061077c,_ZN6MtFile12FUN_0061077cEij
@@ -7406,6 +7409,7 @@ vaddr,name,mangled
 0071896c,sUnit::UnitGroup::getDTI,_ZNK5sUnit9UnitGroup6getDTIEv
 00718b6c,MtFile::MyDTI::newInstance,_ZNK6MtFile5MyDTI11newInstanceEv
 00718bb4,MtFile::getDTI,_ZNK6MtFile6getDTIEv
+00718c3c,MtFile::FileInfo::MyDTI::newInstance,_ZNK6MtFile8FileInfo5MyDTI11newInstanceEv
 00718c7c,MtFile::FileInfo::getDTI,_ZNK6MtFile8FileInfo6getDTIEv
 00718dc0,cAIFSM::Core::ClusterInfo::MyDTI::newInstance,_ZNK6cAIFSM4Core11ClusterInfo5MyDTI11newInstanceEv
 00718e34,cAIFSM::Core::ClusterInfo::getDTI,_ZNK6cAIFSM4Core11ClusterInfo6getDTIEv

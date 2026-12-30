@@ -41,7 +41,8 @@ s32 FUN_00807f88(const wchar_t* path, s64 size);
 namespace nn {
 namespace fs {
 s32 FUN_00321ae8(const wchar_t* path);
-}
+s32 FUN_00321b58(const wchar_t* path);
+} // namespace fs
 } // namespace nn
 s32 FUN_0080af58(const wchar_t* path);
 // Probably says whether an event of the SDK is signalled, and takes the signal.
@@ -125,8 +126,11 @@ class MtFile : public MtObject {
     static void FUN_0060f6cc(const char* path);          // probably sets it
     static bool FUN_0060f6dc(const char* path);          // probably makes a directory, and says whether it did
     static s32 FUN_006118ec(const char* path);           // probably removes a file
+    static s32 FUN_0060fc58(const char* path);           // probably makes the directories that a path goes through
+    static s32 FUN_0060fe7c(const char* path);           // probably removes a directory and all that is in it
     // Probably removes a file on a device other than 0, and says whether it tried.
     static bool FUN_00610424(const char* path);
+    static bool FUN_00610488(const char* path); // probably says whether a file or a directory is there
 
     s32 FUN_0060f2f8();         // probably reads the length again, and returns it or an error
     s32 FUN_0060f4b0(u32 size); // probably sets the length, and returns an error

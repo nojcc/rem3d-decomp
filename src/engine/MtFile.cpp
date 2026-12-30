@@ -2,6 +2,7 @@
 
 #include "engine/MtAllocator.h"
 #include "engine/MtThread.h"
+#include "engine/Unk00126320.h"
 #include "sdk/svc.h"
 #include <stdio.h>
 #include <string.h>
@@ -76,6 +77,7 @@ static inline s32 getError(s32 result, u32 device) {
 }
 
 MT_NEW_INSTANCE(MtFile)
+MT_NEW_INSTANCE(MtFile::FileInfo)
 
 #ifdef NON_MATCHING
 // The original's initialiser of this file also sets up what is not written yet: the registration of a class
@@ -220,8 +222,6 @@ void MtFile::FUN_0060f4f8() {
 }
 #endif
 
-#ifdef NON_MATCHING
-// Not the original's: it calls FileInfo's constructor, which ours inlines.
 s32 MtFile::FUN_0060f5e4(const char* path, bool* exists) {
     if (!exists) {
         return -12;
@@ -237,6 +237,7 @@ s32 MtFile::FUN_0060f5e4(const char* path, bool* exists) {
     return error;
 }
 
+#ifdef NON_MATCHING
 // Not the original's: five words, in which registers hold the path, the converted path and the zero of the size's
 // upper half, and in the order the two halves are moved.
 s32 MtFile::FUN_0060f64c(const char* path, u32 size) {
@@ -287,6 +288,108 @@ void MtFile::SdmcEventThread::vf18(MtObject*) {
         sleepFor(milliSeconds(100));
     }
 }
+
+s32 MtFile::FUN_0060fc58(const char* path) {
+    char directory[512];
+    Unk00126320 parts(path);
+    strcpy(directory, parts.unk105);
+    char* top = directory;
+    if (top[0] == '\\' || top[0] == '/') {
+        if (strlen(top) == 1) {
+            return -12;
+        }
+        top++;
+    }
+    u32 device = FUN_0060f124(top);
+    u32 i;
+    if (device == 1 || device == 2) {
+        i = 6;
+    } else if (device == 3) {
+        i = 9;
+    } else {
+        return -12;
+    }
+    for (; i < strlen(top); i++) {
+        if (top[i] == '\\' || top[i] == '/' || strlen(top) - 1 == i) {
+            char part[512];
+            u32 length = strlen(top) - 1 == i ? i + 1 : i;
+            strncpy(part, top, length);
+            part[length] = '\0';
+            bool exists = false;
+            s32 error = FUN_0060f5e4(part, &exists);
+            if (error == 0) {
+                if (!exists) {
+                    s32 result = createDirectory(Unk00611490(part, 0).unk106);
+                    result = getError(result, FUN_0060f124(part));
+                    if (result != 0) {
+                        return result;
+                    }
+                }
+            } else {
+                return error;
+            }
+        }
+    }
+    return 0;
+}
+
+#ifdef NON_MATCHING
+// Not the original's: it keeps the -12 in a register of its own, and its frame is 20 bytes smaller than ours. The
+// first turn of the loop is written out, because the original runs it apart.
+s32 MtFile::FUN_0060fe7c(const char* path) {
+    bool exists = false;
+    s32 error = FUN_0060f5e4(path, &exists);
+    if (error != 0) {
+        return error;
+    }
+    if (!exists) {
+        return -1;
+    }
+    char name[268];
+    FileInfo info;
+    sprintf(name, "%s\\*", path);
+    s32 result = info.FUN_0060ec64(name);
+    if (result == 0) {
+        const char* entry = info.mName.c_str();
+        if (entry[0] != '.') {
+            sprintf(name, "%s\\%s", path, entry);
+            if (info.mAttr & 1) {
+                s32 removed = FUN_0060fe7c(name);
+                if (removed != 0 && removed != -1) {
+                    return removed;
+                }
+            } else {
+                FUN_006118ec(name);
+            }
+            result = 0;
+        }
+        while (info.FUN_006116e4(0)) {
+            const char* entry = info.mName.c_str();
+            if (entry[0] != '.') {
+                sprintf(name, "%s\\%s", path, entry);
+                if (info.mAttr & 1) {
+                    s32 removed = FUN_0060fe7c(name);
+                    if (removed != 0 && removed != -1) {
+                        return removed;
+                    }
+                } else {
+                    FUN_006118ec(name);
+                }
+                result = 0;
+            }
+        }
+    }
+    if (result != 0 && result != -1) {
+        return result;
+    }
+    s32 last = 0;
+    if (exists) {
+        s32 removed = nn::fs::FUN_00321b58(Unk00611490(path, 0).unk106);
+        last = getError(removed, FUN_0060f124(path));
+    }
+    return last;
+}
+#endif
 
 bool MtFile::FUN_0061019c(const char* from, const char* to) {
     u32 device = FUN_0060f124(from);
@@ -403,6 +506,14 @@ bool MtFile::FUN_00610424(const char* path) {
     s32 result = removeFile(Unk00611490(path, 0).unk106);
     getError(result, FUN_0060f124(path));
     return true;
+}
+
+bool MtFile::FUN_00610488(const char* path) {
+    FileInfo info;
+    if (info.FUN_006116e4(path)) {
+        return true;
+    }
+    return false;
 }
 
 #ifdef NON_MATCHING
