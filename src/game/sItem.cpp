@@ -98,15 +98,6 @@ inline uWeapon* unkShoot(u32 id, uCharaBase* owner, const MtVector3* pos, const 
     }
     return item;
 }
-
-// Deletes a unit, if there is one, and clears the pointer to it. The name is ours.
-template <class T> inline void unkDelete(T*& unit) {
-    if (unit) {
-        delete unit;
-        unit = 0;
-    }
-}
-
 #endif
 
 #ifdef NON_MATCHING
@@ -282,7 +273,7 @@ void sItem::UnkE4::FUN_0055f8d8() {
     }
 }
 
-// The deletions are written out: through unkDelete the bytes differ.
+// The deletions are written out: through an inline function that takes the pointer by reference the bytes differ.
 void sItem::UnkE4::FUN_005601d0() {
     if (!unk04) {
         return;
@@ -395,19 +386,23 @@ uWeapon* sItem::FUN_005607b0(uCharaBase* owner, uWeapon* weapon, const MtVector3
 }
 #endif
 
-#ifdef NON_MATCHING
-// The original does not move a pointer to the slot it clears.
 void sItem::FUN_005608a4() {
     for (u32 i = 0; i < 30; i++) {
         if (unk40[i]) {
             sUnit::mpInstance->FUN_0060a340(unk40[i]);
-            unkDelete(unk40[i]);
+            if (unk40[i]) {
+                delete unk40[i];
+                unk40[i] = 0;
+            }
         }
     }
     for (u32 i = 0; i < 10; i++) {
         if (unkB8[i]) {
             sUnit::mpInstance->FUN_0060a340(unkB8[i]);
-            unkDelete(unkB8[i]);
+            if (unkB8[i]) {
+                delete unkB8[i];
+                unkB8[i] = 0;
+            }
         }
     }
     unkE4.FUN_005601d0();
@@ -418,7 +413,6 @@ void sItem::FUN_005608a4() {
     }
     unk208.deleteAll();
 }
-#endif
 
 #ifdef NON_MATCHING
 // The original has two branches to the next word after the call and sets the result earlier.

@@ -2515,6 +2515,7 @@ address,name,unit
 0055f8d8,_ZN5mercs5sItem5UnkE412FUN_0055f8d8Ev,src/game/sItem
 0055fa24,_ZN5mercs5sItem5UnkE412FUN_0055fa24EPNS_10uCharaBaseE,src/game/sItem
 005601d0,_ZN5mercs5sItem5UnkE412FUN_005601d0Ev,src/game/sItem
+005608a4,_ZN5mercs5sItem12FUN_005608a4Ev,src/game/sItem
 00560b28,_ZN5mercs5sItem4vf2CEj,src/game/sItem
 00560b34,_ZN5mercs5sItem4vf28EjPNS_7uWeaponE,src/game/sItem
 00561424,_ZN5mercs5uItem12FUN_00561424Ev,src/game/uItem
