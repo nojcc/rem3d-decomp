@@ -170,15 +170,11 @@ void uGas::FUN_00476a48() {
 }
 #endif
 
-// Matches up to "Color0", whose loads are in another order. From "Color5" on the original keeps the address of the
-// member pointer table in a register, and this loads it again for the "Gas" group.
-#ifdef NON_MATCHING
 // The braces are needed: the original builds the properties inside them in another place on the stack than those
 // outside.
 void uGas::vf10(MtPropertyList* list) {
     cUnit::vf10(list);
-    list->FUN_002234b8(
-        MtProperty(this, "Distance table", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "Distance table", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     {
         list->FUN_002234b8(MtProperty(this, "mViewportNo", &mViewportNo));
         list->FUN_002234b8(
@@ -193,9 +189,8 @@ void uGas::vf10(MtPropertyList* list) {
         list->FUN_002234b8(MtProperty(this, "mCurve", MtProperty::TYPE_HERMITE_CURVE, &uGas::FUN_006f0ba8,
                                       &uGas::FUN_00477bf4, MtProperty::ATTR_800));
     }
-    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, MtProperty::ATTR_GROUP));
-    list->FUN_002234b8(MtProperty(this, "Accumulation color table", MtProperty::TYPE_GROUP,
-                                  MtProperty::ATTR_GROUP | MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+    list->FUN_002234b8(MtProperty(this, "Accumulation color table", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     {
         list->FUN_002234b8(
             MtProperty(this, "Color0", MtProperty::TYPE_COLOR, &uGas::FUN_007fd13c<0>, &uGas::FUN_007f48e8<0>));
@@ -216,8 +211,8 @@ void uGas::vf10(MtPropertyList* list) {
         list->FUN_002234b8(
             MtProperty(this, "Color8", MtProperty::TYPE_COLOR, &uGas::FUN_007fd13c<8>, &uGas::FUN_007f48e8<8>));
     }
-    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, MtProperty::ATTR_GROUP));
-    list->FUN_002234b8(MtProperty(this, "Gas", MtProperty::TYPE_GROUP, MtProperty::ATTR_GROUP | MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+    list->FUN_002234b8(MtProperty(this, "Gas", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     {
         list->FUN_002234b8(
             MtProperty(this, "mDensitySrc", MtProperty::TYPE_U32, &uGas::FUN_006f0be0, &uGas::FUN_00477ef0));
@@ -241,9 +236,8 @@ void uGas::vf10(MtPropertyList* list) {
         list->FUN_002234b8(
             MtProperty(this, "mAttenuation", MtProperty::TYPE_F32, &uGas::getAttenuation, &uGas::setAttenuation));
     }
-    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }
-#endif
 
 void uGas::setAttenuation(f32 attenuation) {
     unk60 = true;
