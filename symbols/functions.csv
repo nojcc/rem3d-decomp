@@ -2882,6 +2882,7 @@ vaddr,name,mangled
 004f4620,mercs::rEnemyParam::cParam::vf10,_ZN5mercs11rEnemyParam6cParam4vf10EP14MtPropertyList
 004f4fec,mercs::rEnemyParam::cParam::MyDTI::~MyDTI,_ZN5mercs11rEnemyParam6cParam5MyDTID1Ev
 004f4ff0,mercs::rEnemyParam::cParam::~cParam,_ZN5mercs11rEnemyParam6cParamD0Ev
+004f57e0,mercs::uLaserSight::vf10,_ZN5mercs11uLaserSight4vf10EP14MtPropertyList
 004f5d60,mercs::uLaserSight::FUN_004f5d60,_ZN5mercs11uLaserSight12FUN_004f5d60ERK9MtVector3f
 004f5e48,mercs::uLaserSight::FUN_004f5e48,_ZN5mercs11uLaserSight12FUN_004f5e48Ev
 004f5e70,mercs::uLaserSight::FUN_004f5e70,_ZN5mercs11uLaserSight12FUN_004f5e70Ev
@@ -2889,8 +2890,11 @@ vaddr,name,mangled
 004f5ed0,mercs::uLaserSight::FUN_004f5ed0,_ZN5mercs11uLaserSight12FUN_004f5ed0Eb
 004f5ee8,mercs::uLaserSight::FUN_004f5ee8,_ZN5mercs11uLaserSight12FUN_004f5ee8Eb
 004f5f3c,mercs::uLaserSight::FUN_004f5f3c,_ZN5mercs11uLaserSight12FUN_004f5f3cEff
+004f7214,mercs::uLaserSight::MyDTI::~MyDTI,_ZN5mercs11uLaserSight5MyDTID1Ev
 004f78d4,mercs::uLaserSight::FUN_004f78d4,_ZN5mercs11uLaserSight12FUN_004f78d4EPNS_10uCharaBaseE
+004f78e0,mercs::uLaserSight::FUN_004f78e0,_ZN5mercs11uLaserSight12FUN_004f78e0EPNS_7uWeaponE
 004f7918,mercs::uLaserSight::uLaserSight,_ZN5mercs11uLaserSightC1Ev
+004f7a30,mercs::uLaserSight::~uLaserSight,_ZN5mercs11uLaserSightD0Ev
 004f7a5c,mercs::uLaserSight::operator new,_ZN5mercs11uLaserSightnwEjj
 004f7a94,mercs::uMerceEnemy::vf98,_ZN5mercs11uMerceEnemy4vf98ERKNS_11Unk00498bf0E
 004f7ae0,mercs::uMerceEnemy::vfD4,_ZN5mercs11uMerceEnemy4vfD4ERKNS_11Unk00498bf0E
@@ -6876,6 +6880,8 @@ vaddr,name,mangled
 006fd344,mercs::cMerceState::MyDTI::newInstance,_ZNK5mercs11cMerceState5MyDTI11newInstanceEv
 006fd3c8,mercs::rEnemyParam::cParam::MyDTI::newInstance,_ZNK5mercs11rEnemyParam6cParam5MyDTI11newInstanceEv
 006fd41c,mercs::rEnemyParam::cParam::getDTI,_ZNK5mercs11rEnemyParam6cParam6getDTIEv
+006fd454,mercs::uLaserSight::MyDTI::newInstance,_ZNK5mercs11uLaserSight5MyDTI11newInstanceEv
+006fd494,mercs::uLaserSight::getDTI,_ZNK5mercs11uLaserSight6getDTIEv
 006fd4a0,mercs::uMerceEnemy::FUN_006fd4a0,_ZNK5mercs11uMerceEnemy12FUN_006fd4a0Ej
 006fd4b8,mercs::uMerceEnemy::FUN_006fd4b8,_ZNK5mercs11uMerceEnemy12FUN_006fd4b8Ev
 006fd8a4,mercs::cBioItemPack::vf30,_ZNK5mercs12cBioItemPack4vf30Ej

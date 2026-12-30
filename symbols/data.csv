@@ -157,6 +157,7 @@ vaddr,name,unit
 00814c88,.constdata,src/game/cItem
 00814cac,.constdata,src/game/rItemParam
 00814e44,DAT_00814e44,
+00814ea0,.constdata,src/game/uLaserSight
 00815094,DAT_00815094,
 00815098,DAT_00815098,
 0081509c,DAT_0081509c,
@@ -878,6 +879,7 @@ vaddr,name,unit
 008822ec,_ZTVN5mercs11rEnemyParam5MyDTIE,
 00882300,_ZTVN5mercs11rEnemyParam6cParam5MyDTIE,
 00882314,_ZTVN5mercs11rEnemyParam6cParamE,
+008823ec,_ZTVN5mercs11uLaserSightE,
 00882824,_ZTVN5mercs11uWpGndFlashE,
 00882ddc,_ZTVN5mercs12cBioItemPack5MyDTIE,
 00882df0,_ZTVN5mercs12cBioItemPackE,
@@ -1647,6 +1649,7 @@ vaddr,name,unit
 008db2d4,_ZN5mercs5uItem3DTIE,
 008db2f8,_ZN5mercs5uItem12cNetSyncData16cGetItemSyncData3DTIE,
 008db340,_ZN5mercs12uItGreenHerb3DTIE,
+008db4a8,_ZN5mercs11uLaserSight3DTIE,
 008db4fc,_ZN5mercs7uWeapon3DTIE,
 008db5b0,_ZN5mercs9uWpBullet3DTIE,
 008dba54,_ZN5mercs10uWpGndHand3DTIE,
