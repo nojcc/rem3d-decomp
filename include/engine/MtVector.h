@@ -113,6 +113,8 @@ struct __attribute__((aligned(8))) MtVector3 {
     const f32& operator[](u32 i) const {
         return const_cast<MtVector3&>(*this)[i];
     }
+    explicit MtVector3(const MtFloat3& v) : x(v.x), y(v.y), z(v.z), pad(0.0f) {
+    }
     MtVector3 operator-() const {
         return MtVector3(-x, -y, -z);
     }

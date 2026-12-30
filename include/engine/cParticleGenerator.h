@@ -4,6 +4,7 @@
 #include "engine/MtColor.h"
 #include "engine/MtVector.h"
 #include "engine/cParticleManager.h"
+#include "engine/cPrimTagList.h"
 
 // Where a particle is started on the shape of a model. The names are ours.
 struct Unk0027d638 {
@@ -178,7 +179,8 @@ struct Unk002c9ff8 : public Unk002779c4 {
 // A point of a line as it is made for drawing. The name is ours.
 struct Unk00277b58 {
     MtFloat3 unk00; // where it is
-    char unk0C[0xC];
+    MtColor unk0C;  // the colour of its vertex
+    char unk10[8];
     f32 unk18; // probably where it is in the picture, across
     f32 unk1C; // and down
     char unk20[0x20];
@@ -366,6 +368,8 @@ struct Unk00296888 {
     MtVector3 unk10[2]; // the same turned by the joint, for this step and the one before
 };
 
+class cPrim;
+
 class cParticleGenerator : public cParticleManager {
     MT_CLASS(cParticleGenerator)
 
@@ -416,6 +420,10 @@ class cParticleGenerator : public cParticleManager {
     bool FUN_00278c10(const Unk00277b58* points, u32 count, u32* range);
     // Writes where the four vertices of one piece of a line are in the picture.
     void FUN_002c5968(Unk00277b58* vertices, const MtVector2* corners, s32 no, f32 step, bool turned);
+    // Draws a strip through the four points at points, with n more between each pair of ends. The points that are
+    // drawn are written after those four.
+    void FUN_002b19f8(cPrim* prim, Unk00277b58* points, const cPrimTagList::Tag::Head& head, u32 flags, s32 depth,
+                      u32 unused0, u32 unused1, u32 n);
     void FUN_00286490(bool first);
     bool FUN_00297a40(); // whether a particle is to be started in this step
     void FUN_00297b40(Unk0029262c* particle, const rEffectList::Unk00297b40* line, u32 arg);

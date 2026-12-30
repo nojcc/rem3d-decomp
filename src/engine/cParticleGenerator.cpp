@@ -1,5 +1,7 @@
 #include "engine/cParticleGenerator.h"
 #include "engine/cDraw.h"
+#include "engine/cPrim.h"
+#include "engine/sCamera.h"
 #include "engine/sEffect.h"
 
 MT_NEW_INSTANCE(cParticleGenerator)
@@ -1669,5 +1671,93 @@ bool cParticleGenerator::FUN_00275bdc(Unk0029262c* particle, f32 rate) {
         particle->unk0C_16 = randomLife();
     }
     return particle->unk0C_26;
+}
+#endif
+
+#ifdef NON_MATCHING
+// Writes the vertices of a strip and adds it. Inline, as the depth and the transform are read by the same steps in the
+// other draws.
+static inline void drawStrip(cPrim* prim, Unk00277b58* out, u32 n, const cPrimTagList::Tag::Head& head, u32 flags,
+                             s32 depth) {
+    u32 num = 4 + n * 2;
+    cPrimTagList::Tag::Head tagHead = head;
+    tagHead.bits.mTexture = prim->unk68;
+    if (depth == DAT_0083997c) {
+        depth = prim->FUN_006f0f28(MtVector3(out[0].unk00));
+    }
+    if (depth < 0) {
+        return;
+    }
+    depth = MtMin(depth, DAT_00839978);
+    u32 base = 0;
+    u32 index = 0;
+    cPrimBuffer::Element* elements = prim->mpBuffer->lock(num, &base, &index);
+    if (!elements) {
+        return;
+    }
+    for (u32 i = 0; i < num; i++) {
+        const MtVector3& world = sCamera::getInstance()->FUN_0065a144(MtVector3(out[i].unk00));
+        cPrimBuffer::Element::Rect& vertex = elements[i].rect; // the start of any vertex
+        vertex.x = world.x;
+        vertex.y = world.y;
+        vertex.z = world.z;
+        vertex.mColor = out[i].unk0C.rgba;
+        vertex.mU = static_cast<s32>(out[i].unk18 * 4096.0f);
+        vertex.mV = static_cast<s32>(out[i].unk1C * 4096.0f);
+        vertex.unk14 = flags;
+    }
+    if (prim->mpBuffer->FUN_001ca3a0(1) != cPrimBuffer::RESULT_OK) {
+        return;
+    }
+    prim->add(tagHead, 3, depth, base, index, num, ((num + 1) & ~1) + 2);
+}
+
+// The original calls FUN_001f04cc to add the tag where ours puts its body in place, which makes ours 363 instructions
+// to its 322. It also reads depth at the start and flags just before the vertices are written, where ours does the
+// reverse, and that moves most registers.
+void cParticleGenerator::FUN_002b19f8(cPrim* prim, Unk00277b58* points, const cPrimTagList::Tag::Head& head, u32 flags,
+                                      s32 depth, u32 unused0, u32 unused1, u32 n) {
+    if (n > 3) {
+        return;
+    }
+    u32 num = 4 + n * 2;
+    Unk00277b58* out = points + 4;
+    MtVector3 pos[4];
+    pos[0] = MtVector3(points[0].unk00);
+    pos[1] = MtVector3(points[1].unk00);
+    pos[2] = MtVector3(points[2].unk00);
+    pos[3] = MtVector3(points[3].unk00);
+    MtVector2 uv[4];
+    uv[0] = MtVector2(points[0].unk18, points[0].unk1C);
+    uv[1] = MtVector2(points[1].unk18, points[1].unk1C);
+    uv[2] = MtVector2(points[2].unk18, points[2].unk1C);
+    uv[3] = MtVector2(points[3].unk18, points[3].unk1C);
+    out[0].unk00 = points[0].unk00;
+    out[1].unk00 = points[1].unk00;
+    out[num - 2].unk00 = points[2].unk00;
+    out[num - 1].unk00 = points[3].unk00;
+    out[0].unk18 = points[0].unk18;
+    out[0].unk1C = points[0].unk1C;
+    out[1].unk18 = points[1].unk18;
+    out[1].unk1C = points[1].unk1C;
+    out[num - 2].unk18 = points[2].unk18;
+    out[num - 2].unk1C = points[2].unk1C;
+    out[num - 1].unk18 = points[3].unk18;
+    out[num - 1].unk1C = points[3].unk1C;
+    f32 step = 1.0f / (n + 1);
+    for (u32 i = 0; i < n; i++) {
+        f32 t = (i + 1) * step;
+        u32 left = i * 2 + 2;
+        u32 right = i * 2 + 3;
+        out[left].unk00 = MtFloat3(pos[0].x * (1.0f - t) + pos[2].x * t, pos[0].y * (1.0f - t) + pos[2].y * t,
+                                   pos[0].z * (1.0f - t) + pos[2].z * t);
+        out[right].unk00 = MtFloat3(pos[1].x * (1.0f - t) + pos[3].x * t, pos[1].y * (1.0f - t) + pos[3].y * t,
+                                    pos[1].z * (1.0f - t) + pos[3].z * t);
+        out[left].unk18 = uv[0].x + (uv[2].x - uv[0].x) * t;
+        out[left].unk1C = uv[0].y + (uv[2].y - uv[0].y) * t;
+        out[right].unk18 = uv[1].x + (uv[3].x - uv[1].x) * t;
+        out[right].unk1C = uv[1].y + (uv[3].y - uv[1].y) * t;
+    }
+    drawStrip(prim, out, n, head, flags, depth);
 }
 #endif

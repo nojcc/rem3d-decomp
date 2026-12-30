@@ -102,7 +102,7 @@ class cPrimBuffer : public cPrimObj {
     Element* lock(u32 num, u32* base, u32* index) {
         Element* elements = 0;
         if (!unk08 || unk0C < num) {
-            FUN_001ca3ec(0x20000);
+            FUN_001ca3ec(MtMax<u32>(num, 0x20000));
         }
         if (unk08) {
             *base = unk14;

@@ -117,6 +117,8 @@ class cPrim : public cPrimObj {
         return nPrim::FUN_00602adc(pos, unk40, scale);
     }
 
+    s32 FUN_006f0f28(const MtVector3& pos) const; // getDepth with a scale of 1
+
     // Draws a picture, turned, at a point of the world. uv is the part of the texture that is drawn. The name is ours.
     void drawSprite(const MtVector3& pos, f32 width, f32 height, nPrim::TexRect uv, s16 angle, u32 param,
                     const MtColor& color, const cPrimTagList::Tag::Head& head, s32 depth = DAT_0083997c) {
@@ -310,24 +312,25 @@ class cPrim : public cPrimObj {
         add(tagHead, 4, depth, base, index);
     }
 
-    // Adds the tag of the two elements just written. The name is ours.
-    void add(const cPrimTagList::Tag::Head& head, u32 kind, s32 depth, u32 base, u32 index) {
+  public:
+    // Adds the tag of the elements just written; unk0C and unk10 go to the tag as they are. The name is ours.
+    void add(const cPrimTagList::Tag::Head& head, u32 kind, s32 depth, u32 base, u32 index, u32 unk0C = 2,
+             u32 unk10 = 2) {
         cPrimTagList::Tag tag;
         cPrimTagList::Tag::Key key = { 0, 0, 0 };
         key.mDepth = depth;
         key.mType = unk5C;
         key.mPriority = unk60;
         tag.mKey = key;
-        tag.unk0C = 2;
+        tag.unk0C = unk0C;
         tag.unk00 = head;
         tag.unk00.bits.mKind = kind;
-        tag.unk10 = 2;
+        tag.unk10 = unk10;
         tag.unk14 = base;
         tag.unk18 = index;
         mpTagList->FUN_001f04cc(&tag);
     }
 
-  public:
     cPrimTagList* mpTagList;
     cPrimBuffer* mpBuffer;
     Saved unk0C[6];
