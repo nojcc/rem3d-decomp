@@ -172,6 +172,26 @@ inline MtMatrix scaling(f32 x, f32 y, f32 z) {
     return out;
 }
 
+// The matrix that only moves to t. The name is ours.
+inline void translation(const MtVector3& t, MtMatrix& m) {
+    m.v[0].x = 1.0f;
+    m.v[0].y = 0.0f;
+    m.v[0].z = 0.0f;
+    m.v[0].w = 0.0f;
+    m.v[1].x = 0.0f;
+    m.v[1].y = 1.0f;
+    m.v[1].z = 0.0f;
+    m.v[1].w = 0.0f;
+    m.v[2].x = 0.0f;
+    m.v[2].y = 0.0f;
+    m.v[2].z = 1.0f;
+    m.v[2].w = 0.0f;
+    m.v[3].x = t.x;
+    m.v[3].y = t.y;
+    m.v[3].z = t.z;
+    m.v[3].w = 1.0f;
+}
+
 // The rotation about x, then y, then z, by those angles. The name is ours.
 inline void rotationXYZ(f32 x, f32 y, f32 z, MtMatrix& m) {
     f32 sx = sinf(x), sy = sinf(y), sz = sinf(z);

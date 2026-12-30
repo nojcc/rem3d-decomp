@@ -2683,9 +2683,12 @@ address,name,unit
 0058cbe8,_ZN5mercs7uWeapon4vfDCEv,src/game/uWeapon
 0058cc24,_ZN5mercs7uWeapon4vfF8Ev,src/game/uWeapon
 0058ccbc,_ZN5mercs7uWeapon12FUN_0058ccbcEji,src/game/uWeapon
+0058ce08,_ZN5mercs7uWeapon12FUN_0058ce08Eji,src/game/uWeapon
 0058d240,_ZN5mercs7uWeapon4vfF0Ev,src/game/uWeapon
 0058e5f8,_ZN5mercs7uWeapon4vfD4Ev,src/game/uWeapon
+0058e7c4,_ZN5mercs7uWeapon12FUN_0058e7c4Ev,src/game/uWeapon
 0058ec00,_ZN5mercs7uWeapon4vfE0Ev,src/game/uWeapon
+0058ed20,_ZN5mercs7uWeapon12FUN_0058ed20Eji,src/game/uWeapon
 0058f15c,_ZN5mercs7uWeapon12FUN_0058f15cEjjRK9MtVector3S3_RK8MtMatrix,src/game/uWeapon
 0058f434,_ZN5mercs7uWeapon12FUN_0058f434Ev,src/game/uWeapon
 00591e4c,_ZN5mercs7uWeapon4vfD8Ev,src/game/uWeapon

@@ -101,6 +101,9 @@ class uWeapon : public uItem {
     void FUN_0058d2d8(uCharaBase* owner, uWeapon* weapon, const MtVector3* pos, const MtVector3* dir);
     void FUN_0058e6c4(uCharaBase* owner); // probably makes it the owner's
     void FUN_0058f55c(uCharaBase* owner, uWeapon* weapon, const MtVector3* pos, const MtVector3* dir, u32 arg);
+    void FUN_0058ce08(u32 type, s32 arg2); // probably plays the sound of a launcher's shell
+    void FUN_0058e7c4();                   // probably starts an effect where it breaks
+    void FUN_0058ed20(u32 type, s32 arg2); // probably plays a grenade's sound
 
     OwnedPtr<cRemoteProcedure> unkE2C; // probably its cNetSyncData
     u32 unkE30;                        // flags

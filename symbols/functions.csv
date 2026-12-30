@@ -3507,11 +3507,14 @@ vaddr,name,mangled
 0058cbe8,mercs::uWeapon::vfDC,_ZN5mercs7uWeapon4vfDCEv
 0058cc24,mercs::uWeapon::vfF8,_ZN5mercs7uWeapon4vfF8Ev
 0058ccbc,mercs::uWeapon::FUN_0058ccbc,_ZN5mercs7uWeapon12FUN_0058ccbcEji
+0058ce08,mercs::uWeapon::FUN_0058ce08,_ZN5mercs7uWeapon12FUN_0058ce08Eji
 0058d240,mercs::uWeapon::vfF0,_ZN5mercs7uWeapon4vfF0Ev
 0058e5f8,mercs::uWeapon::vfD4,_ZN5mercs7uWeapon4vfD4Ev
 0058e63c,mercs::uWeapon::vfE4,_ZN5mercs7uWeapon4vfE4Ev
+0058e7c4,mercs::uWeapon::FUN_0058e7c4,_ZN5mercs7uWeapon12FUN_0058e7c4Ev
 0058ec00,mercs::uWeapon::vfE0,_ZN5mercs7uWeapon4vfE0Ev
 0058ec98,mercs::uWeapon::vfE8,_ZN5mercs7uWeapon4vfE8Ev
+0058ed20,mercs::uWeapon::FUN_0058ed20,_ZN5mercs7uWeapon12FUN_0058ed20Eji
 0058f15c,mercs::uWeapon::FUN_0058f15c,_ZN5mercs7uWeapon12FUN_0058f15cEjjRK9MtVector3S3_RK8MtMatrix
 0058f2c4,mercs::uWeapon::FUN_0058f2c4,_ZN5mercs7uWeapon12FUN_0058f2c4Ev
 0058f434,mercs::uWeapon::FUN_0058f434,_ZN5mercs7uWeapon12FUN_0058f434Ev
@@ -3819,9 +3822,11 @@ vaddr,name,mangled
 005c16b0,mercs::cCameraControlInfo::~cCameraControlInfo,_ZN5mercs18cCameraControlInfoD1Ev
 005c4d64,mercs::cCharaEffect::Handle::~Handle,_ZN5mercs12cCharaEffect6HandleD1Ev
 005c4e58,mercs::cCharaEffect::FUN_005c4e58,_ZN5mercs12cCharaEffect12FUN_005c4e58EjiPNS0_6HandleE
+005c643c,mercs::cCharaEffect::FUN_005c643c,_ZN5mercs12cCharaEffect12FUN_005c643cEjiPNS0_6HandleE
 005c64e8,mercs::cCharaEffect::FUN_005c64e8,_ZN5mercs12cCharaEffect12FUN_005c64e8EPNS_16rEffectListTableE
 005c6588,mercs::cCharaEffect::FUN_005c6588,_ZN5mercs12cCharaEffect12FUN_005c6588EjPNS_16rEffectParamListE
 005c6668,mercs::cCharaEffect::Handle::FUN_005c6668,_ZN5mercs12cCharaEffect6Handle12FUN_005c6668Ev
+005c6694,mercs::cCharaEffect::Handle::FUN_005c6694,_ZN5mercs12cCharaEffect6Handle12FUN_005c6694ERK8MtMatrix
 005c68e4,mercs::cCharaEffect::Handle::Handle,_ZN5mercs12cCharaEffect6HandleC1Ev
 005c6928,mercs::cCharaEffect::FUN_005c6928,_ZN5mercs12cCharaEffect12FUN_005c6928Ev
 005c76c8,mercs::rEffectParamList::EffectParam::vf10,_ZN5mercs16rEffectParamList11EffectParam4vf10EP14MtPropertyList

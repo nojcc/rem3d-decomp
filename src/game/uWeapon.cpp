@@ -331,6 +331,104 @@ void uWeapon::FUN_0058cb60() {
     }
 }
 
+void uWeapon::FUN_0058ce08(u32 type, s32 arg2) {
+    u32 no = FUN_006fc83c();
+    if (!unkIsShellId(no)) {
+        return;
+    }
+    bool other = false;
+    bool rocket = false;
+    uCharaBase* player = 0;
+    if (getIdKind(no) == ID_WP_RKT_LAUNCHER || no == ID_WP_ROCKET_EM || no == ID_WP_ROCKET_EM2) {
+        rocket = true;
+    }
+    if (arg2 != -1 && (arg2 & 0x8000)) {
+        other = true;
+    }
+    if (sNetworkManage::getInstance()->FUN_005e37fc()) {
+        player = sNetworkManage::getInstance()->FUN_005e3894(sNetworkManage::getInstance()->FUN_005e2e24());
+    } else if (unkF98) {
+        player = unkF98;
+    }
+    const MtVector3& pos = mPos;
+    s32 id;
+    if (type == 0) {
+        if (other) {
+            id = rocket ? 101 : 102;
+        } else {
+            id = 100;
+            if (!rocket && player && (pos - player->getPos()).lengthSq() > DAT_008acff8) {
+                id = 101;
+            }
+        }
+    } else if (type == 1) {
+        id = rocket ? 103 : 104;
+    } else if (type == 2) {
+        id = rocket ? 104 : 105;
+    } else {
+        return;
+    }
+    if (id != -1) {
+        mMotionSe->FUN_005ace84(id, pos);
+    }
+}
+
+void uWeapon::FUN_0058e7c4() {
+    cCharaEffect::Handle effect;
+    MtMatrix matrix;
+    u32 no = FUN_006fc83c();
+    if (no == ID_WP_BOTTLE) {
+        mCharaEffect->FUN_005c4e58(0, -1, &effect);
+        matrix = getJoint(0)->unk08;
+    } else if (no == ID_WP_AXE || no == ID_WP_SCYTHE) {
+        mCharaEffect->FUN_005c643c(13, -1, &effect);
+        translation(getPos(), matrix);
+    }
+    effect.FUN_005c6694(matrix);
+}
+
+void uWeapon::FUN_0058ed20(u32 type, s32 arg2) {
+    u32 no = FUN_006fc83c();
+    if (no != ID_WP_GND_HAND && no != ID_WP_GND_FLASH && no != ID_WP_GND_HAND_EM && no != ID_WP_GND_FLASH_EM &&
+        no != ID_WP_GND_HAND_EM_GG) {
+        return;
+    }
+    u32 base = 0;
+    bool other = false;
+    uCharaBase* player = 0;
+    if (arg2 != -1 && (arg2 & 0x8000)) {
+        other = true;
+    }
+    if (sNetworkManage::getInstance()->FUN_005e37fc()) {
+        player = sNetworkManage::getInstance()->FUN_005e3894(sNetworkManage::getInstance()->FUN_005e2e24());
+        if (player && unkF98 != player) {
+            base = 100;
+        }
+    } else if (unkF98) {
+        player = unkF98;
+    }
+    const MtVector3& pos = mPos;
+    s32 id;
+    if (type == 0) {
+        if (other) {
+            id = base + 2;
+        } else {
+            id = base;
+            if (player && (pos - player->getPos()).lengthSq() > DAT_008acff8) {
+                id = base + 1;
+            }
+        }
+    } else if (type == 1) {
+        id = MtMin(2u, unkE58) + base;
+        id = other ? id + 7 : id + 4;
+    } else {
+        return;
+    }
+    if (id != -1) {
+        mMotionSe->FUN_005ace84(id, pos);
+    }
+}
+
 f32 uWeapon::vfC8() {
     if (!vfC4()) {
         return 0.0f;
