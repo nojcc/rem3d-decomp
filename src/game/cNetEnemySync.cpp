@@ -4,6 +4,9 @@
 
 namespace mercs {
 
+cNetEnemySync::~cNetEnemySync() {
+}
+
 #ifdef NON_MATCHING
 // The original's constant table, which vf10 reads, starts with a zero word that nothing reads.
 void cNetEnemySync::cEnemySyncData::vf10(MtPropertyList* list) {

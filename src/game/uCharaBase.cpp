@@ -275,6 +275,9 @@ void uCharaBase::vfB8(const Unk00498bf0& hit, uCharaBase* target) {
 void uCharaBase::vfBC(const Unk00498bf0& hit) {
 }
 
+uCharaBase::cNetSyncData::~cNetSyncData() {
+}
+
 // NON_MATCHING: 16 words off. Only the registers of the two sums of vectors differ.
 #ifdef NON_MATCHING
 void uCharaBase::vf24() {

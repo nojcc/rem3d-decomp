@@ -1744,6 +1744,8 @@ address,name,unit
 004ab404,_ZN5mercs17cArrangeListParam12FUN_004ab404EPNS0_12cArrangeListEi,src/game/cArrangeListParam
 004ba594,_ZN5mercs11Unk004ba59412FUN_004ba594Ev,src/game/Unk004ba594
 004ba620,_ZN5mercs21cOptionMerceParameter12FUN_004ba620Eb,src/game/cOptionMerceParameter
+004d6f70,_ZN5mercs10aStageBase12cNetSyncDataD0Ev,src/game/aStageBase
+004d6f80,_ZN5mercs10aStageBase12cNetSyncDataD1Ev,src/game/aStageBase
 004d7328,_ZN5mercs10aStageBase4vf28Ev,src/game/aStageBase
 004d8024,_ZN5mercs10aStageBase4vf1CEv,src/game/aStageBase
 004d83c0,_ZN5mercs10aStageBase4vf20Ev,src/game/aStageBase
@@ -2061,6 +2063,8 @@ address,name,unit
 004ed0f0,_ZN5mercs10uCharaBase4vf98ERKNS_11Unk00498bf0E,src/game/uCharaBase
 004ed0f8,_ZN5mercs10uCharaBase12FUN_004ed0f8Ef,src/game/uCharaBase
 004ed140,_ZN5mercs10uCharaBase4vf68Ejjjfff,src/game/uCharaBase
+004edcac,_ZN5mercs10uCharaBase12cNetSyncDataD0Ev,src/game/uCharaBase
+004edcbc,_ZN5mercs10uCharaBase12cNetSyncDataD1Ev,src/game/uCharaBase
 004eddb8,_ZN5mercs10uCharaBase4vf94ERKNS_11Unk00498bf0E,src/game/uCharaBase
 004eddc0,_ZN5mercs10uCharaBase4vfBCERKNS_11Unk00498bf0E,src/game/uCharaBase
 004ee2f4,_ZN5mercs10uCharaBase4vfACEj,src/game/uCharaBase
@@ -2203,6 +2207,8 @@ address,name,unit
 00502310,_ZN5mercs12rSwitchParts4vf10EP14MtPropertyList,src/game/rSwitchParts
 005029d8,_ZN5mercs12rSwitchPartsD0Ev,src/game/rSwitchParts
 00504ba8,_ZN5mercs13cNetEnemySync14cEnemySyncDataC1Ev,src/game/cNetEnemySync
+00504cdc,_ZN5mercs13cNetEnemySyncD0Ev,src/game/cNetEnemySync
+00504cec,_ZN5mercs13cNetEnemySyncD1Ev,src/game/cNetEnemySync
 005069d8,_ZN5mercs10uCharaBase4vf88Ev,src/game/uCharaBase
 00507244,_ZN5mercs14uCnsGlobalRotX4vf10EP14MtPropertyList,src/game/uCnsGlobalRotX
 00507394,_ZN5mercs14uCnsGlobalRotX4vf3CEv,src/game/uCnsGlobalRotX
@@ -2248,6 +2254,8 @@ address,name,unit
 00514410,_ZN5mercs16uMercePopokarimu12FUN_00514410EPKNS_11Unk00514410E,src/game/uMercePopokarimu
 00515a80,_ZN5mercs17uMerceBigChainSawD0Ev,src/game/uMerceChainSaw
 00515b00,_ZN5mercs17uMerceChainSawRedD0Ev,src/game/uMerceChainSaw
+005174d4,_ZN5mercs11Unk00517414D0Ev,src/game/cCharaStateManager
+005174e4,_ZN5mercs11Unk00517414D1Ev,src/game/cCharaStateManager
 005181e0,_ZN5mercs10uCharaBase4vf8CEv,src/game/uCharaBase
 00518508,_ZN5mercs11uMerceEnemy4vfDCEjj,src/game/uMerceEnemy
 00519090,_ZN5mercs18cMerceChickenState5MyDTID1Ev,src/game/cMerceChickenState

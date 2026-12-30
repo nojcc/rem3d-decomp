@@ -15,6 +15,8 @@ class uCharaBase;
 class Unk00517414 : public cRemoteProcedure {
   public:
     Unk00517414(uCharaBase* owner, u32 id);
+    virtual ~Unk00517414();
+    virtual bool vf28(cRemoteCall* call, u32 arg1, u32 arg2);
 
     uCharaBase* mpChara; // the name is ours
 };

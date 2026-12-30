@@ -57,6 +57,7 @@ class aStageBase : public cFlowManageArea {
         cNetSyncData(aStageBase* pStage) : mpStage(pStage) {
             FUN_0025eb64(0x27ed, MtString(""));
         }
+        virtual ~cNetSyncData();
         virtual bool vf28(cRemoteCall* call, u32 arg1, u32 arg2);
 
         aStageBase* mpStage; // the name is ours

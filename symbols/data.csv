@@ -885,6 +885,7 @@ vaddr,name,unit
 008876b4,_ZTVN5mercs16uCnsWaistControlE,
 00887c54,_ZTVN5mercs17uMerceBigChainSawE,
 00887d94,_ZTVN5mercs17uMerceChainSawRedE,
+0088856c,_ZTVN5mercs11Unk00517414E,
 00888650,_ZTVN5mercs18cPlayerPadSyncDataE,
 00888cdc,_ZTVN5mercs19uMerceChainSawThinkE,
 0088935c,_ZTVN5mercs20cPlayerDyingSyncDataE,

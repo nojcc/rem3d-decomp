@@ -46,6 +46,9 @@ aStageBase::aStageBase() : unk4C(0), unkA8(0), unkAC(0), unkB2(false), unkB4(0.0
 aStageBase::~aStageBase() {
 }
 
+aStageBase::cNetSyncData::~cNetSyncData() {
+}
+
 const MtDTI* aStageBase::vf28() {
     return dtiOf<aGame>();
 }
