@@ -12,6 +12,10 @@ class cActionCommand : public MtObject {
     cActionCommand();
     virtual ~cActionCommand();
 
+    bool isUnk05Below2() const { // the name is ours
+        return unk05 == 0 || unk05 == 1;
+    }
+
     void FUN_0049bebc();
     void FUN_0049ec64();
 

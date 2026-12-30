@@ -118,6 +118,10 @@ void uMerceEnemy::FUN_004fab6c() {
     }
 }
 
+void uMerceEnemy::FUN_004fabac() {
+    setMotion(unk11D0, unk11D4[1].no, 2, unk11D4[1].interp, unk11D4[1].speed);
+}
+
 void uMerceEnemy::FUN_004fad00() {
     if (unkD34 & 0x400) {
         cancelAddPosition();
@@ -161,6 +165,52 @@ void uMerceEnemy::FUN_004fae68() {
     }
 }
 #endif
+
+void uMerceEnemy::FUN_004faeac() {
+    setMotion(unk11D0, unk11D4[0].no, 2, unk11D4[0].interp, unk11D4[0].speed);
+}
+
+#ifdef NON_MATCHING
+// The original adds the number's offset to this before the offset of the list; ours after.
+void uMerceEnemy::FUN_004fb744(cResource* resource, u32 no) {
+    if (no < 3) {
+        setHeldResource(mCameraList, no, resource);
+    }
+}
+#endif
+
+bool uMerceEnemy::FUN_004fb78c() {
+    return unk12BC.isUnk05Below2();
+}
+
+void uMerceEnemy::FUN_004fb7ac() {
+    unk136C.unk00 = 0;
+}
+
+void uMerceEnemy::FUN_004fb83c() {
+    setMotion(unk11D0, unk11D4[4].no, 6, unk11D4[4].interp, unk11D4[4].speed);
+}
+
+bool uMerceEnemy::FUN_004fb924() {
+    return unk12BC.unk05 == 3;
+}
+
+bool uMerceEnemy::FUN_004fb93c() {
+    u32 no = sNetworkManage::getInstance()->FUN_005e2e24();
+    return unk1364 != no;
+}
+
+void uMerceEnemy::FUN_004fb96c() {
+    setMotion(unk11D0, unk11D4[3].no, 6, unk11D4[3].interp, unk11D4[3].speed);
+}
+
+void uMerceEnemy::FUN_004fb998() {
+    setMotion(unk11D0, unk11D4[2].no, 6, unk11D4[2].interp, unk11D4[2].speed);
+}
+
+bool uMerceEnemy::FUN_004fb9c4() {
+    return unk12BC.unk05 == 2;
+}
 
 void uMerceEnemy::vf78() {
     uEnemyBase::vf78();

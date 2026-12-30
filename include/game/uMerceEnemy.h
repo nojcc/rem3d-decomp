@@ -88,11 +88,18 @@ class uMerceEnemy : public uEnemyBase {
     void FUN_004fad28();
     void FUN_004fa5fc(); // lifts it back when it is below unk11CC
     void FUN_004fae68();
+    void FUN_004fb744(cResource* resource, u32 no); // sets one of mCameraList
+    bool FUN_004fb78c();
+    void FUN_004fb7ac();
+    void FUN_004fb83c(); // sets the last motion of unk11D4
+    bool FUN_004fb924();
+    bool FUN_004fb93c();
+    void FUN_004fb96c();                       // sets the fourth
     bool FUN_004fadcc(const Unk00498bf0* hit); // false when a player's hit comes from far off
-    void FUN_004fabac();
-    void FUN_004faeac();
+    void FUN_004fabac();                       // sets the second
+    void FUN_004faeac();                       // sets the first
     void FUN_004fb004();
-    void FUN_004fb998();
+    void FUN_004fb998(); // sets the third
     void FUN_004f9c58();
     void FUN_004f9cec(u32 arg1, u32 arg2, bool flag);
     void FUN_004ef214(f32 value); // sets mMaxVitality to the value without its fraction
@@ -238,7 +245,20 @@ class uMerceEnemy : public uEnemyBase {
     f32 unk11C4;
     f32 unk11C8;
     f32 unk11CC;
-    u32 unk11D0[16];
+    // A motion it may be set to: its number and how it is blended and played. The names are ours.
+    struct UnkMotion {
+        u32 no;
+        f32 interp;
+        f32 speed;
+    };
+
+    // Sets a motion from its first frame. The name is ours.
+    void setMotion(u32 layer, u32 no, u32 attr, f32 interp, f32 speed) {
+        vf68(layer, no, attr, interp, 0.0f, speed);
+    }
+
+    u32 unk11D0; // probably the layer of the motions below
+    UnkMotion unk11D4[5];
     u32 unk1210[4];
     uMerceThink* unk1220; // what thinks for it
     u32 unk1224;          // property 敵ランク (enemy rank); probably a level

@@ -2568,8 +2568,15 @@ vaddr,name,mangled
 004fb004,mercs::uMerceEnemy::FUN_004fb004,_ZN5mercs11uMerceEnemy12FUN_004fb004Ev
 004fb04c,mercs::uCharaBase::FUN_004fb04c,_ZN5mercs10uCharaBase12FUN_004fb04cEjj
 004fb548,mercs::uCharaBase::FUN_004fb548,_ZN5mercs10uCharaBase12FUN_004fb548Ejj
+004fb744,mercs::uMerceEnemy::FUN_004fb744,_ZN5mercs11uMerceEnemy12FUN_004fb744EP9cResourcej
+004fb78c,mercs::uMerceEnemy::FUN_004fb78c,_ZN5mercs11uMerceEnemy12FUN_004fb78cEv
+004fb7ac,mercs::uMerceEnemy::FUN_004fb7ac,_ZN5mercs11uMerceEnemy12FUN_004fb7acEv
 004fb7c0,mercs::uCharaBase::FUN_004fb7c0,_ZN5mercs10uCharaBase12FUN_004fb7c0Ej
+004fb83c,mercs::uMerceEnemy::FUN_004fb83c,_ZN5mercs11uMerceEnemy12FUN_004fb83cEv
 004fb868,mercs::uEnemyBase::FUN_004fb868,_ZN5mercs10uEnemyBase12FUN_004fb868EjRK9MtVector3
+004fb924,mercs::uMerceEnemy::FUN_004fb924,_ZN5mercs11uMerceEnemy12FUN_004fb924Ev
+004fb93c,mercs::uMerceEnemy::FUN_004fb93c,_ZN5mercs11uMerceEnemy12FUN_004fb93cEv
+004fb96c,mercs::uMerceEnemy::FUN_004fb96c,_ZN5mercs11uMerceEnemy12FUN_004fb96cEv
 004fb998,mercs::uMerceEnemy::FUN_004fb998,_ZN5mercs11uMerceEnemy12FUN_004fb998Ev
 004fb9c4,mercs::uMerceEnemy::FUN_004fb9c4,_ZN5mercs11uMerceEnemy12FUN_004fb9c4Ev
 004fbee4,mercs::uCharaBase::FUN_004fbee4,_ZN5mercs10uCharaBase12FUN_004fbee4Ejj
