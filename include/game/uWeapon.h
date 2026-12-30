@@ -89,7 +89,8 @@ class uWeapon : public uItem {
     void FUN_0058cb60();                   // puts a weapon where vfE0 and vfE4 have it
     void FUN_0058f434();                   // what vf90 does first
     void FUN_0058f2c4();                   // probably what happens when unkF60 has run out
-    void FUN_0058bb84(u32 arg1, s32 arg2); // probably plays its sound
+    void FUN_0058b8b8(u32 no);             // probably plays one of the sounds vf108 gives
+    void FUN_0058bb84(u32 type, s32 arg2); // probably plays a mine's sound
     s32 FUN_0058b810();                    // probably how many it can hold
     void FUN_0058c74c(u32 arg1, u32 arg2, f32 arg3, f32 arg4, f32 arg5); // probably sets a motion
     // Probably set the weapon off for its owner: thrown at a place in a direction. The arguments' types but the

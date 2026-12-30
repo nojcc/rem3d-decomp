@@ -1,9 +1,13 @@
 // The weapons.
 #include "game/uWeapon.h"
 #include "game/classId.h"
+#include "game/sNetworkManage.h"
+#include "game/uBioSoundMotionSe.h"
 #include "game/cCharaEffect.h"
 #include "game/cSkipModel.h"
+#include "game/uPlayer.h"
 
+extern f32 DAT_008acff8; // the square of the distance beyond which a mine counts as far
 extern u32 DAT_008ad000;
 
 namespace mercs {
@@ -147,6 +151,108 @@ void uWeapon::FUN_0058f434() {
         }
     }
 }
+
+s32 uWeapon::FUN_0058b810() {
+    f32 num = 0.0f;
+    if (unkD54) {
+        num = unkD54->getValue(0);
+        uCoord* parent = mpParent;
+        if (parent && isPlayerId(parent->getDTI()->mID)) {
+            num = static_cast<uPlayer*>(parent)->mSkillManager->FUN_005a9a64(FUN_006fc83c(), num);
+        }
+    }
+    return static_cast<s32>(num);
+}
+
+void uWeapon::FUN_0058b8b8(u32 no) {
+    MtVector3 pos(DAT_008edab0);
+    uCoord* parent = mpParent;
+    if (!parent) {
+        return;
+    }
+    if (sNetworkManage::getInstance()->FUN_005e37fc()) {
+        uPlayer* player = sNetworkManage::getInstance()->FUN_005e3894(sNetworkManage::getInstance()->FUN_005e2e24());
+        if (player && player != parent) {
+            pos = parent->getPos();
+            switch (no) {
+                case 0:
+                    no = 3;
+                    break;
+                case 1:
+                    no = 4;
+                    break;
+                case 2:
+                    no = 5;
+                    break;
+            }
+            s32 id = vf108(no);
+            if (id != -1) {
+                mMotionSe->FUN_005ace84(id, pos);
+            }
+            return;
+        }
+    }
+    switch (no) {
+        case 3:
+            no = 0;
+            break;
+        case 4:
+            no = 1;
+            break;
+        case 5:
+            no = 2;
+            break;
+    }
+    s32 id = vf108(no);
+    if (id != -1) {
+        mMotionSe->FUN_005acddc(id);
+    }
+}
+
+// NON_MATCHING: the original keeps the first number in r4 and the player in r5; here they are the other way round.
+// 14 words of 77 differ.
+#ifdef NON_MATCHING
+void uWeapon::FUN_0058bb84(u32 type, s32 arg2) {
+    if (FUN_006fc83c() != ID_WP_MINE) {
+        return;
+    }
+    uCharaBase* player = 0;
+    u32 base = 0;
+    bool other = false;
+    if (arg2 != -1 && (arg2 & 0x8000)) {
+        other = true;
+    }
+    if (sNetworkManage::getInstance()->FUN_005e37fc()) {
+        player = sNetworkManage::getInstance()->FUN_005e3894(sNetworkManage::getInstance()->FUN_005e2e24());
+        if (player && unkF98 != player) {
+            base = 100;
+        }
+    } else if (unkF98) {
+        player = unkF98;
+    }
+    const MtVector3& pos = mPos;
+    s32 id;
+    if (type == 0) {
+        if (other) {
+            id = base + 2;
+        } else {
+            id = base;
+            if (player && (pos - player->mPos).lengthSq() > DAT_008acff8) {
+                id = base + 1;
+            }
+        }
+    } else if (type == 1) {
+        id = base + 3;
+    } else if (type == 2) {
+        id = other ? base + 5 : base + 4;
+    } else {
+        return;
+    }
+    if (id != -1) {
+        mMotionSe->FUN_005ace84(id, pos);
+    }
+}
+#endif
 
 void uWeapon::vf90() {
     FUN_0058f434();

@@ -3446,6 +3446,7 @@ vaddr,name,mangled
 0058a388,mercs::uPlayer::vf8C,_ZN5mercs7uPlayer4vf8CEv
 0058a950,mercs::uPlayer::FUN_0058a950,_ZN5mercs7uPlayer12FUN_0058a950Eb
 0058b810,mercs::uWeapon::FUN_0058b810,_ZN5mercs7uWeapon12FUN_0058b810Ev
+0058b8b8,mercs::uWeapon::FUN_0058b8b8,_ZN5mercs7uWeapon12FUN_0058b8b8Ej
 0058ba38,mercs::uWeapon::vfC8,_ZN5mercs7uWeapon4vfC8Ev
 0058ba7c,mercs::uWeapon::vf74,_ZN5mercs7uWeapon4vf74EP9cResourcej
 0058bb84,mercs::uWeapon::FUN_0058bb84,_ZN5mercs7uWeapon12FUN_0058bb84Eji
@@ -3615,6 +3616,7 @@ vaddr,name,mangled
 005a98a4,mercs::cSkillEffect::~cSkillEffect,_ZN5mercs12cSkillEffectD0Ev
 005a98f4,mercs::cSkillManager::FUN_005a98f4,_ZN5mercs13cSkillManager12FUN_005a98f4Ev
 005a99a0,mercs::uCharaBase::FUN_005a99a0,_ZN5mercs10uCharaBase12FUN_005a99a0Ev
+005a9a64,mercs::cSkillManager::FUN_005a9a64,_ZN5mercs13cSkillManager12FUN_005a9a64Ejf
 005a9dbc,mercs::cSkillManager::FUN_005a9dbc,_ZN5mercs13cSkillManager12FUN_005a9dbcEv
 005aa11c,mercs::cSkillManager::FUN_005aa11c,_ZN5mercs13cSkillManager12FUN_005aa11cEv
 005aa234,mercs::cSkillManager::FUN_005aa234,_ZN5mercs13cSkillManager12FUN_005aa234Ev
@@ -3648,6 +3650,8 @@ vaddr,name,mangled
 005ac7f8,mercs::uBioSoundMotionSe::FUN_005ac7f8,_ZN5mercs17uBioSoundMotionSe12FUN_005ac7f8Ej
 005ac85c,mercs::uBioSoundMotionSe::FUN_005ac85c,_ZN5mercs17uBioSoundMotionSe12FUN_005ac85cEjRK9MtVector3
 005ac8f4,mercs::uBioSoundMotionSe::FUN_005ac8f4,_ZN5mercs17uBioSoundMotionSe12FUN_005ac8f4EP17rSoundAttributeSe
+005acddc,mercs::uBioSoundMotionSe::FUN_005acddc,_ZN5mercs17uBioSoundMotionSe12FUN_005acddcEj
+005ace84,mercs::uBioSoundMotionSe::FUN_005ace84,_ZN5mercs17uBioSoundMotionSe12FUN_005ace84EjRK9MtVector3
 005ad0e0,mercs::uBioSoundMotionSe::FUN_005ad0e0,_ZN5mercs17uBioSoundMotionSe12FUN_005ad0e0EP15rLtSoundRequest
 005ad400,mercs::cAttackParam::FUN_005ad400,_ZN5mercs12cAttackParam12FUN_005ad400EPNS_12rAttackParamE
 005ad5b0,mercs::rAttackParam::AttackParam::vf10,_ZN5mercs12rAttackParam11AttackParam4vf10EP14MtPropertyList
@@ -3852,6 +3856,7 @@ vaddr,name,mangled
 005e2e24,mercs::sNetworkManage::FUN_005e2e24,_ZN5mercs14sNetworkManage12FUN_005e2e24Ev
 005e35cc,mercs::sNetworkManage::FUN_005e35cc,_ZN5mercs14sNetworkManage12FUN_005e35ccEv
 005e37fc,mercs::sNetworkManage::FUN_005e37fc,_ZN5mercs14sNetworkManage12FUN_005e37fcEv
+005e3894,mercs::sNetworkManage::FUN_005e3894,_ZN5mercs14sNetworkManage12FUN_005e3894Ej
 005e3a20,mercs::cSessionListener::vf18,_ZN5mercs16cSessionListener4vf18Ev
 005e3a54,mercs::cSessionListener::vf4C,_ZN5mercs16cSessionListener4vf4CEv
 005e3a74,mercs::cSessionListener::vf48,_ZN5mercs16cSessionListener4vf48Ev

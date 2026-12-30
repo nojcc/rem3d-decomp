@@ -17,6 +17,8 @@ class uBioSoundMotionSe : public uSoundMotionSe {
     void FUN_005ac8f4(rSoundAttributeSe* resource); // probably sets the resource
     void FUN_005ad0e0(rLtSoundRequest* resource);   // probably sets the resource
     void FUN_005ac85c(u32 request, const MtVector3& pos);
+    void FUN_005acddc(u32 request);                       // probably plays it at the listener
+    void FUN_005ace84(u32 request, const MtVector3& pos); // probably plays it at a place
 
     char unkB8[0x18];
 };

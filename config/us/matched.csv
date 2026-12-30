@@ -2630,6 +2630,8 @@ address,name,unit
 0058a378,_ZN5mercs7uPlayer12FUN_0058a378Ev,src/game/uPlayer
 0058a380,_ZN5mercs7uPlayer4vfC0Ev,src/game/uPlayer
 0058a950,_ZN5mercs7uPlayer12FUN_0058a950Eb,src/game/uPlayer
+0058b810,_ZN5mercs7uWeapon12FUN_0058b810Ev,src/game/uWeapon
+0058b8b8,_ZN5mercs7uWeapon12FUN_0058b8b8Ej,src/game/uWeapon
 0058ba38,_ZN5mercs7uWeapon4vfC8Ev,src/game/uWeapon
 0058c5d8,_ZN5mercs7uWeapon4vfECEv,src/game/uWeapon
 0058c670,_ZN5mercs7uWeapon4vfCCEv,src/game/uWeapon
