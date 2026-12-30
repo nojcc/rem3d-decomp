@@ -786,6 +786,9 @@ class sCollision : public cSystem {
             sbc->FUN_00178930();
         }
     }
+    void FUN_00157a74(u32 index); // releases the sbc at index
+    // Queues the move of a whole sbc to position, turned by rotation.
+    void FUN_0016d7d8(u32 index, const MtVector3& position, const MtQuaternion& rotation, bool flag);
     Sbc* FUN_0017b5f4(u32 index);
     void FUN_0017b60c(Sbc* sbc, u32 index);
     void FUN_0017c65c();

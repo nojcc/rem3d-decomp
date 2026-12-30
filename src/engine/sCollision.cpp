@@ -211,6 +211,10 @@ MtRange sCollision::FUN_00165884() {
     return makeRange(0.0f, mSlopeAngle);
 }
 
+void sCollision::FUN_00157a74(u32 index) {
+    releaseSbc(getSbc(index));
+}
+
 void sCollision::FUN_001658b4(u32 index, const MtMatrix& matrix, bool flag) {
     Sbc* sbc = getSbc(index);
     if (sbc && sbc->unk54) {
@@ -246,6 +250,12 @@ u32 sCollision::FUN_0016d784(u32 index) {
 
 MtRange sCollision::FUN_0016d7ac() {
     return makeRange(mCeilingAngle, 0.0f);
+}
+
+void sCollision::FUN_0016d7d8(u32 index, const MtVector3& position, const MtQuaternion& rotation, bool flag) {
+    MtMatrix matrix;
+    quatTransToMatrix(rotation, position, matrix);
+    FUN_001658b4(index, matrix, flag);
 }
 
 void sCollision::FUN_0016d8cc(u32 value, u32 index) {

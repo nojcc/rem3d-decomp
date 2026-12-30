@@ -206,6 +206,7 @@ address,name,unit
 00156104,_ZN10sCollision12FUN_00156104Ev,src/engine/sCollision
 00156678,_ZN10sCollision12FUN_00156678Ef,src/engine/sCollision
 0015669c,_ZN10sCollision12FUN_0015669cEjjPK8MtMatrixb,src/engine/sCollision
+00157a74,_ZN10sCollision12FUN_00157a74Ej,src/engine/sCollision
 001592b8,_ZN10sCollision18ScrColInfoOriginalD0Ev,src/engine/sCollisionScrColInfo
 0015a01c,_ZN10sCollision12FUN_0015a01cEv,src/engine/sCollision
 0015bb68,_ZN10sCollision19ScrColInfoBasicBaseD0Ev,src/engine/sCollisionScrColInfo
@@ -250,6 +251,7 @@ address,name,unit
 0016b948,_ZN10sCollision12FUN_0016b948Ev,src/engine/sCollision
 0016d784,_ZN10sCollision12FUN_0016d784Ej,src/engine/sCollision
 0016d7ac,_ZN10sCollision12FUN_0016d7acEv,src/engine/sCollision
+0016d7d8,_ZN10sCollision12FUN_0016d7d8EjRK9MtVector3RK12MtQuaternionb,src/engine/sCollision
 0016d8cc,_ZN10sCollision12FUN_0016d8ccEjj,src/engine/sCollision
 0016d8f8,_ZN10sCollision12FUN_0016d8f8ERK7MtRange,src/engine/sCollision
 0016e160,_ZN10sCollision27cSbcMoveResetReserveInfoAllD0Ev,src/engine/sCollisionReserveInfo
