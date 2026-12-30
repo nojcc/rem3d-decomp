@@ -1799,6 +1799,7 @@ address,name,unit
 00495c18,_ZN5mercs12sAchievement12FUN_00495c18Ej,src/game/sAchievement
 00495c2c,_ZN5mercs12sAchievement12FUN_00495c2cEv,src/game/sAchievement
 00496cfc,_ZN5mercs12sAchievement12FUN_00496cfcEv,src/game/sAchievement
+00496d28,_ZN5mercs12sAchievement12FUN_00496d28Ev,src/game/sAchievement
 00497398,_ZN5mercs12sAchievement12FUN_00497398EPNS_11Unk00495ad4E,src/game/sAchievement
 004974dc,_ZN5mercs12sAchievement12FUN_004974dcEj,src/game/sAchievement
 00497520,_ZN5mercs12sAchievement12FUN_00497520Ev,src/game/sAchievement

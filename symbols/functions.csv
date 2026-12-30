@@ -2308,6 +2308,7 @@ vaddr,name,mangled
 00495c2c,mercs::sAchievement::FUN_00495c2c,_ZN5mercs12sAchievement12FUN_00495c2cEv
 00495c34,mercs::sAchievement::FUN_00495c34,_ZN5mercs12sAchievement12FUN_00495c34Ej
 00496cfc,mercs::sAchievement::FUN_00496cfc,_ZN5mercs12sAchievement12FUN_00496cfcEv
+00496d28,mercs::sAchievement::FUN_00496d28,_ZN5mercs12sAchievement12FUN_00496d28Ev
 00497398,mercs::sAchievement::FUN_00497398,_ZN5mercs12sAchievement12FUN_00497398EPNS_11Unk00495ad4E
 004974dc,mercs::sAchievement::FUN_004974dc,_ZN5mercs12sAchievement12FUN_004974dcEj
 00497520,mercs::sAchievement::FUN_00497520,_ZN5mercs12sAchievement12FUN_00497520Ev
@@ -2337,6 +2338,7 @@ vaddr,name,mangled
 00497ab4,mercs::sAchievement::FUN_00497ab4,_ZN5mercs12sAchievement12FUN_00497ab4Ev
 00497f24,mercs::sAchievement::FUN_00497f24,_ZN5mercs12sAchievement12FUN_00497f24Ej
 00497f5c,mercs::sAchievement::FUN_00497f5c,_ZN5mercs12sAchievement12FUN_00497f5cEv
+00497f94,mercs::sAchievement::FUN_00497f94,_ZN5mercs12sAchievement12FUN_00497f94Ej
 00498168,mercs::sAchievement::vf1C,_ZN5mercs12sAchievement4vf1CEv
 004981b0,mercs::sAchievement::vf18,_ZN5mercs12sAchievement4vf18Ev
 00498278,mercs::sAchievement::FUN_00498278,_ZN5mercs12sAchievement12FUN_00498278Ej
@@ -2376,6 +2378,7 @@ vaddr,name,mangled
 004b66e8,mercs::Unk004b6534::FUN_004b66e8,_ZN5mercs11Unk004b653412FUN_004b66e8EPNS_5uItemEb
 004ba594,mercs::Unk004ba594::FUN_004ba594,_ZN5mercs11Unk004ba59412FUN_004ba594Ev
 004ba620,mercs::cOptionMerceParameter::FUN_004ba620,_ZN5mercs21cOptionMerceParameter12FUN_004ba620Eb
+004bbb90,mercs::FUN_004bbb90,_ZN5mercs12FUN_004bbb90Ev
 004d31f4,sPad::FUN_004d31f4,_ZN4sPad12FUN_004d31f4Ei
 004d6f70,mercs::aStageBase::cNetSyncData::~cNetSyncData,_ZN5mercs10aStageBase12cNetSyncDataD0Ev
 004d6f80,mercs::aStageBase::cNetSyncData::~cNetSyncData,_ZN5mercs10aStageBase12cNetSyncDataD1Ev
@@ -2713,6 +2716,7 @@ vaddr,name,mangled
 004e6300,mercs::FUN_004e6300,_ZN5mercs12FUN_004e6300Eff
 004e6390,mercs::FUN_004e6390,_ZN5mercs12FUN_004e6390ERK9MtVector3S2_f
 004e6bec,mercs::FUN_004e6bec,_ZN5mercs12FUN_004e6becERK9MtVector3S2_ff
+004e763c,mercs::Unk008d5888::FUN_004e763c,_ZN5mercs11Unk008d588812FUN_004e763cEjii
 004e8c60,mercs::uGameModel::vf74,_ZN5mercs10uGameModel4vf74EP9cResourcej
 004e8e44,mercs::uGameModel::vf18,_ZN5mercs10uGameModel4vf18Ev
 004e8edc,mercs::uGameModel::~uGameModel,_ZN5mercs10uGameModelD1Ev
@@ -4431,6 +4435,8 @@ vaddr,name,mangled
 005d9aa8,mercs::FUN_005d9aa8,_ZN5mercs12FUN_005d9aa8Ej
 005d9ac4,mercs::FUN_005d9ac4,_ZN5mercs12FUN_005d9ac4Ej
 005d9b60,mercs::FUN_005d9b60,_ZN5mercs12FUN_005d9b60Eh
+005d9ccc,mercs::FUN_005d9ccc,_ZN5mercs12FUN_005d9cccEi
+005d9cd8,mercs::FUN_005d9cd8,_ZN5mercs12FUN_005d9cd8Ei
 005d9cfc,mercs::rStartPosition::vf10,_ZN5mercs14rStartPosition4vf10EP14MtPropertyList
 005da0dc,mercs::rStartPosition::PointData::vf10,_ZN5mercs14rStartPosition9PointData4vf10EP14MtPropertyList
 005da398,mercs::rStartPosition::PointData::MyDTI::~MyDTI,_ZN5mercs14rStartPosition9PointData5MyDTID1Ev
@@ -7124,6 +7130,7 @@ vaddr,name,mangled
 007140a8,mercs::rStartPosition::MyDTI::newInstance,_ZNK5mercs14rStartPosition5MyDTI11newInstanceEv
 00714134,mercs::rStartPosition::PointData::MyDTI::newInstance,_ZNK5mercs14rStartPosition9PointData5MyDTI11newInstanceEv
 007141e8,mercs::rStartPosition::PointData::getDTI,_ZNK5mercs14rStartPosition9PointData6getDTIEv
+00714768,mercs::sMission::FUN_00714768,_ZNK5mercs8sMission12FUN_00714768Ejb
 00714f90,mercs::cSessionListener::MyDTI::newInstance,_ZNK5mercs16cSessionListener5MyDTI11newInstanceEv
 00714fd0,mercs::cSessionListener::getDTI,_ZNK5mercs16cSessionListener6getDTIEv
 00715028,mercs::Unk005e4824::operator!=,_ZNK5mercs11Unk005e4824neERKS0_

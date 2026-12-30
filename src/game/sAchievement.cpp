@@ -2,12 +2,15 @@
 #include "game/Unk008d5888.h"
 #include "game/Unk008d58c8.h"
 #include "game/classId.h"
+#include "game/sDuoManager.h"
 #include "game/sIDTrofy.h"
+#include "game/sMission.h"
 #include "game/sSkill.h"
 
 // Declared only: the file's static initialiser, which sets them, is not written.
 extern template class MtSingleton<mercs::sAchievement>;
 extern template class MtSingleton<mercs::sIDTrofy>;
+extern template class MtSingleton<mercs::sMission>;
 extern template class MtSingleton<mercs::sSkill>;
 
 namespace mercs {
@@ -85,6 +88,128 @@ void sAchievement::FUN_00496cfc() {
     unk20 = 0;
     unk24 = 0;
     unk25 = 0;
+}
+
+// Whether a rank is one of the first num; -1 is no rank. The name is ours.
+static inline bool isWithin(s32 rank, s32 num) {
+    return rank != -1 && rank < num;
+}
+
+// Takes one stage's ranks into the three checks of FUN_00496d28. The name is ours.
+static inline void checkStage(Unk008d5888& save, s32 group, s32 no, bool& all4, bool& all3, bool& all0) {
+    s32 a = save.FUN_004e763c(0, group, no);
+    s32 b = save.FUN_004e763c(1, group, no);
+    if (!isWithin(a, 4) && !isWithin(b, 4)) {
+        all4 = false;
+    }
+    if (!isWithin(a, 3) && !isWithin(b, 3)) {
+        all3 = false;
+    }
+    if (a != 0 && b != 0) {
+        all0 = false;
+    }
+}
+
+void sAchievement::FUN_00496d28() {
+    Unk008d5888& save = *Unk008d5888::getInstance();
+    s32 id = sMission::getInstance()->mMissionID;
+    s32 group = FUN_005d9ccc(id);
+    s32 no = FUN_005d9cd8(id);
+    s32 rank = sMission::getInstance()->FUN_00714768(sMission::getInstance()->getScore(), FUN_004bbb90());
+    bool all3 = true;
+    bool all0 = true;
+    bool all4 = true;
+    for (u32 i = 0; i < 3; i++) {
+        checkStage(save, 0, i, all4, all3, all0);
+    }
+    if (all4) {
+        FUN_00495c34(0);
+    }
+    all4 = true;
+    for (u32 i = 0; i < 3; i++) {
+        checkStage(save, 1, i, all4, all3, all0);
+    }
+    if (all4) {
+        FUN_00495c34(1);
+    }
+    all4 = true;
+    for (u32 i = 0; i < 5; i++) {
+        checkStage(save, 2, i, all4, all3, all0);
+    }
+    if (all4) {
+        FUN_00495c34(2);
+    }
+    all4 = true;
+    for (u32 i = 0; i < 5; i++) {
+        checkStage(save, 3, i, all4, all3, all0);
+    }
+    if (all4) {
+        FUN_00495c34(3);
+    }
+    all4 = true;
+    for (u32 i = 0; i < 5; i++) {
+        checkStage(save, 4, i, all4, all3, all0);
+    }
+    if (all4) {
+        FUN_00495c34(4);
+    }
+    all4 = true;
+    for (u32 i = 0; i < 9; i++) {
+        checkStage(save, 5, i, all4, all3, all0);
+    }
+    if (all4) {
+        FUN_00495c34(5);
+    }
+    if (all3) {
+        FUN_00495c34(6);
+    }
+    if (all0) {
+        FUN_00495c34(7);
+    }
+    if (FUN_004bbb90() && rank >= 0 && rank <= 3) {
+        FUN_00495c34(8);
+    }
+    if (FUN_004bbb90() && rank == 0) {
+        FUN_00495c34(9);
+    }
+    if (rank >= 0 && rank <= 3) {
+        if (unk18 && group >= 3) {
+            FUN_00495c34(11);
+        }
+        if (unk1A && (no || group)) {
+            FUN_00495c34(37);
+        }
+        if (unk1B && group >= 3) {
+            FUN_00495c34(46);
+        }
+        if (unk1C) {
+            FUN_00495c34(47);
+        }
+        u32 num = sMission::getInstance()->unk90;
+        if (group >= 3) {
+            if (num >= 50) {
+                FUN_00495c34(12);
+            }
+            if (num >= 100) {
+                FUN_00495c34(13);
+            }
+        }
+        if (unk19 && num) {
+            FUN_00495c34(14);
+        }
+        if (group >= 3 && rank <= 2) {
+            cSkillPack pack = sSkill::getInstance()->unk184;
+            if (pack.FUN_007113a4(0) == -1 && pack.FUN_007113a4(1) == -1 && pack.FUN_007113a4(2) == -1) {
+                FUN_00495c34(45);
+            }
+        }
+    }
+    if (sMission::getInstance()->getTime() > 0.0f && unk25 && group >= 3) {
+        FUN_00495c34(10);
+    }
+    u32 kills = sMission::getInstance()->unk114;
+    sAchievement::getInstance()->FUN_00497f24(kills);
+    FUN_00497520();
 }
 
 void sAchievement::FUN_00497398(Unk00495ad4* save) {
@@ -340,7 +465,7 @@ void sAchievement::FUN_00497928() {
 }
 
 void sAchievement::FUN_00497980() {
-    FUN_00497398(&DAT_008d5888->unk1E8C);
+    FUN_00497398(&Unk008d5888::getInstance()->unk1E8C);
 }
 
 void sAchievement::FUN_00497998(u32 id) {
@@ -371,7 +496,7 @@ void sAchievement::FUN_00497a24() {
 }
 
 void sAchievement::FUN_00497a2c() {
-    FUN_00495ad4(&DAT_008d5888->unk1E8C);
+    FUN_00495ad4(&Unk008d5888::getInstance()->unk1E8C);
 }
 
 void sAchievement::FUN_00497a44() {
@@ -416,6 +541,106 @@ void sAchievement::FUN_00497f5c() {
         FUN_00495c34(29);
     }
 }
+
+#ifdef NON_MATCHING
+// The original compares neighbouring ids with the same result one by one; here they are compared together.
+void sAchievement::FUN_00497f94(u32 id) {
+    u32 no = 0;
+    switch (id) {
+        case 0x000:
+            no = 0;
+            break;
+        case 0x001:
+            no = 1;
+            break;
+        case 0x100:
+            no = 1;
+            break;
+        case 0x101:
+            no = 0;
+            break;
+        case 0x102:
+            no = 4;
+            break;
+        case 0x200:
+            no = 3;
+            break;
+        case 0x201:
+            no = 2;
+            break;
+        case 0x202:
+            no = 2;
+            break;
+        case 0x203:
+            no = 1;
+            break;
+        case 0x204:
+            no = 11;
+            break;
+        case 0x300:
+            no = 6;
+            break;
+        case 0x301:
+            no = 3;
+            break;
+        case 0x302:
+            no = 10;
+            break;
+        case 0x304:
+            no = 4;
+            break;
+        case 0x400:
+            no = 8;
+            break;
+        case 0x401:
+            no = 2;
+            break;
+        case 0x402:
+            no = 4;
+            break;
+        case 0x403:
+            no = 5;
+            break;
+        case 0x404:
+            no = 11;
+            break;
+        case 0x500:
+            no = 7;
+            break;
+        case 0x501:
+            no = 2;
+            break;
+        case 0x502:
+            no = 4;
+            break;
+        case 0x503:
+            no = 9;
+            break;
+        case 0x504:
+            no = 1;
+            break;
+        case 0x505:
+            no = 11;
+            break;
+        case 0x506:
+            no = 3;
+            break;
+        case 0x507:
+            no = 5;
+            break;
+        case 0x508:
+            no = 10;
+            break;
+    }
+    unk90[no] = 1;
+    for (u32 i = 0; i < 12; i++) {
+        if (!unk90[i]) {
+            return;
+        }
+    }
+    FUN_00495c34(33);
+}
+#endif
 
 void sAchievement::vf18() {
     for (u32 i = 0; i < NUM; i++) {

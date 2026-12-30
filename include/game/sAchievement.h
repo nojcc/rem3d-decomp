@@ -51,6 +51,7 @@ class sAchievement : public MtSingleton<sAchievement> {
     s8 FUN_00495c18(u32 no);                    // whether achievement no is unlocked
     void FUN_00495c2c();                        // unlocks 44
     void FUN_00495c34(u32 no);                  // unlocks achievement no
+    void FUN_00496d28();                        // unlocks what the mission that ended has earned
     void FUN_00496cfc();                        // probably starts a stage's record
     void FUN_00497398(Unk00495ad4* save);       // fills what is to be saved
     void FUN_004974dc(u32 num);
