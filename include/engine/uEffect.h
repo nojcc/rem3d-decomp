@@ -57,7 +57,8 @@ class uEffect : public uBaseEffect {
         u32 unk110_8 : 8;
         u32 unk110_16 : 16;
         u32 unk114;
-        char unk118[8];
+        u32 unk118;
+        u32 unk11C; // probably the frames its trail waits before it starts
         u32 unk120; // probably the bytes of buffer it needs
         char unk124[0xc];
     };
