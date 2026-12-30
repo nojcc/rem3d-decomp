@@ -15,6 +15,11 @@ class rEffectList : public cResource {
         char unk08[0x30];
     };
 
+    // What the rest of the data holds, declared by the users that read it.
+    struct Unk00;
+    struct ParticleParam;
+    struct Unk74;
+
     // The first words of the records that start the data.
     struct Unk64 {
         u32 unk00_0 : 8;
@@ -64,7 +69,9 @@ class rEffectList : public cResource {
     u8* mpBuffer;
     u32 unk68;
     Unk6C* unk6C;
-    char unk70[0xc];
+    u32 unk70_0 : 16; // the number of effects
+    u32 unk70_16 : 16;
+    char unk74[8];
     u32 unk7C;
     char unk80[0xc];
     u32 mDataOffset;
