@@ -85,7 +85,8 @@ void cParticleGenerator::vf30() {
 u32 cParticleGenerator::FUN_00278d0c(cDraw* context) {
     if (unkE0_8 != 6) {
         MtVector3 eye(context->FUN_00489930()->v[3]);
-        return sEffect::mpInstance->FUN_0071a9e4(unkE0_8, (eye - MtVector3(unk14->unk00.v[3])).length());
+        eye -= MtVector3(unk14->unk00.v[3]);
+        return sEffect::mpInstance->FUN_0071a9e4(unkE0_8, eye.length());
     }
     return 0;
 }
@@ -1162,7 +1163,8 @@ bool cParticleGenerator::FUN_002798bc(Unk0029262c* particle, Unk0028b260* record
         } else {
             target = unk14->unk70;
         }
-        const MtVector3 between = (target - MtVector3(unk14->unk00.v[3])) * rate;
+        target -= MtVector3(unk14->unk00.v[3]);
+        const MtVector3 between = target * rate;
         start.x += between.x * inverse.x;
         start.y += between.y * inverse.y;
         start.z += between.z * inverse.z;
@@ -1237,7 +1239,7 @@ void cParticleGenerator::FUN_00277b58(const Unk002c9ff8* particle, Unk00277b58* 
 void cParticleGenerator::FUN_0027aa78(const Unk002c9ff8* particle, MtVector3* points) {
     FUN_00277a58(particle, points);
     u32 range[2];
-    if (FUN_00278b1c(points, particle->unk7C_8, range)) {
+    if (FUN_00278b1c(points, particle->unk7C_8 - 1, range)) {
         dropStart(points, range);
     }
 }
@@ -1246,7 +1248,7 @@ void cParticleGenerator::FUN_0027aa78(const Unk002c9ff8* particle, MtVector3* po
 void cParticleGenerator::FUN_0027ac4c(const Unk002c9ff8* particle, Unk00277b58* points) {
     FUN_00277b58(particle, points);
     u32 range[2];
-    if (FUN_00278c10(points, particle->unk7C_8, range)) {
+    if (FUN_00278c10(points, particle->unk7C_8 - 1, range)) {
         dropStart(points, range);
     }
 }
@@ -1263,20 +1265,150 @@ bool cParticleGenerator::FUN_00278c10(const Unk00277b58* points, u32 count, u32*
 }
 #endif
 
+void cParticleGenerator::FUN_002aa584(Unk00277b58* vertices, const MtVector3* corners, s32 no, f32 step) {
+    const f32 a = no * step;
+    vertices[0].unk00 = (corners[2] - corners[0]) * a + corners[0];
+    vertices[1].unk00 = (corners[3] - corners[1]) * a + corners[1];
+    const f32 b = (no + 1) * step;
+    vertices[2].unk00 = (corners[2] - corners[0]) * b + corners[0];
+    vertices[3].unk00 = (corners[3] - corners[1]) * b + corners[1];
+}
+
+u32 cParticleGenerator::FUN_002b9614(Unk0028b260* record, const MtVector3& position, const MtVector3& direction,
+                                     f32 length, bool kept, MtVector3* end) {
+    u32 mask = 0;
+    switch (unk100->unk00 & 0xff) {
+        case 0:
+            if (!kept) {
+                *end = position + direction * length;
+            }
+            record->unk10_0 = 3;
+            break;
+        case 1:
+            if (!kept) {
+                *end = position + direction * length;
+            }
+            record->unk10_0 = 0;
+            break;
+        case 2:
+            record->unk10_0 = 2;
+            break;
+    }
+    if (unk100->unk00 & 0xff00) {
+        if (unk100->unk00 & 0x100) {
+            mask = 4;
+        }
+        if (unk100->unk00 & 0x200) {
+            mask |= 8;
+        }
+        if (unk100->unk00 & 0x400) {
+            mask |= 2;
+        }
+    }
+    return mask;
+}
+
+#ifdef NON_MATCHING
+// The original runs the middle points in one of two copies of the loop and writes each of them as a whole.
+void cParticleGenerator::FUN_002a41b0(const Unk002c0260* particle, Unk00277b58* vertices, u32 count) {
+    const rEffectAnim* animation = unk24->unk14;
+    const u32 sequence = particle->unk80.unk00_16;
+    const rEffectAnim::Frame* frame =
+        animation->getFrame(sequence, particle->unk80.FUN_006bd5ec(particle->unk90[particle->unk0C_25],
+                                                                   particle->unk90[particle->unk0C_24], unk90));
+    const u32 flags = particle->unk80.unk00_0;
+    f32 left = frame->unk08[0];
+    f32 top;
+    f32 right;
+    f32 bottom;
+    MtVector2 start;
+    MtVector2 end;
+    if (flags & 0x1000) {
+        right = frame->unk08[2];
+        bottom = frame->unk08[3];
+        if (flags & 0x100) {
+            const f32 t = left;
+            left = right;
+            right = t;
+        }
+        start = MtVector2(left, bottom);
+        end = MtVector2(right, bottom);
+    } else {
+        top = frame->unk08[1];
+        bottom = frame->unk08[3];
+        if (flags & 0x200) {
+            const f32 t = top;
+            top = bottom;
+            bottom = t;
+        }
+        start = MtVector2(left, top);
+        end = MtVector2(left, bottom);
+    }
+    const f32 step = 1.0f / count;
+    f32 t = step;
+    for (u32 i = 1; i < count - 1; i++) {
+        vertices[i].unk18 = MtVector2(start.x + (end.x - start.x) * t, start.y + (end.y - start.y) * t);
+        t += step;
+    }
+    vertices[0].unk18 = start;
+    vertices[count - 1].unk18 = end;
+}
+#endif
+
+bool cParticleGenerator::FUN_002c0260(const Unk002c0260* particle, MtVector2* corners) {
+    f32 left;
+    f32 top;
+    f32 right;
+    f32 bottom;
+    if (particle->unk0C_27) {
+        const rEffectAnim::Frame* frame = currentFrame(unk24->unk14, particle, unk90);
+        left = frame->unk08[0];
+        top = frame->unk08[1];
+        right = frame->unk08[2];
+        bottom = frame->unk08[3];
+    } else {
+        left = top = 0.0f;
+        right = bottom = 1.0f;
+    }
+    const u32 flags = particle->unk80.unk00_0;
+    if (flags & 0x100) {
+        const f32 t = left;
+        left = right;
+        right = t;
+    }
+    if (flags & 0x200) {
+        const f32 t = top;
+        top = bottom;
+        bottom = t;
+    }
+    if (flags & 0x1000) {
+        corners[2].x = corners[3].x = left;
+        corners[0].y = corners[2].y = top;
+        corners[0].x = corners[1].x = right;
+        corners[1].y = corners[3].y = bottom;
+        return true;
+    }
+    corners[0].x = corners[2].x = left;
+    corners[0].y = corners[1].y = top;
+    corners[1].x = corners[3].x = right;
+    corners[2].y = corners[3].y = bottom;
+    return false;
+}
+
 void cParticleGenerator::FUN_002c5968(Unk00277b58* vertices, const MtVector2* corners, s32 no, f32 step, bool turned) {
     const f32 a = no * step;
     if (turned) {
-        vertices[0].unk18 = corners[0].x + (corners[2].x - corners[0].x) * a;
-        vertices[1].unk18 = corners[1].x + (corners[3].x - corners[1].x) * a;
+        vertices[0].unk18.x = corners[0].x + (corners[2].x - corners[0].x) * a;
+        vertices[1].unk18.x = corners[1].x + (corners[3].x - corners[1].x) * a;
         const f32 b = (no + 1) * step;
-        vertices[2].unk18 = corners[0].x + (corners[2].x - corners[0].x) * b;
-        vertices[3].unk18 = corners[1].x + (corners[3].x - corners[1].x) * b;
+        vertices[2].unk18.x = corners[0].x + (corners[2].x - corners[0].x) * b;
+        vertices[3].unk18.x = corners[1].x + (corners[3].x - corners[1].x) * b;
     } else {
-        vertices[0].unk1C = corners[0].y + (corners[2].y - corners[0].y) * a;
-        vertices[1].unk1C = corners[1].y + (corners[3].y - corners[1].y) * a;
+        vertices[0].unk18.y = corners[0].y + (corners[2].y - corners[0].y) * a;
+        vertices[1].unk18.y = corners[1].y + (corners[3].y - corners[1].y) * a;
         const f32 b = (no + 1) * step;
-        vertices[2].unk1C = corners[0].y + (corners[2].y - corners[0].y) * b;
-        vertices[3].unk1C = corners[1].y + (corners[3].y - corners[1].y) * b;
+        vertices[2].unk18.y = corners[0].y + (corners[2].y - corners[0].y) * b;
+        vertices[3].unk18.y = corners[1].y + (corners[3].y - corners[1].y) * b;
     }
 }
 
@@ -1702,8 +1834,8 @@ static inline void drawStrip(cPrim* prim, Unk00277b58* out, u32 n, const cPrimTa
         vertex.y = world.y;
         vertex.z = world.z;
         vertex.mColor = out[i].unk0C.rgba;
-        vertex.mU = static_cast<s32>(out[i].unk18 * 4096.0f);
-        vertex.mV = static_cast<s32>(out[i].unk1C * 4096.0f);
+        vertex.mU = static_cast<s32>(out[i].unk18.x * 4096.0f);
+        vertex.mV = static_cast<s32>(out[i].unk18.y * 4096.0f);
         vertex.unk14 = flags;
     }
     if (prim->mpBuffer->FUN_001ca3a0(1) != cPrimBuffer::RESULT_OK) {
@@ -1728,22 +1860,18 @@ void cParticleGenerator::FUN_002b19f8(cPrim* prim, Unk00277b58* points, const cP
     pos[2] = MtVector3(points[2].unk00);
     pos[3] = MtVector3(points[3].unk00);
     MtVector2 uv[4];
-    uv[0] = MtVector2(points[0].unk18, points[0].unk1C);
-    uv[1] = MtVector2(points[1].unk18, points[1].unk1C);
-    uv[2] = MtVector2(points[2].unk18, points[2].unk1C);
-    uv[3] = MtVector2(points[3].unk18, points[3].unk1C);
+    uv[0] = points[0].unk18;
+    uv[1] = points[1].unk18;
+    uv[2] = points[2].unk18;
+    uv[3] = points[3].unk18;
     out[0].unk00 = points[0].unk00;
     out[1].unk00 = points[1].unk00;
     out[num - 2].unk00 = points[2].unk00;
     out[num - 1].unk00 = points[3].unk00;
     out[0].unk18 = points[0].unk18;
-    out[0].unk1C = points[0].unk1C;
     out[1].unk18 = points[1].unk18;
-    out[1].unk1C = points[1].unk1C;
     out[num - 2].unk18 = points[2].unk18;
-    out[num - 2].unk1C = points[2].unk1C;
     out[num - 1].unk18 = points[3].unk18;
-    out[num - 1].unk1C = points[3].unk1C;
     f32 step = 1.0f / (n + 1);
     for (u32 i = 0; i < n; i++) {
         f32 t = (i + 1) * step;
@@ -1753,10 +1881,10 @@ void cParticleGenerator::FUN_002b19f8(cPrim* prim, Unk00277b58* points, const cP
                                    pos[0].z * (1.0f - t) + pos[2].z * t);
         out[right].unk00 = MtFloat3(pos[1].x * (1.0f - t) + pos[3].x * t, pos[1].y * (1.0f - t) + pos[3].y * t,
                                     pos[1].z * (1.0f - t) + pos[3].z * t);
-        out[left].unk18 = uv[0].x + (uv[2].x - uv[0].x) * t;
-        out[left].unk1C = uv[0].y + (uv[2].y - uv[0].y) * t;
-        out[right].unk18 = uv[1].x + (uv[3].x - uv[1].x) * t;
-        out[right].unk1C = uv[1].y + (uv[3].y - uv[1].y) * t;
+        out[left].unk18.x = uv[0].x + (uv[2].x - uv[0].x) * t;
+        out[left].unk18.y = uv[0].y + (uv[2].y - uv[0].y) * t;
+        out[right].unk18.x = uv[1].x + (uv[3].x - uv[1].x) * t;
+        out[right].unk18.y = uv[1].y + (uv[3].y - uv[1].y) * t;
     }
     drawStrip(prim, out, n, head, flags, depth);
 }

@@ -2,9 +2,11 @@
 #define ENGINE_C_PARTICLE_GENERATOR_H
 
 #include "engine/MtColor.h"
+#include "engine/MtNullptr.h"
 #include "engine/MtVector.h"
 #include "engine/cParticleManager.h"
 #include "engine/cPrimTagList.h"
+#include "engine/rEffectAnim.h"
 
 // Where a particle is started on the shape of a model. The names are ours.
 struct Unk0027d638 {
@@ -116,6 +118,8 @@ struct Unk001c8fb8 {
 
     // Goes a step on; false once it has ended.
     bool FUN_001c8fb8();
+    // Probably the number of the frame to show between two steps.
+    u32 FUN_006bd5ec(f32 frame, f32 previous, f32 rate) const;
 
     // Goes to a frame, which may be past either end; false once it has ended. The name is ours.
     bool setFrame(f32 frame) {
@@ -168,6 +172,13 @@ struct Unk002779c4 : public Unk0029262c {
     }
 };
 
+// A particle that has an animated picture. The name is ours.
+struct Unk002c0260 : public Unk002779c4 {
+    char unk50[0x30];
+    Unk001c8fb8 unk80; // its animation: the number of the sequence is in unk00_16
+    f32 unk90[2];      // the frame it is at, in this step and the one before
+};
+
 // A particle that has a line. The name is ours.
 struct Unk002c9ff8 : public Unk002779c4 {
     char unk50[0x2c];
@@ -181,8 +192,7 @@ struct Unk00277b58 {
     MtFloat3 unk00; // where it is
     MtColor unk0C;  // the colour of its vertex
     char unk10[8];
-    f32 unk18; // probably where it is in the picture, across
-    f32 unk1C; // and down
+    MtVector2 unk18; // probably where it is in the picture
     char unk20[0x20];
 };
 
@@ -424,6 +434,14 @@ class cParticleGenerator : public cParticleManager {
     // drawn are written after those four.
     void FUN_002b19f8(cPrim* prim, Unk00277b58* points, const cPrimTagList::Tag::Head& head, u32 flags, s32 depth,
                       u32 unused0, u32 unused1, u32 n);
+    // Puts four points between the sides of four corners, at one step and the next.
+    void FUN_002aa584(Unk00277b58* vertices, const MtVector3* corners, s32 no, f32 step);
+    // The corners of the picture's frame, and whether it lies turned in the picture.
+    bool FUN_002c0260(const Unk002c0260* particle, MtVector2* corners);
+    // Puts the points of a line along the picture's frame.
+    void FUN_002a41b0(const Unk002c0260* particle, Unk00277b58* vertices, u32 count);
+    u32 FUN_002b9614(Unk0028b260* record, const MtVector3& position, const MtVector3& direction, f32 length, bool kept,
+                     MtVector3* end);
     void FUN_00286490(bool first);
     bool FUN_00297a40(); // whether a particle is to be started in this step
     void FUN_00297b40(Unk0029262c* particle, const rEffectList::Unk00297b40* line, u32 arg);
@@ -521,6 +539,16 @@ class cParticleGenerator : public cParticleManager {
     bool FUN_0029cb04(Unk0029262c* particle, Unk0028b260* record, u32 arg);
     bool FUN_0028ace4(Unk0029262c* particle, Unk0028b260* record);
     bool FUN_002a4000(Unk0029262c* particle, const Unk0028b260* record);
+
+    // The frame that a particle's animation shows, if there are animations. The name is ours.
+    static const rEffectAnim::Frame* currentFrame(const rEffectAnim* animation, const Unk002c0260* particle, f32 rate) {
+        if (!animation) {
+            return nullptr;
+        }
+        return animation->getFrame(particle->unk80.unk00_16,
+                                   particle->unk80.FUN_006bd5ec(particle->unk90[particle->unk0C_25],
+                                                                particle->unk90[particle->unk0C_24], rate));
+    }
 
     // The points of a particle's line, which follow its record. The name is ours.
     const MtVector3* linePoints(const Unk002c9ff8* particle) const {
