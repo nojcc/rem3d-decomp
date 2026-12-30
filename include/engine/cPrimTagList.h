@@ -114,6 +114,12 @@ class cPrimTagList : public cPrimObj {
     struct SortEntry {
         Tag* mpTag;
         u32 mKey;
+
+        SortEntry& operator=(const SortEntry& entry) {
+            mpTag = entry.mpTag;
+            mKey = entry.mKey;
+            return *this;
+        }
     };
 
     // A saved position.

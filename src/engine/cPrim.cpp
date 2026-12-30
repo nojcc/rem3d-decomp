@@ -72,3 +72,47 @@ void cPrim::FUN_004923d4(cDraw* context) {
     unk40 = MtVector4(-view->v[0][2], -view->v[1][2], -view->v[2][2], -view->v[3][2]);
     unk98 = *view;
 }
+
+#ifdef NON_MATCHING
+// Sorts the tags added since the last saved position, the larger key first, by merging runs of doubling length
+// through work. The original keeps twice the width in two words of the stack and the next run's start in a third, so
+// its frame is 8 bytes larger and the registers differ through the loops: 110 instructions to its 113.
+void cPrim::FUN_004925e0(cPrimTagList::SortEntry* work) {
+    s32 num = mpTagList->getMarkNum();
+    cPrimTagList::SortEntry* entries = mpTagList->getMarkEntry(0);
+    for (s32 width = 1; width < num; width *= 2) {
+        s32 step = width * 2;
+        for (s32 start = 0; start < num - width; start += step) {
+            bool done = false;
+            s32 mid = start + width;
+            s32 right = mid;
+            s32 end = MtMin(start + step, num);
+            s32 left = start;
+            s32 out = start;
+            for (s32 i = start; i < mid; i++) {
+                work[i] = entries[i];
+            }
+            for (s32 i = mid; i < end; i++) {
+                work[i] = entries[i];
+            }
+            while (!done) {
+                if (work[right].mKey > work[left].mKey) {
+                    entries[out++] = work[right++];
+                    if (right == end) {
+                        done = true;
+                    }
+                } else {
+                    entries[out++] = work[left++];
+                    if (left == mid) {
+                        left = right;
+                        done = true;
+                    }
+                }
+            }
+            while (out < end) {
+                entries[out++] = work[left++];
+            }
+        }
+    }
+}
+#endif
