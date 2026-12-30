@@ -1972,3 +1972,22 @@ void cParticleGenerator::FUN_00277f88() {
     FUN_002ec798(record, params, position, DAT_008edb00, 0);
 }
 #endif
+
+void cParticleGenerator::FUN_002dbcb0() {
+    Unk0029262c* particle = unkA8;
+    if (static_cast<Unk002dbcb0*>(particle)->unk94_16 == 1) {
+        while (particle) {
+            FUN_002a4340(particle);
+            MtVector3 way;
+            way = moveRecord(particle)->unk00.getNormalized();
+            MtVector3* ends = linePoints(particle);
+            ends[0] = ends[1] = way;
+            particle = particle->unk04;
+        }
+    } else {
+        while (particle) {
+            FUN_002a4340(particle);
+            particle = particle->unk04;
+        }
+    }
+}

@@ -332,6 +332,14 @@ struct Unk0029c6e8 : public Unk002c5a44 {
     f32 unkD8; // probably the speed of its animation
 };
 
+// A particle of the movement numbered 10. The name is ours.
+struct Unk002dbcb0 : public Unk002779c4 {
+    char unk50[0x44];
+    u32 unk94_0 : 16;
+    u32 unk94_16 : 8; // 1 where the ends of its line are along the way it goes
+    u32 unk94_24 : 8;
+};
+
 // A particle of the movement numbered 9. The name is ours.
 struct Unk0024b0f4 : public Unk002779c4 {
     char unk50[0x58];
@@ -605,8 +613,11 @@ class cParticleGenerator : public cParticleManager {
     }
 
     // The points of a particle's line, which follow its record. The name is ours.
-    const MtVector3* linePoints(const Unk002c9ff8* particle) const {
-        return reinterpret_cast<const MtVector3*>(reinterpret_cast<const u8*>(particle) + unkCC_0);
+    MtVector3* linePoints(Unk0029262c* particle) const {
+        return reinterpret_cast<MtVector3*>(reinterpret_cast<u8*>(particle) + unkCC_0);
+    }
+    const MtVector3* linePoints(const Unk0029262c* particle) const {
+        return linePoints(const_cast<Unk0029262c*>(particle));
     }
 
     // Where a point of a line is, and putting one there. The names are ours.
