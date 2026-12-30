@@ -48,6 +48,8 @@ class uMercePunisherThink : public uMerceThink {
         unk68->FUN_0050aa58();
     }
 
+    void dropLostTarget(); // forgets a target that is gone; the name is ours
+
     uMercePunisher* unk68;
     u32 unk6C; // the number of the state the enemy is in
     char unk70[0x1c];

@@ -20,7 +20,9 @@ class uMercePunisher : public uMerceEnemy {
     cMercePunisherStateBaseNet* FUN_0050ab8c(); // fills the one it keeps
 
     uPlayer* unk1384;
-    char unk1388[0x34];
+    char unk1388[4];
+    f32 unk138C; // probably the direction it is to face when hit
+    char unk1390[0x2c];
     cMercePunisherStateBaseNet unk13BC;
     char unk13CC[4];
 };

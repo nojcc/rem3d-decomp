@@ -1,11 +1,14 @@
 #include "game/uMercePunisherThink.h"
 #include "engine/MtNullptr.h"
+#include "engine/Unk0066de50.h"
 #include "engine/sCollision.h"
 #include "game/FrameTime.h"
 #include "game/cCharaStateManager.h"
+#include "game/cSkillManager.h"
 #include "game/classId.h"
 #include "game/getPosition.h"
 #include "game/sNetworkManage.h"
+#include "game/sPlayer.h"
 #include "game/uPlayer.h"
 
 namespace mercs {
@@ -16,6 +19,62 @@ extern const MtDTI DAT_008daed0;
 // NON_MATCHING: the original loads the zero of the constructor's members before it stores the vtable pointer.
 #ifdef NON_MATCHING
 MT_NEW_INSTANCE(uMercePunisherThink)
+#endif
+
+// NON_MATCHING: the original keeps the chance and the zero in each other's registers, loads the target before
+// sPlayer's instance, and puts the turning that two cases share at the end of the last one.
+#ifdef NON_MATCHING
+inline void uMercePunisherThink::dropLostTarget() {
+    if (!sPlayer::getInstance()->FUN_00572fec(unk68->mpTarget)) {
+        vf44(nullptr);
+    }
+}
+
+void uMercePunisherThink::vf4C(u32 no, u32 arg, const void* param) {
+    unk28.unk28_16 = 0;
+    if (no != 1 && no != 2 && no != 0) {
+        unk48 = 0.0f;
+    }
+    u32 chance = 0;
+    switch (no) {
+        case 21: {
+            dropLostTarget();
+            f32 value = DAT_0090dc70.FUN_0066dd6c() * (1.0f / 4294967296.0f);
+            f32 rate = unk68->unk1384->mSkillManager->FUN_005aa11c();
+            chance = rate > 0.0f && value <= rate;
+            if (unk68->unk1384) {
+                unk68->FUN_004f87e0(getPosition(unk68->unk1384), 0);
+            }
+            break;
+        }
+        case 26:
+        case 27:
+        case 28:
+            dropLostTarget();
+            unk68->setUnk1124(unk68->unk138C);
+            break;
+        case 1:
+        case 2:
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+            dropLostTarget();
+            break;
+        case 15:
+            dropLostTarget();
+            unk9B = 0;
+            break;
+        default:
+            dropLostTarget();
+            if (unk68->mpTarget) {
+                unk68->FUN_004f87e0(getPosition(static_cast<uCharaBase*>(unk68->mpTarget)), 0);
+            }
+            break;
+    }
+    uMerceThink::vf4C(no, chance, unk68->FUN_0050ab8c());
+}
 #endif
 
 void uMercePunisherThink::vf78() {
