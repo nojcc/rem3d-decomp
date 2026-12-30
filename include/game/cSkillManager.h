@@ -17,9 +17,11 @@ class cSkillManager : public MtObject {
     virtual void vf18(); // probably called once a frame
 
     f32 FUN_005a98f4();
+    bool FUN_005a994c();
     bool FUN_005aa234();
     f32 FUN_005a9dbc();
     f32 FUN_005aa11c(); // probably a chance from 0 to 1
+    f32 FUN_005aa170(u32 flags);
     f32 FUN_005aa2bc(u32 flags);
     bool FUN_005aa374();
     f32 FUN_005aa3a0();

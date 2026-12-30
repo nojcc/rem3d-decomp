@@ -3431,6 +3431,7 @@ vaddr,name,mangled
 005884e8,mercs::uPlayer::FUN_005884e8,_ZN5mercs7uPlayer12FUN_005884e8EPNS_16uCnsWaistControlEj
 00588520,mercs::uPlayer::FUN_00588520,_ZN5mercs7uPlayer12FUN_00588520Ej
 0058852c,mercs::uPlayer::FUN_0058852c,_ZN5mercs7uPlayer12FUN_0058852cEP9cResourcej
+00588dc8,mercs::uPlayer::FUN_00588dc8,_ZN5mercs7uPlayer12FUN_00588dc8EPKNS_12rAttackParam11AttackParamE
 00588f94,mercs::uPlayer::FUN_00588f94,_ZN5mercs7uPlayer12FUN_00588f94Ej
 0058911c,mercs::uPlayer::FUN_0058911c,_ZN5mercs7uPlayer12FUN_0058911cEv
 0058912c,mercs::uPlayer::FUN_0058912c,_ZN5mercs7uPlayer12FUN_0058912cEv

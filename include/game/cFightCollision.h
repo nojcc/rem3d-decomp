@@ -2,6 +2,7 @@
 #define GAME_C_FIGHT_COLLISION_H
 
 #include "engine/MtObject.h"
+#include "game/rAttackParam.h"
 
 namespace mercs {
 
@@ -10,10 +11,20 @@ class uCharaBase;
 
 // One of what a cFightCollision holds; its class is unknown.
 struct Unk005ed758 {
+    void FUN_005e5a20(const rAttackParam::AttackParam* attack);
+
     char unk00[0xe9];
     u8 unkE9;
     u8 unkEA;
-    char unkEB[0x246];
+    char unkEB[0x1];
+    uCharaBase* unkEC;
+    char unkF0[0x1ec];
+    f32 unk2DC; // probably the attack's power
+    char unk2E0[0xc];
+    u32 unk2EC; // flags
+    char unk2F0[0x10];
+    f32 unk300;
+    char unk304[0x2d];
     u8 unk331;
 };
 

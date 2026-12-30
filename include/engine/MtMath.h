@@ -20,6 +20,11 @@ template <class T> inline T MtMax(T a, T b) {
     return a > b ? a : b;
 }
 
+// value held between low and high. The name is ours.
+template <class T> inline const T& MtClamp(const T& value, const T& low, const T& high) {
+    return value < low ? low : (value > high ? high : value);
+}
+
 // What is left of x after as many whole y as fit, toward zero. The name is ours.
 inline f32 MtFmod(f32 x, f32 y) {
     return x - static_cast<s32>(x / y) * y;

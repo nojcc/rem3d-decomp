@@ -17,6 +17,10 @@ class rAttackParam : public cResource {
         virtual ~AttackParam();
         virtual void vf10(MtPropertyList* list);
 
+        u32 getID() const { // the name is ours, after the property
+            return unk04;
+        }
+
         // The comments give the labels of the properties and their translations.
         u32 unk04; // ＩＤ: ID
         u32 unk08; // 攻撃タイプ: attack type

@@ -1,4 +1,5 @@
 #include "game/uPlayer.h"
+#include "engine/MtMath.h"
 #include "engine/sMain.h"
 #include "engine/sPad.h"
 #include "game/PlayerActionState.h"
@@ -214,6 +215,49 @@ void uPlayer::FUN_005878ec(cResource* resource, u32 no) {
 
 void uPlayer::FUN_0058852c(cResource* resource, u32 no) {
     setHeldResource(mWaistParams, no, resource);
+}
+
+void uPlayer::FUN_00588dc8(const rAttackParam::AttackParam* attack) {
+    if (attack) {
+        u32 node = attack->unk54;
+        Unk005ed758* part = mAttackCollision->FUN_005ed758(node);
+        if (part) {
+            part->unkEA = 1;
+            part->unkE9 = 1;
+            part->unkEC = this;
+            part->FUN_005e5a20(attack);
+            u32 flags = part->unk2EC;
+            if ((flags & 0x200000) && unkF4A) {
+                f32 power = mSkillManager->FUN_005aa768();
+                u32 num = 0;
+                for (s32 i = 0; i < mAttackParam->getNum(); i++) {
+                    rAttackParam::AttackParam* other = mAttackParam->FUN_005ad4e4(i);
+                    if (other && other->getID() == attack->getID()) {
+                        num++;
+                    }
+                }
+                if (num - 1 > 1) {
+                    power /= num - 1;
+                }
+                part->unk2DC = power;
+            }
+            f32 rate = mSkillManager->FUN_005aac5c(part->unk2DC, flags);
+            part->unk2DC = rate < 0.0f ? 0.0f : rate;
+            f32 base = part->unk300;
+            if (base > 0.0f) {
+                f32 bonus = mSkillManager->FUN_005aa170(flags);
+                f32 value = base + bonus;
+                value = MtClamp(value, 0.0f, 100.0f);
+                part->unk300 = value;
+            }
+            if (mSkillManager->FUN_005a994c()) {
+                part->unk2EC = flags | 0x20000;
+            }
+            if (attack->getID() == 11) {
+                part->unk2DC = mSkillManager->FUN_005aa508();
+            }
+        }
+    }
 }
 
 void uPlayer::FUN_00588f94(u32 id) {
