@@ -6,6 +6,8 @@
 class uFilter : public cUnit {
     MT_CLASS(uFilter)
 
+    uFilter();
+    virtual ~uFilter();
     virtual void vf10(MtPropertyList* list);
 
     bool unk30; // probably whether it has anything to draw
