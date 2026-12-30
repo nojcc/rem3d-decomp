@@ -4,6 +4,7 @@
 #include "engine/MtNullptr.h"
 #include "game/FrameTime.h"
 #include "game/cCharaStateManager.h"
+#include "game/classId.h"
 #include "game/getDistanceSq.h"
 #include "game/getPosition.h"
 
@@ -43,9 +44,8 @@ void uMerceBuiKichwaThink::vf5C() {
 }
 
 void uMerceBuiKichwaThink::FUN_0052aaa8(const MtVector3& from, const MtVector3& to) {
-    f32 x = to.x - from.x;
-    f32 z = to.z - from.z;
-    unk68->setUnk1124(atan2f(x, z));
+    MtVector3 offset = to - from;
+    unk68->setUnk1124(atan2f(offset.x, offset.z));
 }
 
 // NON_MATCHING: one instruction short. The original compares the first length with 300 in core registers, and uses
@@ -69,6 +69,42 @@ bool uMerceBuiKichwaThink::FUN_0052aad8(f32 ahead, f32 range, f32 height) {
     return isWithin(unk78, project(unk68->unkB0, MtVector3(0.0f, 0.0f, ahead)), range, height);
 }
 #endif
+
+u32 uMerceBuiKichwaThink::FUN_0052aee4() {
+    u32 no = 0;
+    if (unk3C && unk68->mpTarget) {
+        uCharaBase* target = static_cast<uCharaBase*>(unk68->mpTarget);
+        setDestination(copyPosition(target));
+        FUN_0052aaa8(copyPosition(unk68), copyPosition(target));
+        if (isTurnOver(45.0f * MT_DEG_TO_RAD)) {
+            no = FUN_0052b164(no);
+        }
+    }
+    return no;
+}
+
+u32 uMerceBuiKichwaThink::FUN_0052b00c() {
+    u32 no = 2;
+    FUN_0052bbe8(false);
+    setDestination(getUnk78());
+    FUN_0052aaa8(copyPosition(unk68), getUnk78());
+    if (isTurnOver(30.0f * MT_DEG_TO_RAD)) {
+        unk144 = 0;
+        unk140 = no;
+        unk148 = MtVector3(unk68->getUnk1128());
+        unk158 = unk68->unk1124;
+        no = FUN_0052b164(no);
+    }
+    return no;
+}
+
+u32 uMerceBuiKichwaThink::FUN_0052b164(u32 no) {
+    f32 turn = getTurn();
+    if (fabsf(turn) > 150.0f * MT_DEG_TO_RAD) {
+        return 8;
+    }
+    return turn >= 0.0f ? 6 : 7;
+}
 
 void uMerceBuiKichwaThink::vf54() {
 }
@@ -106,6 +142,46 @@ bool uMerceBuiKichwaThink::vf80(u32& no) {
             break;
     }
     return changed;
+}
+
+u32 uMerceBuiKichwaThink::FUN_0052b254() {
+    uCharaBase* target = static_cast<uCharaBase*>(unk68->mpTarget);
+    if (!target || !isPlayerId(target->getDTI()->mID)) {
+        return FUN_0052aee4();
+    }
+    u32 no = 12;
+    setDestination(copyPosition(target));
+    FUN_0052aaa8(copyPosition(unk68), copyPosition(target));
+    if (isTurnOver(30.0f * MT_DEG_TO_RAD)) {
+        unk140 = 12;
+        unk144 = 1;
+        unk148 = MtVector3(unk68->getUnk1128());
+        unk158 = unk68->unk1124;
+        no = FUN_0052b164(no);
+    }
+    return no;
+}
+
+u32 uMerceBuiKichwaThink::FUN_0052b3fc() {
+    unk8C = true;
+    FUN_0052bbe8(true);
+    u32 no = 2;
+    if (!unk3C) {
+        return no;
+    }
+    setDestination(getUnk78());
+    FUN_0052aaa8(copyPosition(unk68), getUnk78());
+    if (FUN_0052aad8(0.0f, 100.0f, 45.0f)) {
+        return FUN_0052aee4();
+    }
+    if (isTurnOver(30.0f * MT_DEG_TO_RAD)) {
+        unk144 = 0;
+        unk140 = no;
+        unk148 = MtVector3(unk68->getUnk1128());
+        unk158 = unk68->unk1124;
+        no = FUN_0052b164(no);
+    }
+    return no;
 }
 
 void uMerceBuiKichwaThink::vf58() {
@@ -277,7 +353,7 @@ void uMerceBuiKichwaThink::vf74() {
     unk130 = 0;
     uCharaBase* target = static_cast<uCharaBase*>(unk68->mpTarget);
     if (target) {
-        unk130 = FUN_0052c950(MtVector3(target->unkB0.v[3]));
+        unk130 = FUN_0052c950(copyPosition(target));
     }
     unk3D = FUN_0052a3dc();
     if (unk3D) {
@@ -378,9 +454,6 @@ void uMerceBuiKichwaThink::FUN_0052ca04() {
 }
 #endif
 
-// NON_MATCHING: the original calls FUN_0052aaa8, which this inlines for lack of other callers, so what follows the
-// load of the target differs.
-#ifdef NON_MATCHING
 void uMerceBuiKichwaThink::FUN_0052cc74() {
     unk68->unk1128 = unk148;
     unk68->setUnk1124(FUN_004e6230(unk158));
@@ -390,15 +463,14 @@ void uMerceBuiKichwaThink::FUN_0052cc74() {
             break;
         case 1:
             if (target) {
-                unk68->unk1128 = MtVector3(target->unkB0.v[3]);
-                FUN_0052aaa8(MtVector3(unk68->unkB0.v[3]), MtVector3(target->unkB0.v[3]));
+                setDestination(copyPosition(target));
+                FUN_0052aaa8(copyPosition(unk68), copyPosition(target));
             }
             break;
     }
     vf4C(unk140, 0, 0);
     unk140 = -1;
 }
-#endif
 
 void uMerceBuiKichwaThink::vf60() {
     uMerceBuiKichwa* enemy = unk68;

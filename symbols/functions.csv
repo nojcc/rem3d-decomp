@@ -2976,6 +2976,7 @@ vaddr,name,mangled
 0052ac7c,mercs::uMerceBuiKichwaThink::FUN_0052ac7c,_ZN5mercs20uMerceBuiKichwaThink12FUN_0052ac7cEb
 0052aee4,mercs::uMerceBuiKichwaThink::FUN_0052aee4,_ZN5mercs20uMerceBuiKichwaThink12FUN_0052aee4Ev
 0052b00c,mercs::uMerceBuiKichwaThink::FUN_0052b00c,_ZN5mercs20uMerceBuiKichwaThink12FUN_0052b00cEv
+0052b164,mercs::uMerceBuiKichwaThink::FUN_0052b164,_ZN5mercs20uMerceBuiKichwaThink12FUN_0052b164Ej
 0052b1e8,mercs::uMerceBuiKichwaThink::vf54,_ZN5mercs20uMerceBuiKichwaThink4vf54Ev
 0052b1ec,mercs::uMerceBuiKichwaThink::vf80,_ZN5mercs20uMerceBuiKichwaThink4vf80ERj
 0052b254,mercs::uMerceBuiKichwaThink::FUN_0052b254,_ZN5mercs20uMerceBuiKichwaThink12FUN_0052b254Ev

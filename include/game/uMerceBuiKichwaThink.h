@@ -45,12 +45,33 @@ class uMerceBuiKichwaThink : public uMerceThink {
     bool FUN_0052ac7c(bool now);                                   // probably whether to go for the target
     u32 FUN_0052aee4();
     u32 FUN_0052b00c();
+    u32 FUN_0052b164(u32 no); // picks a turn by where the enemy is to face; no is not read
     u32 FUN_0052b254();
     u32 FUN_0052b3fc();
     void FUN_0052bbe8(bool now);            // probably moves where it looks
     s32 FUN_0052c950(const MtVector3& pos); // how far a point is, as a step from 0 to 5
     void FUN_0052ca04();
     void FUN_0052cc74(); // probably enters the action that waits
+
+    // How far it has yet to turn to the direction it is to face. The name is ours.
+    f32 getTurn() const {
+        return FUN_004e6230(unk68->unk1124 - unk68->getAngle().y);
+    }
+
+    // Whether it has more than this far to turn yet. The name is ours.
+    bool isTurnOver(f32 limit) const {
+        return getTurn() > limit;
+    }
+
+    MtVector3 getUnk78() const { // the name is ours
+        MtVector3 pos;
+        pos = unk78;
+        return pos;
+    }
+
+    void setDestination(const MtVector3& pos) { // the name is ours
+        unk68->setUnk1128(pos);
+    }
 
     void init() { // the name is ours
         unk6C = -1;
