@@ -1,6 +1,7 @@
 #ifndef ENGINE_S_COLLISION_H
 #define ENGINE_S_COLLISION_H
 
+#include "engine/MtAllocator.h"
 #include "engine/MtArrayCustom.h"
 #include "engine/MtGeomCapsule.h"
 #include "engine/MtGeomLineSegment.h"
@@ -35,48 +36,61 @@ class Unk0031c738 : public MtObject {
     void FUN_0031c738();
 };
 
-// Six lists that sCollision has one of each. Their destructors free the array at 0xc and set the two words before it
-// to zero; each has its own vtable and destructor, and what the arrays hold is not known.
-class Unk007ce190 {
+// The two kinds of list that sCollision queues changes in. This one holds objects that it makes and deletes as an
+// array. The names of the templates' members are ours.
+template <class T> class Unk007ce190 {
   public:
-    virtual ~Unk007ce190();
+    virtual ~Unk007ce190() {
+        vf08();
+    }
+    // Probably empties the list.
+    virtual void vf08() {
+        if (mpArray) {
+            delete[] mpArray;
+            mpArray = 0;
+        }
+        mNum = 0;
+        mCapacity = 0;
+    }
 
-    char unk04[0xc];
+    T* get(u32 index) {
+        return &mpArray[index];
+    }
+    void setNum(u32 num) {
+        mNum = num;
+    }
+
+    u32 mNum;
+    u32 mCapacity;
+    T* mpArray;
 };
 
-class Unk007ce378 {
+// This one holds values, in memory that it takes and frees itself.
+template <class T> class Unk007ce378 {
   public:
-    virtual ~Unk007ce378();
+    virtual ~Unk007ce378() {
+        vf08();
+    }
+    // Probably empties the list.
+    virtual void vf08() {
+        if (mpArray) {
+            DAT_008ee120[4]->memFree(mpArray);
+            mpArray = 0;
+        }
+        mNum = 0;
+        mCapacity = 0;
+    }
 
-    char unk04[0xc];
-};
+    T* get(u32 index) {
+        return &mpArray[index];
+    }
+    void setNum(u32 num) {
+        mNum = num;
+    }
 
-class Unk007ce230 {
-  public:
-    virtual ~Unk007ce230();
-
-    char unk04[0xc];
-};
-
-class Unk007ce4d8 {
-  public:
-    virtual ~Unk007ce4d8();
-
-    char unk04[0xc];
-};
-
-class Unk007ce2d0 {
-  public:
-    virtual ~Unk007ce2d0();
-
-    char unk04[0xc];
-};
-
-class Unk007ce428 {
-  public:
-    virtual ~Unk007ce428();
-
-    char unk04[0xc];
+    u32 mNum;
+    u32 mCapacity;
+    T* mpArray;
 };
 
 // Collision between the objects of the game. The translated names of members are those of the property labels.
@@ -94,6 +108,12 @@ class sCollision : public cSystem {
         cColArray();
         virtual ~cColArray();
     };
+
+    class cSbcRegistReserveInfo;
+    class cSbcMoveReserveInfo;
+    class cSbcMoveReserveInfoAll;
+    class cSbcMoveResetReserveInfo;
+    class cSbcMoveResetReserveInfoAll;
 
     // The registered static and moving meshes, with a tree of boxes over them for each thread.
     class cSbcArrayBP : public cColArray {
@@ -123,6 +143,14 @@ class sCollision : public cSystem {
         virtual ~cSbcArrayBP();
         virtual void vf10(MtPropertyList* list);
         virtual void vf18(MtObject* element, u32 index);
+
+        // These queue one change each.
+        void FUN_0014ded8(const cSbcMoveReserveInfo* info);
+        void FUN_0014e07c(const cSbcMoveReserveInfoAll* info);
+        void FUN_0014e33c(const cSbcMoveResetReserveInfo* info);
+        void FUN_0014e434(const cSbcRegistReserveInfo* info);
+        void FUN_0014e4a0(const cSbcMoveResetReserveInfoAll* info);
+        void FUN_0014de94(); // empties the trees of the stopped sbcs, their parts and the moving parts
 
         u32 unk1C;
         cDynamicBVHCollision mDBVTStopSbc[32];
@@ -175,6 +203,17 @@ class sCollision : public cSystem {
         virtual void vf10(MtPropertyList* list);
 
         void FUN_001780d4(u32 unused);
+        void FUN_00178930(); // probably frees what it holds
+        // Takes one from the number of its users; true when none is left. The name is ours.
+        bool removeUser() {
+            bool none;
+            if (unk20 && --unk20) {
+                none = false;
+            } else {
+                none = true;
+            }
+            return none;
+        }
 
         bool unk04;
         bool unk05;
@@ -183,7 +222,9 @@ class sCollision : public cSystem {
         char unk0C[0x4];
         u32 unk10;
         u32 unk14;
-        char unk18[0x40];
+        char unk18[0x8];
+        u32 unk20; // the number of its users, probably
+        char unk24[0x34];
         MtArray unk58; // the parts
         char unk6C[0x18];
     };
@@ -196,6 +237,10 @@ class sCollision : public cSystem {
         virtual ~SbcObject();
         virtual void vf10(MtPropertyList* list);
 
+        void FUN_0017ffcc(); // empties the trees
+        void setUnk142C() {
+            unk142C = true;
+        }
         void FUN_00180004();
 
         bool unk04;
@@ -219,6 +264,10 @@ class sCollision : public cSystem {
         virtual void vf10(MtPropertyList* list);
 
         void FUN_0014f534();
+        void FUN_003013dc(); // empties its tree
+        void setUnk6C() {
+            unk6C = true;
+        }
 
         bool unk04;
         cDynamicBVHCollision unk08;
@@ -250,6 +299,8 @@ class sCollision : public cSystem {
         virtual ~cSbcHeightField();
         virtual void vf10(MtPropertyList* list);
 
+        void FUN_00153600(); // deletes the height fields
+
         MtArray unk04; // owns its elements
     };
 
@@ -257,6 +308,7 @@ class sCollision : public cSystem {
     // the destructor for the first, only the sizes for the other four.
     class cSbcRegistReserveInfo : public MtObject {
         MT_CLASS(cSbcRegistReserveInfo)
+        static void operator delete[](void* p);
 
         cSbcRegistReserveInfo() : unk04(0), unk08(0), unk0C(0xffffffff), unk10(false) {
         }
@@ -270,6 +322,7 @@ class sCollision : public cSystem {
 
     class cSbcMoveReserveInfo : public MtObject {
         MT_CLASS(cSbcMoveReserveInfo)
+        static void operator delete[](void* p);
 
         virtual ~cSbcMoveReserveInfo();
 
@@ -278,6 +331,7 @@ class sCollision : public cSystem {
 
     class cSbcMoveReserveInfoAll : public MtObject {
         MT_CLASS(cSbcMoveReserveInfoAll)
+        static void operator delete[](void* p);
 
         virtual ~cSbcMoveReserveInfoAll();
 
@@ -320,6 +374,10 @@ class sCollision : public cSystem {
         virtual ~Collider();
         virtual void vf10(MtPropertyList* list);
 
+        void FUN_0017c568();
+        void setUnk2F() {
+            unk2F = 1;
+        }
         void FUN_0017c674(u32 a, u32 b, u32 c);
         void FUN_0017d4d4();
         void FUN_0017d54c();
@@ -653,6 +711,12 @@ class sCollision : public cSystem {
     void FUN_00173294(f32 length);
     u32 FUN_00160d58();
     u32 FUN_00174298();
+    // Takes a user from sbc and, when none is left, has it free what it holds. The name is ours.
+    void releaseSbc(Sbc* sbc) {
+        if (sbc && sbc->removeUser()) {
+            sbc->FUN_00178930();
+        }
+    }
     Sbc* FUN_0017b5f4(u32 index);
     void FUN_0017b60c(Sbc* sbc, u32 index);
     void FUN_0017c65c();
@@ -709,19 +773,20 @@ class sCollision : public cSystem {
     MtGeomTriangle unk4BD0[6];
     MtGeomLineSegment unk4D50[6];
     MtGeomAABB unk4E70[6];
-    // Six arrays of one object, each followed by a number.
-    Unk007ce190 unk4F90[1];
-    u32 unk4FA0;
-    Unk007ce378 unk4FA4[1];
-    u32 unk4FB4;
-    Unk007ce230 unk4FB8[1];
-    u32 unk4FC8;
-    Unk007ce4d8 unk4FCC[1];
-    u32 unk4FDC;
-    Unk007ce2d0 unk4FE0[1];
-    u32 unk4FF0;
-    Unk007ce428 unk4FF4[1];
-    u32 unk5004;
+    // What waits for the next update: six queues, each one list (the arrays have probably one for each thread) and
+    // the number of entries in all of them.
+    Unk007ce190<cSbcMoveReserveInfo> unk4F90[1]; // moves
+    s32 unk4FA0;
+    Unk007ce378<cSbcMoveResetReserveInfo> unk4FA4[1];
+    s32 unk4FB4;
+    Unk007ce190<cSbcRegistReserveInfo> unk4FB8[1]; // registrations
+    s32 unk4FC8;
+    Unk007ce378<u32> unk4FCC[1]; // the indices of sbcs to release
+    s32 unk4FDC;
+    Unk007ce190<cSbcMoveReserveInfoAll> unk4FE0[1];
+    s32 unk4FF0;
+    Unk007ce378<cSbcMoveResetReserveInfoAll> unk4FF4[1];
+    s32 unk5004;
     f32 unk5008; // a length, kept squared
     Unk500C unk500C;
     MtVector3 unk5030;

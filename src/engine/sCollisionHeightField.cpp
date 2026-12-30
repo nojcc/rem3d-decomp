@@ -11,3 +11,7 @@ sCollision::cSbcHeightField::cHeightField::~cHeightField() {
 sCollision::cSbcHeightField::~cSbcHeightField() {
     unk04.deleteAll();
 }
+
+void sCollision::cSbcHeightField::FUN_00153600() {
+    unk04.deleteAll();
+}

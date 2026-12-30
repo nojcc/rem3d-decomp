@@ -10,6 +10,9 @@ class cDynamicBVHCollision : public MtObject {
     cDynamicBVHCollision();
     virtual ~cDynamicBVHCollision();
 
+    void FUN_00301e90(); // probably empties the tree
+    void FUN_003013e4(); // probably empties its list of nodes
+
     char unk04[0x4c];
 };
 

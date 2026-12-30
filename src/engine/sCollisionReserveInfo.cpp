@@ -22,3 +22,7 @@ sCollision::cSbcMoveResetReserveInfo::~cSbcMoveResetReserveInfo() {
 
 sCollision::cSbcMoveResetReserveInfoAll::~cSbcMoveResetReserveInfoAll() {
 }
+
+MT_ARRAY_DELETE_OUT_OF_LINE(sCollision::cSbcMoveReserveInfo)
+MT_ARRAY_DELETE_OUT_OF_LINE(sCollision::cSbcRegistReserveInfo)
+MT_ARRAY_DELETE_OUT_OF_LINE(sCollision::cSbcMoveReserveInfoAll)

@@ -408,6 +408,111 @@ sCollision::~sCollision() {
     FUN_00202c9c();
 }
 
+#ifdef NON_MATCHING
+// 0015e7f4. The original tests the index of getSbc with conditional loads where this branches past the body, and
+// makes the constant true earlier; the registers after it differ with it.
+void sCollision::FUN_0015e7f4() {
+    if (mUpdateLock) {
+        FUN_0014cdd0();
+    }
+    for (u32 i = 0; i < mSbcArray.mLength; i++) {
+        releaseSbc(getSbc(i));
+    }
+    if (mSbcArray.mAutoDelete) {
+        MtObject** sbcs = mSbcArray.mpArray;
+        for (u32 i = 0, num = mSbcArray.mLength; i < num; i++) {
+            if (sbcs[i]) {
+                delete sbcs[i];
+                sbcs[i] = 0;
+            }
+        }
+    }
+    mSbcArray.release();
+    unk4730.FUN_00153600();
+    unk4748.FUN_0017c568();
+    unk4748.setUnk2F();
+    mSbcArray.FUN_0014de94();
+    unk3290.FUN_0017ffcc();
+    unk46C0.FUN_003013dc();
+    unk3290.setUnk142C();
+    unk46C0.setUnk6C();
+    FUN_00173294(3000.0f);
+    for (u32 i = 0; i < 1; i++) {
+        unk4F90[i].vf08();
+        unk4FA4[i].vf08();
+        unk4FB8[i].vf08();
+        unk4FCC[i].vf08();
+    }
+    unk4FA0 = 0;
+    unk4FB4 = 0;
+    unk4FC8 = 0;
+    unk4FDC = 0;
+    unk4FF0 = 0;
+    unk1E = true;
+    unk5030 = DAT_008edab0;
+    if (mUpdateLock && isShared()) {
+        mCriticalSection.FUN_0080aa64();
+    }
+}
+#endif
+
+void sCollision::FUN_001617f8() {
+    if (unk4FA0 > 0) {
+        for (u32 i = 0; i < 1; i++) {
+            for (u32 j = 0, num = unk4F90[i].mNum; j < num; j++) {
+                mSbcArray.FUN_0014ded8(unk4F90[i].get(j));
+            }
+            unk4F90[i].setNum(0);
+        }
+        unk4FA0 = 0;
+    }
+    if (unk4FF0 > 0) {
+        for (u32 i = 0; i < 1; i++) {
+            for (u32 j = 0, num = unk4FE0[i].mNum; j < num; j++) {
+                mSbcArray.FUN_0014e07c(unk4FE0[i].get(j));
+            }
+            unk4FE0[i].setNum(0);
+        }
+        unk4FF0 = 0;
+    }
+    if (unk4FB4 > 0) {
+        for (u32 i = 0; i < 1; i++) {
+            for (u32 j = 0, num = unk4FA4[i].mNum; j < num; j++) {
+                mSbcArray.FUN_0014e33c(unk4FA4[i].get(j));
+            }
+            unk4FA4[i].setNum(0);
+        }
+        unk4FB4 = 0;
+    }
+    if (unk5004 > 0) {
+        for (u32 i = 0; i < 1; i++) {
+            for (u32 j = 0, num = unk4FF4[i].mNum; j < num; j++) {
+                mSbcArray.FUN_0014e4a0(unk4FF4[i].get(j));
+            }
+            unk4FF4[i].setNum(0);
+        }
+        unk5004 = 0;
+    }
+    if (unk4FDC > 0) {
+        for (u32 i = 0; i < 1; i++) {
+            for (u32 j = 0, num = unk4FCC[i].mNum; j < num; j++) {
+                releaseSbc(getSbc(*unk4FCC[i].get(j)));
+            }
+            unk4FCC[i].setNum(0);
+        }
+        unk4FDC = 0;
+    }
+    if (unk4FC8 > 0) {
+        for (u32 i = 0; i < 1; i++) {
+            for (u32 j = 0, num = unk4FB8[i].mNum; j < num; j++) {
+                mSbcArray.FUN_0014e434(unk4FB8[i].get(j));
+            }
+            unk4FB8[i].setNum(0);
+        }
+        unk4FC8 = 0;
+    }
+}
+
 void sCollision::vf18() {
     FUN_0015e7f4();
     unk4748.FUN_0017c674(0, 0, 0);
