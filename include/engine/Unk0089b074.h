@@ -7,6 +7,7 @@
 class Unk008083fc {
   public:
     void FUN_008083fc(); // probably raises it
+    void FUN_0080d4d8(); // probably waits for it
 
     s32 unk00;
 };
