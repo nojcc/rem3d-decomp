@@ -888,6 +888,7 @@ address,name,unit
 00238628,_ZN14uEffectEmitter9setKillNoEj,src/engine/uEffectEmitter
 00238630,_ZN14uEffectEmitterC1Ev,src/engine/uEffectEmitter
 00238808,_ZN14uEffectEmitterD0Ev,src/engine/uEffectEmitter
+002393cc,_ZN14uJointAnimator4vf10EP14MtPropertyList,src/engine/uJointAnimator
 0023a58c,_ZN14uSchedulerEdit5MyDTID1Ev,src/engine/uScheduler
 0023a590,_ZN14uSchedulerEditD0Ev,src/engine/uScheduler
 0023b4c8,_ZN14uSoundSequence12FUN_0023b4c8Ej,src/engine/uSoundSequence

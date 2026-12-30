@@ -241,6 +241,7 @@ vaddr,name,unit
 00841054,.constdata,src/engine/sVibration
 00841124,.constdata,src/engine/uCnsGroup
 00841464,.constdata,src/engine/uEffectEmitter
+0084171c,.constdata,src/engine/uJointAnimator
 00841738,.constdata,src/engine/uLtFilter
 00841768,.constdata,src/engine/uFog
 00841958,.constdata,src/engine/uSimpleEffect
