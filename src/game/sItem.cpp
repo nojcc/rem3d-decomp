@@ -10,6 +10,9 @@
 #include "game/uWpMine.h"
 #include "game/uLaserSight.h"
 #include "game/uCnsWaistControl.h"
+#include "game/cStageAdjust.h"
+#include "game/cFightCollision.h"
+#include "game/cObjectAdjust.h"
 #include "game/uPlayer.h"
 #include "engine/MtDTI.h"
 #include "engine/sUnit.h"
@@ -541,6 +544,97 @@ void sItem::UnkE4::FUN_005601d0() {
     }
     unk04 = false;
 }
+
+// Takes back a weapon of the sets: ends what it was doing and takes it from its move line.
+// The original returns false from the first test through the end that the other returns share, with no code of its
+// own for it. 22 words differ, of 230 in the original and 232 here.
+#ifdef NON_MATCHING
+bool sItem::UnkE4::FUN_0055fd70(uWeapon* weapon) {
+    if (!unk04 || !weapon) {
+        return false;
+    }
+    u32 id = weapon->FUN_006fc83c();
+    u32 serial = weapon->getSerialID();
+    bool found = false;
+    switch (id) {
+        case ID_WP_MINE:
+            for (s32 i = 0; i < 2 && !found; i++) {
+                for (s32 j = 0; j < 10; j++) {
+                    if (serial == unk08[i][j]->getSerialID()) {
+                        found = true;
+                        break;
+                    }
+                }
+            }
+            break;
+        case ID_WP_GND_HAND:
+            for (s32 i = 0; i < 2 && !found; i++) {
+                for (s32 j = 0; j < 5; j++) {
+                    if (serial == unk58[i][j]->getSerialID()) {
+                        found = true;
+                        break;
+                    }
+                }
+            }
+            break;
+        case ID_WP_GND_FLASH:
+            for (s32 i = 0; i < 2 && !found; i++) {
+                for (s32 j = 0; j < 5; j++) {
+                    if (serial == unk80[i][j]->getSerialID()) {
+                        found = true;
+                        break;
+                    }
+                }
+            }
+            break;
+        case ID_WP_GND_HAND_EM:
+            for (s32 i = 0; i < 2 && !found; i++) {
+                for (s32 j = 0; j < 5; j++) {
+                    if (serial == unkA8[i][j]->getSerialID()) {
+                        found = true;
+                        break;
+                    }
+                }
+            }
+            break;
+        case ID_WP_GND_HAND_EM_GG:
+            for (s32 i = 0; i < 2 && !found; i++) {
+                for (s32 j = 0; j < 5; j++) {
+                    if (serial == unkD0[i][j]->getSerialID()) {
+                        found = true;
+                        break;
+                    }
+                }
+            }
+            break;
+        case ID_WP_GND_FLASH_EM:
+            for (s32 i = 0; i < 2 && !found; i++) {
+                for (s32 j = 0; j < 5; j++) {
+                    if (serial == unkF8[i][j]->getSerialID()) {
+                        found = true;
+                        break;
+                    }
+                }
+            }
+            break;
+    }
+    if (found) {
+        if (id == ID_WP_MINE) {
+            weapon->unkD58 = 0;
+        }
+        weapon->unkF80.FUN_005c6668();
+        weapon->unkF88.FUN_005c6668();
+        weapon->mStageAdj->setUnk04(false);
+        weapon->mStageAdj->unk6C = 0.0f;
+        weapon->mStageAdj->setUnk130(true);
+        weapon->mAttackCollision->FUN_005ed954(false);
+        weapon->mDamageCollision->FUN_005ed954(false);
+        weapon->mObjectAdj->FUN_005e9270(false, 0.0f);
+        sUnit::mpInstance->FUN_0060a340(weapon);
+    }
+    return found;
+}
+#endif
 
 #ifdef NON_MATCHING
 // The original copies the weapon into r0 before the first call.

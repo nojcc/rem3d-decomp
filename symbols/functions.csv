@@ -3587,6 +3587,7 @@ vaddr,name,mangled
 0055f574,mercs::sItem::FUN_0055f574,_ZN5mercs5sItem12FUN_0055f574EPNS_10uCharaBaseEjbi
 0055f698,mercs::sItem::UnkE4::FUN_0055f698,_ZN5mercs5sItem5UnkE412FUN_0055f698Ev
 0055faf8,mercs::sItem::UnkE4::FUN_0055faf8,_ZN5mercs5sItem5UnkE412FUN_0055faf8EjPNS_10uCharaBaseEP6uCoordi
+0055fd70,mercs::sItem::UnkE4::FUN_0055fd70,_ZN5mercs5sItem5UnkE412FUN_0055fd70EPNS_7uWeaponE
 005603ec,mercs::sItem::FUN_005603ec,_ZN5mercs5sItem12FUN_005603ecEPNS_10uCharaBaseE
 00560508,mercs::sItem::FUN_00560508,_ZN5mercs5sItem12FUN_00560508EPNS_11Unk00899590INS_5uItemEEE
 00560b28,mercs::sItem::vf2C,_ZN5mercs5sItem4vf2CEj
