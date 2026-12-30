@@ -55,15 +55,20 @@ class uMajini : public uMerceEnemy {
     virtual void vf13C();
 
     void FUN_00575bd4(); // probably clears flags of unkCB0 by the state
+    void FUN_0057413c(); // probably puts dynamite away
     void FUN_005740cc(); // probably puts the second weapon away if it is a grenade
     f32 FUN_005763b4();  // probably a random time that goes with its rank
     bool FUN_00576408(u32 no, u32 attr, f32 interp, f32 frame, f32 speed); // probably plays a motion
     u32 FUN_005788e4(u32 no);      // probably the number of a motion in the bank it uses
+    void FUN_00577bb8();           // probably puts its weapon away
     void FUN_00578a58(f32 height); // probably hurts it when it has fallen from a height
     bool FUN_00578c80(u32 no, u32 attr, f32 interp, f32 frame, f32 speed); // probably plays a motion with its voice
     bool FUN_00578f30(); // probably whether the target is within walking range of a parasite
     void FUN_00577dbc(u32 state, u32 arg1);
     void FUN_0057d4b8(u32 id);    // probably sets the second weapon, if the first allows it
+    void FUN_0057d7fc();          // probably shows the parts of a cephalo
+    void FUN_0057d93c();          // probably shows the parts of a duvalia
+    void FUN_0057e0e8();          // probably puts both weapons away
     void FUN_0057e2f0(bool on);   // probably starts or ends the effects of its weapon
     u32 FUN_0057e424();           // the getter of "PlagaType"
     void FUN_0057e630(u32 type);  // the setter of "PlagaType"
@@ -74,6 +79,8 @@ class uMajini : public uMerceEnemy {
     bool FUN_00580ca0();          // probably whether something is between it and its target
     u32 FUN_0057ebb0();           // of its rank
     u32 FUN_0057ebc8();           // of its rank and of whether it is a believer
+    void FUN_00580f18(bool on);
+    bool FUN_0057f7b8();
 
     // The speeds of the property list's group "追加配置モーション速度", motion speeds for added placements.
     static f32 DAT_008abb98; // "デフォルト速度" (default)
@@ -93,7 +100,7 @@ class uMajini : public uMerceEnemy {
     u32 unk1398; // "サブ武器" (second weapon)
     u32 unk139C;
     u32 unk13A0;
-    u32 unk13A4[16];
+    char unk13A4[64]; // the name of a set of parts, before a suffix
     u8 unk13E4;
     bool mForcePlaga;
     uModel* mpPlaga;

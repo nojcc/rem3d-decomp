@@ -4,6 +4,7 @@
 #include "game/cAttackParam.h"
 #include "game/cCharaStateManager.h"
 #include "game/classId.h"
+#include "game/cSwitchParts.h"
 #include "game/getDistance.h"
 #include "game/getDistanceSq.h"
 #include "game/rCnsWaistControl.h"
@@ -14,6 +15,7 @@
 #include "game/uWeapon.h"
 
 #include <math.h>
+#include <stdio.h>
 #include <string.h>
 
 namespace mercs {
@@ -423,6 +425,17 @@ void uMajini::FUN_005740cc() {
 #endif
 
 #ifdef NON_MATCHING
+// The original calls FUN_00577bb8. The compiler puts it into this one while few functions of this file call it.
+void uMajini::FUN_0057413c() {
+    if (unk1394 == ID_WP_DYNAMITE || unk1394 == ID_WP_DYNAMITE2) {
+        unk1410 &= ~0x20;
+        FUN_0057e2f0(false);
+        FUN_00577bb8();
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
 // The original puts the offset of unk13F0 in a register to read it, and holds unkCB0 and the members' base in other
 // registers.
 void uMajini::FUN_00575bd4() {
@@ -465,6 +478,27 @@ f32 uMajini::FUN_005763b4() {
 bool uMajini::FUN_00576408(u32 no, u32 attr, f32 interp, f32 frame, f32 speed) {
     return uCharaBase::vf68(0, FUN_005788e4(no), attr, interp, frame, speed);
 }
+
+#ifdef NON_MATCHING
+// The original keeps the part set's name beside the code. The compiler does that here once one more function of
+// this file calls this one.
+void uMajini::FUN_00577bb8() {
+    if (mpWeapon) {
+        if (mpWeapon->mBeFlag == 2 || mpWeapon->mBeFlag == 1) {
+            mpWeapon->vf3C();
+        }
+        uWeapon* none = 0;
+        mpWeapon->vf40(none, -1);
+        mpWeapon = none;
+    }
+    unk1394 = ID_NONE;
+    mSwitchParts->FUN_00501ac8("BareHand", 2);
+    unk1410 &= ~1;
+    if (unk1410 & 0x20) {
+        FUN_0057e2f0(false);
+    }
+}
+#endif
 
 u32 uMajini::FUN_005788e4(u32 no) {
     if ((unk1410 & 0x100) && static_cast<u8>(no >> 8) == 0) {
@@ -527,6 +561,81 @@ void uMajini::FUN_0057d4b8(u32 id) {
             break;
     }
 }
+
+void uMajini::FUN_0057d7fc() {
+    getDTI();
+    if (FUN_0057f7b8()) {
+        mSwitchParts->FUN_00501ac8("Cephalo", 0);
+    } else {
+        char name[256];
+        strcpy(name, unk13A4);
+        sprintf(name, "%s_Cephalo", name);
+        mSwitchParts->FUN_00501ac8(name, 1);
+    }
+    if (unk13E4 == 1) {
+        mSwitchParts->FUN_00501ac8("BareHand", 2);
+        mSwitchParts->FUN_00501ac8("", 3);
+        unk1410 &= ~0xf9;
+        FUN_00580f18(false);
+        unk1394 = ID_NONE;
+        FUN_0057e2f0(false);
+        if (mpWeapon && (mpWeapon->FUN_006fc83c() == ID_WP_DYNAMITE || mpWeapon->FUN_006fc83c() == ID_WP_DYNAMITE2)) {
+            mpWeapon->mMotionSe->FUN_005ad1fc();
+        }
+        FUN_0057e0e8();
+    }
+}
+
+#ifdef NON_MATCHING
+// The original has nops between the calls, where it called empty functions; which ones is not known.
+void uMajini::FUN_0057d93c() {
+    getDTI();
+    unk1410 &= ~0xf9;
+    FUN_00580f18(false);
+    unk1394 = ID_NONE;
+    FUN_0057e2f0(false);
+    if (mpWeapon && (mpWeapon->FUN_006fc83c() == ID_WP_DYNAMITE || mpWeapon->FUN_006fc83c() == ID_WP_DYNAMITE2)) {
+        mpWeapon->mMotionSe->FUN_005ad1fc();
+    }
+    FUN_0057e0e8();
+    if (FUN_0057f7b8()) {
+        mSwitchParts->FUN_00501ac8("Dubaria", 0);
+    } else {
+        mSwitchParts->FUN_00501ac8(unk139C & 1 ? "Duvalia(A1A3A5B1B3B5)" : "Duvalia(A0A2A4B0B2B4)", 1);
+    }
+    mSwitchParts->FUN_00501ac8("", 2);
+    mSwitchParts->FUN_00501ac8("", 3);
+}
+#endif
+
+#ifdef NON_MATCHING
+// The original keeps the part sets' names beside the code. The compiler does that here once one more function of
+// this file calls this one.
+void uMajini::FUN_0057e0e8() {
+    uWeapon* none = 0;
+    if (mpWeapon) {
+        if (mpWeapon->mBeFlag == 2 || mpWeapon->mBeFlag == 1) {
+            mpWeapon->vf3C();
+        }
+        mpWeapon->vf40(none, -1);
+        mpWeapon = none;
+    }
+    if (unk138C) {
+        if (unk138C->mBeFlag == 2 || unk138C->mBeFlag == 1) {
+            unk138C->vf3C();
+        }
+        unk138C->vf40(none, -1);
+        unk138C = none;
+    }
+    unk1394 = ID_NONE;
+    unk1398 = ID_NONE;
+    mSwitchParts->FUN_00501ac8("BareHand", 2);
+    mSwitchParts->FUN_00501ac8("", 3);
+    unk1410 &= ~0x1ff;
+    FUN_00580f18(false);
+    FUN_0057e2f0(false);
+}
+#endif
 
 void uMajini::FUN_0057e2f0(bool on) {
     if (on) {

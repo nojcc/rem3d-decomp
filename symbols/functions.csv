@@ -2727,6 +2727,7 @@ vaddr,name,mangled
 00501910,mercs::cNeckControl::~cNeckControl,_ZN5mercs12cNeckControlD0Ev
 00501980,mercs::cNeckControl::~cNeckControl,_ZN5mercs12cNeckControlD1Ev
 00501a10,mercs::cSwitchParts::FUN_00501a10,_ZN5mercs12cSwitchParts12FUN_00501a10EPNS_12rSwitchPartsE
+00501ac8,mercs::cSwitchParts::FUN_00501ac8,_ZN5mercs12cSwitchParts12FUN_00501ac8EPKci
 0050212c,mercs::cSwitchParts::FUN_0050212c,_ZN5mercs12cSwitchParts12FUN_0050212cEv
 00502140,mercs::cSwitchParts::MyDTI::~MyDTI,_ZN5mercs12cSwitchParts5MyDTID1Ev
 00502144,mercs::cSwitchParts::FUN_00502144,_ZN5mercs12cSwitchParts12FUN_00502144EP6uModel
@@ -3544,6 +3545,7 @@ vaddr,name,mangled
 00572f68,mercs::sPlayer::FUN_00572f68,_ZN5mercs7sPlayer12FUN_00572f68ERK9MtVector3
 00572fec,mercs::sPlayer::FUN_00572fec,_ZN5mercs7sPlayer12FUN_00572fecEP8MtObject
 005740cc,mercs::uMajini::FUN_005740cc,_ZN5mercs7uMajini12FUN_005740ccEv
+0057413c,mercs::uMajini::FUN_0057413c,_ZN5mercs7uMajini12FUN_0057413cEv
 00575bd4,mercs::uMajini::FUN_00575bd4,_ZN5mercs7uMajini12FUN_00575bd4Ev
 005763b4,mercs::uMajini::FUN_005763b4,_ZN5mercs7uMajini12FUN_005763b4Ev
 005763f0,mercs::uMajini::vfF4,_ZN5mercs7uMajini4vfF4Ev
@@ -3551,6 +3553,7 @@ vaddr,name,mangled
 00577af4,mercs::uMajini::vf128,_ZN5mercs7uMajini5vf128Ev
 00577b84,mercs::uMajini::vf94,_ZN5mercs7uMajini4vf94ERKNS_11Unk00498bf0E
 00577b8c,mercs::uMajini::vfE0,_ZN5mercs7uMajini4vfE0Ej
+00577bb8,mercs::uMajini::FUN_00577bb8,_ZN5mercs7uMajini12FUN_00577bb8Ev
 00577dbc,mercs::uMajini::FUN_00577dbc,_ZN5mercs7uMajini12FUN_00577dbcEjj
 005788e4,mercs::uMajini::FUN_005788e4,_ZN5mercs7uMajini12FUN_005788e4Ej
 00578934,mercs::uMajini::vf74,_ZN5mercs7uMajini4vf74EP9cResourcej
@@ -3558,6 +3561,9 @@ vaddr,name,mangled
 00578c80,mercs::uMajini::FUN_00578c80,_ZN5mercs7uMajini12FUN_00578c80Ejjfff
 00578f30,mercs::uMajini::FUN_00578f30,_ZN5mercs7uMajini12FUN_00578f30Ev
 0057d4b8,mercs::uMajini::FUN_0057d4b8,_ZN5mercs7uMajini12FUN_0057d4b8Ej
+0057d7fc,mercs::uMajini::FUN_0057d7fc,_ZN5mercs7uMajini12FUN_0057d7fcEv
+0057d93c,mercs::uMajini::FUN_0057d93c,_ZN5mercs7uMajini12FUN_0057d93cEv
+0057e0e8,mercs::uMajini::FUN_0057e0e8,_ZN5mercs7uMajini12FUN_0057e0e8Ev
 0057e1e4,mercs::uMajini::vfC0,_ZN5mercs7uMajini4vfC0Ei
 0057e2f0,mercs::uMajini::FUN_0057e2f0,_ZN5mercs7uMajini12FUN_0057e2f0Eb
 0057e424,mercs::uMajini::FUN_0057e424,_ZN5mercs7uMajini12FUN_0057e424Ev
@@ -3569,10 +3575,12 @@ vaddr,name,mangled
 0057e9c8,mercs::uMajini::FUN_0057e9c8,_ZN5mercs7uMajini12FUN_0057e9c8Ev
 0057ebb0,mercs::uMajini::FUN_0057ebb0,_ZN5mercs7uMajini12FUN_0057ebb0Ev
 0057ebc8,mercs::uMajini::FUN_0057ebc8,_ZN5mercs7uMajini12FUN_0057ebc8Ev
+0057f7b8,mercs::uMajini::FUN_0057f7b8,_ZN5mercs7uMajini12FUN_0057f7b8Ev
 005803dc,mercs::uMajini::vf88,_ZN5mercs7uMajini4vf88Ev
 005804b0,mercs::uMajini::vf12C,_ZN5mercs7uMajini5vf12CEv
 00580b4c,mercs::uMajini::vfDC,_ZN5mercs7uMajini4vfDCEjj
 00580ca0,mercs::uMajini::FUN_00580ca0,_ZN5mercs7uMajini12FUN_00580ca0Ev
+00580f18,mercs::uMajini::FUN_00580f18,_ZN5mercs7uMajini12FUN_00580f18Eb
 00581434,mercs::uMajini::uMajini,_ZN5mercs7uMajiniC1Ev
 005819f4,mercs::uPlayer::vf98,_ZN5mercs7uPlayer4vf98ERKNS_11Unk00498bf0E
 00581b3c,mercs::uPlayer::FUN_00581b3c,_ZN5mercs7uPlayer12FUN_00581b3cEb
@@ -7226,6 +7234,7 @@ vaddr,name,mangled
 00804444,cSystem::cSystem,_ZN7cSystemC2Ev
 00804498,cSystem::~cSystem,_ZN7cSystemD2Ev
 00804508,FUN_00804508,_Z12FUN_00804508Pi
+008045dc,sprintf,__2sprintf
 00804858,MtAllocator::vf1C,_ZN11MtAllocator4vf1CEPKctjt
 008048e0,MtDTI::FUN_008048e0,_ZNK5MtDTI12FUN_008048e0Ev
 00806958,MtThread::FUN_00806958,_ZN8MtThread12FUN_00806958Ev
