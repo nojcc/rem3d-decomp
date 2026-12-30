@@ -3219,6 +3219,7 @@ address,name,unit
 00604868,_ZN5nZone13ShapeInfoConeD0Ev,src/engine/nZone
 00604890,_ZN5nZone13ShapeInfoConenwEjj,src/engine/nZone
 006048c8,_ZN5nZone13ShapeInfoLine4vf38ERK9MtVector3,src/engine/nZone
+00604960,_ZN5nZone13ShapeInfoLine4vf10EP14MtPropertyList,src/engine/nZone
 00604a48,_ZN5nZone13ShapeInfoLine4vf18ERKNS_13ShapeInfoBaseE,src/engine/nZone
 00604aa4,_ZN5nZone13ShapeInfoLineC1Ev,src/engine/nZone
 00604b08,_ZN5nZone13ShapeInfoLineD0Ev,src/engine/nZone
@@ -3230,6 +3231,7 @@ address,name,unit
 00605638,_ZN5nZone14ShapeInfoPanelD0Ev,src/engine/nZone
 00605660,_ZN5nZone14ShapeInfoPanelnwEjj,src/engine/nZone
 00605698,_ZN5nZone14ShapeInfoPoint4vf38ERK9MtVector3,src/engine/nZone
+006056c4,_ZN5nZone14ShapeInfoPoint4vf10EP14MtPropertyList,src/engine/nZone
 0060576c,_ZN5nZone14ShapeInfoPoint4vf18ERKNS_13ShapeInfoBaseE,src/engine/nZone
 006057a4,_ZN5nZone14ShapeInfoPoint5MyDTID1Ev,src/engine/nZone
 006057a8,_ZN5nZone14ShapeInfoPointC1Ev,src/engine/nZone

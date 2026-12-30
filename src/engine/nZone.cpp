@@ -1024,6 +1024,8 @@ void ShapeInfoCone::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }
 
+#endif
+
 void ShapeInfoPoint::vf10(MtPropertyList* list) {
     ShapeInfoBase::vf10(list);
     list->FUN_002234b8(MtProperty(this, "Shape", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
@@ -1039,6 +1041,7 @@ void ShapeInfoLine::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }
 
+#ifdef NON_MATCHING
 // Not matching: also without the game's last property, which calls FUN_00605374 and whose constructor is not
 // declared.
 void ShapeInfoPanel::vf10(MtPropertyList* list) {

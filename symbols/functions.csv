@@ -25,6 +25,7 @@ vaddr,name,mangled
 00127f44,MtProperty::FUN_00127f44,_ZN10MtProperty12FUN_00127f44ERKS_
 0012c5b4,MtProperty::FUN_0012c5b4,_ZN10MtProperty12FUN_0012c5b4EP8MtObject
 0012dd2c,MtProperty::MtProperty,_ZN10MtPropertyC1EP8MtObjectPKcNS_4TypeEt
+0012dd84,MtProperty::MtProperty,_ZN10MtPropertyC1EP8MtObjectPKcP9MtVector3tj
 0012de44,MtProperty::MtProperty,_ZN10MtPropertyC1EP8MtObjectPKcPbtj
 0012dea4,MtProperty::MtProperty,_ZN10MtPropertyC1EP8MtObjectPKcPftj
 0012df04,MtProperty::MtProperty,_ZN10MtPropertyC1EP8MtObjectPKcPhtj
@@ -4222,6 +4223,7 @@ vaddr,name,mangled
 00604344,nZone::ShapeInfoArea::~ShapeInfoArea,_ZN5nZone13ShapeInfoAreaD0Ev
 0060436c,nZone::ShapeInfoArea::operator new,_ZN5nZone13ShapeInfoAreanwEjj
 006043a4,nZone::ShapeInfoBase::vf38,_ZN5nZone13ShapeInfoBase4vf38ERK9MtVector3
+006043a8,nZone::ShapeInfoBase::vf10,_ZN5nZone13ShapeInfoBase4vf10EP14MtPropertyList
 006044c4,nZone::ShapeInfoBase::vf18,_ZN5nZone13ShapeInfoBase4vf18ERKS0_
 006044d4,nZone::ShapeInfoBase::MyDTI::~MyDTI,_ZN5nZone13ShapeInfoBase5MyDTID1Ev
 006044d8,nZone::ShapeInfoBase::FUN_006044d8,_ZN5nZone13ShapeInfoBase12FUN_006044d8Ef

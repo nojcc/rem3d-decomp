@@ -323,7 +323,6 @@
   ],
   "absent-functions": [
     {"file": "include/demo/cSwitchParam.h", "symbol": "app::cSwitchParam::cSwitchParam", "kind": "no-slot", "reason": "Only NON_MATCHING code keeps a copy of this inline function out of line; the compiled code has it in place."},
-    {"file": "include/engine/MtPropertyList.h", "symbol": "MtProperty::MtProperty", "kind": "no-slot", "reason": "Only NON_MATCHING code keeps a copy of this inline function out of line; the compiled code has it in place."},
     {"file": "include/engine/MtString.h", "symbol": "MtString::operator=", "kind": "no-slot", "reason": "Only NON_MATCHING code keeps a copy of this inline function out of line; the compiled code has it in place."},
     {"file": "include/engine/cScopedResource.h", "symbol": "cScopedResource<app::rCnsWaistControl>::FUN_007fd758", "kind": "no-slot", "reason": "Only NON_MATCHING code keeps a copy of this inline function out of line; the compiled code has it in place."},
     {"file": "include/engine/cScopedResource.h", "symbol": "cScopedResource<app::rSwitchParts>::FUN_007fd758", "kind": "no-slot", "reason": "Only NON_MATCHING code keeps a copy of this inline function out of line; the compiled code has it in place."},
