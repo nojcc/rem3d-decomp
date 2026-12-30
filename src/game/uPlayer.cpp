@@ -530,7 +530,7 @@ void uPlayer::FUN_0058446c(f32 angle) {
     }
 }
 
-// The original writes the first two motions and the last two with one strd each.
+// The original stores the first two motions with one strd; here all four are stored with str.
 s32 uPlayer::FUN_0070dce8(bool arg) const {
     s32 motions[4];
     motions[0] = 0xd00;
