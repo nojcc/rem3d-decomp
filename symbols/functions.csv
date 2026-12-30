@@ -7,6 +7,7 @@ vaddr,name,mangled
 00101c1c,strtok,strtok
 00101c28,strchr,strchr
 00101c4c,strrchr,strrchr
+00101d9c,memcmp,memcmp
 00101e48,strncmp,strncmp
 00102110,__aeabi_memset,__aeabi_memset
 0010245c,__aeabi_vec_dtor_cookie,__aeabi_vec_dtor_cookie
@@ -6015,6 +6016,7 @@ vaddr,name,mangled
 0061c720,sMouse::~sMouse,_ZN6sMouseD0Ev
 0061ce78,sScene::FUN_0061ce78,_ZN6sScene12FUN_0061ce78Ejj
 0061dc44,sScene::FUN_0061dc44,_ZN6sScene12FUN_0061dc44Ejj
+0061f0b0,sScene::FUN_0061f0b0,_ZN6sScene12FUN_0061f0b0Et
 0061f1d8,sScene::vf10,_ZN6sScene4vf10EP14MtPropertyList
 0061f974,sScene::FUN_0061f974,_ZN6sScene12FUN_0061f974Ev
 00620258,sScene::FUN_00620258,_ZN6sScene12FUN_00620258Ej
@@ -6172,6 +6174,7 @@ vaddr,name,mangled
 006439d8,uModel::Joint::~Joint,_ZN6uModel5JointD0Ev
 00643a14,uModel::Joint::~Joint,_ZN6uModel5JointD1Ev
 00643a2c,uModel::Joint::operator delete[],_ZN6uModel5JointdaEPv
+00643a54,uModel::Joint::operator new[],_ZN6uModel5JointnaEjj
 00643a8c,uModel::MyDTI::~MyDTI,_ZN6uModel5MyDTID1Ev
 00643a90,uModel::Motion::setMotionNo,_ZN6uModel6Motion11setMotionNoEj
 00643aac,uModel::Motion::FUN_00643aac,_ZN6uModel6Motion12FUN_00643aacEjii

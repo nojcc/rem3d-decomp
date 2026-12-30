@@ -5,8 +5,6 @@
 
 #include <string.h>
 
-extern u8 DAT_0083e2d4[];
-
 MT_NEW_INSTANCE(uModel::Joint)
 MT_NEW_INSTANCE(uModel::JointDAGNode)
 

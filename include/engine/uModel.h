@@ -10,8 +10,12 @@
 #include "engine/rMotionList.h"
 #include "engine/uBaseModel.h"
 
+#include <string.h>
+
 class cDraw;
 class cResource;
+
+extern u8 DAT_0083e2d4[]; // the joint table of a model without joints: all 255
 
 // A model in the world, with joints that motions move. Members declared as properties have the engine's names; the
 // others are named after their offsets or have names of ours.
@@ -87,6 +91,7 @@ class uModel : public uBaseModel {
     class Joint : public MtObject {
         MT_CLASS(Joint)
         static void operator delete[](void* p);
+        static void* operator new[](size_t size, u32 align) throw();
 
         Joint();
         virtual ~Joint() {
@@ -271,6 +276,21 @@ class uModel : public uBaseModel {
             if (index != 255) {
                 node->mChildren.push(nodes.mpArray[index]);
             }
+        }
+    }
+
+    // Sets mChildNum of every joint. Inline: it has no address, and the name is ours.
+    void countChildren() {
+        u8 childNum[256];
+        memset(childNum, 0, sizeof(childNum));
+        for (s32 i = unk258 - 1; i >= 0; i--) {
+            u32 parent = jointAt(i).mParent;
+            if (parent != 255) {
+                childNum[parent]++;
+            }
+        }
+        for (u32 i = 0; i < unk258; i++) {
+            jointAt(i).mChildNum = childNum[i];
         }
     }
 

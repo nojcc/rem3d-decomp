@@ -1,6 +1,7 @@
 #ifndef ENGINE_R_MODEL_H
 #define ENGINE_R_MODEL_H
 
+#include "engine/MtMatrix.h"
 #include "engine/MtVector.h"
 #include "engine/cResource.h"
 #include <string.h>
@@ -54,19 +55,36 @@ class rModel : public cResource {
     virtual void vf44();
     void FUN_00618d64(); // releases what was loaded
 
+    // A joint as the file describes it; only what is read is declared. The name is ours.
+    struct JointInfo {
+        u32 mNo : 8;
+        u32 mParent : 8;
+        u32 mSymmetry : 8;
+        u32 unk00_24 : 8;
+        u32 unk04;
+        f32 mLength;
+        MtFloat3 mOffset;
+    };
+
+    // A record of 0x1c bytes, one for each of unk80; only its first word is known to be read.
+    struct Unk78 {
+        u32 unk00;
+        char unk04[0x18];
+    };
+
     // A record of 0x20 bytes; only its first word is known to be read.
     struct Unk98 {
         u32 unk0;
         char unk4[0x1c];
     };
 
-    u32 unk60;
-    u32 unk64;
-    u32 unk68;
+    JointInfo* unk60; // one for each joint
+    u32 unk64;        // the number of joints
+    MtMatrix* unk68;  // one for each joint
     u32 unk6C;
     u32 unk70;
     u32 unk74;
-    u32 unk78;
+    Unk78* unk78;
     u32 unk7C;
     u32 unk80;
     u32 unk84; // the number of unk204
@@ -82,7 +100,7 @@ class rModel : public cResource {
     MtAABB unkB8;
     char unkD8[0x24];
     f32 unkFC;
-    s32 unk100[64];
+    u8 unk100[256]; // the index of each joint number, 255 for none
     u32 unk200;
     Unk007192d0** unk204;
     u32 unk208;

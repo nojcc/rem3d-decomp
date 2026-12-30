@@ -4534,6 +4534,7 @@ address,name,unit
 006439d8,_ZN6uModel5JointD0Ev,src/engine/uModel
 00643a14,_ZN6uModel5JointD1Ev,src/engine/uModel
 00643a2c,_ZN6uModel5JointdaEPv,src/engine/uModelMotion
+00643a54,_ZN6uModel5JointnaEjj,src/engine/uModelMotion
 00643a8c,_ZN6uModel5MyDTID1Ev,src/engine/uModel
 00643a90,_ZN6uModel6Motion11setMotionNoEj,src/engine/uModel
 00643aac,_ZN6uModel6Motion12FUN_00643aacEjii,src/engine/uModel

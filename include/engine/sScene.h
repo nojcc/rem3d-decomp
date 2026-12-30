@@ -65,6 +65,7 @@ class sScene : public cSystem {
     virtual void vf48();
 
     void FUN_00620258(u32 range);
+    u32 FUN_0061f0b0(u16 no);       // probably takes a range and returns its handle
     void FUN_006212e8(cUnit* unit); // probably adds a unit
     void FUN_0062133c(cUnit* unit); // probably takes the unit out again
     bool FUN_00620178(cDraw* view, u32 group);
