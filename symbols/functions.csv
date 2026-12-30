@@ -888,8 +888,11 @@ vaddr,name,mangled
 001dc3c4,uSpotShadow::~uSpotShadow,_ZN11uSpotShadowD0Ev
 001dd668,Unk001de250::FUN_001dd668,_ZN11Unk001de25012FUN_001dd668EPcj
 001ddd30,Unk001de250::FUN_001ddd30,_ZN11Unk001de25012FUN_001ddd30EPvj
+001dddd4,Unk001de250::FUN_001dddd4,_ZN11Unk001de25012FUN_001dddd4Ej
 001ddff0,Unk001de250::FUN_001ddff0,_ZN11Unk001de25012FUN_001ddff0Ev
+001de0b8,Unk001de250::vf14,_ZN11Unk001de2504vf14Ev
 001de0f8,Unk001de250::FUN_001de0f8,_ZN11Unk001de25012FUN_001de0f8Ev
+001de184,Unk001de250::vf08,_ZN11Unk001de2504vf08Ev
 001de1c4,Unk001de250::vf0C,_ZN11Unk001de2504vf0CEv
 001de250,Unk001de250::Unk001de250,_ZN11Unk001de250C1EP8MtStreamj
 001de300,Unk001de250::~Unk001de250,_ZN11Unk001de250D1Ev
@@ -1195,6 +1198,9 @@ vaddr,name,mangled
 00232204,rLtSoundSource::Unk00861720::~Unk00861720,_ZN14rLtSoundSource11Unk00861720D0Ev
 00232244,rLtSoundSource::rLtSoundSource,_ZN14rLtSoundSourceC1Ev
 002322d8,rLtSoundSource::~rLtSoundSource,_ZN14rLtSoundSourceD0Ev
+00232fb0,rSoundSequence::vf2C,_ZN14rSoundSequence4vf2CER8MtStream
+002331f4,rSoundSequence::MyDTI::~MyDTI,_ZN14rSoundSequence5MyDTID1Ev
+002331f8,rSoundSequence::~rSoundSequence,_ZN14rSoundSequenceD0Ev
 00233620,sLtGpuParticle::FUN_00233620,_ZN14sLtGpuParticle12FUN_00233620EP11Unk0023505c
 00234884,uGsParticle::FUN_00234884,_ZN11uGsParticle12FUN_00234884Ej
 002348a4,Unk0023505c::FUN_002348a4,_ZN11Unk0023505c12FUN_002348a4Ev
@@ -1581,6 +1587,8 @@ vaddr,name,mangled
 0031f380,cGUIFontFilterTextureBlend::setType,_ZN26cGUIFontFilterTextureBlend7setTypeEj
 0031f398,cGUIFontFilterTextureBlend::vf20,_ZN26cGUIFontFilterTextureBlend4vf20ER4Draw
 0031f510,cGUIFontFilterTextureBlend::~cGUIFontFilterTextureBlend,_ZN26cGUIFontFilterTextureBlendD0Ev
+0031f55c,rSoundSequenceIntermediate::MyDTI::~MyDTI,_ZN26rSoundSequenceIntermediate5MyDTID1Ev
+0031f560,rSoundSequenceIntermediate::~rSoundSequenceIntermediate,_ZN26rSoundSequenceIntermediateD0Ev
 003274b0,Unk00915150::FUN_003274b0,_ZN11Unk0091515012FUN_003274b0Ev
 00328d68,Unk00328d68::FUN_00328d68,_ZN11Unk00328d6812FUN_00328d68EP17Unk00328d68Status
 003296e8,Unk00915148::FUN_003296e8,_ZN11Unk0091514812FUN_003296e8Ev
@@ -6018,6 +6026,9 @@ vaddr,name,mangled
 006c5604,rLtSoundSource::vf68,_ZNK14rLtSoundSource4vf68Ev
 006c560c,rLtSoundSource::MyDTI::newInstance,_ZNK14rLtSoundSource5MyDTI11newInstanceEv
 006c564c,rLtSoundSource::getDTI,_ZNK14rLtSoundSource6getDTIEv
+006c59e8,rSoundSequence::MyDTI::newInstance,_ZNK14rSoundSequence5MyDTI11newInstanceEv
+006c5a48,rSoundSequence::getDTI,_ZNK14rSoundSequence6getDTIEv
+006c5a54,rSoundSequence::vf1C,_ZNK14rSoundSequence4vf1CEv
 006c5a60,rSoundSequence::FUN_006c5a60,_ZNK14rSoundSequence12FUN_006c5a60Ej
 006c5b04,uEffectEmitter::getEndType,_ZNK14uEffectEmitter10getEndTypeEv
 006c5b10,uEffectEmitter::getAxisType,_ZNK14uEffectEmitter11getAxisTypeEv
@@ -6197,6 +6208,8 @@ vaddr,name,mangled
 006d5a28,cGUIFontFilterTextureBlend::vf2C,_ZNK26cGUIFontFilterTextureBlend4vf2CEv
 006d5a38,cGUIFontFilterTextureBlend::MyDTI::newInstance,_ZNK26cGUIFontFilterTextureBlend5MyDTI11newInstanceEv
 006d5aa0,cGUIFontFilterTextureBlend::getType,_ZNK26cGUIFontFilterTextureBlend7getTypeEv
+006d5aac,rSoundSequenceIntermediate::MyDTI::newInstance,_ZNK26rSoundSequenceIntermediate5MyDTI11newInstanceEv
+006d5b0c,rSoundSequenceIntermediate::getDTI,_ZNK26rSoundSequenceIntermediate6getDTIEv
 006dadd4,cGUIFontFilterGradationOverlay::vf2C,_ZNK30cGUIFontFilterGradationOverlay4vf2CEv
 006dade4,cGUIFontFilterGradationOverlay::MyDTI::newInstance,_ZNK30cGUIFontFilterGradationOverlay5MyDTI11newInstanceEv
 006dbb10,app::sGameConfig::getDTI,_ZNK3app11sGameConfig6getDTIEv
@@ -7461,6 +7474,7 @@ vaddr,name,mangled
 00758790,__sti___16_rScopeCamera_cpp,__sti___16_rScopeCamera_cpp
 0075e5e0,__sti___17_nDrawResource_cpp,__sti___17_nDrawResource_cpp
 007642b0,__sti___18_rLtSoundSource_cpp,__sti___18_rLtSoundSource_cpp
+007643ec,__sti___18_rSoundSequence_cpp,__sti___18_rSoundSequence_cpp
 00766528,__sti___18_uSoundSequence_cpp,__sti___18_uSoundSequence_cpp
 007885d0,__sti___24_uMerceBuiKichwaThink_cpp,__sti___24_uMerceBuiKichwaThink_cpp
 00790880,_tr_align,
