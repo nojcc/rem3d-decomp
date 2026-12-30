@@ -3011,6 +3011,7 @@ address,name,unit
 0057ebc8,_ZN5mercs7uMajini12FUN_0057ebc8Ev,src/game/uMajini
 005804b0,_ZN5mercs7uMajini5vf12CEv,src/game/uMajini
 00580b4c,_ZN5mercs7uMajini4vfDCEjj,src/game/uMajini
+00580f18,_ZN5mercs7uMajini12FUN_00580f18Eb,src/game/uMajini
 005810ac,_ZN5mercs7uMajini5vf11CEv,src/game/uMajini
 00581434,_ZN5mercs7uMajiniC1Ev,src/game/uMajini
 005819f4,_ZN5mercs7uPlayer4vf98ERKNS_11Unk00498bf0E,src/game/uPlayer

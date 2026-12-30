@@ -11,8 +11,28 @@ class uCharaBase;
 
 // What a cObjectAdjust keeps one of for each of its shapes. Only the member used is declared; the name is ours.
 struct Unk005e9260 {
-    char unk00[0xea];
+    char unk00[0x8c];
+    u8 unk8C; // probably the kind of the shape
+    char unk8D[0xb];
+    MtVector3 unk98[2]; // probably its two ends
+    char unkB8[8];
+    f32 unkC0; // probably its radius
+    char unkC4[0x26];
     u8 unkEA;
+
+    // The names are ours.
+    MtVector3 getEnd(u32 no) const {
+        return unk98[no];
+    }
+    f32 getRadius() const {
+        return unkC0;
+    }
+    void setEnd(u32 no, const MtVector3& v) {
+        unk98[no] = v;
+    }
+    void setRadius(f32 v) {
+        unkC0 = v;
+    }
 };
 
 // A part of a character. Only the members used are declared.

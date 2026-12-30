@@ -1550,6 +1550,7 @@ vaddr,name,unit
 008d7968,_ZN5mercs13cNetEnemySync14cEnemySyncData3DTIE,
 008d798c,_ZN5mercs16cMajiniStateBase3DTIE,
 008d8e70,_ZN5mercs7uMajini3DTIE,
+008d92a8,DAT_008d92a8,
 008d92c8,_ZN5mercs11cMerceState3DTIE,
 008d92ec,_ZN5mercs22cMerceStateArrangeMove3DTIE,
 008d9310,_ZN5mercs31cMerceStateArrangeMove_PatternA3DTIE,

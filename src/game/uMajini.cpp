@@ -26,6 +26,7 @@ namespace mercs {
 extern template class Unk00899720<sItem>;
 
 // Values for each rank.
+extern MtVector3 DAT_008d92a8[2];
 extern const u32 DAT_00813b7c[];
 extern const u32 DAT_00813ba8[];
 extern const u32 DAT_00813bd4[];
@@ -1184,6 +1185,36 @@ u32 uMajini::FUN_0057ebc8() {
     u32 rank = unk1224;
     const u32* values = (FUN_006fc83c() & ID_CHARACTER_MASK) == ID_MAJINI_EVIL_BELIEVER ? DAT_00813c58 : DAT_00813c2c;
     return values[rank];
+}
+
+// Probably makes its first body shape larger or small again, for the parasite.
+void uMajini::FUN_00580f18(bool on) {
+    if (mObjectAdj->unk3C > 0 && mObjectAdj->FUN_005e9260(0)->unk8C == 1) {
+        MtVector3 start = mObjectAdj->FUN_005e9260(0)->getEnd(0);
+        MtVector3 end = mObjectAdj->FUN_005e9260(0)->getEnd(1);
+        f32 radius = mObjectAdj->FUN_005e9260(0)->getRadius();
+        const MtVector3& startAdd = DAT_008d92a8[0];
+        const MtVector3& endAdd = DAT_008d92a8[1];
+        if (on) {
+            if (!(unk1410 & 0x100)) {
+                start += startAdd;
+                end += endAdd;
+                radius += 20.0f;
+            }
+        } else if (unk1410 & 0x100) {
+            start -= startAdd;
+            end -= endAdd;
+            radius -= 20.0f;
+        }
+        mObjectAdj->FUN_005e9260(0)->setEnd(0, start);
+        mObjectAdj->FUN_005e9260(0)->setEnd(1, end);
+        mObjectAdj->FUN_005e9260(0)->setRadius(radius);
+    }
+    if (on) {
+        unk1410 |= 0x100;
+    } else {
+        unk1410 &= ~0x100;
+    }
 }
 
 } // namespace mercs
