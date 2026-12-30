@@ -3870,9 +3870,15 @@ address,name,unit
 00696d9c,_ZN9cGUIObj2D12setRotationZEf,src/engine/cGUIObj2D
 006972d8,_ZN9cGUIObj2D15setControlPointEj,src/engine/cGUIObj2D
 0069730c,_ZN9cGUIObj2D5MyDTID1Ev,src/engine/cGUIObj2D
+00697538,_ZN9cResource12FUN_00697538Ej,src/engine/cResource
 00697554,_ZN11rConvexHull4vf10EP14MtPropertyList,src/engine/rConvexHull
+00697558,_ZN9cResource4vf10EP14MtPropertyList,src/engine/cResource
 00697924,_ZN9cResource12FUN_00697924Ev,src/engine/cResource
+00697940,_ZN9cResource12FUN_00697940Ej,src/engine/cResource
 00697960,_ZN9cResource12FUN_00697960Ev,src/engine/cResource
+0069797c,_ZN9cResource12FUN_0069797cEPKc,src/engine/cResource
+00697980,_ZNK9cResource12FUN_00697980Ev,src/engine/cResource
+0069798c,_ZN9cResource12FUN_0069798cEj,src/engine/cResource
 006979d8,_ZN9cResourceD0Ev,src/engine/cResource
 00697a00,_ZN9cResourceD1Ev,src/engine/cResource
 0069bb9c,_ZN9sLtRender12setRenderFpsEf,src/engine/sLtRender
@@ -5683,6 +5689,9 @@ address,name,unit
 0071f5b4,_ZNK9cGUIObj2D15getControlPointEv,src/engine/cGUIObj2D
 0071f5c0,_ZNK9cGUIObj2D12FUN_0071f5c0EPfPKf,src/engine/cGUIObj2D
 0071f914,_ZNK9cGUIObj2D5MyDTI11newInstanceEv,src/engine/cGUIObj2D
+0071f9a0,_ZNK9cResource12FUN_0071f9a0Ev,src/engine/cResource
+0071f9d0,_ZNK9cResource12FUN_0071f9d0Ev,src/engine/cResource
+0071f9dc,_ZNK9cResource12FUN_0071f9dcEv,src/engine/cResource
 0071fe50,_ZNK9sLtRender12FUN_0071fe50Ev,src/engine/sLtRender
 0071fe60,_ZNK9sLtRender12FUN_0071fe60Ev,src/engine/sLtRender
 0071fe74,_ZNK9sLtRender12FUN_0071fe74Ev,src/engine/sLtRender

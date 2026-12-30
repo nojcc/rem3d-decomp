@@ -29,6 +29,16 @@ class cResource : public MtObject {
     // Probably adds a reference to a loaded resource.
     void FUN_00697924();
 
+    // The functions of the properties.
+    const char* FUN_0071f9dc() const;
+    void FUN_0069797c(const char* path);
+    u32 FUN_0071f9d0() const;
+    void FUN_00697940(u32 tag);
+    u32 FUN_00697980() const;
+    void FUN_0069798c(u32 state);
+    u32 FUN_0071f9a0() const;
+    void FUN_00697538(u32 quality);
+
     // The names are ours.
     bool getState(u32 no) const {
         return (mState & (1 << no)) >> no;
@@ -41,7 +51,8 @@ class cResource : public MtObject {
     s32 mRefCount;
     u32 mAttr;
     u32 mState : 8;
-    u32 mTag : 24;
+    u32 mQuality : 3;
+    u32 mTag : 21;
     u32 mSize;
     u32 unk54;
     u64 mID;
