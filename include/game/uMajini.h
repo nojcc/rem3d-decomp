@@ -67,6 +67,9 @@ class uMajini : public uMerceEnemy {
     bool FUN_00578f30(); // probably whether the target is within walking range of a parasite
     void FUN_00577dbc(u32 state, u32 arg1);
     void FUN_00578718(u32 state); // probably turns it to where a state starts
+    bool FUN_0057336c();          // probably whether it is to dodge the sight of its target
+    void FUN_005734e4();          // probably hides its parasite
+    bool FUN_005779dc();          // probably whether it is to draw back from its target
     void FUN_0057d4b8(u32 id);    // probably sets the second weapon, if the first allows it
     void FUN_0057d7fc();          // probably shows the parts of a cephalo
     void FUN_0057d93c();          // probably shows the parts of a duvalia
@@ -107,7 +110,7 @@ class uMajini : public uMerceEnemy {
     char unk13A4[64]; // the name of a set of parts, before a suffix
     u8 unk13E4;
     bool mForcePlaga;
-    uModel* mpPlaga;
+    uCharaBase* mpPlaga; // the parasite that has come out of it
     uModel* unk13EC;
     u8 unk13F0;
     bool unk13F1;

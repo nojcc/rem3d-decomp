@@ -2866,9 +2866,11 @@ address,name,unit
 005724f0,_ZN5mercs6sEnemyC1Ev,src/game/sEnemy
 00572880,_ZN5mercs6sEnemyD0Ev,src/game/sEnemy
 005728ac,_ZN5mercs6sEnemyD1Ev,src/game/sEnemy
+005734e4,_ZN5mercs7uMajini12FUN_005734e4Ev,src/game/uMajini
 005763b4,_ZN5mercs7uMajini12FUN_005763b4Ev,src/game/uMajini
 005763f0,_ZN5mercs7uMajini4vfF4Ev,src/game/uMajini
 00576408,_ZN5mercs7uMajini12FUN_00576408Ejjfff,src/game/uMajini
+005779dc,_ZN5mercs7uMajini12FUN_005779dcEv,src/game/uMajini
 00577af4,_ZN5mercs7uMajini5vf128Ev,src/game/uMajini
 00577b84,_ZN5mercs7uMajini4vf94ERKNS_11Unk00498bf0E,src/game/uMajini
 00577b8c,_ZN5mercs7uMajini4vfE0Ej,src/game/uMajini

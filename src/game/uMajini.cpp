@@ -24,6 +24,7 @@
 namespace mercs {
 
 // Values for each rank.
+extern const u32 DAT_00813b7c[];
 extern const u32 DAT_00813ba8[];
 extern const u32 DAT_00813bd4[];
 extern const f32 DAT_00813c00[];
@@ -413,6 +414,44 @@ bool uMajini::vf12C() {
 }
 
 #ifdef NON_MATCHING
+// The original copies all four words of what getAngle returns to a second place on the stack and reads y from the
+// copy. 16 bytes shorter here.
+bool uMajini::FUN_0057336c() {
+    if (!mpPlaga && !(unk1410 & 0x100)) {
+        switch (unk1394) {
+            case ID_WP_BOW_GUN:
+            case ID_WP_RKT_LAUNCHER_EM:
+            case ID_WP_BOW_GUN2:
+            case ID_WP_RKT_LAUNCHER_EM2:
+                return false;
+        }
+        uCharaBase* target = FUN_004f9f58();
+        if (target && FUN_004fc998() && FUN_004f8518(100) < DAT_00813b7c[unk1224]) {
+            MtVector3 from = mPos;
+            MtVector3 to = target->mPos;
+            if (FUN_004e6bec(from, to, getAngle().y, 80.0f * MT_DEG_TO_RAD)) {
+                f32 distanceSq = (to - from).lengthSq();
+                if (distanceSq > unk1708 * unk1708 && distanceSq < unk170C * unk170C) {
+                    return true;
+                }
+            }
+        }
+    }
+    return false;
+}
+#endif
+
+void uMajini::FUN_005734e4() {
+    if (mpPlaga && unk13E4 == 1 && mpPlaga->isDrawOn()) {
+        mpPlaga->mAttackCollision->FUN_005ed954(false);
+        mpPlaga->mDamageCollision->FUN_005ed954(false);
+        mpPlaga->putDraw(false);
+        mpPlaga->mCharaEffect->FUN_005c4e58(19, -1, 0);
+        mpPlaga->mMotionSe->FUN_005ac85c(49, mpPlaga->getPos());
+    }
+}
+
+#ifdef NON_MATCHING
 // The original keeps one zero in a register across the call, for the argument and for the pointer.
 void uMajini::FUN_005740cc() {
     if (unk1398 == ID_WP_GND_HAND_EM || unk1398 == ID_WP_GND_FLASH_EM) {
@@ -502,6 +541,28 @@ void uMajini::FUN_00577bb8() {
     }
 }
 #endif
+
+bool uMajini::FUN_005779dc() {
+    bool result = false;
+    if (FUN_004f90c4()) {
+        return false;
+    }
+    if (mpTarget) {
+        f32 distance = (static_cast<uCoord*>(mpTarget)->mPos - getPos()).length();
+        if (distance <= mCheckRetreatRange) {
+            if (!FUN_004f1ea0(getPos(), static_cast<uCoord*>(mpTarget)->mPos)) {
+                result = true;
+            }
+        } else if (distance > mCheckRetreatRange && distance <= 400.0f && unk1434 < 0.0f) {
+            if (DAT_0090dc70.FUN_0066dd6c() % 100 <= 10) {
+                result = true;
+            } else {
+                unk1434 = 40.0f;
+            }
+        }
+    }
+    return result;
+}
 
 // The angle about the y axis that a vector points at. The name is ours.
 static inline f32 unkHeading(const MtVector3& way) {
