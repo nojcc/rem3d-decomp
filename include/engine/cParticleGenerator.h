@@ -1,6 +1,7 @@
 #ifndef ENGINE_C_PARTICLE_GENERATOR_H
 #define ENGINE_C_PARTICLE_GENERATOR_H
 
+#include "engine/MtColor.h"
 #include "engine/MtVector.h"
 #include "engine/cParticleManager.h"
 
@@ -126,6 +127,7 @@ class cParticleGenerator : public cParticleManager {
     void FUN_00298474(Unk0029262c* particle, Unk0028b260* record);
     void FUN_0029855c(Unk0029262c* particle, Unk0028b260* record);
 
+    MtColor FUN_00277c64(MtColor color, f32 rate); // the colour, faded by the rate
     bool FUN_0029262c(Unk0029262c* particle, const Unk0028b260* source);
     bool FUN_0028b260(Unk0029262c* particle, const Unk0028b260* source, u32 arg);
     bool FUN_002b4990(Unk0029262c* particle, const Unk0028b260* source, u32 arg);

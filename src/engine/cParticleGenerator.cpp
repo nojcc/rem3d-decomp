@@ -145,3 +145,24 @@ bool cParticleGenerator::FUN_0029262c(Unk0029262c* particle, const Unk0028b260* 
     }
     return FUN_002b4990(particle, source, 1);
 }
+
+MtColor cParticleGenerator::FUN_00277c64(MtColor color, f32 rate) {
+    if (unk3C_12) {
+        const s32 fade = static_cast<s32>(rate * 256.0f);
+        switch (unk3C_12) {
+            case 1:
+            case 3:
+            case 5:
+                color.c.a = (static_cast<u8>(color.rgba >> 24) * fade) >> 8;
+                break;
+            case 2:
+            case 4:
+            case 6:
+                color.c.r = (static_cast<u8>(color.rgba) * fade) >> 8;
+                color.c.g = (static_cast<u8>(color.rgba >> 8) * fade) >> 8;
+                color.c.b = (static_cast<u8>(color.rgba >> 16) * fade) >> 8;
+                break;
+        }
+    }
+    return color;
+}
