@@ -422,6 +422,9 @@ class sCollision : public cSystem {
 
             virtual ~cNodeListArray();
             virtual void vf10(MtPropertyList* list);
+
+            // Sets the first byte of every node list.
+            void FUN_0017bf0c(bool value);
         };
 
         Collider() : unk18(0), unk1C(2), unk24(0), unk28(0), unk2F(0) {
@@ -469,7 +472,7 @@ class sCollision : public cSystem {
         char unk18[0xc];
     };
 
-    // Only the size is known.
+    // The nodes that one user has in the tests. The arrays of one list have probably one for each thread.
     class NodeList : public MtObject {
         MT_CLASS(NodeList)
 
@@ -477,7 +480,27 @@ class sCollision : public cSystem {
         virtual ~NodeList();
         virtual void vf10(MtPropertyList* list);
 
-        char unk04[0x194];
+        bool unk04; // "Active"
+        char unk05[0x3];
+        u32 mNodeListIndex;
+        bool unk0C; // "BVH"
+        bool unk0D; // "BVH(Force Update)"
+        MtArray unk10[1];
+        MtArray unk24[1];
+        MtArray unk38[1];
+        MtArray unk4C;
+        MtArray unk60;
+        u32 mTotalNodeNum;
+        u32 mTotalRequestNum;
+        char unk7C[0x4];
+        cDynamicBVHCollision mPassiveNodeBVH;
+        MtArray unkD0[1];
+        MtArray unkE4[1];
+        MtArray unkF8[1];
+        MtArray unk10C[1];
+        MtArray unk120;
+        MtArray unk134;
+        cDynamicBVHCollision unk148;
     };
 
     // What a node that takes part in tests carries. Layout from the factory.

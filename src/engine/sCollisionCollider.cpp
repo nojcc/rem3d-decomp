@@ -20,3 +20,18 @@ sCollision::ColliderActiveNodeInfo::~ColliderActiveNodeInfo() {
 
 sCollision::ColliderPassiveNodeInfo::~ColliderPassiveNodeInfo() {
 }
+
+#ifdef NON_MATCHING
+// The original calls MtArray's destructor; ours has it in place.
+sCollision::Collider::cNodeListArray::~cNodeListArray() {
+}
+#endif
+
+void sCollision::Collider::cNodeListArray::FUN_0017bf0c(bool value) {
+    for (u32 i = 0, num = mLength; i < num; i++) {
+        NodeList* list = static_cast<NodeList*>(i >= mLength ? 0 : mpArray[i]);
+        if (list) {
+            list->unk04 = value;
+        }
+    }
+}
