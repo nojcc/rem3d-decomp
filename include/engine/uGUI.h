@@ -78,9 +78,9 @@ class uGUI : public uCoord {
     virtual void vf58(Draw* context);       // draws
     virtual void vf5C(cResource* resource); // sets mpResource
     virtual void vf60();
-    virtual void vf64(bool play); // sets the property Play
-    virtual void vf68();          // empty
-    virtual void vf6C();          // empty
+    virtual void vf64(bool play);         // sets the property Play
+    virtual void vf68(u32 no, u32 value); // empty; told of an event of the layout's root
+    virtual void vf6C();                  // empty
     virtual void vf70();
     virtual void* vf74(u32 size); // allocates
     virtual void vf78(void* p);   // frees

@@ -1917,7 +1917,7 @@ address,name,unit
 00475690,_ZN4uGUI12FUN_00475690Eb,src/engine/uGUI
 004756a8,_ZN4uGUI4vf6CEv,src/engine/uGUI
 00475874,_ZN4uGUI12FUN_00475874Eb,src/engine/uGUI
-0047588c,_ZN4uGUI4vf68Ev,src/engine/uGUI
+0047588c,_ZN4uGUI4vf68Ejj,src/engine/uGUI
 004758f8,_ZN4uGUI4vf20Ev,src/engine/uGUI
 00475be0,_ZN4uGUI4vf28Ev,src/engine/uGUI
 00475be4,_ZN4uGUI5MyDTID1Ev,src/engine/uGUI

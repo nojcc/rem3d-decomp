@@ -149,7 +149,7 @@ void uGUI::FUN_00475690(bool on) {
     setFlag(0x4, on);
 }
 
-void uGUI::vf68() {
+void uGUI::vf68(u32, u32) {
 }
 
 void uGUI::FUN_00475874(bool on) {
