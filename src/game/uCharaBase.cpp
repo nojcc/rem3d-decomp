@@ -1,6 +1,7 @@
 // What players, enemies and weapons have in common.
 #include "game/uCharaBase.h"
 #include "engine/uSoundStream.h"
+#include "game/classId.h"
 #include "game/cAttackParam.h"
 #include "game/cCameraCumberControl.h"
 #include "game/cCharaEffect.h"
@@ -13,11 +14,51 @@
 #include "game/cStageAdjust.h"
 #include "game/cSwitchParts.h"
 #include "game/cZoneUser.h"
+#include "game/uPlayer.h"
 #include "game/uBioSoundMotionSe.h"
 
 namespace mercs {
 
 MT_NEW_INSTANCE(uCharaBase)
+
+u32 uCharaBase::FUN_006fc83c() const {
+    if ((getDTI()->mID & 0xf0000000) == 0x80000000) {
+        return getDTI()->mID;
+    }
+    return unkCB8;
+}
+
+bool uCharaBase::FUN_006fc884() const {
+    return unkCC0 == 0 || unkCC0 == 3;
+}
+
+bool uCharaBase::FUN_006fcb10() const {
+    return unkCC0 != 0 && unkCC0 != 3;
+}
+
+MtVector3 uCharaBase::vfA0() const {
+    const MtVector3& pos = mPos;
+    return pos + MtVector3(0.0f, 150.0f, 0.0f);
+}
+
+bool uCharaBase::vfA4() const {
+    if (isFlag(2)) {
+        return true;
+    }
+    return false;
+}
+
+u32 uCharaBase::vfB0() const {
+    return 0xffff;
+}
+
+bool uCharaBase::vf68(u32 layer, u32 no, u32 attr, f32 interp, f32 frame, f32 speed) {
+    if ((mNetInterpMove->unk84 & 2) && layer == 0 &&
+        !(isPlayerId(FUN_006fc83c()) && static_cast<uPlayer*>(this)->unkD4A == 8)) {
+        return false;
+    }
+    return uModel::vf68(layer, no, attr, interp, frame, speed);
+}
 
 f32 uCharaBase::vf98(const Unk00498bf0& hit) {
     return hit.unk48;

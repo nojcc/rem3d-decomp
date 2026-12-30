@@ -20,7 +20,9 @@ class uPlayer : public uCharaBase {
 
     char unkD34[0x14];
     u8 unkD48;
-    char unkD49[0x93];
+    u8 unkD49;
+    u8 unkD4A;
+    char unkD4B[0x91];
     cBioItemPack* unkDDC;
     char unkDE0[0x22c];
     cSkillManager* unk100C;

@@ -20,6 +20,7 @@ class uMerceChainSaw : public uMerceEnemy {
     virtual void vf78();
     virtual void vf7C();
     virtual void vf8C();
+    virtual u32 vfB0() const;
     virtual bool vfD0(const Unk00498bf0& hit);
     virtual f32 vfD8(const Unk00498bf0& hit, f32 value);
     virtual u32 vf114();

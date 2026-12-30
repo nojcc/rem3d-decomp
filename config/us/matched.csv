@@ -1891,6 +1891,7 @@ address,name,unit
 004ec974,_ZN5mercs10rItemParam9ItemParamD0Ev,src/game/rItemParam
 004ed0f0,_ZN5mercs10uCharaBase4vf98ERKNS_11Unk00498bf0E,src/game/uCharaBase
 004ed0f8,_ZN5mercs10uCharaBase12FUN_004ed0f8Ef,src/game/uCharaBase
+004ed140,_ZN5mercs10uCharaBase4vf68Ejjjfff,src/game/uCharaBase
 004eddb8,_ZN5mercs10uCharaBase4vf94ERKNS_11Unk00498bf0E,src/game/uCharaBase
 004ee2f4,_ZN5mercs10uCharaBase4vfACEj,src/game/uCharaBase
 004ef9b4,_ZN5mercs10uCharaBase12FUN_004ef9b4Ei,src/game/uCharaBase
@@ -4543,6 +4544,12 @@ address,name,unit
 006fbb20,_ZNK5mercs7aCapcom6getDTIEv,src/game/aCapcom
 006fc234,_ZNK5mercs5uFade6getDTIEv,src/game/uFade
 006fc738,_ZNK5mercs10rItemParam9ItemParam6getDTIEv,src/game/rItemParam
+006fc83c,_ZNK5mercs10uCharaBase12FUN_006fc83cEv,src/game/uCharaBase
+006fc884,_ZNK5mercs10uCharaBase12FUN_006fc884Ev,src/game/uCharaBase
+006fc89c,_ZNK5mercs10uCharaBase4vfA0Ev,src/game/uCharaBase
+006fcafc,_ZNK5mercs10uCharaBase4vfA4Ev,src/game/uCharaBase
+006fcb10,_ZNK5mercs10uCharaBase12FUN_006fcb10Ev,src/game/uCharaBase
+006fcb28,_ZNK5mercs10uCharaBase4vfB0Ev,src/game/uCharaBase
 006fcb34,_ZNK5mercs10uCharaBase5MyDTI11newInstanceEv,src/game/uCharaBase
 006fcba0,_ZNK5mercs10uEnemyBase5MyDTI11newInstanceEv,src/game/uEnemyBase
 006fd344,_ZNK5mercs11cMerceState5MyDTI11newInstanceEv,src/game/cMerceState

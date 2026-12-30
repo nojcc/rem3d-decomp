@@ -2395,6 +2395,7 @@ vaddr,name,mangled
 004ecb48,mercs::sCharaBase::FUN_004ecb48,_ZN5mercs10sCharaBase12FUN_004ecb48Ej
 004ed0f0,mercs::uCharaBase::vf98,_ZN5mercs10uCharaBase4vf98ERKNS_11Unk00498bf0E
 004ed0f8,mercs::uCharaBase::FUN_004ed0f8,_ZN5mercs10uCharaBase12FUN_004ed0f8Ef
+004ed140,mercs::uCharaBase::vf68,_ZN5mercs10uCharaBase4vf68Ejjjfff
 004ed208,mercs::uMerceEnemy::FUN_004ed208,_ZN5mercs11uMerceEnemy12FUN_004ed208Ef
 004edc5c,mercs::Unk004edc5c::FUN_004edc5c,_ZN5mercs11Unk004edc5c12FUN_004edc5cEv
 004eddb8,mercs::uCharaBase::vf94,_ZN5mercs10uCharaBase4vf94ERKNS_11Unk00498bf0E
@@ -5685,7 +5686,10 @@ vaddr,name,mangled
 006fc738,mercs::rItemParam::ItemParam::getDTI,_ZNK5mercs10rItemParam9ItemParam6getDTIEv
 006fc83c,mercs::uCharaBase::FUN_006fc83c,_ZNK5mercs10uCharaBase12FUN_006fc83cEv
 006fc884,mercs::uCharaBase::FUN_006fc884,_ZNK5mercs10uCharaBase12FUN_006fc884Ev
+006fc89c,mercs::uCharaBase::vfA0,_ZNK5mercs10uCharaBase4vfA0Ev
+006fcafc,mercs::uCharaBase::vfA4,_ZNK5mercs10uCharaBase4vfA4Ev
 006fcb10,mercs::uCharaBase::FUN_006fcb10,_ZNK5mercs10uCharaBase12FUN_006fcb10Ev
+006fcb28,mercs::uCharaBase::vfB0,_ZNK5mercs10uCharaBase4vfB0Ev
 006fcb34,mercs::uCharaBase::MyDTI::newInstance,_ZNK5mercs10uCharaBase5MyDTI11newInstanceEv
 006fcba0,mercs::uEnemyBase::MyDTI::newInstance,_ZNK5mercs10uEnemyBase5MyDTI11newInstanceEv
 006fd344,mercs::cMerceState::MyDTI::newInstance,_ZNK5mercs11cMerceState5MyDTI11newInstanceEv
