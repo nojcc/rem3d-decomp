@@ -25,7 +25,6 @@ class sGameConfig : public MtSingleton<sGameConfig> {
     virtual void vf18();
     virtual void vf1C();
 
-    void FUN_00497708(u32 no); // probably counts one, and acts at the fifth
     void setUnk28(u32 value) {
         unk28 = value;
     }

@@ -16,9 +16,9 @@
 #include "game/cFightCollision.h"
 #include "game/cGameFlags.h"
 #include "game/classId.h"
+#include "game/sAchievement.h"
 #include "game/sActionCommand.h"
 #include "game/sGameCamera.h"
-#include "game/sGameConfig.h"
 #include "game/sGameEffect.h"
 #include "game/sIDCockpit.h"
 #include "game/sNetworkManage.h"
@@ -34,8 +34,8 @@
 #include "game/uWpShotGun.h"
 #include "game/weaponKinds.h"
 
+extern template class MtSingleton<mercs::sAchievement>;
 extern template class MtSingleton<mercs::sActionCommand>;
-extern template class MtSingleton<mercs::sGameConfig>;
 extern template class MtSingleton<mercs::sGameEffect>;
 extern template class MtSingleton<mercs::sIDCockpit>;
 extern template class MtSingleton<mercs::sMakeNoiseManager>;
@@ -612,7 +612,7 @@ bool uPlayer::FUN_00586dec(u32 arg1, u32 serial) {
                 uPlayer* target = part->FUN_005e5688(0)->unk90;
                 if (target && isEnemyId(target->getDTI()->mID)) {
                     if (serial == target->getSerialID()) {
-                        sGameConfig::getInstance()->FUN_00497708(0);
+                        sAchievement::getInstance()->FUN_00497708(0);
                         unkF49 = 0;
                         break;
                     }

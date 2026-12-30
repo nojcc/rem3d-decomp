@@ -110,6 +110,8 @@ vaddr,name,unit
 007aa7b8,send_tree,src/zlib/1.2.3/trees
 007adcf0,updatewindow,src/zlib/1.2.1/inflate
 007ade1c,updatewindow,src/zlib/1.2.3/inflate
+0081211c,_ZN5mercs12DAT_0081211cE,
+008121e4,_ZN5mercs12DAT_008121e4E,
 00812518,DAT_00812518,
 00812790,.constdata,src/game/cFlowManageArea
 00812a70,.constdata,src/game/rAttackParam
@@ -786,6 +788,7 @@ vaddr,name,unit
 0087977c,_ZTVN5cPrim5MyDTIE,
 008797a0,_ZTVN5cUnit5MyDTIE,
 008797b4,_ZTVN5cWind5MyDTIE,
+00879b4c,_ZTVN5mercs12sAchievementE,
 00879b7c,_ZTVN5mercs11sGameConfig5MyDTIE,
 00879b90,_ZTVN5mercs11sGameConfig8cControl5MyDTIE,
 00879ba4,_ZTVN5mercs11sGameConfig8cControlE,
@@ -1104,6 +1107,7 @@ vaddr,name,unit
 00898010,_ZTVN5mercs14rStartPositionE,
 008986b4,_ZTVN5mercs16cSessionListener5MyDTIE,
 008986c8,_ZTVN5mercs16cSessionListenerE,
+008987e8,_ZTV11MtSingletonIN5mercs12sAchievementELj1EE,
 00898818,_ZTV11MtSingletonIN5mercs11sGameConfigELj1EE,
 00898b18,_ZTV11MtSingletonIN5mercs7sRecordELj1EE,
 00898cec,_ZTV15cScopedResourceIN5mercs12rSwitchPartsEE,
@@ -1400,6 +1404,8 @@ vaddr,name,unit
 008d5838,_ZN11MtSingletonIN5mercs11sGameConfigELj1EE10sInstancesE,
 008d5860,_ZN11MtSingletonIN5mercs14sActionCommandELj1EE10sInstancesE,
 008d5868,_ZN11MtSingletonIN5mercs10sIDCockpitELj1EE10sInstancesE,
+008d5870,_ZN11MtSingletonIN5mercs8sIDTrofyELj1EE10sInstancesE,
+008d5888,_ZN5mercs12DAT_008d5888E,
 008d5890,_ZN11MtSingletonIN5mercs11Unk004e9718ELj1EE10sInstancesE,
 008d5894,_ZGVN11MtSingletonIN5mercs7sPlayerELj1EE10sInstancesE,
 008d5898,_ZN11MtSingletonIN5mercs7sPlayerELj1EE10sInstancesE,
@@ -1409,6 +1415,7 @@ vaddr,name,unit
 008d58b0,_ZN11MtSingletonIN5mercs11sGameEffectELj1EE10sInstancesE,
 008d58b4,_ZGVN11MtSingletonIN5mercs7sRecordELj1EE10sInstancesE,
 008d58b8,_ZN11MtSingletonIN5mercs7sRecordELj1EE10sInstancesE,
+008d58c8,_ZN5mercs12DAT_008d58c8E,
 008d58d0,_ZN11MtSingletonIN5mercs8sMissionELj1EE10sInstancesE,
 008d58d4,_ZGVN11MtSingletonIN5mercs11sDuoManagerELj1EE10sInstancesE,
 008d58d8,_ZN11MtSingletonIN5mercs11sDuoManagerELj1EE10sInstancesE,
@@ -1421,6 +1428,7 @@ vaddr,name,unit
 008d594c,_ZGVN11MtSingletonIN5mercs17sMakeNoiseManagerELj1EE10sInstancesE,
 008d5950,_ZN11MtSingletonIN5mercs17sMakeNoiseManagerELj1EE10sInstancesE,
 008d5968,_ZN5mercs11Unk005d224c10mpInstanceE,
+008d5a4c,_ZN5mercs12sAchievement3DTIE,
 008d5da0,_ZN5mercs11uActionIcon10cIconParam3DTIE,
 008d5de8,_ZN5mercs5aGame3DTIE,
 008d5e30,_ZN5mercs7aReboot3DTIE,
