@@ -396,8 +396,7 @@ uWeapon* sItem::FUN_005607b0(uCharaBase* owner, uWeapon* weapon, const MtVector3
 #endif
 
 #ifdef NON_MATCHING
-// The original deletes unk204 through r1 and without conditional instructions, and does not move a pointer to the
-// slot it clears.
+// The original does not move a pointer to the slot it clears.
 void sItem::FUN_005608a4() {
     for (u32 i = 0; i < 30; i++) {
         if (unk40[i]) {
@@ -413,13 +412,9 @@ void sItem::FUN_005608a4() {
     }
     unkE4.FUN_005601d0();
     releaseResource(unk3C);
-    if (unk204) {
+    if (unk204.get()) {
         unk204->FUN_0025ebe8();
-        Unk0025ebe8* object = unk204;
-        unk204 = 0;
-        if (object) {
-            delete object;
-        }
+        unk204.reset();
     }
     unk208.deleteAll();
 }

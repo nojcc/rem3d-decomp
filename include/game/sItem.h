@@ -3,6 +3,8 @@
 
 #include "engine/MtArray.h"
 #include "engine/MtSingleton.h"
+#include "engine/cRemoteProcedure.h"
+#include "game/Owned.h"
 #include "game/rItemParam.h"
 #include "game/uWeapon.h"
 
@@ -14,12 +16,6 @@ class Unk00899730 {
     virtual ~Unk00899730();
 
     u32 unk04;
-};
-
-// An object that sItem owns. Its class is not known.
-class Unk0025ebe8 : public MtObject {
-  public:
-    void FUN_0025ebe8(); // probably takes it out of the effects
 };
 
 // The game's items. Only the members used are declared.
@@ -46,6 +42,12 @@ class sItem : public cSystem, public Unk00899730 {
         uWeapon* unkA8[2][5];  // ID_WP_GND_HAND_EM
         uWeapon* unkD0[2][5];  // ID_WP_GND_HAND_EM_GG
         uWeapon* unkF8[2][5];  // ID_WP_GND_FLASH_EM
+    };
+
+    // Probably what the players of a session tell each other about the items. It has no data members of its own.
+    class cNetSyncData : public cRemoteProcedure {
+      public:
+        virtual bool vf28(cRemoteCall* call, u32 arg1, u32 arg2);
     };
 
     MT_PLAIN_SINGLETON(sItem)
@@ -80,7 +82,7 @@ class sItem : public cSystem, public Unk00899730 {
     uItem* unkB8[10];
     char unkE0[4];
     UnkE4 unkE4;
-    Unk0025ebe8* unk204;
+    OwnedPtr<cNetSyncData> unk204;
     MtArray unk208;
 };
 
