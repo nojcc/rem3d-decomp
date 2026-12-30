@@ -21,20 +21,11 @@ void MtAllocator::FUN_0018d1dc() {
     }
 }
 
-#ifdef NON_MATCHING
 // The list of the allocators and the lock for it, with the table of DAT_008ee120 behind them. Their first two entries
 // are never taken out.
 extern Unk00267658 DAT_008ee014;
 extern MtAllocator* DAT_008ee020[];
 extern u32 DAT_008be5e0; // how many the list holds
-
-// The originals of these three call FUN_0080aa64 and return; here the last call is a tail call.
-void MtAllocator::FUN_0080c8d0() {
-    DAT_008ee014.FUN_0080a9f0();
-    unk48 = DAT_008be5e0;
-    DAT_008ee020[DAT_008be5e0++] = this;
-    DAT_008ee014.FUN_0080aa64();
-}
 
 void MtAllocator::FUN_0066d354() {
     DAT_008ee014.FUN_0080a9f0();
@@ -57,6 +48,16 @@ void MtAllocator::FUN_0066d3b4(u32 type, void* p) {
         MtAllocator* device = &first->unkA4;
         device->memFree(p);
     }
+    DAT_008ee014.FUN_0080aa64();
+}
+
+#ifdef NON_MATCHING
+// 1 word differs: the original takes the lock's address from the list's, so both were probably defined in the file of
+// this function.
+void MtAllocator::FUN_0080c8d0() {
+    DAT_008ee014.FUN_0080a9f0();
+    unk48 = DAT_008be5e0;
+    DAT_008ee020[DAT_008be5e0++] = this;
     DAT_008ee014.FUN_0080aa64();
 }
 #endif

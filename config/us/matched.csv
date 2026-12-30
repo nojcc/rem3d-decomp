@@ -3530,6 +3530,8 @@ address,name,unit
 0066c6dc,_ZN3app11cCameraBase4vf4CEP8MtMatrix,src/demo/cCameraBase
 0066c6f8,_ZN8MtMatrix12FUN_0066c6f8ERK9MtVector3S2_S2_,src/engine/MtMatrix
 0066d114,_ZN8MtMatrix12FUN_0066d114Effff,src/engine/MtMatrix
+0066d354,_ZN11MtAllocator12FUN_0066d354Ev,src/engine/MtAllocatorList
+0066d3b4,_ZN11MtAllocator12FUN_0066d3b4EjPv,src/engine/MtAllocatorList
 0066db9c,_ZN8MtObject4vf10EP14MtPropertyList,src/engine/MtObject
 0066dba0,_ZN8MtObject12FUN_0066dba0ERK5MtDTI,src/engine/MtObject
 0066dc38,_ZN8MtObject5MyDTID1Ev,src/engine/MtObject

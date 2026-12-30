@@ -1272,6 +1272,7 @@ vaddr,name,unit
 008ba588,DAT_008ba588,
 008be58c,DAT_008be58c,
 008be5b0,DAT_008be5b0,
+008be5e0,DAT_008be5e0,
 008be710,DAT_008be710,
 008be728,DAT_008be728,
 008be72c,.data,src/engine/cArea
@@ -1611,6 +1612,8 @@ vaddr,name,unit
 008edb80,DAT_008edb80,
 008edca0,DAT_008edca0,
 008edcc0,_ZN11Unk008edcc09mInstanceE,
+008ee014,DAT_008ee014,
+008ee020,DAT_008ee020,
 008ee120,DAT_008ee120,
 008f1b94,_ZN8MtObject3DTIE,
 0090dc70,DAT_0090dc70,
