@@ -230,6 +230,7 @@ class sLtSound : public cSystem {
         virtual void vf14(); // frees the library's voices it has
 
         void FUN_0068dbb8(); // probably works out the volumes and sends them to the library's voices; not written
+        void FUN_0068e100(); // probably sets what both kinds share to its first values; not written
         void FUN_0068da8c(); // not written
         void FUN_0068e318(); // probably goes on after a pause
 
@@ -269,12 +270,16 @@ class sLtSound : public cSystem {
         cResource* mpResource; // probably the sound bank
         s32 mId;
         s32 mOwner; // probably
-        char unk14[0xa0];
+        char unk14[0x20];
+        u32 unk34;
+        char unk38[0x7c];
         f32 unkB4; // probably the pitch
         char unkB8[0x38];
         u32 unkF0; // probably the time it started at
         u32 unkF4; // probably the time it was paused at
-        char unkF8[0xf4];
+        u32 unkF8;
+        u32 unkFC; // flags
+        char unk100[0xec];
         rLtSoundSource* mpSource; // the samples it plays
         char unk1F0[0x4];
         SndVoice* mpSndVoice[2]; // the library's voices, one for each channel
@@ -289,6 +294,7 @@ class sLtSound : public cSystem {
         virtual void vf10(); // not written
         virtual void vf14();
 
+        void FUN_00690634(); // probably sets it to its first values
         void FUN_0068f774(); // releases the resources it holds
         // Lets go of everything, for the system's destructor. The names of the two are ours.
         void shutDown() {
@@ -299,7 +305,19 @@ class sLtSound : public cSystem {
         }
 
         cResource* unk200;
-        char unk204[0x7c];
+        u16 unk204;
+        u16 unk206;
+        char unk208[0x4];
+        f32 unk20C;
+        f32 unk210;
+        char unk214[0x4c];
+        u32 unk260; // flags
+        char unk264[0x8];
+        u32 unk26C;
+        f32 unk270;
+        f32 unk274;
+        f32 unk278;
+        f32 unk27C;
         cResource* unk280;
         char unk284[0x7c];
     };
@@ -316,6 +334,7 @@ class sLtSound : public cSystem {
         virtual void vf14();
         virtual void vf18(); // probably goes on after a pause
 
+        void FUN_0068402c(); // probably sets it to its first values
         void FUN_006845bc(); // stops it and releases what it holds
 
         // Gives back what the source copied into mAdpcmState. The name is ours.
@@ -338,15 +357,37 @@ class sLtSound : public cSystem {
             releaseResource(mpSource);
         }
 
-        char unk1FD[0x36];
+        u8 unk1FD;
+        char unk1FE[0x2];
+        f32 unk200;
+        f32 unk204;
+        f32 unk208;
+        f32 unk20C;
+        f32 unk210;
+        f32 unk214;
+        u32 unk218;
+        u32 unk21C;
+        u32 unk220;
+        u32 unk224;
+        u8 unk228;
+        char unk229[0x3];
+        u32 unk22C;
+        u8 unk230;
+        u8 unk231;
+        u8 unk232;
         u8 unk233;
         u8 unk234;
-        char unk235[0x7];
+        char unk235[0x3];
+        u32 unk238;
         cResource* unk23C;
-        char unk240[0x4];
+        u32 unk240;
         u32 mFlags;
-        char unk248[0x4];
-        u32 unk24C;
+        u32 unk248;
+        s32 unk24C_0 : 4; // the names of these five give the first bit of each
+        s32 unk24C_4 : 4;
+        s32 unk24C_8 : 4;
+        u32 unk24C_12 : 4;
+        u32 unk24C_16 : 1;
         Unk00267658 unk250;
         char unk25C[0xc0];
         u8* unk31C; // from the allocator
@@ -480,6 +521,8 @@ class sLtSound : public cSystem {
     void FUN_0068bc08(f32 value, bool decibels); // the event's
     void FUN_0068bcf4(f32 value, bool decibels); // the total
     void FUN_0068927c(f32 value, bool decibels); // the sound effects'
+    void FUN_006893a4(f32 value, bool decibels); // the music's
+    void FUN_0068942c(f32 value, bool decibels); // the environment's
     void FUN_0068bd7c(f32 value, bool decibels); // the voices'
     void FUN_0068c1e0(f32 value, bool decibels); // the system's
     // The state of the first sound effect voice in use that plays what is asked for; 0 if none does.
@@ -487,6 +530,16 @@ class sLtSound : public cSystem {
     // Empty the two rings of requests.
     void FUN_00684928();
     void FUN_00687b90();
+    // Marks how far the ring of requests is filled. The name is ours.
+    void publishRequests() {
+        unk92F0.FUN_0080a9f0();
+        unk9330 = mpRequestWrite;
+        unk92F0.FUN_0080aa64();
+    }
+    // Probably what the library calls when it takes one of a voice's voices back.
+    static void FUN_00688320(SndVoice* sndVoice, Voice* voice);
+    // Probably lets the sound thread see the requests added so far.
+    void FUN_0068ae94();
     // Probably asks for a change of one of the reverbs.
     void FUN_00684884(u32 value, u32 bus, u32 time);
     void FUN_00687c80(); // not written
@@ -521,7 +574,6 @@ class sLtSound : public cSystem {
     void FUN_0068bc94(cResource* se, u32 id, MtObject* owner, u32 unk, f32 volume);
     // Probably removes a task that runs on the object.
     void FUN_0068d00c(MtObject* object, void (MtObject::*task)());
-    void FUN_006893a4(f32 value, bool arg); // not written
 
     // What the sound sequence calls. The owner of a sequence's sounds is a channel.
     static void FUN_0068a710(uSoundSequence* sequence, u32 time); // moves the sequence; not written
@@ -582,7 +634,10 @@ class sLtSound : public cSystem {
     s8 mCorrectVolume;
     char unk97C5[0xf];
     u32 unk97D4; // probably the time, as FUN_00271744 gives it
-    char unk97D8[0x8];
+    char unk97D8[0x4];
+    bool unk97DC; // probably, like the next, keeps the requests where they are
+    bool unk97DD;
+    char unk97DE[0x2];
     u8* unk97E0; // 0xc800 bytes of the sound library's memory
     char unk97E4[0x14];
     Unk0089c37c mUpdateThread; // the names of the two threads and of mTaskLock are ours

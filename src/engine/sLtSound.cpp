@@ -124,6 +124,59 @@ void sLtSound::StrmVoice::vf14() {
     Voice::vf14();
 }
 
+// 0068402c. Not matched: the original keeps the word of the bit fields in another register, forms the zero before
+// the last two steps on it, and stores unk248 before that word.
+#ifdef NON_MATCHING
+void sLtSound::SoundEffect::FUN_0068402c() {
+    FUN_0068e100();
+    unk24C_0 = -1;
+    unk24C_4 = -1;
+    unk24C_8 = -1;
+    unk24C_12 = 0;
+    unk24C_16 = 0;
+    unk248 = 0;
+    unk240 = 0;
+    mFlags &= ~(FLAG_UNK1 | FLAG_HAS_ADPCM_STATE);
+    unk1FD = 0;
+    unk208 = 0.0f;
+    unk20C = 0.0f;
+    unk200 = 0.0f;
+    unk204 = 0.0f;
+    unk210 = 0.0f;
+    unk214 = 0.0f;
+    unk218 = 0;
+    unk21C = 0;
+    unk220 = 0;
+    unk224 = 0;
+    unk228 = 0;
+    unk22C = 0;
+    unk34 = 1;
+    unk230 = 0;
+    unk231 = 0;
+    unk232 = 0;
+    unk234 = 0;
+    unk238 = 0;
+    unk233 = 0;
+}
+#endif
+
+void sLtSound::StrmVoice::FUN_00690634() {
+    FUN_0068e100();
+    unkF0 = 0;
+    unk20C = 1.0f;
+    unk210 = 0.0f;
+    unkFC &= ~1;
+    unk260 &= ~3;
+    unkF8 = 0;
+    unk26C = 0;
+    unk204 = 0;
+    unk206 = 0;
+    unk270 = 1.0f;
+    unk274 = 0.0f;
+    unk278 = 0.0f;
+    unk27C = 1.0f;
+}
+
 sLtSound::SoundEffect::~SoundEffect() {
     releaseResource(unk23C);
     releaseResource(mpSource);
@@ -152,7 +205,7 @@ void sLtSound::SoundEffect::FUN_006845bc() {
     vf14();
     releaseResource(unk23C);
     releaseResource(mpSource);
-    unk24C &= ~0x10000;
+    unk24C_16 = 0;
     mFlags &= ~FLAG_UNK1;
     unk233 = 0;
 }
@@ -612,6 +665,14 @@ void sLtSound::FUN_0068927c(f32 value, bool decibels) {
     setMasterGain<&sLtSound::mSeMasterVol>(this, masterGain(value, decibels));
 }
 
+void sLtSound::FUN_006893a4(f32 value, bool decibels) {
+    setMasterGain<&sLtSound::mBgmMasterVol>(this, masterGain(value, decibels));
+}
+
+void sLtSound::FUN_0068942c(f32 value, bool decibels) {
+    setMasterGain<&sLtSound::mEnvMasterVol>(this, masterGain(value, decibels));
+}
+
 void sLtSound::FUN_0068bd7c(f32 value, bool decibels) {
     setMasterGain<&sLtSound::mVoiceMasterVol>(this, masterGain(value, decibels));
 }
@@ -839,6 +900,28 @@ void sLtSound::FUN_00689cc8(uSoundSequence::Channel* channel, s32 value) {
 void sLtSound::FUN_00684884(u32 value, u32 bus, u32 time) {
     mReverbControl.change(value, bus, time);
 }
+
+void sLtSound::FUN_0068ae94() {
+    if (!unk97DC && !unk97DD) {
+        publishRequests();
+    }
+}
+
+// 00688320. Not matched: the original keeps the word with the number of voices and the voice it compares in each
+// other's registers.
+#ifdef NON_MATCHING
+void sLtSound::FUN_00688320(SndVoice* sndVoice, Voice* voice) {
+    mpInstance->unk9870.FUN_0080a9f0();
+    for (u32 i = 0; i < voice->mSndVoiceNum; ++i) {
+        if (voice->mpSndVoice[i] && voice->mpSndVoice[i] == sndVoice) {
+            voice->mpSndVoice[i] = 0;
+            voice->vf0C();
+            break;
+        }
+    }
+    mpInstance->unk9870.FUN_0080aa64();
+}
+#endif
 
 void sLtSound::FUN_00689360() {
     mPauseRequest = true;
