@@ -32,6 +32,13 @@ class rEffectList : public cResource {
         char unk08[8];
     };
 
+    // What the word at 8 of Unk64 points at.
+    struct Unk08 {
+        char unk00[0xc];
+        u32 unk0C_0 : 1;
+        u32 unk0C_1 : 31;
+    };
+
     // What Unk64::unk00_8 points at.
     struct Unk00 {
         char unk00[0xc];
