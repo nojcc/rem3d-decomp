@@ -1,5 +1,6 @@
 #include "engine/uEffect.h"
 
+#include "engine/MtPropertyList.h"
 #include "engine/rEffectList.h"
 #include "engine/sEffect.h"
 #include "engine/uModel.h"
@@ -420,6 +421,146 @@ void uEffect::setEffectList(rEffectList* list) {
 #endif
 
 #ifdef NON_MATCHING
+// 991 of 2032 words differ. The properties and the table of member pointers they are made from are the
+// original's. With the attribute that the Group and Material entries carry, registers are given out
+// differently through the whole function, and it comes out 29 words longer.
+void uEffect::vf10(MtPropertyList* list) {
+    cUnit::vf10(list);
+    list->FUN_002234b8(MtProperty(this, "Coord", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "mPos", &mPos, MtProperty::ATTR_200 | MtProperty::ATTR_400));
+    list->FUN_002234b8(MtProperty(this, "mAngle", MtProperty::TYPE_VECTOR3, &uEffect::getAngle, &uEffect::FUN_00638ac4,
+                                  MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "mScale", &mScale, MtProperty::ATTR_200 | MtProperty::ATTR_400));
+    list->FUN_002234b8(MtProperty(this, "mQuat", &mQuat, MtProperty::ATTR_200 | MtProperty::ATTR_400));
+    list->FUN_002234b8(MtProperty(this, "mOrder", MtProperty::TYPE_U32, &uEffect::getOrder, &uEffect::setOrder));
+    list->FUN_002234b8(MtProperty(this, "mParentNo", &mParentNo));
+    list->FUN_002234b8(MtProperty(this, "mpParent", MtProperty::TYPE_CLASS_REF, &uEffect::getParent, &uEffect::vf50,
+                                  MtProperty::ATTR_10));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 0));
+    list->FUN_002234b8(MtProperty(this, "Mode", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(
+        MtProperty(this, "SleepMode", MtProperty::TYPE_BOOL, &uEffect::getSleepMode, &uEffect::setSleepMode));
+    list->FUN_002234b8(MtProperty(this, "SchedulerMode", MtProperty::TYPE_BOOL, &uEffect::getSchedulerMode,
+                                  &uEffect::setSchedulerMode));
+    list->FUN_002234b8(
+        MtProperty(this, "EventMode", MtProperty::TYPE_BOOL, &uEffect::getEventMode, &uEffect::setEventMode));
+    list->FUN_002234b8(MtProperty(this, "TimerControlMode", MtProperty::TYPE_BOOL, &uEffect::getTimerControlMode,
+                                  &uEffect::setTimerControlMode));
+    list->FUN_002234b8(MtProperty(this, "UGInvalidMode", MtProperty::TYPE_BOOL, &uEffect::getUGInvalidMode,
+                                  &uEffect::setUGInvalidMode));
+    list->FUN_002234b8(MtProperty(this, "ConstUpdateMode", MtProperty::TYPE_BOOL, &uEffect::getConstUpdateMode,
+                                  &uEffect::FUN_00665b04));
+    list->FUN_002234b8(
+        MtProperty(this, "SeStopMode", MtProperty::TYPE_BOOL, &uEffect::getSeStopMode, &uEffect::setSeStopMode));
+    list->FUN_002234b8(MtProperty(this, "TextureOmitMode", MtProperty::TYPE_BOOL, &uEffect::getTextureOmitMode,
+                                  &uEffect::setTextureOmitMode));
+    list->FUN_002234b8(MtProperty(this, "VBInvalidMode", MtProperty::TYPE_BOOL, &uEffect::getVBInvalidMode,
+                                  &uEffect::setVBInvalidMode));
+    list->FUN_002234b8(
+        MtProperty(this, "NoFogMode", MtProperty::TYPE_BOOL, &uEffect::getNoFogMode, &uEffect::setNoFogMode));
+    list->FUN_002234b8(MtProperty(this, "ParentSymmetryMode", MtProperty::TYPE_BOOL, &uEffect::getParentSymmetryMode,
+                                  &uEffect::setParentSymmetryMode));
+    list->FUN_002234b8(
+        MtProperty(this, "JointFixMode", MtProperty::TYPE_BOOL, &uEffect::getJointFixMode, &uEffect::setJointFixMode));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 0));
+    list->FUN_002234b8(MtProperty(this, "Flag", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(
+        MtProperty(this, "RestartFlag", MtProperty::TYPE_BOOL, &uEffect::getRestartFlag, &uEffect::setRestartFlag));
+    list->FUN_002234b8(MtProperty(this, "ChainResetFlag", MtProperty::TYPE_BOOL, &uEffect::getChainResetFlag,
+                                  &uEffect::setChainResetFlag));
+    list->FUN_002234b8(MtProperty(this, "JointUpdateFlag", MtProperty::TYPE_BOOL, &uEffect::getJointUpdateFlag,
+                                  &uEffect::setJointUpdateFlag));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 0));
+    list->FUN_002234b8(MtProperty(this, "VFR", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "mDeltaTimeCoef", MtProperty::TYPE_F32, &uEffect::getDeltaTimeCoef,
+                                  &uEffect::setDeltaTimeCoef));
+    list->FUN_002234b8(MtProperty(this, "mDeltaTimeRate", &mDeltaTimeRate, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "mTimeInterpolationRate", &mTimeInterpolationRate, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "mBaseFps", &mBaseFps, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 0));
+    list->FUN_002234b8(MtProperty(this, "Control", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(
+        MtProperty(this, "mAxisType", MtProperty::TYPE_U32, &uEffect::getAxisType, &uEffect::setAxisType));
+    list->FUN_002234b8(
+        MtProperty(this, "mRelationType", MtProperty::TYPE_U32, &uEffect::getRelationType, &uEffect::setRelationType));
+    list->FUN_002234b8(MtProperty(this, "mEndType", MtProperty::TYPE_U32, &uEffect::getEndType, &uEffect::setEndType));
+    list->FUN_002234b8(MtProperty(this, "mTimer", MtProperty::TYPE_U32, &uEffect::getTimer, &uEffect::setTimer));
+    list->FUN_002234b8(MtProperty(this, "mParticleScale", MtProperty::TYPE_F32, &uEffect::getParticleScale,
+                                  &uEffect::setParticleScale));
+    list->FUN_002234b8(MtProperty(this, "mParticle3DScale", MtProperty::TYPE_VECTOR3, &uEffect::getParticle3DScale,
+                                  &uEffect::setParticle3DScale));
+    list->FUN_002234b8(
+        MtProperty(this, "mLoopFrame", MtProperty::TYPE_U32, &uEffect::getLoopFrame, &uEffect::setLoopFrame));
+    list->FUN_002234b8(
+        MtProperty(this, "mLifeFrame", MtProperty::TYPE_U32, &uEffect::getLifeFrame, &uEffect::setLifeFrame));
+    list->FUN_002234b8(
+        MtProperty(this, "mWaitFrame", MtProperty::TYPE_U32, &uEffect::getWaitFrame, &uEffect::setWaitFrame));
+    list->FUN_002234b8(MtProperty(this, "mChildLoopFrame", MtProperty::TYPE_U32, &uEffect::getChildLoopFrame,
+                                  &uEffect::setChildLoopFrame));
+    list->FUN_002234b8(MtProperty(this, "mChildLifeFrame", MtProperty::TYPE_U32, &uEffect::getChildLifeFrame,
+                                  &uEffect::setChildLifeFrame));
+    list->FUN_002234b8(MtProperty(this, "mChildWaitFrame", MtProperty::TYPE_U32, &uEffect::getChildWaitFrame,
+                                  &uEffect::setChildWaitFrame));
+    list->FUN_002234b8(MtProperty(this, "mOfs", MtProperty::TYPE_VECTOR3, &uEffect::getOfs, &uEffect::setOfs));
+    list->FUN_002234b8(MtProperty(this, "mDir", MtProperty::TYPE_VECTOR3, &uEffect::getDir, &uEffect::setDir));
+    list->FUN_002234b8(MtProperty(this, "mKillNo", MtProperty::TYPE_U32, &uEffect::getKillNo, &uEffect::setKillNo));
+    list->FUN_002234b8(MtProperty(this, "mExclusionTrait", MtProperty::TYPE_U32, &uEffect::getExclusionTrait,
+                                  &uEffect::setExclusionTrait));
+    list->FUN_002234b8(MtProperty(this, "mParticleVolume", MtProperty::TYPE_U32, &uEffect::getParticleVolume,
+                                  &uEffect::setParticleVolume));
+    list->FUN_002234b8(
+        MtProperty(this, "mFilterVolume", MtProperty::TYPE_U32, &uEffect::getFilterVolume, &uEffect::setFilterVolume));
+    list->FUN_002234b8(MtProperty(this, "mLifeFrameVolume", MtProperty::TYPE_U32, &uEffect::getLifeFrameVolume,
+                                  &uEffect::setLifeFrameVolume));
+    list->FUN_002234b8(
+        MtProperty(this, "mCullingGroup", MtProperty::TYPE_U32, &uEffect::getCullingGroup, &uEffect::setCullingGroup));
+    list->FUN_002234b8(MtProperty(this, "mLightPriority", MtProperty::TYPE_U32, &uEffect::getLightPriority,
+                                  &uEffect::setLightPriority));
+    list->FUN_002234b8(MtProperty(this, "mGravityCoef", &mGravityCoef));
+    list->FUN_002234b8(
+        MtProperty(this, "mBoundaryType", MtProperty::TYPE_U32, &uEffect::getBoundaryType, &uEffect::setBoundaryType));
+    list->FUN_002234b8(
+        MtProperty(this, "mTransparency", MtProperty::TYPE_F32, &uEffect::getTransparency, &uEffect::setTransparency));
+    list->FUN_002234b8(MtProperty(this, "mDrawDepthBias", &mDrawDepthBias));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 0));
+    list->FUN_002234b8(MtProperty(this, "ResourceFlag", MtProperty::TYPE_GROUP, 0));
+    list->FUN_002234b8(MtProperty(this, "Group", MtProperty::TYPE_BOOL, &uEffect::FUN_0071ab98, &uEffect::FUN_0066418c,
+                                  MtProperty::ATTR_GROUP, &uEffect::FUN_0071ab28, &uEffect::FUN_001d13c8));
+    list->FUN_002234b8(MtProperty(this, "Material", MtProperty::TYPE_BOOL, &uEffect::FUN_0071ad34,
+                                  &uEffect::FUN_00664ce8, MtProperty::ATTR_GROUP, &uEffect::FUN_0071ab28,
+                                  &uEffect::FUN_001d13c8));
+    list->FUN_002234b8(MtProperty(this, "mGroupFlag", &mGroupFlag));
+    list->FUN_002234b8(MtProperty(this, "mMaterialFlag", &mMaterialFlag));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 0));
+    list->FUN_002234b8(MtProperty(this, "Resource", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "mpEffectList", "resource",
+                                  reinterpret_cast<MtProperty::GetResource>(&uEffect::getEffectList),
+                                  reinterpret_cast<MtProperty::SetResource>(&uEffect::setEffectList)));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 0));
+    list->FUN_002234b8(MtProperty(this, "Command", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "Finish", reinterpret_cast<MtProperty::Func>(&uEffect::vf68),
+                                  MtProperty::ATTR_GROUP | MtProperty::ATTR_BUTTON));
+    list->FUN_002234b8(MtProperty(this, "Restart", reinterpret_cast<MtProperty::Func>(&uEffect::vf6C),
+                                  MtProperty::ATTR_GROUP | MtProperty::ATTR_BUTTON));
+    list->FUN_002234b8(MtProperty(this, "Clear", reinterpret_cast<MtProperty::Func>(&uEffect::vf70),
+                                  MtProperty::ATTR_GROUP | MtProperty::ATTR_BUTTON));
+    list->FUN_002234b8(MtProperty(this, "KeepHoldOff", reinterpret_cast<MtProperty::Func>(&uEffect::vf74),
+                                  MtProperty::ATTR_GROUP | MtProperty::ATTR_BUTTON));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 0));
+    list->FUN_002234b8(MtProperty(this, "Generator", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "mGeneratorNum", MtProperty::TYPE_U32, &uEffect::getGeneratorNum,
+                                  &uEffect::FUN_001d13c8, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "mGeneratorMoveNum", MtProperty::TYPE_U32, &uEffect::getGeneratorMoveNum,
+                                  &uEffect::FUN_001d13c8, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "mJointNum", MtProperty::TYPE_U32, &uEffect::getJointNum,
+                                  &uEffect::FUN_001d13c8, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "mJointMoveNum", MtProperty::TYPE_U32, &uEffect::getJointMoveNum,
+                                  &uEffect::FUN_001d13c8, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "mGeneratorBuffSize", MtProperty::TYPE_U32, &uEffect::getGeneratorBuffSize,
+                                  &uEffect::FUN_001d13c8, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 0));
+}
+
 // Not matching: the exclusion trait is loaded before the record of the list, in other registers (13 words).
 bool uEffect::vf94(u32 no) {
     const rEffectList::Unk6C& record = mpEffectList->unk6C[no];
