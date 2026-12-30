@@ -104,6 +104,8 @@ class uGUI : public uCoord {
 
     void FUN_0047591c(f32 delta);             // runs the steps and advances by delta frames
     cGUIVariable* FUN_006f0944(u32 id) const; // finds a variable
+    // The instance with the id, or null. The second argument is not used.
+    cGUIInstance* FUN_006f091c(u32 id, bool arg1) const;
     // The step with the number. The function has no address: the name is ours.
     Unk006f0994* findStep(u32 id) const {
         if (mpResource) {

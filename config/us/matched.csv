@@ -2123,6 +2123,17 @@ address,name,unit
 004ab404,_ZN5mercs17cArrangeListParam12FUN_004ab404EPNS0_12cArrangeListEi,src/game/cArrangeListParam
 004ba594,_ZN5mercs11Unk004ba59412FUN_004ba594Ev,src/game/Unk004ba594
 004ba620,_ZN5mercs21cOptionMerceParameter12FUN_004ba620Eb,src/game/cOptionMerceParameter
+004d1e88,_ZN5mercs7uBioGUI4vf7CEP11Unk006f0994S2_,src/game/uBioGUI
+004d1f64,_ZN5mercs7uBioGUI12FUN_004d1f64EP12cGUIInstanceb,src/game/uBioGUI
+004d1fdc,_ZN5mercs7uBioGUI12FUN_004d1fdcEji,src/game/uBioGUI
+004d2154,_ZN5mercs7uBioGUI12FUN_004d2154Ej,src/game/uBioGUI
+004d2418,_ZN5mercs7uBioGUI4vf2CEP5cDraw,src/game/uBioGUI
+004d24b8,_ZN5mercs7uBioGUI4vf20Ev,src/game/uBioGUI
+004d24bc,_ZN5mercs7uBioGUI5MyDTID1Ev,src/game/uBioGUI
+004d24c0,_ZN5mercs7uBioGUI4vf18Ev,src/game/uBioGUI
+004d24c4,_ZN5mercs7uBioGUI12FUN_004d24c4Ej,src/game/uBioGUI
+004d24cc,_ZN5mercs7uBioGUIC1Eb,src/game/uBioGUI
+004d2520,_ZN5mercs7uBioGUID0Ev,src/game/uBioGUI
 004d6f70,_ZN5mercs10aStageBase12cNetSyncDataD0Ev,src/game/aStageBase
 004d6f80,_ZN5mercs10aStageBase12cNetSyncDataD1Ev,src/game/aStageBase
 004d7328,_ZN5mercs10aStageBase4vf28Ev,src/game/aStageBase
@@ -5684,6 +5695,8 @@ address,name,unit
 006f4f7c,_ZNK5mercs17cArrangeListParam12cArrangeList6getDTIEv,src/game/cArrangeListParam
 006f4f88,_ZNK5mercs17cArrangeListParam12FUN_006f4f88Ei,src/game/cArrangeListParam
 006f4f94,_ZNK5mercs17cArrangeListParam12FUN_006f4f94Ev,src/game/cArrangeListParam
+006f7bf8,_ZNK5mercs7uBioGUI5MyDTI11newInstanceEv,src/game/uBioGUI
+006f7c78,_ZNK5mercs7uBioGUI6getDTIEv,src/game/uBioGUI
 006f98c0,_ZNK5mercs10aStageBase4vf40Ev,src/game/aStageBase
 006f98d0,_ZNK5mercs10aStageBase6getDTIEv,src/game/aStageBase
 006fa640,_ZNK5mercs20cMerceTitleDemoState5MyDTI11newInstanceEv,src/game/cMerceTitleState
@@ -6642,6 +6655,7 @@ address,name,unit
 0073b15c,__sti___11_cSystem_cpp,src/engine/cSystem
 0073b9bc,__sti___11_sRecord_cpp,src/game/sRecord
 0073bb78,__sti___11_sRecord_cpp,src/demo/sRecord
+0073be00,__sti___11_uBioGUI_cpp,src/game/uBioGUI
 0073e30c,__sti___12_MtObject_cpp,src/engine/MtObject
 0073ea40,__sti___12_cPrimObj_cpp,src/engine/cPrimObj
 00740174,__sti___12_sLtSound_cpp,src/engine/sLtSound
