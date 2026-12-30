@@ -118,7 +118,12 @@
     {"file": "include/engine/cPrimTagList.h", "symbol": "cPrimTagList::Mark", "kind": "layout", "reason": "A track's read state; only the size and field count agree with cPrimTagList::Mark."},
     {"file": "include/sdk/snd.h", "symbol": "Unk003a4fec", "kind": "layout", "reason": "The levels a voice of the sound library is mixed at, which the library's constructor clears; nothing shows that they are the three axes of four points or a triangle."},
     {"file": "include/engine/sLtSound.h", "symbol": "sLtSound::SettingTarget", "kind": "layout", "reason": "Which kind of effect a setting is for and which one of them; both numbers head the settings of a reverb and of a category filter, and are no point or size."},
-    {"file": "include/engine/cAINavMultiPathTrace.h", "symbol": "Unk002fe26c", "kind": "layout", "reason": "The data of a node of a path search, which says where the node is in a mesh; only the size and field count agree with the classes named."}
+    {"file": "include/engine/cAINavMultiPathTrace.h", "symbol": "Unk002fe26c", "kind": "layout", "reason": "The data of a node of a path search, which says where the node is in a mesh; only the size and field count agree with the classes named."},
+    {"file": "include/engine/rSoundCurveSet.h", "symbol": "rSoundCurveSet::Header", "kind": "layout", "reason": "The header of a curve set's file; only its shape is shared with the other types."},
+    {"file": "include/engine/rSoundCurveSet.h", "symbol": "rSoundCurveSet::Curve", "kind": "layout", "reason": "A record of a curve set's file, two words nothing here names; only its shape is shared with the other types."},
+    {"file": "include/engine/rSoundDirectionalSet.h", "symbol": "rSoundDirectionalSet::Header", "kind": "layout", "reason": "The header of a directional set's file; only its shape is shared with the other types."},
+    {"file": "include/engine/rSoundDirectionalSet.h", "symbol": "rSoundDirectionalSet::Directional", "kind": "layout", "reason": "A record of a directional set's file, a number and a place in the file; only its shape is shared with the other types."},
+    {"file": "include/engine/rSoundDirectionalSet.h", "symbol": "rSoundDirectionalSet::Data", "kind": "layout", "reason": "A record of a directional set's file, three words and a place in the file; only its shape is shared with the other types."}
   ],
   "offsets": [
     {"file": "src/engine/rLtSoundRequest.cpp", "symbol": "rLtSoundRequest::vf2C", "kind": "reinterpret-cast", "count": 2, "reason": "The file's bytes are kept as one block: the header starts it, and the offset the header stores to the table of paths is counted in bytes from its start."},
@@ -182,7 +187,10 @@
     {"file": "src/engine/uMovie.cpp", "symbol": "uMovie::Player::AsyncReader::vf34", "kind": "static-cast-scalar-arith", "count": 3, "reason": "The read copies bytes into the caller's untyped destination at the count already copied."},
     {"file": "src/game/rItemParam.cpp", "symbol": "rItemParam::ItemParam::vf10", "kind": "reinterpret-cast", "reason": "An enum member is registered through the u32 constructor of MtProperty."},
     {"file": "src/game/uActionIcon.cpp", "symbol": "uActionIcon::cIconParam::vf10", "kind": "reinterpret-cast", "reason": "An enum member is registered through the s32 constructor of MtProperty."},
-    {"file": "src/game/uCnsWaistControl.cpp", "symbol": "forEachConstraint", "kind": "reinterpret-cast", "reason": "MtArray stores MtObject pointers and this array holds only constraints, walked as uCnsBase pointers."}
+    {"file": "src/game/uCnsWaistControl.cpp", "symbol": "forEachConstraint", "kind": "reinterpret-cast", "reason": "MtArray stores MtObject pointers and this array holds only constraints, walked as uCnsBase pointers."},
+    {"file": "src/engine/rSoundCurveSet.cpp", "symbol": "rSoundCurveSet::vf2C", "kind": "reinterpret-cast", "count": 4, "reason": "The file's bytes are kept as one block: the header starts it, the curves and the offsets follow it, and the offsets, counted from its start, are turned into pointers in place."},
+    {"file": "src/engine/rSoundDirectionalSet.cpp", "symbol": "RELOCATE", "kind": "reinterpret-cast", "reason": "The loader turns a place counted from the start of the file into an address in place."},
+    {"file": "src/engine/rSoundDirectionalSet.cpp", "symbol": "rSoundDirectionalSet::vf2C", "kind": "reinterpret-cast", "count": 3, "reason": "The file's bytes are kept as one block: the header starts it and the two lists follow it."}
   ],
   "void-pointers": [
     {"file": "include/engine/FlexBuffer.h", "symbol": "FlexBuffer::FUN_006716ec data", "kind": "param", "reason": "The ring buffer copies raw bytes; its callers put packet headers and packet data through it."},
@@ -378,7 +386,9 @@
     {"file": "src/engine/uCnsIK.cpp", "symbol": "uCnsIK::FUN_0062ea28", "kind": "helper", "reason": "Element access into two unrelated arrays with different element types."},
     {"file": "src/engine/uGUI.cpp", "symbol": "uGUI::vf78", "kind": "helper", "reason": "Two classes each free with their own class's allocator."},
     {"file": "src/engine/uModel.cpp", "symbol": "uModel::FUN_006428b8", "kind": "helper", "reason": "The executable's own accessor of this class's joints; the others index other element types in unrelated classes."},
-    {"file": "src/game/uCharaBase.cpp", "symbol": "mercs::uCharaBase::operatordelete", "kind": "helper", "reason": "A class's delete that is not inline frees with that class's own allocator, as cSystem's does."}
+    {"file": "src/game/uCharaBase.cpp", "symbol": "mercs::uCharaBase::operatordelete", "kind": "helper", "reason": "A class's delete that is not inline frees with that class's own allocator, as cSystem's does."},
+    {"file": "src/engine/rSoundDirectionalSet.cpp", "symbol": "NO_PLACE", "kind": "constant", "reason": "A place in a file that there is none of and the request number that stands for every request are two different things with the same value."},
+    {"file": "src/game/uBioSoundMotionSe.cpp", "symbol": "mercs::EVERY_REQUEST", "kind": "constant", "reason": "A place in a file that there is none of and the request number that stands for every request are two different things with the same value."}
   ],
   "absent-functions": [
     {"file": "include/demo/cSwitchParam.h", "symbol": "app::cSwitchParam::cSwitchParam", "kind": "no-slot", "reason": "Only NON_MATCHING code keeps a copy of this inline function out of line; the compiled code has it in place."},
