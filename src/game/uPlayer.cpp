@@ -8,12 +8,14 @@
 #include "game/Unk0089211c.h"
 #include "game/Unk005f205c.h"
 #include "game/cAttackParam.h"
+#include "game/cDyingControl.h"
 #include "game/cFightCollision.h"
 #include "game/classId.h"
 #include "game/sActionCommand.h"
 #include "game/sGameCamera.h"
 #include "game/sGameEffect.h"
 #include "game/sNetworkManage.h"
+#include "game/sSoundManager.h"
 #include "game/uBioSoundMotionSe.h"
 #include "game/uCameraManage.h"
 #include "game/uCnsWaistControl.h"
@@ -24,6 +26,7 @@
 extern template class MtSingleton<mercs::sActionCommand>;
 extern template class MtSingleton<mercs::sGameEffect>;
 extern template class MtSingleton<mercs::sNetworkManage>;
+extern template class MtSingleton<mercs::sSoundManager>;
 
 extern const char DAT_00815ab8[]; // the path of this file, for the checks
 
@@ -417,6 +420,23 @@ void uPlayer::FUN_0058670c() {
         mStateManager->FUN_00518514(unkED4, 0, 0);
     }
     unkED0 = 2;
+}
+
+void uPlayer::FUN_00583d3c(f32 value, bool isSound) {
+    if (!isUnkCB0() && !mPlayerFlag.test(0)) {
+        if (mItemPack->vf2C(0) == ID_WP_HDG_SMR_EDG_WSK) {
+            value *= 0.5f;
+        }
+        FUN_004ed0f8(value);
+        if (isSound) {
+            if (FUN_006fcb10()) {
+                sSoundManager::getInstance()->FUN_005ab734(21, this);
+            } else {
+                sSoundManager::getInstance()->FUN_005ab734(121, this);
+            }
+        }
+        mDyingControl->FUN_00503b58();
+    }
 }
 
 #ifdef NON_MATCHING

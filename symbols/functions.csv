@@ -2731,6 +2731,7 @@ vaddr,name,mangled
 00502310,mercs::rSwitchParts::vf10,_ZN5mercs12rSwitchParts4vf10EP14MtPropertyList
 00502954,mercs::rSwitchParts::MyDTI::~MyDTI,_ZN5mercs12rSwitchParts5MyDTID1Ev
 005029d8,mercs::rSwitchParts::~rSwitchParts,_ZN5mercs12rSwitchPartsD0Ev
+00503b58,mercs::cDyingControl::FUN_00503b58,_ZN5mercs13cDyingControl12FUN_00503b58Ev
 0050524c,mercs::uMerceChicken::FUN_0050524c,_ZN5mercs13uMerceChicken12FUN_0050524cEv
 00505410,mercs::uMerceChicken::FUN_00505410,_ZN5mercs13uMerceChicken12FUN_00505410Eb
 0050582c,mercs::uMerceChicken::FUN_0050582c,_ZN5mercs13uMerceChicken12FUN_0050582cEf
@@ -3548,6 +3549,7 @@ vaddr,name,mangled
 00583a80,mercs::uPlayer::FUN_00583a80,_ZN5mercs7uPlayer12FUN_00583a80EP8MtObject
 00583d1c,mercs::uPlayer::FUN_00583d1c,_ZN5mercs7uPlayer12FUN_00583d1cEv
 00583d28,mercs::uPlayer::FUN_00583d28,_ZN5mercs7uPlayer12FUN_00583d28ERKNS_11Unk00583d28E
+00583d3c,mercs::uPlayer::FUN_00583d3c,_ZN5mercs7uPlayer12FUN_00583d3cEfb
 0058428c,mercs::uPlayer::FUN_0058428c,_ZN5mercs7uPlayer12FUN_0058428cEb
 00585524,mercs::uPlayer::FUN_00585524,_ZN5mercs7uPlayer12FUN_00585524Ev
 00585588,mercs::uPlayer::FUN_00585588,_ZN5mercs7uPlayer12FUN_00585588Ev
@@ -3801,6 +3803,7 @@ vaddr,name,mangled
 005aaefc,mercs::sSkill::FUN_005aaefc,_ZN5mercs6sSkill12FUN_005aaefcEij
 005ab140,mercs::sSkill::FUN_005ab140,_ZN5mercs6sSkill12FUN_005ab140Ei
 005ab2fc,mercs::sSoundManager::FUN_005ab2fc,_ZN5mercs13sSoundManager12FUN_005ab2fcEiii
+005ab734,mercs::sSoundManager::FUN_005ab734,_ZN5mercs13sSoundManager12FUN_005ab734EiP6uCoord
 005ab784,mercs::sSoundManager::FUN_005ab784,_ZN5mercs13sSoundManager12FUN_005ab784EiP6uCoordRK9MtVector3
 005ab7fc,mercs::sSoundManager::FUN_005ab7fc,_ZN5mercs13sSoundManager12FUN_005ab7fcEi
 005ab960,mercs::sSoundManager::FUN_005ab960,_ZN5mercs13sSoundManager12FUN_005ab960Eff

@@ -82,15 +82,17 @@ class uPlayer : public uCharaBase {
     void FUN_0058670c();               // probably enters the state an action command asked for
     bool FUN_00586fd4();               // probably whether one of three action commands is up
     bool FUN_00587470();               // probably enters state 2 if it may
-    bool FUN_005839e4();               // probably hides or shows the laser sight
-    s8 FUN_00583d1c();                 // unkF4B
-    void FUN_00586108();               // sets unkF4B
-    void FUN_00586114(u8 status);      // sets mUpperStatus
-    void FUN_00586180(f32 time);       // probably eases the waist back over a time in frames
-    uCnsWaistControl* FUN_005861e4();  // the waist control in use
-    void FUN_00586568();               // probably clears what an action left
-    void FUN_005865d8();               // probably puts it at the place and angle it keeps
-    void FUN_00586630(u8 status);      // sets mActiveStatus
+    // Probably adds to mVitality, with the sound of it if asked.
+    void FUN_00583d3c(f32 value, bool isSound);
+    bool FUN_005839e4();              // probably hides or shows the laser sight
+    s8 FUN_00583d1c();                // unkF4B
+    void FUN_00586108();              // sets unkF4B
+    void FUN_00586114(u8 status);     // sets mUpperStatus
+    void FUN_00586180(f32 time);      // probably eases the waist back over a time in frames
+    uCnsWaistControl* FUN_005861e4(); // the waist control in use
+    void FUN_00586568();              // probably clears what an action left
+    void FUN_005865d8();              // probably puts it at the place and angle it keeps
+    void FUN_00586630(u8 status);     // sets mActiveStatus
     // Probably sets a motion of the weapon in hand.
     void FUN_0058667c(u32 arg1, u32 arg2, f32 arg3, f32 arg4, f32 arg5);
     void FUN_00586700(f32 angle);                             // sets the waist's turn
