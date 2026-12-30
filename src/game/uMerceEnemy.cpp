@@ -18,6 +18,8 @@ extern template class MtSingleton<mercs::sSoundManager>;
 
 namespace mercs {
 
+extern template class Unk00899720<sEnemy>;
+
 bool uMerceEnemy::vf74(cResource* resource, u32 no) {
     bool isCameraList = isA<rCameraList>(resource);
     if (isCameraList) {

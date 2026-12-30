@@ -13,6 +13,8 @@ template <class T> class Unk00899464 {
       public:
         Iterator(Unk00899450* link) : mpLink(link) {
         }
+        Iterator(const Iterator& other) : mpLink(other.mpLink) {
+        }
         bool operator==(const Iterator& other) const {
             return mpLink == other.mpLink;
         }
@@ -21,6 +23,11 @@ template <class T> class Unk00899464 {
         }
         void operator++() {
             mpLink = mpLink->mpNext;
+        }
+        Iterator operator++(int) {
+            Iterator old(*this);
+            mpLink = mpLink->mpNext;
+            return old;
         }
         Unk00899590<T>* getLink() const {
             return static_cast<Unk00899590<T>*>(mpLink);
@@ -33,8 +40,7 @@ template <class T> class Unk00899464 {
     };
 
     Unk00899464() : mpEnd(&mEnd) {
-        mEnd.mpPrev = &mEnd;
-        mEnd.mpNext = &mEnd;
+        mEnd.mpPrev = mEnd.mpNext = &mEnd;
     }
     virtual ~Unk00899464() {
         clear();
@@ -64,10 +70,17 @@ template <class T> class Unk00899464 {
         link->vf08();
         return next;
     }
+    // Takes the links from first up to last out and returns last.
+    Iterator erase(Iterator first, Iterator last) {
+        while (first != last) {
+            erase(first++);
+        }
+        return last;
+    }
     // Whether a link of the list is for the same object as link.
     bool contains(Unk00899590<T>* link) const {
         for (Iterator it = begin(), last = end(); it != last; ++it) {
-            if (it.getLink()->mpObject == link->mpObject) {
+            if (it.getLink()->get() == link->get()) {
                 return true;
             }
         }
@@ -84,9 +97,7 @@ template <class T> class Unk00899464 {
 };
 
 template <class T> void Unk00899464<T>::clear() {
-    for (Iterator it = begin(), last = end(); it != last;) {
-        it = erase(it);
-    }
+    erase(begin(), end());
 }
 
 template <class T> typename Unk00899464<T>::Iterator Unk00899464<T>::sNone(0);

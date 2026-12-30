@@ -2755,6 +2755,7 @@ address,name,unit
 0056de14,_ZN5mercs6FlyOut5MyDTID1Ev,src/game/PlayerActionState
 0056e0e4,_ZN5mercs9ClimbOver5MyDTID1Ev,src/game/PlayerActionState
 0056e230,_ZN5mercs9ClimbOver4vf2CEPNS_10uCharaBaseE,src/game/PlayerActionState
+005700f8,_ZN5mercs6sEnemy11Unk008919e0C1Ev,src/game/sEnemy
 005702b0,_ZN5mercs6sEnemy12FUN_005702b0Ej,src/game/sEnemy
 00570328,_ZN5mercs6sEnemy12FUN_00570328EPNS_11Unk00899590INS_10uEnemyBaseEEE,src/game/sEnemy
 00570360,_ZN5mercs6sEnemy12FUN_00570360Ejj,src/game/sEnemy
@@ -2767,6 +2768,10 @@ address,name,unit
 005714f0,_ZN5mercs6sEnemy12FUN_005714f0Ev,src/game/sEnemy
 0057153c,_ZN5mercs6sEnemy12FUN_0057153cEv,src/game/sEnemy
 00571e50,_ZN5mercs6sEnemy12FUN_00571e50EPNS_11Unk00899590INS_10uEnemyBaseEEE,src/game/sEnemy
+00571ed8,_ZN5mercs6sEnemy4vf18Ev,src/game/sEnemy
+005724f0,_ZN5mercs6sEnemyC1Ev,src/game/sEnemy
+00572880,_ZN5mercs6sEnemyD0Ev,src/game/sEnemy
+005728ac,_ZN5mercs6sEnemyD1Ev,src/game/sEnemy
 005763b4,_ZN5mercs7uMajini12FUN_005763b4Ev,src/game/uMajini
 005763f0,_ZN5mercs7uMajini4vfF4Ev,src/game/uMajini
 00576408,_ZN5mercs7uMajini12FUN_00576408Ejjfff,src/game/uMajini
@@ -5227,6 +5232,7 @@ address,name,unit
 0070bd7c,_ZNK5mercs25GrappleActionCommandState5MyDTI11newInstanceEv,src/game/PlayerActionState
 0070c160,_ZNK5mercs6FlyOut5MyDTI11newInstanceEv,src/game/PlayerActionState
 0070c1bc,_ZNK5mercs9ClimbOver5MyDTI11newInstanceEv,src/game/PlayerActionState
+0070c37c,_ZNK5mercs6sEnemy6getDTIEv,src/game/sEnemy
 0070d3cc,_ZNK5mercs7uMajini5MyDTI11newInstanceEv,src/game/uMajini
 0070d710,_ZNK5mercs7uPlayer12FUN_0070d710Ev,src/game/uPlayer
 0070d894,_ZNK5mercs7uPlayer12FUN_0070d894Ej,src/game/uPlayer
@@ -5995,6 +6001,8 @@ address,name,unit
 007ce4d8,_ZN11Unk007ce378IjED1Ev,src/engine/sCollision
 007d7fa8,_ZN3app8OwnedPtrINS_14cFlowStateBaseEED1Ev,src/demo/cFlowStateManager
 007f8320,_ZN5mercs8OwnedPtrINS_14cFlowStateBaseEED1Ev,src/game/cFlowStateManager
+007f8814,_ZN5mercs11Unk00899464INS_10uEnemyBaseEE5clearEv,src/game/sEnemy
+007f8924,_ZN5mercs11Unk00899464INS_6sEnemy11Unk008919e0EED1Ev,src/game/sEnemy
 007f9078,_ZNK5mercs11Unk005f2150I9MtVector3E8getValueEv,src/game/Unk005f2150
 007f91cc,_ZNK5mercs11Unk005f2150IfE8getValueEv,src/game/Unk005f2150
 007fb5d8,_ZN8nNetwork11PacketQueueINS_13ProtocolUnrel6HeaderEED0Ev,src/engine/nNetworkProtocol

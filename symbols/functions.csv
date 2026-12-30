@@ -3595,10 +3595,13 @@ vaddr,name,mangled
 0056dff8,mercs::FlyOut::~FlyOut,_ZN5mercs6FlyOutD0Ev
 0056e0e4,mercs::ClimbOver::MyDTI::~MyDTI,_ZN5mercs9ClimbOver5MyDTID1Ev
 0056e230,mercs::ClimbOver::vf2C,_ZN5mercs9ClimbOver4vf2CEPNS_10uCharaBaseE
+005700f8,mercs::sEnemy::Unk008919e0::Unk008919e0,_ZN5mercs6sEnemy11Unk008919e0C1Ev
+00570140,mercs::sEnemy::Unk008919e0::~Unk008919e0,_ZN5mercs6sEnemy11Unk008919e0D1Ev
 005702b0,mercs::sEnemy::FUN_005702b0,_ZN5mercs6sEnemy12FUN_005702b0Ej
 00570328,mercs::sEnemy::FUN_00570328,_ZN5mercs6sEnemy12FUN_00570328EPNS_11Unk00899590INS_10uEnemyBaseEEE
 00570360,mercs::sEnemy::FUN_00570360,_ZN5mercs6sEnemy12FUN_00570360Ejj
 00570370,mercs::sEnemy::FUN_00570370,_ZN5mercs6sEnemy12FUN_00570370Ej
+00570390,mercs::sEnemy::vf10,_ZN5mercs6sEnemy4vf10EP14MtPropertyList
 0057086c,mercs::sEnemy::FUN_0057086c,_ZN5mercs6sEnemy12FUN_0057086cEPNS_11Unk00899590INS_10uEnemyBaseEEE
 005709c8,mercs::sEnemy::FUN_005709c8,_ZN5mercs6sEnemy12FUN_005709c8EPNS_11Unk00899590INS_10uEnemyBaseEEE
 00570b00,mercs::sEnemy::FUN_00570b00,_ZN5mercs6sEnemy12FUN_00570b00Ejj
@@ -3609,7 +3612,12 @@ vaddr,name,mangled
 0057149c,mercs::sEnemy::FUN_0057149c,_ZN5mercs6sEnemy12FUN_0057149cEv
 005714f0,mercs::sEnemy::FUN_005714f0,_ZN5mercs6sEnemy12FUN_005714f0Ev
 0057153c,mercs::sEnemy::FUN_0057153c,_ZN5mercs6sEnemy12FUN_0057153cEv
+005719b4,mercs::sEnemy::vf1C,_ZN5mercs6sEnemy4vf1CEv
 00571e50,mercs::sEnemy::FUN_00571e50,_ZN5mercs6sEnemy12FUN_00571e50EPNS_11Unk00899590INS_10uEnemyBaseEEE
+00571ed8,mercs::sEnemy::vf18,_ZN5mercs6sEnemy4vf18Ev
+005724f0,mercs::sEnemy::sEnemy,_ZN5mercs6sEnemyC1Ev
+00572880,mercs::sEnemy::~sEnemy,_ZN5mercs6sEnemyD0Ev
+005728ac,mercs::sEnemy::~sEnemy,_ZN5mercs6sEnemyD1Ev
 00572f68,mercs::sPlayer::FUN_00572f68,_ZN5mercs7sPlayer12FUN_00572f68ERK9MtVector3
 00572fec,mercs::sPlayer::FUN_00572fec,_ZN5mercs7sPlayer12FUN_00572fecEP8MtObject
 005740cc,mercs::uMajini::FUN_005740cc,_ZN5mercs7uMajini12FUN_005740ccEv
@@ -6549,6 +6557,7 @@ vaddr,name,mangled
 0070c160,mercs::FlyOut::MyDTI::newInstance,_ZNK5mercs6FlyOut5MyDTI11newInstanceEv
 0070c1b0,mercs::FlyOut::getDTI,_ZNK5mercs6FlyOut6getDTIEv
 0070c1bc,mercs::ClimbOver::MyDTI::newInstance,_ZNK5mercs9ClimbOver5MyDTI11newInstanceEv
+0070c37c,mercs::sEnemy::getDTI,_ZNK5mercs6sEnemy6getDTIEv
 0070d3cc,mercs::uMajini::MyDTI::newInstance,_ZNK5mercs7uMajini5MyDTI11newInstanceEv
 0070d710,mercs::uPlayer::FUN_0070d710,_ZNK5mercs7uPlayer12FUN_0070d710Ev
 0070d894,mercs::uPlayer::FUN_0070d894,_ZNK5mercs7uPlayer12FUN_0070d894Ej
@@ -7267,6 +7276,8 @@ vaddr,name,mangled
 007d8014,app::Unk007d8014::~Unk007d8014,_ZN3app11Unk007d8014D1Ev
 007f8320,mercs::OwnedPtr<mercs::cFlowStateBase>::~OwnedPtr,_ZN5mercs8OwnedPtrINS_14cFlowStateBaseEED1Ev
 007f838c,mercs::Unk007f838c::~Unk007f838c,_ZN5mercs11Unk007f838cD1Ev
+007f8814,mercs::Unk00899464<mercs::uEnemyBase>::clear,_ZN5mercs11Unk00899464INS_10uEnemyBaseEE5clearEv
+007f8924,mercs::Unk00899464<mercs::sEnemy::Unk008919e0>::~Unk00899464,_ZN5mercs11Unk00899464INS_6sEnemy11Unk008919e0EED1Ev
 007f9078,mercs::Unk005f2150<MtVector3>::getValue,_ZNK5mercs11Unk005f2150I9MtVector3E8getValueEv
 007f91cc,mercs::Unk005f2150<float>::getValue,_ZNK5mercs11Unk005f2150IfE8getValueEv
 007fb5d8,nNetwork::PacketQueue<nNetwork::ProtocolUnrel::Header>::~PacketQueue,_ZN8nNetwork11PacketQueueINS_13ProtocolUnrel6HeaderEED0Ev

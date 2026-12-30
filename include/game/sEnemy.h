@@ -1,24 +1,36 @@
 #ifndef GAME_S_ENEMY_H
 #define GAME_S_ENEMY_H
 
-#include "engine/MtSingleton.h"
+#include "engine/MtNullptr.h"
+#include "engine/cRemoteProcedure.h"
+#include "game/Owned.h"
 #include "game/Unk00899464.h"
-
-class cRemoteProcedure;
+#include "game/Unk00899720.h"
 
 namespace mercs {
 
 class uCharaBase;
 class uEnemyBase;
 
-// Its constructor stores itself in the instance's pointer, a second vtable at 0x14 and the pointer's index at 0x18, so
-// MtSingleton is not its base. The members whose names start with m are named by its property list.
-class sEnemy : public cSystem {
+// The cRemoteProcedure that sEnemy keeps. Its functions lie apart from sEnemy's.
+class Unk00884750 : public cRemoteProcedure {
+  public:
+    Unk00884750() {
+        FUN_0025eb64(0x27f6, MtString(""));
+    }
+    virtual ~Unk00884750();
+    virtual bool vf28(cRemoteCall* call, u32 arg1, u32 arg2);
+};
+
+// The members whose names start with m are named by its property list.
+class sEnemy : public cSystem, public Unk00899720<sEnemy> {
     MT_CLASS(sEnemy)
-    MT_SINGLETON(sEnemy)
 
     // Two of these lie in it, and a list holds their links. Probably a time runs out for each. The name is ours.
     struct Unk008919e0 {
+        Unk008919e0() : unk18(-1), unk1C(0.0f) {
+            unk04.mpObject = this;
+        }
         virtual ~Unk008919e0();
 
         Unk00899590<Unk008919e0> unk04;
@@ -26,6 +38,22 @@ class sEnemy : public cSystem {
         f32 unk1C;
     };
 
+    sEnemy();
+    virtual ~sEnemy();
+    virtual void vf10(MtPropertyList* list);
+    virtual void vf18();
+    virtual void vf1C();
+
+    // Forgets which enemies think for a network's host and its guests, and empties the list unk5C. The name is ours.
+    void clearThink() {
+        for (s32 i = 0; i < mThinkNetHostMax; i++) {
+            unk70[i] = nullptr;
+        }
+        for (s32 i = 0; i < mThinkNetGestMax; i++) {
+            unk74[i] = nullptr;
+        }
+        unk5C.clear();
+    }
     void FUN_005702b0(u32 serial);                    // probably makes every player forget an enemy, by its serial ID
     bool FUN_00570328(Unk00899590<uEnemyBase>* link); // whether one of the list unk5C is for the same enemy
     void FUN_00570360(u32 player, u32 enemy);         // probably makes an enemy let go of a player, by their serial IDs
@@ -43,7 +71,6 @@ class sEnemy : public cSystem {
     void FUN_0057153c();
     void FUN_00571e50(Unk00899590<uEnemyBase>* link);
 
-    char unk14[8]; // the second vtable and the index
     Unk00899464<uEnemyBase> unk1C;
     u32 mLodHigMaxNum;
     u32 unk34;
@@ -69,7 +96,7 @@ class sEnemy : public cSystem {
     u32 unkAC;
     Unk00899464<Unk008919e0> unkB0;
     Unk008919e0 unkC4[2];
-    cRemoteProcedure* unk104; // of a class of its own
+    OwnedPtr<Unk00884750> unk104;
     f32 unk108;
     f32 unk10C;
     u32 unk110;

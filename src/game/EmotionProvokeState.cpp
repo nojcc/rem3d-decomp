@@ -7,6 +7,8 @@
 
 namespace mercs {
 
+extern template class Unk00899720<sEnemy>;
+
 void EmotionProvokeState::vf30(uCharaBase* chara) {
     EmotionStateBase::vf30(chara);
     if (chara->unkCC0 == 1) {

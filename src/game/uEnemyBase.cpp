@@ -10,6 +10,8 @@
 
 namespace mercs {
 
+extern template class Unk00899720<sEnemy>;
+
 MtObject* uEnemyBase::MyDTI::newInstance() const {
     return 0;
 }
