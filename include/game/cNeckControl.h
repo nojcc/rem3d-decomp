@@ -78,10 +78,10 @@ class cNeckControl : public uModel::Constraint {
     };
 
     struct Unk68 {
-        Unk68(void (*func)()) : unk0(func) {
+        Unk68(f32 (*func)(f32)) : unk0(func) {
         }
 
-        void (*unk0)();
+        f32 (*unk0)(f32);
     };
 
     cNeckControl();
