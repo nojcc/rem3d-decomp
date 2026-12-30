@@ -54,6 +54,21 @@ class uMerceThink : public uEnemyThink {
     void FUN_004fda2c(u32 level, const UnkLevelValue* table, f32* value);
     bool FUN_004fda6c(uCharaBase* chara);
 
+    // The first two steps of an action take one call each; after them vf68 takes over. The name is ours.
+    void runOpeningSteps() {
+        switch (unk28.unk28_8) {
+            case 0:
+                setStep(1);
+                break;
+            case 1:
+                setStep(2);
+                break;
+            case 2:
+                vf68();
+                break;
+        }
+    }
+
     // Enters a step of the action and clears what counts within it. The name is ours.
     void setStep(u32 step) {
         unk28.unk28_0 = 1;
