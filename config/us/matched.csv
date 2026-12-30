@@ -3229,6 +3229,7 @@ address,name,unit
 0063aff8,_ZN6uModel10Constraint4vf1CEv,src/engine/uActorModel
 0063b1fc,_ZN6uModel12FUN_0063b1fcEj,src/engine/uModel
 0063b2f4,_ZN6uModel12FUN_0063b2f4Ej,src/engine/uModel
+0063ce68,_ZN6uModel12FUN_0063ce68Ej,src/engine/uModel
 0063d910,_ZN6uModel4vf10EP14MtPropertyList,src/engine/uModelProperty
 0063f6cc,_ZN6uModel12FUN_0063f6ccEv,src/engine/uModel
 0063f6d4,_ZN6uModel12FUN_0063f6d4Ej,src/engine/uModel

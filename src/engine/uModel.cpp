@@ -84,16 +84,16 @@ void uModel::Motion::setMotionNo(u32 no) {
 }
 
 u32 uModel::Motion::FUN_00643aac(u32 no, s32 from, s32 to) {
-    const Sequence* sequence = mpSequence[no];
+    const rMotionList::Sequence* sequence = mpSequence[no];
     if (!sequence) {
         return 0;
     }
-    const SequenceKey* key = sequence->mpKey;
+    const rMotionList::SequenceKey* key = sequence->mpKey;
     s32 i = 0;
     s32 frame = 0;
     u32 value = 0;
     for (; i < sequence->mKeyNum; i++) {
-        SequenceKey current = key[i];
+        rMotionList::SequenceKey current = key[i];
         frame += current.frames;
         if (frame > from) {
             value |= current.value;
@@ -183,6 +183,17 @@ void uModel::FUN_0063b1fc(u32 num) {
 }
 
 void uModel::FUN_0063b2f4(u32 num) {
+}
+
+const rMotionList::Motion* uModel::FUN_0063ce68(u32 no) {
+    if (no == 0xffff) {
+        return 0;
+    }
+    rMotionList* list = mpMotionList[(no >> 8) & 0xf];
+    if (!list) {
+        return 0;
+    }
+    return list->getMotion(no & 0xff);
 }
 
 // NON_MATCHING: the original calls FUN_0063febc, which is inlined here.
@@ -382,6 +393,68 @@ const char* uModel::getName() {
 bool uModel::vf64(u32 no, u32 attr, f32 interp, f32 frame, f32 speed) {
     return vf68(0, no, attr, interp, frame, speed);
 }
+
+// NON_MATCHING: the original keeps the motion, the two frames and the counts of the inlined loop in other registers
+// and reads a key with two loads; 1 word short.
+#ifdef NON_MATCHING
+bool uModel::vf68(u32 layer, u32 no, u32 attr, f32 interp, f32 frame, f32 speed) {
+    Motion* motion = &mMotion[layer];
+    f32 start = frame;
+    f32 end = (attr & 0x20000) ? frame + motion->unk14 : start;
+    motion->mInterFrame = interp;
+    motion->mState = 2;
+    motion->unk08 = 2;
+    if (layer == 0 && motion->mMotionNo == 0xffff) {
+        motion->mInterCount = 0.0f;
+        motion->unk60 = 0.0f;
+    } else {
+        motion->mInterCount = interp;
+        motion->unk60 = 1.0f;
+        motion->mState = 0x102;
+    }
+    motion->mMotionNo = no;
+    motion->mSpeed = speed;
+    motion->mAttr = attr;
+    motion->mBlend = 1.0f;
+    motion->mLoopFrame = 0.0f;
+    const rMotionList::Motion* data = FUN_0063ce68(no);
+    if (mpModel && data) {
+        motion->mFrameMax = data->mFrameNum - 1;
+        if (start < 0.0f) {
+            start = 0.0f;
+        }
+        if (motion->mFrameMax < start) {
+            start = motion->mFrameMax;
+        }
+        if (motion->mFrameMax < end) {
+            end = motion->mFrameMax;
+        }
+        if (data->unk0C < 0) {
+            motion->mAttr |= 4;
+        }
+        motion->mPrevFrame = end;
+        motion->unk10 = frame;
+        s32 from = start;
+        s32 to = end;
+        motion->mFrame = motion->mPrevFrame;
+        for (s32 i = 0; i != 4; i++) {
+            motion->mpSequence[i] = &data->mSequence[i];
+            motion->mSequence[i] = motion->FUN_00643aac(i, from, to);
+        }
+        return true;
+    }
+    motion->mPrevFrame = 0.0f;
+    motion->unk10 = 0.0f;
+    motion->mFrame = 0.0f;
+    motion->mFrameMax = 0.0f;
+    motion->mAttr &= ~0x40;
+    for (s32 i = 0; i < 4; i++) {
+        motion->mSequence[i] = 0;
+    }
+    motion->mMotionNo = 0xffff;
+    return false;
+}
+#endif
 
 uModel::uModel() {
     mDrawMode = 0x827;

@@ -80,7 +80,7 @@
     {"file": "include/engine/uEffect.h", "symbol": "uEffect::Unk1F4::Unk104", "kind": "layout", "reason": "Two words of a per-joint record of an effect, meaning unknown."},
     {"file": "include/engine/uEffect2D.h", "symbol": "Unk006ae7f0_Offset", "kind": "layout", "reason": "Two MtFloat2 offsets of a flat effect, not the wave's four parameters."},
     {"file": "include/engine/uGUI.h", "symbol": "Unk00476374", "kind": "layout", "reason": "An action of a GUI step, taken by uGUI's virtual function at 0x98; only its size is known."},
-    {"file": "include/engine/uModel.h", "symbol": "uModel::Motion::SequenceKey", "kind": "layout", "reason": "A sequence's value and its number of frames."},
+    {"file": "include/engine/rMotionList.h", "symbol": "rMotionList::SequenceKey", "kind": "layout", "reason": "A sequence's value and its number of frames."},
     {"file": "include/game/cEventCollision.h", "symbol": "mercs::Unk007f838c", "kind": "layout", "reason": "A pointer to words and a number with its own destructor, in cEventCollision."},
     {"file": "include/game/cMajiniStateDamageSlidJump.h", "symbol": "mercs::cMajiniStateDamageSlidJump::Param", "kind": "layout", "reason": "The parameter block this one state is entered with."},
     {"file": "include/game/cNeckControl.h", "symbol": "mercs::cNeckControl::Unk38", "kind": "layout", "reason": "An array of NeckControlInfo with its count; the other array-like pairs hold other element types."},

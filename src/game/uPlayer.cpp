@@ -191,8 +191,8 @@ void uPlayer::FUN_0058852c(cResource* resource, u32 no) {
 
 #ifdef NON_MATCHING
 // The original keeps the 1 it stores to unkF4A and the 0 of the other stores in saved registers from before the first
-// test on, reads the motion's unk9C before the branch on the motion, and tests the address of mMotion[1] in one
-// register while it forms the address of its mBlend from this plus one motion's size.
+// test on, reads a half word of the motion's second sequence before the branch on the motion, and tests the address of
+// mMotion[1] in one register while it forms the address of its mBlend from this plus one motion's size.
 void uPlayer::vf8C() {
     f32 time = 1.0f / sMain::mpInstance->getFps() * getDeltaTime();
     if (unkF40 > 0.0f) {
@@ -227,7 +227,7 @@ void uPlayer::vf8C() {
         }
         const rMotionList::Motion* motion = FUN_0063ce68(unkF48 + 0x100);
         if (motion) {
-            u32 next = motion->unk9C ? 17 : 16;
+            u32 next = motion->mSequence[1].unk24 ? 17 : 16;
             ActionCommandParam param;
             param.mTargetSerialID = unkF44;
             mStateManager->FUN_00518514(next, unkF48, &param);

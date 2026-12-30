@@ -48,17 +48,6 @@ class uModel : public uBaseModel {
             u32 unk30;
         };
 
-        // Probably what a sequence says for a number of frames.
-        struct SequenceKey {
-            u32 value;
-            s32 frames;
-        };
-        struct Sequence {
-            char unk00[0x40];
-            s32 mKeyNum;
-            SequenceKey* mpKey;
-        };
-
         Motion();
         virtual ~Motion();
         virtual void vf10(MtPropertyList* list);
@@ -106,7 +95,7 @@ class uModel : public uBaseModel {
         MtVector3 unkC8;
         u32 unkD8[4];
         char unkE8[0x10];
-        const Sequence* mpSequence[4];
+        const rMotionList::Sequence* mpSequence[4];
         u32 mSequence[4];
         u32 mPrevSequence[4];
         Unk128* unk128; // one for each joint
