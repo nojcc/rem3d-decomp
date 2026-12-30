@@ -19,8 +19,9 @@ class Unk00899450 {
         if (mpPrev) {
             mpPrev->mpNext = mpNext;
         }
-        if (mpNext) {
-            mpNext->mpPrev = mpPrev;
+        Unk00899450* next = mpNext;
+        if (next) {
+            next->mpPrev = mpPrev;
         }
         mpNext = 0;
         mpPrev = 0;
@@ -56,7 +57,7 @@ class Unk00899554 {
     // the key function.
     inline virtual void vf00();
 
-    MtObject* mpObject;
+    void* mpObject; // the kinds of object that have a link share no base
 };
 
 // A link that an object holds to be in a list of its kind.
