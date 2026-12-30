@@ -640,12 +640,13 @@ class sLtSound : public cSystem {
 
     static const u32 SE_VOICE_COUNT = 32;
     static const u32 STREAM_VOICE_COUNT = 8;
+    static const u32 LISTENER_COUNT = 4;
 
     // Probably a listener. Named after its constructor; the names of its members are ours.
     struct Unk006911b4 {
         MtVector3 unk00;
-        MtMatrix mMatrix; // the listening matrix
-        char unk50[0x40];
+        MtMatrix mMatrix;  // the listening matrix
+        MtMatrix mInverse; // and its inverse
     };
 
     // A member function that the system probably runs for an object. The names are ours.
@@ -771,7 +772,7 @@ class sLtSound : public cSystem {
     void FUN_0068f400(u32 no, bool enable);
     // The listening matrix of a listener, and setting it.
     MtMatrix FUN_0071d684(u32 no) const;
-    void FUN_006894bc(const MtMatrix& value, u32 no); // not written
+    bool FUN_006894bc(const MtMatrix& value, u32 no); // probably sets the listening matrix of a listener
     void FUN_0068c738(const MtMatrix& value);         // sets that of the listener mListenerNo
     // Moves to the slot of the ring after one. The name is ours.
     void advance(Request*& request);
@@ -847,7 +848,7 @@ class sLtSound : public cSystem {
     f32 mSystemMasterVol;
     f32 mEventMasterVol;
     char unk957C[0x4];
-    Unk006911b4 mListener[4];
+    Unk006911b4 mListener[LISTENER_COUNT];
     u32 mListenerNo;
     s8 mCorrectVolume;
     char unk97C5[0x3];

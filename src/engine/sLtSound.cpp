@@ -856,6 +856,70 @@ void sLtSound::FUN_0068942c(f32 value, bool decibels) {
     setMasterGain<&sLtSound::mEnvMasterVol>(this, masterGain(value, decibels));
 }
 
+#ifdef NON_MATCHING
+// The determinant of the three by three matrix of these rows; a macro, because armcc does not put a function in place
+// here as the original has it. The name is ours.
+#define DETERMINANT(a, b, c, d, e, f, g, h, i) \
+    ((a) * (e) * (i) + (b) * (f) * (g) + (c) * (d) * (h) - (c) * (e) * (g) - (a) * (f) * (h) - (b) * (d) * (i))
+
+static const s32 THOUSANDTHS = 1000; // in one; the name is ours
+
+// Whether the number is within a thousandth of the one given in thousandths. The name is ours.
+static inline bool isAbout(f32 value, s32 thousandths) {
+    s32 n = static_cast<s32>(value * THOUSANDTHS);
+    return n >= thousandths - 1 && n <= thousandths + 1;
+}
+
+// Differs from the original in which registers hold the numbers and in the order of the instructions, most of it in the
+// inverse's arithmetic, and comes out ten words longer.
+bool sLtSound::FUN_006894bc(const MtMatrix& value, u32 no) {
+    if (no >= LISTENER_COUNT) {
+        return false;
+    }
+    // The second and third rows must each be of length 1.
+    f32 second = lengthSq(value.v[1]);
+    f32 third = lengthSq(value.v[2]);
+    if (!isAbout(second, THOUSANDTHS) || !isAbout(third, THOUSANDTHS) || !isAbout(third + second, 2 * THOUSANDTHS)) {
+        return false;
+    }
+    mListener[no].mMatrix = value;
+    // The inverse of the matrix, or the identity where it has none.
+    const MtVector4& r0 = value.v[0];
+    const MtVector4& r1 = value.v[1];
+    const MtVector4& r2 = value.v[2];
+    const MtVector4& r3 = value.v[3];
+    f32 c00 = DETERMINANT(r1.y, r1.z, r1.w, r2.y, r2.z, r2.w, r3.y, r3.z, r3.w);
+    f32 c01 = -DETERMINANT(r0.y, r0.z, r0.w, r2.y, r2.z, r2.w, r3.y, r3.z, r3.w);
+    f32 c02 = DETERMINANT(r0.y, r0.z, r0.w, r1.y, r1.z, r1.w, r3.y, r3.z, r3.w);
+    f32 c03 = -DETERMINANT(r0.y, r0.z, r0.w, r1.y, r1.z, r1.w, r2.y, r2.z, r2.w);
+    f32 det = r0.x * c00 + r1.x * c01 + r2.x * c02 + r3.x * c03;
+    MtMatrix out;
+    if (det == 0.0f) {
+        out = MtMatrix::identity();
+    } else {
+        f32 scale = 1.0f / det;
+        out.v[0].x = c00 * scale;
+        out.v[0].y = c01 * scale;
+        out.v[0].z = c02 * scale;
+        out.v[0].w = c03 * scale;
+        out.v[1].x = -DETERMINANT(r1.x, r1.z, r1.w, r2.x, r2.z, r2.w, r3.x, r3.z, r3.w) * scale;
+        out.v[1].y = DETERMINANT(r0.x, r0.z, r0.w, r2.x, r2.z, r2.w, r3.x, r3.z, r3.w) * scale;
+        out.v[1].z = -DETERMINANT(r0.x, r0.z, r0.w, r1.x, r1.z, r1.w, r3.x, r3.z, r3.w) * scale;
+        out.v[1].w = DETERMINANT(r0.x, r0.z, r0.w, r1.x, r1.z, r1.w, r2.x, r2.z, r2.w) * scale;
+        out.v[2].x = DETERMINANT(r1.x, r1.y, r1.w, r2.x, r2.y, r2.w, r3.x, r3.y, r3.w) * scale;
+        out.v[2].y = -DETERMINANT(r0.x, r0.y, r0.w, r2.x, r2.y, r2.w, r3.x, r3.y, r3.w) * scale;
+        out.v[2].z = DETERMINANT(r0.x, r0.y, r0.w, r1.x, r1.y, r1.w, r3.x, r3.y, r3.w) * scale;
+        out.v[2].w = -DETERMINANT(r0.x, r0.y, r0.w, r1.x, r1.y, r1.w, r2.x, r2.y, r2.w) * scale;
+        out.v[3].x = -DETERMINANT(r1.x, r1.y, r1.z, r2.x, r2.y, r2.z, r3.x, r3.y, r3.z) * scale;
+        out.v[3].y = DETERMINANT(r0.x, r0.y, r0.z, r2.x, r2.y, r2.z, r3.x, r3.y, r3.z) * scale;
+        out.v[3].z = -DETERMINANT(r0.x, r0.y, r0.z, r1.x, r1.y, r1.z, r3.x, r3.y, r3.z) * scale;
+        out.v[3].w = DETERMINANT(r0.x, r0.y, r0.z, r1.x, r1.y, r1.z, r2.x, r2.y, r2.z) * scale;
+    }
+    mListener[no].mInverse = out;
+    return true;
+}
+#endif
+
 void sLtSound::FUN_0068bd7c(f32 value, bool decibels) {
     setMasterGain<&sLtSound::mVoiceMasterVol>(this, masterGain(value, decibels));
 }
