@@ -1,5 +1,9 @@
 #include "engine/cParticleManager.h"
+#include "engine/Unk0023505c.h"
+#include "engine/cDraw.h"
 #include "engine/cParticleNode.h"
+#include "engine/cPrim.h"
+#include "engine/nPrim.h"
 
 MT_NEW_INSTANCE_ARGS(cParticleNode, (2))
 
@@ -115,3 +119,78 @@ u32 cParticleManager::FUN_006c9750() const {
             return 4;
     }
 }
+
+#ifdef NON_MATCHING
+// Not matching: the original loads unk98 before the place of the joint and reads that place from the joint itself,
+// it takes the place through registers when unk88 does not ask for the effect's, and some registers differ after.
+s32 cParticleManager::FUN_0025ce5c(cDraw* context, cPrim* primitive) {
+    if (unk98) {
+        const MtVector3 origin(unk14->unk00.v[3]);
+        cPrim::Unk74* record = static_cast<cPrim::Unk74*>(primitive->getContext()->allocFrame(sizeof(cPrim::Unk74)));
+        if (record) {
+            record->unk00.x = origin.x;
+            record->unk00.y = origin.y;
+            record->unk00.z = origin.z;
+            record->unk0C = unk98;
+            primitive->unk74.unk0 = record;
+            primitive->unk94 = true;
+        }
+    }
+    if (unk88 & 1) {
+        return DAT_0083997c;
+    }
+    if (primitive->unk5C == 4) {
+        return DAT_00839978;
+    }
+    if (unk88 & 2) {
+        return unk30->unk14_0;
+    }
+    MtVector4 position;
+    if (unk88 & 0x100) {
+        const MtVector3& pos = mpEffect->getPos();
+        position.x = pos.x;
+        position.y = pos.y;
+        position.z = pos.z;
+    } else {
+        const MtVector4& pos = unk14->unk00.v[3];
+        position.x = pos.x;
+        position.y = pos.y;
+        position.z = pos.z;
+    }
+    position.w = 0.0f;
+    if (unk3C_31) {
+        const MtVector3 back = MtVector3(context->FUN_0048f538()->v[2]) * unk30->unk10;
+        position.x -= back.x;
+        position.y -= back.y;
+        position.z -= back.z;
+    }
+    cDraw* draw = primitive->getContext();
+    s32 key;
+    if (primitive->unk5C == 6 || primitive->unk5C == 10) {
+        const MtMatrix* view = draw->FUN_00489930();
+        const f32 x = position.x + draw->unkE0.x;
+        const f32 y = position.y + draw->unkE0.y;
+        const f32 z = position.z + draw->unkE0.z;
+        s32 depth = static_cast<s32>(-(view->v[0].z * x + view->v[1].z * y + view->v[2].z * z + view->v[3].z));
+        depth = depth < 0x7fff ? depth : 0x7fff;
+        depth = depth < 0 ? 0 : depth;
+        // Probably kept as it is in the primitive's tag, counted from the far end.
+        struct {
+            u32 unk0 : 20;
+            u32 unk20 : 12;
+        } back;
+        back.unk0 = 0x7fff - depth;
+        key = 0x7fff - back.unk0;
+    } else {
+        key = nPrim::FUN_00602adc(position, primitive->unk40, 1.0f);
+    }
+    if (key >= DAT_00839974 || (unk88 & 0x40)) {
+        key -= mpEffect->mDrawDepthBias >> 12;
+        if (key < DAT_00839974) {
+            return DAT_00839974;
+        }
+        return key > DAT_00839978 ? DAT_00839978 : key;
+    }
+    return key;
+}
+#endif

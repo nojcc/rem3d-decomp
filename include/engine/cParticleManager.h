@@ -7,6 +7,7 @@
 #include "engine/uEffect.h"
 
 class cDraw;
+class cPrim;
 
 // A rate in 256ths as a float. The name is ours.
 inline f32 rateOf256ths(s32 value) {
@@ -80,9 +81,10 @@ class cParticleManager : public MtObject {
     void setJoint(uEffect::Unk1F4* joint) { // the name is ours
         unk14 = joint;
     }
-    u32 FUN_0025d744();                      // probably what becomes of it when its effect ends
-    u32 FUN_006c9750() const;                // probably the bytes of an animation's state
-    bool FUN_006c9868(cDraw* context) const; // probably whether it is left out of a drawing
+    u32 FUN_0025d744();                                 // probably what becomes of it when its effect ends
+    s32 FUN_0025ce5c(cDraw* context, cPrim* primitive); // probably the sort key it is drawn with
+    u32 FUN_006c9750() const;                           // probably the bytes of an animation's state
+    bool FUN_006c9868(cDraw* context) const;            // probably whether it is left out of a drawing
 
     // These start the animation of a particle, and the ones after them step it; a pair for each way of animating.
     void FUN_0025d224(Unk0029262c* particle, Unk0025d224* state);

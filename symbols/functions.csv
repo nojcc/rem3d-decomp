@@ -1365,6 +1365,7 @@ vaddr,name,mangled
 0025800c,cAIConditionTree::cAIConditionTree,_ZN16cAIConditionTreeC1Ev
 002581e0,cAIConditionTree::~cAIConditionTree,_ZN16cAIConditionTreeD1Ev
 0025ce48,cParticleManager::vf24,_ZN16cParticleManager4vf24Ev
+0025ce5c,cParticleManager::FUN_0025ce5c,_ZN16cParticleManager12FUN_0025ce5cEP5cDrawP5cPrim
 0025d0f8,cParticleManager::vf3C,_ZN16cParticleManager4vf3CEv
 0025d194,cParticleManager::vf18,_ZN16cParticleManager4vf18EP7uEffectjj
 0025d218,cParticleManager::vf1C,_ZN16cParticleManager4vf1CEPh
@@ -4403,6 +4404,7 @@ vaddr,name,mangled
 006026d8,nPrim::PrimVertex::vf10,_ZN5nPrim10PrimVertex4vf10EP14MtPropertyList
 00602a80,nPrim::PrimVertex::MyDTI::~MyDTI,_ZN5nPrim10PrimVertex5MyDTID1Ev
 00602a84,nPrim::PrimVertex::~PrimVertex,_ZN5nPrim10PrimVertexD0Ev
+00602adc,nPrim::FUN_00602adc,_ZN5nPrim12FUN_00602adcERK9MtVector4S2_f
 00602c84,nZone::cZoneShape::vf10,_ZN5nZone10cZoneShape4vf10EP14MtPropertyList
 00602d0c,nZone::cZoneShape::MyDTI::~MyDTI,_ZN5nZone10cZoneShape5MyDTID1Ev
 00602d10,nZone::cZoneShape::~cZoneShape,_ZN5nZone10cZoneShapeD0Ev

@@ -183,6 +183,8 @@ vaddr,name,unit
 00839600,.constdata,src/engine/cRemoteCall
 00839650,.constdata,src/engine/cResource
 008396d8,.constdata,src/engine/cUnit
+00839974,DAT_00839974,
+00839978,DAT_00839978,
 0083997c,DAT_0083997c,
 00839980,.constdata,src/engine/nPrim
 00839c10,.constdata,src/engine/rAIFSM
