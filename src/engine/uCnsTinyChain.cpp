@@ -1,5 +1,275 @@
 #include "engine/uCnsTinyChain.h"
 
+#include "engine/MtPropertyList.h"
+#include "engine/cResource.h"
+
+MT_NEW_INSTANCE(uCnsTinyChain::cChainNode)
+MT_NEW_INSTANCE(uCnsTinyChain::cChainGroup)
+MT_NEW_INSTANCE(uCnsTinyChain)
+
+uCnsTinyChain::cChainNode::MyDTI uCnsTinyChain::cChainNode::DTI("uCnsTinyChain::cChainNode", dtiOf<uCnsGroup::cNode>(),
+                                                                sizeof(cChainNode));
+uCnsTinyChain::cChainGroup::MyDTI uCnsTinyChain::cChainGroup::DTI("uCnsTinyChain::cChainGroup",
+                                                                  dtiOf<uCnsGroup::cGroup>(), sizeof(cChainGroup));
+uCnsTinyChain::MyDTI uCnsTinyChain::DTI("uCnsTinyChain", dtiOf<uCnsGroup>(), sizeof(uCnsTinyChain));
+
+void uCnsTinyChain::cChainNode::vf10(MtPropertyList* list) {
+    cNode::vf10(list);
+    list->FUN_002234b8(MtProperty(this, "Joint Parameter", MtProperty::TYPE_GROUP));
+    list->FUN_002234b8(
+        MtProperty(this, "mAttach", MtProperty::TYPE_U32, &cChainNode::FUN_0020d0a8, &cChainNode::FUN_0020d0b8));
+    list->FUN_002234b8(
+        MtProperty(this, "mRotMode", MtProperty::TYPE_U32, &cChainNode::FUN_0020c50c, &cChainNode::FUN_0020c518));
+    list->FUN_002234b8(
+        MtProperty(this, "mRefJntNo", MtProperty::TYPE_U32, &cChainNode::FUN_0020c58c, &cChainNode::FUN_0020c638));
+    list->FUN_002234b8(
+        MtProperty(this, "TargetPos", MtProperty::TYPE_VECTOR3, &cChainNode::FUN_0020c52c, &cChainNode::FUN_0020c55c));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+    list->FUN_002234b8(MtProperty(this, "Chain Parameter", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(
+        MtProperty(this, "mAttr", MtProperty::TYPE_U32, &cChainNode::FUN_0020cf5c, &cChainNode::FUN_0020d014));
+    list->FUN_002234b8(MtProperty(this, "mMass", &mMass));
+    list->FUN_002234b8(MtProperty(this, "mElasticCoef", &mElasticCoef));
+    list->FUN_002234b8(MtProperty(this, "mWindEff", &mWindEff));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+    list->FUN_002234b8(MtProperty(this, "Collision", MtProperty::TYPE_GROUP));
+    list->FUN_002234b8(
+        MtProperty(this, "ShapeObject", MtProperty::TYPE_U32, &cChainNode::FUN_0020cea0, &cChainNode::FUN_0020cebc));
+    list->FUN_002234b8(
+        MtProperty(this, "ShapeScroll", MtProperty::TYPE_U32, &cChainNode::FUN_0020ceb0, &cChainNode::FUN_0020ced0));
+    list->FUN_002234b8(MtProperty(this, "mR", &mR));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+    list->FUN_002234b8(MtProperty(this, "Angle Limit", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(
+        MtProperty(this, "mAngleMode", MtProperty::TYPE_U32, &cChainNode::FUN_0020c520, &cChainNode::FUN_0020c554));
+    list->FUN_002234b8(
+        MtProperty(this, "mAngleLimit", MtProperty::TYPE_F32, &cChainNode::FUN_0020c578, &cChainNode::FUN_0020c59c));
+    list->FUN_002234b8(MtProperty(this, "mAngleAxisEdit", MtProperty::TYPE_MATRIX, &cChainNode::FUN_0020cf6c,
+                                  &cChainNode::FUN_0020d01c, MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "mAngleAxis", &mAngleAxis));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+    list->FUN_002234b8(MtProperty(this, "Node Info", MtProperty::TYPE_GROUP));
+    list->FUN_002234b8(MtProperty(this, "mLen", MtProperty::TYPE_F32, &cChainNode::FUN_0020cedc,
+                                  &cChainNode::FUN_0020cee4, MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "mMat", &mMat, MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+}
+
 f32 uCnsTinyChain::cChainNode::FUN_0020cedc() {
     return mLen;
+}
+
+uCnsTinyChain::cChainNode::cChainNode(cChainGroup* group, u32 no)
+    : mAttr(0), mAttach(0), mRotMode(0), mAngleMode(1), mRefJntNo(0), mShapeObject(1), mShapeScroll(1), mR(5.0f),
+      mAngleAxis(MtMatrix::identity()), mAngleLimit(MT_PI / 4.0f), mMass(1.0f), mElasticCoef(1.0f), mWindEff(1.0f),
+      mpGroup(group), mMat(MtMatrix::identity()), unkF8(0) {
+    if (no == 0) {
+        mAttach = 1;
+    }
+    unk108 = DAT_008edab0;
+}
+
+uCnsGroup::cNode* uCnsTinyChain::cChainGroup::vf38(u32 no) {
+    return new cChainNode(this, no);
+}
+
+void uCnsTinyChain::cChainGroup::vf3C() {
+    mpChainNodes = reinterpret_cast<cChainNode**>(mpNodes);
+}
+
+u32 uCnsTinyChain::cChainGroup::vf28(u32 no) {
+    if (no == 0) {
+        return mpOwner->vf48();
+    }
+    return 0;
+}
+
+void uCnsTinyChain::cChainGroup::vf34() {
+    mpChainOwner->vf7C();
+}
+
+void uCnsTinyChain::cChainGroup::vf10(MtPropertyList* list) {
+    cGroup::vf10(list);
+    list->FUN_002234b8(MtProperty(this, "AttrCollision", MtProperty::TYPE_U32, &cChainGroup::FUN_0021192c,
+                                  &cChainGroup::FUN_00211938));
+    list->FUN_002234b8(
+        MtProperty(this, "AttrForce", MtProperty::TYPE_U32, &cChainGroup::FUN_0020ed28, &cChainGroup::FUN_0020ed40));
+    list->FUN_002234b8(MtProperty(this, "Chain Parameter", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "mGravity", &mGravity));
+    list->FUN_002234b8(MtProperty(this, "mDamping", &mDamping));
+    list->FUN_002234b8(MtProperty(this, "mTransForceCoef", &mTransForceCoef));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_SEPARATOR));
+    list->FUN_002234b8(MtProperty(this, "Option Parameter", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "mFrictionCoef", &mFrictionCoef));
+    list->FUN_002234b8(MtProperty(this, "mReflectCoef", &mReflectCoef));
+    list->FUN_002234b8(MtProperty(this, "mSpringCoef", &mSpringCoef));
+    list->FUN_002234b8(MtProperty(this, "mWindCoef", &mWindCoef));
+    list->FUN_002234b8(MtProperty(this, "mLimitForce", &mLimitForce));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+    list->FUN_002234b8(MtProperty(this, "Collider", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "mColAttribute", &mColAttribute));
+    list->FUN_002234b8(MtProperty(this, "mColGroup", &mColGroup));
+    list->FUN_002234b8(MtProperty(this, "mColType", &mColType));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+}
+
+uCnsTinyChain::cChainGroup::cChainGroup(uCnsTinyChain* owner, u32 no)
+    : cGroup(owner), mAttr(0), mColAttribute(-1), mColGroup(1), mColType(1), mGravity(0.0f, -980.0f, 0.0f),
+      mDamping(0.02f), mTransForceCoef(1.0f), mSpringCoef(0.015f), mWindCoef(1.0f), mLimitForce(100.0f),
+      mFrictionCoef(0.0f), mReflectCoef(0.1f), mpChainOwner(owner), mpChainNodes(0), mNode(0, -1, -1, 0) {
+    unk180 = true;
+}
+
+uCnsTinyChain::cGroup* uCnsTinyChain::vf80(u32 no) {
+    return new cChainGroup(this, no);
+}
+
+cResource* uCnsTinyChain::vf64() {
+    return mpCnsTinyChainRes;
+}
+
+// NON_MATCHING: the original keeps the two addresses that isA reads in r3 and r2, ours in r2 and r3; 8 words off.
+#ifdef NON_MATCHING
+void uCnsTinyChain::vf60(cResource* res) {
+    if (res && isA<rCnsTinyChain>(res)) {
+        FUN_00215a68(static_cast<rCnsTinyChain*>(res));
+    } else {
+        FUN_00215a68(0);
+    }
+}
+#endif
+
+void uCnsTinyChain::vf84() {
+    mpChainGroups = reinterpret_cast<cChainGroup**>(mpGroups);
+}
+
+void uCnsTinyChain::vf10(MtPropertyList* list) {
+    uCnsGroup::vf10(list);
+    list->FUN_002234b8(MtProperty(this, "mAttr", &mAttr));
+    list->FUN_002234b8(MtProperty(this, "Global Setting", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "mGravityScaling", &mGravityScaling));
+    list->FUN_002234b8(MtProperty(this, "mGlobalDamping", &mGlobalDamping));
+    list->FUN_002234b8(MtProperty(this, "mGlobalTransForceCoef", &mGlobalTransForceCoef));
+    list->FUN_002234b8(MtProperty(this, "mSpringScaling", &mSpringScaling));
+    list->FUN_002234b8(MtProperty(this, "mWindScaling", &mWindScaling));
+    list->FUN_002234b8(MtProperty(this, "mReflectScaling", &mReflectScaling));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+    list->FUN_002234b8(MtProperty(this, "Solver Setting", MtProperty::TYPE_GROUP));
+    list->FUN_002234b8(MtProperty(this, "mStabilizeNum", &mStabilizeNum));
+    list->FUN_002234b8(MtProperty(this, "mStepTime", &mStepTime));
+    list->FUN_002234b8(MtProperty(this, "mSolveStrNum", &mSolveStrNum));
+    list->FUN_002234b8(MtProperty(this, "mSolveAngNum", &mSolveAngNum));
+    list->FUN_002234b8(MtProperty(this, "mSolveSelColNum", &mSolveSelColNum));
+    list->FUN_002234b8(MtProperty(this, "mSolveChnColNum", &mSolveChnColNum));
+    list->FUN_002234b8(MtProperty(this, "mSolveMdlColNum", &mSolveMdlColNum));
+    list->FUN_002234b8(MtProperty(this, "mSolveScrColNum", &mSolveScrColNum));
+    list->FUN_002234b8(MtProperty(this, "Reset", static_cast<MtProperty::Func>(&uCnsTinyChain::vf7C),
+                                  MtProperty::ATTR_BUTTON | MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+    list->FUN_002234b8(MtProperty(this, "Model Collision", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "mpModelCol", reinterpret_cast<MtObject**>(&mpModelCol), MtProperty::ATTR_10));
+    list->FUN_002234b8(MtProperty(this, "mpModelColRes", "resource",
+                                  reinterpret_cast<MtProperty::GetResource>(&uCnsTinyChain::FUN_0021596c),
+                                  reinterpret_cast<MtProperty::SetResource>(&uCnsTinyChain::FUN_002159dc)));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+    list->FUN_002234b8(MtProperty(this, "Scroll Trans", MtProperty::TYPE_GROUP));
+    list->FUN_002234b8(MtProperty(this, "mpParent", &mpParent, MtProperty::ATTR_10));
+    list->FUN_002234b8(MtProperty(this, "mParentMat", &mParentMat));
+    list->FUN_002234b8(MtProperty(this, "mBlendParent", &mBlendParent));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+}
+
+Unk00623d0c* uCnsTinyChain::FUN_0021596c() {
+    return mpModelColRes;
+}
+
+// NON_MATCHING: the original moves its two arguments to their registers in the other order and lowers the stack
+// pointer later; 5 words off.
+#ifdef NON_MATCHING
+void uCnsTinyChain::vf90(cChainGroup* group) {
+    u32 type = group->mColType;
+    sCollision::Node* node = &group->mNode;
+    sCollision::getInstance()->FUN_0017d70c(node, type);
+    sCollision::getInstance()->FUN_0015c184(node, group->mColType, this,
+                                            reinterpret_cast<sCollision::NodeFunc>(&uCnsTinyChain::FUN_00215e0c), 0, 3);
+}
+#endif
+
+void uCnsTinyChain::FUN_002159dc(Unk00623d0c* res) {
+    releaseResource(mpModelColRes);
+    mpModelColRes = res;
+    if (res) {
+        res->FUN_00697924();
+    }
+}
+
+uModel::Joint* uCnsTinyChain::vf4C(u32 no) {
+    if (unk1F0[no] == 0xff) {
+        return 0;
+    }
+    return &vf68()->jointAt(unk1F0[no]);
+}
+
+u32 uCnsTinyChain::vf48() {
+    return unk1EC;
+}
+
+// NON_MATCHING: the original returns before it saves any register and then keeps hit and no in r4 and r5; ours needs
+// no saved register. 48 words off.
+#ifdef NON_MATCHING
+void uCnsTinyChain::FUN_00215e0c(u32 other, nCollision::cCollisionNodeObject* object, nCollision::cCollisionNode* node,
+                                 const MtRayHit* hit, u32 unk1, u32 unk2, u32 no, u32 unk3) {
+    if (other) {
+        return;
+    }
+    cChainGroup* group = static_cast<cChainGroup*>(object->unk7C);
+    if (no < group->mNodeNum) {
+        MtVector3 push = hit->normal * hit->unk20;
+        cChainNode* joint = group->mpChainNodes[no];
+        switch (joint->mShapeObject) {
+            case 2:
+                group->mpChainNodes[no + 1]->unk108 -= push;
+            case 1:
+                joint->unk108 -= push;
+                break;
+        }
+    }
+}
+#endif
+
+void uCnsTinyChain::vf2C(cDraw* context) {
+}
+
+void uCnsTinyChain::vf20() {
+    uCnsGroup::vf20();
+    if (mpModelCol && !(mpModelCol->mBeFlag == 2 || mpModelCol->mBeFlag == 1)) {
+        mpModelCol = 0;
+    }
+}
+
+void uCnsTinyChain::vf54(uModel::Joint* joint, uModel* model) {
+}
+
+uCnsTinyChain::uCnsTinyChain()
+    : mAttr(0), mStepTime(0.016666f), mGravityScaling(1.0f), mGlobalTransForceCoef(1.0f), mGlobalDamping(0.0f),
+      mSpringScaling(1.0f), mWindScaling(1.0f), mReflectScaling(1.0f), mSolveStrNum(1), mSolveAngNum(1),
+      mSolveMdlColNum(1), mSolveSelColNum(1), mSolveScrColNum(1), mSolveChnColNum(1), mpCnsTinyChainRes(0),
+      mpChainGroups(0), mStabilizeNum(0), mpModelColRes(0), mpModelCol(0), mpParent(0), mParentMat(DAT_008edb80),
+      mBlendParent(1.0f), unk140(1.0f), unk144(1.0f), unk150(0.0f) {
+    unk1C4 = 0;
+    unk1C8 = 0.0f;
+    unk1EC = 0;
+    unk1F0 = 0;
+    memset(unk1B0, 0, sizeof(unk1B0));
+    memset(unk160, 0, sizeof(unk160));
+    unk13C = 0.0f;
+}
+
+uCnsTinyChain::~uCnsTinyChain() {
+    vf5C();
+    releaseResource(mpCnsTinyChainRes);
+    releaseResource(mpModelColRes);
+    if (unk1F0) {
+        DTI.FUN_008048e0()->memFree(unk1F0);
+    }
 }

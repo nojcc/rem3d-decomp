@@ -214,6 +214,7 @@ vaddr,name,unit
 0083cc44,.constdata,src/engine/uCnsIK
 0083cd7c,.constdata,src/engine/uCnsJointOffset
 0083cdc4,.constdata,src/engine/uCnsMatrix
+0083cdfc,.constdata,src/engine/uCnsTinyChain
 0083cf74,.constdata,src/engine/uColorCorrectFilter
 0083d03c,.constdata,src/engine/uConstraint
 0083d0d4,.constdata,src/engine/uCoord
@@ -374,6 +375,7 @@ vaddr,name,unit
 0085a6f0,_ZTV13cAIPacketList,
 0085a730,_ZTV13cParticleNode,
 0085a7e8,_ZTV13rCnsTinyChain,
+0085aa78,_ZTV13uCnsTinyChain,
 0085ab6c,_ZTV13uGUIScheduler,
 0085ac24,_ZTV13uGUISubtitles,
 0085acdc,_ZTV13uMotionCamera,
@@ -602,6 +604,11 @@ vaddr,name,unit
 00861094,_ZTVN12uOrthoCamera5MyDTIE,
 008611c8,_ZTVN13cParticleNode5MyDTIE,
 00861204,_ZTVN13rCnsTinyChain5MyDTIE,
+008612b0,_ZTVN13uCnsTinyChain10cChainNode5MyDTIE,
+008612c4,_ZTVN13uCnsTinyChain10cChainNodeE,
+008612e4,_ZTVN13uCnsTinyChain11cChainGroup5MyDTIE,
+008612f8,_ZTVN13uCnsTinyChain11cChainGroupE,
+00861348,_ZTVN13uCnsTinyChain5MyDTIE,
 00861370,_ZTVN13uGUIScheduler5MyDTIE,
 00861384,_ZTVN13uGUISubtitles5MyDTIE,
 00861398,_ZTVN13uGUISubtitles9Subtitles5MyDTIE,
@@ -1842,6 +1849,9 @@ vaddr,name,unit
 00910138,_ZN6uCnsIK9JointInfo3DTIE,
 0091015c,_ZN15uCnsJointOffset3DTIE,
 00910180,_ZN10uCnsMatrix3DTIE,
+009101a4,_ZN13uCnsTinyChain3DTIE,
+009101c8,_ZN13uCnsTinyChain10cChainNode3DTIE,
+009101ec,_ZN13uCnsTinyChain11cChainGroup3DTIE,
 00910210,_ZN19uColorCorrectFilter3DTIE,
 00910234,_ZN19uColorCorrectFilter9Corrector3DTIE,
 00910258,_ZN11uConstraint3DTIE,
