@@ -4,6 +4,8 @@
 #include "engine/Unk0017b300.h"
 #include "engine/uModel.h"
 
+#include <float.h>
+
 uChain::MyDTI uChain::DTI("uChain", dtiOf<uJointAnimator>(), sizeof(uChain));
 
 MT_NEW_INSTANCE(uChain)
@@ -121,8 +123,8 @@ bool uChain::FUN_00621af8() {
     return true;
 }
 
-// NON_MATCHING: the same code, but the original's constant table starts with an unread pair of zero words, so each
-// of its offsets into the table is 8 larger.
+// NON_MATCHING: the same code, but the original's constant table starts with the null member pointer that
+// FUN_006281f8 passes, so each of its offsets into the table is 8 larger.
 #ifdef NON_MATCHING
 void uChain::vf10(MtPropertyList* list) {
     uJointAnimator::vf10(list);
@@ -251,12 +253,43 @@ void uChain::FUN_00624a44(u32 num) {
     unkC8 = num;
 }
 
+// NON_MATCHING: the same operations; the original loads the coordinates of the two corners in another order and
+// keeps them in other registers.
+#ifdef NON_MATCHING
+void uChain::FUN_006281f8() {
+    if (!mScrCollision && !mColliderCollision) {
+        return;
+    }
+    MtVector3 max(-FLT_MAX, -FLT_MAX, -FLT_MAX);
+    MtVector3 min(FLT_MAX, FLT_MAX, FLT_MAX);
+    for (u32 i = 0; i < mCP.mChainInfoNum; i++) {
+        const Unk006248ec::Info& info = mpChain->mpChainInfo[i];
+        const Unk006248ec::Node* node = info.getNodes();
+        const Unk00613eac* state = mpNodes[i];
+        for (u32 j = 0; j < info.mNodeNum; j++) {
+            MtVector3 r(node[j].unk38, node[j].unk38, node[j].unk38);
+            MtVector3 hi = state[j].unk60 + r;
+            MtVector3 lo = state[j].unk60 - r;
+            max = MtVector3(MtMax(max.x, hi.x), MtMax(max.y, hi.y), MtMax(max.z, hi.z));
+            min = MtVector3(MtMin(min.x, lo.x), MtMin(min.y, lo.y), MtMin(min.z, lo.z));
+        }
+    }
+    unk198.unk10.min = min;
+    unk198.unk10.max = max;
+    if (mScrCollision) {
+        Unk0017b300 param(0x7fffffff, COLLISION_FILTER, 0, 0, 10, 0, 1, 1, 0, true);
+        param.FUN_0017b0a0(mSbcType, mSbcFilter, 1, 1);
+        sCollision::getInstance()->FUN_001537e0(&unk198, &unk164, param);
+    }
+}
+#endif
+
 s8 uChain::FUN_0062a1b8() {
     return mColliderCollision;
 }
 
-// NON_MATCHING: FUN_0062b26c is put in line here, as this is its only caller so far. With FUN_006273b4, which also
-// calls it, this compiles as the original.
+// NON_MATCHING: FUN_0062b26c is put in line here, as nothing else in this file calls it. The original's other caller,
+// FUN_006273b4, is not written.
 #ifdef NON_MATCHING
 void uChain::FUN_0062a1c4(bool value) {
     if (value) {
@@ -267,6 +300,19 @@ void uChain::FUN_0062a1c4(bool value) {
     }
 }
 #endif
+
+void uChain::FUN_0062a210() {
+    if (mForcedInvalid || !mpColModel || !mStaticColEnable) {
+        return;
+    }
+    for (u32 i = 0; i < mCP.mColInfoNum; i++) {
+        if (mpColNodes[i].unk00 & 1) {
+            mpColNodes[i].unkA8 = mpColNodes[i].unkB8 = mpColNodes[i].unk98;
+            mpColNodes[i].unkD8 = mpColNodes[i].unkE8 = mpColNodes[i].unkC8;
+            mpColNodes[i].unk18 = mpColNodes[i].unk58;
+        }
+    }
+}
 
 void uChain::FUN_0062b214(u32 a, u32 b, nCollision::cCollisionNode* node, u32 c, u32 d, u32 e, u32 f, u32 index) {
     if (!mForcedInvalid) {
@@ -291,8 +337,7 @@ void uChain::FUN_0062b26c() {
     mColliderCollision = 1;
 }
 
-// NON_MATCHING: its pointer to FUN_0062b214 is in vf10's constant table, and two loads of the first call come in
-// another order.
+// NON_MATCHING: two loads of the first call to sCollision come in another order.
 #ifdef NON_MATCHING
 void uChain::vf20() {
     if (!mForcedInvalid) {

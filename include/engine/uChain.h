@@ -21,7 +21,9 @@ class Unk006248ec : public cResource {
         u32 unk00; // flags; bit 0: probably the joint does not move
         u16 mJointNo;
         u8 unk06;
-        char unk07[0x55];
+        char unk07[0x31];
+        f32 unk38; // probably how thick the joint is
+        char unk3C[0x20];
     };
 
     // A chain.
@@ -84,7 +86,10 @@ class uChain : public uJointAnimator {
     struct Unk00613eac {
         Unk00613eac();
 
-        char unk00[0x140];
+        MtMatrix unk00; // the unit matrix at first
+        char unk40[0x20];
+        MtVector3 unk60; // probably where the joint is
+        char unk70[0xD0];
     };
 
     // Probably a shape of mpCollision at work. Named after its constructor.
@@ -92,7 +97,17 @@ class uChain : public uJointAnimator {
         Unk00613e54();
         ~Unk00613e54();
 
-        char unk00[0x118];
+        u32 unk00; // flags; bit 0: in use
+        char unk04[0x14];
+        MtMatrix unk18; // unk58 as it was at the last step
+        MtMatrix unk58;
+        MtVector4 unk98;
+        MtVector4 unkA8; // unk98 as it was
+        MtVector4 unkB8; // unk98 as it was
+        MtVector3 unkC8;
+        MtVector3 unkD8; // unkC8 as it was
+        MtVector3 unkE8; // unkC8 as it was
+        char unkF8[0x20];
     };
 
     // The piece of work that "mChainJob" shows. Named after its vtable.
