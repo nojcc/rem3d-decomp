@@ -4,7 +4,11 @@
 #include "engine/uBaseEffect.h"
 
 class cDraw;
+class cParticleGenerator;
 class cParticleManager;
+struct Unk0028b260;
+struct Unk0029262c;
+struct Unk002798bc;
 
 // An effect. The members that are declared as properties have the engine's names; the others are named after their
 // offsets.
@@ -100,13 +104,15 @@ class uEffect : public uBaseEffect {
     virtual bool vfC8() const;
     virtual bool vfCC() const;
     virtual bool vfD0(u32 mode, const MtVector3& step, MtVector3& pos, f32 scale);
-    virtual void vfD4();
+    virtual void vfD4(cParticleGenerator* generator, Unk0029262c* particle, f32 arg2); // a particle generator's hook
     virtual bool vfD8();
     virtual void vfDC();
     virtual void vfE0();
-    virtual void vfE4();
-    virtual bool vfE8();
-    virtual void vfEC();
+    // Hooks of a particle generator: one particle's start, its step, and the drawing of them all.
+    virtual void vfE4(cParticleGenerator* generator, Unk0029262c* particle, Unk0028b260* record, Unk002798bc* info,
+                      f32 arg4);
+    virtual bool vfE8(cParticleGenerator* generator, Unk0029262c* particle, Unk0028b260* record, u32 arg3);
+    virtual void vfEC(cParticleGenerator* generator);
     virtual void vfF0();
     virtual void setEffectList(rEffectList* list);
 

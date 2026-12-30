@@ -5146,7 +5146,7 @@ vaddr,name,mangled
 00664980,uEffect::FUN_00664980,_ZN7uEffect12FUN_00664980EPKS_
 00664994,uEffect::setChildWaitFrame,_ZN7uEffect17setChildWaitFrameEj
 00664c9c,uEffect::vfB8,_ZN7uEffect4vfB8EjjRK9MtVector4
-00664cc4,uEffect::vfD4,_ZN7uEffect4vfD4Ev
+00664cc4,uEffect::vfD4,_ZN7uEffect4vfD4EP18cParticleGeneratorP11Unk0029262cf
 00664cc8,uEffect::vfD8,_ZN7uEffect4vfD8Ev
 00664cd0,uEffect::setJointUpdateFlag,_ZN7uEffect18setJointUpdateFlagEb
 00664ce8,uEffect::FUN_00664ce8,_ZN7uEffect12FUN_00664ce8Ebj
@@ -5158,11 +5158,11 @@ vaddr,name,mangled
 00665b04,uEffect::FUN_00665b04,_ZN7uEffect12FUN_00665b04Eb
 00665b1c,uEffect::FUN_00665b1c,_ZN7uEffect12FUN_00665b1cEv
 00665bfc,uEffect::vfF0,_ZN7uEffect4vfF0Ev
-00665c00,uEffect::vfE4,_ZN7uEffect4vfE4Ev
-00665c04,uEffect::vfE8,_ZN7uEffect4vfE8Ev
+00665c00,uEffect::vfE4,_ZN7uEffect4vfE4EP18cParticleGeneratorP11Unk0029262cP11Unk0028b260P11Unk002798bcf
+00665c04,uEffect::vfE8,_ZN7uEffect4vfE8EP18cParticleGeneratorP11Unk0029262cP11Unk0028b260j
 00666dac,uEffect::vfD0,_ZN7uEffect4vfD0EjRK9MtVector3RS0_f
 00666f94,uEffect::vfB4,_ZN7uEffect4vfB4Ev
-00666f98,uEffect::vfEC,_ZN7uEffect4vfECEv
+00666f98,uEffect::vfEC,_ZN7uEffect4vfECEP18cParticleGenerator
 00666f9c,uEffect::vfDC,_ZN7uEffect4vfDCEv
 00666fa0,uEffect::vfE0,_ZN7uEffect4vfE0Ev
 00666fa8,uEffect::vf2C,_ZN7uEffect4vf2CEP5cDraw

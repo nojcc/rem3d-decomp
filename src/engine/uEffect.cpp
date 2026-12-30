@@ -197,7 +197,7 @@ MtVector3 uEffect::vfBC(u32 a, u32 b, const MtVector3& value) {
     return value;
 }
 
-void uEffect::vfD4() {
+void uEffect::vfD4(cParticleGenerator*, Unk0029262c*, f32) {
 }
 
 bool uEffect::vfD8() {
@@ -255,10 +255,10 @@ void uEffect::setParentSymmetryMode(bool mode) {
 void uEffect::vfF0() {
 }
 
-void uEffect::vfE4() {
+void uEffect::vfE4(cParticleGenerator*, Unk0029262c*, Unk0028b260*, Unk002798bc*, f32) {
 }
 
-bool uEffect::vfE8() {
+bool uEffect::vfE8(cParticleGenerator*, Unk0029262c*, Unk0028b260*, u32) {
     return true;
 }
 
@@ -272,7 +272,7 @@ bool uEffect::vfD0(u32 mode, const MtVector3& step, MtVector3& pos, f32 scale) {
 void uEffect::vfB4() {
 }
 
-void uEffect::vfEC() {
+void uEffect::vfEC(cParticleGenerator*) {
 }
 
 void uEffect::vfDC() {
