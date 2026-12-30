@@ -11,8 +11,13 @@ namespace mercs {
 
 class rCollisionAdjust;
 class uCharaBase;
+class uPlayer;
 
-struct Unk005e5688; // what only the part knows
+// What FUN_005e5688 gives; only the member used is declared. Probably a hit.
+struct Unk005e5688 {
+    char unk00[0x90];
+    uPlayer* unk90; // probably who was hit
+};
 
 // One of what a cFightCollision holds; its class is unknown.
 struct Unk005ed758 {

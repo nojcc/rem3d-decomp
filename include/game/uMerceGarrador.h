@@ -5,6 +5,8 @@
 
 namespace mercs {
 
+class cMerceGarradorStateBaseNet;
+
 // Probably the squared distances at which its damage from a hit falls.
 extern const f32 DAT_0081470c[3];
 
@@ -21,6 +23,10 @@ class uMerceGarrador : public uMerceEnemy {
 
     // Probably the sound of a hit on part 1. The name is ours.
     static const u32 SE_PART_1 = 45;
+
+    s32 FUN_0050889c(MtVector3& pos);                   // probably the strength of the noise it hears, and where
+    cMerceGarradorStateBaseNet* FUN_005095a4();         // probably fills the one it keeps
+    void FUN_00509ac8(cMerceGarradorStateBaseNet* net); // probably fills one
 
     char unk1384[0x14c];
 };

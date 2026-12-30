@@ -233,7 +233,7 @@ class uMerceEnemy : public uEnemyBase {
     u8 unk1138;        // probably the kind of damage
     u8 unk1139;
     MtVector3 unk1140;
-    u8 unk1150;
+    s8 unk1150;
     u32 unk1154; // probably the kind of action
     u32 unk1158;
     f32 unk115C; // probably the damage counted so far
