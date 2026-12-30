@@ -1,8 +1,6 @@
 #include "engine/sPad.h"
 #include "engine/sMain.h"
 
-extern const MtPoint DAT_008bfd00;
-
 sPad* sPad::mpInstance;
 
 MT_NEW_INSTANCE(sPad)

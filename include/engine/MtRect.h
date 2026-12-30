@@ -20,6 +20,8 @@ struct __attribute__((aligned(8))) MtSize {
     }
 };
 
+extern const MtPoint DAT_008bfd00; // zero
+
 struct MtRect {
     s32 l, t, r, b;
 
