@@ -1,4 +1,5 @@
 #include "engine/sCollision.h"
+#include "engine/Unk0017b300.h"
 
 #include "engine/MtMath.h"
 
@@ -227,6 +228,159 @@ void sCollision::vf1C() {
     }
 }
 #endif
+
+void Unk0017b300::FUN_0017b088(MtObject* object, Func func, MtObject* value) {
+    unk14 = object;
+    unk18 = func;
+    unk20 = value;
+}
+
+void Unk0017b300::FUN_0017b0a0(u32 type, u32 filter, u32 groupBit, u32) {
+    unk00 = type;
+    unk08 = filter;
+    unk04 = groupBit;
+    unkBF = true;
+}
+
+void Unk0017b300::FUN_0017b0b4(u32 value, u32 other, bool first, bool second) {
+    unk44 = value;
+    unk48 = other;
+    unkBA = first;
+    unkBD = second;
+}
+
+void Unk0017b300::FUN_0017b0cc(bool value, f32 length) {
+    unk44 |= 0x80000000;
+    if (value) {
+        unk44 |= 0x40000000;
+        unkBB = false;
+        unkBC = false;
+        unk60 = 0.0f;
+    } else {
+        unkBB = true;
+        unkBC = false;
+        unk60 = 0.0f;
+    }
+    unk50 = 0.1f;
+    unk6C = length;
+}
+
+void Unk0017b300::FUN_0017b128(f32 length, f32 radius) {
+    unk44 |= 0x20000000;
+    unk64 = length;
+    unk68 = radius * radius;
+}
+
+#ifdef NON_MATCHING
+// 0017b144. The original sets the padding of unkA8 only where it assigns it; ours also sets it before.
+Unk0017b300::Unk0017b300(const Unk0017b300& other)
+    : unk00(other.unk00), unk04(other.unk04), unk08(other.unk08), unk0C(other.unk0C), unk10(other.unk10),
+      unk14(other.unk14), unk18(other.unk18), unk20(other.unk20), unk24(other.unk24), unk28(other.unk28),
+      unk30(other.unk30), unk34(other.unk34), unk38(other.unk38), unk3C(other.unk3C), unk40(other.unk40),
+      unk44(other.unk44), unk48(other.unk48), unk4C(other.unk4C), unk50(other.unk50), unk54(other.unk54),
+      unk58(other.unk58), unk5C(other.unk5C), unk60(other.unk60), unk64(other.unk64), unk68(other.unk68),
+      unk6C(other.unk6C), unk70(other.unk70) {
+    unk78 = other.unk78;
+    unk88 = other.unk88;
+    unk98 = other.unk98;
+    unkA8 = other.unkA8;
+    unkB8 = other.unkB8;
+    unkB9 = other.unkB9;
+    unkBA = other.unkBA;
+    unkBB = other.unkBB;
+    unkBC = other.unkBC;
+    unkBD = other.unkBD;
+    unkBE = other.unkBE;
+    unkBF = other.unkBF;
+    unkC0 = other.unkC0;
+    unkC1 = other.unkC1;
+    unkC2 = other.unkC2;
+}
+#endif
+
+Unk0017b300::Unk0017b300(u32 type, u32 filter, Func, u32, u32 b, u32, u32, u32 groupBit, u32 e, bool f) {
+    unk00 = type;
+    unk04 = groupBit;
+    unk08 = filter;
+    unk10 = 15;
+    unk14 = 0;
+    unk18 = 0;
+    unk20 = 0;
+    unk24 = 0;
+    unk28 = 0;
+    unk30 = 0;
+    unk34 = 0;
+    unk38 = 0;
+    unk3C = 0;
+    unk40 = false;
+    unk44 = e;
+    unk48 = b;
+    unk4C = 3;
+    unk50 = 0.1f;
+    unk54 = 0.0f;
+    unk58 = 0.0f;
+    unk5C = 0.001f;
+    unk60 = 5.0f;
+    unk64 = 0.1f;
+    unk68 = 0.25f;
+    unk70 = 0;
+    unkA8 = DAT_008edab0;
+    unkB8 = false;
+    unkB9 = false;
+    unkBA = f;
+    unkBB = false;
+    unkBC = false;
+    unkBD = false;
+    unkBE = true;
+    unkBF = true;
+    unkC0 = true;
+    unkC1 = false;
+    unkC2 = true;
+}
+
+Unk0017b300& Unk0017b300::operator=(const Unk0017b300& other) {
+    unk00 = other.unk00;
+    unk08 = other.unk08;
+    unk04 = other.unk04;
+    unk10 = other.unk10;
+    unk14 = other.unk14;
+    unk18 = other.unk18;
+    unk20 = other.unk20;
+    unk24 = other.unk24;
+    unk28 = other.unk28;
+    unk30 = other.unk30;
+    unk34 = other.unk34;
+    unk38 = other.unk38;
+    unk3C = other.unk3C;
+    unk40 = other.unk40;
+    unk44 = other.unk44;
+    unk48 = other.unk48;
+    unk4C = other.unk4C;
+    unk50 = other.unk50;
+    unk54 = other.unk54;
+    unk58 = other.unk58;
+    unk5C = other.unk5C;
+    unk60 = other.unk60;
+    unk64 = other.unk64;
+    unk68 = other.unk68;
+    unk6C = other.unk6C;
+    unk70 = other.unk70;
+    unk78 = other.unk78;
+    unk88 = other.unk88;
+    unk98 = other.unk98;
+    unkA8 = other.unkA8;
+    unkB8 = other.unkB8;
+    unkB9 = other.unkB9;
+    unkBA = other.unkBA;
+    unkBB = other.unkBB;
+    unkBC = other.unkBC;
+    unkBE = other.unkBE;
+    unkBF = other.unkBF;
+    unkC0 = other.unkC0;
+    unkC1 = other.unkC1;
+    unkC2 = other.unkC2;
+    return *this;
+}
 
 sCollision::Sbc* sCollision::FUN_0017b5f4(u32 index) {
     return getSbc(index);

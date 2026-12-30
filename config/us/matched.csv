@@ -229,6 +229,13 @@ address,name,unit
 00173294,_ZN10sCollision12FUN_00173294Ef,src/engine/sCollision
 00174298,_ZN10sCollision12FUN_00174298Ev,src/engine/sCollision
 00178f18,_ZN10sCollision3Sbc5PartsD0Ev,src/engine/sCollisionSbc
+0017b088,_ZN11Unk0017b30012FUN_0017b088EP8MtObjectMS0_FvvES1_,src/engine/sCollision
+0017b0a0,_ZN11Unk0017b30012FUN_0017b0a0Ejjjj,src/engine/sCollision
+0017b0b4,_ZN11Unk0017b30012FUN_0017b0b4Ejjbb,src/engine/sCollision
+0017b0cc,_ZN11Unk0017b30012FUN_0017b0ccEbf,src/engine/sCollision
+0017b128,_ZN11Unk0017b30012FUN_0017b128Eff,src/engine/sCollision
+0017b300,_ZN11Unk0017b300C1EjjM8MtObjectFvvEjjjjjjb,src/engine/sCollision
+0017b420,_ZN11Unk0017b300aSERKS_,src/engine/sCollision
 0017b5cc,_ZN10sCollision4vf18Ev,src/engine/sCollision
 0017b5f4,_ZN10sCollision12FUN_0017b5f4Ej,src/engine/sCollision
 0017b61c,_ZN10sCollision7SbcInfo4vf18Ev,src/engine/sCollisionSbcInfo

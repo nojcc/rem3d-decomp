@@ -172,6 +172,7 @@ vaddr,name,unit
 00839ef0,.constdata,src/engine/rConstraint
 0083a0cc,.constdata,src/engine/rLtSoundSource
 0083a1a8,.constdata,src/engine/sAI
+0083a568,.constdata,src/engine/sCollision
 0083ab30,.constdata,src/engine/sCollisionCollider
 0083ae00,DAT_0083ae00,
 0083ae20,DAT_0083ae20,
