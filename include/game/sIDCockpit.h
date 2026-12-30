@@ -12,6 +12,7 @@ class uItem;
 class Unk004b6534 {
   public:
     void FUN_004b6534(uItem* item, uCharaBase* owner);
+    void FUN_004b66e8(uItem* item, bool arg);
 };
 
 // Only the slots used are declared.

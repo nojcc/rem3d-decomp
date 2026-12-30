@@ -13,7 +13,9 @@
 #include "game/classId.h"
 #include "game/sActionCommand.h"
 #include "game/sGameCamera.h"
+#include "game/sGameConfig.h"
 #include "game/sGameEffect.h"
+#include "game/sIDCockpit.h"
 #include "game/sNetworkManage.h"
 #include "game/sSoundManager.h"
 #include "game/uBioSoundMotionSe.h"
@@ -24,13 +26,18 @@
 #include "game/uWeapon.h"
 
 extern template class MtSingleton<mercs::sActionCommand>;
+extern template class MtSingleton<mercs::sGameConfig>;
 extern template class MtSingleton<mercs::sGameEffect>;
+extern template class MtSingleton<mercs::sIDCockpit>;
 extern template class MtSingleton<mercs::sNetworkManage>;
 extern template class MtSingleton<mercs::sSoundManager>;
 
 extern const char DAT_00815ab8[]; // the path of this file, for the checks
+extern const u32 DAT_00812518;    // probably the buttons of an action command
 
 namespace mercs {
+
+extern const f32 DAT_008b47f0[]; // probably an offset
 
 MtObject* uPlayer::MyDTI::newInstance() const {
     return 0;
@@ -420,6 +427,122 @@ void uPlayer::FUN_0058670c() {
         mStateManager->FUN_00518514(unkED4, 0, 0);
     }
     unkED0 = 2;
+}
+
+#ifdef NON_MATCHING
+// The original loads the 0 for FUN_00497708 between the two loads that reach the system; here after both.
+bool uPlayer::FUN_00586dec(u32 arg1, u32 serial) {
+    Unk005ed758* found = 0;
+    for (s32 i = 0; i < mAttackCollision->unk10; i++) {
+        Unk005ed758* part = mAttackCollision->FUN_005ed758(i);
+        if (part && part->FUN_005e5688(0) && part->unk331) {
+            found = part;
+            if (unkF49) {
+                uPlayer* target = part->FUN_005e5688(0)->unk90;
+                if (target && isEnemyId(target->getDTI()->mID)) {
+                    if (serial == target->getSerialID()) {
+                        sGameConfig::getInstance()->FUN_00497708(0);
+                        unkF49 = 0;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    if (!found) {
+        return false;
+    }
+    if ((FUN_006fc83c() & ID_CHARACTER_MASK) == ID_PL_REBECCA && (arg1 == 6 || arg1 == 7)) {
+        cCharaEffect::Handle effect;
+        MtMatrix m;
+        translation(found->FUN_005e56c0(0), m);
+        mCharaEffect->FUN_005c4e58(30, -1, &effect);
+        effect.FUN_005c6694(m);
+    }
+    return true;
+}
+#endif
+
+#ifdef NON_MATCHING
+// The original clears the bit of mDrawView in the value before it puts the value in, here the mask does both; and it
+// tests isOn again for both ways before the call, where here one way goes past the test.
+void uPlayer::FUN_00587740(bool isOn, bool arg) {
+    if (FUN_005861c4() != static_cast<sGameCamera*>(DAT_008be7a8)->unkD8C) {
+        return;
+    }
+    if (isOn) {
+        mDrawView = getDrawView() | 1;
+    } else {
+        mDrawView = getDrawView() & ~1;
+    }
+    uWeapon* weapon = static_cast<uWeapon*>(mItemPack->vf18(mItemPack->unk2C));
+    if (weapon) {
+        u32 kind = getIdKind(weapon->FUN_006fc83c());
+        if (kind == ID_WP_RLF_S75 || kind == ID_WP_RKT_LAUNCHER) {
+            if (isOn) {
+                weapon->mDrawView = weapon->getDrawView() | 1;
+            } else {
+                weapon->mDrawView = weapon->getDrawView() & ~1;
+            }
+        }
+    }
+    sIDCockpit::getInstance()->unk24->FUN_004b66e8(isOn ? 0 : weapon, arg);
+}
+#endif
+
+#ifdef NON_MATCHING
+// The original loads one 0 before it tests the state and uses it for the pad's number too; here each way loads its own.
+void uPlayer::FUN_005874b0(s32 state) {
+    if (state == -1) {
+        FUN_00586568();
+        return;
+    }
+    if (unkED4 != state) {
+        u32 button = DAT_00812518;
+        u16 no = 0x104;
+        if (state == 56) {
+            button = sPad::mpInstance->FUN_004d31f4(0) == 2 ? 0x100 : 0x200;
+            no = 0x110;
+        }
+        unkECC->FUN_0049cf98(button, 0x10);
+        unkECC->FUN_0049c7e8(no, 0.0f);
+        if (state == 11) {
+            Unk0049d4ec* mark = unkECC->FUN_0049d4ec(8, 2.0f);
+            mark->unk30 = DAT_008b47f0[1] + 10.0f;
+            mark->unk20 = unkEE0;
+        } else {
+            unkECC->FUN_0049d4ec(0, 2.0f);
+        }
+        unkECC->vf1C();
+        uActionIcon* icon = unkECC->unk8C;
+        if (icon) {
+            s32 id = FUN_00587fb8(state, 0);
+            if (id >= 0) {
+                icon->FUN_0049ad10(static_cast<s8>(id), true);
+            }
+        }
+    }
+    unkED0 = 1;
+    unkED4 = state;
+}
+#endif
+
+#ifdef NON_MATCHING
+// The original forms the address of each motion but the first two it stores to; here the offsets are folded into the
+// stores.
+void uCharaBase::FUN_0058789c() {
+    getMotion(0)->mBlend = 1.0f;
+    getMotion(2)->mBlend = 0.0f;
+    getMotion(3)->mBlend = 0.0f;
+    getMotion(1)->mBlend = 0.0f;
+    getMotion(4)->mBlend = 0.0f;
+    getMotion(5)->mBlend = 0.0f;
+}
+#endif
+
+bool uCharaBase::FUN_0070dd3c() const {
+    u32 id = getDTI()->mID & ID_CHARACTER_MASK;
+    return id != ID_PL_CHRIS && id != ID_PL_HUNK && id != ID_PL_BARRY && id != ID_PL_KRAUSER && id != ID_PL_WESKER;
 }
 
 void uPlayer::FUN_00583d3c(f32 value, bool isSound) {

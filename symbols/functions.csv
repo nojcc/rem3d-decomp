@@ -2143,6 +2143,7 @@ vaddr,name,mangled
 00494578,cWind::~cWind,_ZN5cWindD0Ev
 004947cc,mercs::sGameFlags::FUN_004947cc,_ZN5mercs10sGameFlags12FUN_004947ccEj
 004975e0,mercs::sAchievement::FUN_004975e0,_ZN5mercs12sAchievement12FUN_004975e0Ej
+00497708,mercs::sGameConfig::FUN_00497708,_ZN5mercs11sGameConfig12FUN_00497708Ej
 00497900,mercs::sAchievement::FUN_00497900,_ZN5mercs12sAchievement12FUN_00497900Ej
 004984e0,mercs::sGameConfig::vf10,_ZN5mercs11sGameConfig4vf10EP14MtPropertyList
 00498890,mercs::sGameConfig::vf1C,_ZN5mercs11sGameConfig4vf1CEv
@@ -2161,6 +2162,9 @@ vaddr,name,mangled
 0049ac98,mercs::uActionIcon::cIconParam::~cIconParam,_ZN5mercs11uActionIcon10cIconParamD0Ev
 0049ad10,mercs::uActionIcon::FUN_0049ad10,_ZN5mercs11uActionIcon12FUN_0049ad10Ejb
 0049bebc,mercs::cActionCommand::FUN_0049bebc,_ZN5mercs14cActionCommand12FUN_0049bebcEv
+0049c7e8,mercs::cActionCommand::FUN_0049c7e8,_ZN5mercs14cActionCommand12FUN_0049c7e8Etf
+0049cf98,mercs::cActionCommand::FUN_0049cf98,_ZN5mercs14cActionCommand12FUN_0049cf98Ejj
+0049d4ec,mercs::cActionCommand::FUN_0049d4ec,_ZN5mercs14cActionCommand12FUN_0049d4ecEjf
 0049ec64,mercs::cActionCommand::vf1C,_ZN5mercs14cActionCommand4vf1CEv
 0049ee30,mercs::cActionCommand::cActionCommand,_ZN5mercs14cActionCommandC1Ev
 0049eebc,mercs::cActionCommand::~cActionCommand,_ZN5mercs14cActionCommandD1Ev
@@ -2172,8 +2176,10 @@ vaddr,name,mangled
 004ab404,mercs::cArrangeListParam::FUN_004ab404,_ZN5mercs17cArrangeListParam12FUN_004ab404EPNS0_12cArrangeListEi
 004b2f70,mercs::Unk004b3048::FUN_004b2f70,_ZN5mercs11Unk004b304812FUN_004b2f70Ev
 004b3048,mercs::Unk004b3048::FUN_004b3048,_ZN5mercs11Unk004b304812FUN_004b3048Ev
+004b66e8,mercs::Unk004b6534::FUN_004b66e8,_ZN5mercs11Unk004b653412FUN_004b66e8EPNS_5uItemEb
 004ba594,mercs::Unk004ba594::FUN_004ba594,_ZN5mercs11Unk004ba59412FUN_004ba594Ev
 004ba620,mercs::cOptionMerceParameter::FUN_004ba620,_ZN5mercs21cOptionMerceParameter12FUN_004ba620Eb
+004d31f4,sPad::FUN_004d31f4,_ZN4sPad12FUN_004d31f4Ei
 004d7328,mercs::aStageBase::vf28,_ZN5mercs10aStageBase4vf28Ev
 004d7490,mercs::aStageBase::FUN_004d7490,_ZN5mercs10aStageBase12FUN_004d7490Ev
 004d7f4c,mercs::aStageBase::FUN_004d7f4c,_ZN5mercs10aStageBase12FUN_004d7f4cEv
@@ -3663,10 +3669,13 @@ vaddr,name,mangled
 00586700,mercs::uPlayer::FUN_00586700,_ZN5mercs7uPlayer12FUN_00586700Ef
 0058670c,mercs::uPlayer::FUN_0058670c,_ZN5mercs7uPlayer12FUN_0058670cEv
 00586b24,mercs::uPlayer::FUN_00586b24,_ZN5mercs7uPlayer12FUN_00586b24Ev
+00586dec,mercs::uPlayer::FUN_00586dec,_ZN5mercs7uPlayer12FUN_00586decEjj
 00586fd4,mercs::uPlayer::FUN_00586fd4,_ZN5mercs7uPlayer12FUN_00586fd4Ev
 00587288,mercs::uPlayer::FUN_00587288,_ZN5mercs7uPlayer12FUN_00587288EPNS_10uCharaBaseEjj
 00587470,mercs::uPlayer::FUN_00587470,_ZN5mercs7uPlayer12FUN_00587470Ev
+005874b0,mercs::uPlayer::FUN_005874b0,_ZN5mercs7uPlayer12FUN_005874b0Ei
 00587730,mercs::uPlayer::FUN_00587730,_ZN5mercs7uPlayer12FUN_00587730Ef
+00587740,mercs::uPlayer::FUN_00587740,_ZN5mercs7uPlayer12FUN_00587740Ebb
 0058787c,mercs::uPlayer::FUN_0058787c,_ZN5mercs7uPlayer12FUN_0058787cEv
 0058789c,mercs::uCharaBase::FUN_0058789c,_ZN5mercs10uCharaBase12FUN_0058789cEv
 005878ec,mercs::uPlayer::FUN_005878ec,_ZN5mercs7uPlayer12FUN_005878ecEP9cResourcej
@@ -4146,6 +4155,7 @@ vaddr,name,mangled
 005e5334,mercs::Unk005e535c::FUN_005e5334,_ZN5mercs11Unk005e535c12FUN_005e5334Ev
 005e535c,mercs::Unk005e535c::Unk005e535c,_ZN5mercs11Unk005e535cC1Ev
 005e5688,mercs::Unk005ed758::FUN_005e5688,_ZN5mercs11Unk005ed75812FUN_005e5688Ei
+005e56c0,mercs::Unk005ed758::FUN_005e56c0,_ZN5mercs11Unk005ed75812FUN_005e56c0Ei
 005e6e2c,mercs::cStageAdjust::FUN_005e6e2c,_ZN5mercs12cStageAdjust12FUN_005e6e2cEv
 005e6eb8,mercs::cStageAdjust::FUN_005e6eb8,_ZN5mercs12cStageAdjust12FUN_005e6eb8EP9MtVector3
 005e7a00,mercs::cStageAdjust::FUN_005e7a00,_ZN5mercs12cStageAdjust12FUN_005e7a00Ej

@@ -104,6 +104,10 @@ class uPlayer : public uCharaBase {
     void FUN_00586038(u32 layer, u32 no, u32 attr, f32 interp, f32 frame, f32 speed);
     void FUN_005842a0(bool isAim); // probably goes back to the motions of standing
     void FUN_005884ec();
+    void FUN_005874b0(s32 state);           // probably puts up the action command of a state, or takes it down at -1
+    void FUN_00587740(bool isOn, bool arg); // probably goes into the view of its scope, or out of it
+    // Probably whether its attack has hit something, with what follows a hit.
+    bool FUN_00586dec(u32 arg1, u32 serial);
     s32 FUN_00587fb8(u32 state, u8 no); // probably the number of the voice or motion for a reaction, or -1
     bool FUN_005830fc();                // probably a frame of the turn; false once it has ended
     void FUN_00587288(uCharaBase* chara, u32 arg1, u32 arg2);
@@ -192,7 +196,7 @@ class uPlayer : public uCharaBase {
     f32 unkF40;
     s32 unkF44;
     u8 unkF48;
-    u8 unkF49;
+    s8 unkF49;
     u8 unkF4A;
     s8 unkF4B;
     OwnedPtr<Unk0089211c> unkF4C;

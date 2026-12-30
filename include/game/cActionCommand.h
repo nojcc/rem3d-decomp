@@ -5,6 +5,13 @@
 
 namespace mercs {
 
+// What FUN_0049d4ec gives; only the members used are declared.
+struct Unk0049d4ec {
+    char unk00[0x20];
+    MtVector3 unk20; // probably where it is shown
+    f32 unk30;       // probably how far above
+};
+
 // Only the members used are declared; the setter's name is ours.
 class cActionCommand : public MtObject {
     MT_CLASS(cActionCommand)
@@ -17,6 +24,9 @@ class cActionCommand : public MtObject {
     }
 
     void FUN_0049bebc();
+    void FUN_0049cf98(u32 button, u32 arg2);
+    void FUN_0049c7e8(u16 no, f32 arg2); // sets unk0C and the number after it
+    Unk0049d4ec* FUN_0049d4ec(u32 no, f32 arg2);
     virtual void vf18();
     virtual void vf1C();
 

@@ -110,6 +110,7 @@ vaddr,name,unit
 007aa7b8,send_tree,src/zlib/1.2.3/trees
 007adcf0,updatewindow,src/zlib/1.2.1/inflate
 007ade1c,updatewindow,src/zlib/1.2.3/inflate
+00812518,DAT_00812518,
 00812790,.constdata,src/game/cFlowManageArea
 00812a70,.constdata,src/game/rAttackParam
 00812ba8,.constdata,src/game/cCameraControlInfo
@@ -1287,6 +1288,7 @@ vaddr,name,unit
 008b4018,.data,src/game/PlayerStates
 008b4598,.data,src/game/cPulleyState
 008b4780,_ZN5mercs12DAT_008b4780E,
+008b47f0,_ZN5mercs12DAT_008b47f0E,
 008b5968,.data,src/game/cEventCollision
 008b5970,.data,src/game/rEventCollision
 008b6368,.data,src/game/cKillCount
