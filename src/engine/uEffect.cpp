@@ -767,3 +767,39 @@ const MtMatrix& uEffect::vfA4(s32 no, bool mirror) const {
 const MtMatrix& uEffect::vfA8(s32 no, bool mirror) const {
     return getParentMatrix(no, mirror);
 }
+
+bool uEffect::vf30(MtSphere* sphere) {
+    sphere->set(mPos, unk200);
+    return true;
+}
+
+#ifdef NON_MATCHING
+static inline MtVector3 axisDirection(u32 axis) {
+    switch (axis) {
+        case 0:
+            return DAT_008edae0;
+        case 1:
+            return MtVector3(-1.0f, 0.0f, 0.0f);
+        case 2:
+            return DAT_008edaf0;
+        case 3:
+            return MtVector3(0.0f, -1.0f, 0.0f);
+        case 4:
+        case 6:
+            return DAT_008edb00;
+        case 5:
+            return MtVector3(0.0f, 0.0f, -1.0f);
+        default:
+            return DAT_008edab0;
+    }
+}
+
+// 11 of 82 words differ. The choice of the axis is the original's; in the turn that follows it, the loads are
+// ordered differently and one more register is used.
+MtVector3 uEffect::FUN_006672cc(const MtVector3& angles, u32 order, u32 axis) {
+    MtMatrix matrix;
+    matrix.FUN_001248d0(angles, order);
+    MtVector3 direction = axisDirection(axis);
+    return rotate(direction, matrix);
+}
+#endif

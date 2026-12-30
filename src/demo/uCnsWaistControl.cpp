@@ -9,12 +9,6 @@ extern const char DAT_00852570[];
 
 namespace app {
 
-// The vector turned into the matrix's axes. The name is ours.
-inline MtVector3 rotate(const MtVector3& v, const MtMatrix& m) {
-    return MtVector3(m.v[0].x * v.x + m.v[1].x * v.y + m.v[2].x * v.z, m.v[0].y * v.x + m.v[1].y * v.y + m.v[2].y * v.z,
-                     m.v[0].z * v.x + m.v[1].z * v.y + m.v[2].z * v.z);
-}
-
 // Calls f on each constraint of the array. The name is ours.
 template <class F> F forEachConstraint(MtArray& array, F f) {
     uCnsBase** begin = reinterpret_cast<uCnsBase**>(array.mpArray);

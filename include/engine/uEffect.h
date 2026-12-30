@@ -119,6 +119,8 @@ class uEffect : public uBaseEffect {
     // The name is ours.
     const MtMatrix& getParentMatrix(s32 no, bool mirror) const;
 
+    // The direction of one of the axes, both ways, turned by angles.
+    static MtVector3 FUN_006672cc(const MtVector3& angles, u32 order, u32 axis);
     void FUN_00664980(const uEffect* source); // counts itself one level below source
     bool FUN_0071acf0() const;                // whether another level may be made below this one
     // These two store what the effect is set up with and then call setEffectList.

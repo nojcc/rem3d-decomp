@@ -3350,6 +3350,7 @@ address,name,unit
 006616e8,_ZN7uCamera5MyDTID1Ev,src/engine/uCamera
 006616ec,_ZN7uCameraC2Ev,src/engine/uCamera
 006617c4,_ZN7uEffect4vf84Ev,src/engine/uEffect
+00661804,_ZN7uEffect4vf30EP8MtSphere,src/engine/uEffect
 0066182c,_ZN7uEffect12setLifeFrameEj,src/engine/uEffect
 0066184c,_ZN7uEffect12setWaitFrameEj,src/engine/uEffect
 00661d84,_ZN7uEffect13setSeStopModeEb,src/engine/uEffect

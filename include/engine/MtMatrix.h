@@ -32,6 +32,8 @@ struct __attribute__((aligned(8))) MtMatrix {
     void FUN_0066c6f8(const MtVector3& eye, const MtVector3& target, const MtVector3& up);
     // Makes this a perspective projection; fovy is in radians.
     void FUN_0066d114(f32 near, f32 far, f32 fovy, f32 aspect);
+    // Makes this the rotation by angles, turned about the axes in the order order names.
+    void FUN_001248d0(const MtVector3& angles, u32 order);
     // The angles of its rotation; uCoord::getAngle picks one by its order, 0 to 5 in the order declared here.
     MtVector3 FUN_0071b420() const;
     MtVector3 FUN_0071b4fc() const;
@@ -87,6 +89,12 @@ inline MtVector4 rowTimes(const MtVector4& a, const MtMatrix& b) {
                      a.x * b.v[0].y + a.y * b.v[1].y + a.z * b.v[2].y + a.w * b.v[3].y,
                      a.x * b.v[0].z + a.y * b.v[1].z + a.z * b.v[2].z + a.w * b.v[3].z,
                      a.x * b.v[0].w + a.y * b.v[1].w + a.z * b.v[2].w + a.w * b.v[3].w);
+}
+
+// The vector turned into the matrix's axes. The name is ours.
+inline MtVector3 rotate(const MtVector3& v, const MtMatrix& m) {
+    return MtVector3(m.v[0].x * v.x + m.v[1].x * v.y + m.v[2].x * v.z, m.v[0].y * v.x + m.v[1].y * v.y + m.v[2].y * v.z,
+                     m.v[0].z * v.x + m.v[1].z * v.y + m.v[2].z * v.z);
 }
 
 // The point moved by the matrix. The name is ours.
