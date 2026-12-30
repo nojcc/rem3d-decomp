@@ -8,6 +8,8 @@
 #include "engine/rEffectList.h"
 #include "engine/uCoord.h"
 
+class cDraw;
+
 // Tables of 4096 random numbers: any 32 bits, and from 0 to 1. Probably.
 extern const u32 DAT_008b6588[];
 extern const f32 DAT_008ba588[];
@@ -21,6 +23,11 @@ class uBaseEffect : public uCoord {
     struct Unk180 {
         Unk180() {
             fill(1.0f);
+        }
+        // The value of a view, the first one's for a view past the eighth.
+        f32 get(u32 no) const {
+            const f32* values = unk00;
+            return no < 8 ? values[no] : values[0];
         }
         void fill(f32 value) {
             for (u32 i = 0; i < 8; i++) {
@@ -78,6 +85,7 @@ class uBaseEffect : public uCoord {
     void FUN_001d3424(); // arguments not known; ends the effect
     bool FUN_001d3dbc(); // ends the effect the way mEndType says
     void setKillNo(u32 no);
+    bool FUN_006be944(cDraw* context); // probably whether the effect is left out of this drawing
     // How the primitives of particles made from the record are drawn.
     u32 FUN_006be484(const rEffectList::ParticleParam* param) const;
     // The first words of a particle's primitive.

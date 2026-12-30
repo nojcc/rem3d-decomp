@@ -25,6 +25,15 @@ class uEffect : public uBaseEffect {
         virtual void vf28();
         virtual void vf2C(u32 value);
         virtual void vf30();
+        virtual void vf34();                                        // arguments not known
+        virtual void vf38();                                        // arguments not known
+        virtual void vf3C();                                        // arguments not known
+        virtual void vf40();                                        // arguments not known
+        virtual void vf44();                                        // arguments not known
+        virtual void vf48();                                        // arguments not known
+        virtual void vf4C();                                        // arguments not known
+        virtual void vf50();                                        // arguments not known
+        virtual void vf54(cDraw* context, s32 alpha, void* buffer); // probably draws
 
         u32 unk04;
         Unk1F0* mpNext;
@@ -34,6 +43,8 @@ class uEffect : public uBaseEffect {
         const MtMatrix* unk14; // probably that joint's matrix
         char unk18[0x24];
         u32 unk3C;
+        u32 unk40 : 8; // probably the views it is drawn in
+        u32 unk40_8 : 24;
     };
 
     // One for each joint, probably. The name is ours.

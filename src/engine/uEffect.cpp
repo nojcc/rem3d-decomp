@@ -1,6 +1,7 @@
 #include "engine/uEffect.h"
 
 #include "engine/MtPropertyList.h"
+#include "engine/cDraw.h"
 #include "engine/rEffectList.h"
 #include "engine/sEffect.h"
 #include "engine/uModel.h"
@@ -781,6 +782,40 @@ void uEffect::FUN_0066483c() {
         }
     }
 }
+
+#ifdef NON_MATCHING
+// 3 of 89 words differ: the generator's views are cut out of their word before the drawing's are loaded, and here
+// after.
+void uEffect::vf2C(cDraw* context) {
+    if (!mpEffectList || getSleepMode() || (mFlag & 0x80000)) {
+        return;
+    }
+    uEffect* parent = unk1D0;
+    if (parent && (parent->getBeFlag() == 2 || parent->getBeFlag() == 1) && parent->unk1D4 == unk1D4 &&
+        parent->mGeneratorNum && !parent->isDrawOn()) {
+        return;
+    }
+    if (FUN_006be944(context)) {
+        return;
+    }
+    s32 alpha = static_cast<s32>(mTransparency.get(context->mState.unkB4_1) * 256.0f);
+    if (!alpha) {
+        return;
+    }
+    void* buffer = 0;
+    if (unk1C0) {
+        buffer = sEffect::getInstance()->FUN_0065e38c(context->unk48, unk1C0);
+    }
+    for (Unk1F0* generator = unk1F0; generator; generator = generator->mpNext) {
+        if (generator->unk0C & 2) {
+            u32 views = generator->unk40;
+            if (views & context->mState.unkB4_16) {
+                generator->vf54(context, alpha, buffer);
+            }
+        }
+    }
+}
+#endif
 
 #ifdef NON_MATCHING
 static inline MtVector3 axisDirection(u32 axis) {
