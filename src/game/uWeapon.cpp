@@ -410,6 +410,68 @@ void uWeapon::FUN_0058e7c4() {
     effect.FUN_005c6694(matrix);
 }
 
+// NON_MATCHING: the original keeps the constant 1 and this + 0xe00 in saved registers from the start, and
+// stores unkE39 with that register. 170 words against 170, 13 off.
+#ifdef NON_MATCHING
+inline bool isHandGrenade(u32 id) {
+    switch (id) {
+        case ID_WP_GND_HAND:
+        case ID_WP_GND_FLASH:
+        case ID_WP_GND_HAND_EM:
+        case ID_WP_GND_FLASH_EM:
+            return true;
+    }
+    return false;
+}
+
+void uWeapon::FUN_0058e958() {
+    if (unkE34 & 0x10) {
+        if (mAttackCollision->unk10 > 0) {
+            Unk005ed758* hit = mAttackCollision->FUN_005ed758(0);
+            if (hit && !unkE39 && hit->unkE9 == 1) {
+                unkE39 = 1;
+            }
+        }
+        if (mAttackCollision->unk10 > 0) {
+            Unk005ed758* hit = mAttackCollision->FUN_005ed758(0);
+            if (hit && unkE39 == 1 && hit->unkE9 == 0) {
+                const MtVector3& pos = getPos();
+                if (FUN_006fc83c() == ID_WP_ARCHERY_ARROW) {
+                    mMotionSe->FUN_005ace84(100, pos);
+                }
+                if (FUN_006fc83c() == ID_WP_ARROW || FUN_006fc83c() == ID_WP_ARROW2) {
+                    mMotionSe->FUN_005ad1fc();
+                    mMotionSe->FUN_005ace84(2, pos);
+                    mMotionSe->FUN_005acddc(7);
+                }
+                if (FUN_006fc83c() != ID_WP_AXE && FUN_006fc83c() != ID_WP_BOTTLE) {
+                    FUN_0058cfb0();
+                }
+            }
+            if (unkE34 & 0x200) {
+                if (!isHandGrenade(FUN_006fc83c()) && hit) {
+                    if (hit->FUN_005e5688(0)) {
+                        FUN_005937b8(DAT_008edab0, 0);
+                    }
+                }
+            }
+        }
+        if (unkE34 & 4) {
+            f32 length = unkE40.length();
+            if (unkE3C == 0.0f) {
+                FUN_0058cfb0();
+            } else if (unkE3C < length) {
+                unkE40 *= 1.0f / unkE40.length() * unkE3C;
+                unkE3C = 0.0f;
+            } else {
+                unkE3C -= length;
+            }
+        }
+        FUN_004ef5b8(unkE40 * getDeltaTime());
+    }
+}
+#endif
+
 void uWeapon::FUN_0058ed20(u32 type, s32 arg2) {
     u32 no = FUN_006fc83c();
     if (no != ID_WP_GND_HAND && no != ID_WP_GND_FLASH && no != ID_WP_GND_HAND_EM && no != ID_WP_GND_FLASH_EM &&

@@ -2568,6 +2568,7 @@ vaddr,name,mangled
 004ef214,mercs::uMerceEnemy::FUN_004ef214,_ZN5mercs11uMerceEnemy12FUN_004ef214Ef
 004ef230,mercs::uCharaBase::FUN_004ef230,_ZN5mercs10uCharaBase12FUN_004ef230ERK9MtVector3
 004ef364,mercs::uCharaBase::FUN_004ef364,_ZN5mercs10uCharaBase12FUN_004ef364Ev
+004ef5b8,mercs::uCharaBase::FUN_004ef5b8,_ZN5mercs10uCharaBase12FUN_004ef5b8ERK9MtVector3
 004ef72c,mercs::uCharaBase::FUN_004ef72c,_ZN5mercs10uCharaBase12FUN_004ef72cEv
 004ef9b4,mercs::uCharaBase::FUN_004ef9b4,_ZN5mercs10uCharaBase12FUN_004ef9b4Ei
 004ef9bc,mercs::uEnemyBase::vf2C,_ZN5mercs10uEnemyBase4vf2CEP5cDraw
@@ -3776,11 +3777,13 @@ vaddr,name,mangled
 0058cc24,mercs::uWeapon::vfF8,_ZN5mercs7uWeapon4vfF8Ev
 0058ccbc,mercs::uWeapon::FUN_0058ccbc,_ZN5mercs7uWeapon12FUN_0058ccbcEji
 0058ce08,mercs::uWeapon::FUN_0058ce08,_ZN5mercs7uWeapon12FUN_0058ce08Eji
+0058cfb0,mercs::uWeapon::FUN_0058cfb0,_ZN5mercs7uWeapon12FUN_0058cfb0Ev
 0058d240,mercs::uWeapon::vfF0,_ZN5mercs7uWeapon4vfF0Ev
 0058e5f8,mercs::uWeapon::vfD4,_ZN5mercs7uWeapon4vfD4Ev
 0058e63c,mercs::uWeapon::vfE4,_ZN5mercs7uWeapon4vfE4Ev
 0058e6c4,mercs::uWeapon::FUN_0058e6c4,_ZN5mercs7uWeapon12FUN_0058e6c4EPNS_10uCharaBaseE
 0058e7c4,mercs::uWeapon::FUN_0058e7c4,_ZN5mercs7uWeapon12FUN_0058e7c4Ev
+0058e958,mercs::uWeapon::FUN_0058e958,_ZN5mercs7uWeapon12FUN_0058e958Ev
 0058ec00,mercs::uWeapon::vfE0,_ZN5mercs7uWeapon4vfE0Ev
 0058ec98,mercs::uWeapon::vfE8,_ZN5mercs7uWeapon4vfE8Ev
 0058ed20,mercs::uWeapon::FUN_0058ed20,_ZN5mercs7uWeapon12FUN_0058ed20Eji
@@ -3792,6 +3795,7 @@ vaddr,name,mangled
 00591e4c,mercs::uWeapon::vfD8,_ZN5mercs7uWeapon4vfD8Ev
 00591e84,mercs::uWeapon::vf88,_ZN5mercs7uWeapon4vf88Ev
 0059379c,mercs::uWeapon::vf90,_ZN5mercs7uWeapon4vf90Ev
+005937b8,mercs::uWeapon::FUN_005937b8,_ZN5mercs7uWeapon12FUN_005937b8ERK9MtVector3j
 00596e28,mercs::uWeapon::uWeapon,_ZN5mercs7uWeaponC1Ev
 005970f0,mercs::uWeapon::~uWeapon,_ZN5mercs7uWeaponD0Ev
 005971c8,mercs::uWeapon::~uWeapon,_ZN5mercs7uWeaponD1Ev
