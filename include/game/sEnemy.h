@@ -55,6 +55,11 @@ class sEnemy : public cSystem, public Unk00899720<sEnemy> {
     void FUN_00570360(u32 player, u32 enemy); // probably makes an enemy let go of a player, by their serial IDs
     void FUN_00570370(u32 serial);
     void FUN_00570b00(u32 player, u32 enemy);
+    void FUN_00570b10(); // probably makes unk74 anew, of mThinkNetGestMax places
+    void FUN_00570b50(); // the same for unk70 and mThinkNetHostMax
+    // Probably whether the enemy may take the player for its target, by their serial IDs.
+    bool FUN_00570b90(u32 player, u32 enemy, bool flag);
+    bool FUN_00570ed8(u32 player, u32 enemy);
     // These keep which enemies have noticed players. Their purposes are guesses.
     void FUN_0057086c(Unk00899590<uEnemyBase>* link); // probably adds the link to a list
     void FUN_005709c8(Unk00899590<uEnemyBase>* link); // probably takes it out

@@ -3,6 +3,7 @@
 #include "engine/sMain.h"
 #include "game/FrameTime.h"
 #include "game/classId.h"
+#include "game/sCharaBase.h"
 #include "game/sNetworkManage.h"
 #include "game/uEnemyBase.h"
 #include "game/uMerceEnemy.h"
@@ -20,6 +21,12 @@ extern template Unk00899464<uEnemyBase>::Iterator Unk00899464<uEnemyBase>::sNone
 sEnemy::Unk008919e0::~Unk008919e0() {
 }
 #endif
+
+// Whether nothing about the character's flags keeps enemies from noticing it. The name is ours.
+static inline bool isNoticeable(const uCharaBase* chara) {
+    return !chara->unkCB0.test(1) && !chara->unkCB0.test(0) && !chara->unkCB0.test(5) && !chara->unkCB0.test(6) &&
+           !chara->unkCB0.test(8) && !chara->unkCB0.test(9);
+}
 
 sEnemy::sEnemy() : unk70(0), unk74(0) {
     unk1C.clear();
@@ -166,6 +173,47 @@ void sEnemy::FUN_00570b00(u32 player, u32 enemy) {
     if (player < 2) {
         unkA4[player] = enemy;
     }
+}
+
+void sEnemy::FUN_00570b10() {
+    if (mThinkNetGestMax && unk74) {
+        delete[] unk74;
+        unk74 = 0;
+        unk74 = new ((Unk00722300())) uEnemyBase*[mThinkNetGestMax];
+    }
+}
+
+void sEnemy::FUN_00570b50() {
+    if (mThinkNetHostMax && unk70) {
+        delete[] unk70;
+        unk70 = 0;
+        unk70 = new ((Unk00722300())) uEnemyBase*[mThinkNetHostMax];
+    }
+}
+
+bool sEnemy::FUN_00570b90(u32 player, u32 enemy, bool flag) {
+    bool result = false;
+    if (unk9C[player] == -1 || unk9C[player] == enemy) {
+        uCharaBase* chara = DAT_008d5938->FUN_004ecb48(player);
+        if (chara && isPlayerId(chara->FUN_006fc83c())) {
+            bool inStatus2 = static_cast<uPlayer*>(chara)->mActiveStatus == 2;
+            if (!(inStatus2 && !flag) && isNoticeable(chara)) {
+                result = true;
+            }
+        }
+    }
+    return result;
+}
+
+bool sEnemy::FUN_00570ed8(u32 player, u32 enemy) {
+    bool result = false;
+    if (unkA4[player] == -1 || unkA4[player] == enemy) {
+        uCharaBase* chara = DAT_008d5938->FUN_004ecb48(player);
+        if (chara && isPlayerId(chara->FUN_006fc83c()) && isNoticeable(chara)) {
+            result = true;
+        }
+    }
+    return result;
 }
 
 bool sEnemy::FUN_005712bc() {

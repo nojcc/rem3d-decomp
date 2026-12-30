@@ -2814,6 +2814,10 @@ address,name,unit
 00570370,_ZN5mercs6sEnemy12FUN_00570370Ej,src/game/sEnemy
 0057086c,_ZN5mercs6sEnemy12FUN_0057086cEPNS_11Unk00899590INS_10uEnemyBaseEEE,src/game/sEnemy
 00570b00,_ZN5mercs6sEnemy12FUN_00570b00Ejj,src/game/sEnemy
+00570b10,_ZN5mercs6sEnemy12FUN_00570b10Ev,src/game/sEnemy
+00570b50,_ZN5mercs6sEnemy12FUN_00570b50Ev,src/game/sEnemy
+00570b90,_ZN5mercs6sEnemy12FUN_00570b90Ejjb,src/game/sEnemy
+00570ed8,_ZN5mercs6sEnemy12FUN_00570ed8Ejj,src/game/sEnemy
 005712bc,_ZN5mercs6sEnemy12FUN_005712bcEv,src/game/sEnemy
 005712f8,_ZN5mercs6sEnemy12FUN_005712f8Ev,src/game/sEnemy
 00571334,_ZN5mercs6sEnemy12FUN_00571334Ev,src/game/sEnemy

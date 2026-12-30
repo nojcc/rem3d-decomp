@@ -3667,6 +3667,10 @@ vaddr,name,mangled
 0057086c,mercs::sEnemy::FUN_0057086c,_ZN5mercs6sEnemy12FUN_0057086cEPNS_11Unk00899590INS_10uEnemyBaseEEE
 005709c8,mercs::sEnemy::FUN_005709c8,_ZN5mercs6sEnemy12FUN_005709c8EPNS_11Unk00899590INS_10uEnemyBaseEEE
 00570b00,mercs::sEnemy::FUN_00570b00,_ZN5mercs6sEnemy12FUN_00570b00Ejj
+00570b10,mercs::sEnemy::FUN_00570b10,_ZN5mercs6sEnemy12FUN_00570b10Ev
+00570b50,mercs::sEnemy::FUN_00570b50,_ZN5mercs6sEnemy12FUN_00570b50Ev
+00570b90,mercs::sEnemy::FUN_00570b90,_ZN5mercs6sEnemy12FUN_00570b90Ejjb
+00570ed8,mercs::sEnemy::FUN_00570ed8,_ZN5mercs6sEnemy12FUN_00570ed8Ejj
 00570f5c,mercs::sEnemy::FUN_00570f5c,_ZN5mercs6sEnemy12FUN_00570f5cEPNS_10uCharaBaseEPNS_10uEnemyBaseEff
 005712bc,mercs::sEnemy::FUN_005712bc,_ZN5mercs6sEnemy12FUN_005712bcEv
 005712f8,mercs::sEnemy::FUN_005712f8,_ZN5mercs6sEnemy12FUN_005712f8Ev
