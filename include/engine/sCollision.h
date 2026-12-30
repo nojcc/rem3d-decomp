@@ -175,6 +175,25 @@ class sCollision : public cSystem {
         void FUN_0014de94(); // empties the trees of the stopped sbcs, their parts and the moving parts
         // Puts sbc in a tree of the array that kind picks, unless it is in one.
         void FUN_0014d5f4(Sbc* sbc, s32 kind);
+        // Takes sbc out of its tree, if it is in one. The name is ours.
+        void remove(Sbc* sbc) {
+            if (sbc->unk28) {
+                u32 no = sbc->unk0C.unk0C;
+                cDynamicBVHCollision* tree;
+                if (sbc->unk24 == -1) {
+                    tree = &mDBVTStopSbc[no];
+                } else if (sbc->unk24 == 0) {
+                    tree = &unk1420[no];
+                } else if (sbc->unk24 == 1) {
+                    tree = &unkA20[no];
+                } else {
+                    return;
+                }
+                tree->FUN_00300e80(sbc->unk28);
+                sbc->unk24 = -1;
+                sbc->unk28 = 0;
+            }
+        }
 
         u32 unk1C;
         cDynamicBVHCollision mDBVTStopSbc[32];
@@ -229,6 +248,7 @@ class sCollision : public cSystem {
         virtual ~Sbc();
         virtual void vf10(MtPropertyList* list);
 
+        void FUN_00177c88(u32 num); // gives it num parts
         void FUN_001780d4(u32 unused);
         void FUN_00178930(); // probably frees what it holds
         // Takes one from the number of its users; true when none is left. The name is ours.
@@ -245,20 +265,21 @@ class sCollision : public cSystem {
         bool unk04;
         bool unk05;
         char unk06[0x2];
-        u32 unk08; // probably its index in the list of sbcs
-        char unk0C[0x4];
-        u32 unk10;
-        u32 unk14;
-        u8 unk18; // which tree it is in, probably its thread's
-        char unk19[0x3];
+        u32 unk08;                          // probably its index in the list of sbcs
+        nCollision::cScrCommonFilter unk0C; // which queries meet it; the number of its group picks its tree
         u32 unk1C;
         u32 unk20; // the number of its users, probably
         s32 unk24; // which array of trees it is in
         s32 unk28; // its leaf there, else 0
-        char unk2C[0x28];
-        rCollision* unk54; // its mesh
-        MtArray unk58;     // the parts
-        char unk6C[0x18];
+        cSbcMoveMatrix unk2C;
+        rCollision* unk54;                    // its mesh
+        MtCollisionUtil::MtArrayCustom unk58; // the parts
+        bool unk74;
+        char unk75[0x3];
+        u32 unk78;
+        u32 unk7C;
+        bool unk80;
+        char unk81[0x3];
     };
 
     // Only the size is known.

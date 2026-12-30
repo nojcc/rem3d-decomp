@@ -2,6 +2,7 @@
 #define ENGINE_MT_ARRAY_CUSTOM_H
 
 #include "engine/MtArray.h"
+#include "engine/MtCollisionUtil.h"
 
 namespace MtCollisionUtil {
 
@@ -16,8 +17,18 @@ class MtArrayCustom : public MtArray {
     virtual void vf18(MtObject* element, u32 index); // sets an element
     virtual MtObject* vf1C(u32 index);               // an element
 
-    MtObject* unk14; // deleted with the array
-    bool unk18;
+    // Sets the class of the elements, which the array then deletes. The name is ours.
+    void setElementType(MtDTI* type) {
+        mAutoDelete = true;
+        if (!unk14) {
+            unk14 = new (16) MtDtiObject;
+        }
+        unk14->unk04 = type;
+        unk18 = true;
+    }
+
+    MtDtiObject* unk14; // the class of the elements, deleted with the array
+    bool unk18;         // whether that is set
 };
 
 } // namespace MtCollisionUtil

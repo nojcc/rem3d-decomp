@@ -22,7 +22,7 @@ sCollision::Sbc::Parts::~Parts() {
 
 void sCollision::cSbcArrayBP::FUN_0014d5f4(Sbc* sbc, s32 kind) {
     if (!sbc->unk28 && sbc->unk54) {
-        u32 no = sbc->unk18;
+        u32 no = sbc->unk0C.unk0C;
         cDynamicBVHCollision* tree;
         if (kind == -1) {
             tree = &mDBVTStopSbc[no];
@@ -70,6 +70,23 @@ void sCollision::cSbcArrayBP::vf18(MtObject* element, u32 index) {
         array[index] = element;
     }
 }
+
+#ifdef NON_MATCHING
+// The original tests the leaf before it adds the array's offset to the instance, ours after.
+void sCollision::Sbc::FUN_00178930() {
+    if (unk54) {
+        unk54->FUN_00697960();
+        unk54 = 0;
+    }
+    FUN_00177c88(0);
+    mpInstance->mSbcArray.remove(this);
+}
+
+// The same difference.
+sCollision::Sbc::~Sbc() {
+    FUN_00178930();
+}
+#endif
 
 bool sCollision::Sbc::Parts::FUN_006b97c0(MtAABB& box) const {
     if (!mpOwnerSbc->unk54) {

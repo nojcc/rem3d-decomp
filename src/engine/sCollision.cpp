@@ -249,7 +249,7 @@ MtRange sCollision::FUN_0016b948() {
 
 u32 sCollision::FUN_0016d784(u32 index) {
     Sbc* sbc = findSbc(index);
-    return sbc ? sbc->unk14 : 0;
+    return sbc ? sbc->unk0C.unk08 : 0;
 }
 
 MtRange sCollision::FUN_0016d7ac() {
@@ -312,7 +312,7 @@ bool sCollision::FUN_001732a4(MtGeometry* geometry, Sbc::Parts* parts, const Unk
         if (sbc->unk1C && sbc->unk1C == group) {
             return false;
         }
-        if (sbc == ignored || !(sbc->unk10 & type) || !(sbc->unk14 & groupBit)) {
+        if (sbc == ignored || !(sbc->unk0C.mScrType & type) || !(sbc->unk0C.unk08 & groupBit)) {
             return false;
         }
     }

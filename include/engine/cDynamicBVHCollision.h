@@ -15,6 +15,8 @@ class cDynamicBVHCollision : public MtObject {
     void FUN_003013e4(); // probably empties its list of nodes
     // Probably puts in a leaf with the box for element and returns it.
     s32 FUN_00300c64(const MtAABB& box, MtObject* element);
+    // Probably takes the leaf out again.
+    void FUN_00300e80(s32 leaf);
 
     char unk04[0x4c];
 };
