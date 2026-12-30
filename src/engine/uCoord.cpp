@@ -57,47 +57,18 @@ void uCoord::FUN_00638ac4(const MtVector3& angle) {
     FUN_00639878(MtVector3(angle));
 }
 
-// Not matching: in vf44 the original loads mQuat and multiplies it by 2.0 in another order, with other registers for
-// the products; every store is the same. getAngle builds the same matrix and differs in the same way.
-// getAngle has quatToMatrix's calculation written out: armcc does not put a helper of this size in place in a file that
-// uses it twice, and a getAngle that only calls it is small enough to be put into FUN_00639fe4, which matches.
+// NON_MATCHING: the original copies mPos with s1 and s2 in the other order; 4 words off.
 #ifdef NON_MATCHING
 void uCoord::vf44() {
     quatToMatrix(mQuat, unk70);
     unk70.v[3] = MtVector4(mPos.x, mPos.y, mPos.z, 1.0f);
 }
+#endif
 
 MtVector3 uCoord::getAngle() const {
     MtMatrix m;
-    const MtQuaternion& q = mQuat;
-    f32 y2 = q.y * 2.0f;
-    f32 z2 = q.z * 2.0f;
-    f32 x2 = q.x * 2.0f;
-    f32 wy = q.w * y2;
-    f32 xy = q.x * y2;
-    f32 yy = q.y * y2;
-    f32 yz = q.y * z2;
-    f32 wx = q.w * x2;
-    f32 xx = q.x * x2;
-    f32 wz = q.w * z2;
-    f32 xz = q.x * z2;
-    f32 zz = q.z * z2;
-    m.v[0].x = 1.0f - (yy + zz);
-    m.v[0].y = xy + wz;
-    m.v[0].z = xz - wy;
-    m.v[0].w = 0.0f;
-    m.v[1].x = xy - wz;
-    m.v[1].y = 1.0f - (xx + zz);
-    m.v[1].z = yz + wx;
-    m.v[1].w = 0.0f;
-    m.v[2].x = xz + wy;
-    m.v[2].y = yz - wx;
-    m.v[2].z = 1.0f - (xx + yy);
-    m.v[2].w = 0.0f;
-    m.v[3].x = 0.0f;
-    m.v[3].y = 0.0f;
-    m.v[3].z = 0.0f;
-    m.v[3].w = 1.0f;
+    quatToRows(mQuat, m);
+    m.v[3] = MtVector4(0.0f, 0.0f, 0.0f, 1.0f);
     switch (mOrder) {
         case 0:
             return m.FUN_0071b420();
@@ -115,7 +86,6 @@ MtVector3 uCoord::getAngle() const {
             return DAT_008edab0;
     }
 }
-#endif
 
 void uCoord::vf10(MtPropertyList* list) {
     cUnit::vf10(list);

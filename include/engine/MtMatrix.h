@@ -49,20 +49,19 @@ inline const MtMatrix& MtMatrix::identity() {
     return DAT_008edb80;
 }
 
-// The rotation of q as a matrix, put into m, which is returned. The name is ours; the original has the calculation in
-// place wherever it is used.
-inline MtMatrix& quatToMatrix(const MtQuaternion& q, MtMatrix& m) {
+// The rotation of q into the first three rows of m. The name is ours.
+inline void quatToRows(const MtQuaternion& q, MtMatrix& m) {
     f32 x2 = q.x * 2.0f;
     f32 y2 = q.y * 2.0f;
     f32 z2 = q.z * 2.0f;
+    f32 wx = q.w * x2;
     f32 wy = q.w * y2;
+    f32 wz = q.w * z2;
+    f32 xx = q.x * x2;
     f32 xy = q.x * y2;
+    f32 xz = q.x * z2;
     f32 yy = q.y * y2;
     f32 yz = q.y * z2;
-    f32 wx = q.w * x2;
-    f32 xx = q.x * x2;
-    f32 wz = q.w * z2;
-    f32 xz = q.x * z2;
     f32 zz = q.z * z2;
     m.v[0].x = 1.0f - (yy + zz);
     m.v[0].y = xy + wz;
@@ -76,10 +75,26 @@ inline MtMatrix& quatToMatrix(const MtQuaternion& q, MtMatrix& m) {
     m.v[2].y = yz - wx;
     m.v[2].z = 1.0f - (xx + yy);
     m.v[2].w = 0.0f;
+}
+
+// The rotation of q as a matrix, put into m, which is returned. The name is ours; the original has the calculation in
+// place wherever it is used. armcc does not put it in place in a file that uses it twice.
+inline MtMatrix& quatToMatrix(const MtQuaternion& q, MtMatrix& m) {
+    quatToRows(q, m);
     m.v[3].x = 0.0f;
     m.v[3].y = 0.0f;
     m.v[3].z = 0.0f;
     m.v[3].w = 1.0f;
+    return m;
+}
+
+// The same, moved to t. The name is ours.
+inline MtMatrix& quatTransToMatrix(const MtQuaternion& q, const MtVector3& t, MtMatrix& m) {
+    quatToRows(q, m);
+    m.v[3][0] = t[0];
+    m.v[3][1] = t[1];
+    m.v[3][2] = t[2];
+    m.v[3][3] = 1.0f;
     return m;
 }
 

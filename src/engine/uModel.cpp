@@ -67,15 +67,11 @@ void uModel::Joint::FUN_00643974(const MtVector3& scale) {
     mScale = scale;
 }
 
-// The operations are right; their order and the registers are not.
-#ifdef NON_MATCHING
 MtMatrix uModel::Joint::FUN_00719cbc() const {
     MtMatrix m;
-    quatToMatrix(mQuat, m);
-    m.v[3] = MtVector4(mTrans.x, mTrans.y, mTrans.z, 1.0f);
+    quatTransToMatrix(mQuat, mTrans, m);
     return m;
 }
-#endif
 
 void uModel::Motion::setMotionNo(u32 no) {
     mMotionNo = no;

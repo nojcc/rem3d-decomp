@@ -5193,12 +5193,14 @@ address,name,unit
 0071998c,_ZNK6uCnsIK9uCnsJoint6getDTIEv,src/engine/uCnsIK
 00719998,_ZNK6uCoord4vf4CEi,src/engine/uCoord
 007199a0,_ZNK6uCoord5MyDTI11newInstanceEv,src/engine/uCoord
+007199b4,_ZNK6uCoord8getAngleEv,src/engine/uCoord
 00719ba0,_ZNK6uModel10Constraint5MyDTI11newInstanceEv,src/engine/uModel
 00719ba8,_ZNK6uModel12FUN_00719ba8Ev,src/engine/uModelProperty
 00719bb0,_ZNK6uModel12FUN_00719bb0Ev,src/engine/uModelProperty
 00719c68,_ZNK6uModel4vf4CEi,src/engine/uModel
 00719ca4,_ZNK6uModel12FUN_00719ca4Ev,src/engine/uModelProperty
 00719cac,_ZNK6uModel5Joint11getChildNumEv,src/engine/uModel
+00719cbc,_ZNK6uModel5Joint12FUN_00719cbcEv,src/engine/uModel
 00719d9c,_ZNK6uModel5Joint12FUN_00719d9cEv,src/engine/uModel
 00719dac,_ZNK6uModel5Joint11getSymmetryEv,src/engine/uModel
 00719db8,_ZNK6uModel5Joint5MyDTI11newInstanceEv,src/engine/uModel
