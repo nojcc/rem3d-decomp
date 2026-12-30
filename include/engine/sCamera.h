@@ -30,6 +30,9 @@ class sCamera : public cSystem {
         char unk190[8];
     };
 
+    // The system, once it has been made. The name is ours.
+    static sCamera* getInstance();
+
     // It has no address: the name is ours.
     Viewport& getViewport(u32 no) {
         return mViewport[no];
@@ -50,6 +53,11 @@ class sCamera : public cSystem {
 };
 
 extern sCamera* DAT_008be7a8;
+
+inline sCamera* sCamera::getInstance() {
+    return DAT_008be7a8;
+}
+
 extern u32 DAT_008aba40; // probably the number of the viewport drawn now, in its low byte
 
 #endif
