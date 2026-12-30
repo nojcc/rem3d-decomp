@@ -877,6 +877,7 @@ class sCollision : public cSystem {
     void FUN_001523a4();
     void FUN_001523e8(u32 index, u32 parts, bool value);
     void FUN_0015242c();
+    void FUN_0014ce5c(u32 num);
     // Call FUN_0014f0c8 and FUN_0014f1c0 of the skinned meshes.
     void FUN_0014f0bc(MtObject* object);
     void FUN_0014f1b4(MtObject* object);
@@ -893,6 +894,7 @@ class sCollision : public cSystem {
     // wall and 8 for ceiling, going by the angles.
     u32 FUN_00160c3c(u32 type, f32 normalY);
     void FUN_00156634();
+    void FUN_00158f20();
     void FUN_00156678(f32 angle); // sets the ceiling angle
     void FUN_0015a01c();
     u32 FUN_0015c554();
