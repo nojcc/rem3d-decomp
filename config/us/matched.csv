@@ -1542,6 +1542,7 @@ address,name,unit
 002fd5f8,_ZN19uScrollCollisionSbc4vf24Ev,src/engine/uScrollCollisionSbc
 002fd5fc,_ZN19uScrollCollisionSbcC1Ev,src/engine/uScrollCollisionSbc
 002fd770,_ZN19uScrollCollisionSbcD0Ev,src/engine/uScrollCollisionSbc
+002fe20c,_ZN20cAICopiableParameterD0Ev,src/engine/cAICopiableParameter
 002fe238,_ZN20cAINavMultiPathTrace12FUN_002fe238Ev,src/engine/cAIPathTrace
 002fe26c,_ZN20cAINavMultiPathTrace4vf40EP8MtObjectPf,src/engine/cAIPathTrace
 002fe370,_ZN20cAINavMultiPathTrace4vf18EP18cAITaskJobPrimList,src/engine/cAIPathTrace
