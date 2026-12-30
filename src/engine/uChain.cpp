@@ -124,8 +124,9 @@ bool uChain::FUN_00621af8() {
     return true;
 }
 
-// NON_MATCHING: all the steps are the original's, but the compiler orders the loads of the product of the two matrices
-// and of the rigid inverse otherwise and keeps less of them on the stack, so most of the function differs.
+// NON_MATCHING: all the steps are the original's, but the original has the four rows of the product of the two matrices
+// in place, where this calls rowTimes, and it orders the loads of the rigid inverse otherwise and keeps more on the
+// stack, so most of the function differs and it is shorter.
 #ifdef NON_MATCHING
 void uChain::FUN_006273b4() {
     if (mColliderCollision) {
@@ -349,6 +350,24 @@ void uChain::FUN_00623d0c(cResource* resource) {
         }
     }
 }
+
+// NON_MATCHING: the original loads the 2 of the matrix inside the loop, where this keeps it in a fifth double register
+// through the loop, so the float registers differ, the sums of the matrix come in another order and its last row is
+// written without the row pointers; 2 words shorter.
+#ifdef NON_MATCHING
+void uChain::FUN_00624620() {
+    if (mpColModel && mStaticColEnable) {
+        for (u32 i = 0; i < mCP.mColInfoNum; i++) {
+            if (mpColNodes[i].unk00 & 1) {
+                mpColNodes[i].unkD8 += mpColNodes[i].unk100;
+                mpColNodes[i].unkF8 += mpColNodes[i].unkFC;
+                quatTransToMatrix(slerp(mpColNodes[i].unkA8, mpColNodes[i].unk98, mpColNodes[i].unkF8),
+                                  mpColNodes[i].unkD8, mpColNodes[i].unk18);
+            }
+        }
+    }
+}
+#endif
 
 cResource* uChain::FUN_006248e4() {
     return mpChain;

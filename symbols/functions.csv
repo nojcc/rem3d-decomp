@@ -6818,6 +6818,7 @@ vaddr,name,mangled
 0072223c,__aeabi_vec_delete,__aeabi_vec_delete
 0072224c,operator delete[],_ZdaPv
 00722300,operator new[],_Znaj11Unk00722300
+00722640,acosf,__hardfp_acosf
 007228a4,atan2f,__hardfp_atan2f
 00722b18,cosf,__hardfp_cosf
 00722c94,__hardfp_expf,__hardfp_expf
