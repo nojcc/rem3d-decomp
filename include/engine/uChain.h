@@ -67,9 +67,8 @@ class Unk00623d0c : public cResource {
     struct Info {
         u32 unk00; // flags; bit 0: the radius is scaled with the joint
         u16 mJointNo;
-        u16 unk06 : 12; // a second joint, where a capsule ends; 0xfff for none
-        u16 unk07_4 : 4;
-        u8 mType; // 0: sphere, 1: capsule, 2 and 3: box, the last one turned
+        u16 unk06; // a second joint, where a capsule ends; 0xfff for none
+        u8 mType;  // 0: sphere, 1: capsule, 2 and 3: box, the last one turned
         char unk09[0x7];
         MtFloat3 unk10; // the centre, or one end
         f32 unk1C;
