@@ -209,16 +209,6 @@ class MtProperty {
         : mName(name), mType(TYPE_VECTOR2), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
           mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
     }
-    // An event: a function to call, with no value.
-    MtProperty(MtObject* owner, const char* name, Func func, u16 attr = 0)
-        : mName(name), mType(TYPE_EVENT), mAttr(attr), mpOwner(owner), mGet(func), mCount(0), mSet(0), mSetCount(0),
-          mIndex(0), mpNext(0), mpPrev(0) {
-    }
-    // An event that passes value to func.
-    MtProperty(MtObject* owner, const char* name, Event32 func, u16 attr, u32 value)
-        : mName(name), mType(TYPE_EVENT32), mAttr(attr | ATTR_GROUP | ATTR_BUTTON), mpOwner(owner),
-          mGet(reinterpret_cast<Func>(func)), mCount(value), mSet(0), mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
-    }
     MtProperty(MtObject* owner, const char* name, MtFloat3* data, u16 attr = 0, u32 count = 0)
         : mName(name), mType(TYPE_FLOAT3), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
           mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
@@ -246,6 +236,16 @@ class MtProperty {
     MtProperty(MtObject* owner, const char* name, MtMatrix* data, u16 attr = 0, u32 count = 0)
         : mName(name), mType(TYPE_MATRIX), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0),
           mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
+    }
+    // An event: a function to call, with no value.
+    MtProperty(MtObject* owner, const char* name, Func func, u16 attr = 0)
+        : mName(name), mType(TYPE_EVENT), mAttr(attr), mpOwner(owner), mGet(func), mCount(0), mSet(0), mSetCount(0),
+          mIndex(0), mpNext(0), mpPrev(0) {
+    }
+    // An event that passes value to func.
+    MtProperty(MtObject* owner, const char* name, Event32 func, u16 attr, u32 value)
+        : mName(name), mType(TYPE_EVENT32), mAttr(attr | ATTR_GROUP | ATTR_BUTTON), mpOwner(owner),
+          mGet(reinterpret_cast<Func>(func)), mCount(value), mSet(0), mSetCount(0), mIndex(0), mpNext(0), mpPrev(0) {
     }
     MtProperty(MtObject* owner, const char* name, MtOBB* data, u16 attr = 0, u32 count = 0)
         : mName(name), mType(TYPE_OBB), mAttr(attr), mpOwner(owner), mpData(data), mCount(count), mSet(0), mSetCount(0),
