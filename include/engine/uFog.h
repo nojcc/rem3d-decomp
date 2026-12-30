@@ -33,16 +33,23 @@ class uFog : public cUnit {
     u32 unk30;
 };
 
-// Probably what a fog looks like to the draw context. Only what a fog sets is known.
+// Probably what a fog or a gas looks like to the draw context. Only what they set is known.
 struct Unk006ab59c {
     u32 unk00_0 : 3;
-    u32 unk00_3 : 13;
-    u32 unk00_16 : 1;
+    u32 unk00_3 : 1; // a gas: its mDensitySrc
+    u32 unk00_4 : 12;
+    u32 unk00_16 : 1; // a gas: its mZFlip
     u32 unk00_17 : 15;
-    MtColor unk04;
-    u32 unk08[5];
-    nDraw::Texture* unk1C;
-    u32 unk20[3];
+    u8 unk04[4];     // a colour; not an MtColor, which has a constructor: an array of these is made without one
+    s32 unk08;       // a gas: mAttenuation, as a half float
+    s32 unk0C;       // a gas: mAccumulationMax, as a half float
+    u8 unk10[4];     // a gas: LightMin, LightMax and LightAttenuation, in bytes
+    u8 unk14[4];     // a gas: ScatteringMin, ScatteringMax and ScatteringAttenuation, in bytes
+    u32 unk18_0 : 8; // a gas: ScatteringDepth, in a byte
+    u32 unk18_8 : 1; // a gas: its mColorLUT
+    u32 unk18_9 : 23;
+    nDraw::Texture* unk1C; // the table by distance
+    nDraw::Texture* unk20[3];
 };
 
 extern const Unk006ab59c DAT_00840058; // what is given for no fog

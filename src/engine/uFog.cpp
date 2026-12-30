@@ -125,10 +125,10 @@ inline f32 MtSaturate(f32 v) {
     return v;
 }
 
-inline void setRgb(MtColor& color, const MtVector3& c) {
-    color.c.r = atMost(c.x, 255u);
-    color.c.g = atMost(c.y, 255u);
-    color.c.b = atMost(c.z, 255u);
+inline void setRgb(Unk006ab59c& info, const MtVector3& c) {
+    info.unk04[0] = atMost(c.x, 255u);
+    info.unk04[1] = atMost(c.y, 255u);
+    info.unk04[2] = atMost(c.z, 255u);
 }
 
 } // namespace
@@ -138,7 +138,7 @@ void uColorFog::vf24() {
     if (!camera) {
         return;
     }
-    setRgb(unkE0.unk04, mColor * 127.5f);
+    setRgb(unkE0, mColor * 127.5f);
     MtMatrix proj = camera->vf44();
     if (unkA0 != proj || mDirty) {
         if (mpTexture) {
