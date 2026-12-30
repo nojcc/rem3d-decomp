@@ -15,6 +15,8 @@ struct Unk004e8b24Entry {
 
 // The resources a model loads. The names are ours.
 struct Unk004e8b24List {
+    Unk004e8b24List() : begin(0), end(0) {
+    }
     const Unk004e8b24Entry* begin;
     const Unk004e8b24Entry* end;
 };
@@ -24,7 +26,7 @@ class uGameModel : public uModel {
 
     virtual ~uGameModel();
     virtual void vf18();
-    virtual Unk004e8b24List vf70(); // none here
+    virtual Unk004e8b24List vf70() const; // none here
     // Gives the model resource no of the list; false if it has no use for it.
     virtual bool vf74(cResource* resource, u32 no);
     virtual void vf78();

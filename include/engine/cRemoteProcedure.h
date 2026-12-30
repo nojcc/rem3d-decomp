@@ -20,8 +20,9 @@ class cRemoteProcedure : public MtObject {
     virtual bool vf28(cRemoteCall* call, u32 arg1, u32 arg2);
     virtual bool vf2C();
 
-    void FUN_0025eb64(u32 id, const MtString& name); // probably registers it
-    void FUN_0025ebe8();                             // probably takes it out again
+    void FUN_0025e3c0(u32 arg1, cRemoteCall& call, u32 size); // probably sends a call
+    void FUN_0025eb64(u32 id, const MtString& name);          // probably registers it
+    void FUN_0025ebe8();                                      // probably takes it out again
     bool FUN_0025ebfc(u32 no, cRemoteCall& call, u32 size);
 
     char unk04[0x28];

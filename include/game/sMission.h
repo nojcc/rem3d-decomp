@@ -16,7 +16,9 @@ class sMission : public MtSingleton<sMission> {
     s16 mMissionID;
     u32 mCharaID[2]; // the registrations' IDs of the players' classes
     u32 mWeaponSetNo[2];
-    char unk2C[0xbc];
+    char unk2C[0x70];
+    f32 unk9C; // probably the time a combo's bonus adds
+    char unkA0[0x48];
     s32 mStpIndex[2];
     char unkF0[0x40];
 };

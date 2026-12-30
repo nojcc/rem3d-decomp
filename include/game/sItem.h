@@ -56,6 +56,7 @@ class sItem : public cSystem, public Unk00899730 {
     virtual uWeapon* vf2C(u32 no);              // one of unk40
 
     void FUN_0055cfe4();
+    void FUN_0055ce98(uItem* item);              // takes an item out of the game
     rItemParam::ItemParam* FUN_0055e408(u32 id); // the parameters of a kind of item
     // Puts out a weapon of the sets, or a new one.
     uWeapon* FUN_0055f574(uCharaBase* owner, u32 id, bool move, s32 level);

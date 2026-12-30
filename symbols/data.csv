@@ -145,6 +145,7 @@ vaddr,name,unit
 00814b7c,.constdata,src/game/rLodParam
 00814c88,.constdata,src/game/cItem
 00814cac,.constdata,src/game/rItemParam
+00814e44,DAT_00814e44,
 00815c9c,.constdata,src/game/rEventCollision
 00815de4,.constdata,src/game/rCollisionAdjust
 00816090,.constdata,src/game/rEffectParamList
@@ -888,6 +889,8 @@ vaddr,name,unit
 0088ea1c,_ZTVN5mercs31cMerceStateArrangeMove_PatternDE,
 00890004,_ZTVN5mercs5cItem5MyDTIE,
 00890018,_ZTVN5mercs5cItemE,
+0089012c,_ZTVN5mercs5uItem12cNetSyncData16cGetItemSyncDataE,
+008901b0,_ZTVN5mercs5uItemE,
 0089041c,_ZTVN5mercs12ClimbWallLow5MyDTIE,
 00890430,_ZTVN5mercs12ClimbWallLowE,
 0089046c,_ZTVN5mercs13ClimbWallHigh5MyDTIE,
@@ -1025,6 +1028,7 @@ vaddr,name,unit
 00899278,_ZTVN5mercs16rCollisionAdjust13CollisionList5MyDTIE,
 0089928c,_ZTVN5mercs16rCollisionAdjust13CollisionListE,
 008992ac,_ZTVN5mercs16rCollisionAdjust5MyDTIE,
+008995d8,_ZTVN5mercs11Unk00899590INS_5uItemEEE,
 00899e3c,_ZTVN5nDraw16DepthStencilView5MyDTIE,
 00899e50,_ZTVN5nDraw16DepthStencilViewE,
 0089a020,_ZTVN5nDraw16RenderTargetView5MyDTIE,
@@ -1269,6 +1273,7 @@ vaddr,name,unit
 008d5830,_ZN11MtSingletonIN5mercs12sAchievementELj1EE10sInstancesE,
 008d5834,_ZGVN11MtSingletonIN5mercs11sGameConfigELj1EE10sInstancesE,
 008d5838,_ZN11MtSingletonIN5mercs11sGameConfigELj1EE10sInstancesE,
+008d5860,_ZN11MtSingletonIN5mercs14sActionCommandELj1EE10sInstancesE,
 008d5868,_ZN11MtSingletonIN5mercs10sIDCockpitELj1EE10sInstancesE,
 008d5890,_ZN11MtSingletonIN5mercs11Unk004e9718ELj1EE10sInstancesE,
 008d5894,_ZGVN11MtSingletonIN5mercs7sPlayerELj1EE10sInstancesE,
@@ -1463,6 +1468,8 @@ vaddr,name,unit
 008db1c8,_ZN5mercs9cItemPack3DTIE,
 008db220,_ZN5mercs12cBioItemPack3DTIE,
 008db268,_ZN5mercs10rItemParam9ItemParam3DTIE,
+008db2d4,_ZN5mercs5uItem3DTIE,
+008db2f8,_ZN5mercs5uItem12cNetSyncData16cGetItemSyncData3DTIE,
 008dc3c0,_ZN5mercs9StateBase3DTIE,
 008dc408,_ZN5mercs11OM_NetParam3DTIE,
 008dc748,_ZN5mercs9DownState3DTIE,
@@ -1634,6 +1641,7 @@ vaddr,name,unit
 0090f4b8,_ZN14rLtSoundSource3DTIE,
 0090f4dc,_ZN19rLtSoundSourceADPCM3DTIE,
 0090f548,_ZN6rModel3DTIE,
+0090f590,_ZN11rMotionList3DTIE,
 0090f5d8,_ZN10rScheduler3DTIE,
 0090f668,_ZN8rTexture3DTIE,
 0090f6f8,_ZN3sAI3DTIE,

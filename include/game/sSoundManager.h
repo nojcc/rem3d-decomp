@@ -4,6 +4,8 @@
 #include "engine/MtSingleton.h"
 #include "types.h"
 
+class uCoord;
+
 namespace mercs {
 
 class sSoundManager : public MtSingleton<sSoundManager> {
@@ -12,6 +14,7 @@ class sSoundManager : public MtSingleton<sSoundManager> {
     void FUN_005ab960(f32 value, f32 time);
     void FUN_005ab7fc(s32 no);
     void FUN_005ab2fc(s32 no, s32 arg2, s32 arg3);
+    void FUN_005ab734(s32 no, uCoord* unit); // probably plays a sound at the unit
 
     char unk18[0x8c];
 };

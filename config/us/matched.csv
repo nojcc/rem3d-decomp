@@ -2494,6 +2494,13 @@ address,name,unit
 005601d0,_ZN5mercs5sItem5UnkE412FUN_005601d0Ev,src/game/sItem
 00560b28,_ZN5mercs5sItem4vf2CEj,src/game/sItem
 00560b34,_ZN5mercs5sItem4vf28EjPNS_7uWeaponE,src/game/sItem
+00561424,_ZN5mercs5uItem12FUN_00561424Ev,src/game/uItem
+005615dc,_ZN5mercs5uItem12FUN_005615dcEv,src/game/uItem
+005618c0,_ZN5mercs5uItem4vf2CEP5cDraw,src/game/uItem
+005618c4,_ZN5mercs5uItem4vf3CEv,src/game/uItem
+005621e4,_ZN5mercs5uItem12FUN_005621e4Ev,src/game/uItem
+00562458,_ZN5mercs5uItem12FUN_00562458Ev,src/game/uItem
+005627b4,_ZN5mercs5uItemC1Ev,src/game/uItem
 00562d80,_ZN5mercs12ClimbWallLow5MyDTID1Ev,src/game/PlayerActionState
 00562e9c,_ZN5mercs12ClimbWallLow4vf2CEPNS_10uCharaBaseE,src/game/PlayerActionState
 00562fcc,_ZN5mercs13ClimbWallHigh5MyDTID1Ev,src/game/PlayerActionState
@@ -4716,6 +4723,7 @@ address,name,unit
 0070a7c8,_ZNK5mercs8uCnsBase5MyDTI11newInstanceEv,src/game/uCnsWaistControl
 0070a7d0,_ZNK5mercs5cItem5MyDTI11newInstanceEv,src/game/cItem
 0070a820,_ZNK5mercs5cItem6getDTIEv,src/game/cItem
+0070a93c,_ZNK5mercs5uItem5MyDTI11newInstanceEv,src/game/uItem
 0070ab24,_ZNK5mercs12ClimbWallLow5MyDTI11newInstanceEv,src/game/PlayerActionState
 0070ab80,_ZNK5mercs13ClimbWallHigh5MyDTI11newInstanceEv,src/game/PlayerActionState
 0070ad00,_ZNK5mercs13JumpDownState5MyDTI11newInstanceEv,src/game/PlayerActionState

@@ -17,6 +17,7 @@ class uPlayer : public uCharaBase {
     bool FUN_0058322c();
     bool FUN_0070d894(u32 no) const; // probably whether it may begin an action, of two kinds
     bool FUN_0070d968() const;
+    void FUN_005a9978();
 
     char unkD34[0x14];
     u8 unkD48;

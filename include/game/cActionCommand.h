@@ -9,15 +9,22 @@ namespace mercs {
 class cActionCommand : public MtObject {
     MT_CLASS(cActionCommand)
 
+    cActionCommand();
+    virtual ~cActionCommand();
+
     void FUN_0049bebc();
+    void FUN_0049ec64();
 
     void setUnk0C(u16 value) { // the name is ours
         unk0C = value;
     }
 
-    char unk04[8];
+    char unk04[4];
+    u32 unk08; // flags
     u16 unk0C;
-    char unk0E[0x7e];
+    char unk0E[6];
+    f32 unk14; // probably how near what it is for is
+    char unk18[0x74];
     uActionIcon* unk8C;
     char unk90[0x14];
 };

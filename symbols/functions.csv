@@ -622,6 +622,7 @@ vaddr,name,mangled
 001ca4fc,cPrimBuffer::cPrimBuffer,_ZN11cPrimBufferC1Ev
 001ca524,cPrimBuffer::~cPrimBuffer,_ZN11cPrimBufferD0Ev
 001ca54c,cPrimBuffer::operator new,_ZN11cPrimBuffernwEjj
+001ca5d0,cRemoteCall::vf10,_ZN11cRemoteCall4vf10EP14MtPropertyList
 001ca690,cRemoteCall::MyDTI::~MyDTI,_ZN11cRemoteCall5MyDTID1Ev
 001ca8a0,cRemoteCall::cRemoteCall,_ZN11cRemoteCallC1Ev
 001cb0c4,rAIPathBase::FUN_001cb0c4,_ZN11rAIPathBase12FUN_001cb0c4Ev
@@ -1221,6 +1222,7 @@ vaddr,name,mangled
 002581e0,cAIConditionTree::~cAIConditionTree,_ZN16cAIConditionTreeD1Ev
 0025e010,cParticleManager::MyDTI::~MyDTI,_ZN16cParticleManager5MyDTID1Ev
 0025eb64,cRemoteProcedure::FUN_0025eb64,_ZN16cRemoteProcedure12FUN_0025eb64EjRK8MtString
+0025ebe8,cRemoteProcedure::FUN_0025ebe8,_ZN16cRemoteProcedure12FUN_0025ebe8Ev
 0025ee78,cRemoteProcedure::cRemoteProcedure,_ZN16cRemoteProcedureC1Ev
 0025f11c,cRemoteProcedure::operator new,_ZN16cRemoteProcedurenwEjj
 00266520,uMultiBlurFilter::FUN_00266520,_ZN16uMultiBlurFilter12FUN_00266520EPKN12uMultiFilter4PassEP9cResource
@@ -2033,6 +2035,10 @@ vaddr,name,mangled
 0049ac98,mercs::uActionIcon::cIconParam::~cIconParam,_ZN5mercs11uActionIcon10cIconParamD0Ev
 0049ad10,mercs::uActionIcon::FUN_0049ad10,_ZN5mercs11uActionIcon12FUN_0049ad10Ejb
 0049bebc,mercs::cActionCommand::FUN_0049bebc,_ZN5mercs14cActionCommand12FUN_0049bebcEv
+0049ec64,mercs::cActionCommand::FUN_0049ec64,_ZN5mercs14cActionCommand12FUN_0049ec64Ev
+0049ee30,mercs::cActionCommand::cActionCommand,_ZN5mercs14cActionCommandC1Ev
+0049eebc,mercs::cActionCommand::~cActionCommand,_ZN5mercs14cActionCommandD1Ev
+004a11e0,mercs::sActionCommand::FUN_004a11e0,_ZN5mercs14sActionCommand12FUN_004a11e0EPNS_14cActionCommandE
 004ab018,mercs::cArrangeListParam::cArrangeList::vf10,_ZN5mercs17cArrangeListParam12cArrangeList4vf10EP14MtPropertyList
 004ab1a4,mercs::cArrangeListParam::cArrangeList::MyDTI::~MyDTI,_ZN5mercs17cArrangeListParam12cArrangeList5MyDTID1Ev
 004ab1a8,mercs::cArrangeListParam::cArrangeList::~cArrangeList,_ZN5mercs17cArrangeListParam12cArrangeListD0Ev
@@ -2377,6 +2383,7 @@ vaddr,name,mangled
 004e6bec,mercs::FUN_004e6bec,_ZN5mercs12FUN_004e6becERK9MtVector3S2_ff
 004e8c60,mercs::uGameModel::vf74,_ZN5mercs10uGameModel4vf74EP9cResourcej
 004e8e44,mercs::uGameModel::vf18,_ZN5mercs10uGameModel4vf18Ev
+004e8edc,mercs::uGameModel::~uGameModel,_ZN5mercs10uGameModelD1Ev
 004e9770,mercs::Unk004e9718::FUN_004e9770,_ZN5mercs11Unk004e971812FUN_004e9770Eif
 004e9ba4,mercs::uFade::vf10,_ZN5mercs5uFade4vf10EP14MtPropertyList
 004e9f44,mercs::uFade::FUN_004e9f44,_ZN5mercs5uFade12FUN_004e9f44Ev
@@ -2425,6 +2432,7 @@ vaddr,name,mangled
 004f1458,mercs::uCharaBase::vfB8,_ZN5mercs10uCharaBase4vfB8ERKNS_11Unk00498bf0EPS0_
 004f1460,mercs::uCharaBase::vf24,_ZN5mercs10uCharaBase4vf24Ev
 004f1670,mercs::uCharaBase::uCharaBase,_ZN5mercs10uCharaBaseC1Ev
+004f1b70,mercs::uCharaBase::~uCharaBase,_ZN5mercs10uCharaBaseD1Ev
 004f1d80,mercs::uCharaBase::operator delete,_ZN5mercs10uCharaBasedlEPv
 004f1e90,mercs::uMerceEnemy::FUN_004f1e90,_ZN5mercs11uMerceEnemy12FUN_004f1e90Ej
 004f1ea0,mercs::uMerceEnemy::FUN_004f1ea0,_ZN5mercs11uMerceEnemy12FUN_004f1ea0ERK9MtVector3S3_
@@ -2524,7 +2532,7 @@ vaddr,name,mangled
 004feff4,mercs::cBioItemPack::FUN_004feff4,_ZN5mercs12cBioItemPack12FUN_004feff4Ev
 004ff068,mercs::cBioItemPack::MyDTI::~MyDTI,_ZN5mercs12cBioItemPack5MyDTID1Ev
 004ff06c,mercs::cBioItemPack::FUN_004ff06c,_ZN5mercs12cBioItemPack12FUN_004ff06cEv
-004ff0a4,mercs::cBioItemPack::vf1C,_ZN5mercs12cBioItemPack4vf1CEjPNS_5uItemEjb
+004ff0a4,mercs::cBioItemPack::vf1C,_ZN5mercs12cBioItemPack4vf1CEjPNS_5uItemEj
 004ffbc0,mercs::cBioItemPack::FUN_004ffbc0,_ZN5mercs12cBioItemPack12FUN_004ffbc0Ev
 004ffc30,mercs::cBioItemPack::FUN_004ffc30,_ZN5mercs12cBioItemPack12FUN_004ffc30Ev
 004ffc78,mercs::cBioItemPack::vf28,_ZN5mercs12cBioItemPack4vf28Ejj
@@ -3222,6 +3230,25 @@ vaddr,name,mangled
 0055e580,mercs::sItem::vf10,_ZN5mercs5sItem4vf10EP14MtPropertyList
 00560b28,mercs::sItem::vf2C,_ZN5mercs5sItem4vf2CEj
 00560b34,mercs::sItem::vf28,_ZN5mercs5sItem4vf28EjPNS_7uWeaponE
+00560f3c,mercs::uItem::cNetSyncData::cGetItemSyncData::~cGetItemSyncData,_ZN5mercs5uItem12cNetSyncData16cGetItemSyncDataD0Ev
+0056113c,mercs::uItem::FUN_0056113c,_ZN5mercs5uItem12FUN_0056113cEv
+00561228,mercs::uItem::vf10,_ZN5mercs5uItem4vf10EP14MtPropertyList
+00561424,mercs::uItem::FUN_00561424,_ZN5mercs5uItem12FUN_00561424Ev
+00561428,mercs::uItem::FUN_00561428,_ZN5mercs5uItem12FUN_00561428Ev
+005615dc,mercs::uItem::FUN_005615dc,_ZN5mercs5uItem12FUN_005615dcEv
+005615fc,mercs::uItem::FUN_005615fc,_ZN5mercs5uItem12FUN_005615fcEPNS_10uCharaBaseE
+0056177c,mercs::uItem::FUN_0056177c,_ZN5mercs5uItem12FUN_0056177cEPK5MtDTIi
+005618c0,mercs::uItem::vf2C,_ZN5mercs5uItem4vf2CEP5cDraw
+005618c4,mercs::uItem::vf3C,_ZN5mercs5uItem4vf3CEv
+005620c4,mercs::uItem::FUN_005620c4,_ZN5mercs5uItem12FUN_005620c4EPNS_10uCharaBaseE
+005621e4,mercs::uItem::FUN_005621e4,_ZN5mercs5uItem12FUN_005621e4Ev
+005621ec,mercs::uItem::vf8C,_ZN5mercs5uItem4vf8CEv
+00562428,mercs::uItem::FUN_00562428,_ZN5mercs5uItem12FUN_00562428Ev
+00562458,mercs::uItem::FUN_00562458,_ZN5mercs5uItem12FUN_00562458Ev
+005624a4,mercs::uItem::vf24,_ZN5mercs5uItem4vf24Ev
+005627b4,mercs::uItem::uItem,_ZN5mercs5uItemC2Ev
+00562888,mercs::uItem::~uItem,_ZN5mercs5uItemD0Ev
+005628b4,mercs::uItem::~uItem,_ZN5mercs5uItemD1Ev
 00562d80,mercs::ClimbWallLow::MyDTI::~MyDTI,_ZN5mercs12ClimbWallLow5MyDTID1Ev
 00562e9c,mercs::ClimbWallLow::vf2C,_ZN5mercs12ClimbWallLow4vf2CEPNS_10uCharaBaseE
 00562fcc,mercs::ClimbWallHigh::MyDTI::~MyDTI,_ZN5mercs13ClimbWallHigh5MyDTID1Ev
@@ -3704,7 +3731,7 @@ vaddr,name,mangled
 005ef45c,mercs::rCollisionAdjust::CollisionList::~CollisionList,_ZN5mercs16rCollisionAdjust13CollisionListD0Ev
 005ef484,mercs::rCollisionAdjust::vf10,_ZN5mercs16rCollisionAdjust4vf10EP14MtPropertyList
 005efcb4,mercs::rCollisionAdjust::MyDTI::~MyDTI,_ZN5mercs16rCollisionAdjust5MyDTID1Ev
-005f205c,mercs::FUN_005f205c,_ZN5mercs12FUN_005f205cEPKciS0_
+005f205c,mercs::FUN_005f205c,_ZN5mercs12FUN_005f205cEPKciS1_
 005f2150,mercs::FUN_005f2150,_ZN5mercs12FUN_005f2150Ev
 005f2234,mercs::Unk005f22e0::FUN_005f2234,_ZN5mercs11Unk005f22e012FUN_005f2234Ev
 005f22a8,mercs::Unk005f22e0::FUN_005f22a8,_ZN5mercs11Unk005f22e012FUN_005f22a8Ebf
@@ -5874,6 +5901,11 @@ vaddr,name,mangled
 0070a7c8,mercs::uCnsBase::MyDTI::newInstance,_ZNK5mercs8uCnsBase5MyDTI11newInstanceEv
 0070a7d0,mercs::cItem::MyDTI::newInstance,_ZNK5mercs5cItem5MyDTI11newInstanceEv
 0070a820,mercs::cItem::getDTI,_ZNK5mercs5cItem6getDTIEv
+0070a910,mercs::uItem::cNetSyncData::cGetItemSyncData::getDTI,_ZNK5mercs5uItem12cNetSyncData16cGetItemSyncData6getDTIEv
+0070a91c,mercs::uItem::vf70,_ZNK5mercs5uItem4vf70Ev
+0070a92c,mercs::uItem::vfC0,_ZNK5mercs5uItem4vfC0EPK5MtDTI
+0070a93c,mercs::uItem::MyDTI::newInstance,_ZNK5mercs5uItem5MyDTI11newInstanceEv
+0070a97c,mercs::uItem::getDTI,_ZNK5mercs5uItem6getDTIEv
 0070ab24,mercs::ClimbWallLow::MyDTI::newInstance,_ZNK5mercs12ClimbWallLow5MyDTI11newInstanceEv
 0070ab80,mercs::ClimbWallHigh::MyDTI::newInstance,_ZNK5mercs13ClimbWallHigh5MyDTI11newInstanceEv
 0070ad00,mercs::JumpDownState::MyDTI::newInstance,_ZNK5mercs13JumpDownState5MyDTI11newInstanceEv

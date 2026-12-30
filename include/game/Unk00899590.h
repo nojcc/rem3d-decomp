@@ -25,6 +25,9 @@ class Unk00899450 {
     // The original has zero in the slot: nothing is known of its body. Declared inline, without one, so that it is not
     // the key function.
     inline virtual void vf00();
+    // In the third slot, each kind of link has an empty function of its own.
+    inline virtual void vf04();
+    inline virtual void vf08();
 
     Unk00899450* mpPrev;
     Unk00899450* mpNext;

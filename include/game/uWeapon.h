@@ -10,7 +10,6 @@ class uWeapon : public uItem {
     MT_CLASS(uWeapon)
 
     // Slots the vtable has; nothing is known of these functions.
-    virtual void vfC0();
     virtual void vfC4();
     virtual void vfC8();
     virtual void vfCC();
@@ -29,6 +28,7 @@ class uWeapon : public uItem {
     void FUN_0058e6c4(uCharaBase* owner); // probably makes it the owner's
     void FUN_0058f55c(uCharaBase* owner, uWeapon* weapon, const MtVector3* pos, const MtVector3* dir, u32 arg);
 
+    u32 unkE2C; // cleared by the constructor
     u32 unkE30; // flags
     u32 unkE34; // flags
     char unkE38[0x25];

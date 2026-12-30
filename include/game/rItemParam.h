@@ -8,7 +8,8 @@
 
 namespace mercs {
 
-// Probably the table of the items' parameters. The members' names are the property labels with m in front.
+// Probably the table of the items' parameters. Its members are named after their property labels; only mParamList
+// puts an m in front of its label.
 class rItemParam : public cResource {
     MT_CLASS(rItemParam)
 
@@ -19,6 +20,11 @@ class rItemParam : public cResource {
         ItemParam();
         virtual ~ItemParam();
         virtual void vf10(MtPropertyList* list);
+
+        // A number of mpValue, 0 past the end. The name is ours.
+        f32 getValue(u32 no) const {
+            return no < mValueNum ? mpValue[no] : 0.0f;
+        }
 
         MtString mName;
         u32 mId;

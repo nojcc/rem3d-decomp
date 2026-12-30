@@ -7,6 +7,8 @@ class cRemoteCall : public MtObject {
     MT_CLASS(cRemoteCall)
 
     virtual void vf10(MtPropertyList* list);
+    virtual void vf18();
+    virtual void vf1C();
 
     cRemoteCall();
     virtual ~cRemoteCall() {
