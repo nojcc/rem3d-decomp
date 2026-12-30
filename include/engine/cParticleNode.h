@@ -5,6 +5,8 @@
 #include "engine/MtRect.h"
 #include "engine/cParticleManager.h"
 
+class cPrim;
+
 // The trail of a node, probably. The names of the members are ours.
 class cParticleNode : public cParticleManager {
     MT_CLASS(cParticleNode)
@@ -38,6 +40,15 @@ class cParticleNode : public cParticleManager {
         return reinterpret_cast<Unk00208c44*>(unk20);
     }
     void FUN_002057cc(cDraw* context, f32 alpha); // draws the trail
+    // The ways of drawing it that FUN_002057cc picks from.
+    void FUN_00205d54(cPrim* primitive, s32 key, f32 alpha);
+    void FUN_00206284(cPrim* primitive, s32 key, f32 alpha);
+    void FUN_002067b4(cPrim* primitive, s32 key, f32 alpha);
+    void FUN_002076e8(cPrim* primitive, s32 key, f32 alpha);
+    void FUN_00206d00(cPrim* primitive, s32 key, f32 alpha);
+    void FUN_002071f4(cPrim* primitive, s32 key, f32 alpha);
+    void FUN_00207c34(cPrim* primitive, s32 key, f32 alpha);
+    void FUN_00208144(cPrim* primitive, s32 key, f32 alpha);
 
     // Counts down the steps that are left, and puts the place along the trail back. The name is ours.
     void countDown() {

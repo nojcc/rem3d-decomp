@@ -40,13 +40,6 @@ class cPrim : public cPrimObj {
         u32 unk0C;
     };
 
-    // Zeroed when made.
-    struct Pair {
-        Pair() : x(0), y(0) {
-        }
-        u32 x;
-        u32 y;
-    };
     struct Block {
         Block() {
             memset(this, 0, sizeof(*this));
@@ -97,6 +90,13 @@ class cPrim : public cPrimObj {
     void FUN_004923d4(cDraw* context);                // probably: begin
     void FUN_004925e0(cPrimTagList::SortEntry* work); // probably: sort
 
+    // Takes the texture the next primitives use. The name is ours.
+    void setTexture(const rTexture* texture) {
+        unk54.unk0 = 1;
+        unk54.unk4 = texture;
+        unk68 = unk208.find(unk54);
+    }
+
     // What the primitives being made are drawn with. The name is ours.
     cDraw* getContext() const {
         return unk0C[unk3C].unk4;
@@ -108,7 +108,7 @@ class cPrim : public cPrimObj {
     u32 unk3C;       // the levels saved
     MtVector4 unk40; // probably the plane that depths are measured from
     u32 unk50;
-    Pair unk54;
+    cPrimTexHandle::Key unk54; // of the texture the next primitives use
     u32 unk5C;
     u32 unk60; // probably what the primitives are grouped by: their owner's address
     s32 unk64;

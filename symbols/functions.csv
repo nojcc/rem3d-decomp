@@ -1062,6 +1062,14 @@ vaddr,name,mangled
 002057cc,cParticleNode::FUN_002057cc,_ZN13cParticleNode12FUN_002057ccEP5cDrawf
 00205a64,cParticleNode::vf18,_ZN13cParticleNode4vf18EP7uEffectjj
 00205b78,cParticleNode::vf40,_ZN13cParticleNode4vf40Ev
+00205d54,cParticleNode::FUN_00205d54,_ZN13cParticleNode12FUN_00205d54EP5cPrimif
+00206284,cParticleNode::FUN_00206284,_ZN13cParticleNode12FUN_00206284EP5cPrimif
+002067b4,cParticleNode::FUN_002067b4,_ZN13cParticleNode12FUN_002067b4EP5cPrimif
+00206d00,cParticleNode::FUN_00206d00,_ZN13cParticleNode12FUN_00206d00EP5cPrimif
+002071f4,cParticleNode::FUN_002071f4,_ZN13cParticleNode12FUN_002071f4EP5cPrimif
+002076e8,cParticleNode::FUN_002076e8,_ZN13cParticleNode12FUN_002076e8EP5cPrimif
+00207c34,cParticleNode::FUN_00207c34,_ZN13cParticleNode12FUN_00207c34EP5cPrimif
+00208144,cParticleNode::FUN_00208144,_ZN13cParticleNode12FUN_00208144EP5cPrimif
 00208654,cParticleNode::vf54,_ZN13cParticleNode4vf54EP5cDrawiPv
 002086ec,cParticleNode::vf48,_ZN13cParticleNode4vf48Ev
 00208aac,cParticleNode::MyDTI::~MyDTI,_ZN13cParticleNode5MyDTID1Ev
@@ -1168,6 +1176,7 @@ vaddr,name,mangled
 0022e738,cGridCollision::FUN_0022e738,_ZN14cGridCollision12FUN_0022e738ER11Unk001de250
 0022ebf4,cGridCollision::cGridCollision,_ZN14cGridCollisionC1Ev
 0022ed14,cGridCollision::operator new,_ZN14cGridCollisionnwEjj
+0022f544,cPrimTexHandle::FUN_0022f544,_ZN14cPrimTexHandle12FUN_0022f544Ev
 0022f5b8,cPrimTexHandle::MyDTI::~MyDTI,_ZN14cPrimTexHandle5MyDTID1Ev
 0022f5bc,cPrimTexHandle::cPrimTexHandle,_ZN14cPrimTexHandleC1Ev
 0022f5ec,cPrimTexHandle::~cPrimTexHandle,_ZN14cPrimTexHandleD0Ev

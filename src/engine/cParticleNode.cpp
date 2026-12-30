@@ -1,6 +1,8 @@
 #include "engine/cParticleNode.h"
+#include "engine/cPrim.h"
 #include "engine/rEffectAnim.h"
 #include "engine/rTexture.h"
+#include "engine/sLtPrimitive.h"
 #include "engine/uEffect.h"
 
 cParticleNode::MyDTI cParticleNode::DTI("cParticleNode", dtiOf<cParticleManager>(), sizeof(cParticleNode));
@@ -319,3 +321,40 @@ void cParticleNode::vf54(cDraw* context, s32 alpha, void* buffer) {
         FUN_002057cc(context, rateOf256ths(alpha));
     }
 }
+
+// Not matching: the original reads the first word of the key again while it looks through the keys, where this
+// keeps the 1 it has just stored in a register, and the registers after it differ.
+#ifdef NON_MATCHING
+void cParticleNode::FUN_002057cc(cDraw* context, f32 alpha) {
+    cPrim* primitive = sLtPrimitive::getInstance()->FUN_001f7714(context, unk40_8, mpEffect);
+    const s32 key = FUN_0025ce5c(context, primitive);
+    primitive->setTexture(unk24->unk08);
+    const u32 way = unk230_20 || (unk21C_16 && unk21C_0 > unk21C_16) ? unk230_0 + 4 : unk230_0;
+    switch (way) {
+        case 0:
+            FUN_00205d54(primitive, key, alpha);
+            break;
+        case 1:
+            FUN_00206284(primitive, key, alpha);
+            break;
+        case 2:
+            FUN_002067b4(primitive, key, alpha);
+            break;
+        case 3:
+            FUN_002076e8(primitive, key, alpha);
+            break;
+        case 4:
+            FUN_00206d00(primitive, key, alpha);
+            break;
+        case 5:
+            FUN_002071f4(primitive, key, alpha);
+            break;
+        case 6:
+            FUN_00207c34(primitive, key, alpha);
+            break;
+        case 7:
+            FUN_00208144(primitive, key, alpha);
+            break;
+    }
+}
+#endif
