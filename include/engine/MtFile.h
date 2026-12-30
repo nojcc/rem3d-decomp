@@ -123,7 +123,7 @@ class MtFile : public MtObject {
     static s32 FUN_0060f64c(const char* path, u32 size); // probably creates a file, and returns an error
     static char* FUN_0060f6c0();                         // probably the path that others start from
     static void FUN_0060f6cc(const char* path);          // probably sets it
-    static bool FUN_0060f6dc(const char* path);          // probably whether a file can be opened
+    static bool FUN_0060f6dc(const char* path);          // probably makes a directory, and says whether it did
     static s32 FUN_006118ec(const char* path);           // probably removes a file
     // Probably removes a file on a device other than 0, and says whether it tried.
     static bool FUN_00610424(const char* path);

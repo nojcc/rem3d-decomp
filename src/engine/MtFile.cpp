@@ -60,7 +60,7 @@ static inline s32 createFile(const wchar_t* path, const s64& size) {
     return FUN_00807f88(path, size);
 }
 
-static inline s32 openFile(const wchar_t* path) {
+static inline s32 createDirectory(const wchar_t* path) {
     FUN_0080b4fc();
     return nn::fs::FUN_00321ae8(path);
 }
@@ -261,7 +261,7 @@ bool MtFile::FUN_0060f6dc(const char* path) {
     if (FUN_0060f124(path) == 0) {
         return false;
     }
-    s32 result = openFile(Unk00611490(path, 0).unk106);
+    s32 result = createDirectory(Unk00611490(path, 0).unk106);
     s32 error = getError(result, FUN_0060f124(path));
     if (error == 0) {
         return true;
