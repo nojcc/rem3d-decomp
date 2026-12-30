@@ -7531,7 +7531,7 @@ vaddr,name,mangled
 00804858,MtAllocator::vf1C,_ZN11MtAllocator4vf1CEPKctjt
 008048e0,MtDTI::FUN_008048e0,_ZNK5MtDTI12FUN_008048e0Ev
 00806958,MtThread::FUN_00806958,_ZN8MtThread12FUN_00806958Ev
-008069d0,MtThread::MtThread,_ZN8MtThreadC1Ejjj
+008069d0,MtThread::MtThread,_ZN8MtThreadC1EjP8MtObjectPKc
 0080723c,FUN_0080723c,_Z12FUN_0080723cPj6Handle
 00807268,__2snprintf,__2snprintf
 008073fc,strcpy,strcpy
