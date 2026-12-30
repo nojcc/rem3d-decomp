@@ -1,4 +1,5 @@
 #include "game/uMerceGarradorThink.h"
+#include "engine/MtNullptr.h"
 #include "engine/Unk0066de50.h"
 #include "game/FrameTime.h"
 #include "game/cAttackParam.h"
@@ -47,9 +48,8 @@ void uMerceGarradorThink::vf58() {
     unk90.unk08 = DAT_008edab0;
     unkA8.unk00 = -1;
     unkA8.unk08 = DAT_008edab0;
-    uCharaBase* target = 0;
     setStep(0);
-    vf44(target);
+    vf44(nullptr);
 }
 
 void uMerceGarradorThink::vf5C() {
@@ -153,8 +153,7 @@ void uMerceGarradorThink::vf68() {
 // keeps a zero in a saved register and loads its constants in another order.
 #ifdef NON_MATCHING
 void uMerceGarradorThink::FUN_00521cd8() {
-    uCharaBase* target = 0;
-    vf44(target);
+    vf44(nullptr);
     unk48 += toSeconds(unk68->mDeltaTime);
     mHateDecTimer -= toSeconds(unk68->mDeltaTime);
     if (mHateDecTimer < 0.0f) {
@@ -244,9 +243,8 @@ void uMerceGarradorThink::FUN_0052233c() {
     if (FUN_005209d0()) {
         return;
     }
-    const cMerceGarradorStateBaseNet* none = 0;
     if (unk68->mStageAdj->unk74 & 4) {
-        vf4C(6, 0, none);
+        vf4C(6, 0, nullptr);
         return;
     }
     if (!unk68->unk1150 && !isNewNoise() && !mCanCloseAttack) {
@@ -257,7 +255,7 @@ void uMerceGarradorThink::FUN_0052233c() {
             if (unk68->unk1150) {
                 u32 no = mActionNo != 1;
                 unk3C = -1;
-                vf4C(no, 0, none);
+                vf4C(no, 0, nullptr);
             }
             break;
         case 0:
@@ -278,17 +276,16 @@ void uMerceGarradorThink::FUN_0052114c() {
     if (FUN_005209d0()) {
         return;
     }
-    const cMerceGarradorStateBaseNet* none = 0;
     if (mSearchTimer < 0.0f) {
         if (!mNoObstacle || unkC0) {
             mSearchTimer = 5.0f;
             unkC0 = true;
-            vf4C(mActionNo, 0, none);
+            vf4C(mActionNo, 0, nullptr);
             return;
         }
     } else if (unkC0 && mNoObstacle) {
         unkC0 = false;
-        vf4C(mActionNo, 0, none);
+        vf4C(mActionNo, 0, nullptr);
         return;
     }
     switch (getHateLevel()) {
@@ -349,13 +346,12 @@ void uMerceGarradorThink::FUN_005224fc() {
             return;
         }
     }
-    const cMerceGarradorStateBaseNet* none = 0;
     if (unk68->getMotion(0)->getMotionNo() == 3 && FUN_00521b58(250.0f, 350.0f, 150.0f)) {
-        vf4C(17, 0, none);
+        vf4C(17, 0, nullptr);
         return;
     }
     if (unk68->unk1150 || (unk68->mStageAdj->unk74 & 4)) {
-        vf4C(16, 0, none);
+        vf4C(16, 0, nullptr);
     }
 }
 #endif
@@ -410,9 +406,8 @@ void uMerceGarradorThink::FUN_00522894() {
             no = 3;
             break;
     }
-    const cMerceGarradorStateBaseNet* none = 0;
     unk3C = 0;
-    vf4C(no, 0, none);
+    vf4C(no, 0, nullptr);
 }
 
 } // namespace mercs

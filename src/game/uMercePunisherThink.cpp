@@ -1,4 +1,5 @@
 #include "game/uMercePunisherThink.h"
+#include "engine/MtNullptr.h"
 #include "engine/sCollision.h"
 #include "game/FrameTime.h"
 #include "game/cCharaStateManager.h"
@@ -22,9 +23,8 @@ void uMercePunisherThink::vf78() {
 }
 
 void uMercePunisherThink::vf58() {
-    uCharaBase* target = 0;
     setStep(0);
-    vf44(target);
+    vf44(nullptr);
 }
 
 void uMercePunisherThink::vf5C() {
@@ -311,10 +311,9 @@ void uMercePunisherThink::vf74() {
     } else {
         unk3D = false;
     }
-    uCharaBase* target = 0;
     if (unk3D) {
         unk3D = false;
-        vf44(target);
+        vf44(nullptr);
         unk3C = 1;
         FUN_00523b48();
     }

@@ -1,14 +1,13 @@
 #include "game/uMerceBuiKichwaThink.h"
 #include "engine/MtMath.h"
 #include "engine/MtMatrix.h"
+#include "engine/MtNullptr.h"
 #include "game/FrameTime.h"
 #include "game/cCharaStateManager.h"
 #include "game/getDistanceSq.h"
 #include "game/getPosition.h"
 
 namespace mercs {
-
-class cMerceBuiKichwaStateBaseNet;
 
 // NON_MATCHING: the same instructions but for the loop over unkA0, where the original adds each member's offset to
 // the element's address and this moves the address to the array first.
@@ -290,7 +289,6 @@ void uMerceBuiKichwaThink::vf74() {
 // tables in this file. It also keeps the number in r0.
 #ifdef NON_MATCHING
 void uMerceBuiKichwaThink::FUN_0052ca04() {
-    const cMerceBuiKichwaStateBaseNet* none = 0;
     unk3D = false;
     u32 no = 0;
     switch (unk40) {
@@ -376,7 +374,7 @@ void uMerceBuiKichwaThink::FUN_0052ca04() {
             no = 29;
             break;
     }
-    vf4C(no, 0, none);
+    vf4C(no, 0, nullptr);
 }
 #endif
 
@@ -403,14 +401,13 @@ void uMerceBuiKichwaThink::FUN_0052cc74() {
 #endif
 
 void uMerceBuiKichwaThink::vf60() {
-    const cMerceBuiKichwaStateBaseNet* none = 0;
     uMerceBuiKichwa* enemy = unk68;
     unk6C = enemy->mStateManager->unk3C;
     switch (unk6C) {
         case 0:
         case 1: {
             u32 no = 25;
-            vf4C(no, 0, none);
+            vf4C(no, 0, nullptr);
             break;
         }
         case 17:
@@ -431,7 +428,7 @@ void uMerceBuiKichwaThink::vf60() {
                 if (no == -1) {
                     no = 25;
                 }
-                vf4C(no, 0, none);
+                vf4C(no, 0, nullptr);
             }
             break;
     }
