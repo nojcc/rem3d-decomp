@@ -316,7 +316,7 @@ bool sCollision::FUN_001732a4(MtGeometry* geometry, Sbc::Parts* parts, const Unk
             return false;
         }
     }
-    if (!parts->unk18.mFlgMoveEnable || parts->unk18.mFlgMatResetSet) {
+    if (!parts->mMatrixInfo.mFlgMoveEnable || parts->mMatrixInfo.mFlgMatResetSet) {
         return false;
     }
     return true;
@@ -507,7 +507,7 @@ sCollision::Sbc* sCollision::FUN_0017b5f4(u32 index) {
 }
 
 void sCollision::FUN_0017b60c(Sbc* sbc, u32 index) {
-    sbc->unk08 = index;
+    sbc->mSbcArrayIndex = index;
     mSbcArray.mpArray[index] = sbc;
 }
 

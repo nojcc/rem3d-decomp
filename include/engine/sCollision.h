@@ -152,11 +152,11 @@ class sCollision : public cSystem {
 
             nCollision::cScrCommonFilter unk04;
             char unk14[0x4];
-            cDynamicBVHCollision unk18;
-            cDynamicBVHCollision unk68;
-            cDynamicBVHCollision unkB8;
-            cDynamicBVHCollision unk108;
-            cDynamicBVHCollision unk158;
+            cDynamicBVHCollision mDBVTStopSbc;
+            cDynamicBVHCollision mDBVTMoveAllSbc;
+            cDynamicBVHCollision mDBVTStopAllSbc;
+            cDynamicBVHCollision mDBVTStopSbcParts;
+            cDynamicBVHCollision mDBVTMoveSbcParts;
         };
 
         cSbcArrayBP();
@@ -231,12 +231,22 @@ class sCollision : public cSystem {
             // The box around the part in its sbc's mesh; false without a mesh.
             bool FUN_006b97c0(MtAABB& box) const;
 
+            // The functions of the properties.
+            u32 FUN_00178a7c();
+            void FUN_00178ab0(u32 id);
+            bool FUN_006baa68() const;
+            void FUN_00178f08(bool enable);
+            bool FUN_006baa70() const;
+            void FUN_00178f10(bool active);
+            bool FUN_006b9838() const;
+            void FUN_00178efc(bool set);
+
             u32 mPartsIndex;
             Sbc* mpOwnerSbc;
             bool mFlgActive; // whether the part takes part in tests
             u32 unk10;
             u32 unk14;
-            cSbcMoveMatrix unk18;
+            cSbcMoveMatrix mMatrixInfo;
         };
 
         // The part at index, else null. The name is ours.
@@ -248,13 +258,26 @@ class sCollision : public cSystem {
         virtual ~Sbc();
         virtual void vf10(MtPropertyList* list);
 
+        // The functions of the properties.
+        bool FUN_006baa84() const;
+        void FUN_00178f68(bool active);
+        void FUN_00178900(u32 active); // sets the flag of every part
+        cResource* FUN_0017878c();
+        void FUN_001789d8(cResource* resource);
+        u32 FUN_006b856c() const;
+        void FUN_00177c84(u32 num);
+        Parts* FUN_00178f50(u32 index);
+        void FUN_001780d0(Parts* parts, u32 index);
+        void FUN_0017810c(Parts* parts, u32 index);
+        void FUN_00178794(u32 num);
+
         void FUN_00177c88(u32 num); // gives it num parts
         void FUN_001780d4(u32 unused);
         void FUN_00178930(); // probably frees what it holds
         // Takes one from the number of its users; true when none is left. The name is ours.
         bool removeUser() {
             bool none;
-            if (unk20 && --unk20) {
+            if (mRefCount && --mRefCount) {
                 none = false;
             } else {
                 none = true;
@@ -265,20 +288,20 @@ class sCollision : public cSystem {
         bool unk04;
         bool unk05;
         char unk06[0x2];
-        u32 unk08;                          // probably its index in the list of sbcs
+        u32 mSbcArrayIndex;                 // its index in the list of sbcs
         nCollision::cScrCommonFilter unk0C; // which queries meet it; the number of its group picks its tree
         u32 unk1C;
-        u32 unk20; // the number of its users, probably
-        s32 unk24; // which array of trees it is in
-        s32 unk28; // its leaf there, else 0
+        u32 mRefCount; // the number of its users
+        s32 unk24;     // which array of trees it is in
+        s32 unk28;     // its leaf there, else 0
         cSbcMoveMatrix unk2C;
         rCollision* unk54;                    // its mesh
         MtCollisionUtil::MtArrayCustom unk58; // the parts
         bool unk74;
         char unk75[0x3];
-        u32 unk78;
-        u32 unk7C;
-        bool unk80;
+        u32 mMovePartsNum;
+        MtObject* mpUserPtr;
+        bool mFlgUserPtrAutoDelete;
         char unk81[0x3];
     };
 

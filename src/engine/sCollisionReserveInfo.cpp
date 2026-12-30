@@ -63,7 +63,7 @@ sCollision::cSbcMoveResetReserveInfo::~cSbcMoveResetReserveInfo() {
 }
 
 bool sCollision::cSbcMoveResetReserveInfo::FUN_0016802c(Sbc* sbc, Sbc::Parts* parts) {
-    if (!parts->unk18.mFlgMoveEnable) {
+    if (!parts->mMatrixInfo.mFlgMoveEnable) {
         return false;
     }
     unk04 = sbc;
