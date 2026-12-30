@@ -1235,6 +1235,7 @@ vaddr,name,mangled
 0023b9dc,uSoundSequence::FUN_0023b9dc,_ZN14uSoundSequence12FUN_0023b9dcEj
 0023c5a4,uSoundSequence::FUN_0023c5a4,_ZN14uSoundSequence12FUN_0023c5a4Ev
 0023c664,uSoundSequence::FUN_0023c664,_ZN14uSoundSequence12FUN_0023c664Efj
+0023c6e4,uSoundSequence::FUN_0023c6e4,_ZN14uSoundSequence12FUN_0023c6e4EPKN12rLtSoundBank6RegionEPv
 0023ce44,uSoundSequence::FUN_0023ce44,_ZN14uSoundSequence12FUN_0023ce44ERPKh
 0023cea0,uSoundSequence::FUN_0023cea0,_ZN14uSoundSequence12FUN_0023cea0Ev
 0023cfc0,uSoundSequence::FUN_0023cfc0,_ZN14uSoundSequence12FUN_0023cfc0Efj
@@ -1247,6 +1248,8 @@ vaddr,name,mangled
 0023d1ac,uSoundSequence::FUN_0023d1ac,_ZN14uSoundSequence12FUN_0023d1acEbj
 0023d1f4,uSoundSequence::FUN_0023d1f4,_ZN14uSoundSequence12FUN_0023d1f4Ej
 0023d260,uSoundSequence::uSoundSequence,_ZN14uSoundSequenceC1Ev
+0023d378,uSoundSequence::~uSoundSequence,_ZN14uSoundSequenceD0Ev
+0023d3a4,uSoundSequence::~uSoundSequence,_ZN14uSoundSequenceD1Ev
 0023e3d8,"uUniformShadow::FUN_0023e3d8(cDraw*, MtMatrix*, MtMatrix*)",_ZN14uUniformShadow12FUN_0023e3d8EP5cDrawP8MtMatrixS3_
 0023e760,uUniformShadow::vf40,_ZN14uUniformShadow4vf40EP5cDraw
 0023ed1c,uUniformShadow::vf10,_ZN14uUniformShadow4vf10EP14MtPropertyList

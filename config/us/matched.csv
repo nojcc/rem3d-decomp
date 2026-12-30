@@ -942,6 +942,7 @@ address,name,unit
 0023b9dc,_ZN14uSoundSequence12FUN_0023b9dcEj,src/engine/uSoundSequence
 0023c5a4,_ZN14uSoundSequence12FUN_0023c5a4Ev,src/engine/uSoundSequence
 0023c664,_ZN14uSoundSequence12FUN_0023c664Efj,src/engine/uSoundSequence
+0023c6e4,_ZN14uSoundSequence12FUN_0023c6e4EPKN12rLtSoundBank6RegionEPv,src/engine/uSoundSequence
 0023ce44,_ZN14uSoundSequence12FUN_0023ce44ERPKh,src/engine/uSoundSequence
 0023cea0,_ZN14uSoundSequence12FUN_0023cea0Ev,src/engine/uSoundSequence
 0023cfc0,_ZN14uSoundSequence12FUN_0023cfc0Efj,src/engine/uSoundSequence
@@ -953,6 +954,8 @@ address,name,unit
 0023d164,_ZN14uSoundSequence12FUN_0023d164Ebj,src/engine/uSoundSequence
 0023d1ac,_ZN14uSoundSequence12FUN_0023d1acEbj,src/engine/uSoundSequence
 0023d1f4,_ZN14uSoundSequence12FUN_0023d1f4Ej,src/engine/uSoundSequence
+0023d378,_ZN14uSoundSequenceD0Ev,src/engine/uSoundSequence
+0023d3a4,_ZN14uSoundSequenceD1Ev,src/engine/uSoundSequence
 0023ed1c,_ZN14uUniformShadow4vf10EP14MtPropertyList,src/engine/uShadow
 0023ef34,_ZN14uUniformShadow4vf44EP5cDraw,src/engine/uShadow
 0023efa4,_ZN14uUniformShadow4vf24Ev,src/engine/uShadow
@@ -4685,6 +4688,7 @@ address,name,unit
 006c6340,_ZNK14uSoundSequence12FUN_006c6340Ej,src/engine/uSoundSequence
 006c6418,_ZNK14uSoundSequence12FUN_006c6418Ej,src/engine/uSoundSequence
 006c6460,_ZNK14uSoundSequence5MyDTI11newInstanceEv,src/engine/uSoundSequence
+006c64a4,_ZNK14uSoundSequence6getDTIEv,src/engine/uSoundSequence
 006c64b0,_ZNK14uSoundSequence12FUN_006c64b0Ej,src/engine/uSoundSequence
 006c64bc,_ZNK14uSoundSequence12FUN_006c64bcEj,src/engine/uSoundSequence
 006c64d0,_ZNK14uSoundSequence12FUN_006c64d0Ev,src/engine/uSoundSequence

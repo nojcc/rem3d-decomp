@@ -10,23 +10,24 @@ uSoundSequence::MyDTI uSoundSequence::DTI("uSoundSequence", dtiOf<cUnit>(), size
 
 MT_NEW_INSTANCE(uSoundSequence)
 
-#ifdef NON_MATCHING
-// The registers are allocated in a different order.
 uSoundSequence::~uSoundSequence() {
     mStateLock.FUN_0080a9f0();
     FUN_0023b72c();
     mStateLock.FUN_0080aa64();
+    // Written out: with the channels' releases in a helper the compiler allocates the registers differently.
     for (u32 i = 0; i < 16; i++) {
-        releaseResource(mChannel[i].mpBank);
+        if (mChannel[i].mpBank) {
+            mChannel[i].mpBank->FUN_00697960();
+            mChannel[i].mpBank = 0;
+        }
     }
     DTI.FUN_008048e0()->memFree(mpMarker);
     DTI.FUN_008048e0()->memFree(mpMarkerTrack);
     releaseResource(mpSequence);
     for (u32 i = 0; i < 16; i++) {
-        releaseResource(mpBank[i]);
+        releaseBank(i);
     }
 }
-#endif
 
 #ifdef NON_MATCHING
 // The original loads the address of the constant member pointers again for each property.
@@ -141,8 +142,10 @@ void uSoundSequence::FUN_0023c664(f32 volume, u32 channel) {
     mCriticalSection.FUN_0080aa64();
 }
 
-#ifdef NON_MATCHING
-// The order of the loads and the registers differ.
+inline f32 uSoundSequence::calcReverb(const Channel* channel) const {
+    return channel->mMute ? 0.0f : mMasterVolume * channel->unk40 * channel->mReverb;
+}
+
 bool uSoundSequence::FUN_0023c6e4(const rLtSoundBank::Region* region, void* context) {
     NoteArgs* args = static_cast<NoteArgs*>(context);
     uSoundSequence* sequence = args->mpSequence;
@@ -152,12 +155,10 @@ bool uSoundSequence::FUN_0023c6e4(const rLtSoundBank::Region* region, void* cont
     sLtSound::getInstance()->FUN_00691690(bank, args->mProgram, index, args->mPan, args->mPriority, channel,
                                           args->mVelocity, args->mNote, sequence->mCategory, args->mVolume,
                                           args->mPitch);
-    sLtSound::getInstance()->FUN_0068cf38(
-        channel, channel->mMute ? 0.0f : sequence->mMasterVolume * channel->unk40 * channel->mReverb);
+    sLtSound::getInstance()->FUN_0068cf38(channel, sequence->calcReverb(channel));
     sLtSound::getInstance()->FUN_0068c6a0(channel, channel->unk44);
     return true;
 }
-#endif
 
 #ifdef NON_MATCHING
 // The original has a nop before the branch back.
@@ -436,10 +437,7 @@ void uSoundSequence::FUN_0023d0a8() {
 void uSoundSequence::FUN_0023d108(rLtSoundBank* bank, u32 no) {
     mStateLock.FUN_0080a9f0();
     FUN_0023b72c();
-    if (mpBank[no]) {
-        mpBank[no]->FUN_00697960();
-        mpBank[no] = 0;
-    }
+    releaseBank(no);
     mpBank[no] = bank;
     if (mpBank[no]) {
         mpBank[no]->FUN_00697924();

@@ -123,11 +123,20 @@ class uSoundSequence : public cUnit {
         u32 mVelocity;
         Channel* mpChannel;
     };
+    f32 calcReverb(const Channel* channel) const; // how much reverb a channel's notes get; the name is ours
     static bool FUN_0023c6e4(const rLtSoundBank::Region* region, void* context);
     void FUN_0023c7a8(); // goes to the start of every track
     void FUN_0023c858(const u8*& data, u32 status);
     u32 FUN_0023ce44(const u8*& data); // reads a number of one to four bytes, seven bits in each
     void FUN_0023cea0();               // resets the channels
+    // Lets go of one of the sixteen banks of the sequence. Written out: releaseResource forms the member's address,
+    // which is not done here. The name is ours.
+    void releaseBank(u32 no) {
+        if (mpBank[no]) {
+            mpBank[no]->FUN_00697960();
+            mpBank[no] = 0;
+        }
+    }
     void FUN_0023cfc0(f32 reverb, u32 channel);
     void FUN_0023d040(); // the Play button
     void FUN_0023d078(); // the Stop button
