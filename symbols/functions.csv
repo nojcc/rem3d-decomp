@@ -3110,6 +3110,8 @@ vaddr,name,mangled
 00498a4c,mercs::sGameConfig::cControl::~cControl,_ZN5mercs11sGameConfig8cControlD1Ev
 00498a50,mercs::sGameConfig::sGameConfig,_ZN5mercs11sGameConfigC2Ev
 00498ab8,mercs::sGameConfig::~sGameConfig,_ZN5mercs11sGameConfigD0Ev
+00498b6c,mercs::FUN_00498b6c,_ZN5mercs12FUN_00498b6cEPKNS_11Unk00498bf0ES2_
+00498d10,mercs::cHitInfoPool::FUN_00498d10,_ZN5mercs12cHitInfoPool12FUN_00498d10EjPFbPKNS_11Unk00498bf0ES3_E
 00498db0,mercs::cHitInfoPool::FUN_00498db0,_ZN5mercs12cHitInfoPool12FUN_00498db0Ev
 0049a914,mercs::uActionIcon::cIconParam::vf10,_ZN5mercs11uActionIcon10cIconParam4vf10EP14MtPropertyList
 0049ac24,mercs::uActionIcon::cIconParam::cIconParam,_ZN5mercs11uActionIcon10cIconParamC1Ev
@@ -3711,7 +3713,7 @@ vaddr,name,mangled
 004ed0f0,mercs::uCharaBase::vf98,_ZN5mercs10uCharaBase4vf98ERKNS_11Unk00498bf0E
 004ed0f8,mercs::uCharaBase::FUN_004ed0f8,_ZN5mercs10uCharaBase12FUN_004ed0f8Ef
 004ed140,mercs::uCharaBase::vf68,_ZN5mercs10uCharaBase4vf68Ejjjfff
-004ed208,mercs::uMerceEnemy::FUN_004ed208,_ZN5mercs11uMerceEnemy12FUN_004ed208Ef
+004ed208,mercs::uCharaBase::FUN_004ed208,_ZN5mercs10uCharaBase12FUN_004ed208Ef
 004edc5c,mercs::uCharaBase::cNetSyncData::FUN_004edc5c,_ZN5mercs10uCharaBase12cNetSyncData12FUN_004edc5cEv
 004edcac,mercs::uCharaBase::cNetSyncData::~cNetSyncData,_ZN5mercs10uCharaBase12cNetSyncDataD0Ev
 004edcbc,mercs::uCharaBase::cNetSyncData::~cNetSyncData,_ZN5mercs10uCharaBase12cNetSyncDataD1Ev
@@ -3720,7 +3722,7 @@ vaddr,name,mangled
 004ee2f4,mercs::uCharaBase::vfAC,_ZN5mercs10uCharaBase4vfACEj
 004ee330,mercs::uCharaBase::vf74,_ZN5mercs10uCharaBase4vf74EP9cResourcej
 004ee9cc,mercs::uCharaBase::vf10,_ZN5mercs10uCharaBase4vf10EP14MtPropertyList
-004ef214,mercs::uMerceEnemy::FUN_004ef214,_ZN5mercs11uMerceEnemy12FUN_004ef214Ef
+004ef214,mercs::uCharaBase::FUN_004ef214,_ZN5mercs10uCharaBase12FUN_004ef214Ef
 004ef230,mercs::uCharaBase::FUN_004ef230,_ZN5mercs10uCharaBase12FUN_004ef230ERK9MtVector3
 004ef364,mercs::uCharaBase::FUN_004ef364,_ZN5mercs10uCharaBase12FUN_004ef364Ev
 004ef5b8,mercs::uCharaBase::FUN_004ef5b8,_ZN5mercs10uCharaBase12FUN_004ef5b8ERK9MtVector3
@@ -4054,6 +4056,7 @@ vaddr,name,mangled
 00514428,mercs::uMercePopokarimu::FUN_00514428,_ZN5mercs16uMercePopokarimu12FUN_00514428ER9MtVector3
 00515a80,mercs::uMerceBigChainSaw::~uMerceBigChainSaw,_ZN5mercs17uMerceBigChainSawD0Ev
 00515b00,mercs::uMerceChainSawRed::~uMerceChainSawRed,_ZN5mercs17uMerceChainSawRedD0Ev
+00516534,mercs::cCharaStateManager::FUN_00516534,_ZN5mercs18cCharaStateManager12FUN_00516534EPKPK5MtDTIj
 00517414,mercs::Unk00517414::Unk00517414,_ZN5mercs11Unk00517414C1EPNS_10uCharaBaseEj
 005174d4,mercs::Unk00517414::~Unk00517414,_ZN5mercs11Unk00517414D0Ev
 005174e4,mercs::Unk00517414::~Unk00517414,_ZN5mercs11Unk00517414D1Ev
@@ -5199,6 +5202,7 @@ vaddr,name,mangled
 005a5bf4,mercs::StateBase::FUN_005a5bf4,_ZN5mercs9StateBase12FUN_005a5bf4Ev
 005a5e08,mercs::uObjModel::vf74,_ZN5mercs9uObjModel4vf74EP9cResourcej
 005a6398,mercs::uObjModel::vf10,_ZN5mercs9uObjModel4vf10EP14MtPropertyList
+005a67f4,mercs::uObjModel::FUN_005a67f4,_ZN5mercs9uObjModel12FUN_005a67f4Efb
 005a6980,mercs::StateBase::FUN_005a6980,_ZN5mercs9StateBase12FUN_005a6980EPNS_9uObjModelEb
 005a69d8,mercs::StateBase::FUN_005a69d8,_ZN5mercs9StateBase12FUN_005a69d8EPNS_9uObjModelE
 005a6fcc,mercs::StateBase::FUN_005a6fcc,_ZN5mercs9StateBase12FUN_005a6fccEPNS_9uObjModelEb

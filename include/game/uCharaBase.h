@@ -132,6 +132,8 @@ class uCharaBase : public uGameModel {
 
     // Adds to mVitality, keeps it between 0 and mMaxVitality and drops the fraction; returns it with the fraction.
     f32 FUN_004ed0f8(f32 value);
+    void FUN_004ed208(f32 value);             // sets mVitality to the value without its fraction
+    void FUN_004ef214(f32 value);             // sets mMaxVitality to the value without its fraction
     void FUN_004ef230(const MtVector3& move); // probably moves it and what goes with it
     void FUN_004ef364();
     void FUN_004ef5b8(const MtVector3& move); // probably adds to the move of the frame

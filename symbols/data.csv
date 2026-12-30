@@ -1610,6 +1610,7 @@ vaddr,name,unit
 008acff8,DAT_008acff8,
 008ad000,DAT_008ad000,
 008b3fa8,.data,src/game/uExplosive
+008b3fb0,DAT_008b3fb0,
 008b4018,.data,src/game/PlayerStates
 008b43a8,_ZN5mercs5uDrum11smNearRangeE,
 008b43ac,_ZN5mercs5uDrum13smMiddleRangeE,
@@ -1646,6 +1647,7 @@ vaddr,name,unit
 008b446c,_ZN5mercs12uGasCylinder11smFarSETypeE,
 008b4478,DAT_008b4478,
 008b4598,.data,src/game/cPulleyState
+008b473c,DAT_008b473c,
 008b4780,_ZN5mercs12DAT_008b4780E,
 008b47f0,_ZN5mercs12DAT_008b47f0E,
 008b5968,.data,src/game/cEventCollision

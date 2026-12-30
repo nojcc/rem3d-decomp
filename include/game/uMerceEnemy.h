@@ -121,7 +121,6 @@ class uMerceEnemy : public uEnemyBase {
     void FUN_004fb998(); // sets the third
     void FUN_004f9c58();
     void FUN_004f9cec(u32 arg1, u32 arg2, bool flag);
-    void FUN_004ef214(f32 value); // sets mMaxVitality to the value without its fraction
     // Probably the damage of a hit from the attacker: ranges holds three squared distances. The name is ours.
     f32 getRangeDamage(const uCharaBase* attacker, const f32* ranges) const {
         u32 i = 0;
@@ -200,7 +199,6 @@ class uMerceEnemy : public uEnemyBase {
     bool FUN_004fa7a0(u32 type, u32 no, uCharaBase* target);
     void FUN_004f9de0();
     void FUN_004f8160();
-    void FUN_004ed208(f32 value);
     bool FUN_004f8124(u32 shift); // probably a random check
     bool FUN_004f20fc();
     u32 FUN_004fcd9c(u32 no); // entry no of unk119C, or zero

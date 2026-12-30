@@ -1,8 +1,15 @@
 #include "game/uExplosive.h"
 
+#include "engine/MtGeomSphere.h"
+#include "engine/MtNullptr.h"
+#include "game/cAttackParam.h"
 #include "game/cFightCollision.h"
+#include "game/cHitInfoPool.h"
 #include "game/sMakeNoiseManager.h"
 #include "nex/Unk0039b810.h"
+
+extern const MtDTI* DAT_008b3fb0[]; // the classes of the states
+extern f32 DAT_008b473c;
 
 namespace mercs {
 
@@ -48,6 +55,49 @@ void uExplosive::vf24() {
 void uExplosive::vf2C(cDraw* context) {
     uObjModel::vf2C(context);
 }
+
+#ifdef NON_MATCHING
+// The original loads the number before the state manager, keeps the sphere's address in r4 from before the calls
+// that give its place, and stores the arguments on the stack in another order.
+void uExplosive::vf78() {
+    uObjModel::vf78();
+    unkD80.FUN_005f2234();
+    mStateManager->FUN_00517a84(unkCC0);
+    mStateManager->FUN_00516534(DAT_008b3fb0, 3);
+    mStateManager->FUN_00518514(0, 0, nullptr);
+    mHitInfoPool->FUN_00498d10(8, FUN_00498b6c);
+    MtSphere bounds;
+    MtVector3 center = vfDC();
+    bounds.set(center, vfCC() * 100.0f);
+    MtGeomSphere sphere;
+    sphere.mSphere = bounds;
+    cFightCollision* collision = mAttackCollision.get();
+    collision->FUN_005ed3a0(4, 0, &sphere, 1, 0x2000, 0, this, 0, nullptr, -1, 0, 0);
+    collision->FUN_005ed954(false);
+    for (s32 i = 0; i < collision->unk10; i++) {
+        rAttackParam::AttackParam* attack = mAttackParam->FUN_005ad4e4(i);
+        Unk005ed758* part = collision->FUN_005ed758(i);
+        if (part) {
+            part->FUN_005e5a20(attack);
+            part->unk2CC = vfE0();
+            f32 radius = 0.0f;
+            if (i == 0) {
+                radius = vfCC();
+            } else if (i == 1) {
+                radius = vfD0();
+            } else if (i == 2) {
+                radius = vfD4();
+            } else if (i == 3) {
+                radius = vfD8();
+            }
+            part->unkC0 = radius * 100.0f;
+        }
+    }
+    FUN_004ef214(1.0f);
+    FUN_004ed208(mMaxVitality);
+    FUN_005a67f4(DAT_008b473c, true);
+}
+#endif
 
 void uExplosive::vf88() {
     uCharaBase::vf88();

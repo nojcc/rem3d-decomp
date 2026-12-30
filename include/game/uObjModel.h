@@ -22,6 +22,7 @@ class uObjModel : public uCharaBase {
     virtual void vf8C();
     // Probably which of four ranges a player is in: 0 is the nearest.
     s32 FUN_005a7068(f32 nearRange, f32 middleRange);
+    void FUN_005a67f4(f32 value, bool arg);
 
     char unkD34[0x34];
     cEventCollision* unkD68;
