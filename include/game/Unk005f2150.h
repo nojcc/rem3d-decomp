@@ -28,6 +28,9 @@ template <class T> struct Unk005f2150 {
             mTimer.unk00 = mTimer.unk04;
         }
     }
+    void finish() {
+        step(mTimer.unk04 - mTimer.unk00);
+    }
     // The part of the way that has passed, from 0 to 1.
     f32 getRate() const {
         f32 time = mTimer.unk00;

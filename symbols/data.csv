@@ -148,6 +148,7 @@ vaddr,name,unit
 00814c88,.constdata,src/game/cItem
 00814cac,.constdata,src/game/rItemParam
 00814e44,DAT_00814e44,
+00815ab8,DAT_00815ab8,
 00815c9c,.constdata,src/game/rEventCollision
 00815de4,.constdata,src/game/rCollisionAdjust
 00816090,.constdata,src/game/rEffectParamList

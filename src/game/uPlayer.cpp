@@ -6,6 +6,7 @@
 #include "game/PlayerActionState.h"
 #include "game/Unk004e6120.h"
 #include "game/Unk0089211c.h"
+#include "game/Unk005f205c.h"
 #include "game/cAttackParam.h"
 #include "game/cFightCollision.h"
 #include "game/classId.h"
@@ -23,6 +24,8 @@
 extern template class MtSingleton<mercs::sActionCommand>;
 extern template class MtSingleton<mercs::sGameEffect>;
 extern template class MtSingleton<mercs::sNetworkManage>;
+
+extern const char DAT_00815ab8[]; // the path of this file, for the checks
 
 namespace mercs {
 
@@ -298,7 +301,7 @@ void uPlayer::FUN_00588f94(u32 id) {
     }
 }
 
-void uPlayer::FUN_005839d4() {
+void uPlayer::FUN_005839d4(MtObject* user) {
     mInvincibleCount--;
 }
 
@@ -383,6 +386,37 @@ void uPlayer::FUN_00588270() {
     FUN_00586630(0);
     mItemPack->vf18(mItemPack->unk2C)->putDraw(true);
     mItemPack->vf18(mItemPack->unk2C)->putMove(true);
+}
+
+void uPlayer::FUN_00585524() {
+    unkF28.finish();
+    unkEF8.finish();
+}
+
+void uPlayer::FUN_00583a80(MtObject* user) {
+    if (!user) {
+        FUN_005f205c(DAT_00815ab8, 2122, "user != nullptr");
+    }
+    if (user == this) {
+        FUN_005f205c(DAT_00815ab8, 2123, "user != this");
+    }
+    mInvincibleCount++;
+}
+
+void uPlayer::FUN_0058670c() {
+    if (unkED0 != 1 || unkED4 == -1) {
+        return;
+    }
+    if (unkED4 >= 4 && unkED4 <= 11) {
+        MoveActionParam param;
+        param.mPosition = unkEE0;
+        param.mDirection = unkEF0;
+        param.mExParam = unkEF4;
+        mStateManager->FUN_00518514(unkED4, 0, &param);
+    } else if (unkED4 != 56) {
+        mStateManager->FUN_00518514(unkED4, 0, 0);
+    }
+    unkED0 = 2;
 }
 
 #ifdef NON_MATCHING
@@ -693,6 +727,43 @@ void uPlayer::FUN_0058667c(u32 arg1, u32 arg2, f32 arg3, f32 arg4, f32 arg5) {
     if (weapon && isWeaponId(weapon->FUN_006fc83c())) {
         weapon->FUN_0058c74c(arg1, arg2, arg3, arg4, arg5);
     }
+}
+
+// The original loads the -1 before it chooses between 8 and 5; here after.
+void uPlayer::FUN_005860a4(u8 status) {
+    u8 old = mLowerStatus;
+    mLowerStatus = status;
+    mObjectAdj->FUN_005e8eac(status ? 8 : 5, -1);
+    if (mLowerStatus == 3) {
+        if (old != 3) {
+            unkE14.FUN_005f22a8(true, 0.0f);
+        }
+    } else {
+        unkE14.FUN_005f22c8(false);
+    }
+}
+
+// The original tests the system's pointer by moving it to r1, which it does not use, and keeps the pointer's address
+// in r0; here the address is kept in r1.
+bool uPlayer::FUN_00586fd4() {
+    if (sActionCommand::getInstance()) {
+        cActionCommand* command = sActionCommand::getInstance()->FUN_004a0698();
+        if (command) {
+            u16 no = command->unk0C;
+            return no == 0x103 || no == 0x111 || no == 0x100;
+        }
+    }
+    return false;
+}
+
+// The original puts one 0 in r3 before the tests and another in r2 after them; here one is put in r3 after them and
+// copied.
+bool uPlayer::FUN_00587470() {
+    if (mStateManager->unk14 && mPlayerFlag.test(1)) {
+        mStateManager->FUN_00518514(2, 0, 0);
+        return true;
+    }
+    return false;
 }
 
 // The original copies what getAngle returns as a block, keeps the offset's three numbers in registers from before the

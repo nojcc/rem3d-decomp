@@ -11,6 +11,7 @@ class cActionCommand;
 class sActionCommand : public MtSingleton<sActionCommand> {
     MT_CLASS(sActionCommand)
 
+    cActionCommand* FUN_004a0698();             // probably the command that is up
     void FUN_004a0850(cActionCommand* command); // probably adds it
     void FUN_004a11e0(cActionCommand* command); // takes it out
 

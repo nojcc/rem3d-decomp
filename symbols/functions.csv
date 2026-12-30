@@ -2146,6 +2146,7 @@ vaddr,name,mangled
 0049ec64,mercs::cActionCommand::vf1C,_ZN5mercs14cActionCommand4vf1CEv
 0049ee30,mercs::cActionCommand::cActionCommand,_ZN5mercs14cActionCommandC1Ev
 0049eebc,mercs::cActionCommand::~cActionCommand,_ZN5mercs14cActionCommandD1Ev
+004a0698,mercs::sActionCommand::FUN_004a0698,_ZN5mercs14sActionCommand12FUN_004a0698Ev
 004a11e0,mercs::sActionCommand::FUN_004a11e0,_ZN5mercs14sActionCommand12FUN_004a11e0EPNS_14cActionCommandE
 004ab018,mercs::cArrangeListParam::cArrangeList::vf10,_ZN5mercs17cArrangeListParam12cArrangeList4vf10EP14MtPropertyList
 004ab1a4,mercs::cArrangeListParam::cArrangeList::MyDTI::~MyDTI,_ZN5mercs17cArrangeListParam12cArrangeList5MyDTID1Ev
@@ -3506,12 +3507,15 @@ vaddr,name,mangled
 00583098,mercs::uPlayer::vf94,_ZN5mercs7uPlayer4vf94ERKNS_11Unk00498bf0E
 005830f8,mercs::uPlayer::vfBC,_ZN5mercs7uPlayer4vfBCERKNS_11Unk00498bf0E
 0058322c,mercs::uPlayer::FUN_0058322c,_ZN5mercs7uPlayer12FUN_0058322cEv
-005839d4,mercs::uPlayer::FUN_005839d4,_ZN5mercs7uPlayer12FUN_005839d4Ev
+005839d4,mercs::uPlayer::FUN_005839d4,_ZN5mercs7uPlayer12FUN_005839d4EP8MtObject
 005839e4,mercs::uPlayer::FUN_005839e4,_ZN5mercs7uPlayer12FUN_005839e4Ev
+00583a80,mercs::uPlayer::FUN_00583a80,_ZN5mercs7uPlayer12FUN_00583a80EP8MtObject
 00583d1c,mercs::uPlayer::FUN_00583d1c,_ZN5mercs7uPlayer12FUN_00583d1cEv
 00583d28,mercs::uPlayer::FUN_00583d28,_ZN5mercs7uPlayer12FUN_00583d28ERKNS_11Unk00583d28E
 0058428c,mercs::uPlayer::FUN_0058428c,_ZN5mercs7uPlayer12FUN_0058428cEb
+00585524,mercs::uPlayer::FUN_00585524,_ZN5mercs7uPlayer12FUN_00585524Ev
 00585588,mercs::uPlayer::FUN_00585588,_ZN5mercs7uPlayer12FUN_00585588Ev
+005860a4,mercs::uPlayer::FUN_005860a4,_ZN5mercs7uPlayer12FUN_005860a4Eh
 00586108,mercs::uPlayer::FUN_00586108,_ZN5mercs7uPlayer12FUN_00586108Ev
 00586180,mercs::uPlayer::FUN_00586180,_ZN5mercs7uPlayer12FUN_00586180Ef
 005861c4,mercs::uPlayer::FUN_005861c4,_ZN5mercs7uPlayer12FUN_005861c4Ev
@@ -3522,8 +3526,11 @@ vaddr,name,mangled
 005865d8,mercs::uPlayer::FUN_005865d8,_ZN5mercs7uPlayer12FUN_005865d8Ev
 00586630,mercs::uPlayer::FUN_00586630,_ZN5mercs7uPlayer12FUN_00586630Eh
 00586700,mercs::uPlayer::FUN_00586700,_ZN5mercs7uPlayer12FUN_00586700Ef
+0058670c,mercs::uPlayer::FUN_0058670c,_ZN5mercs7uPlayer12FUN_0058670cEv
 00586b24,mercs::uPlayer::FUN_00586b24,_ZN5mercs7uPlayer12FUN_00586b24Ev
+00586fd4,mercs::uPlayer::FUN_00586fd4,_ZN5mercs7uPlayer12FUN_00586fd4Ev
 00587288,mercs::uPlayer::FUN_00587288,_ZN5mercs7uPlayer12FUN_00587288EPNS_10uCharaBaseEjj
+00587470,mercs::uPlayer::FUN_00587470,_ZN5mercs7uPlayer12FUN_00587470Ev
 00587730,mercs::uPlayer::FUN_00587730,_ZN5mercs7uPlayer12FUN_00587730Ef
 0058787c,mercs::uPlayer::FUN_0058787c,_ZN5mercs7uPlayer12FUN_0058787cEv
 0058789c,mercs::uCharaBase::FUN_0058789c,_ZN5mercs10uCharaBase12FUN_0058789cEv
@@ -4004,6 +4011,7 @@ vaddr,name,mangled
 005e7ae4,mercs::cStageAdjust::FUN_005e7ae4,_ZN5mercs12cStageAdjust12FUN_005e7ae4EffRK9MtVector3PNS_10uCharaBaseEjjjf
 005e80d0,mercs::cObjectAdjust::FUN_005e80d0,_ZN5mercs13cObjectAdjust12FUN_005e80d0EPNS_16rCollisionAdjustEPNS_10uCharaBaseE
 005e83f8,mercs::cObjectAdjust::FUN_005e83f8,_ZN5mercs13cObjectAdjust12FUN_005e83f8EP9MtVector3
+005e8eac,mercs::cObjectAdjust::FUN_005e8eac,_ZN5mercs13cObjectAdjust12FUN_005e8eacEji
 005e8fac,mercs::cObjectAdjust::FUN_005e8fac,_ZN5mercs13cObjectAdjust12FUN_005e8facEv
 005e9270,mercs::cObjectAdjust::FUN_005e9270,_ZN5mercs13cObjectAdjust12FUN_005e9270Ebf
 005e9fa8,mercs::cEventCollision::FUN_005e9fa8,_ZN5mercs15cEventCollision12FUN_005e9fa8Eii
