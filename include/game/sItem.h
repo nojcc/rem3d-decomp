@@ -33,6 +33,7 @@ class sItem : public cSystem, public Unk00899730 {
         bool FUN_0055fd70(uWeapon* weapon);  // takes back a weapon of the sets
         void FUN_00560108(uWeapon* weapon);  // prepares a new weapon
         void FUN_005601d0();                 // deletes the weapons
+        void FUN_0055f698();                 // makes the weapons
         // Takes an unused weapon of a set and puts it out.
         uWeapon* FUN_0055faf8(u32 id, uCharaBase* owner, uCoord* parent, s32 joint);
 

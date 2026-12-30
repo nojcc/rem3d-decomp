@@ -2,6 +2,12 @@
 #include "game/sItem.h"
 #include "game/classId.h"
 #include "game/uWpBullet.h"
+#include "game/uWpGndFlash.h"
+#include "game/uWpGndFlashEm.h"
+#include "game/uWpGndHand.h"
+#include "game/uWpGndHandEm.h"
+#include "game/uWpGndHandEmGG.h"
+#include "game/uWpMine.h"
 #include "game/uLaserSight.h"
 #include "engine/MtDTI.h"
 #include "engine/sUnit.h"
@@ -362,6 +368,38 @@ s32 sItem::UnkE4::FUN_0055fa24(uCharaBase* owner) {
         }
     }
     return num;
+}
+
+void sItem::UnkE4::FUN_0055f698() {
+    FUN_005601d0();
+    for (s32 i = 0; i < 2; i++) {
+        for (s32 j = 0; j < 10; j++) {
+            unk08[i][j] = new (16) uWpMine;
+            unk08[i][j]->unkD58 = 4;
+            FUN_00560108(unk08[i][j]);
+        }
+        for (s32 j = 0; j < 5; j++) {
+            unk58[i][j] = new (16) uWpGndHand;
+            FUN_00560108(unk58[i][j]);
+        }
+        for (s32 j = 0; j < 5; j++) {
+            unk80[i][j] = new (16) uWpGndFlash;
+            FUN_00560108(unk80[i][j]);
+        }
+        for (s32 j = 0; j < 5; j++) {
+            unkA8[i][j] = new (16) uWpGndHandEm;
+            FUN_00560108(unkA8[i][j]);
+        }
+        for (s32 j = 0; j < 5; j++) {
+            unkD0[i][j] = new (16) uWpGndHandEmGG;
+            FUN_00560108(unkD0[i][j]);
+        }
+        for (s32 j = 0; j < 5; j++) {
+            unkF8[i][j] = new (16) uWpGndFlashEm;
+            FUN_00560108(unkF8[i][j]);
+        }
+    }
+    unk04 = true;
 }
 
 void sItem::UnkE4::FUN_0055f8d8() {
