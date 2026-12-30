@@ -9,6 +9,7 @@
 class rEffectAnim;
 class rTexture;
 
+struct Unk001f08b8;
 struct Unk0065197c;
 
 // A list of effects, declared as far as its users need. The names of the members and of the structures are ours.
@@ -23,7 +24,9 @@ class rEffectList : public cResource {
         u32 unk0C;
         u32 unk10;
         rEffectAnim* unk14;
-        char unk18[0x14];
+        u32 unk18;
+        Unk001f08b8* unk1C; // probably the shapes its particles start on
+        char unk20[0xC];
         MtFloat3 unk2C;
 
         bool FUN_001ced28() const; // whether the low 20 bits of unk00 are clear

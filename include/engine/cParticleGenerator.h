@@ -5,6 +5,83 @@
 #include "engine/MtVector.h"
 #include "engine/cParticleManager.h"
 
+// Where a particle is started on the shape of a model. The names are ours.
+struct Unk0027d638 {
+    MtVector3 unk00;  // what is added to the point where the model is not the parent's
+    u32 unk10_0 : 16; // which part of the shape
+    u32 unk10_16 : 8;
+    u32 unk10_24 : 1;
+    u32 unk10_25 : 1;
+    u32 unk10_26 : 1; // the shape is on the parent's model
+    u32 unk10_27 : 1; // it is closed
+    u32 unk10_28 : 4;
+    u32 unk14_0 : 16;  // which vertex
+    u32 unk14_16 : 16; // how many there are
+    f32 unk18;         // how far the point is towards the next ones
+    f32 unk1C;
+
+    Unk0027d638() {
+    }
+    explicit Unk0027d638(const MtVector3& point) : unk00(point) {
+    }
+};
+
+// What a particle's start is told, and what it says back: the point it starts at comes first. The name is ours.
+struct Unk002798bc : public Unk0027d638 {
+    f32 unk20; // the particle's alpha as its animation starts it
+
+    Unk002798bc() : Unk0027d638(DAT_008edab0) {
+        unk10_0 = 0;
+        unk10_16 = 0;
+        unk14_0 = unk14_16 = 0;
+        unk10_24 = unk10_25 = unk10_26 = unk10_27 = 0;
+        unk10_28 = 0;
+        unk18 = unk1C = 0.0f;
+        unk20 = 1.0f;
+    }
+};
+
+// What gives the points of the shapes of a model, with the way each faces. The name is ours.
+struct Unk001f08b8 {
+    // What it has of one part of the model.
+    struct Part {
+        u32 unk00; // how many points
+        u32 unk04; // how many triangles
+    };
+
+    char unk00[0x60];
+    const u32* unk60; // where each part lies, counted from this table's start
+    u32 unk64;
+    u32 unk68; // how many parts there are
+
+    const Part* getPart(u32 no) const {
+        return reinterpret_cast<const Part*>(reinterpret_cast<const u8*>(unk60) + unk60[no]);
+    }
+
+    // On the parent's model, for one, two, three and four vertices and for a triangle. The numbers passed on are
+    // the point, the model and the generator's own.
+    bool FUN_001f08b8(u32 part, u32 vertex, MtVector3* position, MtVector3* normal, const Unk0027d638* point,
+                      uCoord* model, u32 number, const MtVector3* scale);
+    bool FUN_001f2348(u32 part, u32 vertex, u32 next, f32 weight, MtVector3* position, MtVector3* normal,
+                      const Unk0027d638* point, uCoord* model, u32 number, const MtVector3* scale);
+    bool FUN_001f2c80(u32 part, u32 vertex, u32 next, u32 last, f32 weight, MtVector3* position, MtVector3* normal,
+                      const Unk0027d638* point, uCoord* model, u32 number, const MtVector3* scale);
+    bool FUN_001f25ac(u32 part, u32 p0, u32 p1, u32 p2, u32 p3, u32 segment, f32 weight, MtVector3* position,
+                      MtVector3* normal, const Unk0027d638* point, uCoord* model, u32 number, const MtVector3* scale);
+    bool FUN_001f1d80(u32 part, u32 vertex, f32 a, f32 b, f32 c, MtVector3* position, MtVector3* normal,
+                      const Unk0027d638* point, uCoord* model, u32 number, const MtVector3* scale);
+    // The same on the generator's own shape.
+    void FUN_001f442c(u32 part, u32 vertex, MtVector3* position, MtVector3* normal, const MtVector3* scale);
+    void FUN_001f1f8c(u32 part, u32 vertex, u32 next, f32 weight, MtVector3* position, MtVector3* normal,
+                      const MtVector3* scale);
+    void FUN_001f2750(u32 part, u32 vertex, u32 next, u32 last, f32 weight, MtVector3* position, MtVector3* normal,
+                      const MtVector3* scale);
+    void FUN_001f20fc(u32 part, u32 p0, u32 p1, u32 p2, u32 p3, u32 segment, f32 weight, MtVector3* position,
+                      MtVector3* normal, const MtVector3* scale);
+    void FUN_001f1b90(u32 part, u32 vertex, f32 a, f32 b, f32 c, MtVector3* position, MtVector3* normal,
+                      const MtVector3* scale);
+};
+
 // The record that moves one particle, unkD0_16 bytes each. The name is ours.
 struct Unk0028b260 {
     MtVector3 unk00; // probably which way it is going
@@ -25,33 +102,6 @@ struct Unk0028b260 {
     char unk48[8];
     MtVector3 unk50; // probably its speed
     MtFloat3 unk60;  // probably where it is
-};
-
-// What a particle's start is told, and what it says back. The name is ours.
-struct Unk002798bc {
-    MtVector3 unk00;  // probably where it starts from
-    u32 unk10_0 : 16; // the same bits as unk0C of the particle
-    u32 unk10_16 : 8;
-    u32 unk10_24 : 1;
-    u32 unk10_25 : 1;
-    u32 unk10_26 : 1;
-    u32 unk10_27 : 1;
-    u32 unk10_28 : 4;
-    u32 unk14_0 : 16;
-    u32 unk14_16 : 16;
-    f32 unk18;
-    f32 unk1C;
-    f32 unk20; // the particle's alpha as its animation starts it
-
-    Unk002798bc() : unk00(DAT_008edab0) {
-        unk10_0 = 0;
-        unk10_16 = 0;
-        unk14_0 = unk14_16 = 0;
-        unk10_24 = unk10_25 = unk10_26 = unk10_27 = 0;
-        unk10_28 = 0;
-        unk18 = unk1C = 0.0f;
-        unk20 = 1.0f;
-    }
 };
 
 // An animation as far as it has got. The names are ours.
@@ -338,7 +388,13 @@ class cParticleGenerator : public cParticleManager {
     Unk0029262c* FUN_002779c4(u32 value);              // takes a free particle
     void FUN_00277dac();
     void FUN_00277f88();
-    bool FUN_002798bc(Unk0029262c* particle, Unk0028b260* record, Unk002798bc* info, u32 arg);
+    // Works out where a new particle starts and which way it goes. The rate is how far between the joint's two
+    // places it lies, and the argument is passed on.
+    bool FUN_002798bc(Unk0029262c* particle, Unk0028b260* record, Unk002798bc* info, f32 rate, u32 arg);
+    MtVector3 FUN_00278d94(const MtVector3& point);
+    MtVector3 FUN_00278ed8(u32 no, u32 kind, u32 flags, const Unk0025d194::Unk60* values, u32 arg);
+    MtVector3 FUN_0029ee20(u32 no);
+    void FUN_002b8e50(Unk0027d638* point); // probably chooses a point of a shape made of lines
     void FUN_00286490(bool first);
     bool FUN_00297a40(); // whether a particle is to be started in this step
     void FUN_00297b40(Unk0029262c* particle, const rEffectList::Unk00297b40* line, u32 arg);
@@ -387,6 +443,16 @@ class cParticleGenerator : public cParticleManager {
     void FUN_0027a5e8(Unk0029262c* particle, f32 arg1, u32 arg2);
     bool FUN_0028ab90(Unk0029262c* particle, const rEffectList::Unk00297b40* line); // goes on with its line
     void FUN_00297368(Unk0029262c* particle, const Unk0065197c* keys, u16 arg);
+    // The point of its shape that a particle starts at, and the way it faces there; true where the shape has one.
+    bool FUN_0027d638(const Unk0027d638* point, MtVector3* position, MtVector3* normal);
+    bool FUN_0029f9bc(const Unk0027d638* point, MtVector3* position, MtVector3* normal);
+    bool FUN_002b4e8c(const Unk0027d638* point, MtVector3* position, MtVector3* normal);
+    bool FUN_002bacd0(const Unk0027d638* point, MtVector3* position, MtVector3* normal);
+    bool FUN_002b4f74(const Unk0027d638* point, MtVector3* position, MtVector3* normal);
+    bool FUN_00298390(const Unk0027d638* point, MtVector3* position, MtVector3* normal);
+    // Choose a point of the shape, then ask for it. The last argument counts the particles that go in order.
+    bool FUN_002a3628(Unk0027d638* point, MtVector3* position, MtVector3* normal, u32 no);
+    bool FUN_0029c540(Unk0027d638* point, MtVector3* position, MtVector3* normal, u32 no);
 
     // The starts of a particle, one for each way of starting.
     void FUN_002891d4(Unk0029262c* particle, Unk0028b260* record, u32 arg);
@@ -509,6 +575,33 @@ class cParticleGenerator : public cParticleManager {
         return true;
     }
 
+    // A point of the shape of the parameter record, as far as it has one. The name is ours.
+    bool findShapePoint(Unk0027d638* point, MtVector3* position, MtVector3* normal, u32 no) {
+        switch (static_cast<const Unk0025d194*>(unk2C)->unk7C_0) {
+            case 0:
+                return FUN_002a3628(point, position, normal, no);
+            case 1:
+                FUN_002b8e50(point);
+                return FUN_002b4e8c(point, position, normal);
+            case 2:
+                FUN_002b8e50(point);
+                return FUN_002bacd0(point, position, normal);
+            case 3:
+                FUN_002b8e50(point);
+                return FUN_002b4f74(point, position, normal);
+            case 4:
+                return FUN_0029c540(point, position, normal, no);
+            default:
+                return false;
+        }
+    }
+
+    // A point given in the joint's own axes and scale, in the world. The name is ours.
+    MtVector3 fromJoint(const MtVector3& point) const {
+        const MtVector3& scale = unk14->unkE0;
+        return transform(unk14->unk00, MtVector3(point.x * scale.x, point.y * scale.y, point.z * scale.z));
+    }
+
     // The colours of a particle for this step. The name is ours.
     template <class T> static MtColor* stepColors(T* particle) {
         return particle->colors[particle->unk0C_24];
@@ -608,9 +701,11 @@ class cParticleGenerator : public cParticleManager {
     u32 unkD4_16 : 16; // the flags a particle starts with
     u32 unkD8_0 : 16;
     u32 unkD8_16 : 16; // the steps still to wait
-    char unkDC[4];
-    u32 unkE0_0 : 8;
-    u32 unkE0_8 : 4; // probably the kind of the level of detail
+    u32 unkDC_0 : 16;
+    u32 unkDC_16 : 8; // nonzero where the start is spread out, and how
+    u32 unkDC_24 : 8; // nonzero where the particles are turned a way, and which
+    u32 unkE0_0 : 8;  // nonzero where the start is between two places of the joint
+    u32 unkE0_8 : 4;  // probably the kind of the level of detail
     u32 unkE0_12 : 16;
     u32 unkE0_28 : 4;
     u32 unkE4_0 : 8;

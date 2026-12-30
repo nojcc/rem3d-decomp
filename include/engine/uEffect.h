@@ -41,7 +41,9 @@ class uEffect : public uBaseEffect {
         }
 
         MtMatrix unk00; // probably the matrix of the joint, the last row where it is
-        char unk40[0x80];
+        char unk40[0x30];
+        MtVector3 unk70; // probably a place it was at
+        char unk80[0x40];
         MtVector3 unkC0;
         MtVector3 unkD0; // probably where the joint was
         MtVector3 unkE0; // probably its scale

@@ -934,6 +934,292 @@ bool cParticleGenerator::FUN_0029c6e8(Unk0029262c* particle) {
 }
 #endif
 
+bool cParticleGenerator::FUN_0027d638(const Unk0027d638* point, MtVector3* position, MtVector3* normal) {
+    switch (static_cast<const Unk0025d194*>(unk2C)->unk7C_0) {
+        case 0:
+            return FUN_0029f9bc(point, position, normal);
+        case 1:
+            return FUN_002b4e8c(point, position, normal);
+        case 2:
+            return FUN_002bacd0(point, position, normal);
+        case 3:
+            return FUN_002b4f74(point, position, normal);
+        case 4:
+            return FUN_00298390(point, position, normal);
+    }
+    return false;
+}
+
+bool cParticleGenerator::FUN_0029f9bc(const Unk0027d638* point, MtVector3* position, MtVector3* normal) {
+    Unk001f08b8* shape = unk24->unk1C;
+    if (point->unk10_26 && mpEffect->mpParent) {
+        return shape->FUN_001f08b8(point->unk10_0, point->unk14_0, position, normal, point, mpEffect->mpParent, unkD8_0,
+                                   &unk178);
+    }
+    shape->FUN_001f442c(point->unk10_0, point->unk14_0, position, normal, &unk178);
+    *position += point->unk00;
+    return false;
+}
+
+#ifdef NON_MATCHING
+// The original keeps the remainder in its register one instruction earlier, and reads the parent into another register.
+bool cParticleGenerator::FUN_002b4e8c(const Unk0027d638* point, MtVector3* position, MtVector3* normal) {
+    Unk001f08b8* shape = unk24->unk1C;
+    const u32 next = (point->unk14_0 + 1) % point->unk14_16;
+    const f32 weight = point->unk18;
+    if (point->unk10_26 && mpEffect->mpParent) {
+        return shape->FUN_001f2348(point->unk10_0, point->unk14_0, next, weight, position, normal, point,
+                                   mpEffect->mpParent, unkD8_0, &unk178);
+    }
+    shape->FUN_001f1f8c(point->unk10_0, point->unk14_0, next, weight, position, normal, &unk178);
+    *position += point->unk00;
+    return false;
+}
+#endif
+
+#ifdef NON_MATCHING
+// The original gives the shape and the second point each other's register, and reads the parent into another register.
+bool cParticleGenerator::FUN_002bacd0(const Unk0027d638* point, MtVector3* position, MtVector3* normal) {
+    Unk001f08b8* shape = unk24->unk1C;
+    const u32 next = (point->unk14_0 + 1) % point->unk14_16;
+    const u32 last = (point->unk14_0 + 2) % point->unk14_16;
+    const f32 weight = point->unk18;
+    if (point->unk10_27 || next < last) {
+        if (point->unk10_26 && mpEffect->mpParent) {
+            return shape->FUN_001f2c80(point->unk10_0, point->unk14_0, next, last, weight, position, normal, point,
+                                       mpEffect->mpParent, unkD8_0, &unk178);
+        }
+        shape->FUN_001f2750(point->unk10_0, point->unk14_0, next, last, weight, position, normal, &unk178);
+        *position += point->unk00;
+        return false;
+    }
+    if (point->unk10_26 && mpEffect->mpParent) {
+        return shape->FUN_001f2348(point->unk10_0, point->unk14_0, next, weight, position, normal, point,
+                                   mpEffect->mpParent, unkD8_0, &unk178);
+    }
+    shape->FUN_001f1f8c(point->unk10_0, point->unk14_0, next, weight, position, normal, &unk178);
+    *position += point->unk00;
+    return false;
+}
+#endif
+
+#ifdef NON_MATCHING
+// The original makes the first loads in another order.
+bool cParticleGenerator::FUN_002b4f74(const Unk0027d638* point, MtVector3* position, MtVector3* normal) {
+    const u32 end = point->unk14_16 - 1;
+    Unk001f08b8* shape = unk24->unk1C;
+    u32 p0, p1, p2, p3, segment;
+    if (point->unk10_27) {
+        if (point->unk14_0 == 0) {
+            p0 = end;
+            p1 = 0;
+            p2 = 1;
+            p3 = 2;
+        } else if (point->unk14_0 == point->unk14_16 - 2) {
+            p0 = point->unk14_16 - 3;
+            p1 = point->unk14_16 - 2;
+            p2 = end;
+            p3 = 0;
+        } else if (point->unk14_0 == end) {
+            p0 = point->unk14_16 - 2;
+            p1 = end;
+            p2 = 0;
+            p3 = 1;
+        } else {
+            p0 = point->unk14_0 - 1;
+            p1 = point->unk14_0;
+            p2 = point->unk14_0 + 1;
+            p3 = point->unk14_0 + 2;
+        }
+        segment = 1;
+    } else {
+        if (point->unk14_0 == 0) {
+            segment = 0;
+        } else if (point->unk14_0 == end - 1) {
+            segment = 2;
+        } else {
+            segment = 1;
+        }
+        p0 = point->unk14_0 - segment;
+        p1 = p0 + 1;
+        p2 = p0 + 2;
+        p3 = p0 + 3;
+    }
+    const f32 weight = point->unk18;
+    if (point->unk10_26 && mpEffect->mpParent) {
+        return shape->FUN_001f25ac(point->unk10_0, p0, p1, p2, p3, segment, weight, position, normal, point,
+                                   mpEffect->mpParent, unkD8_0, &unk178);
+    }
+    shape->FUN_001f20fc(point->unk10_0, p0, p1, p2, p3, segment, weight, position, normal, &unk178);
+    *position += point->unk00;
+    return false;
+}
+#endif
+
+bool cParticleGenerator::FUN_00298390(const Unk0027d638* point, MtVector3* position, MtVector3* normal) {
+    Unk001f08b8* shape = unk24->unk1C;
+    const f32 a = point->unk18;
+    const f32 b = point->unk1C;
+    const f32 c = 1.0f - (a + b);
+    if (point->unk10_26 && mpEffect->mpParent) {
+        return shape->FUN_001f1d80(point->unk10_0, point->unk14_0, a, b, c, position, normal, point, mpEffect->mpParent,
+                                   unkD8_0, &unk178);
+    }
+    shape->FUN_001f1b90(point->unk10_0, point->unk14_0, a, b, c, position, normal, &unk178);
+    *position += point->unk00;
+    return false;
+}
+
+bool cParticleGenerator::FUN_002a3628(Unk0027d638* point, MtVector3* position, MtVector3* normal, u32 no) {
+    const Unk0025d194* values = static_cast<const Unk0025d194*>(unk2C);
+    const Unk001f08b8* shape = unk24->unk1C;
+    u32 part = values->unk7C_16;
+    u32 count = shape->getPart(part)->unk00;
+    if (values->unk7C_8 & 0x20) {
+        part = randomBelow(shape->unk68);
+        count = shape->getPart(part)->unk00;
+    }
+    u32 vertex;
+    if (values->unk7C_8 & 1) {
+        vertex = no % count;
+    } else if (values->unk7C_8 & 2) {
+        vertex = count - no % count - 1;
+    } else {
+        vertex = randomBelow(count);
+    }
+    point->unk10_0 = part;
+    point->unk14_0 = vertex;
+    point->unk14_16 = count;
+    point->unk10_26 = static_cast<const Unk0025d194*>(unk2C)->unk7C_8 & 0x40 && mpEffect->unk118_26;
+    return FUN_0029f9bc(point, position, normal);
+}
+
+bool cParticleGenerator::FUN_0029c540(Unk0027d638* point, MtVector3* position, MtVector3* normal, u32 no) {
+    const Unk0025d194* values = static_cast<const Unk0025d194*>(unk2C);
+    const Unk001f08b8* shape = unk24->unk1C;
+    const u32 how = values->unk7C_8;
+    u32 part = values->unk7C_16;
+    u32 count = shape->getPart(part)->unk04;
+    if (how & 0x20) {
+        part = randomBelow(shape->unk68);
+        count = shape->getPart(part)->unk04;
+        if (count == 0) {
+            part = values->unk7C_16;
+            count = shape->getPart(part)->unk04;
+        }
+    }
+    u32 vertex;
+    if (how & 1) {
+        vertex = no % count;
+    } else if (how & 2) {
+        vertex = count - no % count - 1;
+    } else {
+        vertex = randomBelow(count);
+    }
+    f32 a, b;
+    if (how & 0x10) {
+        a = b = 1.0f / 3.0f;
+    } else {
+        a = randomRate();
+        b = randomRate() * (1.0f - a);
+    }
+    point->unk10_0 = part;
+    point->unk14_0 = vertex;
+    point->unk14_16 = count;
+    point->unk18 = a;
+    point->unk1C = b;
+    point->unk10_26 = static_cast<const Unk0025d194*>(unk2C)->unk7C_8 & 0x40 && mpEffect->unk118_26;
+    return FUN_00298390(point, position, normal);
+}
+
+#ifdef NON_MATCHING
+// The original keeps the results of the two transforms in other registers and saves one register pair fewer, and it
+// sets up the call to FUN_00278ed8 in another order.
+bool cParticleGenerator::FUN_002798bc(Unk0029262c* particle, Unk0028b260* record, Unk002798bc* info, f32 rate,
+                                      u32 arg) {
+    bool found = false;
+    MtVector3 start(DAT_008edab0);
+    bool moved = false;
+    MtVector3 way(DAT_008edab0);
+    bool turned = false;
+    if (unkDC_16) {
+        if (unk0C & 0x400) {
+            start = FUN_0029ee20(particle->unk08_16);
+        } else {
+            start = FUN_00278ed8(particle->unk08_16, unkDC_16, unkDC_0, &static_cast<const Unk0025d194*>(unk2C)->unk60,
+                                 arg);
+        }
+        moved = true;
+    }
+    if (unkE0_0) {
+        const MtVector3& scale = unk14->unkE0;
+        const MtVector3 inverse(1.0f / scale.x, 1.0f / scale.y, 1.0f / scale.z);
+        MtVector3 target;
+        if (unkE0_0 == 1) {
+            target = unk14->unkC0;
+        } else {
+            target = unk14->unk70;
+        }
+        const MtVector3 between = (target - MtVector3(unk14->unk00.v[3])) * rate;
+        start.x += between.x * inverse.x;
+        start.y += between.y * inverse.y;
+        start.z += between.z * inverse.z;
+        moved = true;
+    }
+    if (unkDC_24) {
+        way = FUN_00278d94(start);
+        turned = true;
+    }
+    MtVector3 world;
+    if (unk24->unk1C) {
+        info->unk00 = start;
+        MtVector3 position;
+        MtVector3 normal;
+        found = findShapePoint(info, &position, &normal, particle->unk08_16);
+        if (found) {
+            world = position;
+            if (static_cast<const Unk0025d194*>(unk2C)->unk7C_8 & 4) {
+                if (turned) {
+                    way = rotate(way, unk14->unk00);
+                }
+            } else {
+                way = normal;
+                turned = true;
+            }
+        } else {
+            world = fromJoint(position);
+            if (static_cast<const Unk0025d194*>(unk2C)->unk7C_8 & 4) {
+                if (unkDC_24) {
+                    way = FUN_00278d94(position);
+                    turned = true;
+                }
+            } else {
+                way = normal;
+                turned = true;
+            }
+        }
+    } else {
+        if (!moved) {
+            world = MtVector3(unk14->unk00.v[3]);
+        } else {
+            world = fromJoint(start);
+        }
+        info->unk00 = start;
+    }
+    particle->unk20[1] = world;
+    particle->unk20[0] = particle->unk20[1];
+    record->unk00 = way;
+    particle->unk0C_0 = unkD4_16;
+    if (turned) {
+        particle->unk0C_0 |= 0x80;
+        if (found) {
+            particle->unk0C_0 |= 0x100;
+        }
+    }
+    return true;
+}
+#endif
+
 bool cParticleGenerator::FUN_002ab388(Unk0028b260* record, MtVector3* start, MtVector3* move, MtVector3* position,
                                       MtVector3* unk) {
     if (record->unk10_4) {
@@ -1181,10 +1467,10 @@ void cParticleGenerator::FUN_002c9ff8(const rEffectList::Unk00297b40* line) {
 #ifdef NON_MATCHING
 // The stores that set up the start info come in another order, and so do the loads of the sizes of movement 11. In the
 // last case of the animation switch two registers have each other's part.
-bool cParticleGenerator::FUN_00275bdc(Unk0029262c* particle, f32) {
+bool cParticleGenerator::FUN_00275bdc(Unk0029262c* particle, f32 rate) {
     Unk0028b260* record = moveRecord(particle);
     Unk002798bc info;
-    if (!FUN_002798bc(particle, record, &info, 0)) {
+    if (!FUN_002798bc(particle, record, &info, rate, 0)) {
         return false;
     }
     FUN_0029c298(record, 0);

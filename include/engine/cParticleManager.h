@@ -58,9 +58,17 @@ class cParticleManager : public MtObject {
     struct Unk0025d194 : public rEffectList::Unk00 {
         char unk14[0x2c];
         MtRange unk40;
-        char unk48[0x34];
+        char unk48[0x18];
+        struct Unk60 {
+            u32 unk00;
+        } unk60; // what FUN_00278ed8 spreads the starts by
+        char unk64[0x18];
         u32 unk7C_0 : 8; // probably the shape that particles start in
-        u32 unk7C_8 : 24;
+        // How points are taken: 1 in order, 2 from the last one back, 4 without turning the particle to the way the
+        // shape faces, 0x10 at the middle of each triangle, 0x20 from any part and not the one below, 0x40 on the
+        // parent's model where it has one.
+        u32 unk7C_8 : 8;
+        u32 unk7C_16 : 16; // which part
         char unk80[0x2c];
         u32 unkAC; // the frames a trail waits before it starts again, and the range above them
     };
@@ -114,9 +122,19 @@ class cParticleManager : public MtObject {
         return DAT_008ba588[++unk44 & 0xfff];
     }
 
+    // The next of the whole numbers. The name is ours.
+    u32 randomNumber() {
+        return DAT_008b6588[++unk44 & 0xfff];
+    }
+
+    // One of the whole numbers from 0 below the count. The name is ours.
+    u32 randomBelow(u32 count) {
+        return randomNumber() % count;
+    }
+
     // A number out of the range in two halves: the low one, and up to the high one above it. The name is ours.
     u32 randomIn(const u32& range) {
-        const u32 value = DAT_008b6588[++unk44 & 0xfff];
+        const u32 value = randomNumber();
         return range >> 16 ? (range & 0xffff) + value % ((range >> 16) + 1) : range & 0xffff;
     }
 
