@@ -47,9 +47,26 @@ class Unk006248ec : public cResource {
 // What uChain's "mpCollision" holds: the shapes that the chains are pushed out of. Named after uChain's setter.
 class Unk00623d0c : public cResource {
   public:
+    // One shape.
+    struct Info {
+        u32 unk00; // flags; bit 0: the radius is scaled with the joint
+        u16 mJointNo;
+        u16 unk06 : 12; // a second joint, where a capsule ends; 0xfff for none
+        u16 unk07_4 : 4;
+        u8 mType; // 0: sphere, 1: capsule, 2 and 3: box, the last one turned
+        char unk09[0x7];
+        MtFloat3 unk10; // the centre, or one end
+        f32 unk1C;
+        MtFloat3 unk20; // the other end, or the size of the box
+        f32 unk2C;      // the radius
+        MtFloat3 unk30; // the angles the box is turned by
+        f32 unk3C;
+    };
+
     char unk60[0x8];
     u32 mColInfoNum;
-    char unk6C[0x8];
+    char unk6C[0x4];
+    const Info* mpColInfo;
     u32 unk74; // probably changes when the file is read again
 };
 
@@ -98,16 +115,20 @@ class uChain : public uJointAnimator {
         ~Unk00613e54();
 
         u32 unk00; // flags; bit 0: in use
-        char unk04[0x14];
+        u32 unk04; // the shape's kind, as in Unk00623d0c::Info
+        char unk08[0x10];
         MtMatrix unk18; // unk58 as it was at the last step
         MtMatrix unk58;
-        MtVector4 unk98;
-        MtVector4 unkA8; // unk98 as it was
-        MtVector4 unkB8; // unk98 as it was
+        MtQuaternion unk98;
+        MtQuaternion unkA8; // unk98 as it was
+        MtQuaternion unkB8; // unk98 as it was
         MtVector3 unkC8;
         MtVector3 unkD8; // unkC8 as it was
         MtVector3 unkE8; // unkC8 as it was
-        char unkF8[0x20];
+        f32 unkF8;
+        f32 unkFC;
+        MtVector3 unk100;
+        MtGeometry* unk110; // the shape
     };
 
     // The piece of work that "mChainJob" shows. Named after its vtable.

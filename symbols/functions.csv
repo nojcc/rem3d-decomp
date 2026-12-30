@@ -15,6 +15,7 @@ vaddr,name,mangled
 00125cd0,FUN_00125cd0,_Z12FUN_00125cd0Pc
 0012669c,MtGeomAABB::vf30,_ZN10MtGeomAABB4vf30ERK10MtGeometry
 001267b0,MtGeomAABB::~MtGeomAABB,_ZN10MtGeomAABBD1Ev
+001267b4,MtGeomAABB::operator new,_ZN10MtGeomAABBnwEjj
 00126ad4,MtGeomLine::vf30,_ZN10MtGeomLine4vf30ERK10MtGeometry
 00126b84,MtGeomRayY::vf10,_ZN10MtGeomRayY4vf10EP14MtPropertyList
 00126cc8,MtGeomRayY::vf30,_ZN10MtGeomRayY4vf30ERK10MtGeometry
@@ -867,6 +868,7 @@ vaddr,name,mangled
 001df2e4,MtGeomSphere::vf2C,_ZN12MtGeomSphere4vf2CERK10MtGeometryRK8MtMatrix
 001df438,MtGeomSphere::~MtGeomSphere,_ZN12MtGeomSphereD0Ev
 001df460,MtGeomSphere::~MtGeomSphere,_ZN12MtGeomSphereD1Ev
+001df464,MtGeomSphere::operator new,_ZN12MtGeomSpherenwEjj
 001e1910,Unk001e1910::FUN_001e1910,_ZN11Unk001e191012FUN_001e1910Ev
 001e6d3c,Unk001e6d3c::FUN_001e6d3c,_ZN11Unk001e6d3c12FUN_001e6d3cER8MtStreamjP8MtObjectj
 001eb41c,uEffect::Unk1F4::~Unk1F4,_ZN7uEffect6Unk1F4D1Ev
@@ -987,6 +989,7 @@ vaddr,name,mangled
 001fc08c,MtGeomCapsule::vf2C,_ZN13MtGeomCapsule4vf2CERK10MtGeometryRK8MtMatrix
 001fc2c0,MtGeomCapsule::~MtGeomCapsule,_ZN13MtGeomCapsuleD0Ev
 001fc2e8,MtGeomCapsule::~MtGeomCapsule,_ZN13MtGeomCapsuleD1Ev
+001fc2ec,MtGeomCapsule::operator new,_ZN13MtGeomCapsulenwEjj
 001fc324,MtGeomPlaneXZ::vf10,_ZN13MtGeomPlaneXZ4vf10EP14MtPropertyList
 001fc3ec,MtGeomPlaneXZ::vf30,_ZN13MtGeomPlaneXZ4vf30ERK10MtGeometry
 001fc3fc,MtGeomPlaneXZ::~MtGeomPlaneXZ,_ZN13MtGeomPlaneXZD0Ev

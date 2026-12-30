@@ -4,6 +4,8 @@
 #include "engine/MtQuaternion.h"
 #include "engine/MtVector.h"
 
+#include <math.h>
+
 // A 4x4 matrix, one row after another; the last row is probably the translation.
 struct __attribute__((aligned(8))) MtMatrix {
     MtVector4 v[4];
@@ -136,6 +138,60 @@ static inline MtVector3 project(const MtMatrix& m, const MtVector3& p) {
     f32 inverse = w == 0.0f ? 0.0f : 1.0f / w;
     MtVector3 moved = transform(m, p);
     return MtVector3(moved.x * inverse, moved.y * inverse, moved.z * inverse);
+}
+
+// The inverse of a matrix that only turns and moves. The name is ours.
+inline MtMatrix inverseRigid(const MtMatrix& m) {
+    MtMatrix out;
+    out.v[0].x = m.v[0].x;
+    out.v[1].x = m.v[0].y;
+    out.v[2].x = m.v[0].z;
+    out.v[0].y = m.v[1].x;
+    out.v[1].y = m.v[1].y;
+    out.v[2].y = m.v[1].z;
+    out.v[0].z = m.v[2].x;
+    out.v[1].z = m.v[2].y;
+    out.v[2].z = m.v[2].z;
+    out.v[3].x = -(m.v[3].x * out.v[0].x + m.v[3].y * out.v[1].x + m.v[3].z * out.v[2].x);
+    out.v[3].y = -(m.v[3].x * out.v[0].y + m.v[3].y * out.v[1].y + m.v[3].z * out.v[2].y);
+    out.v[3].z = -(m.v[3].x * out.v[0].z + m.v[3].y * out.v[1].z + m.v[3].z * out.v[2].z);
+    out.v[0].w = 0.0f;
+    out.v[1].w = 0.0f;
+    out.v[2].w = 0.0f;
+    out.v[3].w = 1.0f;
+    return out;
+}
+
+// The matrix that scales each axis. The name is ours.
+inline MtMatrix scaling(f32 x, f32 y, f32 z) {
+    MtMatrix out;
+    out.v[0] = MtVector4(x, 0.0f, 0.0f, 0.0f);
+    out.v[1] = MtVector4(0.0f, y, 0.0f, 0.0f);
+    out.v[2] = MtVector4(0.0f, 0.0f, z, 0.0f);
+    out.v[3] = MtVector4(0.0f, 0.0f, 0.0f, 1.0f);
+    return out;
+}
+
+// The rotation about x, then y, then z, by those angles. The name is ours.
+inline void rotationXYZ(f32 x, f32 y, f32 z, MtMatrix& m) {
+    f32 sx = sinf(x), sy = sinf(y), sz = sinf(z);
+    f32 cx = cosf(x), cy = cosf(y), cz = cosf(z);
+    m.v[0].x = cz * cy;
+    m.v[0].y = sz * cy;
+    m.v[0].z = -sy;
+    m.v[0].w = 0.0f;
+    m.v[1].x = cz * sy * sx - sz * cx;
+    m.v[1].y = cz * cx + sz * sy * sx;
+    m.v[1].z = cy * sx;
+    m.v[1].w = 0.0f;
+    m.v[2].x = sz * sx + cz * sy * cx;
+    m.v[2].y = sz * sy * cx - cz * sx;
+    m.v[2].z = cy * cx;
+    m.v[2].w = 0.0f;
+    m.v[3].x = 0.0f;
+    m.v[3].y = 0.0f;
+    m.v[3].z = 0.0f;
+    m.v[3].w = 1.0f;
 }
 
 #endif

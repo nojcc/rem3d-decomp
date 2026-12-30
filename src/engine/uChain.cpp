@@ -124,6 +124,121 @@ bool uChain::FUN_00621af8() {
     return true;
 }
 
+// NON_MATCHING: all the steps are the original's, but the compiler orders the loads of the product of the two matrices
+// and of the rigid inverse otherwise and keeps less of them on the stack, so most of the function differs.
+#ifdef NON_MATCHING
+void uChain::FUN_006273b4() {
+    if (mColliderCollision) {
+        deleteColliderNode();
+        mColliderCollision = 0;
+        FUN_0062b26c();
+    }
+    if (!mpCollision) {
+        return;
+    }
+    const Unk00623d0c::Info* infos = mpCollision->mpColInfo;
+    mCP.mColInfoNum = mpCollision->mColInfoNum;
+    mStaticColEnable = false;
+    if (mCP.mColInfoNum) {
+        mStaticColEnable = true;
+    }
+    for (u32 i = 0; i < mCP.mColInfoNum; i++) {
+        const Unk00623d0c::Info& info = infos[i];
+        mpColNodes[i].unk00 = info.unk00;
+        mpColNodes[i].unk04 = info.mType;
+        if (info.mType == 3) {
+            rotationXYZ(info.unk30.x, info.unk30.y, info.unk30.z, mpColNodes[i].unk18);
+        } else {
+            mpColNodes[i].unk18 = MtMatrix::identity();
+        }
+        mpColNodes[i].unk98 = mpColNodes[i].unkA8 = mpColNodes[i].unkB8 = DAT_008edca0;
+        mpColNodes[i].unkC8 = mpColNodes[i].unkD8 = mpColNodes[i].unkE8 = DAT_008edab0;
+        mpColNodes[i].unkF8 = 0.0f;
+        mpColNodes[i].unkFC = 1.0f;
+        mpColNodes[i].unk100 = DAT_008edab0;
+
+        switch (mpColNodes[i].unk04) {
+            case 0: {
+                MtGeomSphere* shape = new (16) MtGeomSphere;
+                if (!shape) {
+                    mForcedInvalid = true;
+                    return;
+                }
+                shape->mSphere.pos = MtVector3(info.unk10.x, info.unk10.y, info.unk10.z);
+                shape->mSphere.r = info.unk2C;
+                if ((mpColNodes[i].unk00 & 1) && mpColModel) {
+                    MtMatrix world = mpColModel->getJoint(info.mJointNo)->unk08;
+                    shape->mSphere.r = sqrtf(lengthSq(world.v[1])) * info.unk2C;
+                }
+                delete mpColNodes[i].unk110;
+                mpColNodes[i].unk110 = shape;
+                break;
+            }
+            case 1: {
+                MtGeomCapsule* shape = new (16) MtGeomCapsule;
+                if (!shape) {
+                    mForcedInvalid = true;
+                    return;
+                }
+                shape->mCapsule.p0 = info.unk10;
+                shape->mCapsule.p1 = info.unk20;
+                shape->mCapsule.r = info.unk2C;
+                if ((mpColNodes[i].unk00 & 1) && mpColModel) {
+                    MtMatrix world = mpColModel->getJoint(info.mJointNo)->unk08;
+                    f32 length = sqrtf(lengthSq(world.v[1]));
+                    MtMatrix unscale =
+                        scaling(1.0f / sqrtf(lengthSq(world.v[0])), 1.0f / length, 1.0f / sqrtf(lengthSq(world.v[2])));
+                    shape->mCapsule.r = length * info.unk2C;
+                    shape->mCapsule.p0 = rotate(shape->mCapsule.p0, unscale);
+                    shape->mCapsule.p1 = rotate(shape->mCapsule.p1, unscale);
+                    if (info.unk06 != 0xfff) {
+                        MtMatrix other = mpColModel->getJoint(info.unk06)->unk08;
+                        MtVector3 end = rotate(MtVector3(other.v[3].x, other.v[3].y, other.v[3].z), unscale);
+                        world = inverseRigid(product(world, unscale));
+                        end = project(world, end);
+                        shape->mCapsule.p0 = info.unk10;
+                        shape->mCapsule.p1 =
+                            MtVector3(end.x + info.unk20.x, end.y + info.unk20.y, end.z + info.unk20.z);
+                    }
+                }
+                delete mpColNodes[i].unk110;
+                mpColNodes[i].unk110 = shape;
+                break;
+            }
+            case 2: {
+                MtGeomAABB* shape = new (16) MtGeomAABB;
+                if (!shape) {
+                    mForcedInvalid = true;
+                    return;
+                }
+                MtVector3 half(info.unk20.x * 0.5f, info.unk20.y * 0.5f, info.unk20.z * 0.5f);
+                MtVector3 center(info.unk10.x, info.unk10.y, info.unk10.z);
+                shape->unk10.min = center - half;
+                shape->unk10.max = center + half;
+                delete mpColNodes[i].unk110;
+                mpColNodes[i].unk110 = shape;
+                break;
+            }
+            case 3: {
+                MtGeomAABB* shape = new (16) MtGeomAABB;
+                if (!shape) {
+                    mForcedInvalid = true;
+                    return;
+                }
+                MtVector3 half(info.unk20.x * 0.5f, info.unk20.y * 0.5f, info.unk20.z * 0.5f);
+                MtVector3 center(info.unk10.x, info.unk10.y, info.unk10.z);
+                shape->unk10.min = center - half;
+                shape->unk10.max = center + half;
+                delete mpColNodes[i].unk110;
+                mpColNodes[i].unk110 = shape;
+                break;
+            }
+        }
+    }
+    FUN_0062a210();
+}
+#endif
+
 // 006281f8. Not matched: the original loads the coordinates of the two corners in another order and keeps them in
 // other registers. It is built all the same, and has no row: the file's table of constants starts with what it
 // reads. The name is ours.
@@ -284,9 +399,6 @@ s8 uChain::FUN_0062a1b8() {
     return mColliderCollision;
 }
 
-// NON_MATCHING: FUN_0062b26c is put in line here, as nothing else in this file calls it. The original's other caller,
-// FUN_006273b4, is not written.
-#ifdef NON_MATCHING
 void uChain::FUN_0062a1c4(bool value) {
     if (value) {
         FUN_0062b26c();
@@ -295,7 +407,6 @@ void uChain::FUN_0062a1c4(bool value) {
         mColliderCollision = 0;
     }
 }
-#endif
 
 void uChain::FUN_0062a210() {
     if (mForcedInvalid || !mpColModel || !mStaticColEnable) {

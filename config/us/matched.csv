@@ -3234,6 +3234,7 @@ address,name,unit
 006248ec,_ZN6uChain12FUN_006248ecEP9cResource,src/engine/uChain
 00624a44,_ZN6uChain12FUN_00624a44Ej,src/engine/uChain
 0062a1b8,_ZN6uChain12FUN_0062a1b8Ev,src/engine/uChain
+0062a1c4,_ZN6uChain12FUN_0062a1c4Eb,src/engine/uChain
 0062a210,_ZN6uChain12FUN_0062a210Ev,src/engine/uChain
 0062b214,_ZN6uChain12FUN_0062b214EjjPN10nCollision14cCollisionNodeEjjjjj,src/engine/uChain
 0062b26c,_ZN6uChain12FUN_0062b26cEv,src/engine/uChain
