@@ -124,7 +124,7 @@ bool uCnsIK::JointInfo::FUN_00634dbc(s32 no) {
 
 // The image copies the matrices inline; here MtMatrix::operator= is called.
 #ifdef NON_MATCHING
-uCnsIK::JointInfo::JointInfo() : unk194(0.0f) {
+uCnsIK::JointInfo::JointInfo() {
     unk234 = 0.0f;
     unk240 = false;
     mJntNo = -1;
@@ -297,6 +297,175 @@ void uCnsIK::FUN_00630234(const MtMatrix& m) {
 uModel* uCnsIK::FUN_006327d8() {
     return unkCB0;
 }
+
+// NON_MATCHING: the steps are the original's, but all its products are in place, where ours calls product for two of
+// them, and it copies the parent's matrix from one address where ours takes one for each row.
+#ifdef NON_MATCHING
+// The axis of m that axis numbers: 0 to 2 for its x, y and z, 3 to 5 for the same turned round. The name is ours.
+static inline void getAxis(const MtMatrix& m, u32 axis, MtVector3& out) {
+    switch (axis) {
+        case 0:
+            out = MtVector3(m.v[0]);
+            break;
+        case 1:
+            out = MtVector3(m.v[1]);
+            break;
+        case 2:
+            out = MtVector3(m.v[2]);
+            break;
+        case 3:
+            out = -MtVector3(m.v[0]);
+            break;
+        case 4:
+            out = -MtVector3(m.v[1]);
+            break;
+        case 5:
+            out = -MtVector3(m.v[2]);
+            break;
+    }
+}
+
+bool uCnsIK::FUN_006302c0(uModel* model, JointInfo* info, s32 num, u32 dir, u32 up) {
+    MtVector3 xAxis;
+    MtVector3 yAxis;
+    for (s32 i = 0; i < num; i++) {
+        JointInfo& part = info[i];
+        uModel::Joint* found = model->getJoint(part.mJntNo);
+        part.mpJoint = found;
+        if (!found) {
+            return false;
+        }
+        mJointInfo[i].mCnsJoint.mIsEffector = i == num - 1;
+        if (i > 0) {
+            uModel::Joint* joint = part.getJoint();
+            u32 parentNo = joint->mParent;
+            if (mUseScale) {
+                MtMatrix parent;
+                MtVector3 scale;
+                if (parentNo != 255) {
+                    parent = model->unk25C[parentNo].unk08;
+                    scale = joint->mScale;
+                } else {
+                    parent = model->vf4C(-1);
+                    scale = MtVector3(1.0f, 1.0f, 1.0f);
+                }
+                MtMatrix local;
+                quatTransToMatrix(joint->mQuat, joint->mTrans, local);
+                f32 length0 = sqrtf(lengthSq(parent.v[0]));
+                scale.x *= length0;
+                f32 length1 = sqrtf(lengthSq(parent.v[1]));
+                scale.y *= length1;
+                f32 length2 = sqrtf(lengthSq(parent.v[2]));
+                scale.z *= length2;
+                if (length0 >= FLT_EPSILON) {
+                    parent.v[0] *= 1.0f / length0;
+                }
+                if (length1 >= FLT_EPSILON) {
+                    parent.v[1] *= 1.0f / length1;
+                }
+                if (length2 >= FLT_EPSILON) {
+                    parent.v[2] *= 1.0f / length2;
+                }
+                local.v[3].x *= length0;
+                local.v[3].y *= length1;
+                local.v[3].z *= length2;
+                local.v[0] *= scale.x;
+                local.v[1] *= scale.y;
+                local.v[2] *= scale.z;
+                joint->unk08 = product(local, parent);
+            } else {
+                MtMatrix parent;
+                if (parentNo != 255) {
+                    parent = model->unk25C[parentNo].unk08;
+                } else {
+                    parent = model->vf4C(-1);
+                }
+                quatTransToMatrix(joint->mQuat, joint->mTrans, joint->unk08);
+                joint->unk08 = product(joint->unk08, parent);
+            }
+        }
+        getAxis(part.getJoint()->unk08, dir, xAxis);
+        getAxis(part.getJoint()->unk08, up, yAxis);
+        MtMatrix world;
+        if (mUseScale) {
+            part.unk198 = xAxis.length();
+            part.unk188 =
+                MtVector3(sqrtf(lengthSq(part.getJoint()->unk08.v[0])), sqrtf(lengthSq(part.getJoint()->unk08.v[1])),
+                          sqrtf(lengthSq(part.getJoint()->unk08.v[2])));
+            world = part.getJoint()->unk08;
+            world.v[0] *= 1.0f / sqrtf(lengthSq(world.v[0]));
+            world.v[1] *= 1.0f / sqrtf(lengthSq(world.v[1]));
+            world.v[2] *= 1.0f / sqrtf(lengthSq(world.v[2]));
+        } else {
+            part.unk198 = 1.0f;
+            part.unk188 = DAT_008edac0;
+            world = part.getJoint()->unk08;
+        }
+        MtVector3 pos;
+        if (i == 0) {
+            pos = MtVector3(part.getJoint()->unk08.v[3]);
+        } else {
+            const MtMatrix& last = info[i - 1].unk08;
+            const MtMatrix& here = part.getJoint()->unk08;
+            f32 along = (here.v[3].x - last.v[3].x) * last.v[0].x + (here.v[3].y - last.v[3].y) * last.v[0].y +
+                        (here.v[3].z - last.v[3].z) * last.v[0].z;
+            pos = MtVector3(last.v[3].x + last.v[0].x * along, last.v[3].y + last.v[0].y * along,
+                            last.v[3].z + last.v[0].z * along);
+        }
+        FUN_001d4c4c(part.unk08, xAxis, yAxis, MtVector4(pos, 1.0f));
+        part.unk148 = product(world, inverseRigid(part.unk08));
+    }
+    for (s32 i = 0; i < num - 1; i++) {
+        const MtVector4& next = info[i + 1].unk08.v[3];
+        const MtVector4& here = info[i].unk08.v[3];
+        f32 length = sqrtf(lengthSq(MtVector4(next.x - here.x, next.y - here.y, next.z - here.z, next.w - here.w)));
+        info[i].mLen = (length + info[i].mOffset) * info[i].mScaleOffset;
+        if (!(info[i].mLen > FLT_EPSILON)) {
+            return false;
+        }
+    }
+    info[num - 1].mLen = 0.0f;
+    return true;
+}
+#endif
+
+// NON_MATCHING: the steps are the original's, but its products and inverses are in place, where ours calls them.
+#ifdef NON_MATCHING
+void uCnsIK::FUN_00631698(uModel* model, JointInfo* info, s32 num) {
+    u32 parentNo = info[0].getJoint()->mParent;
+    MtMatrix parent;
+    if (parentNo != 255) {
+        parent = model->unk25C[parentNo].unk08;
+    } else {
+        parent = model->vf4C(-1);
+    }
+    if (mUseScale) {
+        for (s32 i = 0; i < num; i++) {
+            f32 length0 = sqrtf(lengthSq(parent.v[0]));
+            f32 length1 = sqrtf(lengthSq(parent.v[1]));
+            f32 length2 = sqrtf(lengthSq(parent.v[2]));
+            parent.v[0] *= 1.0f / length0;
+            parent.v[1] *= 1.0f / length1;
+            parent.v[2] *= 1.0f / length2;
+            info[i].unk88 = product(info[i].unk148, info[i].unk48);
+            info[i].unkC8 = product(info[i].unk88, inverseRigid(parent));
+            MtVector4& moved = info[i].unkC8.v[3];
+            moved.x /= length0;
+            moved.y /= length1;
+            moved.z /= length2;
+            moved.w = 0.0f;
+            parent = mJointInfo[i].unk88;
+        }
+    } else {
+        for (s32 i = 0; i < num; i++) {
+            info[i].unk88 = product(info[i].unk148, info[i].unk48);
+            info[i].unkC8 = product(info[i].unk88, inverseRigid(parent));
+            info[i].unkC8.v[3].w = 0.0f;
+            parent = mJointInfo[i].unk88;
+        }
+    }
+}
+#endif
 
 // The image sets the flag's register before the first store.
 #ifdef NON_MATCHING

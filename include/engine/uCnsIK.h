@@ -49,7 +49,10 @@ class uCnsIK : public uConstraint {
         s32 FUN_0071990c() const { // "mJntNo"
             return mJntNo;
         }
-        bool FUN_00634dbc(s32 no); // sets it
+        bool FUN_00634dbc(s32 no);        // sets it
+        uModel::Joint* getJoint() const { // of mpJoint; the name is ours
+            return static_cast<uModel::Joint*>(mpJoint);
+        }
 
         MtMatrix unk08;
         MtMatrix unk48;
@@ -57,8 +60,7 @@ class uCnsIK : public uConstraint {
         MtMatrix unkC8;
         MtMatrix unk108;
         MtMatrix unk148;
-        u32 unk188[3];
-        f32 unk194;
+        MtVector3 unk188; // probably the scale of the joint's matrix
         f32 unk198;
         f32 mOffset;
         f32 mScaleOffset;
@@ -110,6 +112,15 @@ class uCnsIK : public uConstraint {
     virtual void vf88(MtPropertyList* list); // adds the collision parameters
     // The original has zero in the slot of vf8C: nothing is known of its body.
     virtual void vf8C();
+
+    // Takes the first num joints of info from model: their matrices, in the chain's axes too, and lengths. dir and
+    // up choose the axes, as the properties of these names number them. False when a joint is missing or has no
+    // length.
+    bool FUN_006302c0(uModel* model, JointInfo* info, s32 num, u32 dir, u32 up);
+
+    // Works out each joint of info from the one before it, the first from its joint's parent on model: unk88 as the
+    // product of unk148 and unk48, and unkC8 as that taken into the one before.
+    void FUN_00631698(uModel* model, JointInfo* info, s32 num);
 
     // The accessors of the properties of these names.
     JointInfo* FUN_0062ea28(u32 index); // "mJointInfo"

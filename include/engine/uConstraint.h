@@ -65,6 +65,8 @@ class uConstraint : public cUnit {
     // The matrix at pos with x as its x axis and z as near its z axis as that allows; only the position is set when
     // x and z are parallel.
     static void FUN_001d4d8c(MtMatrix& m, const MtVector3& x, const MtVector3& z, const MtVector4& pos);
+    // The same from the x axis and one near the y axis.
+    static void FUN_001d4c4c(MtMatrix& m, const MtVector3& x, const MtVector3& y, const MtVector4& pos);
 
     cConstraint mConstraint;
     uConstraint* mpPrevCns;
