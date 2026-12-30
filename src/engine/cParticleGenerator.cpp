@@ -543,7 +543,7 @@ void cParticleGenerator::FUN_00276444() {
                 }
                 ++unkC8_16;
             } while (particle);
-            tellColors<Unk002926a8>();
+            tellColors<Unk0028bbf0>();
             break;
         case 2:
             particle = unkA8;
@@ -567,7 +567,7 @@ void cParticleGenerator::FUN_00276444() {
                 }
                 ++unkC8_16;
             } while (particle);
-            tellColors<Unk002926a8>();
+            tellColors<Unk0028bbf0>();
             break;
         case 4:
             FUN_00292058();
@@ -610,7 +610,7 @@ void cParticleGenerator::FUN_00276444() {
             do {
                 if (particle->unk10 & 0x20000) {
                     Unk0024b0f4* sprite = static_cast<Unk0024b0f4*>(particle);
-                    const Unk0065197c* keys = unk30->getColorKeys();
+                    const Unk0065197c* keys = unk30->getKeys(unk30->unk48[0].rgba & 0xffff);
                     const u16 seed = sprite->unkAC_0;
                     const MtColor color = keys->FUN_0065202c(mpEffect->FUN_0071ac28(keys, this, particle), seed);
                     sprite->unkA8 = color;
@@ -662,7 +662,7 @@ void cParticleGenerator::FUN_00276444() {
                 }
                 ++unkC8_16;
             } while (particle);
-            tellColors<Unk002926a8>();
+            tellColors<Unk0028bbf0>();
             break;
         case 16:
             particle = unkA8;
@@ -709,6 +709,294 @@ void cParticleGenerator::FUN_00276444() {
     }
 }
 #endif
+
+#ifdef NON_MATCHING
+// The original stores the size read from the keys where it is worked out; the compiler shares the other way's store.
+bool cParticleGenerator::FUN_0028353c(Unk0029262c* particle, f32 limit) {
+    Unk002779c4* sized = static_cast<Unk002779c4*>(particle);
+    bool alive = true;
+    if (particle->unk10 & 0x100000) {
+        const Unk0065197c* keys = unk30->getKeys(unk30->unk38_16);
+        const f32 value = sized->unk48;
+        f32 size = keys->FUN_0065197c(mpEffect->FUN_0071ac28(keys, this, particle), value);
+        if (size < limit) {
+            size = limit;
+        }
+        sized->unk40[particle->unk0C_24] = size;
+    } else if (particle->unk10 & 0x100) {
+        f32 size = sized->unk40[particle->unk0C_25] + sized->unk48;
+        if (size < limit) {
+            size = limit;
+            alive = false;
+        }
+        sized->unk48 = unk30->unk1C * sized->unk48;
+        sized->unk40[particle->unk0C_24] = size;
+    }
+    return alive;
+}
+#endif
+
+#ifdef NON_MATCHING
+// The original calls FUN_001c8fb8 and returns after it where the compiler jumps to it, and compares the frame with
+// the number of frames the other way round.
+bool cParticleGenerator::FUN_0027d09c(Unk0029262c* particle, Unk001c8fb8* animation, f32 speed) {
+    if (particle->unk0C_0 & 4) {
+        particle->unk10 &= ~0x80000;
+        animation->unk00_0 &= ~1;
+    }
+    if (particle->unk10 & 0x80000) {
+        const rEffectList::ParticleParam* param = unk30;
+        const Unk0065197c* keys = param->getKeys(param->unk44_0);
+        if (param->unk40_8 & 1) {
+            f32 step = keys->FUN_0065197c(mpEffect->FUN_0071ac28(keys, this, particle), speed);
+            if (step < 0.0f) {
+                step = 0.0f;
+            }
+            animation->unk0C = step;
+            return animation->FUN_001c8fb8();
+        }
+        f32 frame = keys->FUN_0065197c(mpEffect->FUN_0071ac28(keys, this, particle), speed);
+        if (frame < 0.0f) {
+            frame = 0.0f;
+        } else if (param->unk5C < frame) {
+            frame = param->unk5C;
+        }
+        return animation->setFrame(frame);
+    }
+    return animation->FUN_001c8fb8();
+}
+#endif
+
+#ifdef NON_MATCHING
+// The original keeps the two colour temporaries the other way round on the stack and has other registers in a few
+// places.
+bool cParticleGenerator::FUN_002968e0(Unk0029262c* particle) {
+    Unk002968e0* drawn = static_cast<Unk002968e0*>(particle);
+    const u32 flags = particle->unk0C_0;
+    if (!FUN_0027d09c(particle, &drawn->unk60, drawn->unkA0)) {
+        return false;
+    }
+    drawn->unk70[particle->unk0C_24].frame = drawn->unk60.unk08;
+    if (particle->unk10 & 0x20000) {
+        const Unk0065197c* keys = unk30->getKeys(unk30->unk40_16);
+        const MtColor color = keyColor(particle, keys, drawn->unk9C_0);
+        drawn->unk98 = color;
+    }
+    fadeColor(drawn, flags, drawn->unk98);
+    if (particle->unk10 & 0x100100 && !FUN_0028353c(particle, 0.0f)) {
+        return false;
+    }
+    drawn->unk70[particle->unk0C_24].size = drawn->unk40[particle->unk0C_24] * unk108[2];
+    if (flags & 8) {
+        particle->unk10 &= ~0x01000001;
+        drawn->unk70[particle->unk0C_24].angle = drawn->unk70[particle->unk0C_25].angle;
+    }
+    if (particle->unk10 & 0x1000000) {
+        const rEffectList::ParticleParam0* param = static_cast<const rEffectList::ParticleParam0*>(unk30);
+        const Unk0065197c* keys = param->getKeys(param->unk198);
+        const f32 value = drawn->unkA4;
+        f32 angle = keys->FUN_0065197c(mpEffect->FUN_0071ac28(keys, this, particle), value);
+        if (unkB8 & 0x4000) {
+            angle = -angle;
+        }
+        drawn->unk70[particle->unk0C_24].angle = angle;
+    } else if (particle->unk10 & 1) {
+        f32 speed = drawn->unkA4;
+        drawn->unk70[particle->unk0C_24].angle = drawn->unk70[particle->unk0C_25].angle + speed;
+        speed = static_cast<const rEffectList::ParticleParam0*>(unk30)->unk190 * speed;
+        if (flags & 0x2000) {
+            speed = moveRecord(particle)->unk1C * speed;
+        }
+        drawn->unkA4 = speed;
+    }
+    if (particle->unk10 & 8) {
+        f32 level = drawn->unk70[particle->unk0C_25].level + drawn->unkA8;
+        if (level < 0.0f) {
+            return false;
+        }
+        if (level > 15.9375f) {
+            level = 15.9375f;
+        }
+        drawn->unk70[particle->unk0C_24].level = level;
+    }
+    return true;
+}
+#endif
+
+#ifdef NON_MATCHING
+// The original keeps the rate in a saved register across the two calls that fade the colours and merges the stores
+// of the second colour.
+bool cParticleGenerator::FUN_0028bbf0(Unk0029262c* particle) {
+    Unk0028bbf0* drawn = static_cast<Unk0028bbf0*>(particle);
+    const u32 flags = particle->unk0C_0;
+    if (particle->unk0C_27) {
+        if (!FUN_0027d09c(particle, &drawn->unk80, drawn->unk98)) {
+            return false;
+        }
+        drawn->unk90[particle->unk0C_24] = drawn->unk80.unk08;
+    }
+    if (particle->unk10 & 0x20000) {
+        const Unk0065197c* keys = unk30->getKeys(unk30->unk40_16);
+        const MtColor color = keyColor(particle, keys, drawn->unk78_0);
+        drawn->unk70 = color;
+    }
+    if (particle->unk10 & 0x40000) {
+        const rEffectList::ParticleParam3* param = static_cast<const rEffectList::ParticleParam3*>(unk30);
+        const Unk0065197c* keys = param->getKeys(param->unk174_16);
+        const MtColor color = keyColor(particle, keys, drawn->unk78_16);
+        drawn->unk74 = color;
+    }
+    fadeColors(drawn, flags);
+    if (particle->unk10 & 0x100100 && !FUN_0028353c(particle, 0.0f)) {
+        return false;
+    }
+    return FUN_0028ab90(particle, &static_cast<const rEffectList::ParticleParam3*>(unk30)->unk180);
+}
+#endif
+
+#ifdef NON_MATCHING
+// As FUN_0028bbf0, and the original has other registers where it reads the keys.
+bool cParticleGenerator::FUN_002926a8(Unk0029262c* particle) {
+    Unk002926a8* drawn = static_cast<Unk002926a8*>(particle);
+    const u32 flags = particle->unk0C_0;
+    if (particle->unk0C_27) {
+        if (!FUN_0027d09c(particle, &drawn->unk80, drawn->unk98)) {
+            return false;
+        }
+        drawn->unk90[particle->unk0C_24] = drawn->unk80.unk08;
+    } else if (drawn->unkA0_0) {
+        const u16 arg = drawn->unkA0_0;
+        const rEffectList::ParticleParam1* param = static_cast<const rEffectList::ParticleParam1*>(unk30);
+        FUN_00297368(particle, param->getKeys(param->unk1AC_16), arg);
+    }
+    if (particle->unk10 & 0x20000) {
+        const Unk0065197c* keys = unk30->getKeys(unk30->unk40_16);
+        const MtColor color = keyColor(particle, keys, drawn->unk78_0);
+        drawn->unk70 = color;
+    }
+    if (particle->unk10 & 0x40000) {
+        const rEffectList::ParticleParam1* param = static_cast<const rEffectList::ParticleParam1*>(unk30);
+        const Unk0065197c* keys = param->getKeys(param->unk1A8_0);
+        const MtColor color = keyColor(particle, keys, drawn->unk78_16);
+        drawn->unk74 = color;
+    }
+    fadeColors(drawn, flags);
+    if (particle->unk10 & 0x100100 && !FUN_0028353c(particle, 0.0f)) {
+        return false;
+    }
+    const f32 scale = drawn->unk40[particle->unk0C_24] * unk108[2];
+    const rEffectList::ParticleParam1* param = static_cast<const rEffectList::ParticleParam1*>(unk30);
+    f32 width;
+    if (!stepWidth(particle, drawn->unkB4, drawn->unkB8, param->getKeys(param->unk1A8_16), 0x1000000, 1, width)) {
+        return false;
+    }
+    width = width * scale;
+    drawn->unkA4[particle->unk0C_24] = width;
+    if (drawn->unk9C_8) {
+        if (!stepWidth(particle, drawn->unkBC, drawn->unkC0, param->getKeys(param->unk1AC_0), 0x2000000, 2, width)) {
+            return false;
+        }
+        width = width * scale;
+    }
+    drawn->unkAC[particle->unk0C_24] = width;
+    return FUN_0028ab90(particle, &static_cast<const rEffectList::ParticleParam1*>(unk30)->unk1B0);
+}
+#endif
+
+#ifdef NON_MATCHING
+// The original has other registers.
+bool cParticleGenerator::FUN_0029c6e8(Unk0029262c* particle) {
+    Unk0029c6e8* drawn = static_cast<Unk0029c6e8*>(particle);
+    const u32 flags = particle->unk0C_0;
+    if (!FUN_0027d09c(particle, &drawn->unkB0, drawn->unkD8)) {
+        return false;
+    }
+    drawn->unkC0[particle->unk0C_24] = drawn->unkB0.unk08;
+    if (particle->unk10 & 0x20000) {
+        const Unk0065197c* keys = unk30->getKeys(unk30->unk40_16);
+        const MtColor color = keyColor(particle, keys, drawn->unkD4_0);
+        drawn->unkD0 = color;
+    }
+    fadeColor(drawn, flags, drawn->unkD0);
+    if (particle->unk10 & 0x100100 && !FUN_0028353c(particle, 0.0f)) {
+        return false;
+    }
+    if (particle->unk10 & 0x200400) {
+        const rEffectList::Unk0029c6e8* param = static_cast<const rEffectList::Unk0029c6e8*>(unk30);
+        FUN_0027a5e8(particle, param->unk1A4, param->unk1A8);
+    }
+    drawn->unk80[particle->unk0C_24] = moveRecord(particle)->unk00.getNormalized();
+    if (unk14->unk110_7 || unk3C_29) {
+        drawn->unk80[particle->unk0C_25] = drawn->unk80[particle->unk0C_24];
+        particle->unk0C_0 |= 0x1000;
+    }
+    return true;
+}
+#endif
+
+bool cParticleGenerator::FUN_002ab388(Unk0028b260* record, MtVector3* start, MtVector3* move, MtVector3* position,
+                                      MtVector3* unk) {
+    if (record->unk10_4) {
+        f32 growth = record->unk18 + unk100->unk04;
+        if (growth < 0.0f) {
+            return true;
+        }
+        const MtRange& range = unk100->unk08;
+        const f32 most = range.low + range.width;
+        if (most < growth) {
+            growth = most;
+            record->unk10_4 = 0;
+        }
+        record->unk18 = growth;
+    }
+    if (record->unk10_16) {
+        --record->unk10_16;
+        return false;
+    }
+    return FUN_002bfeb8(record, start, move, position, unk);
+}
+
+#ifdef NON_MATCHING
+// The original keeps the parts of the vector in other registers, and loads y and z again where the length is too small.
+void cParticleGenerator::FUN_002c5a44() {
+    for (Unk0029262c* particle = unkA8; particle; particle = particle->unk04) {
+        FUN_002a4340(particle);
+        Unk002c5a44* facing = static_cast<Unk002c5a44*>(particle);
+        const MtVector3 way = moveRecord(particle)->unk00.getNormalized();
+        facing->unk80[0] = facing->unk80[1] = way;
+    }
+}
+#endif
+
+void cParticleGenerator::FUN_00277f08(bool held) {
+    if (!unkE4_14) {
+        switch (unk3C_16) {
+            case 3:
+                FUN_00286490(true);
+                break;
+            case 4:
+                FUN_00277dac();
+                break;
+        }
+        unkE4_14 = 1;
+    } else {
+        switch (unk3C_16) {
+            case 3:
+                FUN_00286490(false);
+                break;
+            case 4:
+                if (!held) {
+                    FUN_00277f88();
+                }
+                break;
+        }
+    }
+}
+
+void cParticleGenerator::FUN_002b44e8(Unk0029262c* particle, Unk0028b260* record, u32 arg) {
+    FUN_002899b0(particle, record, arg);
+    FUN_002b4518(particle, record, arg);
+}
 
 void cParticleGenerator::vf50() {
     if (unkA8 && (unk0C & 4)) {
@@ -790,7 +1078,7 @@ Unk0029262c* cParticleGenerator::FUN_002779c4(u32 value) {
 void cParticleGenerator::FUN_002a4340(Unk0029262c* particle) {
     particle->unk0C_0 = unkD4_16;
     Unk0028b260* record = moveRecord(particle);
-    if ((record->unk10 & 3) && (record->unk10 & 3) != 3) {
+    if (record->unk10_0 && record->unk10_0 != 3) {
         switch (unk3C_16) {
             case 0:
                 FUN_002922f0(particle, record, 1);
@@ -831,10 +1119,10 @@ void cParticleGenerator::FUN_002a4340(Unk0029262c* particle) {
 }
 
 bool cParticleGenerator::FUN_0029cb04(Unk0029262c* particle, Unk0028b260* record, u32 arg) {
-    if (!(record->unk10 & 3)) {
+    if (!record->unk10_0) {
         return true;
     }
-    if ((record->unk10 & 3) == 3) {
+    if (record->unk10_0 == 3) {
         return false;
     }
     return mpEffect->vfE8(this, particle, record, arg);

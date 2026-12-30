@@ -83,15 +83,19 @@ class rEffectList : public cResource {
         u32 unk18_0 : 12;
         u32 unk18_12 : 4;
         u32 unk18_16 : 16;
-        char unk1C[4];
+        f32 unk1C; // probably what the speed of the size is multiplied by in every step
         MtRange unk20;
         MtRange unk28; // probably the size
-        char unk30[0xc];
+        char unk30[8];
+        u32 unk38_0 : 16;
+        u32 unk38_16 : 16; // where the keys of the size are
         u32 unk3C_0 : 16;
         u32 unk3C_16 : 16;
         u32 unk40_0 : 8;
-        u32 unk40_8 : 24;
-        char unk44[4];
+        u32 unk40_8 : 8;
+        u32 unk40_16 : 16; // where the keys of the colour are
+        u32 unk44_0 : 16;  // where the keys of the animation's frame are
+        u32 unk44_16 : 16;
         MtColor unk48[2];
         u32 unk50_0 : 16;
         u32 unk50_16 : 8; // a number and the range above it
@@ -106,10 +110,8 @@ class rEffectList : public cResource {
             return unk14_16 + unk14_24 != 0;
         }
 
-        // In the parameters of some types the low half of the first colour's place says where the keys of the colour
-        // are, from the start of the record. The name is ours.
-        const Unk0065197c* getColorKeys() const {
-            const u32 offset = unk48[0].rgba & 0xffff;
+        // Keys lie behind the values, at the offset one of them gives from the start; 0 is none. The name is ours.
+        const Unk0065197c* getKeys(u32 offset) const {
             return offset ? reinterpret_cast<const Unk0065197c*>(reinterpret_cast<const u8*>(this) + offset) : 0;
         }
         const Unk3C* getUnk3C() const {
@@ -117,11 +119,22 @@ class rEffectList : public cResource {
         }
     };
 
+    // The values of the movement that FUN_0029c6e8 steps. The name is ours.
+    struct Unk0029c6e8 : public ParticleParam {
+        char unk60[0x144];
+        f32 unk1A4;
+        u32 unk1A8;
+    };
+
     struct ParticleParam0 : public ParticleParam {
         char unk60[0x110];
         MtRange unk170;
         char unk178[8];
         MtRange unk180;
+        char unk188[8];
+        f32 unk190; // what the speed they turn at is multiplied by in every step
+        char unk194[4];
+        u32 unk198; // where the keys of their angle are
     };
 
     // What the lines of some particles are made from. It stands at another place in each type that has one.
@@ -131,7 +144,11 @@ class rEffectList : public cResource {
     };
 
     struct ParticleParam1 : public ParticleParam {
-        char unk60[0x150];
+        char unk60[0x148];
+        u32 unk1A8_0 : 16;  // where the keys of the second colour are
+        u32 unk1A8_16 : 16; // where the keys of the first width are
+        u32 unk1AC_0 : 16;  // where the keys of the second width are
+        u32 unk1AC_16 : 16;
         Unk00297b40 unk1B0;
     };
 
@@ -146,7 +163,10 @@ class rEffectList : public cResource {
     };
 
     struct ParticleParam3 : public ParticleParam {
-        char unk60[0x120];
+        char unk60[0x114];
+        u32 unk174_0 : 16;
+        u32 unk174_16 : 16; // where the keys of the second colour are
+        char unk178[8];
         Unk00297b40 unk180;
     };
 

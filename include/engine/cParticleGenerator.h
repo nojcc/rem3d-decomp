@@ -8,8 +8,16 @@
 // The record that moves one particle, unkD0_16 bytes each. The name is ours.
 struct Unk0028b260 {
     MtVector3 unk00; // probably which way it is going
-    u32 unk10;       // flags
-    char unk14[0x18];
+    u32 unk10_0 : 2; // probably how it follows its parent
+    u32 unk10_2 : 2;
+    u32 unk10_4 : 1; // it still grows
+    u32 unk10_5 : 11;
+    u32 unk10_16 : 8; // the steps it stays where it is
+    u32 unk10_24 : 8;
+    char unk14[4];
+    f32 unk18; // probably how far its growth has got
+    f32 unk1C; // probably what the speed it turns at is multiplied by in every step
+    char unk20[0xC];
     f32 unk2C; // probably how fast it is falling
     char unk30[0x14];
     u32 unk44_0 : 16; // flags
@@ -46,9 +54,53 @@ struct Unk002798bc {
     }
 };
 
+// An animation as far as it has got. The names are ours.
+struct Unk001c8fb8 {
+    u32 unk00_0 : 16; // 1: it goes on, 2: it starts again, 4: it goes backwards, 8: it ends with its last frame
+    u32 unk00_16 : 16;
+    u32 unk04_0 : 16;  // how many frames there are
+    u32 unk04_16 : 16; // the last one
+    f32 unk08;         // the frame it is at
+    f32 unk0C;         // how far a step goes
+
+    // Goes a step on; false once it has ended.
+    bool FUN_001c8fb8();
+
+    // Goes to a frame, which may be past either end; false once it has ended. The name is ours.
+    bool setFrame(f32 frame) {
+        unk08 = frame;
+        if (unk00_0 & 2) {
+            if (frame < 0.0f) {
+                unk08 = frame + unk04_0;
+            } else if (frame >= unk04_0) {
+                unk08 = frame - unk04_0;
+            }
+        } else if (unk00_0 & 8) {
+            if (frame < 0.0f) {
+                unk08 = 0.0f;
+                return false;
+            }
+            if (frame >= unk04_0) {
+                unk08 = unk04_16 + 0.999999f;
+                return false;
+            }
+        } else {
+            if (frame < 0.0f) {
+                unk08 = 0.0f;
+                return true;
+            }
+            if (frame >= unk04_0) {
+                unk08 = unk04_16 + 0.999999f;
+            }
+        }
+        return true;
+    }
+};
+
 // What every particle of a generator has after the start that all have. The name is ours.
 struct Unk002779c4 : public Unk0029262c {
-    char unk40[0xc];
+    f32 unk40[2]; // probably its size, in this step and the one before
+    f32 unk48;    // probably how much the size changes
     u32 unk4C;
 
     // As it is taken from the free ones. The name is ours.
@@ -115,14 +167,56 @@ struct Unk00276444 : public Unk002779c4 {
 };
 
 struct Unk002968e0 : public Unk00276444 {
-    char unk58[0x38];
+    // What it has for this step and the one before.
+    struct State {
+        f32 size;
+        f32 angle;
+        f32 level; // probably a level of 16, as it is held below that
+        f32 frame;
+    };
+
+    char unk58[8];
+    Unk001c8fb8 unk60; // its animation
+    State unk70[2];
     MtColor colors[2][1];
+    MtColor unk98;    // colour before fading
+    u32 unk9C_0 : 16; // what its colour is read with
+    u32 unk9C_16 : 16;
+    f32 unkA0; // animation speed
+    f32 unkA4; // how fast it turns
+    f32 unkA8; // what the level goes up by
 };
 
-// The kinds that FUN_002926a8, FUN_0028bbf0 and FUN_002aafbc step.
-struct Unk002926a8 : public Unk00276444 {
+// The particles that are drawn as lines and have two colours.
+struct Unk0028bbf0 : public Unk00276444 {
     char unk58[8];
     MtColor colors[2][2];
+    MtColor unk70; // the two colours before fading
+    MtColor unk74;
+    u32 unk78_0 : 16; // what each of them is read with
+    u32 unk78_16 : 16;
+    u32 unk7C_0 : 8; // the kind of line it has
+    u32 unk7C_8 : 16;
+    u32 unk7C_24 : 4; // nonzero where the second colour is its own
+    u32 unk7C_28 : 4;
+    Unk001c8fb8 unk80; // its animation
+    f32 unk90[2];      // the frame it is at
+    f32 unk98;         // animation speed
+};
+
+// Those with a width at each end.
+struct Unk002926a8 : public Unk0028bbf0 {
+    u32 unk9C_0 : 8;
+    u32 unk9C_8 : 4; // nonzero where the second width is its own
+    u32 unk9C_12 : 20;
+    u32 unkA0_0 : 16; // nonzero where FUN_00297368 is to be run, which it is given
+    u32 unkA0_16 : 16;
+    f32 unkA4[2]; // the two widths, as they are drawn
+    f32 unkAC[2];
+    f32 unkB4; // the first width, and what it goes up by
+    f32 unkB8;
+    f32 unkBC; // the second one
+    f32 unkC0;
 };
 
 struct Unk0028b7e8 : public Unk00276444 {
@@ -150,9 +244,21 @@ struct Unk002b0868 : public Unk00276444 {
     MtColor colors[2][1];
 };
 
-struct Unk0029c6e8 : public Unk00276444 {
-    char unk58[0x70];
+// The particles that face the way they go.
+struct Unk002c5a44 : public Unk00276444 {
+    char unk58[0x28];
+    MtVector3 unk80[2]; // which way it faces, in this step and the one before
+};
+
+struct Unk0029c6e8 : public Unk002c5a44 {
+    char unkA0[0x10];
+    Unk001c8fb8 unkB0;
+    f32 unkC0[2]; // the frame it is at, in this step and the one before
     MtColor colors[2][1];
+    MtColor unkD0;    // the colour before it is faded
+    u32 unkD4_0 : 16; // what its colour is read with
+    u32 unkD4_16 : 16;
+    f32 unkD8; // probably the speed of its animation
 };
 
 // A particle of the movement numbered 9. The name is ours.
@@ -268,7 +374,19 @@ class cParticleGenerator : public cParticleManager {
     void FUN_002b90f8();
     void FUN_002b93ec(); // one of the ways of stepping takes all of them at once
     void FUN_002a3744();
+    // Starts or goes on with what the generator does at its parent; the argument is true while it is held back.
+    void FUN_00277f08(bool held);
+    void FUN_002b44e8(Unk0029262c* particle, Unk0028b260* record, u32 arg);
+    // Keeps a record from moving while it grows or waits; true once its particle is done for.
+    bool FUN_002ab388(Unk0028b260* record, MtVector3* start, MtVector3* move, MtVector3* position, MtVector3* unk);
+    bool FUN_002bfeb8(Unk0028b260* record, MtVector3* start, MtVector3* move, MtVector3* position, MtVector3* unk);
+    // Gives a particle its size for this step; false once it has none left.
     bool FUN_0028353c(Unk0029262c* particle, f32 limit);
+    // Goes a step on in the animation of a particle; false once the particle has to go.
+    bool FUN_0027d09c(Unk0029262c* particle, Unk001c8fb8* animation, f32 speed);
+    void FUN_0027a5e8(Unk0029262c* particle, f32 arg1, u32 arg2);
+    bool FUN_0028ab90(Unk0029262c* particle, const rEffectList::Unk00297b40* line); // goes on with its line
+    void FUN_00297368(Unk0029262c* particle, const Unk0065197c* keys, u16 arg);
 
     // The starts of a particle, one for each way of starting.
     void FUN_002891d4(Unk0029262c* particle, Unk0028b260* record, u32 arg);
@@ -335,6 +453,60 @@ class cParticleGenerator : public cParticleManager {
     void squareAlpha(const Unk0029262c* particle) {
         Unk0025d224* state = animState(particle);
         state->unk00 *= state->unk00;
+    }
+
+    // The colour that the keys give a particle in this frame. The name is ours.
+    MtColor keyColor(Unk0029262c* particle, const Unk0065197c* keys, u16 seed) {
+        return keys->FUN_0065202c(mpEffect->FUN_0071ac28(keys, this, particle), seed);
+    }
+
+    // Writes the colour of a particle for this step, faded with the particle where it fades. The name is ours.
+    template <class T> void fadeColor(T* particle, u32 flags, const MtColor& base) {
+        if (flags & 0x40) {
+            const MtColor color = FUN_00277c64(base, animState(particle)->unk00);
+            particle->colors[particle->unk0C_24][0] = color;
+        } else {
+            particle->colors[particle->unk0C_24][0] = base;
+        }
+    }
+
+    // The same for the two colours of a line. The name is ours.
+    void fadeColors(Unk0028bbf0* particle, u32 flags) {
+        if (flags & 0x40) {
+            const f32 alpha = animState(particle)->unk00;
+            const MtColor color = FUN_00277c64(particle->unk70, alpha);
+            particle->colors[particle->unk0C_24][0] = color;
+            if (particle->unk7C_24) {
+                const MtColor second = FUN_00277c64(particle->unk74, alpha);
+                particle->colors[particle->unk0C_24][1] = second;
+            } else {
+                particle->colors[particle->unk0C_24][1] = particle->colors[particle->unk0C_24][0];
+            }
+        } else {
+            particle->colors[particle->unk0C_24][0] = particle->unk70;
+            particle->colors[particle->unk0C_24][1] = particle->unk74;
+        }
+    }
+
+    // Takes a width from the keys or lets it go up, and gives it back; false once the particle has none left. The name
+    // is ours.
+    bool stepWidth(Unk0029262c* particle, f32& kept, f32 speed, const Unk0065197c* keys, u32 byKeys, u32 bySpeed,
+                   f32& width) {
+        width = kept;
+        if (particle->unk10 & byKeys) {
+            width = keys->FUN_0065197c(mpEffect->FUN_0071ac28(keys, this, particle), speed);
+            if (width < 0.0f) {
+                width = 0.0f;
+            }
+            kept = width;
+        } else if (particle->unk10 & bySpeed) {
+            width += speed;
+            if (width <= 0.0f) {
+                return false;
+            }
+            kept = width;
+        }
+        return true;
     }
 
     // The colours of a particle for this step. The name is ours.
