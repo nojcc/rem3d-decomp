@@ -101,6 +101,7 @@ class uWeapon : public uItem {
     // Records how it has been set off.
     void FUN_0058f15c(uCharaBase* owner, uWeapon* weapon, const MtVector3& pos, const MtVector3& dir,
                       const MtMatrix& matrix);
+    bool unkHasOwnForm(u32 motion);                                      // probably, by unk10, of a motion
     void FUN_0058c74c(u32 arg1, u32 arg2, f32 arg3, f32 arg4, f32 arg5); // probably sets a motion
     // Probably set the weapon off for its owner: thrown at a place in a direction. The arguments' types but the
     // owner's are not certain.

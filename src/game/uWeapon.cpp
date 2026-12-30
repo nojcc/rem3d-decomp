@@ -379,6 +379,105 @@ void uWeapon::FUN_0058ce08(u32 type, s32 arg2) {
     }
 }
 
+// Whether the motion has a form of its own for the holders FUN_0070dd3c picks out. The name is ours.
+inline bool uWeapon::unkHasOwnForm(u32 motion) {
+    switch (motion) {
+        case 0:
+            if (vfD8() & 1) {
+                return true;
+            }
+            break;
+        case 2:
+            if (vfD8() & 2) {
+                return true;
+            }
+            break;
+        case 4:
+            if (vfD8() & 4) {
+                return true;
+            }
+            break;
+    }
+    return false;
+}
+
+// Probably sets a motion, the one that the weapon's kind and its holder call for.
+void uWeapon::FUN_0058c74c(u32 motion, u32 attr, f32 interp, f32 frame, f32 speed) {
+    if (!isWeaponId(FUN_006fc83c())) {
+        return;
+    }
+    u32 asked = motion;
+    u32 offset = 0;
+    if (getIdKind(FUN_006fc83c()) == ID_WP_KNF_JILL) {
+        if (mpParent && isPlayerId(mpParent->getDTI()->mID)) {
+            motion = (mpParent->getDTI()->mID >> 4) & 0xf;
+        }
+    } else if (FUN_006fc83c() == ID_WP_ARCHERY) {
+        switch (motion) {
+            case 0:
+                motion = 30;
+                break;
+            case 2:
+                motion = 33;
+                break;
+            case 6:
+                motion = 31;
+                break;
+            case 7:
+                motion = 32;
+                break;
+        }
+        uCoord* parent = mpParent;
+        if (parent && isPlayerId(parent->getDTI()->mID)) {
+            uCharaBase* holder = static_cast<uCharaBase*>(parent);
+            if (motion == 33 && holder->FUN_0070dd3c() == 1) {
+                offset = 10;
+            }
+        }
+    } else {
+        uCoord* parent = mpParent;
+        if (motion == 6 || motion == 7) {
+            motion = 0;
+        }
+        if (parent && isPlayerId(parent->getDTI()->mID) && static_cast<uCharaBase*>(parent)->FUN_0070dd3c() == 1) {
+            if (unkHasOwnForm(motion)) {
+                offset = 10;
+            }
+        }
+    }
+    if ((unkE30 & 0x220) && unkD48.mValue == 0) {
+        motion++;
+    }
+    if (mBlendNum) {
+        u32 id = FUN_006fc83c();
+        u32 kind = getIdKind(id);
+        if (kind == ID_WP_HDG_M92F || kind == ID_WP_MGN_M29 || kind == ID_WP_MHG_MP5 ||
+            kind == ID_WP_GND_LAUNCHER_EXP || kind == ID_WP_RKT_LAUNCHER || id == ID_WP_SHG_M37) {
+            attr |= 0xa1;
+        }
+        vf64(motion + offset, attr, interp, frame, speed);
+    }
+    if (getIdKind(FUN_006fc83c()) != ID_WP_GND_HAND) {
+        if (motion == 2 || motion == 3 || motion == 33) {
+            FUN_0058b8b8(1);
+            if (getIdKind(FUN_006fc83c()) == ID_WP_MHG_MP5 && unkD48.mValue == 0) {
+                FUN_0058b8b8(2);
+            }
+        } else if (asked == 7) {
+            u32 kind = getIdKind(FUN_006fc83c());
+            if (kind == ID_WP_RLF_S75 || kind == ID_WP_RKT_LAUNCHER) {
+                FUN_0058b8b8(2);
+            }
+        }
+    }
+    if (getIdKind(FUN_006fc83c()) == ID_WP_MHG_MP5) {
+        unkF88.FUN_005c6668();
+        if (motion == 2) {
+            mCharaEffect->FUN_005c4e58(1, -1, &unkF88);
+        }
+    }
+}
+
 void uWeapon::FUN_0058cfb0() {
     if (!mAttackCollision->unk18) {
         return;

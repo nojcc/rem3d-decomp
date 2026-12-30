@@ -2926,6 +2926,7 @@ address,name,unit
 0058c5d8,_ZN5mercs7uWeapon4vfECEv,src/game/uWeapon
 0058c670,_ZN5mercs7uWeapon4vfCCEv,src/game/uWeapon
 0058c6b4,_ZN5mercs7uWeapon4vfF4Ev,src/game/uWeapon
+0058c74c,_ZN5mercs7uWeapon12FUN_0058c74cEjjfff,src/game/uWeapon
 0058cad4,_ZN5mercs7uWeapon4vfD0Ev,src/game/uWeapon
 0058cb18,_ZN5mercs7uWeapon12FUN_0058cb18Ef,src/game/uWeapon
 0058cb60,_ZN5mercs7uWeapon12FUN_0058cb60Ev,src/game/uWeapon
