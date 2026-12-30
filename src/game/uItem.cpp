@@ -158,9 +158,6 @@ void uItem::vf3C() {
     uCharaBase::vf3C();
 }
 
-// NON_MATCHING: the original loads the display before it moves the arguments, and moves the argument of the removal
-// after it loads the instance. 5 words of 72 differ.
-#ifdef NON_MATCHING
 void uItem::FUN_005620c4(uCharaBase* owner) {
     if (!owner) {
         return;
@@ -169,9 +166,9 @@ void uItem::FUN_005620c4(uCharaBase* owner) {
         return;
     }
     uPlayer* player = static_cast<uPlayer*>(owner);
-    Unk004b6534* display = sIDCockpit::getInstance()->unk24;
-    display->FUN_004b6534(this, player);
-    if (getDTI()->mID == ID_IT_COMBO_BONUS) {
+    sIDCockpit::getInstance()->getUnk24()->FUN_004b6534(this, player);
+    const MtDTI* dti = getDTI();
+    if (dti->mID == ID_IT_COMBO_BONUS) {
         sMission::getInstance()->unk9C = unkD54->getValue(0);
         sItem::getInstance()->FUN_0055ce98(this);
         if (sNetworkManage::getInstance()->FUN_005e2e24() == player->unkCBC) {
@@ -184,7 +181,6 @@ void uItem::FUN_005620c4(uCharaBase* owner) {
         player->FUN_005a9978();
     }
 }
-#endif
 
 void uItem::FUN_00561424() {
 }

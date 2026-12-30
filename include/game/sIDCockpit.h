@@ -23,6 +23,10 @@ class sIDCockpit : public MtSingleton<sIDCockpit> {
     virtual void vf2C(); // probably releases it
     virtual void vf30(); // probably builds it
 
+    // The name is ours. The original has no code of its own for it: the linker put its one instruction in place of
+    // the calls.
+    Unk004b6534* getUnk24() const;
+
     char unk18[0xc];
     Unk004b6534* unk24;
     char unk28[0x1c];
