@@ -27,14 +27,19 @@ struct Unk005ed758 {
 
     char unk00[0x90];
     uCharaBase* unk90; // probably who it belongs to
-    char unk94[0x2c];
+    char unk94[4];
+    MtVector3 unk98;
+    MtVector3 unkA8;
+    char unkB8[8];
     f32 unkC0;
     char unkC4[0x25];
     u8 unkE9;
     u8 unkEA;
     char unkEB[0x1];
     uCharaBase* unkEC;
-    char unkF0[0x1dc];
+    char unkF0[8];
+    u32 unkF8;
+    char unkFC[0x1d0];
     f32 unk2CC;
     char unk2D0[8];
     s8 unk2D8;

@@ -1377,6 +1377,7 @@ vaddr,name,unit
 008ac708,DAT_008ac708,
 008ac874,DAT_008ac874,
 008aca90,_ZN5mercs12DAT_008aca90E,
+008acfe4,DAT_008acfe4,
 008acff8,DAT_008acff8,
 008ad000,DAT_008ad000,
 008b4018,.data,src/game/PlayerStates

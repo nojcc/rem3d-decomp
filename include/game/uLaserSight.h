@@ -19,6 +19,7 @@ class uLaserSight : public uWeapon {
 
     // Probably a way out of the sight that is radius off its line, angle round it.
     MtVector3 FUN_004f5f3c(f32 radius, f32 angle);
+    void FUN_004f5198();                                    // probably moves the sight to its weapon
     MtVector3 FUN_004f5e70();                               // probably which way its ray goes
     MtVector3 FUN_004f5ea0();                               // probably where the ray starts
     bool FUN_004f5d60(const MtVector3& target, f32 radius); // probably whether its beam meets a sphere
@@ -37,7 +38,10 @@ class uLaserSight : public uWeapon {
     MtVector3 unk1050; // probably which way the ray goes
     f32 unk1060;
     MtVector3 unk1068;
-    char unk1078[8];
+    u32 unk1078;
+    bool unk107C;
+    bool unk107D;
+    char unk107E[2];
 };
 
 } // namespace mercs
@@ -49,6 +53,7 @@ extern f32 DAT_008acfd4;        // the angle the beam spreads by
 extern f32 DAT_008acfd8;        // how far it reaches
 extern f32 DAT_008acfdc;        // the dot's size
 extern f32 DAT_008acfe0;        // how far towards the camera the dot is drawn, as a part of its distance
+extern f32 DAT_008acfe4;        // probably the strength the sight's attack is given
 extern MtColor DAT_008acfe8;    // listed as UseFarColor
 extern MtColor DAT_008db4cc[4]; // the beam's colors, at the near end
 extern MtColor DAT_008db4dc[4]; // the beam's colors, at the far end

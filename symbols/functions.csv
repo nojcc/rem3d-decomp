@@ -2926,6 +2926,7 @@ vaddr,name,mangled
 004f4620,mercs::rEnemyParam::cParam::vf10,_ZN5mercs11rEnemyParam6cParam4vf10EP14MtPropertyList
 004f4fec,mercs::rEnemyParam::cParam::MyDTI::~MyDTI,_ZN5mercs11rEnemyParam6cParam5MyDTID1Ev
 004f4ff0,mercs::rEnemyParam::cParam::~cParam,_ZN5mercs11rEnemyParam6cParamD0Ev
+004f5198,mercs::uLaserSight::FUN_004f5198,_ZN5mercs11uLaserSight12FUN_004f5198Ev
 004f57e0,mercs::uLaserSight::vf10,_ZN5mercs11uLaserSight4vf10EP14MtPropertyList
 004f5d60,mercs::uLaserSight::FUN_004f5d60,_ZN5mercs11uLaserSight12FUN_004f5d60ERK9MtVector3f
 004f5e48,mercs::uLaserSight::FUN_004f5e48,_ZN5mercs11uLaserSight12FUN_004f5e48Ev
@@ -2935,6 +2936,8 @@ vaddr,name,mangled
 004f5ee8,mercs::uLaserSight::FUN_004f5ee8,_ZN5mercs11uLaserSight12FUN_004f5ee8Eb
 004f5f3c,mercs::uLaserSight::FUN_004f5f3c,_ZN5mercs11uLaserSight12FUN_004f5f3cEff
 004f7214,mercs::uLaserSight::MyDTI::~MyDTI,_ZN5mercs11uLaserSight5MyDTID1Ev
+004f7218,mercs::uLaserSight::vf18,_ZN5mercs11uLaserSight4vf18Ev
+004f7340,mercs::uLaserSight::vf8C,_ZN5mercs11uLaserSight4vf8CEv
 004f78d4,mercs::uLaserSight::FUN_004f78d4,_ZN5mercs11uLaserSight12FUN_004f78d4EPNS_10uCharaBaseE
 004f78e0,mercs::uLaserSight::FUN_004f78e0,_ZN5mercs11uLaserSight12FUN_004f78e0EPNS_7uWeaponE
 004f7918,mercs::uLaserSight::uLaserSight,_ZN5mercs11uLaserSightC1Ev
@@ -4179,6 +4182,7 @@ vaddr,name,mangled
 00591704,mercs::uWeapon::MyDTI::~MyDTI,_ZN5mercs7uWeapon5MyDTID1Ev
 00591e4c,mercs::uWeapon::vfD8,_ZN5mercs7uWeapon4vfD8Ev
 00591e84,mercs::uWeapon::vf88,_ZN5mercs7uWeapon4vf88Ev
+00591ef4,mercs::uWeapon::vf8C,_ZN5mercs7uWeapon4vf8CEv
 0059379c,mercs::uWeapon::vf90,_ZN5mercs7uWeapon4vf90Ev
 005937b8,mercs::uWeapon::FUN_005937b8,_ZN5mercs7uWeapon12FUN_005937b8ERK9MtVector3j
 00596e28,mercs::uWeapon::uWeapon,_ZN5mercs7uWeaponC1Ev

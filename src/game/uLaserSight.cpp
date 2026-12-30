@@ -2,11 +2,13 @@
 #include "game/uLaserSight.h"
 #include "game/cFightCollision.h"
 #include "game/classId.h"
+#include "engine/MtGeomCapsule.h"
 #include "engine/MtIntersect.h"
 #include "engine/MtLine.h"
 #include "engine/MtNullptr.h"
 #include "engine/MtPropertyList.h"
 #include "engine/MtSphere.h"
+#include "engine/sCollision.h"
 
 namespace mercs {
 
@@ -111,6 +113,57 @@ void uLaserSight::FUN_004f78e0(uWeapon* weapon) {
         unk1008 = weapon;
     }
 }
+
+// NON_MATCHING: the original sets the capsule's ends through two registers more and sets up the call's
+// arguments in another order. 33 words of 74 differ.
+#ifdef NON_MATCHING
+void uLaserSight::vf18() {
+    uWeapon::vf18();
+    MtVector3 from(0.0f, 0.0f, 0.0f);
+    MtVector3 to(0.0f, 1.0f, 0.0f);
+    MtGeomCapsule capsule;
+    capsule.mCapsule.set(from, to, 1.0f);
+    mAttackCollision->FUN_005ed954(true);
+    mAttackCollision->FUN_005ed3a0(1, 1, &capsule, 3, 0, 0, mpParent, 0, nullptr, -2, 0, 0);
+    Unk005ed758* part = mAttackCollision->FUN_005ed758(0);
+    if (part) {
+        part->unkF8 = unk100C ? 5 : 0x10e;
+    }
+    mAttackCollision->FUN_005ed954(false);
+    unk1078 = 0;
+    unk107C = false;
+    unk107D = false;
+}
+#endif
+
+// NON_MATCHING: the original reaches the strength from the start of the sight's values, so they are defined in
+// its file; here they are only declared. It also sets up the ray cast's last argument earlier. 4 words of 90
+// differ.
+#ifdef NON_MATCHING
+void uLaserSight::vf8C() {
+    FUN_004f5198();
+    if (mAttackCollision->unk18) {
+        MtVector3 hitPos;
+        if (FUN_005f0910(sCollision::getInstance(), unk1020, unk1040, &hitPos, 1, nullptr, 12,
+                         sCollision::ATTRIBUTE_BITS)) {
+            unk1040 = hitPos;
+            unk1060 = (unk1040 - unk1020).length();
+        }
+        Unk005ed758* part = mAttackCollision->FUN_005ed758(0);
+        if (part) {
+            part->unk98 = unk1030;
+            part->unkA8 = unk1040;
+            part->unkC0 = DAT_008acfe4;
+            if (unk1008) {
+                part->unk90 = unk1008;
+            } else if (unk100C) {
+                part->unk90 = unk100C;
+            }
+        }
+    }
+    uWeapon::vf8C();
+}
+#endif
 
 uLaserSight::uLaserSight()
     : unk1008(nullptr), unk100C(nullptr), unk1010(DAT_008edab0), unk1020(DAT_008edab0), unk1030(DAT_008edab0),
