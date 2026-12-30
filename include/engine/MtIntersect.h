@@ -120,6 +120,11 @@ class Unk001a0bcc {
     static bool FUN_001b08d4(const MtAABB& box, const MtLineSegment& segment, MtRayHit* hit, f32* segmentT);
     static bool FUN_001b1518(const MtAABB& box, const MtLine& line, MtRayHit* hit, f32* lineT);
     static bool FUN_001b144c(const MtAABB& box, const MtRay& ray, MtRayHit* hit, f32* rayT);
+    // Probably the squared distance from the box to the line or the ray; t gets how far along that is closest.
+    static f32 FUN_001947f0(const MtAABB& box, const MtRay& ray, f32* t);
+    static f32 FUN_001949b0(const MtAABB& box, const MtLine& line, f32* t);
+    // Probably what a meeting at the point tells about the box.
+    static bool FUN_001b1e94(const MtAABB& box, const MtVector3& point, MtRayHit* hit);
     static bool FUN_001a8db0(const MtTriangle& triangle, const MtAABB& box, MtRayHit* hit, MtRayHit* boxHit);
     // What the flags are for is not known.
     static bool FUN_001b15d8(const MtAABB& box, const MtPlane& plane, MtRayHit* hit, MtRayHit* planeHit, bool unk0);
