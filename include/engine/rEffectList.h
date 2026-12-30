@@ -188,6 +188,11 @@ class rEffectList : public cResource {
         Unk00297b40 unk60;
     };
 
+    struct ParticleParam15 : public ParticleParam {
+        char unk60[0x12c];
+        u32 unk18C; // probably the frames a particle's line waits, and the range above them
+    };
+
     struct ParticleParam19 : public ParticleParam {
         char unk60[0x160];
         Unk00297b40 unk1C0;

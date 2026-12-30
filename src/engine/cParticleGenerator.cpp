@@ -2085,3 +2085,24 @@ void cParticleGenerator::FUN_002af978(Unk002c9ff8* particle) {
         points[i] = history[i] - head;
     }
 }
+
+#ifdef NON_MATCHING
+// The original sets aside the zeros and the one that the last lines use at the start, and has the two ends in
+// other registers.
+void cParticleGenerator::FUN_0028aa28(Unk0028aa28* particle) {
+    FUN_00297f28(particle);
+    particle->unkA0[particle->unk0C_25][0] = particle->unkA0[particle->unk0C_24][0];
+    particle->unkA0[particle->unk0C_25][1] = particle->unkA0[particle->unk0C_24][1];
+    const u32 count = particle->unk7C_8;
+    MtVector3* points = linePoints(particle);
+    const MtVector3 first = particle->unkA0[particle->unk0C_24][0];
+    const MtVector3 second = particle->unkA0[particle->unk0C_24][1];
+    for (u32 i = 0; i < count; i++) {
+        points[i] = first;
+        points[count + i] = second;
+    }
+    const u32 wait = otherRandomIn(static_cast<const rEffectList::ParticleParam15*>(unk30)->unk18C);
+    particle->unk10C = 0;
+    particle->unk10E = wait;
+}
+#endif

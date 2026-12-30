@@ -141,10 +141,22 @@ class cParticleManager : public MtObject {
         return randomNumber() % count;
     }
 
+    // The same from the second count. The name is ours.
+    u32 otherRandomNumber() {
+        return DAT_008b6588[++unk48 & 0xfff];
+    }
+
     // A number out of the range in two halves: the low one, and up to the high one above it. The name is ours.
-    u32 randomIn(const u32& range) {
-        const u32 value = randomNumber();
+    static u32 inRange(const u32& range, u32 value) {
         return range >> 16 ? (range & 0xffff) + value % ((range >> 16) + 1) : range & 0xffff;
+    }
+
+    u32 randomIn(const u32& range) { // the name is ours
+        return inRange(range, randomNumber());
+    }
+
+    u32 otherRandomIn(const u32& range) { // the name is ours
+        return inRange(range, otherRandomNumber());
     }
 
     // Whether it is in one of the states in which its particles run. The name is ours.

@@ -187,6 +187,15 @@ struct Unk002c9ff8 : public Unk002779c4 {
     u32 unk7C_16 : 16;
 };
 
+// A particle whose line starts with all its points at its two ends. The name is ours.
+struct Unk0028aa28 : public Unk002c9ff8 {
+    char unk80[0x20];
+    MtVector3 unkA0[2][2]; // the two sides of its end, for this step and the one before
+    char unkE0[0x2c];
+    u16 unk10C; // probably the frames it has waited
+    u16 unk10E; // probably the frames it waits
+};
+
 // A point of a line as it is made for drawing. The name is ours.
 struct Unk00277b58 {
     MtFloat3 unk00; // where it is
@@ -531,6 +540,8 @@ class cParticleGenerator : public cParticleManager {
     void FUN_00282b38(Unk002779c4* particle, f32 limit); // starts a particle's size, at the least the limit
     // Starts a line with all its points at where the particle is, and keeps the point of the shape after them.
     void FUN_002ad5b8(Unk002c9ff8* particle, const MtRange& speed, const Unk0027d638& point);
+    // Puts a line's points on its two ends, and sets how long it waits.
+    void FUN_0028aa28(Unk0028aa28* particle);
     // Adds where the particle is to the places it has been, and makes the line of them.
     void FUN_002af978(Unk002c9ff8* particle);
     void FUN_002dbdbc();
