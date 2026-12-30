@@ -23,6 +23,18 @@ class Unk006911c4 {
         f32 mDensity;
         f32 mERLevel;
         f32 mFRLevel;
+
+        // The values a reverb starts from. The name is ours.
+        void reset() {
+            mInitialDelay = 25;
+            mReverbDelay = 20;
+            mRoomSize = 30;
+            mReverbTime = 2000;
+            mHighDamping = 0.2f;
+            mDensity = 0.7f;
+            mERLevel = -6.0f;
+            mFRLevel = -6.0f;
+        }
     };
 
     Unk006911c4() {

@@ -5067,6 +5067,9 @@ vaddr,name,mangled
 00686738,sLtSound::CategoryFilter::MyDTI::~MyDTI,_ZN8sLtSound14CategoryFilter5MyDTID1Ev
 0068673c,sLtSound::CategoryFilter::CategoryFilter,_ZN8sLtSound14CategoryFilterC1Ev
 00686778,sLtSound::CategoryFilter::~CategoryFilter,_ZN8sLtSound14CategoryFilterD0Ev
+006867a4,sLtSound::Unk00686c60::FUN_006867a4,_ZN8sLtSound11Unk00686c6012FUN_006867a4Ev
+00686c60,sLtSound::Unk00686c60::Unk00686c60,_ZN8sLtSound11Unk00686c60C1Ev
+00686cbc,sLtSound::Unk00686c60::~Unk00686c60,_ZN8sLtSound11Unk00686c60D1Ev
 00686cc0,sLtSound::vf10,_ZN8sLtSound4vf10EP14MtPropertyList
 00687978,sLtSound::FUN_00687978,_ZN8sLtSound12FUN_00687978EP9cResourcejP8MtObjectPKvjjjjj
 00687de4,sLtSound::FUN_00687de4,_ZN8sLtSound12FUN_00687de4Ev
@@ -5111,6 +5114,9 @@ vaddr,name,mangled
 0068bd7c,sLtSound::FUN_0068bd7c,_ZN8sLtSound12FUN_0068bd7cEfb
 0068c16c,sLtSound::FUN_0068c16c,_ZN8sLtSound12FUN_0068c16cEP9cResourcejP8MtObjectij
 0068c1e0,sLtSound::FUN_0068c1e0,_ZN8sLtSound12FUN_0068c1e0Efb
+0068c268,sLtSound::Unk0068c2f0::FUN_0068c268,_ZN8sLtSound11Unk0068c2f012FUN_0068c268Ev
+0068c2f0,sLtSound::Unk0068c2f0::Unk0068c2f0,_ZN8sLtSound11Unk0068c2f0C1Ev
+0068c34c,sLtSound::Unk0068c2f0::~Unk0068c2f0,_ZN8sLtSound11Unk0068c2f0D1Ev
 0068c664,sLtSound::FUN_0068c664,_ZN8sLtSound12FUN_0068c664EP9cResource
 0068c6a0,sLtSound::FUN_0068c6a0,_ZN8sLtSound12FUN_0068c6a0EPN14uSoundSequence7ChannelEf
 0068c6f4,sLtSound::FUN_0068c6f4,_ZN8sLtSound12FUN_0068c6f4Ev
@@ -5172,6 +5178,7 @@ vaddr,name,mangled
 006918d8,sLtSound::FUN_006918d8,_ZN8sLtSound12FUN_006918d8EP9cResourcejP8MtObjectPK9MtVector3jj
 00691934,sLtSound::FUN_00691934,_ZN8sLtSound12FUN_00691934Ev
 00691ac8,sLtSound::FUN_00691ac8,_ZN8sLtSound12FUN_00691ac8Ev
+00691ae8,sLtSound::sLtSound,_ZN8sLtSoundC1Ev
 00692c00,Unk00692c00::vf18,_ZN11Unk00692c004vf18Ev
 00692c04,Unk00692c00::vf20,_ZN11Unk00692c004vf20Ejj
 00692c08,Unk00692c00::vf24,_ZN11Unk00692c004vf24Ejj
@@ -7134,6 +7141,7 @@ vaddr,name,mangled
 0071d5fc,sLtSound::FUN_0071d5fc,_ZNK8sLtSound12FUN_0071d5fcEv
 0071d684,sLtSound::FUN_0071d684,_ZNK8sLtSound12FUN_0071d684Ej
 0071d71c,sLtSound::FUN_0071d71c,_ZNK8sLtSound12FUN_0071d71cEv
+0071d728,sLtSound::MyDTI::newInstance,_ZNK8sLtSound5MyDTI11newInstanceEv
 0071d76c,sLtSound::Reverb::getDensity,_ZNK8sLtSound6Reverb10getDensityEv
 0071d774,sLtSound::Reverb::getERLevel,_ZNK8sLtSound6Reverb10getERLevelEv
 0071d7b4,sLtSound::Reverb::getFRLevel,_ZNK8sLtSound6Reverb10getFRLevelEv
@@ -7285,7 +7293,9 @@ vaddr,name,mangled
 00722b18,cosf,__hardfp_cosf
 00722c94,__hardfp_expf,__hardfp_expf
 00722ecc,fmodf,__hardfp_fmodf
+00722fa8,__hardfp_log,__hardfp_log
 007232a8,__hardfp_log10f,__hardfp_log10f
+00723470,__hardfp_logf,__hardfp_logf
 00724118,__hardfp_powf,__hardfp_powf
 00724874,sinf,__hardfp_sinf
 00724a3c,__hardfp_tanf,__hardfp_tanf
@@ -7450,6 +7460,7 @@ vaddr,name,mangled
 00804858,MtAllocator::vf1C,_ZN11MtAllocator4vf1CEPKctjt
 008048e0,MtDTI::FUN_008048e0,_ZNK5MtDTI12FUN_008048e0Ev
 00806958,MtThread::FUN_00806958,_ZN8MtThread12FUN_00806958Ev
+008069d0,MtThread::MtThread,_ZN8MtThreadC1Ejjj
 0080723c,FUN_0080723c,_Z12FUN_0080723cPj6Handle
 00807268,__2snprintf,__2snprintf
 008073fc,strcpy,strcpy

@@ -182,26 +182,62 @@ class sLtSound : public cSystem {
 
     static const s32 STREAM_REQUEST_COUNT = 32;
 
-    // Probably a change of a reverb bus that is asked for; only what set() writes is declared. Named after its
-    // constructor.
-    struct Unk00686c60 {
-        Unk00686c60();
-        ~Unk00686c60();
+    // Probably what a change of a setting keeps: what is asked for and how long it takes. The type and its names are
+    // ours.
+    struct Change {
+        Change() : mValue(-1), mRequested(false), mTime(0.0f), unkC(0.0f), unk10(0) {
+        }
+        s32 mValue;
+        bool mRequested;
+        f32 mTime; // probably
+        f32 unkC;
+        u32 unk10;
+    };
 
-        // The name is ours.
-        void set(u32 value, u32 time) {
-            unk4 = value;
-            unkC = time;
-            unk8 = true; // the change is asked for
+    // Probably one state of a reverb. The type and its names are ours.
+    struct ReverbSetting {
+        void reset() {
+            unk0 = 0;
+            mEnable = false;
+            unk4 = 0;
+            mOutputLevel = 0.0f;
+            mParam.reset();
         }
 
-        char unk00[0x4];
+        u32 unk0;
         u32 unk4;
-        bool unk8;
-        f32 unkC; // probably the time the change takes
-        char unk10[0x8];
-        u32 unk18;
-        char unk1C[0xa8];
+        bool mEnable;
+        f32 mOutputLevel;
+        Unk006911c4::Param mParam;
+    };
+
+    // Probably a change of a reverb that is asked for. Named after its constructor.
+    struct Unk00686c60 {
+        Unk00686c60();
+        virtual ~Unk00686c60();
+        void FUN_006867a4(); // sets the two settings to their first values
+        void set(u32 value, u32 time) {
+            mChange.mValue = value;
+            mChange.mTime = time;
+            mChange.mRequested = true;
+        }
+
+        Change mChange;
+        u32 unk18; // probably the bus it is for
+        ReverbSetting unk1C;
+        ReverbSetting unk4C;
+        Unk006911c4::Param unk7C;
+        // The same eight as fractions, probably while a change moves them.
+        f32 unk9C;
+        f32 unkA0;
+        f32 unkA4;
+        f32 unkA8;
+        f32 unkAC;
+        f32 unkB0;
+        f32 unkB4;
+        f32 unkB8;
+        f32 unkBC;
+        f32 unkC0;
     };
 
     static const u32 REVERB_COUNT = 2;
@@ -244,6 +280,15 @@ class sLtSound : public cSystem {
             u32 mFrequency; // in hertz
             f32 mGain;      // in decibels
             f32 mQ;
+
+            // The values a setting starts from. The name is ours.
+            void reset() {
+                mOn = false;
+                mType = 0;
+                mFrequency = 2000;
+                mGain = 0.0f;
+                mQ = 0.7f;
+            }
         };
 
         Unk0068a1dc();
@@ -505,12 +550,34 @@ class sLtSound : public cSystem {
         char unk348[0x30];
     };
 
+    // The same for a setting as a category filter and a voice's filter have it; the type and its names are ours.
+    struct FilterSlot {
+        u32 unk0;
+        u32 unk4;
+        Unk0068a1dc::Setting mSetting;
+
+        void reset() {
+            unk4 = 0;
+            unk0 = 1;
+            mSetting.reset();
+        }
+    };
+
     // Probably a change of a category filter that is asked for. Named after its constructor.
     struct Unk0068c2f0 {
         Unk0068c2f0();
-        ~Unk0068c2f0();
+        virtual ~Unk0068c2f0();
+        void FUN_0068c268(); // sets the settings to their first values
 
-        char unk00[0x78];
+        Change mChange;
+        FilterSlot unk18;
+        FilterSlot unk34;
+        Unk0068a1dc::Setting unk50;
+        bool unk64;
+        u32 unk68;
+        f32 unk6C; // probably, like the two after it, a frequency, a gain and a Q
+        f32 unk70;
+        f32 unk74;
     };
 
     // The two threads, named after their vtables. The first probably runs the sounds' updates.

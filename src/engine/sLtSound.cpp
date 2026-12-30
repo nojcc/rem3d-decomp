@@ -217,6 +217,58 @@ void sLtSound::StrmVoice::FUN_00690634() {
     unk27C = 1.0f;
 }
 
+// 00686c60. Not matched: the original calls FUN_006867a4 here; with only this call of it in the file the compiler
+// puts it in place.
+#ifdef NON_MATCHING
+sLtSound::Unk00686c60::Unk00686c60() {
+    FUN_006867a4();
+    mChange = Change();
+}
+#endif
+
+sLtSound::Unk00686c60::~Unk00686c60() {
+}
+
+void sLtSound::Unk00686c60::FUN_006867a4() {
+    unk18 = 0;
+    unkBC = 0.0f;
+    unkC0 = 0.0f;
+    unk1C.reset();
+    unk4C.reset();
+    unk7C.reset();
+    unk9C = 25.0f;
+    unkA0 = 20.0f;
+    unkA4 = 30.0f;
+    unkA8 = 2000.0f;
+    unkAC = 0.2f;
+    unkB0 = 0.7f;
+    unkB4 = -6.0f;
+    unkB8 = -6.0f;
+}
+
+// 0068c2f0. Not matched: the original calls FUN_0068c268 here; with only this call of it in the file the compiler
+// puts it in place.
+#ifdef NON_MATCHING
+sLtSound::Unk0068c2f0::Unk0068c2f0() {
+    FUN_0068c268();
+    mChange = Change();
+}
+#endif
+
+sLtSound::Unk0068c2f0::~Unk0068c2f0() {
+}
+
+void sLtSound::Unk0068c2f0::FUN_0068c268() {
+    unk18.reset();
+    unk34.reset();
+    unk50.reset();
+    unk64 = false;
+    unk68 = 0;
+    unk6C = 2000.0f;
+    unk70 = 0.0f;
+    unk74 = 0.7f;
+}
+
 sLtSound::SoundEffect::SoundEffect() {
     unk31C = 0;
     unk320 = 0;
@@ -402,6 +454,7 @@ static inline f32 masterGain(f32 value, bool decibels) {
     return value;
 }
 
+MT_NEW_INSTANCE(sLtSound)
 MT_NEW_INSTANCE(sLtSound::CategoryFilter)
 MT_NEW_INSTANCE(sLtSound::Reverb)
 
