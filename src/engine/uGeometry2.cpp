@@ -3,6 +3,15 @@
 
 uGeometry2::MyDTI uGeometry2::DTI("uGeometry2", dtiOf<uGeometry2Base>(), sizeof(uGeometry2));
 
+void uGeometry2::FUN_00145034(MtObject* owner) {
+    mOwnerSystem.FUN_0022f68c(owner);
+    mGeometryArray.FUN_00144ed4(owner);
+    if (mpRGeometry2) {
+        mGeometryArray.FUN_00144f18();
+    }
+    mGeometryArray.vf20();
+}
+
 void uGeometry2::FUN_001883b4(u32 num) {
 }
 

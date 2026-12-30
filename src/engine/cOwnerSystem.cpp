@@ -3,6 +3,14 @@
 
 namespace nCollisionUtil {
 
+void cOwnerSystem::FUN_0022f68c(MtObject* owner) {
+    if (owner) {
+        mpOwner = owner;
+        mbRegistOwner = true;
+        mbUnit = MtObject::DTI.isKindOf(cUnit::DTI);
+    }
+}
+
 void cOwnerSystem::FUN_0022f728() {
     mpOwner = 0;
 }
@@ -14,11 +22,11 @@ void cOwnerSystem::vf10(MtPropertyList* list) {
 }
 #endif
 
-cUnit* cOwnerSystem::getOwner() const {
+MtObject* cOwnerSystem::getOwner() const {
     return mpOwner;
 }
 
-cOwnerSystem::cOwnerSystem() : mpOwner(0), mbRegistOwner(false), unk09(false) {
+cOwnerSystem::cOwnerSystem() : mpOwner(0), mbRegistOwner(false), mbUnit(false) {
 }
 
 cOwnerSystem::~cOwnerSystem() {
@@ -26,7 +34,9 @@ cOwnerSystem::~cOwnerSystem() {
 
 bool cOwnerSystem::FUN_006c5124() const {
     if (mbRegistOwner) {
-        if (!mpOwner || !mpOwner->vf0C() || (unk09 && mpOwner->getMoveLine() != 0x7f && mpOwner->getBeFlag() >= 3)) {
+        if (!mpOwner || !mpOwner->vf0C() ||
+            (mbUnit && static_cast<cUnit*>(mpOwner)->getMoveLine() != 0x7f &&
+             static_cast<cUnit*>(mpOwner)->getBeFlag() >= 3)) {
             return false;
         }
     }

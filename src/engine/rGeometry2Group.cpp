@@ -44,6 +44,10 @@ bool rGeometry2Group::vf2C(MtStream& stream) {
 }
 #endif
 
+rGeometry2* rGeometry2Group::FUN_006c88b4(u32 index) const {
+    return static_cast<rGeometry2*>(mGeometryResourceArray.mpArray[index]);
+}
+
 void rGeometry2Group::vf3C() {
     mGeometryResourceArray.deleteAll();
 }

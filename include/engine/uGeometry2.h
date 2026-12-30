@@ -24,6 +24,7 @@ class uGeometry2 : public uGeometry2Base {
 
     // Takes the resource and copies its shapes.
     bool FUN_001883b8(rGeometry2* resource);
+    void FUN_00145034(MtObject* owner); // registers the owner and attaches the shapes to it
 
     // The functions of the properties.
     cResource* FUN_00188a04();

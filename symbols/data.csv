@@ -323,6 +323,7 @@ vaddr,name,unit
 0084b4c4,.constdata,src/engine/rAIWayPoint
 0084b5bc,.constdata,src/engine/rGeometry2
 0084b70c,.constdata,src/engine/uGeometry2
+0084b824,.constdata,src/engine/uGeometry2Group
 0084ba0c,crc_table,src/zlib/1.2.1/crc32
 0084da0c,lbase,src/zlib/1.2.1/inftrees
 0084db08,extra_lbits,src/zlib/1.2.1/trees
@@ -415,6 +416,7 @@ vaddr,name,unit
 0085a1f0,_ZTV12sLtPrimitive,
 0085a38c,_ZTV12uPointShadow,
 0085a3e0,_ZTV12uSoundStream,
+0085a448,_ZTV13MtDtiSelecter,
 0085a468,_ZTV13MtGeomCapsule,
 0085a550,_ZTV13MtGeomPlaneXZ,
 0085a6a8,_ZTV13MtPerformance,
@@ -460,6 +462,7 @@ vaddr,name,unit
 0085bc78,_ZTV15rGeometry2Group,
 0085bcc0,_ZTV15rLtSoundRequest,
 0085bda0,_ZTV15uCnsJointOffset,
+0085be24,_ZTV15uGeometry2Group,
 0085bed0,_ZTV16MtBlockAllocator,
 0085bfe4,_ZTV16cAISvUserProcess,
 0085c074,_ZTV16cParticleManager,
@@ -747,6 +750,7 @@ vaddr,name,unit
 00861e18,_ZTVN15rNavigationMesh8nodeData5MyDTIE,
 00861e2c,_ZTVN15rNavigationMesh8nodeDataE,
 00861e94,_ZTVN15uCnsJointOffset5MyDTIE,
+00861ea8,_ZTVN15uGeometry2Group5MyDTIE,
 00861ed0,_ZTVN16MtBlockAllocator5MyDTIE,
 008620c8,_ZTVN16cAISvPathManager11ServiceInfoE,
 00862114,_ZTVN16cAISvPathManager9PartsInfoE,
@@ -2401,6 +2405,7 @@ vaddr,name,unit
 0091f8c0,_ZN3app11cGameRecord3DTIE,
 0091f8e4,_ZN3app11cUserRecord3DTIE,
 0091f908,_ZN3app7sRecord3DTIE,
+0091fa94,_ZN13MtDtiSelecter3DTIE,
 0091fab8,_ZN11MtGeomAABB43DTIE,
 0091fadc,_ZN10MtGeomLine3DTIE,
 0091fb00,_ZN11MtGeomPlane3DTIE,
@@ -2418,6 +2423,7 @@ vaddr,name,unit
 0092371c,_ZN10rGrassWind3DTIE,
 00923740,_ZN10rGrassWind9cParamSet3DTIE,
 009237d0,_ZN10uGeometry23DTIE,
+00923860,_ZN15uGeometry2Group3DTIE,
 00925848,_ZN3app11uActionIcon10cIconParam3DTIE,
 00925948,_ZN3app17cFlowStateManager3DTIE,
 0092663c,_ZN3app18cArrangeInfoMajini3DTIE,
