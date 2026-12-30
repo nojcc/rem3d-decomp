@@ -77,8 +77,6 @@ void uSoundSequence::vf10(MtPropertyList* list) {
 void uSoundSequence::FUN_0023b4c8(u32 num) {
 }
 
-#ifdef NON_MATCHING
-// The original calls the unlock and returns; here it is a tail call.
 void uSoundSequence::FUN_0023b4cc(rSoundSequence* sequence) {
     mStateLock.FUN_0080a9f0();
     FUN_0023b72c();
@@ -87,34 +85,28 @@ void uSoundSequence::FUN_0023b4cc(rSoundSequence* sequence) {
     mpMarker = 0;
     mpMarkerTrack = 0;
     mMarkerNum = 0;
-    releaseResource(mpSequence);
-    mpSequence = sequence;
+    setResource(mpSequence, sequence);
     if (sequence) {
-        sequence->FUN_00697924();
         unk23B4CC();
         FUN_0023b18c();
     }
     mStateLock.FUN_0080aa64();
 }
-#endif
 
-#ifdef NON_MATCHING
-// The original calls the unlock and returns; here it is a tail call.
 void uSoundSequence::FUN_0023b6e8(s8 pan, u32 channel) {
     mCriticalSection.FUN_0080a9f0();
     mChannel[channel].mPan = pan;
     mChannel[channel].mDirtyPan = 1;
     mCriticalSection.FUN_0080aa64();
 }
-#endif
 
 #ifdef NON_MATCHING
-// The order in which the arguments of the calls are loaded differs.
+// The registers that hold this and the address of the pointer to the sound system are the other way round.
 void uSoundSequence::FUN_0023b72c() {
     for (u32 i = 0; i < 16; i++) {
-        sLtSound::mpInstance->FUN_00690f18(-1, &mChannel[i]);
+        sLtSound::getInstance()->FUN_00690f18(-1, &mChannel[i]);
     }
-    sLtSound::mpInstance->FUN_0068d00c(this, static_cast<void (MtObject::*)()>(&uSoundSequence::FUN_0023c5a4));
+    sLtSound::getInstance()->FUN_0068d00c(this, static_cast<void (MtObject::*)()>(&uSoundSequence::FUN_0023c5a4));
     DTI.FUN_008048e0()->memFree(mpTrack);
     mpTrack = 0;
     mState = SEQUENCE_STOP;
@@ -124,15 +116,12 @@ void uSoundSequence::FUN_0023b72c() {
 void uSoundSequence::FUN_0023b9dc(u32 num) {
 }
 
-#ifdef NON_MATCHING
-// The original calls the unlock and returns; here it is a tail call.
 void uSoundSequence::FUN_0023c5a4() {
     mCriticalSection.FUN_0080a9f0();
     mUpdateTime = FUN_00271744();
     sLtSound::FUN_0068a710(this, FUN_00271744());
     mCriticalSection.FUN_0080aa64();
 }
-#endif
 
 #ifdef NON_MATCHING
 // The order of the loads and the multiplications in the loop differs.
@@ -140,20 +129,17 @@ void uSoundSequence::FUN_0023c5e0(f32 volume) {
     mMasterVolume = sLtSound::toGain(volume);
     for (u32 i = 0; i < 16; i++) {
         Channel* channel = &mChannel[i];
-        sLtSound::mpInstance->FUN_0068aedc(channel, mMasterVolume * channel->unk04 * channel->unk08);
+        sLtSound::getInstance()->FUN_0068aedc(channel, mMasterVolume * channel->unk04 * channel->unk08);
     }
 }
 #endif
 
-#ifdef NON_MATCHING
-// The original calls the unlock and returns; here it is a tail call.
 void uSoundSequence::FUN_0023c664(f32 volume, u32 channel) {
     mCriticalSection.FUN_0080a9f0();
     mChannel[channel].mVolume = sLtSound::toGain(volume);
     mChannel[channel].mDirtyVolume = 1;
     mCriticalSection.FUN_0080aa64();
 }
-#endif
 
 #ifdef NON_MATCHING
 // The order of the loads and the registers differ.
@@ -163,11 +149,12 @@ bool uSoundSequence::FUN_0023c6e4(const rLtSoundBank::Region* region, void* cont
     rLtSoundBank* bank = args->mpBank;
     Channel* channel = args->mpChannel;
     u32 index = bank->FUN_006c0900(region);
-    sLtSound::mpInstance->FUN_00691690(bank, args->mProgram, index, args->mPan, args->mPriority, channel,
-                                       args->mVelocity, args->mNote, sequence->mCategory, args->mVolume, args->mPitch);
-    sLtSound::mpInstance->FUN_0068cf38(
+    sLtSound::getInstance()->FUN_00691690(bank, args->mProgram, index, args->mPan, args->mPriority, channel,
+                                          args->mVelocity, args->mNote, sequence->mCategory, args->mVolume,
+                                          args->mPitch);
+    sLtSound::getInstance()->FUN_0068cf38(
         channel, channel->mMute ? 0.0f : sequence->mMasterVolume * channel->unk40 * channel->mReverb);
-    sLtSound::mpInstance->FUN_0068c6a0(channel, channel->unk44);
+    sLtSound::getInstance()->FUN_0068c6a0(channel, channel->unk44);
     return true;
 }
 #endif
@@ -313,7 +300,7 @@ void uSoundSequence::FUN_0023c858(const u8*& data, u32 status) {
                 if (mState == SEQUENCE_PLAY) {
                     for (u32 i = 0; i < 92; i++) {
                         if (!(channel.mNote[i >> 5] & (1 << (i & 31)))) {
-                            sLtSound::mpInstance->FUN_00690f18(i, &channel);
+                            sLtSound::getInstance()->FUN_00690f18(i, &channel);
                         }
                     }
                 }
@@ -415,18 +402,13 @@ void uSoundSequence::FUN_0023cea0() {
     }
 }
 
-#ifdef NON_MATCHING
-// The original calls the unlock and returns; here it is a tail call.
 void uSoundSequence::FUN_0023cfc0(f32 reverb, u32 channel) {
     mCriticalSection.FUN_0080a9f0();
     mChannel[channel].mReverb = sLtSound::toGain(reverb);
     mChannel[channel].mDirtyReverb = 1;
     mCriticalSection.FUN_0080aa64();
 }
-#endif
 
-#ifdef NON_MATCHING
-// The original calls the unlock and returns; here it is a tail call.
 void uSoundSequence::FUN_0023d040() {
     if (mState != SEQUENCE_PLAY) {
         mStateLock.FUN_0080a9f0();
@@ -434,78 +416,58 @@ void uSoundSequence::FUN_0023d040() {
         mStateLock.FUN_0080aa64();
     }
 }
-#endif
 
-#ifdef NON_MATCHING
-// The original calls the unlock and returns; here it is a tail call.
 void uSoundSequence::FUN_0023d078() {
     mStateLock.FUN_0080a9f0();
     FUN_0023b72c();
     mStateLock.FUN_0080aa64();
 }
-#endif
 
-#ifdef NON_MATCHING
-// The original calls the unlock and returns; here it is a tail call.
 void uSoundSequence::FUN_0023d0a8() {
     mStateLock.FUN_0080a9f0();
-    sLtSound::mpInstance->FUN_0068d00c(this, static_cast<void (MtObject::*)()>(&uSoundSequence::FUN_0023c5a4));
+    sLtSound::getInstance()->FUN_0068d00c(this, static_cast<void (MtObject::*)()>(&uSoundSequence::FUN_0023c5a4));
     if (mState == SEQUENCE_PLAY) {
         mPauseTime = FUN_00271744();
         mState = SEQUENCE_PAUSE;
     }
     mStateLock.FUN_0080aa64();
 }
-#endif
 
-#ifdef NON_MATCHING
-// The original calls the unlock and returns; here it is a tail call.
 void uSoundSequence::FUN_0023d108(rLtSoundBank* bank, u32 no) {
     mStateLock.FUN_0080a9f0();
     FUN_0023b72c();
-    releaseResource(mpBank[no]);
+    if (mpBank[no]) {
+        mpBank[no]->FUN_00697960();
+        mpBank[no] = 0;
+    }
     mpBank[no] = bank;
-    if (bank) {
-        bank->FUN_00697924();
+    if (mpBank[no]) {
+        mpBank[no]->FUN_00697924();
     }
     mStateLock.FUN_0080aa64();
 }
-#endif
 
-#ifdef NON_MATCHING
-// The original calls the unlock and returns; here it is a tail call.
 void uSoundSequence::FUN_0023d164(bool mute, u32 channel) {
     mCriticalSection.FUN_0080a9f0();
-    mChannel[channel].mMute = mute;
+    mChannel[channel].mMute = mute ? 1 : 0;
     mCriticalSection.FUN_0080aa64();
 }
-#endif
 
-#ifdef NON_MATCHING
-// The original calls the unlock and returns; here it is a tail call.
 void uSoundSequence::FUN_0023d1ac(bool rest, u32 channel) {
     mCriticalSection.FUN_0080a9f0();
-    mChannel[channel].mRest = rest;
+    mChannel[channel].mRest = rest ? 1 : 0;
     mCriticalSection.FUN_0080aa64();
 }
-#endif
 
-#ifdef NON_MATCHING
-// The original calls the unlock and returns; here it is a tail call.
 void uSoundSequence::FUN_0023d1f4(u32 tempo) {
     mCriticalSection.FUN_0080a9f0();
     u32 old = mTempo;
     mTempo = 60000000 / tempo;
     u32 now = FUN_00271744();
-    mStartTime = now - static_cast<u32>(static_cast<u64>(now - mStartTime) * mTempo / old);
+    u32 passed = now - mStartTime;
+    mStartTime = now - static_cast<u32>(static_cast<u64>(passed) * mTempo / old);
     mCriticalSection.FUN_0080aa64();
 }
-#endif
-
-#ifdef NON_MATCHING
-void uSoundSequence::unk23B4CC() {
-}
-#endif
 
 u32 uSoundSequence::FUN_006c62d0() const {
     return 16;

@@ -137,7 +137,9 @@ class uSoundSequence : public cUnit {
     void FUN_0023d1ac(bool rest, u32 channel);
     void FUN_0023d1f4(u32 tempo); // in quarter notes a minute
     void FUN_0023b18c();          // not written; probably prepares the sequence
-    void unk23B4CC();             // empty, and the image keeps no copy of it; the name is ours
+    // Empty, and the image keeps no copy of it: its call is a mov r0, r0. The name is ours.
+    void unk23B4CC() {
+    }
 
     u32 FUN_006c62d0() const;
     rSoundSequence* FUN_006c62d8() const;

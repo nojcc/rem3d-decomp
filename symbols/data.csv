@@ -206,6 +206,7 @@ vaddr,name,unit
 0083e3d4,.constdata,src/engine/uModelMotion
 0083e4a4,.constdata,src/engine/uMotionCamera
 0083e70c,.constdata,src/engine/uScheduler
+0083e8cc,.constdata,src/engine/uSoundSequence
 0083ef84,.constdata,src/engine/nHIDCameraParam
 0083f01c,.constdata,src/engine/nYuv
 0083f04c,.constdata,src/engine/nYuvEncodeParam
