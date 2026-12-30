@@ -541,7 +541,7 @@ void uCnsTinyChain::vf90(cChainGroup* group) {
     sCollision::Node* node = &group->mNode;
     sCollision::getInstance()->FUN_0017d70c(node, type);
     sCollision::getInstance()->FUN_0015c184(node, group->mColType, this,
-                                            reinterpret_cast<sCollision::NodeFunc>(&uCnsTinyChain::FUN_00215e0c), 0, 3);
+                                            static_cast<sCollision::NodeFunc>(&uCnsTinyChain::FUN_00215e0c), 0, 3);
 }
 #endif
 
@@ -627,7 +627,7 @@ u32 uCnsTinyChain::vf48() {
 // no saved register. 48 words off.
 #ifdef NON_MATCHING
 void uCnsTinyChain::FUN_00215e0c(u32 other, nCollision::cCollisionNodeObject* object, nCollision::cCollisionNode* node,
-                                 const MtRayHit* hit, u32 unk1, u32 unk2, u32 no, u32 unk3) {
+                                 const MtRayHit* hit, u32 unk1, u32 unk2, u32 no, u32 unk3, u32 unk4) {
     if (other) {
         return;
     }

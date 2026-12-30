@@ -695,7 +695,8 @@ void uChain::FUN_0062a210() {
     }
 }
 
-void uChain::FUN_0062b214(u32 a, u32 b, nCollision::cCollisionNode* node, u32 c, u32 d, u32 e, u32 f, u32 index) {
+void uChain::FUN_0062b214(u32 a, nCollision::cCollisionNodeObject*, nCollision::cCollisionNode* node, const MtRayHit*,
+                          u32, u32, u32, u32 index, u32) {
     if (!mForcedInvalid) {
         if (!a) {
             unk2D0[unk2F0] = node->vf50(index);

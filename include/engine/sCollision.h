@@ -25,6 +25,7 @@
 struct Unk00152a88;
 struct Unk0017b300;
 class Unk0014c964;
+struct MtRayHit;
 
 void FUN_00202c9c(); // frees the memory at a global pointer, if there is any
 
@@ -866,8 +867,10 @@ class sCollision : public cSystem {
         char unkE0[0x110];
     };
 
-    // What is called for each thing a node meets.
-    typedef void (MtObject::*NodeFunc)(u32, u32, nCollision::cCollisionNode*, u32, u32, u32, u32, u32);
+    // What is called for each thing a node meets. The call at 0x17ae50 passes nine arguments: the second is the node
+    // whose function it is, the third what it met. Functions that take it read the fourth as where they met.
+    typedef void (MtObject::*NodeFunc)(u32, nCollision::cCollisionNodeObject*, nCollision::cCollisionNode*,
+                                       const MtRayHit*, u32, u32, u32, u32, u32);
 
     // What sCollision holds for one of the things that take part in its tests. Only what is used is declared.
     class Node : public nCollision::cCollisionNodeObject {

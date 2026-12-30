@@ -213,7 +213,8 @@ class uChain : public uJointAnimator {
     void FUN_0062b534(u32 no);  // works out a chain
     void FUN_0062bf14(u32 num); // the event "Stabilize"
     // Called for each thing mpColliderNode meets.
-    void FUN_0062b214(u32 a, u32 b, nCollision::cCollisionNode* node, u32 c, u32 d, u32 e, u32 f, u32 index);
+    void FUN_0062b214(u32 a, nCollision::cCollisionNodeObject* own, nCollision::cCollisionNode* node,
+                      const MtRayHit* hit, u32 c, u32 d, u32 e, u32 index, u32 f);
 
     // Where the joint of that number is. The name is ours.
     MtVector3 jointPos(u32 no) const {

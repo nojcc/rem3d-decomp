@@ -220,7 +220,7 @@ class uCnsTinyChain : public uCnsGroup {
     MtOBB FUN_00216238(const Unk00623d0c::Info& info);
     // What sCollision calls for each thing a chain's joint meets.
     void FUN_00215e0c(u32 other, nCollision::cCollisionNodeObject* object, nCollision::cCollisionNode* node,
-                      const MtRayHit* hit, u32 unk1, u32 unk2, u32 no, u32 unk3);
+                      const MtRayHit* hit, u32 unk1, u32 unk2, u32 no, u32 unk3, u32 unk4);
 
     u32 mAttr;
     f32 mStepTime;
