@@ -105,6 +105,7 @@ class sResource : public cSystem {
     cResource* FUN_006a5c5c(const MtDTI& dti, const char* path, u32 size, u32 quality);
     bool FUN_006a4bdc(u64 id);                      // whether one of the lists has the ID
     cResource* FUN_006a5a00(u64 id, u32 probe);     // the resource in the table that has the ID
+    void FUN_006a4504(const MtDTI& parent);         // probably notes what is kept of each class derived from one
     static void FUN_006a3a70(sResource* resources); // probably the thread that loads
     // Whether something is being loaded, probably. The name is ours.
     bool isLoading() {

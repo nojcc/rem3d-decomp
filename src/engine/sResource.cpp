@@ -193,6 +193,38 @@ MtAllocator* sResource::FUN_006a36f4() {
     return DTI.FUN_008048e0();
 }
 
+// 006a4504. Not matched: the original stores the entry's DTI through the entry's own address, and two instructions
+// around that are in the other order.
+#ifdef NON_MATCHING
+void sResource::FUN_006a4504(const MtDTI& parent) {
+    for (const MtDTI* dti = parent.mpChild; dti; dti = dti->mpNext) {
+        // The bit of the attributes that probably marks a class without objects.
+        bool abstract = dti->mAttr & 1;
+        if (!abstract) {
+            const MtDTI* base = dti;
+            u32 num = mTypeNum++;
+            TypeInfo& info = mTypeInfo[num];
+            info.mpDTI = dti;
+            cResource* resource = static_cast<cResource*>(dti->newInstance());
+            // A class that makes no object is asked for one of its parent's.
+            while (!resource && base) {
+                base = base->mpParent;
+                if (!base) {
+                    break;
+                }
+                resource = static_cast<cResource*>(base->newInstance());
+            }
+            if (resource) {
+                info.mExt = resource->vf1C();
+                info.mAttr = resource->mAttr;
+                resource->FUN_00697960();
+            }
+        }
+        FUN_006a4504(*dti);
+    }
+}
+#endif
+
 void sResource::FUN_006a39d0(cResource* resource, u32 probe) {
     if (resource->mAttr & 0x8000) {
         return;
@@ -279,8 +311,8 @@ void sResource::FUN_006a3a70(sResource* resources) {
 }
 #endif
 
-// 006a478c. Not matched: the original branches around the part that links the node to the one that was first; here
-// those instructions are conditional.
+// 006a478c. Not matched: the original reads the first node into r3 and only then makes the zero, in r2; here the
+// zero is made first and the two registers are exchanged.
 #ifdef NON_MATCHING
 void sResource::FUN_006a478c(rVramLoadList* list) {
     if (!list) {
@@ -290,8 +322,9 @@ void sResource::FUN_006a478c(rVramLoadList* list) {
     VramLoadNode* node = mppVramLoadFree[mVramLoadNum];
     node->mpList = list;
     ++mVramLoadNum;
+    VramLoadNode* top = mpVramLoadTop;
     node->mpPrev = 0;
-    if (!mpVramLoadTop) {
+    if (!top) {
         node->mpNext = 0;
     } else {
         node->mpNext = mpVramLoadTop;
