@@ -5,22 +5,22 @@
 #include "engine/MtVector.h"
 #include "engine/cParticleManager.h"
 
+// The record that moves one particle, unkD0_16 bytes each. The name is ours.
+struct Unk0028b260 {
+    MtVector3 unk00; // probably which way it is going
+    u32 unk10;       // flags
+    char unk14[0x18];
+    f32 unk2C; // probably how fast it is falling
+    char unk30[0x14];
+    u32 unk44_0 : 16; // flags
+    u32 unk44_16 : 16;
+    char unk48[8];
+    MtVector3 unk50; // probably its speed
+    MtFloat3 unk60;  // probably where it is
+};
+
 class cParticleGenerator : public cParticleManager {
     MT_CLASS(cParticleGenerator)
-
-    // The record that moves one particle, unkD0_16 bytes each. The name is ours.
-    struct Unk0028b260 {
-        MtVector3 unk00; // probably which way it is going
-        u32 unk10;       // flags
-        char unk14[0x18];
-        f32 unk2C; // probably how fast it is falling
-        char unk30[0x14];
-        u32 unk44_0 : 16; // flags
-        u32 unk44_16 : 16;
-        char unk48[8];
-        MtVector3 unk50; // probably its speed
-        MtFloat3 unk60;  // probably where it is
-    };
 
     // Probably the bytes of a drawing's parameters of a type. That it is of this class rests on its place in the code.
     static u32 FUN_00288fb8(u32 type);

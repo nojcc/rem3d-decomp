@@ -9,6 +9,25 @@
 class cDraw;
 class cPrim;
 
+// The start of what is kept of a particle or of a trail, in the memory at unk20. The name is ours.
+struct Unk0029262c {
+    Unk0029262c* unk00; // the one before it in its list
+    Unk0029262c* unk04; // the next
+    u32 unk08_0 : 16;   // its number
+    u32 unk08_16 : 16;
+    u32 unk0C_0 : 16; // flags
+    u32 unk0C_16 : 8;
+    u32 unk0C_24 : 1; // which of the two positions is written
+    u32 unk0C_25 : 1;
+    u32 unk0C_26 : 1;
+    u32 unk0C_27 : 1;
+    u32 unk0C_28 : 4;
+    u32 unk10;
+    u32 unk14; // the steps it has taken
+    char unk18[8];
+    MtVector3 unk20[2];
+};
+
 // A rate in 256ths as a float. The name is ours.
 inline f32 rateOf256ths(s32 value) {
     return value * (1.0f / 256.0f);
@@ -18,27 +37,6 @@ inline f32 rateOf256ths(s32 value) {
 // The names of the members are ours, and the virtual functions that nothing names are named after their slots.
 class cParticleManager : public MtObject {
     MT_CLASS(cParticleManager)
-
-    // The start of what is kept of a particle or of a trail, in the memory at unk20. The name is ours.
-    struct Unk0029262c {
-        void FUN_0069743c(); // probably lets go of what the particle holds
-
-        Unk0029262c* unk00; // the one before it in its list
-        Unk0029262c* unk04; // the next
-        u32 unk08_0 : 16;   // its number
-        u32 unk08_16 : 16;
-        u32 unk0C_0 : 16; // flags
-        u32 unk0C_16 : 8;
-        u32 unk0C_24 : 1; // which of the two positions is written
-        u32 unk0C_25 : 1;
-        u32 unk0C_26 : 1;
-        u32 unk0C_27 : 1;
-        u32 unk0C_28 : 4;
-        u32 unk10;
-        u32 unk14; // the steps it has taken
-        char unk18[8];
-        MtVector3 unk20[2];
-    };
 
     // Where the animation of a particle has got to. The name is ours.
     struct Unk0025d224 {
@@ -75,7 +73,8 @@ class cParticleManager : public MtObject {
     virtual void vf54(cDraw* context, s32 alpha, void* buffer) = 0; // draws
 
     void FUN_0025d100();
-    void setJointNo(u32 no) { // the name is ours
+    static void FUN_0069743c(Unk0029262c* particle); // probably lets go of what the particle holds
+    void setJointNo(u32 no) {                        // the name is ours
         unk18_0 = no;
     }
     void setJoint(uEffect::Unk1F4* joint) { // the name is ours

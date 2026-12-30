@@ -95,8 +95,8 @@ u32 cParticleGenerator::FUN_00278d0c(cDraw* context) {
 }
 #endif
 
-cParticleGenerator::Unk0029262c* cParticleGenerator::FUN_00277d18(Unk0029262c* particle) {
-    particle->FUN_0069743c();
+Unk0029262c* cParticleGenerator::FUN_00277d18(Unk0029262c* particle) {
+    FUN_0069743c(particle);
     if (!particle->unk00) {
         Unk0029262c* first = particle->unk04;
         unkA8 = first;
