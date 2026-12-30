@@ -98,6 +98,7 @@ struct __attribute__((aligned(8))) MtVector3 {
         pad = 0.0f;
         return *this;
     }
+    MtVector3& operator=(const MtVector4& v); // its x, y and z
     MtVector3& operator=(const MtFloat3& v) {
         x = v.x;
         y = v.y;
@@ -235,6 +236,14 @@ struct __attribute__((aligned(8))) MtVector4 {
 };
 
 inline MtVector3::MtVector3(const MtVector4& v) : x(v.x), y(v.y), z(v.z), pad(0.0f) {
+}
+
+inline MtVector3& MtVector3::operator=(const MtVector4& v) {
+    x = v.x;
+    y = v.y;
+    z = v.z;
+    pad = 0.0f;
+    return *this;
 }
 
 inline MtFloat3::MtFloat3(const MtVector3& v) {
