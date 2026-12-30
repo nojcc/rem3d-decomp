@@ -116,6 +116,19 @@ rGrass2::Unk00657fd8::~Unk00657fd8() {
 rGrass2::Unk00658220::Unk00658220() {
 }
 
+MtVector3 rGrass2::Unk00658220::FUN_006580c4(f32 u, f32 v) const {
+    return (MtVector3(unk00[1]) - MtVector3(unk00[0])) * u + (MtVector3(unk00[2]) - MtVector3(unk00[0])) * v +
+           MtVector3(unk00[0]);
+}
+
+MtVector3 rGrass2::Unk00658220::FUN_00658164(f32 u, f32 v) const {
+    MtVector3 e1(unk00[1]);
+    e1 -= MtVector3(unk00[0]);
+    MtVector3 e2(unk00[2]);
+    e2 -= MtVector3(unk00[0]);
+    return MtCross(e1, e2).getNormalized();
+}
+
 MtVector4 rGrass2::vf48() {
     return DAT_008e5208;
 }

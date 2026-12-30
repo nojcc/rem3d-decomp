@@ -4623,6 +4623,8 @@ address,name,unit
 00657b74,_ZN7rGrass25MyDTID1Ev,src/engine/rGrass2
 00657fd8,_ZN7rGrass211Unk00657fd8C1Ev,src/engine/rGrass2
 00658068,_ZN7rGrass211Unk00657fd8D1Ev,src/engine/rGrass2
+006580c4,_ZNK7rGrass211Unk0065822012FUN_006580c4Eff,src/engine/rGrass2
+00658164,_ZNK7rGrass211Unk0065822012FUN_00658164Eff,src/engine/rGrass2
 00658220,_ZN7rGrass211Unk00658220C1Ev,src/engine/rGrass2
 006584fc,_ZN7rGrass24vf48Ev,src/engine/rGrass2
 0065a144,_ZN7sCamera12FUN_0065a144ERK9MtVector3,src/engine/sCamera

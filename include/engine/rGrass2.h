@@ -65,6 +65,10 @@ class rGrass2 : public cResource {
     struct Unk00658220 : PartMemory {
         Unk00658220();
 
+        // The point of the triangle of unk00 that u and v give, and the triangle's normal.
+        MtVector3 FUN_006580c4(f32 u, f32 v) const;
+        MtVector3 FUN_00658164(f32 u, f32 v) const;
+
         MtFloat3 unk00[3];
         f64 unk28;
         u8 unk30[3][3];
