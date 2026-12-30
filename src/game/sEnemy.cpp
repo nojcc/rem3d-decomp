@@ -1,7 +1,9 @@
 #include "game/sEnemy.h"
 #include "engine/MtNew.h"
 #include "engine/sMain.h"
+#include "engine/sUnit.h"
 #include "game/FrameTime.h"
+#include "game/Unk005e47e8.h"
 #include "game/classId.h"
 #include "game/sCharaBase.h"
 #include "game/sNetworkManage.h"
@@ -211,6 +213,73 @@ bool sEnemy::FUN_00570b90(u32 player, u32 enemy, bool flag) {
     return result;
 }
 
+#ifdef NON_MATCHING
+// NON_MATCHING: the original trades two registers in the loop over the host's places and in the tests for no distance
+// yet, and moves the distance into s0 after its last term, not before. 10 words of 170 differ.
+void sEnemy::FUN_00570c30() {
+    if (unk1C.begin() == unk1C.end()) {
+        return;
+    }
+    uPlayer* player;
+    if (!sNetworkManage::getInstance()->FUN_005e37fc()) {
+        player = sNetworkManage::getInstance()->FUN_005e3894(sNetworkManage::getInstance()->FUN_005e2e24());
+    } else if (!FUN_005712f8()) {
+        player = sNetworkManage::getInstance()->FUN_005e3894(0);
+    } else if (!FUN_005712bc()) {
+        player = sNetworkManage::getInstance()->FUN_005e3894(1);
+    } else {
+        player = sNetworkManage::getInstance()->FUN_005e3894(FUN_005e47e8(0, 1));
+    }
+    if (!player) {
+        return;
+    }
+    bool found = false;
+    f32 nearest = -1.0f;
+    Unk00899464<uEnemyBase>::Iterator best = Unk00899464<uEnemyBase>::sNone;
+    u32 bestKind = 0;
+    u32 bestNo = 0;
+    for (Unk00899464<uEnemyBase>::Iterator it = unk1C.begin(); it != unk1C.end(); ++it) {
+        if (it.getLink() == Unk00899464<uEnemyBase>::sNone.getLink()) {
+            break;
+        }
+        uEnemyBase* enemy = *it;
+        if (!enemy->unkCB0.test(0) && !(enemy->unkD34 & 0x80) && (enemy->unkD34 & 0x40) && !(enemy->unkD34 & 0x400) &&
+            getIdGroup(enemy->FUN_006fc83c()) != ID_PLAGA) {
+            const uCoord* other = *it;
+            f32 distance = (player->getPos() - other->getPos()).lengthSq();
+            u32 kind = (*it)->unk10FC & 0xff00;
+            if (bestKind < kind) {
+                bestKind = kind;
+                best = it;
+                found = true;
+                nearest = distance;
+            } else if (kind >= 0x100) {
+                if (kind == bestKind) {
+                    u32 no = (*it)->unk10FC & 0xff;
+                    if (bestNo < no) {
+                        bestNo = no;
+                        nearest = distance;
+                        best = it;
+                        found = true;
+                    } else if (bestNo == no && (nearest == -1.0f || nearest > distance)) {
+                        nearest = distance;
+                        best = it;
+                        found = true;
+                    }
+                }
+            } else if (bestKind == 0 && (nearest == -1.0f || nearest > distance)) {
+                nearest = distance;
+                best = it;
+                found = true;
+            }
+        }
+    }
+    if (found) {
+        (*best)->FUN_004f2e04(player, 5.0f);
+    }
+}
+#endif
+
 bool sEnemy::FUN_00570ed8(u32 player, u32 enemy) {
     bool result = false;
     if (unkA4[player] == -1 || unkA4[player] == enemy) {
@@ -246,6 +315,44 @@ bool sEnemy::FUN_00570f5c(uCharaBase* target, uEnemyBase* enemy, f32 time, f32 t
     }
     return result;
 }
+
+#ifdef NON_MATCHING
+// NON_MATCHING: the original tests the enemy's first flag without making a bool of it, adds the frame's time the other
+// way round and keeps the squared distance in another register. 46 words of 98 differ.
+void sEnemy::FUN_0057109c() {
+    unk8C += sMain::getInstance()->mDeltaTime;
+    if (unk8C > 10.0f) {
+        unk8C = 0.0f;
+        uEnemyBase* enemy = 0;
+        f32 nearest = 10000.0f;
+        uCharaBase* player = 0;
+        for (u32 i = 0; i < 2; i++) {
+            uCharaBase* chara = DAT_008d5938->FUN_004ecb48(i);
+            if (chara) {
+                s32 num = sUnit::mpInstance->FUN_00609790(10);
+                cUnit* unit = sUnit::mpInstance->mMoveLine[10].mpTop;
+                for (s32 j = 0; j < num; j++) {
+                    if (unit) {
+                        uEnemyBase* other = static_cast<uEnemyBase*>(unit);
+                        if (!other->unkCB0.test(0) && (other->unkD34 & 0x40) && !(other->unkD34 & 0x400)) {
+                            f32 distance = (chara->mPos - other->mPos).lengthSq();
+                            if (distance < nearest) {
+                                nearest = distance;
+                                enemy = other;
+                                player = chara;
+                            }
+                        }
+                        unit = unit->mpNext;
+                    }
+                }
+            }
+        }
+        if (nearest < 10000.0f && player && FUN_00571794(player) && enemy) {
+            enemy->FUN_004f2e04(player, 3.0f);
+        }
+    }
+}
+#endif
 
 void sEnemy::FUN_00571224(Unk00899590<Unk008919e0>* link) {
     Unk00899464<Unk008919e0>::Iterator it = unkB0.find(link);

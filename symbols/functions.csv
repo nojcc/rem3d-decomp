@@ -3688,8 +3688,10 @@ vaddr,name,mangled
 00570b10,mercs::sEnemy::FUN_00570b10,_ZN5mercs6sEnemy12FUN_00570b10Ev
 00570b50,mercs::sEnemy::FUN_00570b50,_ZN5mercs6sEnemy12FUN_00570b50Ev
 00570b90,mercs::sEnemy::FUN_00570b90,_ZN5mercs6sEnemy12FUN_00570b90Ejjb
+00570c30,mercs::sEnemy::FUN_00570c30,_ZN5mercs6sEnemy12FUN_00570c30Ev
 00570ed8,mercs::sEnemy::FUN_00570ed8,_ZN5mercs6sEnemy12FUN_00570ed8Ejj
 00570f5c,mercs::sEnemy::FUN_00570f5c,_ZN5mercs6sEnemy12FUN_00570f5cEPNS_10uCharaBaseEPNS_10uEnemyBaseEff
+0057109c,mercs::sEnemy::FUN_0057109c,_ZN5mercs6sEnemy12FUN_0057109cEv
 00571224,mercs::sEnemy::FUN_00571224,_ZN5mercs6sEnemy12FUN_00571224EPNS_11Unk00899590INS0_11Unk008919e0EEE
 005712bc,mercs::sEnemy::FUN_005712bc,_ZN5mercs6sEnemy12FUN_005712bcEv
 005712f8,mercs::sEnemy::FUN_005712f8,_ZN5mercs6sEnemy12FUN_005712f8Ev
@@ -4286,6 +4288,7 @@ vaddr,name,mangled
 005e3ecc,mercs::Unk005e41f4::FUN_005e3ecc,_ZN5mercs11Unk005e41f412FUN_005e3eccEv
 005e3fe8,mercs::Unk005e41f4::FUN_005e3fe8,_ZN5mercs11Unk005e41f412FUN_005e3fe8ERK9MtVector3bff
 005e41f4,mercs::Unk005e41f4::FUN_005e41f4,_ZN5mercs11Unk005e41f412FUN_005e41f4Eb
+005e47e8,mercs::FUN_005e47e8,_ZN5mercs12FUN_005e47e8Eii
 005e4824,mercs::Unk005e4824::Unk005e4824,_ZN5mercs11Unk005e4824C1Ej
 005e4834,mercs::Unk005e4824::Unk005e4824,_ZN5mercs11Unk005e4824C1Ett
 005e49d4,mercs::cPosInterpolate::cPosInterpolate,_ZN5mercs15cPosInterpolateC1Ev
@@ -4542,6 +4545,7 @@ vaddr,name,mangled
 00609348,sMain::sMain,_ZN5sMainC1Ev
 006096c0,sMain::~sMain,_ZN5sMainD0Ev
 00609724,sMain::~sMain,_ZN5sMainD1Ev
+00609790,sUnit::FUN_00609790,_ZN5sUnit12FUN_00609790Ej
 006097d8,sUnit::vf30,_ZN5sUnit4vf30Eh
 00609808,sUnit::FUN_00609808,_ZN5sUnit12FUN_00609808EP5cUnitPKj
 006099d0,sUnit::vf10,_ZN5sUnit4vf10EP14MtPropertyList
