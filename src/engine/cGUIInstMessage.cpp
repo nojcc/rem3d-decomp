@@ -367,9 +367,6 @@ cGUIInstText::~cGUIInstText() {
 }
 #endif
 
-// The same words, but the list of events below adds entries to the table of member pointers before these, and it does
-// not match.
-#ifdef NON_MATCHING
 void cGUIInstText::vf10(MtPropertyList* list) {
     cGUIInstMessage::vf10(list);
     list->FUN_002234b8(
@@ -380,7 +377,6 @@ void cGUIInstText::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END, MtProperty::ATTR_GROUP));
 }
-#endif
 
 // Close: two constants are loaded in the other order.
 #ifdef NON_MATCHING

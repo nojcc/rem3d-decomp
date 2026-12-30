@@ -692,6 +692,7 @@ address,name,unit
 001ee8b4,_ZN12cGUIInstRootD0Ev,src/engine/cGUIInstance
 001ee948,_ZN12cGUIInstText12FUN_001ee948Ev,src/engine/cGUIInstMessage
 001eea9c,_ZN12cGUIInstText4vf50EPKcj,src/engine/cGUIInstMessage
+001eeb98,_ZN12cGUIInstText4vf10EP14MtPropertyList,src/engine/cGUIInstMessage
 001eed98,_ZN12cGUIInstText4vf70EP4DrawP13cGUITextStateP12cGUITextData,src/engine/cGUIInstMessage
 001eed9c,_ZN12cGUIInstText4vf68Ef,src/engine/cGUIInstMessage
 001eeda4,_ZN12cGUIInstText12FUN_001eeda4Ev,src/engine/cGUIInstMessage
