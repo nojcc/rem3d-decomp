@@ -2569,13 +2569,18 @@ vaddr,name,mangled
 004fad00,mercs::uMerceEnemy::FUN_004fad00,_ZN5mercs11uMerceEnemy12FUN_004fad00Ev
 004fad28,mercs::uMerceEnemy::FUN_004fad28,_ZN5mercs11uMerceEnemy12FUN_004fad28Ev
 004fadcc,mercs::uMerceEnemy::FUN_004fadcc,_ZN5mercs11uMerceEnemy12FUN_004fadccEPKNS_11Unk00498bf0E
+004fae64,mercs::uMerceEnemy::FUN_004fae64,_ZN5mercs11uMerceEnemy12FUN_004fae64Ev
 004fae68,mercs::uMerceEnemy::FUN_004fae68,_ZN5mercs11uMerceEnemy12FUN_004fae68Ev
 004faeac,mercs::uMerceEnemy::FUN_004faeac,_ZN5mercs11uMerceEnemy12FUN_004faeacEv
 004faed8,mercs::uCharaBase::FUN_004faed8,_ZN5mercs10uCharaBase12FUN_004faed8Efj
 004fafc8,mercs::uCharaBase::FUN_004fafc8,_ZN5mercs10uCharaBase12FUN_004fafc8ERK9MtVector3
 004fb004,mercs::uMerceEnemy::FUN_004fb004,_ZN5mercs11uMerceEnemy12FUN_004fb004Ev
 004fb04c,mercs::uCharaBase::FUN_004fb04c,_ZN5mercs10uCharaBase12FUN_004fb04cEjj
+004fb0e0,mercs::uMerceEnemy::FUN_004fb0e0,_ZN5mercs11uMerceEnemy12FUN_004fb0e0Ev
 004fb548,mercs::uCharaBase::FUN_004fb548,_ZN5mercs10uCharaBase12FUN_004fb548Ejj
+004fb608,mercs::uMerceEnemy::FUN_004fb608,_ZN5mercs11uMerceEnemy12FUN_004fb608EPKfj
+004fb674,mercs::uMerceEnemy::FUN_004fb674,_ZN5mercs11uMerceEnemy12FUN_004fb674Ev
+004fb678,mercs::uMerceEnemy::FUN_004fb678,_ZN5mercs11uMerceEnemy12FUN_004fb678Ev
 004fb744,mercs::uMerceEnemy::FUN_004fb744,_ZN5mercs11uMerceEnemy12FUN_004fb744EP9cResourcej
 004fb78c,mercs::uMerceEnemy::FUN_004fb78c,_ZN5mercs11uMerceEnemy12FUN_004fb78cEv
 004fb7ac,mercs::uMerceEnemy::FUN_004fb7ac,_ZN5mercs11uMerceEnemy12FUN_004fb7acEv
@@ -2598,6 +2603,7 @@ vaddr,name,mangled
 004fc6ac,mercs::uMerceEnemy::vf78,_ZN5mercs11uMerceEnemy4vf78Ev
 004fc714,mercs::uMerceEnemy::FUN_004fc714,_ZN5mercs11uMerceEnemy12FUN_004fc714ERK9MtVector3S3_f
 004fc878,mercs::uMerceEnemy::FUN_004fc878,_ZN5mercs11uMerceEnemy12FUN_004fc878EPNS_10uCharaBaseEjj
+004fca80,mercs::uMerceEnemy::FUN_004fca80,_ZN5mercs11uMerceEnemy12FUN_004fca80Ev
 004fca88,mercs::FUN_004fca88,_ZN5mercs12FUN_004fca88EP8MtObject
 004fcae4,mercs::uMerceEnemy::vf8C,_ZN5mercs11uMerceEnemy4vf8CEv
 004fcbf8,mercs::uMerceEnemy::vf90,_ZN5mercs11uMerceEnemy4vf90Ev

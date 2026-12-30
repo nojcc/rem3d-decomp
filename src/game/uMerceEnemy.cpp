@@ -168,6 +168,9 @@ bool uMerceEnemy::FUN_004fadcc(const Unk00498bf0* hit) {
 }
 #endif
 
+void uMerceEnemy::FUN_004fae64() {
+}
+
 #ifdef NON_MATCHING
 // Here FUN_004fcd1c is inlined, which the original calls.
 void uMerceEnemy::FUN_004fae68() {
@@ -180,6 +183,27 @@ void uMerceEnemy::FUN_004fae68() {
 
 void uMerceEnemy::FUN_004faeac() {
     setMotion(unk11D0, unk11D4[0].no, 2, unk11D4[0].interp, unk11D4[0].speed);
+}
+
+void uMerceEnemy::FUN_004fb0e0() {
+}
+
+void uMerceEnemy::FUN_004fb608(const f32* chances, u32 num) {
+    if (chances) {
+        for (u32 i = 0; i < 5; i++) {
+            if (i < num) {
+                unk1228[i] = chances[i];
+            } else {
+                unk1228[i] = 0.0f;
+            }
+        }
+    }
+}
+
+void uMerceEnemy::FUN_004fb674() {
+}
+
+void uMerceEnemy::FUN_004fb678() {
 }
 
 #ifdef NON_MATCHING
@@ -267,6 +291,10 @@ void uMerceEnemy::vf78() {
     unk115C = 0.0f;
     unk1160 = 0.0f;
     unk1164 = 0.95f;
+}
+
+bool uMerceEnemy::FUN_004fca80() {
+    return false;
 }
 
 void uMerceEnemy::vf7C() {

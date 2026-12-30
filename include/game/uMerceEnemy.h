@@ -107,6 +107,12 @@ class uMerceEnemy : public uEnemyBase {
     void FUN_004fabac();                       // sets the second
     void FUN_004faeac();                       // sets the first
     void FUN_004fb004();
+    void FUN_004fae64();                            // does nothing
+    void FUN_004fb0e0();                            // does nothing
+    void FUN_004fb608(const f32* chances, u32 num); // sets unk1228; those past num are zero
+    void FUN_004fb674();                            // does nothing
+    void FUN_004fb678();                            // does nothing
+    bool FUN_004fca80();
     void FUN_004fb998(); // sets the third
     void FUN_004f9c58();
     void FUN_004f9cec(u32 arg1, u32 arg2, bool flag);

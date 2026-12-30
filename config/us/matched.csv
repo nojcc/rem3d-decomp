@@ -1996,7 +1996,12 @@ address,name,unit
 004fab6c,_ZN5mercs11uMerceEnemy12FUN_004fab6cEv,src/game/uMerceEnemy
 004fabac,_ZN5mercs11uMerceEnemy12FUN_004fabacEv,src/game/uMerceEnemy
 004fad00,_ZN5mercs11uMerceEnemy12FUN_004fad00Ev,src/game/uMerceEnemy
+004fae64,_ZN5mercs11uMerceEnemy12FUN_004fae64Ev,src/game/uMerceEnemy
 004faeac,_ZN5mercs11uMerceEnemy12FUN_004faeacEv,src/game/uMerceEnemy
+004fb0e0,_ZN5mercs11uMerceEnemy12FUN_004fb0e0Ev,src/game/uMerceEnemy
+004fb608,_ZN5mercs11uMerceEnemy12FUN_004fb608EPKfj,src/game/uMerceEnemy
+004fb674,_ZN5mercs11uMerceEnemy12FUN_004fb674Ev,src/game/uMerceEnemy
+004fb678,_ZN5mercs11uMerceEnemy12FUN_004fb678Ev,src/game/uMerceEnemy
 004fb78c,_ZN5mercs11uMerceEnemy12FUN_004fb78cEv,src/game/uMerceEnemy
 004fb7ac,_ZN5mercs11uMerceEnemy12FUN_004fb7acEv,src/game/uMerceEnemy
 004fb83c,_ZN5mercs11uMerceEnemy12FUN_004fb83cEv,src/game/uMerceEnemy
@@ -2011,6 +2016,7 @@ address,name,unit
 004fc61c,_ZN5mercs11uMerceEnemy4vfF8Ev,src/game/uMerceEnemy
 004fc658,_ZN5mercs11uMerceEnemy4vf3CEv,src/game/uMerceEnemy
 004fc6ac,_ZN5mercs11uMerceEnemy4vf78Ev,src/game/uMerceEnemy
+004fca80,_ZN5mercs11uMerceEnemy12FUN_004fca80Ev,src/game/uMerceEnemy
 004fca88,_ZN5mercs12FUN_004fca88EP8MtObject,src/game/Unk004fca88
 004fcbf8,_ZN5mercs11uMerceEnemy4vf90Ev,src/game/uMerceEnemy
 004fcc18,_ZN5mercs11uMerceEnemy12FUN_004fcc18EjRK9MtVector3ff,src/game/uMerceEnemy
