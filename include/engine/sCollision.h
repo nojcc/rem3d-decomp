@@ -13,6 +13,7 @@
 #include "engine/MtVector.h"
 #include "engine/Unk00267658.h"
 #include "engine/cResource.h"
+#include "engine/rCollision.h"
 #include "engine/cScrCommonFilter.h"
 #include "engine/cCollisionNode.h"
 #include "engine/cDynamicBVHCollision.h"
@@ -58,6 +59,26 @@ template <class T> class Unk007ce190 {
     }
     void setNum(u32 num) {
         mNum = num;
+    }
+    // Makes room for num elements, keeping those there are.
+    void reserve(u32 num) {
+        T* array = new (16) T[num];
+        T* old = mpArray;
+        for (u32 i = 0, keep = mNum > num ? num : mNum; i < keep; i++) {
+            array[i] = old[i];
+        }
+        if (old) {
+            delete[] old;
+            mpArray = 0;
+        }
+        mpArray = array;
+        mCapacity = num;
+    }
+    void push(const T& element) {
+        if (mNum >= mCapacity) {
+            reserve(mCapacity + 1);
+        }
+        mpArray[mNum++] = element;
     }
 
     u32 mNum;
@@ -178,16 +199,19 @@ class sCollision : public cSystem {
             Parts() {
                 unk10 = 0;
                 unk14 = 0xffffffff;
-                unk0C = true;
-                unk04 = 0;
-                unk08 = 0;
+                mFlgActive = true;
+                mPartsIndex = 0;
+                mpOwnerSbc = 0;
             }
             virtual ~Parts();
             virtual void vf10(MtPropertyList* list);
 
-            u32 unk04;
-            u32 unk08;
-            bool unk0C; // probably whether the part takes part in tests
+            // The box around the part in its sbc's mesh; false without a mesh.
+            bool FUN_006b97c0(MtAABB& box) const;
+
+            u32 mPartsIndex;
+            Sbc* mpOwnerSbc;
+            bool mFlgActive; // whether the part takes part in tests
             u32 unk10;
             u32 unk14;
             cSbcMoveMatrix unk18;
@@ -222,10 +246,12 @@ class sCollision : public cSystem {
         char unk0C[0x4];
         u32 unk10;
         u32 unk14;
-        char unk18[0x8];
+        char unk18[0x4];
+        u32 unk1C;
         u32 unk20; // the number of its users, probably
-        char unk24[0x34];
-        MtArray unk58; // the parts
+        char unk24[0x30];
+        rCollision* unk54; // its mesh
+        MtArray unk58;     // the parts
         char unk6C[0x18];
     };
 
@@ -326,11 +352,21 @@ class sCollision : public cSystem {
 
     class cSbcMoveReserveInfo : public MtObject {
         MT_CLASS(cSbcMoveReserveInfo)
+        static void* operator new[](size_t size, u32 align) throw();
         static void operator delete[](void* p);
 
+        cSbcMoveReserveInfo();
         virtual ~cSbcMoveReserveInfo();
+        cSbcMoveReserveInfo& operator=(const cSbcMoveReserveInfo& other);
 
-        char unk04[0x4c];
+        // Fills this in to move a part by matrix; false, leaving it alone, for a part that takes no part in tests
+        // or has no box.
+        bool FUN_0015bba0(Sbc* sbc, Sbc::Parts* parts, const MtMatrix& matrix, bool flag);
+
+        Sbc* unk04;
+        Sbc::Parts* unk08;
+        bool unk0C;
+        MtMatrix unk10;
     };
 
     class cSbcMoveReserveInfoAll : public MtObject {
@@ -345,9 +381,14 @@ class sCollision : public cSystem {
     class cSbcMoveResetReserveInfo : public MtObject {
         MT_CLASS(cSbcMoveResetReserveInfo)
 
+        cSbcMoveResetReserveInfo();
         virtual ~cSbcMoveResetReserveInfo();
 
-        char unk04[0x8];
+        // Fills this in; false, leaving it alone, for a part that does not move.
+        bool FUN_0016802c(Sbc* sbc, Sbc::Parts* parts);
+
+        Sbc* unk04;
+        Sbc::Parts* unk08;
     };
 
     class cSbcMoveResetReserveInfoAll : public MtObject {
@@ -717,6 +758,14 @@ class sCollision : public cSystem {
     void FUN_0016d8cc(u32 value, u32 index);
     void FUN_0016d8f8(const MtRange& range);
     void FUN_001617f8();
+    // These queue a part's move by matrix for the next update, the second a reset of its matrices when matrix is
+    // null.
+    void FUN_001730fc(u32 index, u32 parts, const MtMatrix& matrix, bool flag);
+    void FUN_0015669c(u32 index, u32 parts, const MtMatrix* matrix, bool flag);
+    // Queues the same move for every part of an sbc whose entry in the mesh has this value at 0x44.
+    void FUN_00158e94(u32 index, u32 value, const MtMatrix& matrix, bool flag);
+    // Probably whether a moving part is to be tested against geometry.
+    bool FUN_001732a4(MtGeometry* geometry, Sbc::Parts* parts, const Unk0017b300& param);
     f32 FUN_001730ec(); // the length
     void FUN_00173294(f32 length);
     u32 FUN_00160d58();

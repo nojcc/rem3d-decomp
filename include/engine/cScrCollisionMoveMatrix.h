@@ -13,7 +13,10 @@ class cScrCollisionMoveMatrix : public MtObject {
     virtual ~cScrCollisionMoveMatrix();
     virtual void vf10(MtPropertyList* list);
 
-    char unk04[0x24];
+    char unk04[0x3];
+    bool mFlgMoveEnable;
+    bool mFlgMatResetSet;
+    char unk09[0x1f];
 };
 
 } // namespace nCollision

@@ -32,3 +32,15 @@ void sCollision::cSbcArrayBP::vf18(MtObject* element, u32 index) {
         array[index] = element;
     }
 }
+
+bool sCollision::Sbc::Parts::FUN_006b97c0(MtAABB& box) const {
+    if (!mpOwnerSbc->unk54) {
+        return false;
+    }
+    const rCollision::PartsInfo* info = &mpOwnerSbc->unk54->unkB4[mPartsIndex];
+    if (!info) {
+        return false;
+    }
+    box = info->unk00;
+    return true;
+}

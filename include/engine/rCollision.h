@@ -34,7 +34,7 @@ class rCollision : public cResource {
     };
 
     struct PartsInfo {
-        char unk00[0x20];
+        MtAABB unk00; // the box around the part
         cBVHCollision* unk20;
         cGridCollision* unk24;
         Unk0031b96c* unk28;
@@ -44,7 +44,8 @@ class rCollision : public cResource {
         u32 unk34; // the first polygon
         char unk38[0x4];
         u32 unk3C; // the first vertex
-        char unk40[0x8];
+        char unk40[0x4];
+        u32 unk44;
     };
 
     struct Material {

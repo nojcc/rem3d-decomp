@@ -42,7 +42,7 @@ struct Unk0017b300 {
     Unk28 unk28;
     u32 unk30; // handed to unk28
     u32 unk34;
-    u32 unk38;
+    const sCollision::Sbc* unk38; // with unk34 at 1, an sbc that FUN_001732a4 leaves out
     u32 unk3C;
     bool unk40;
     u32 unk44; // flags

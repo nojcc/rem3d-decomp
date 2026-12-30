@@ -5,6 +5,11 @@
 
 #include <math.h>
 
+// Adds one to the count of what waits for the next update. The name is ours.
+static inline void increment(s32& count) {
+    count++;
+}
+
 MT_NEW_INSTANCE(sCollision::cColArray)
 
 MT_NEW_INSTANCE(sCollision::cSbcMoveMatrix)
@@ -73,7 +78,7 @@ void sCollision::FUN_001523e8(u32 index, u32 parts, bool value) {
     if (sbc) {
         Sbc::Parts* p = sbc->getParts(parts);
         if (p) {
-            p->unk0C = value;
+            p->mFlgActive = value;
         }
     }
 }
@@ -139,6 +144,53 @@ void sCollision::FUN_00156678(f32 angle) {
     unk34 = sinf(angle * MT_DEG_TO_RAD);
 }
 
+void sCollision::FUN_0015669c(u32 index, u32 parts, const MtMatrix* matrix, bool flag) {
+    Sbc* sbc = findSbc(index);
+    if (!sbc) {
+        return;
+    }
+    // A move needs the mesh. The original asks this twice.
+    if (matrix && !sbc->unk54) {
+        return;
+    }
+    Sbc::Parts* p = 0;
+    if (!matrix || sbc->unk54) {
+        p = sbc->getParts(parts);
+    }
+    if (!p) {
+        return;
+    }
+    if (matrix) {
+        cSbcMoveReserveInfo info;
+        if (!info.FUN_0015bba0(sbc, p, *matrix, flag)) {
+            return;
+        }
+        mSbcArray.FUN_0014ded8(&info);
+    } else {
+        cSbcMoveResetReserveInfo info;
+        if (!info.FUN_0016802c(sbc, p)) {
+            return;
+        }
+        mSbcArray.FUN_0014e33c(&info);
+    }
+}
+
+#ifdef NON_MATCHING
+// The original keeps this and index in each other's registers.
+void sCollision::FUN_00158e94(u32 index, u32 value, const MtMatrix& matrix, bool flag) {
+    Sbc* sbc = getSbc(index);
+    if (sbc && sbc->unk54) {
+        const rCollision* mesh = sbc->unk54;
+        const rCollision::PartsInfo* info = mesh->unkB4;
+        for (u32 i = 0, num = mesh->mHeader.PartsInfoNum; i < num; i++) {
+            if (info[i].unk44 == value) {
+                FUN_001730fc(index, i, matrix, flag);
+            }
+        }
+    }
+}
+#endif
+
 void sCollision::FUN_0015a01c() {
 }
 
@@ -199,8 +251,49 @@ f32 sCollision::FUN_001730ec() {
     return sqrtf(unk5008);
 }
 
+void sCollision::FUN_001730fc(u32 index, u32 parts, const MtMatrix& matrix, bool flag) {
+    Sbc* sbc = getSbc(index);
+    if (sbc) {
+        Sbc::Parts* p = sbc->getParts(parts);
+        if (p) {
+            cSbcMoveReserveInfo info;
+            if (!info.FUN_0015bba0(sbc, p, matrix, flag)) {
+                return;
+            }
+            unk4F90[0].push(info);
+            increment(unk4FA0);
+        }
+    }
+}
+
 void sCollision::FUN_00173294(f32 length) {
     unk5008 = length * length;
+}
+
+bool sCollision::FUN_001732a4(MtGeometry* geometry, Sbc::Parts* parts, const Unk0017b300& param) {
+    MtAABB box;
+    geometry->vf20(&box);
+    Sbc* sbc = parts->mpOwnerSbc;
+    MtAABB partsBox; // never filled
+    u32 groupBit = param.unk04;
+    u32 type = param.unk00;
+    u32 group = param.unk0C;
+    const Sbc* ignored = param.unk34 == 1 ? param.unk38 : 0;
+    if (sbc) {
+        if (!sbc->unk05) {
+            return false;
+        }
+        if (sbc->unk1C && sbc->unk1C == group) {
+            return false;
+        }
+        if (sbc == ignored || !(sbc->unk10 & type) || !(sbc->unk14 & groupBit)) {
+            return false;
+        }
+    }
+    if (!parts->unk18.mFlgMoveEnable || parts->unk18.mFlgMatResetSet) {
+        return false;
+    }
+    return true;
 }
 
 u32 sCollision::FUN_00160d58() {
