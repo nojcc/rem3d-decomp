@@ -206,6 +206,7 @@ vaddr,name,unit
 0083c95c,.constdata,src/engine/uBaseModel
 0083cb04,.constdata,src/engine/uCamera
 0083cb54,.constdata,src/engine/uChain
+0083cc44,.constdata,src/engine/uCnsIK
 0083cd7c,.constdata,src/engine/uCnsJointOffset
 0083cdc4,.constdata,src/engine/uCnsMatrix
 0083cf74,.constdata,src/engine/uColorCorrectFilter
@@ -439,6 +440,7 @@ vaddr,name,unit
 0085e510,_ZTV6sMouse,
 0085e570,_ZTV6sScene,
 0085e5c4,_ZTV6uChain,
+0085e620,_ZTV6uCnsIK,
 0085e6b8,_ZTV6uCoord,
 0085e768,_ZTV6uModel,
 0085e7e0,_ZTV6uMovie,

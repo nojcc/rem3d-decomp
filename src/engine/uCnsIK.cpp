@@ -90,8 +90,6 @@ uCnsIK::uCnsIK() : unkBB0(0x7fffffff, COLLISION_FILTER, 0, 0, 10, 0, 1, 1, 0, tr
 }
 #endif
 
-// The code matches, but its constant table starts after that of the constructor, which is not matched yet.
-#ifdef NON_MATCHING
 void uCnsIK::JointInfo::vf10(MtPropertyList* list) {
     list->FUN_002234b8(
         MtProperty(this, "mJntNo", MtProperty::TYPE_S32, &JointInfo::FUN_0071990c, &JointInfo::FUN_00634dbc));
@@ -106,7 +104,6 @@ void uCnsIK::JointInfo::vf10(MtPropertyList* list) {
         list->FUN_002234b8(MtProperty(this, "mpJoint", &mpJoint, MtProperty::ATTR_GROUP | MtProperty::ATTR_10));
     }
 }
-#endif
 
 // The count of joints in use is compiled with conditional code instead of branches.
 #ifdef NON_MATCHING
@@ -298,8 +295,6 @@ cResource* uCnsIK::vf64() {
 void uCnsIK::vf2C(cDraw* context) {
 }
 
-// The code matches, but its constant table starts after that of the constructor, which is not matched yet.
-#ifdef NON_MATCHING
 void uCnsIK::vf10(MtPropertyList* list) {
     uConstraint::vf10(list);
     list->FUN_002234b8(MtProperty(this, "mpCnsIKRes", "resource",
@@ -319,7 +314,7 @@ void uCnsIK::vf10(MtPropertyList* list) {
                                   &uCnsIK::FUN_00634da4, MtProperty::ATTR_ARRAY, &uCnsIK::FUN_006324bc,
                                   &uCnsIK::FUN_006324c4));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
-    list->FUN_002234b8(MtProperty(this, "IK Status", MtProperty::TYPE_U32, &uCnsIK::FUN_006352f4, MtProperty::Func(),
+    list->FUN_002234b8(MtProperty(this, "IK Status", MtProperty::TYPE_U32, &uCnsIK::FUN_006352f4,
                                   MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "Effector Control", MtProperty::TYPE_GROUP));
     list->FUN_002234b8(MtProperty(this, "mEffectorControl", &mEffectorControl));
@@ -382,16 +377,12 @@ void uCnsIK::vf10(MtPropertyList* list) {
     vf88(list);
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }
-#endif
 
-// Its constant table starts after that of the constructor, which is not matched yet.
-#ifdef NON_MATCHING
 void uCnsIK::vf88(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "CollisionType", &unkBB0.unk00));
     list->FUN_002234b8(MtProperty(this, "CollisionFilter", &unkBB0.unk08));
     list->FUN_002234b8(MtProperty(this, "CollisionCheckGroupBit", &unkBB0.unk04));
 }
-#endif
 
 void uCnsIK::FUN_00634da4(JointInfo* info, u32 index) {
     mJointInfo[index].FUN_00634dbc(info->mJntNo);
