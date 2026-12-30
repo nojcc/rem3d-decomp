@@ -3859,6 +3859,10 @@ address,name,unit
 006893a4,_ZN8sLtSound12FUN_006893a4Efb,src/engine/sLtSound
 0068942c,_ZN8sLtSound12FUN_0068942cEfb,src/engine/sLtSound
 00689cc8,_ZN8sLtSound12FUN_00689cc8EPN14uSoundSequence7ChannelEi,src/engine/sLtSound
+00689f98,_ZN8sLtSound11Unk0068a1dc12FUN_00689f98Effffff,src/engine/sLtSound
+0068a044,_ZN8sLtSound11Unk0068a1dc12FUN_0068a044Ef,src/engine/sLtSound
+0068a110,_ZN8sLtSound11Unk0068a1dc12FUN_0068a110Ef,src/engine/sLtSound
+0068a1dc,_ZN8sLtSound11Unk0068a1dcC1Ev,src/engine/sLtSound
 0068a650,_ZN8sLtSound12FUN_0068a650Ev,src/engine/sLtSound
 0068a6f4,_ZN8sLtSound12FUN_0068a6f4ERK8MtMatrix,src/engine/sLtSound
 0068a6fc,_ZN8sLtSound12FUN_0068a6fcERK8MtMatrix,src/engine/sLtSound

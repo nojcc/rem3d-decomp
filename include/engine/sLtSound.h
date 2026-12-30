@@ -219,6 +219,38 @@ class sLtSound : public cSystem {
         Unk00686c60 mChange[REVERB_COUNT];
     };
 
+    // A filter on one of the library's voices. Named after its constructor; the names in it are ours.
+    struct Unk0068a1dc {
+        enum Type {
+            TYPE_ONE_POLE,
+            TYPE_PEAKING,
+            TYPE_LOW_SHELF,
+            TYPE_HIGH_PASS,
+            TYPE_HIGH_SHELF,
+            TYPE_LOW_PASS,
+        };
+
+        struct Setting {
+            bool mOn;
+            u32 mType;
+            u32 mFrequency; // in hertz
+            f32 mGain;      // in decibels
+            f32 mQ;
+        };
+
+        Unk0068a1dc();
+        void FUN_00689d18(const Setting& setting); // takes the setting and gives the voice its coefficients
+        // The coefficients of a second-order filter, before they are divided by a0.
+        void FUN_00689f98(f32 a0, f32 a1, f32 a2, f32 b0, f32 b1, f32 b2);
+        void FUN_0068a044(f32 omega); // a high shelf
+        void FUN_0068a110(f32 omega); // a low shelf
+
+        bool unk00;
+        Setting unk04;
+        Setting mSetting;
+        SndVoice* mpVoice;
+    };
+
     // One playing sound; the two kinds below derive from it. The types and the names are ours.
     struct Voice {
         virtual ~Voice() {
@@ -279,8 +311,9 @@ class sLtSound : public cSystem {
         u32 unkF4; // probably the time it was paused at
         u32 unkF8;
         u32 unkFC; // flags
-        char unk100[0xec];
-        rLtSoundSource* mpSource; // the samples it plays
+        char unk100[0x8c];
+        Unk0068a1dc mVoiceFilter[2]; // one for each channel
+        rLtSoundSource* mpSource;    // the samples it plays
         char unk1F0[0x4];
         SndVoice* mpSndVoice[2]; // the library's voices, one for each channel
         u32 mSndVoiceNum : 2;

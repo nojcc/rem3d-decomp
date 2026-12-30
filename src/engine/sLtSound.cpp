@@ -1052,3 +1052,121 @@ void sLtSound::FUN_00691690(rLtSoundBank* bank, u32 program, u32 region, s32 pan
     request->mType = 2;
     request->mCommand = 0;
 }
+
+sLtSound::Unk0068a1dc::Unk0068a1dc() : mpVoice(0) {
+}
+
+// The sample rate of the sound library's output. The names of these constants are ours.
+static const f32 SAMPLE_RATE = 32728.0f;
+static const f32 HIGHEST_FREQUENCY = SAMPLE_RATE / 2 - 100.0f; // that a filter is set to
+// One, as the two filters of a voice take it.
+static const f32 ONE_POLE_FIXED_ONE = 32768.0f;
+static const f32 BIQUAD_FIXED_ONE = 16384.0f;
+static const f32 SQRT_HALF = 0.70710677f;
+
+// The amplitude that a shelving or peaking filter is worked out from. The name is ours.
+static inline f32 filterAmplitude(f32 decibels) {
+    return powf(10.0f, decibels / 40.0f);
+}
+
+// 00689d18. Not matched: the original keeps the angle in s0 until the type is known and divides by the sample rate
+// there; ours keeps it in a saved register, and several cases use other registers.
+#ifdef NON_MATCHING
+void sLtSound::Unk0068a1dc::FUN_00689d18(const Setting& setting) {
+    mSetting = setting;
+    if (!mSetting.mOn) {
+        mpVoice->FUN_003a56ac(0);
+        return;
+    }
+    f32 frequency = mSetting.mFrequency;
+    frequency = frequency > HIGHEST_FREQUENCY ? HIGHEST_FREQUENCY : frequency;
+    f32 omega = frequency * (MT_PI * 2.0f) / SAMPLE_RATE;
+    switch (mSetting.mType) {
+        case TYPE_ONE_POLE: {
+            f32 pole = 2.0f - cosf(omega);
+            s16 coefficients[2];
+            coefficients[0] = (pole + 1.0f) * ONE_POLE_FIXED_ONE;
+            coefficients[1] = pole * -ONE_POLE_FIXED_ONE;
+            mpVoice->FUN_003a5d9c(coefficients);
+            mpVoice->FUN_003a56ac(1);
+            break;
+        }
+        case TYPE_PEAKING: {
+            f32 sn = sinf(omega);
+            f32 cs = cosf(omega);
+            f32 alpha = sn / (mSetting.mQ * 2.0f);
+            f32 a = filterAmplitude(mSetting.mGain);
+            FUN_00689f98(alpha / a + 1.0f, cs * -2.0f, 1.0f - alpha / a, alpha * a + 1.0f, cs * -2.0f,
+                         1.0f - alpha * a);
+            break;
+        }
+        case TYPE_LOW_SHELF:
+            FUN_0068a110(omega);
+            break;
+        case TYPE_HIGH_PASS: {
+            f32 sn = sinf(omega);
+            f32 cs = cosf(omega);
+            f32 alpha = sn * SQRT_HALF;
+            f32 half = (cs + 1.0f) * 0.5f;
+            FUN_00689f98(alpha + 1.0f, cs * -2.0f, 1.0f - alpha, half, -1.0f - cs, half);
+            break;
+        }
+        case TYPE_HIGH_SHELF:
+            FUN_0068a044(omega);
+            break;
+        case TYPE_LOW_PASS: {
+            f32 sn = sinf(omega);
+            f32 cs = cosf(omega);
+            f32 alpha = sn * SQRT_HALF;
+            f32 rest = 1.0f - cs;
+            f32 half = rest * 0.5f;
+            FUN_00689f98(alpha + 1.0f, cs * -2.0f, 1.0f - alpha, half, rest, half);
+            break;
+        }
+    }
+}
+#endif
+
+void sLtSound::Unk0068a1dc::FUN_00689f98(f32 a0, f32 a1, f32 a2, f32 b0, f32 b1, f32 b2) {
+    f32 scale = 1.0f / a0;
+    s16 coefficients[5];
+    coefficients[0] = b0 * scale * BIQUAD_FIXED_ONE;
+    coefficients[1] = b1 * scale * BIQUAD_FIXED_ONE;
+    coefficients[2] = b2 * scale * BIQUAD_FIXED_ONE;
+    coefficients[3] = a1 * scale * -BIQUAD_FIXED_ONE;
+    coefficients[4] = a2 * scale * -BIQUAD_FIXED_ONE;
+    mpVoice->FUN_003a5ddc(coefficients);
+    mpVoice->FUN_003a56ac(2);
+}
+
+void sLtSound::Unk0068a1dc::FUN_0068a044(f32 omega) {
+    f32 sn = sinf(omega);
+    f32 cs = cosf(omega);
+    f32 alpha = sn * SQRT_HALF;
+    f32 a = filterAmplitude(mSetting.mGain);
+    f32 root = 2.0f * sqrtf(a);
+    f32 beta = root * alpha;
+    f32 b0 = ((a + 1.0f) + (a - 1.0f) * cs + beta) * a;
+    f32 b1 = ((a - 1.0f) + (a + 1.0f) * cs) * (a * -2.0f);
+    f32 b2 = ((a + 1.0f) + (a - 1.0f) * cs - beta) * a;
+    f32 a0 = (a + 1.0f) - (a - 1.0f) * cs + beta;
+    f32 a1 = ((a - 1.0f) - (a + 1.0f) * cs) * 2.0f;
+    f32 a2 = (a + 1.0f) - (a - 1.0f) * cs - beta;
+    FUN_00689f98(a0, a1, a2, b0, b1, b2);
+}
+
+void sLtSound::Unk0068a1dc::FUN_0068a110(f32 omega) {
+    f32 sn = sinf(omega);
+    f32 cs = cosf(omega);
+    f32 alpha = sn * SQRT_HALF;
+    f32 a = filterAmplitude(mSetting.mGain);
+    f32 root = 2.0f * sqrtf(a);
+    f32 beta = root * alpha;
+    f32 b0 = ((a + 1.0f) - (a - 1.0f) * cs + beta) * a;
+    f32 b1 = ((a - 1.0f) - (a + 1.0f) * cs) * (a * 2.0f);
+    f32 b2 = ((a + 1.0f) - (a - 1.0f) * cs - beta) * a;
+    f32 a0 = (a + 1.0f) + (a - 1.0f) * cs + beta;
+    f32 a1 = ((a - 1.0f) + (a + 1.0f) * cs) * -2.0f;
+    f32 a2 = (a + 1.0f) + (a - 1.0f) * cs - beta;
+    FUN_00689f98(a0, a1, a2, b0, b1, b2);
+}
