@@ -33,6 +33,9 @@ uWeapon::~uWeapon() {
     unkF94.reset();
 }
 
+uWeapon::cNetSyncData::~cNetSyncData() {
+}
+
 void uWeapon::vf2C(cDraw* context) {
     uItem::vf2C(context);
 }

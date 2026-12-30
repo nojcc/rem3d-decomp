@@ -3615,6 +3615,8 @@ vaddr,name,mangled
 0055cca0,mercs::cItem::MyDTI::~MyDTI,_ZN5mercs5cItem5MyDTID1Ev
 0055cca4,mercs::cItem::cItem,_ZN5mercs5cItemC1Ev
 0055ccc0,mercs::cItem::~cItem,_ZN5mercs5cItemD0Ev
+0055e254,mercs::sItem::cNetSyncData::~cNetSyncData,_ZN5mercs5sItem12cNetSyncDataD0Ev
+0055e264,mercs::sItem::cNetSyncData::~cNetSyncData,_ZN5mercs5sItem12cNetSyncDataD1Ev
 0055e408,mercs::sItem::FUN_0055e408,_ZN5mercs5sItem12FUN_0055e408Ej
 0055e580,mercs::sItem::vf10,_ZN5mercs5sItem4vf10EP14MtPropertyList
 0055e584,mercs::sItem::FUN_0055e584,_ZN5mercs5sItem12FUN_0055e584EPNS_5uItemEi
@@ -3631,6 +3633,8 @@ vaddr,name,mangled
 00560b28,mercs::sItem::vf2C,_ZN5mercs5sItem4vf2CEj
 00560b34,mercs::sItem::vf28,_ZN5mercs5sItem4vf28EjPNS_7uWeaponE
 00560f3c,mercs::uItem::cNetSyncData::cGetItemSyncData::~cGetItemSyncData,_ZN5mercs5uItem12cNetSyncData16cGetItemSyncDataD0Ev
+00561030,mercs::uItem::cNetSyncData::~cNetSyncData,_ZN5mercs5uItem12cNetSyncDataD0Ev
+00561040,mercs::uItem::cNetSyncData::~cNetSyncData,_ZN5mercs5uItem12cNetSyncDataD1Ev
 0056113c,mercs::uItem::FUN_0056113c,_ZN5mercs5uItem12FUN_0056113cEv
 00561228,mercs::uItem::vf10,_ZN5mercs5uItem4vf10EP14MtPropertyList
 00561424,mercs::uItem::FUN_00561424,_ZN5mercs5uItem12FUN_00561424Ev
@@ -3848,6 +3852,8 @@ vaddr,name,mangled
 0058a388,mercs::uPlayer::vf8C,_ZN5mercs7uPlayer4vf8CEv
 0058a950,mercs::uPlayer::FUN_0058a950,_ZN5mercs7uPlayer12FUN_0058a950Eb
 0058aa54,mercs::uPlayer::vf24,_ZN5mercs7uPlayer4vf24Ev
+0058b704,mercs::uWeapon::cNetSyncData::~cNetSyncData,_ZN5mercs7uWeapon12cNetSyncDataD0Ev
+0058b714,mercs::uWeapon::cNetSyncData::~cNetSyncData,_ZN5mercs7uWeapon12cNetSyncDataD1Ev
 0058b810,mercs::uWeapon::FUN_0058b810,_ZN5mercs7uWeapon12FUN_0058b810Ev
 0058b8b8,mercs::uWeapon::FUN_0058b8b8,_ZN5mercs7uWeapon12FUN_0058b8b8Ej
 0058ba38,mercs::uWeapon::vfC8,_ZN5mercs7uWeapon4vfC8Ev

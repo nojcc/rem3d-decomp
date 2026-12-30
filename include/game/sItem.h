@@ -53,6 +53,7 @@ class sItem : public cSystem, public Unk00899730 {
     // Probably what the players of a session tell each other about the items. It has no data members of its own.
     class cNetSyncData : public cRemoteProcedure {
       public:
+        virtual ~cNetSyncData();
         virtual bool vf28(cRemoteCall* call, u32 arg1, u32 arg2);
     };
 

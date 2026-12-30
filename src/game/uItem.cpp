@@ -31,6 +31,9 @@ namespace mercs {
 
 MT_NEW_INSTANCE(uItem)
 
+uItem::cNetSyncData::~cNetSyncData() {
+}
+
 uItem::uItem() : unkD54(0), unkD58(0), unkE20(0), unkE24(0) {
     unkD34.mpObject = this;
     unkD5C.FUN_005f2234();

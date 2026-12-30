@@ -36,6 +36,7 @@ class uItem : public uCharaBase {
         cNetSyncData(uItem* item) : mpItem(item) {
             FUN_0025eb64(0x27f7 + item->unkCBC, MtString(""));
         }
+        virtual ~cNetSyncData();
         virtual bool vf28(cRemoteCall* call, u32 arg1, u32 arg2);
 
         uItem* mpItem; // the name is ours

@@ -104,6 +104,9 @@ inline uWeapon* unkShoot(u32 id, uCharaBase* owner, const MtVector3* pos, const 
 }
 #endif
 
+sItem::cNetSyncData::~cNetSyncData() {
+}
+
 // NON_MATCHING: the original keeps the 0 it passes first in r5, the bow in r6 and the owner in r7, and negates the
 // direction's parts as it copies the matrix. Here they are in r6, r7 and r5. 79 words of 139 differ.
 #ifdef NON_MATCHING

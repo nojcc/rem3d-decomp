@@ -43,6 +43,15 @@ class uWeapon : public uItem {
         char unk44[4];
     };
 
+    // What the players of a session tell each other about a weapon.
+    class cNetSyncData : public cRemoteProcedure {
+      public:
+        virtual ~cNetSyncData();
+        virtual bool vf28(cRemoteCall* call, u32 arg1, u32 arg2);
+
+        uWeapon* mpWeapon; // the name is ours
+    };
+
     uWeapon();
     virtual ~uWeapon();
     virtual void vf2C(cDraw* context);
