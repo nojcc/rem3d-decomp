@@ -180,6 +180,7 @@ vaddr,name,unit
 008386e8,.constdata,src/engine/uMovie
 00838a38,.constdata,src/engine/uSoundSe
 00838b28,.constdata,src/engine/cAIFSM
+00838bf8,.constdata,src/engine/cAIPathTrace
 00838d7c,.constdata,src/engine/cAIUserProcessContainer
 00838dbc,.constdata,src/engine/cArea
 00838e1c,.constdata,src/engine/cGUIInstMessage
@@ -377,6 +378,7 @@ vaddr,name,unit
 00859a34,_ZTV12MtFileStream,
 00859a94,_ZTV12MtGeomConvex,
 00859b7c,_ZTV12MtGeomSphere,
+00859e90,_ZTV12cAIPathTrace,
 00859ef0,_ZTV12cGUIInstNull,
 00859f48,_ZTV12cGUIInstRoot,
 00859fa0,_ZTV12cGUIInstText,
@@ -414,6 +416,7 @@ vaddr,name,unit
 0085b86c,_ZTV14uSoundSequence,
 0085b8fc,_ZTV14uUniformShadow,
 0085b984,_ZTV15MtHeapAllocator,
+0085b9f4,_ZTV15cAINavPathTrace,
 0085bab4,_ZTV15cGUIInstMessage,
 0085bb24,_ZTV15cGeomConvexHull,
 0085bc0c,_ZTV15cPrimTagManager,
@@ -657,6 +660,7 @@ vaddr,name,unit
 00861bdc,_ZTV11Unk007ce378IjE,
 00861c94,_ZTVN15MtCollisionUtil6MtListE,
 00861d50,_ZTVN15MtHeapAllocator5MyDTIE,
+00861d64,_ZTVN15cAINavPathTrace5MyDTIE,
 00861d8c,_ZTVN15cGUIInstMessage5MyDTIE,
 00861da0,_ZTVN15cGeomConvexHull5MyDTIE,
 00861db4,_ZTVN15cPrimTagManager5MyDTIE,
@@ -1799,6 +1803,8 @@ vaddr,name,unit
 0090e09c,_ZN22cAIFSMProcessContainer3DTIE,
 0090e0c0,_ZN9cAIObject3DTIE,
 0090e0e4,_ZN11cAIResource3DTIE,
+0090e150,_ZN15cAINavPathTrace3DTIE,
+0090e270,_ZN16cAISvPathFinding4Node3DTIE,
 0090e3b4,_ZN23cAIUserProcessContainer3DTIE,
 0090e3d8,_ZN14cAIUserProcess3DTIE,
 0090e3fc,_ZN22cAIUserProcessCallback3DTIE,
@@ -1989,6 +1995,7 @@ vaddr,name,unit
 009169fc,_ZN11cAITreeBase4Node3DTIE,
 00916a20,_ZN11cAIQuadTree3DTIE,
 00916b1c,_ZN10cAIService3DTIE,
+00916b40,_ZN23cAISvDynamicPathFinding3DTIE,
 00916cf0,_ZN14cAITaskJobPrim3DTIE,
 00916d14,_ZN18cAITaskJobPrimList3DTIE,
 00916d38,_ZN7cAITask3DTIE,

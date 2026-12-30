@@ -1,0 +1,38 @@
+#ifndef ENGINE_C_AI_NAV_PATH_TRACE_H
+#define ENGINE_C_AI_NAV_PATH_TRACE_H
+
+#include "engine/cAIPathTrace.h"
+
+// A walk along a path over a navigation mesh. Members that are properties have the property names.
+class cAINavPathTrace : public cAIPathTrace {
+    MT_CLASS(cAINavPathTrace)
+
+    cAINavPathTrace();
+    virtual ~cAINavPathTrace();
+    virtual void vf10(MtPropertyList* list);
+    virtual void vf18(cAITaskJobPrimList* list);
+    virtual void vf1C();
+    virtual MtObject* vf24(u32 no);
+    virtual void vf30();
+    virtual void vf40(MtObject* node, u32 arg);
+    virtual bool vf44(MtObject* node, u32 arg);
+    virtual bool vf4C(const MtObject* from, const MtObject* to, bool* foundFrom, bool* foundTo, const MtObject* range);
+    virtual void vf50(u16* marks, const Unk0066ee18* items, u32 num);
+
+    // The jobs of the search.
+    void FUN_002466bc();
+    void FUN_00246024();
+    void FUN_00246154();
+    void FUN_0064e8d8();
+
+    f32 mHeight;
+    // The same for any other node. The signatures are stand-ins.
+    Call<void (MtObject::*)(cAIGraph::Node*, u32)> unk1DC;
+    Call<bool (MtObject::*)(cAIGraph::Node*, u32)> unk1E8;
+    bool unk1F4;
+    bool mPreStraightExamination;
+    bool mEnableWidthRev;
+    f32 mWidthRev;
+};
+
+#endif

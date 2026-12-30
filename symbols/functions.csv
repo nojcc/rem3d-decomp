@@ -951,6 +951,12 @@ vaddr,name,mangled
 001df464,MtGeomSphere::operator new,_ZN12MtGeomSpherenwEjj
 001e1910,Unk001e1910::FUN_001e1910,_ZN11Unk001e191012FUN_001e1910Ev
 001e6d3c,Unk001e6d3c::FUN_001e6d3c,_ZN11Unk001e6d3c12FUN_001e6d3cER8MtStreamjP8MtObjectj
+001e92f0,cAIPathTrace::vf48,_ZN12cAIPathTrace4vf48Ev
+001e93c4,cAIPathTrace::vf10,_ZN12cAIPathTrace4vf10EP14MtPropertyList
+001e9ba8,cAIPathTrace::vf54,_ZN12cAIPathTrace4vf54Ev
+001e9c70,cAIPathTrace::vf2C,_ZN12cAIPathTrace4vf2CEv
+001e9f30,cAIPathTrace::cAIPathTrace,_ZN12cAIPathTraceC1Ev
+001ea134,cAIPathTrace::~cAIPathTrace,_ZN12cAIPathTraceD1Ev
 001eb41c,uEffect::Unk1F4::~Unk1F4,_ZN7uEffect6Unk1F4D1Ev
 001eb608,uEffect::Unk1F4::FUN_001eb608,_ZN7uEffect6Unk1F412FUN_001eb608EPS_
 001eb660,uEffect::Unk1F4::FUN_001eb660,_ZN7uEffect6Unk1F412FUN_001eb660EPS_jj
@@ -1390,6 +1396,22 @@ vaddr,name,mangled
 00245660,MtHeapAllocator::memAlloc,_ZN15MtHeapAllocator8memAllocEjj
 00245898,MtHeapAllocator::memAlloc,_ZN15MtHeapAllocator8memAllocEjjj
 002458a4,MtHeapAllocator::~MtHeapAllocator,_ZN15MtHeapAllocatorD0Ev
+00245af4,cAINavPathTrace::vf40,_ZN15cAINavPathTrace4vf40EP8MtObjectj
+00245bcc,cAINavPathTrace::vf30,_ZN15cAINavPathTrace4vf30Ev
+00245e84,cAINavPathTrace::vf18,_ZN15cAINavPathTrace4vf18EP18cAITaskJobPrimList
+00245fd0,cAINavPathTrace::vf24,_ZN15cAINavPathTrace4vf24Ej
+00246024,cAINavPathTrace::FUN_00246024,_ZN15cAINavPathTrace12FUN_00246024Ev
+00246154,cAINavPathTrace::FUN_00246154,_ZN15cAINavPathTrace12FUN_00246154Ev
+00246288,cAINavPathTrace::vf4C,_ZN15cAINavPathTrace4vf4CEPK8MtObjectS2_PbS3_S2_
+002462ec,cAINavPathTrace::vf50,_ZN15cAINavPathTrace4vf50EPtPK11Unk0066ee18j
+00246380,cAINavPathTrace::vf10,_ZN15cAINavPathTrace4vf10EP14MtPropertyList
+002465e8,cAINavPathTrace::vf44,_ZN15cAINavPathTrace4vf44EP8MtObjectj
+002466bc,cAINavPathTrace::FUN_002466bc,_ZN15cAINavPathTrace12FUN_002466bcEv
+0024a044,cAINavPathTrace::MyDTI::~MyDTI,_ZN15cAINavPathTrace5MyDTID1Ev
+0024a1cc,cAINavPathTrace::~cAINavPathTrace,_ZN15cAINavPathTraceD0Ev
+0024a1f8,cAIWayPathTrace::FUN_0024a1f8,_ZN15cAIWayPathTrace12FUN_0024a1f8Ev
+0024a6e0,cAIWayPathTrace::vf18,_ZN15cAIWayPathTrace4vf18EP18cAITaskJobPrimList
+0024a78c,cAIWayPathTrace::FUN_0024a78c,_ZN15cAIWayPathTrace12FUN_0024a78cEv
 0024b40c,cGUIInstMessage::FUN_0024b40c,_ZN15cGUIInstMessage12FUN_0024b40cEb
 0024b424,cGUIInstMessage::FUN_0024b424,_ZN15cGUIInstMessage12FUN_0024b424Eb
 0024b43c,cGUIInstMessage::FUN_0024b43c,_ZN15cGUIInstMessage12FUN_0024b43cERK6MtSize
@@ -1490,6 +1512,12 @@ vaddr,name,mangled
 00257d70,cAIConditionTree::FUN_00257d70,_ZN16cAIConditionTree12FUN_00257d70Ej
 0025800c,cAIConditionTree::cAIConditionTree,_ZN16cAIConditionTreeC1Ev
 002581e0,cAIConditionTree::~cAIConditionTree,_ZN16cAIConditionTreeD1Ev
+0025b9e4,cAIWayGraphTrace::FUN_0025b9e4,_ZN16cAIWayGraphTrace12FUN_0025b9e4Ev
+0025c024,cAIWayGraphTrace::vf18,_ZN16cAIWayGraphTrace4vf18EP18cAITaskJobPrimList
+0025c2cc,cAIWayGraphTrace::FUN_0025c2cc,_ZN16cAIWayGraphTrace12FUN_0025c2ccEv
+0025c574,cAIWayGraphTrace::FUN_0025c574,_ZN16cAIWayGraphTrace12FUN_0025c574Ev
+0025c900,cAIWayGraphTrace::FUN_0025c900,_ZN16cAIWayGraphTrace12FUN_0025c900Ev
+0025cb78,cAIWayGraphTrace::FUN_0025cb78,_ZN16cAIWayGraphTrace12FUN_0025cb78Ev
 0025ce48,cParticleManager::vf24,_ZN16cParticleManager4vf24Ev
 0025ce5c,cParticleManager::FUN_0025ce5c,_ZN16cParticleManager12FUN_0025ce5cEP5cDrawP5cPrim
 0025d0f8,cParticleManager::vf3C,_ZN16cParticleManager4vf3CEv
@@ -1531,6 +1559,9 @@ vaddr,name,mangled
 00267e60,cAIFSMNodeProcess::MyDTI::~MyDTI,_ZN17cAIFSMNodeProcess5MyDTID1Ev
 00267e64,cAIFSMNodeProcess::cAIFSMNodeProcess,_ZN17cAIFSMNodeProcessC1EPKc
 00267f98,cAIFSMNodeProcess::~cAIFSMNodeProcess,_ZN17cAIFSMNodeProcessD0Ev
+00268074,cAIFieldPathTrace::FUN_00268074,_ZN17cAIFieldPathTrace12FUN_00268074Ev
+00268498,cAIFieldPathTrace::vf18,_ZN17cAIFieldPathTrace4vf18EP18cAITaskJobPrimList
+00268544,cAIFieldPathTrace::FUN_00268544,_ZN17cAIFieldPathTrace12FUN_00268544Ev
 002686cc,cGUIInstAnimation::vf38,_ZN17cGUIInstAnimation4vf38ERK8MtMatrixRK6MtRect
 00268770,cGUIInstAnimation::FUN_00268770,_ZN17cGUIInstAnimation12FUN_00268770Efb
 002687fc,cGUIInstAnimation::FUN_002687fc,_ZN17cGUIInstAnimation12FUN_002687fcEj
@@ -1705,6 +1736,9 @@ vaddr,name,mangled
 002f9844,uColorCorrectFilter::Corrector::~Corrector,_ZN19uColorCorrectFilter9CorrectorD1Ev
 002fe074,MtPerformanceCounter::~MtPerformanceCounter,_ZN20MtPerformanceCounterD0Ev
 002fe20c,cAICopiableParameter::~cAICopiableParameter,_ZN20cAICopiableParameterD0Ev
+002fe238,cAINavMultiPathTrace::FUN_002fe238,_ZN20cAINavMultiPathTrace12FUN_002fe238Ev
+002fe370,cAINavMultiPathTrace::vf18,_ZN20cAINavMultiPathTrace4vf18EP18cAITaskJobPrimList
+002fe41c,cAINavMultiPathTrace::FUN_002fe41c,_ZN20cAINavMultiPathTrace12FUN_002fe41cEv
 00300c64,cDynamicBVHCollision::FUN_00300c64,_ZN20cDynamicBVHCollision12FUN_00300c64ERK6MtAABBP8MtObject
 00301eb4,cDynamicBVHCollision::cDynamicBVHCollision,_ZN20cDynamicBVHCollisionC1Ev
 00301f38,cDynamicBVHCollision::~cDynamicBVHCollision,_ZN20cDynamicBVHCollisionD1Ev
@@ -1764,6 +1798,7 @@ vaddr,name,mangled
 00317a1c,rLtSoundCategoryFilter::MyDTI::~MyDTI,_ZN22rLtSoundCategoryFilter5MyDTID1Ev
 00317a20,rLtSoundCategoryFilter::~rLtSoundCategoryFilter,_ZN22rLtSoundCategoryFilterD0Ev
 00317a4c,rLtSoundCategoryFilter::~rLtSoundCategoryFilter,_ZN22rLtSoundCategoryFilterD1Ev
+00319ee8,cAISvDynamicPathFinding::FUN_00319ee8,_ZN23cAISvDynamicPathFinding12FUN_00319ee8EP12cAIPathTrace
 0031a160,cAIUserProcessContainer::FUN_0031a160,_ZN23cAIUserProcessContainer12FUN_0031a160Ej
 0031a188,cAIUserProcessContainer::FUN_0031a188,_ZN23cAIUserProcessContainer12FUN_0031a188EP8MtObjectj
 0031a18c,cAIUserProcessContainer::FUN_0031a18c,_ZN23cAIUserProcessContainer12FUN_0031a18cEv
@@ -2207,6 +2242,7 @@ vaddr,name,mangled
 00467420,rAI::vf2C,_ZN3rAI4vf2CER8MtStream
 00467488,rAI::MyDTI::~MyDTI,_ZN3rAI5MyDTID1Ev
 0046748c,rAI::~rAI,_ZN3rAID0Ev
+00467908,sAI::FUN_00467908,_ZN3sAI12FUN_00467908EPK5MtDTIPKc
 00467a3c,sAI::vf10,_ZN3sAI4vf10EP14MtPropertyList
 00468380,sAI::MyDTI::~MyDTI,_ZN3sAI5MyDTID1Ev
 00468384,sAI::vf18,_ZN3sAI4vf18Ev
@@ -5252,6 +5288,7 @@ vaddr,name,mangled
 0064e3cc,cAITask::vf18,_ZN7cAITask4vf18EP18cAITaskJobPrimList
 0064e3d4,cAITask::vf10,_ZN7cAITask4vf10EP14MtPropertyList
 0064e8b8,cAITask::MyDTI::~MyDTI,_ZN7cAITask5MyDTID1Ev
+0064e8d8,cAINavPathTrace::FUN_0064e8d8,_ZN15cAINavPathTrace12FUN_0064e8d8Ev
 0064ec90,cAITask::cAITask,_ZN7cAITaskC2Ev
 0064ed24,cAITask::~cAITask,_ZN7cAITaskD0Ev
 0064edc4,cAITask::~cAITask,_ZN7cAITaskD2Ev
@@ -5405,6 +5442,7 @@ vaddr,name,mangled
 0066ee38,Unk0066ee18::~Unk0066ee18,_ZN11Unk0066ee18D1Ev
 0066ef98,cAIAStar::vf18,_ZN8cAIAStar4vf18EP18cAITaskJobPrimList
 0066f278,cAIAStar::vf10,_ZN8cAIAStar4vf10EP14MtPropertyList
+0066fe08,cAIAStar::FUN_0066fe08,_ZN8cAIAStar12FUN_0066fe08Ejb
 0066fe40,cAIAStar::FUN_0066fe40,_ZN8cAIAStar12FUN_0066fe40Ev
 0066fe68,cAIAStar::cAIAStar,_ZN8cAIAStarC1Ev
 0066ff3c,cAIAStar::~cAIAStar,_ZN8cAIAStarD0Ev
@@ -6399,6 +6437,8 @@ vaddr,name,mangled
 006c6a74,MtCollisionUtil::MtList::MyDTI::newInstance,_ZNK15MtCollisionUtil6MtList5MyDTI11newInstanceEv
 006c6c08,MtHeapAllocator::MyDTI::newInstance,_ZNK15MtHeapAllocator5MyDTI11newInstanceEv
 006c6c90,MtHeapAllocator::getDTI,_ZNK15MtHeapAllocator6getDTIEv
+006c6c9c,cAINavPathTrace::MyDTI::newInstance,_ZNK15cAINavPathTrace5MyDTI11newInstanceEv
+006c6d58,cAINavPathTrace::getDTI,_ZNK15cAINavPathTrace6getDTIEv
 006c6de0,cGUIInstMessage::FUN_006c6de0,_ZNK15cGUIInstMessage12FUN_006c6de0Ev
 006c6dec,cGUIInstMessage::FUN_006c6dec,_ZNK15cGUIInstMessage12FUN_006c6decEv
 006c6dfc,cGUIInstMessage::FUN_006c6dfc,_ZNK15cGUIInstMessage12FUN_006c6dfcEv

@@ -709,6 +709,7 @@ address,name,unit
 001df280,_ZN12MtGeomSphere4vf18ER11Unk002223f4,src/engine/MtGeomSphere
 001df438,_ZN12MtGeomSphereD0Ev,src/engine/MtGeomSphere
 001df460,_ZN12MtGeomSphereD1Ev,src/engine/MtGeomSphere
+001e9f30,_ZN12cAIPathTraceC1Ev,src/engine/cAIPathTrace
 001ed274,_ZN12cGUIInstNull11setDrawPassEj,src/engine/cGUIInstance
 001ed28c,_ZN12cGUIInstNull12FUN_001ed28cERK9MtVector4,src/engine/cGUIInstance
 001ed300,_ZN12cGUIInstNull12setAlignmentEj,src/engine/cGUIInstance
@@ -1044,6 +1045,13 @@ address,name,unit
 00245620,_ZN15MtHeapAllocator4vf30EPv,src/engine/MtAllocator
 00245898,_ZN15MtHeapAllocator8memAllocEjjj,src/engine/MtAllocator
 002458a4,_ZN15MtHeapAllocatorD0Ev,src/engine/MtAllocator
+00245e84,_ZN15cAINavPathTrace4vf18EP18cAITaskJobPrimList,src/engine/cAIPathTrace
+00245fd0,_ZN15cAINavPathTrace4vf24Ej,src/engine/cAIPathTrace
+00246288,_ZN15cAINavPathTrace4vf4CEPK8MtObjectS2_PbS3_S2_,src/engine/cAIPathTrace
+002462ec,_ZN15cAINavPathTrace4vf50EPtPK11Unk0066ee18j,src/engine/cAIPathTrace
+0024a044,_ZN15cAINavPathTrace5MyDTID1Ev,src/engine/cAIPathTrace
+0024a1cc,_ZN15cAINavPathTraceD0Ev,src/engine/cAIPathTrace
+0024a6e0,_ZN15cAIWayPathTrace4vf18EP18cAITaskJobPrimList,src/engine/cAIPathTrace
 0024b40c,_ZN15cGUIInstMessage12FUN_0024b40cEb,src/engine/cGUIInstMessage
 0024b424,_ZN15cGUIInstMessage12FUN_0024b424Eb,src/engine/cGUIInstMessage
 0024b43c,_ZN15cGUIInstMessage12FUN_0024b43cERK6MtSize,src/engine/cGUIInstMessage
@@ -1122,6 +1130,7 @@ address,name,unit
 00255964,_ZN16MtBlockAllocator8memAllocEjj,src/engine/MtAllocator
 002559d8,_ZN16MtBlockAllocator8memAllocEjjj,src/engine/MtAllocator
 002559e4,_ZN16MtBlockAllocatorD0Ev,src/engine/MtAllocator
+0025c024,_ZN16cAIWayGraphTrace4vf18EP18cAITaskJobPrimList,src/engine/cAIPathTrace
 0025ce48,_ZN16cParticleManager4vf24Ev,src/engine/cParticleManager
 0025d0f8,_ZN16cParticleManager4vf3CEv,src/engine/cParticleManager
 0025d194,_ZN16cParticleManager4vf18EP7uEffectjj,src/engine/cParticleManager
@@ -1142,6 +1151,7 @@ address,name,unit
 00267c48,_ZN17MtGeomLineSegmentD0Ev,src/engine/MtGeomLineSegment
 00267c70,_ZN17MtGeomLineSegmentD1Ev,src/engine/MtGeomLineSegment
 00267f98,_ZN17cAIFSMNodeProcessD0Ev,src/engine/rAIFSM
+00268498,_ZN17cAIFieldPathTrace4vf18EP18cAITaskJobPrimList,src/engine/cAIPathTrace
 002686cc,_ZN17cGUIInstAnimation4vf38ERK8MtMatrixRK6MtRect,src/engine/cGUIInstance
 00268770,_ZN17cGUIInstAnimation12FUN_00268770Efb,src/engine/cGUIInstance
 002687fc,_ZN17cGUIInstAnimation12FUN_002687fcEj,src/engine/cGUIInstance
@@ -1227,6 +1237,7 @@ address,name,unit
 002f97a8,_ZN19uColorCorrectFilter9CorrectorC1Ev,src/engine/uColorCorrectFilter
 002f981c,_ZN19uColorCorrectFilter9CorrectorD0Ev,src/engine/uColorCorrectFilter
 002f9844,_ZN19uColorCorrectFilter9CorrectorD1Ev,src/engine/uColorCorrectFilter
+002fe370,_ZN20cAINavMultiPathTrace4vf18EP18cAITaskJobPrimList,src/engine/cAIPathTrace
 00302bf8,_ZN20cGUIFontFilterBorder11setDistanceEi,src/engine/cGUIFontFilter
 00302c1c,_ZN20cGUIFontFilterBorder4vf10EP14MtPropertyList,src/engine/cGUIFontFilter
 00302c28,_ZN20cGUIFontFilterBorder4vf18EP14MtPropertyList,src/engine/cGUIFontFilter
@@ -4964,6 +4975,8 @@ address,name,unit
 006c65e8,_ZNK14uUniformShadow6getDTIEv,src/engine/uShadow
 006c6a74,_ZNK15MtCollisionUtil6MtList5MyDTI11newInstanceEv,src/engine/MtCollisionUtil
 006c6c90,_ZNK15MtHeapAllocator6getDTIEv,src/engine/MtAllocator
+006c6c9c,_ZNK15cAINavPathTrace5MyDTI11newInstanceEv,src/engine/cAIPathTrace
+006c6d58,_ZNK15cAINavPathTrace6getDTIEv,src/engine/cAIPathTrace
 006c6de0,_ZNK15cGUIInstMessage12FUN_006c6de0Ev,src/engine/cGUIInstMessage
 006c6dec,_ZNK15cGUIInstMessage12FUN_006c6decEv,src/engine/cGUIInstMessage
 006c6dfc,_ZNK15cGUIInstMessage12FUN_006c6dfcEv,src/engine/cGUIInstMessage

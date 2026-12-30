@@ -1,0 +1,220 @@
+#include "engine/MtPropertyList.h"
+#include "engine/cAIFieldPathTrace.h"
+#include "engine/cAINavMultiPathTrace.h"
+#include "engine/cAINavPathTrace.h"
+#include "engine/cAIPathTrace.h"
+#include "engine/cAISvDynamicPathFinding.h"
+#include "engine/cAISvPathFinding.h"
+#include "engine/cAIWayGraphTrace.h"
+#include "engine/cAIWayPathTrace.h"
+#include "engine/sAI.h"
+
+cAIPathTrace::cAIPathTrace() : unk108(false), unk198(false) {
+    unkA0.mFunction = static_cast<void (MtObject::*)()>(&cAIPathTrace::vf48);
+    unkA0.mpObject = this;
+    unk88.mFunction = static_cast<void (MtObject::*)(MtObject*, u32)>(&cAIPathTrace::vf40);
+    unk88.mpObject = this;
+    unk94.mFunction = static_cast<bool (MtObject::*)(MtObject*, u32)>(&cAIPathTrace::vf44);
+    unk94.mpObject = this;
+    unkC8.mFunction = static_cast<bool (MtObject::*)(const MtObject*, const MtObject*, bool*, bool*, const MtObject*)>(
+        &cAIPathTrace::vf4C);
+    unkC8.mpObject = this;
+    unkD4.mFunction = static_cast<void (MtObject::*)(u16*, const Unk0066ee18*, u32)>(&cAIPathTrace::vf50);
+    unkD4.mpObject = this;
+    unkB8 = static_cast<void (MtObject::*)()>(&cAIPathTrace::vf54);
+    unkC0 = this;
+    mpStartNode = 0;
+    unk120 = 1;
+    mpEndNode = 0;
+    unk160.mpObject = 0;
+    unk16C.mpObject = 0;
+    unk160.mFunction = 0;
+    unk16C.mFunction = 0;
+    unk104 = 0;
+    mStartPos = DAT_008edab0;
+    mEndPos = DAT_008edab0;
+    unk150 = 0.0f;
+    unk154 = 0.0f;
+    unk158 = 0;
+    unk15C = 0;
+    unk18D = false;
+    unk18F = false;
+    unk191 = true;
+    unk190 = false;
+    unk1B4 = -1;
+    unk194 = 0;
+    unk1B0 = 0;
+    unk1AC = 0;
+    mSlope = 60.0f;
+    mEnableCurve = false;
+    mEnableAxisY = true;
+    unk178 = false;
+    unk179 = false;
+    unk17C = 0.0f;
+    unk180 = 0.0f;
+    unk184 = 0.0f;
+    unk18C = true;
+    unk188 = 0;
+    unk18A = 0;
+    unk1CC = false;
+    unk1D4 = FLT_MAX;
+    unk1D0 = 0.0f;
+    cAISvDynamicPathFinding* service =
+        static_cast<cAISvDynamicPathFinding*>(sAI::getInstance()->FUN_00467908(&cAISvDynamicPathFinding::DTI, 0));
+    if (service) {
+        mDynamicPathEnable = true;
+        service->FUN_00319ee8(this);
+    } else {
+        mDynamicPathEnable = false;
+    }
+}
+
+cAINavPathTrace::~cAINavPathTrace() {
+}
+
+inline cAINavPathTrace::cAINavPathTrace() : mHeight(FLT_MAX) {
+    unk1B8 = 70.0f;
+    mWeight = 0.125f;
+    mNumberOfCurvePoint = 6;
+    unk1DC.mpObject = 0;
+    unk1E8.mpObject = 0;
+    unk1DC.mFunction = 0;
+    unk1E8.mFunction = 0;
+    mPreStraightExamination = false;
+    mEnableWidthRev = false;
+    mWidthRev = 0.5f;
+}
+
+MT_NEW_INSTANCE(cAINavPathTrace)
+
+void cAINavPathTrace::vf18(cAITaskJobPrimList* list) {
+    list->FUN_00273e18(new (16)
+                           cAITaskJobPrim(this, static_cast<void (MtObject::*)()>(&cAINavPathTrace::FUN_002466bc), 0));
+    list->FUN_00273e18(new (16)
+                           cAITaskJobPrim(this, static_cast<void (MtObject::*)()>(&cAINavPathTrace::FUN_00246024), 1));
+    list->FUN_00273e18(new (16)
+                           cAITaskJobPrim(this, static_cast<void (MtObject::*)()>(&cAINavPathTrace::FUN_00246154), 2));
+    list->FUN_00273e18(new (16)
+                           cAITaskJobPrim(this, static_cast<void (MtObject::*)()>(&cAINavPathTrace::FUN_0064e8d8), 3));
+}
+
+void cAINavMultiPathTrace::vf18(cAITaskJobPrimList* list) {
+    list->FUN_00273e18(
+        new (16) cAITaskJobPrim(this, static_cast<void (MtObject::*)()>(&cAINavMultiPathTrace::FUN_002fe41c), 0));
+    list->FUN_00273e18(
+        new (16) cAITaskJobPrim(this, static_cast<void (MtObject::*)()>(&cAINavMultiPathTrace::FUN_002fe238), 1));
+}
+
+void cAIWayPathTrace::vf18(cAITaskJobPrimList* list) {
+    list->FUN_00273e18(new (16)
+                           cAITaskJobPrim(this, static_cast<void (MtObject::*)()>(&cAIWayPathTrace::FUN_0024a78c), 0));
+    list->FUN_00273e18(new (16)
+                           cAITaskJobPrim(this, static_cast<void (MtObject::*)()>(&cAIWayPathTrace::FUN_0024a1f8), 1));
+}
+
+void cAIWayGraphTrace::vf18(cAITaskJobPrimList* list) {
+    list->FUN_00273e18(new (16)
+                           cAITaskJobPrim(this, static_cast<void (MtObject::*)()>(&cAIWayGraphTrace::FUN_0025c2cc), 0));
+    list->FUN_00273e18(new (16)
+                           cAITaskJobPrim(this, static_cast<void (MtObject::*)()>(&cAIWayGraphTrace::FUN_0025cb78), 1));
+    list->FUN_00273e18(new (16)
+                           cAITaskJobPrim(this, static_cast<void (MtObject::*)()>(&cAIWayGraphTrace::FUN_0025c574), 2));
+    list->FUN_00273e18(new (16)
+                           cAITaskJobPrim(this, static_cast<void (MtObject::*)()>(&cAIWayGraphTrace::FUN_0025c900), 3));
+    list->FUN_00273e18(new (16)
+                           cAITaskJobPrim(this, static_cast<void (MtObject::*)()>(&cAIWayGraphTrace::FUN_0025b9e4), 4));
+}
+
+void cAIFieldPathTrace::vf18(cAITaskJobPrimList* list) {
+    list->FUN_00273e18(
+        new (16) cAITaskJobPrim(this, static_cast<void (MtObject::*)()>(&cAIFieldPathTrace::FUN_00268544), 0));
+    list->FUN_00273e18(
+        new (16) cAITaskJobPrim(this, static_cast<void (MtObject::*)()>(&cAIFieldPathTrace::FUN_00268074), 1));
+}
+
+#ifdef NON_MATCHING
+// The same instructions as the original's, but where they read the file's table of constants depends on the property
+// kinds that cAIPathTrace::vf10, which is not written here, adds to it.
+void cAINavPathTrace::vf10(MtPropertyList* list) {
+    cAIPathTrace::vf10(list);
+    list->FUN_002234b8(MtProperty(this, "Navigation Setting", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "mPreStraightExamination", &mPreStraightExamination));
+    list->FUN_002234b8(MtProperty(this, "mEnableWidthRev", &mEnableWidthRev));
+    list->FUN_002234b8(MtProperty(this, "mWidthRev", &mWidthRev));
+    list->FUN_002234b8(MtProperty(this, "mHeight", &mHeight));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+}
+#endif
+
+MtObject* cAINavPathTrace::vf24(u32 no) {
+    if (mEnableCurve == true) {
+        if (no >= unk108.mLength) {
+            return 0;
+        }
+        no = static_cast<const TracePoint*>(unk108.mpArray[no])->unk08;
+    } else if (no >= unk84 && unk84) {
+        no = unk84 - 1;
+    }
+    if (no < unk84) {
+        return FUN_0066fe08(no, true);
+    }
+    return 0;
+}
+
+bool cAINavPathTrace::vf4C(const MtObject* a, const MtObject* b, bool* foundFrom, bool* foundTo, const MtObject* c) {
+    const TracePoint* from = static_cast<const TracePoint*>(a);
+    const TracePoint* to = static_cast<const TracePoint*>(b);
+    const Range* range = static_cast<const Range*>(c);
+    if (range->unk0C <= from->unk06 && range->unk10 > from->unk06) {
+        *foundFrom = true;
+    }
+    if (range->unk0C <= to->unk06 && range->unk10 > to->unk06) {
+        *foundTo = true;
+    }
+    return *foundFrom == true && *foundTo == true;
+}
+
+void cAINavPathTrace::vf50(u16* marks, const Unk0066ee18* items, u32 num) {
+    for (u32 i = 0; i < num; ++i) {
+        const Range* range = static_cast<const Range*>(items[i].unk08->unk08);
+        for (u32 j = range->unk0C; j < range->unk10; ++j) {
+            marks[j] = 0;
+        }
+        if (i == 0) {
+            const Range* next = range->unk1C;
+            if (next) {
+                for (u32 j = next->unk0E; j < next->unk10; ++j) {
+                    marks[j] = 0;
+                }
+            }
+        }
+    }
+}
+
+#ifdef NON_MATCHING
+// The original puts the arguments in r1 and r2 before it resolves the member function, not after, and loads the two
+// numbers that are compared in the other order.
+void cAINavPathTrace::vf40(MtObject* node, u32 arg) {
+    if (node->getDTI()->mID == cAISvPathFinding::Node::DTI.mID) {
+        if (unk160.mpObject && unk160.mFunction) {
+            (unk160.mpObject->*unk160.mFunction)(static_cast<cAISvPathFinding::Node*>(node), arg);
+        }
+    } else {
+        // The function of the other kind of node is tested here, as in the original.
+        if (unk1DC.mpObject && unk16C.mFunction) {
+            (unk1DC.mpObject->*unk1DC.mFunction)(static_cast<cAIGraph::Node*>(node), arg);
+        }
+    }
+}
+
+bool cAINavPathTrace::vf44(MtObject* node, u32 arg) {
+    if (node->getDTI()->mID == cAISvPathFinding::Node::DTI.mID) {
+        if (unk16C.mpObject && unk16C.mFunction) {
+            return (unk16C.mpObject->*unk16C.mFunction)(static_cast<cAISvPathFinding::Node*>(node), arg);
+        }
+    } else if (unk1E8.mpObject && unk1E8.mFunction) {
+        return (unk1E8.mpObject->*unk1E8.mFunction)(static_cast<cAIGraph::Node*>(node), arg);
+    }
+    return true;
+}
+#endif
