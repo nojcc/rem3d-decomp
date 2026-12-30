@@ -2651,6 +2651,7 @@ address,name,unit
 0058b810,_ZN5mercs7uWeapon12FUN_0058b810Ev,src/game/uWeapon
 0058b8b8,_ZN5mercs7uWeapon12FUN_0058b8b8Ej,src/game/uWeapon
 0058ba38,_ZN5mercs7uWeapon4vfC8Ev,src/game/uWeapon
+0058bb84,_ZN5mercs7uWeapon12FUN_0058bb84Eji,src/game/uWeapon
 0058c5d8,_ZN5mercs7uWeapon4vfECEv,src/game/uWeapon
 0058c670,_ZN5mercs7uWeapon4vfCCEv,src/game/uWeapon
 0058c6b4,_ZN5mercs7uWeapon4vfF4Ev,src/game/uWeapon
@@ -2659,9 +2660,11 @@ address,name,unit
 0058cb60,_ZN5mercs7uWeapon12FUN_0058cb60Ev,src/game/uWeapon
 0058cbe8,_ZN5mercs7uWeapon4vfDCEv,src/game/uWeapon
 0058cc24,_ZN5mercs7uWeapon4vfF8Ev,src/game/uWeapon
+0058ccbc,_ZN5mercs7uWeapon12FUN_0058ccbcEji,src/game/uWeapon
 0058d240,_ZN5mercs7uWeapon4vfF0Ev,src/game/uWeapon
 0058e5f8,_ZN5mercs7uWeapon4vfD4Ev,src/game/uWeapon
 0058ec00,_ZN5mercs7uWeapon4vfE0Ev,src/game/uWeapon
+0058f15c,_ZN5mercs7uWeapon12FUN_0058f15cEjjRK9MtVector3S3_RK8MtMatrix,src/game/uWeapon
 0058f434,_ZN5mercs7uWeapon12FUN_0058f434Ev,src/game/uWeapon
 00591e4c,_ZN5mercs7uWeapon4vfD8Ev,src/game/uWeapon
 0059379c,_ZN5mercs7uWeapon4vf90Ev,src/game/uWeapon

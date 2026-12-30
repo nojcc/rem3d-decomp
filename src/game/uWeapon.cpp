@@ -108,11 +108,11 @@ inline bool unkIsLauncherShell(u32 no) {
     return false;
 }
 
-// Whether a class is one of two more that no registration has. The name is ours.
-inline bool unkIsOtherShell(u32 no) {
+// Whether a class is one of the rockets that enemies probably fire. The name is ours.
+inline bool unkIsEnemyRocket(u32 no) {
     switch (no) {
-        case 0x80050b16:
-        case 0x80050b27:
+        case ID_WP_ROCKET_EM:
+        case ID_WP_ROCKET_EM2:
             return true;
     }
     return false;
@@ -120,8 +120,8 @@ inline bool unkIsOtherShell(u32 no) {
 
 // Either of the two, for an ID without its second and third digits. The name is ours.
 inline bool unkIsShellId(u32 id) {
-    u32 no = id & ~0x0ff00000;
-    return unkIsLauncherShell(no) || unkIsOtherShell(no);
+    u32 no = id & ID_CLASS_MASK;
+    return unkIsLauncherShell(no) || unkIsEnemyRocket(no);
 }
 
 // What vf90 does before uCharaBase's: the timer at unkF60.
@@ -209,16 +209,13 @@ void uWeapon::FUN_0058b8b8(u32 no) {
     }
 }
 
-// NON_MATCHING: the original keeps the first number in r4 and the player in r5; here they are the other way round.
-// 14 words of 77 differ.
-#ifdef NON_MATCHING
 void uWeapon::FUN_0058bb84(u32 type, s32 arg2) {
     if (FUN_006fc83c() != ID_WP_MINE) {
         return;
     }
-    uCharaBase* player = 0;
     u32 base = 0;
     bool other = false;
+    uCharaBase* player = 0;
     if (arg2 != -1 && (arg2 & 0x8000)) {
         other = true;
     }
@@ -237,7 +234,7 @@ void uWeapon::FUN_0058bb84(u32 type, s32 arg2) {
             id = base + 2;
         } else {
             id = base;
-            if (player && (pos - player->mPos).lengthSq() > DAT_008acff8) {
+            if (player && (pos - player->getPos()).lengthSq() > DAT_008acff8) {
                 id = base + 1;
             }
         }
@@ -252,7 +249,67 @@ void uWeapon::FUN_0058bb84(u32 type, s32 arg2) {
         mMotionSe->FUN_005ace84(id, pos);
     }
 }
-#endif
+
+void uWeapon::FUN_0058ccbc(u32 type, s32 arg2) {
+    u32 no = FUN_006fc83c();
+    if (no != ID_WP_DYNAMITE && no != ID_WP_DYNAMITE2) {
+        return;
+    }
+    bool other = false;
+    uCharaBase* player = 0;
+    if (arg2 != -1 && (arg2 & 0x8000)) {
+        other = true;
+    }
+    if (sNetworkManage::getInstance()->FUN_005e37fc()) {
+        player = sNetworkManage::getInstance()->FUN_005e3894(sNetworkManage::getInstance()->FUN_005e2e24());
+    } else if (unkF98) {
+        player = unkF98;
+    }
+    const MtVector3& pos = mPos;
+    s32 id;
+    if (type == 0) {
+        if (other) {
+            id = 22;
+        } else {
+            id = 2;
+            if (player && (pos - player->getPos()).lengthSq() > DAT_008acff8) {
+                id = 9;
+            }
+        }
+        mMotionSe->FUN_005ad1fc();
+    } else if (type == 1) {
+        if (unkE58 > 2) {
+            return;
+        }
+        id = 4;
+    } else if (type == 2) {
+        id = 8;
+    } else {
+        return;
+    }
+    if (id != -1) {
+        mMotionSe->FUN_005ace84(id, pos);
+    }
+}
+
+void uWeapon::FUN_0058f15c(u32 arg1, u32 arg2, const MtVector3& pos, const MtVector3& dir, const MtMatrix& matrix) {
+    u32 no = FUN_006fc83c();
+    switch (no & ID_CLASS_MASK) {
+        case ID_WP_ARCHERY_ARROW:
+        case ID_WP_ARROW:
+        case ID_WP_ARROW2:
+            unkF9C = 2;
+            break;
+        default:
+            unkF9C = getIdKind(no) == ID_WP_GND_HAND && no != ID_WP_MINE ? 3 : 1;
+            break;
+    }
+    unkFA0 = arg1;
+    unkFA4 = arg2;
+    unkFA8 = pos;
+    unkFB8 = dir;
+    unkFC8 = matrix;
+}
 
 void uWeapon::vf90() {
     FUN_0058f434();

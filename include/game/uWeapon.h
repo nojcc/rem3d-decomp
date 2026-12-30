@@ -92,6 +92,9 @@ class uWeapon : public uItem {
     void FUN_0058b8b8(u32 no);             // probably plays one of the sounds vf108 gives
     void FUN_0058bb84(u32 type, s32 arg2); // probably plays a mine's sound
     s32 FUN_0058b810();                    // probably how many it can hold
+    void FUN_0058ccbc(u32 type, s32 arg2); // probably plays the sound of dynamite
+    // Records how it has been set off.
+    void FUN_0058f15c(u32 arg1, u32 arg2, const MtVector3& pos, const MtVector3& dir, const MtMatrix& matrix);
     void FUN_0058c74c(u32 arg1, u32 arg2, f32 arg3, f32 arg4, f32 arg5); // probably sets a motion
     // Probably set the weapon off for its owner: thrown at a place in a direction. The arguments' types but the
     // owner's are not certain.

@@ -3472,11 +3472,13 @@ vaddr,name,mangled
 0058cb60,mercs::uWeapon::FUN_0058cb60,_ZN5mercs7uWeapon12FUN_0058cb60Ev
 0058cbe8,mercs::uWeapon::vfDC,_ZN5mercs7uWeapon4vfDCEv
 0058cc24,mercs::uWeapon::vfF8,_ZN5mercs7uWeapon4vfF8Ev
+0058ccbc,mercs::uWeapon::FUN_0058ccbc,_ZN5mercs7uWeapon12FUN_0058ccbcEji
 0058d240,mercs::uWeapon::vfF0,_ZN5mercs7uWeapon4vfF0Ev
 0058e5f8,mercs::uWeapon::vfD4,_ZN5mercs7uWeapon4vfD4Ev
 0058e63c,mercs::uWeapon::vfE4,_ZN5mercs7uWeapon4vfE4Ev
 0058ec00,mercs::uWeapon::vfE0,_ZN5mercs7uWeapon4vfE0Ev
 0058ec98,mercs::uWeapon::vfE8,_ZN5mercs7uWeapon4vfE8Ev
+0058f15c,mercs::uWeapon::FUN_0058f15c,_ZN5mercs7uWeapon12FUN_0058f15cEjjRK9MtVector3S3_RK8MtMatrix
 0058f2c4,mercs::uWeapon::FUN_0058f2c4,_ZN5mercs7uWeapon12FUN_0058f2c4Ev
 0058f434,mercs::uWeapon::FUN_0058f434,_ZN5mercs7uWeapon12FUN_0058f434Ev
 00591e4c,mercs::uWeapon::vfD8,_ZN5mercs7uWeapon4vfD8Ev
@@ -3665,6 +3667,7 @@ vaddr,name,mangled
 005acddc,mercs::uBioSoundMotionSe::FUN_005acddc,_ZN5mercs17uBioSoundMotionSe12FUN_005acddcEj
 005ace84,mercs::uBioSoundMotionSe::FUN_005ace84,_ZN5mercs17uBioSoundMotionSe12FUN_005ace84EjRK9MtVector3
 005ad0e0,mercs::uBioSoundMotionSe::FUN_005ad0e0,_ZN5mercs17uBioSoundMotionSe12FUN_005ad0e0EP15rLtSoundRequest
+005ad1fc,mercs::uBioSoundMotionSe::FUN_005ad1fc,_ZN5mercs17uBioSoundMotionSe12FUN_005ad1fcEv
 005ad400,mercs::cAttackParam::FUN_005ad400,_ZN5mercs12cAttackParam12FUN_005ad400EPNS_12rAttackParamE
 005ad5b0,mercs::rAttackParam::AttackParam::vf10,_ZN5mercs12rAttackParam11AttackParam4vf10EP14MtPropertyList
 005adb30,mercs::rAttackParam::AttackParam::MyDTI::~MyDTI,_ZN5mercs12rAttackParam11AttackParam5MyDTID1Ev

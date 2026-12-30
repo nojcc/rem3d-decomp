@@ -55,16 +55,21 @@ enum ClassId {
     ID_WP_RKT_LAUNCHER = 0x80050600,
     ID_WP_RKT_LAUNCHER_SHELL = 0x80050601,
     ID_WP_ARCHERY = 0x80050700,
+    ID_WP_ARCHERY_ARROW = 0x80050701,
     ID_WP_KNF_JILL = 0x80050800,
     ID_WP_GND_HAND = 0x80050900,
     ID_WP_GND_FLASH = 0x80050920,
     ID_WP_MINE = 0x80050930,
     ID_LASER_SIGHT = 0x80050a00,
     ID_WP_AXE = 0x80050b00,
+    ID_WP_DYNAMITE = 0x80050b04,
     ID_WP_ARROW = 0x80050b06,
     ID_WP_GND_HAND_EM = 0x80050b12,
     ID_WP_GND_FLASH_EM = 0x80050b13,
+    ID_WP_ROCKET_EM = 0x80050b16,
+    ID_WP_DYNAMITE2 = 0x80050b20,
     ID_WP_ARROW2 = 0x80050b25,
+    ID_WP_ROCKET_EM2 = 0x80050b27,
     ID_WP_GND_HAND_EM_GG = 0x80050c31
 };
 
@@ -73,6 +78,7 @@ enum ClassId {
 enum {
     ID_CATEGORY_MASK = 0xf00f0000,
     ID_KIND_MASK = 0xf00fff00,
+    ID_CLASS_MASK = 0xf00fffff, // all but the second and third digits, which no registered ID uses
     // Keeps the category and the second lowest digit: of a player, which character it is, whatever the costume.
     ID_CHARACTER_MASK = 0xf00f00f0,
     ID_CATEGORY_PLAYER = 0x80010000,
