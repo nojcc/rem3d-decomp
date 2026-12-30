@@ -109,7 +109,8 @@ void uItem::FUN_005615dc() {
     unkD7C.FUN_0049ec64();
 }
 
-// NON_MATCHING: the original keeps one more register for the registration and for true. 1 word short.
+// NON_MATCHING: the original reads the end of the list from the stack on each turn and keeps true and the registration
+// in registers. 93 words against 96, 49 off.
 #ifdef NON_MATCHING
 void uItem::FUN_005615fc(uCharaBase* owner) {
     Unk004e8b24List list = vfC0(owner->getDTI());
@@ -337,7 +338,7 @@ void uItem::vf24() {
 #endif
 
 // NON_MATCHING: the original sets the 0 that it compares with first, and stores Unk00899554's vtable into the link,
-// as uCharaBase's destructor does.
+// as uCharaBase's destructor does. 68 words against 71, 22 off.
 #ifdef NON_MATCHING
 uItem::~uItem() {
     if (sActionCommand::getInstance()) {
