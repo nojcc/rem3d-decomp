@@ -3973,6 +3973,7 @@ address,name,unit
 006a2ad8,_ZN9sResource10RemoteInfo9getPCNameEv,src/engine/sResource
 006a2ae0,_ZN9sResource10RemoteInfo9setPCNameEPKc,src/engine/sResource
 006a2b18,_ZN9sResource10RemoteInfoD0Ev,src/engine/sResource
+006a3348,_ZN9sResource12FUN_006a3348EP9cResourcej,src/engine/sResource
 006a36f4,_ZN9sResource12FUN_006a36f4Ev,src/engine/sResource
 006a39d0,_ZN9sResource12FUN_006a39d0EP9cResourcej,src/engine/sResource
 006a3e44,_ZN9sResource4vf10EP14MtPropertyList,src/engine/sResource

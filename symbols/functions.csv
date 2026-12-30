@@ -7399,6 +7399,7 @@ vaddr,name,mangled
 008073fc,strcpy,strcpy
 0080746c,strlen,strlen
 00807544,__aeabi_memclr4,__aeabi_memclr4
+008075bc,strncpy,strncpy
 00807628,strcmp,strcmp
 00807d98,MtAllocator::vf18,_ZN11MtAllocator4vf18EPKctjt
 008083fc,Unk008083fc::FUN_008083fc,_ZN11Unk008083fc12FUN_008083fcEv

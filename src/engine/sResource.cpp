@@ -1,11 +1,57 @@
 #include "engine/sResource.h"
 
+#include "engine/MtFile.h"
+#include "engine/MtFileStream.h"
 #include "engine/MtPropertyList.h"
 #include "engine/rArchive.h"
 #include "engine/rVramLoadList.h"
 #include "sdk/svc.h"
 #include <stdio.h>
 #include <string.h>
+
+// The lower case of each character.
+extern const int DAT_008bf4bc[];
+// Probably compares two strings without regard to case.
+int FUN_00807d50(const char* left, const char* right);
+
+// Writes a string in lower case. The name is ours.
+static inline void toLower(char* dst, const char* src) {
+    u32 len = strlen(src);
+    for (u32 i = 0; src[i]; ++i) {
+        dst[i] = DAT_008bf4bc[static_cast<signed char>(src[i])];
+    }
+    dst[len] = '\0';
+}
+
+// The ID of the resource of a class at a path: the class's ID and the CRC of the path in lower case. The name is ours.
+static inline u64 makeResourceID(const MtDTI& dti, const char* path) {
+    char lower[264];
+    toLower(lower, path);
+    u32 crc = FUN_00478bfc(lower, 0xffffffff);
+    return (static_cast<u64>(dti.mID) << 32) | crc;
+}
+
+// The quality of a resource by the bits of the mode that ask for one. The name is ours.
+static inline u32 qualityOfMode(u32 mode) {
+    if (mode & 0x8000) {
+        return 4;
+    }
+    if (mode & 0x4000) {
+        return 3;
+    }
+    if (mode & 0x2000) {
+        return 1;
+    }
+    if (mode & 0x1000) {
+        return 0;
+    }
+    return 2;
+}
+
+// Bit 4 of the state: probably that loading failed. The name is ours.
+static inline bool isFailed(const cResource* resource) {
+    return resource->getState(4);
+}
 
 MT_NEW_INSTANCE(sResource::RemoteInfo)
 MT_NEW_INSTANCE(sResource::TypeInfo)
@@ -68,6 +114,75 @@ cResource* FUN_006a3634(sResource* resources, cResource* resource, u32 mode) {
         }
     }
     return 0;
+}
+#endif
+
+void sResource::FUN_006a3348(cResource* resource, u32 probe) {
+    if (resource->mAttr & 0x8000) {
+        return;
+    }
+    cResource** slot = mpResources[static_cast<u32>(resource->mID >> probe) & 0x7ff];
+    for (u32 i = 0; i < 4; ++i) {
+        if (!slot[i]) {
+            slot[i] = resource;
+            return;
+        }
+    }
+    if (probe < 16) {
+        FUN_006a3348(resource, probe + 1);
+    }
+}
+
+#ifdef NON_MATCHING
+// Same code where FUN_006a4a18 is a call. The compiler puts that function into this one while fewer than three
+// functions of this file call it, and the third, the loading thread at 0x6a3a70, is not written.
+cResource* sResource::FUN_006a3700(const MtDTI& dti, const char* path, u64 id, u32 mode) {
+    cResource* resource = static_cast<cResource*>(dti.newInstance());
+    resource->mID = id;
+    u32 quality = qualityOfMode(mode);
+    resource->mQuality = quality;
+    strncpy(resource->mPath, path, sizeof(resource->mPath));
+    {
+        char name[512];
+        FUN_006a3144(name, resource);
+        MtFile file(name, 1);
+        MtFileStream stream(&file);
+        if (stream.vf18()) {
+            resource->mSize = stream.vf48();
+            FUN_006a4a18();
+            if (resource && resource->mSize && resource->vf2C(stream) && resource->vf28()) {
+                resource->mState |= 1;
+                resource->mTag = FUN_00804524(&unk25110);
+            } else {
+                resource->mState |= 0x10;
+            }
+            stream.vf2C();
+        } else if ((resource->mAttr & 4) && (mode & 0x40)) {
+            resource->vf24();
+            resource->mState |= 1;
+            resource->mTag = FUN_00804524(&unk25110);
+        } else {
+            resource->mState |= 0x10;
+        }
+    }
+    if (isFailed(resource)) {
+        delete resource;
+        return 0;
+    }
+    FUN_0064eee4();
+    if (cResource* other = FUN_006a5a00(id, 0)) {
+        if (other->getState(4) || other->getState(6)) {
+            FUN_006a39d0(other, 0);
+        } else {
+            ++other->mRefCount;
+            FUN_0064ef7c();
+            delete resource;
+            return other;
+        }
+    }
+    FUN_006a3348(resource, 0);
+    FUN_0064ef7c();
+    return resource;
 }
 #endif
 
@@ -188,6 +303,142 @@ void sResource::FUN_006a4cac(cResource* resource) {
     FUN_0064ef7c();
 }
 
+#ifdef NON_MATCHING
+// Same code where FUN_006a5a00 is a call. The compiler puts that function into this one while too few functions
+// of this file call it: the others that do are not matched.
+cResource* sResource::vf30(const MtDTI& dti, const char* path, u32 mode) {
+    if (!strlen(path)) {
+        return 0;
+    }
+    u64 id = makeResourceID(dti, path);
+    FUN_0064eee4();
+    cResource* resource = FUN_006a5a00(id, 0);
+    if (resource) {
+        if (resource->getState(4) || resource->getState(6)) {
+            FUN_006a39d0(resource, 0);
+        } else {
+            // The results are not used; probably what tested them was a message that the release build lacks.
+            resource->getDTI();
+            const char* name = resource->mPath;
+            FUN_00807d50(name, path);
+            ++resource->mRefCount;
+            FUN_0064ef7c();
+            return resource;
+        }
+    }
+    FUN_0064ef7c();
+    if (mode & 0x80) {
+        return 0;
+    }
+    if (mode & 0x200) {
+        return FUN_006a5c5c(dti, path, 0, 2);
+    }
+    if (unkC033) {
+        mode |= 0x20;
+    }
+    if (mode & 1) {
+        resource = FUN_006a3700(dti, path, id, mode);
+    }
+    if (mode & 2) {
+        resource = FUN_006a5ad4(dti, path, id, mode);
+    }
+    if (!resource) {
+        return 0;
+    }
+    if (mode & 0x100) {
+        resource->mAttr |= 0x800;
+    }
+    return resource;
+}
+#endif
+
+#ifdef NON_MATCHING
+// Same code where FUN_006a4a18 is a call. The compiler puts that function into this one while fewer than three
+// functions of this file call it, and the third, the loading thread at 0x6a3a70, is not written.
+cResource* sResource::vf34(MtStream& stream, const MtDTI& dti, const char* path, u32 quality) {
+    if (!strlen(path)) {
+        return 0;
+    }
+    u64 id = makeResourceID(dti, path);
+    FUN_0064eee4();
+    if (cResource* found = FUN_006a5a00(id, 0)) {
+        if (found->getState(4) || found->getState(6)) {
+            FUN_006a39d0(found, 0);
+        } else {
+            ++found->mRefCount;
+            FUN_0064ef7c();
+            return found;
+        }
+    }
+    FUN_0064ef7c();
+    cResource* resource = static_cast<cResource*>(dti.newInstance());
+    cResource& loaded = *resource;
+    loaded.mID = id;
+    loaded.mSize = stream.vf48();
+    loaded.mAttr |= 0x80;
+    loaded.mQuality = quality;
+    strncpy(loaded.mPath, path, sizeof(loaded.mPath));
+    FUN_0064eee4();
+    if (cResource* other = FUN_006a5a00(id, 0)) {
+        if (other->getState(4) || other->getState(6)) {
+            FUN_006a39d0(other, 0);
+        } else {
+            ++other->mRefCount;
+            FUN_0064ef7c();
+            delete resource;
+            return other;
+        }
+    }
+    FUN_006a3348(resource, 0);
+    FUN_0064ef7c();
+    FUN_006a4a18();
+    if (resource) {
+        if (resource->mSize && resource->vf2C(stream) && resource->vf28()) {
+            resource->mState |= 1;
+            resource->mTag = FUN_00804524(&unk25110);
+            return resource;
+        }
+        resource->FUN_00697960();
+    }
+    return 0;
+}
+#endif
+
+#ifdef NON_MATCHING
+// Same code where FUN_006a5a00 is a call, as at vf30.
+cResource* sResource::vf38(u64 id) {
+    FUN_0064eee4();
+    if (cResource* resource = FUN_006a5a00(id, 0)) {
+        if (resource->getState(4) || resource->getState(6)) {
+            FUN_006a39d0(resource, 0);
+        } else {
+            ++resource->mRefCount;
+            FUN_0064ef7c();
+            return resource;
+        }
+    }
+    FUN_0064ef7c();
+    return 0;
+}
+#endif
+
+#ifdef NON_MATCHING
+// Same code where FUN_006a39d0 is a call. The compiler puts that function into this one while too few functions of
+// this file call it: the others that do are not matched.
+void sResource::vf3C(cResource* resource) {
+    bool release = false;
+    FUN_0064eee4();
+    if (--resource->mRefCount == 0) {
+        FUN_006a39d0(resource, 0);
+        release = true;
+    }
+    FUN_0064ef7c();
+    if (release) {
+        delete resource;
+    }
+}
+#endif
+
 bool sResource::FUN_006a4bdc(u64 id) {
     bool found = false;
     FUN_0064eee4();
@@ -215,6 +466,76 @@ cResource* sResource::FUN_006a5a00(u64 id, u32 probe) {
     }
     return 0;
 }
+
+#ifdef NON_MATCHING
+// Same code where FUN_006a3348 is a call. The compiler puts that function into this one while only this and
+// FUN_006a5c5c call it here.
+cResource* sResource::FUN_006a5ad4(const MtDTI& dti, const char* path, u64 id, u32 mode) {
+    cResource* resource = static_cast<cResource*>(dti.newInstance());
+    resource->mID = id;
+    u32 quality = qualityOfMode(mode);
+    resource->mQuality = quality;
+    resource->mAttr |= 0x200;
+    strncpy(resource->mPath, path, sizeof(resource->mPath));
+    FUN_0064eee4();
+    if (cResource* other = FUN_006a5a00(id, 0)) {
+        if (other->getState(4) || other->getState(6)) {
+            FUN_006a39d0(other, 0);
+        } else {
+            ++other->mRefCount;
+            FUN_0064ef7c();
+            delete resource;
+            return other;
+        }
+    }
+    FUN_006a3348(resource, 0);
+    mpLoadQueue[unkD074++] = resource;
+    ++resource->mRefCount;
+    if (!unkD0BC) {
+        unkC050.FUN_008083fc();
+    }
+    FUN_0064ef7c();
+    return resource;
+}
+#endif
+
+#ifdef NON_MATCHING
+// Same code where FUN_006a3348 is a call, as at FUN_006a5ad4.
+cResource* sResource::FUN_006a5c5c(const MtDTI& dti, const char* path, u32 size, u32 quality) {
+    u64 id = makeResourceID(dti, path);
+    FUN_0064eee4();
+    if (cResource* found = FUN_006a5a00(id, 0)) {
+        if (found->getState(4) || found->getState(6)) {
+            FUN_006a39d0(found, 0);
+        } else {
+            ++found->mRefCount;
+            FUN_0064ef7c();
+            return found;
+        }
+    }
+    FUN_0064ef7c();
+    cResource* resource = static_cast<cResource*>(dti.newInstance());
+    resource->mSize = size;
+    resource->mID = id;
+    resource->mAttr |= 0x80;
+    resource->mQuality = quality;
+    strncpy(resource->mPath, path, sizeof(resource->mPath));
+    FUN_0064eee4();
+    if (cResource* other = FUN_006a5a00(id, 0)) {
+        if (other->getState(4) || other->getState(6)) {
+            FUN_006a39d0(other, 0);
+        } else {
+            ++other->mRefCount;
+            FUN_0064ef7c();
+            delete resource;
+            return other;
+        }
+    }
+    FUN_006a3348(resource, 0);
+    FUN_0064ef7c();
+    return resource;
+}
+#endif
 
 void sResource::TypeInfo::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mAttr", &mAttr, MtProperty::ATTR_READ_ONLY));

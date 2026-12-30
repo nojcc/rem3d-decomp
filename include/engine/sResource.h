@@ -3,8 +3,10 @@
 
 #include "engine/cResource.h"
 #include "engine/MtString.h"
+#include "engine/Unk0089b074.h"
 #include "engine/cSystem.h"
 
+class MtStream;
 class rVramLoadList;
 
 // Loads and keeps the resources.
@@ -44,8 +46,9 @@ class sResource : public cSystem {
     virtual void vf2C();
     // Probably loads the resource of a class at a path.
     virtual cResource* vf30(const MtDTI& dti, const char* path, u32 mode);
-    virtual void vf34();                    // arguments not known
-    virtual void vf38();                    // arguments not known
+    // Probably loads the resource of a class at a path from a stream.
+    virtual cResource* vf34(MtStream& stream, const MtDTI& dti, const char* path, u32 quality);
+    virtual cResource* vf38(u64 id);        // probably the resource that has the ID, with a reference added
     virtual void vf3C(cResource* resource); // probably releases it
 
     // Probably where resources are taken from on another computer. The names of mEnable, mPCName and mFolderName are
@@ -92,8 +95,14 @@ class sResource : public cSystem {
     void FUN_006a4a18(); // probably, on the thread that loads, waits while another has asked it to stop
     void FUN_006a4b30(); // probably lets loading go on
     void FUN_006a4b44(u32 value);
-    void FUN_006a4b58();                        // probably stops loading, waiting until it has stopped
-    void FUN_006a4cac(cResource* resource);     // adds a reference
+    void FUN_006a4b58();                                // probably stops loading, waiting until it has stopped
+    void FUN_006a4cac(cResource* resource);             // adds a reference
+    void FUN_006a3144(char* path, cResource* resource); // probably writes the resource's file name
+    void FUN_006a3348(cResource* resource, u32 probe);  // probably puts a resource into the table
+    // Probably three ways to make the resource of a class that the table does not have.
+    cResource* FUN_006a3700(const MtDTI& dti, const char* path, u64 id, u32 mode);
+    cResource* FUN_006a5ad4(const MtDTI& dti, const char* path, u64 id, u32 mode);
+    cResource* FUN_006a5c5c(const MtDTI& dti, const char* path, u32 size, u32 quality);
     bool FUN_006a4bdc(u64 id);                  // whether one of the lists has the ID
     cResource* FUN_006a5a00(u64 id, u32 probe); // the resource in the table that has the ID
     // Whether something is being loaded, probably. The name is ours.
@@ -130,11 +139,14 @@ class sResource : public cSystem {
     char unkC02C[4];
     bool mOptimizeEnable;
     bool mBuildComplete;
-    char unkC032[3];
+    char unkC032;
+    bool unkC033;
+    char unkC034;
     bool mAutoUpdate;
     char unkC036[0xa];
     u32 unkC040; // probably the id of the thread that loads
-    char unkC044[0x10];
+    char unkC044[0xc];
+    Unk008083fc unkC050; // probably wakes the thread that loads
     u32 mLoaderWaitTime;
     u32 mLoaderActiveTime;
     bool unkC05C;
@@ -143,11 +155,14 @@ class sResource : public cSystem {
     VramLoadNode* mpVramLoadTop;
     VramLoadNode* mpVramLoadNodes;
     VramLoadNode** mppVramLoadFree; // the nodes, those in use first
-    char unkC070[0x1004];
-    u32 unkD074;
+    char unkC070[4];
+    cResource* mpLoadQueue[0x400]; // the resources to load
+    u32 unkD074;                   // how many are in mpLoadQueue
     char unkD078[0x44];
     bool unkD0BC;
-    char unkD0BD[0x1805b];
+    char unkD0BD[0x18053];
+    s32 unk25110; // counts the resources that have been loaded, for mTag
+    char unk25114[4];
 };
 
 // Probably the resource system's copy of a resource whose attributes have bit 3.
