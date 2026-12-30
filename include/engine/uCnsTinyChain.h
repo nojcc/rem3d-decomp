@@ -4,6 +4,7 @@
 #include "engine/MtGeomCapsule.h"
 #include "engine/MtGeomSphere.h"
 #include "engine/MtMath.h"
+#include "engine/MtOBB.h"
 #include "engine/MtRayY.h"
 #include "engine/rCnsTinyChain.h"
 #include "engine/uChain.h"
@@ -149,6 +150,13 @@ class uCnsTinyChain : public uCnsGroup {
         virtual cNode* vf38(u32 no);
         virtual void vf3C();
 
+        // Probably bounces pos, where a joint was, off what the joint met at from, along normal.
+        void FUN_0020ed58(const MtVector3& from, MtVector3& pos, const MtVector3& normal);
+        // Probably slows pos by friction along the plane that normal stands on.
+        void FUN_0020f9f0(const MtVector3& from, MtVector3& pos, const MtVector3& normal);
+        void FUN_00210068(u32 no); // tests joint no against mpModelColRes
+        void FUN_002102bc();       // gives mNode the chain's shapes
+
         // The accessors of the properties "AttrCollision" and "AttrForce". The names are ours.
         u32 FUN_0021192c() {
             return mAttr & 0xff;
@@ -203,6 +211,10 @@ class uCnsTinyChain : public uCnsGroup {
     Unk00623d0c* FUN_0021596c();
     void FUN_002159dc(Unk00623d0c* res);
     void FUN_00215a68(rCnsTinyChain* res); // takes over the resource's values
+    // The shapes of mpModelColRes where the joints of mpModelCol are.
+    MtCapsule FUN_0020d310(const Unk00623d0c::Info& info);
+    MtSphere FUN_002165cc(const Unk00623d0c::Info& info);
+    MtOBB FUN_00216238(const Unk00623d0c::Info& info);
     // What sCollision calls for each thing a chain's joint meets.
     void FUN_00215e0c(u32 other, nCollision::cCollisionNodeObject* object, nCollision::cCollisionNode* node,
                       const MtRayHit* hit, u32 unk1, u32 unk2, u32 no, u32 unk3);

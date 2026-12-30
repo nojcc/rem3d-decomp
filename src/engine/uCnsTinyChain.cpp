@@ -1,5 +1,6 @@
 #include "engine/uCnsTinyChain.h"
 
+#include "engine/MtIntersect.h"
 #include "engine/MtPropertyList.h"
 #include "engine/cResource.h"
 
@@ -88,6 +89,29 @@ void uCnsTinyChain::cChainGroup::vf34() {
     mpChainOwner->vf7C();
 }
 
+// NON_MATCHING: the original loads normal's x and z before its y and orders the float instructions differently;
+// 0x20f9f0, same size, 35 words off.
+#ifdef NON_MATCHING
+void uCnsTinyChain::cChainGroup::FUN_0020f9f0(const MtVector3& from, MtVector3& pos, const MtVector3& normal) {
+    MtVector3 dir = from - pos;
+    MtVector3 n = normal;
+    f32 lenSq = dir.lengthSq();
+    f32 normalLenSq = n.lengthSq();
+    if (lenSq > 0.0f && normalLenSq > 0.0f) {
+        f32 len = sqrtf(lenSq);
+        f32 normalLen = sqrtf(normalLenSq);
+        dir *= 1.0f / len;
+        n *= 1.0f / normalLen;
+        f32 slide = 1.0f - fabsf(MtDot(dir, n));
+        if (slide > 0.0f) {
+            MtVector3 along = MtCross(MtCross(dir, n), n);
+            along *= mFrictionCoef * slide * (normalLen * len);
+            pos -= along;
+        }
+    }
+}
+#endif
+
 void uCnsTinyChain::cChainGroup::vf10(MtPropertyList* list) {
     cGroup::vf10(list);
     list->FUN_002234b8(MtProperty(this, "AttrCollision", MtProperty::TYPE_U32, &cChainGroup::FUN_0021192c,
@@ -112,6 +136,128 @@ void uCnsTinyChain::cChainGroup::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mColType", &mColType));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }
+
+// NON_MATCHING: ours inlines FUN_002165cc and FUN_00216238, which the original calls (0x210068).
+#ifdef NON_MATCHING
+void uCnsTinyChain::cChainGroup::FUN_00210068(u32 no) {
+    cChainNode* node = mpChainNodes[no];
+    MtRayHit hit;
+    MtSphere sphere;
+    sphere.pos.x = node->mMat.v[3].x;
+    sphere.pos.y = node->mMat.v[3].y;
+    sphere.pos.z = node->mMat.v[3].z;
+    sphere.r = node->mR;
+    u32 num = mpChainOwner->mpModelColRes ? mpChainOwner->mpModelColRes->mColInfoNum : 0;
+    for (u32 i = 0; i < num; i++) {
+        const Unk00623d0c::Info* info = mpChainOwner->mpModelColRes->getInfo(i);
+        switch (info->mType) {
+            case 0:
+                Unk001a0bcc::FUN_001b5a20(sphere, mpChainOwner->FUN_002165cc(*info), &hit, 0);
+                break;
+            case 1:
+                Unk001a0bcc::FUN_001b67e0(mpChainOwner->FUN_0020d310(*info), sphere, 0, &hit);
+                break;
+            case 3:
+                Unk001a0bcc::FUN_001ad978(mpChainOwner->FUN_00216238(*info), sphere, 0, &hit);
+                break;
+            default:
+                hit.unk28 = false;
+                break;
+        }
+        if (hit.unk28) {
+            node->unk170 |= 2;
+            hit.normal *= hit.unk20;
+            if (node->mAttach == 0) {
+                FUN_0020ed58(MtVector3(node->mMat.v[3]), node->unkB0, hit.normal);
+                node->mMat.v[3] += MtVector4(hit.normal.x, hit.normal.y, hit.normal.z, 0.0f);
+                FUN_0020f9f0(MtVector3(node->mMat.v[3]), node->unkB0, hit.normal);
+            }
+        }
+    }
+}
+#endif
+
+// NON_MATCHING: the original stores mColGroup through the node's address, as where a call was (0x2103d8), and sets
+// r0 before r1 for the call of FUN_0013a618 (0x2103e0).
+#ifdef NON_MATCHING
+void uCnsTinyChain::cChainGroup::FUN_002102bc() {
+    if (mAttr & 0x30) {
+        if (unk180) {
+            unk180 = false;
+            mNode.vf5C();
+            for (u32 i = 0; i < mNodeNum; i++) {
+                cChainNode* node = mpChainNodes[i];
+                switch (node->mShapeObject) {
+                    case 2:
+                        if (i != mNodeNum - 1) {
+                            mNode.FUN_00139ffc(&node->unk118, -1, -1, 0, 0, 0);
+                        }
+                        break;
+                    case 1:
+                        mNode.FUN_00139ffc(&node->unk150, -1, -1, 0, 0, 0);
+                        break;
+                    default:
+                        mNode.FUN_00139ffc(0, -1, -1, 0, 0, 0);
+                        break;
+                }
+            }
+        }
+        mNode.setUnk60(mColAttribute);
+        mNode.unk5C = mColGroup;
+        mNode.FUN_0013a618(this);
+        for (u32 i = 0; i < mNodeNum; i++) {
+            cChainNode* node = mpChainNodes[i];
+            switch (node->mShapeObject) {
+                case 2:
+                    if (i != mNodeNum - 1) {
+                        cChainNode* next = mpChainNodes[i + 1];
+                        node->unk108 = DAT_008edab0;
+                        next->unk108 = DAT_008edab0;
+                        node->unk118.mCapsule.p0 = node->mMat.v[3];
+                        node->unk118.mCapsule.p1 = next->mMat.v[3];
+                        node->unk118.mCapsule.r = node->mR;
+                    }
+                    break;
+                case 1:
+                    node->unk108 = DAT_008edab0;
+                    node->unk150.mSphere.pos.x = node->mMat.v[3].x;
+                    node->unk150.mSphere.pos.y = node->mMat.v[3].y;
+                    node->unk150.mSphere.pos.z = node->mMat.v[3].z;
+                    node->unk150.mSphere.r = node->mR;
+                    break;
+            }
+        }
+        mpChainOwner->vf90(this);
+    }
+}
+#endif
+
+// NON_MATCHING: the original gives the two unions of the sine and cosine lookups one stack slot, ours two, and
+// it loads joint->mOffset without first taking its address (0x213df0).
+#ifdef NON_MATCHING
+void uCnsTinyChain::cChainGroup::vf30() {
+    uModel* model = mpChainOwner->vf68();
+    if (model && unk18) {
+        unkE8 = 0.0f;
+        for (u32 i = 0; i < mNodeNum; i++) {
+            cChainNode* node = mpChainNodes[i];
+            uModel::Joint* joint = model->getJoint(node->mJointNo);
+            if (joint) {
+                node->mMat = joint->unk08;
+                mpChainNodes[i]->unkB0 = MtVector3(joint->unk08.v[3]);
+                if (i != 0) {
+                    mpChainNodes[i - 1]->FUN_0020cee4(joint->mTrans.length());
+                    unkE8 += mpChainNodes[i - 1]->mLen;
+                }
+                if (i < mNodeNum - 1) {
+                    uModel::Joint* next = model->getJoint(mpChainNodes[i + 1]->mJointNo);
+                    mpChainNodes[i]->unkE0 = next->mOffset.getNormalized();
+                }
+            }
+        }
+    }
+}
+#endif
 
 uCnsTinyChain::cChainGroup::cChainGroup(uCnsTinyChain* owner, u32 no)
     : cGroup(owner), mAttr(0), mColAttribute(-1), mColGroup(1), mColType(1), mGravity(0.0f, -980.0f, 0.0f),
@@ -306,8 +452,120 @@ void uCnsTinyChain::vf20() {
     }
 }
 
+// NON_MATCHING: the original branches around the store for the first joint's parent (0x216028) and around the
+// loop over the shapes (0x2160b8), where ours uses conditional instructions, and it reads unk06 without masking
+// it to its 12 bits.
+#ifdef NON_MATCHING
+void uCnsTinyChain::vf7C() {
+    uModel* model = vf68();
+    if (model) {
+        model->unkC89 = true;
+        for (u32 i = 0; i < mGroupNum; i++) {
+            cChainGroup* group = mpChainGroups[i];
+            bool fixed = false;
+            for (s32 j = group->mNodeNum - 1; j >= 0; j--) {
+                cChainNode* node = group->mpChainNodes[j];
+                if (fixed) {
+                    node->unkF8 = 1;
+                } else if (node->mAttach == 1) {
+                    fixed = true;
+                    node->unkF8 = 1;
+                }
+            }
+        }
+        u8 used[256];
+        memset(used, 0, sizeof(used));
+        for (u32 i = 0; i < mGroupNum; i++) {
+            cChainGroup* group = mpChainGroups[i];
+            if (group->mNodeNum) {
+                uModel::Joint* joint = model->getJoint(group->mpChainNodes[0]->mJointNo);
+                if (joint && joint->FUN_00719d9c() != 255) {
+                    used[joint->FUN_00719d9c()] = 1;
+                }
+                for (u32 j = 0; j < group->mNodeNum; j++) {
+                    cChainNode* node = group->mpChainNodes[j];
+                    if (node->mAttach == 3 && model->getJoint(node->mJointNo)) {
+                        used[model->getJointIndex(node->mRefJntNo)] = 1;
+                    }
+                }
+            }
+        }
+        if (mpModelColRes) {
+            u32 num = mpModelColRes->mColInfoNum;
+            for (u32 i = 0; i < num; i++) {
+                if (mpModelColRes->getInfo(i)->mType == 1) {
+                    used[model->getJointIndex(mpModelColRes->getInfo(i)->unk06)] = 1;
+                }
+                used[model->getJointIndex(mpModelColRes->getInfo(i)->mJointNo)] = 1;
+            }
+        }
+        unk1EC = 0;
+        for (u32 i = 0; i < 256; i++) {
+            if (used[i]) {
+                unk1EC++;
+            }
+        }
+        if (unk1F0) {
+            DTI.FUN_008048e0()->memFree(unk1F0);
+        }
+        if (unk1EC) {
+            unk1F0 = static_cast<u8*>(DTI.FUN_008048e0()->memAlloc(unk1EC, 16));
+            u32 num = 0;
+            for (u32 i = 0; i < 256; i++) {
+                if (used[i]) {
+                    unk1F0[num++] = i;
+                }
+            }
+        } else {
+            unk1F0 = 0;
+        }
+    }
+}
+#endif
+
 void uCnsTinyChain::vf54(uModel::Joint* joint, uModel* model) {
 }
+
+// NON_MATCHING: the original has the whole matrix product inline (0x216238); ours calls rowTimes.
+#ifdef NON_MATCHING
+MtOBB uCnsTinyChain::FUN_00216238(const Unk00623d0c::Info& info) {
+    uModel::Joint* joint = mpModelCol->getJoint(info.mJointNo);
+    MtMatrix coord;
+    rotationXYZ(info.unk30.x, info.unk30.y, info.unk30.z, coord);
+    coord.v[3] = MtVector4(info.unk10.x, info.unk10.y, info.unk10.z, 0.0f);
+    if (joint) {
+        coord = product(coord, joint->unk08);
+    }
+    MtOBB box;
+    box.extent = info.unk20;
+    box.coord = coord;
+    return box;
+}
+#endif
+
+// NON_MATCHING: the original returns the four floats in s0 to s3, ours through a pointer, as MtSphere has a copy
+// constructor; its loads are also ordered differently (0x2165cc).
+#ifdef NON_MATCHING
+MtSphere uCnsTinyChain::FUN_002165cc(const Unk00623d0c::Info& info) {
+    uModel::Joint* joint = mpModelCol->getJoint(info.mJointNo);
+    f32 x = info.unk10.x, y = info.unk10.y, z = info.unk10.z;
+    if (joint) {
+        const MtMatrix& m = joint->unk08;
+        f32 px = m.v[3].x + m.v[0].x * x + (m.v[1].x * y + m.v[2].x * z);
+        f32 py = m.v[3].y + m.v[0].y * x + (m.v[1].y * y + m.v[2].y * z);
+        f32 pz = m.v[3].z + m.v[0].z * x + (m.v[1].z * y + m.v[2].z * z);
+        x = px;
+        y = py;
+        z = pz;
+    }
+    MtSphere sphere;
+    sphere.pos.x = x;
+    sphere.pos.y = y;
+    sphere.pos.z = z;
+    sphere.r = info.unk2C;
+    return sphere;
+}
+#endif
 
 uCnsTinyChain::uCnsTinyChain()
     : mAttr(0), mStepTime(0.016666f), mGravityScaling(1.0f), mGlobalTransForceCoef(1.0f), mGlobalDamping(0.0f),
