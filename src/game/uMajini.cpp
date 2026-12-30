@@ -1,4 +1,5 @@
 #include "game/uMajini.h"
+#include "engine/MtMath.h"
 #include "engine/Unk0066de50.h"
 #include "game/cCharaStateManager.h"
 #include "game/classId.h"
@@ -338,6 +339,21 @@ bool uMajini::vfE0(u32 state) {
 
 bool uMajini::vfF4() {
     return unk1444 == 2;
+}
+
+bool uMajini::vf128() {
+    bool result = false;
+    if (FUN_004f90c4()) {
+        return false;
+    }
+    if (mpTarget) {
+        if (MtAbs(FUN_004e6cb4(static_cast<uCoord*>(mpTarget)->mPos) * MT_RAD_TO_DEG) >= mCheckTurn180Angle) {
+            if (!FUN_004f1ea0(mPos, static_cast<uCoord*>(mpTarget)->mPos)) {
+                result = true;
+            }
+        }
+    }
+    return result;
 }
 
 #ifdef NON_MATCHING

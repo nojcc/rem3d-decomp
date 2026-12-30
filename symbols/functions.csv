@@ -3470,6 +3470,7 @@ vaddr,name,mangled
 00575bd4,mercs::uMajini::FUN_00575bd4,_ZN5mercs7uMajini12FUN_00575bd4Ev
 005763f0,mercs::uMajini::vfF4,_ZN5mercs7uMajini4vfF4Ev
 00576408,mercs::uMajini::FUN_00576408,_ZN5mercs7uMajini12FUN_00576408Ejjfff
+00577af4,mercs::uMajini::vf128,_ZN5mercs7uMajini5vf128Ev
 00577b84,mercs::uMajini::vf94,_ZN5mercs7uMajini4vf94ERKNS_11Unk00498bf0E
 00577b8c,mercs::uMajini::vfE0,_ZN5mercs7uMajini4vfE0Ej
 00577dbc,mercs::uMajini::FUN_00577dbc,_ZN5mercs7uMajini12FUN_00577dbcEjj

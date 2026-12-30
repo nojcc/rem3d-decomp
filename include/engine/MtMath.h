@@ -20,6 +20,17 @@ template <class T> inline T MtMax(T a, T b) {
     return a > b ? a : b;
 }
 
+// The absolute value, made by clearing the sign. The name is ours.
+inline f32 MtAbs(f32 x) {
+    union {
+        f32 f;
+        u32 u;
+    } value;
+    value.f = x;
+    value.u &= 0x7fffffff;
+    return value.f;
+}
+
 // Whether a is less than b. The name is ours.
 template <class T> inline bool MtIsLess(const T& a, const T& b) {
     return a < b;

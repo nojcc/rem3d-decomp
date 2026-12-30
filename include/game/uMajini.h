@@ -43,7 +43,7 @@ class uMajini : public uMerceEnemy {
     virtual void vf120();
     // The original has zero in the slot of vf124: nothing is known of its body.
     virtual void vf124();
-    virtual void vf128();
+    virtual bool vf128(); // probably whether it must turn around to face its target
     virtual void vf12C();
     virtual void vf130();
     virtual void vf134();

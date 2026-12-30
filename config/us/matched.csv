@@ -2658,6 +2658,7 @@ address,name,unit
 0056e230,_ZN5mercs9ClimbOver4vf2CEPNS_10uCharaBaseE,src/game/PlayerActionState
 005763f0,_ZN5mercs7uMajini4vfF4Ev,src/game/uMajini
 00576408,_ZN5mercs7uMajini12FUN_00576408Ejjfff,src/game/uMajini
+00577af4,_ZN5mercs7uMajini5vf128Ev,src/game/uMajini
 00577b84,_ZN5mercs7uMajini4vf94ERKNS_11Unk00498bf0E,src/game/uMajini
 00577b8c,_ZN5mercs7uMajini4vfE0Ej,src/game/uMajini
 005788e4,_ZN5mercs7uMajini12FUN_005788e4Ej,src/game/uMajini
