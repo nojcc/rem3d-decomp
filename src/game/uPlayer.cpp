@@ -293,6 +293,82 @@ void uPlayer::FUN_00588f94(u32 id) {
 }
 
 #ifdef NON_MATCHING
+// The original builds the table with code, making each ID from the one before it and storing it with its number by one
+// strd, and keeps the 8 of the search in a saved register; here the table is copied from constant data.
+s32 uPlayer::FUN_00587fb8(u32 state, u8 no) {
+    s32 result = -1;
+    switch (state) {
+        case 4:
+        case 5:
+            result = 0x4a;
+            break;
+        case 6:
+            result = 0x4e;
+            break;
+        case 7:
+            result = 0x50;
+            break;
+        case 8:
+        case 9:
+            result = 0x4d;
+            break;
+        case 10:
+            result = 0x51;
+            break;
+        case 11:
+            result = 0x4b;
+            break;
+        default:
+            if (state == 16 || state == 17) {
+                struct {
+                    s32 base;
+                    u32 id;
+                } table[8] = { { 0, ID_PL_CHRIS }, { 8, ID_PL_JILL },   { 16, ID_PL_REBECCA }, { 24, ID_PL_CLAIRE },
+                               { 32, ID_PL_HUNK }, { 40, ID_PL_BARRY }, { 48, ID_PL_KRAUSER }, { 56, ID_PL_WESKER } };
+                u32 id = FUN_006fc83c() & ID_CHARACTER_MASK;
+                u32 type = no;
+                if (mSkillManager->FUN_005aa234()) {
+                    switch (type) {
+                        case 1:
+                        case 2:
+                        case 4:
+                            type = 6;
+                            break;
+                        case 3:
+                        case 5:
+                            type = 7;
+                            break;
+                    }
+                }
+                switch (type) {
+                    case 1:
+                    case 2:
+                    case 3:
+                    case 4:
+                    case 5:
+                    case 6:
+                    case 7:
+                    case 8:
+                        for (s32 i = 0; i < 8; i++) {
+                            if (table[i].id == id) {
+                                result = table[i].base + type - 1;
+                                break;
+                            }
+                        }
+                        break;
+                    case 9:
+                    case 10:
+                        result = 0x40;
+                        break;
+                }
+            } else if (state == 56) {
+                result = 0x48;
+            }
+            break;
+    }
+    return result;
+}
+
 // The original keeps the 0 it stores to unkF4A in a saved register from before the last test of FUN_0070db2c; here the
 // 0 is made after the stores to unkF44 and unkF48, so one register fewer is saved and arg2 is kept in r8, not r9.
 void uPlayer::FUN_00587288(uCharaBase* chara, u32 arg1, u32 arg2) {
