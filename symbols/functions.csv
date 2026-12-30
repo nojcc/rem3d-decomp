@@ -69,6 +69,11 @@ vaddr,name,mangled
 0012f1e8,cAIFSMNode::MyDTI::~MyDTI,_ZN10cAIFSMNode5MyDTID1Ev
 0012f1ec,cAIFSMNode::vf18,_ZN10cAIFSMNode4vf18Ev
 0012f3d0,cAIFSMNode::~cAIFSMNode,_ZN10cAIFSMNodeD0Ev
+0012f47c,cAIService::vf10,_ZN10cAIService4vf10EP14MtPropertyList
+0012f53c,cAIService::vf1C,_ZN10cAIService4vf1CEv
+0012f544,cAIService::vf18,_ZN10cAIService4vf18Ev
+0012f5a8,cAIService::~cAIService,_ZN10cAIServiceD0Ev
+0012f628,cAIService::~cAIService,_ZN10cAIServiceD1Ev
 0012f6d0,cGUIObject::vf30,_ZN10cGUIObject4vf30ERK8MtMatrix
 0012f75c,cGUIObject::setVisible,_ZN10cGUIObject10setVisibleEb
 0012f918,cGUIObject::setFixFrame,_ZN10cGUIObject11setFixFrameEb

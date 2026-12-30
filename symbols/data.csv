@@ -270,6 +270,7 @@ vaddr,name,unit
 0083f468,.constdata,src/engine/MtGeomTriangle
 0083f714,.constdata,src/engine/MtNetObject
 0083f748,.constdata,src/engine/cAIPacket
+0083f7f4,.constdata,src/engine/cAIService
 0083f8dc,.constdata,src/engine/cAITask
 0083f9f8,.constdata,src/engine/CoprocessorObject
 0083fa38,.constdata,src/engine/cGUIFontFilter
@@ -359,6 +360,7 @@ vaddr,name,unit
 008586e0,_ZTV10cAIFSMData,
 00858700,_ZTV10cAIFSMLink,
 00858724,_ZTV10cAIFSMNode,
+0085874c,_ZTV10cAIService,
 0085877c,_ZTV10cGUIObject,
 008587c8,_ZTV10cGUIVarInt,
 008587f4,_ZTV11Unk008587fc,

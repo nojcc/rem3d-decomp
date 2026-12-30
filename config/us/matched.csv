@@ -42,6 +42,11 @@ address,name,unit
 0012f1e8,_ZN10cAIFSMNode5MyDTID1Ev,src/engine/rAIFSM
 0012f3b8,_ZN10cAIFSMNode12FUN_0012f3b8EP10cAIFSMLinkj,src/engine/rAIFSM
 0012f3d0,_ZN10cAIFSMNodeD0Ev,src/engine/rAIFSM
+0012f47c,_ZN10cAIService4vf10EP14MtPropertyList,src/engine/cAIService
+0012f53c,_ZN10cAIService4vf1CEv,src/engine/cAIService
+0012f544,_ZN10cAIService4vf18Ev,src/engine/cAIService
+0012f5a8,_ZN10cAIServiceD0Ev,src/engine/cAIService
+0012f628,_ZN10cAIServiceD1Ev,src/engine/cAIService
 0012f6d0,_ZN10cGUIObject4vf30ERK8MtMatrix,src/engine/cGUIObject
 0012f75c,_ZN10cGUIObject10setVisibleEb,src/engine/cGUIObject
 0012f918,_ZN10cGUIObject11setFixFrameEb,src/engine/cGUIObject

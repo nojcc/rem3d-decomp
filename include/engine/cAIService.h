@@ -14,6 +14,8 @@ class cAIService : public cAIObject {
     virtual void vf10(MtPropertyList* list);
     virtual void vf18();
     virtual void vf1C(); // called by sAI, see unk08
+    virtual void vf20();
+    virtual void vf24();
 
     MtString mName;
     u32 unk08; // bit 0: updated by sAI::FUN_004683c0 and not sAI::vf1C; bit 1: not while the game is paused
