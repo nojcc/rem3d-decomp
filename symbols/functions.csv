@@ -3703,6 +3703,7 @@ vaddr,name,mangled
 00583098,mercs::uPlayer::vf94,_ZN5mercs7uPlayer4vf94ERKNS_11Unk00498bf0E
 005830f8,mercs::uPlayer::vfBC,_ZN5mercs7uPlayer4vfBCERKNS_11Unk00498bf0E
 0058322c,mercs::uPlayer::FUN_0058322c,_ZN5mercs7uPlayer12FUN_0058322cEv
+00583454,mercs::Upper::WaitState::vf18,_ZN5mercs5Upper9WaitState4vf18EPNS_10uCharaBaseEjPKv
 00583460,mercs::uPlayer::FUN_00583460,_ZN5mercs7uPlayer12FUN_00583460Ej
 0058394c,mercs::cMajiniStateNeckHang_PL::vf30,_ZN5mercs23cMajiniStateNeckHang_PL4vf30EPNS_10uCharaBaseE
 005839d4,mercs::uPlayer::FUN_005839d4,_ZN5mercs7uPlayer12FUN_005839d4EP8MtObject
