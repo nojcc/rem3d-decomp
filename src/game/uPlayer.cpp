@@ -73,6 +73,10 @@ void uPlayer::vf2C(cDraw* context) {
     uCharaBase::vf2C(context);
 }
 
+Unk0089211c::Unk0089211c(uPlayer* player, u32 id) : mpPlayer(player) {
+    FUN_0025eb64(id, MtString(""));
+}
+
 void Unk0089211c::FUN_00582148(u16 value) {
     if (mpPlayer && sNetworkManage::getInstance()->FUN_005e37fc()) {
         cPlayerRecoverySyncData data;
@@ -479,6 +483,22 @@ void uPlayer::vfAC(u32 no) {
     mUpperStateManager.FUN_00517a84(no);
 }
 
+// The original copies the three analog inputs through float registers, component by component, and stores
+// cRemoteCall's vtable pointer into the call again after the send.
+void Unk0089211c::FUN_00581f00() {
+    if (mpPlayer && sNetworkManage::getInstance()->FUN_005e37fc() && mpPlayer->unkCC0 != 3 &&
+        (sNetworkManage::getInstance()->FUN_005e35cc() || mpPlayer->unkCC0 == 1)) {
+        cPlayerPadSyncData data;
+        data.mMoveAnalog = mpPlayer->mMoveAnalog;
+        data.mRotateAnalog = mpPlayer->mRotateAnalog;
+        data.mAimAnalog = mpPlayer->mAimAnalog;
+        data.mWaistRotateX = mpPlayer->mWaistRotate.x;
+        data.mIsRun = mpPlayer->mIsRun_Net;
+        data.mIsAim = mpPlayer->mIsAim_Net;
+        FUN_0025e3c0(unk2C, data, 4);
+    }
+}
+
 // The original stores cRemoteCall's vtable pointer into the call again after the send; here that store is missing,
 // which leaves this 3 words short of the 61.
 void Unk0089211c::FUN_00582054(u8 state) {
@@ -538,6 +558,42 @@ void uPlayer::vf3C() {
     }
     unkF58.FUN_005c6668();
     unkF60 = 0;
+}
+
+// The original stores all the blends but the first through the address of the motion, and keeps copies of 1.0 and 0.0
+// in two more registers.
+void uPlayer::FUN_005842a0(bool isAim) {
+    FUN_00586038(0, 0xffff, 0, 10.0f, 0.0f, 1.0f);
+    FUN_00586038(2, 0xffff, 0, 10.0f, 0.0f, 1.0f);
+    FUN_00586038(3, 0xffff, 0, 10.0f, 0.0f, 1.0f);
+    vf68(1, 0xd01, 0, 10.0f, 0.0f, 1.0f);
+    vf68(4, 0xffff, 0, 10.0f, 0.0f, 1.0f);
+    vf68(5, 0xffff, 0, 10.0f, 0.0f, 1.0f);
+    mMotion[0].mBlend = 1.0f;
+    mMotion[2].mBlend = 0.0f;
+    mMotion[3].mBlend = 0.0f;
+    mMotion[1].mBlend = isAim ? 1.0f : 0.0f;
+    mMotion[4].mBlend = 0.0f;
+    mMotion[5].mBlend = 0.0f;
+    uWeapon* weapon = static_cast<uWeapon*>(mItemPack->vf18(mItemPack->unk2C));
+    if (weapon && (weapon->FUN_006fc83c() & ID_CATEGORY_MASK) == ID_CATEGORY_WEAPON) {
+        weapon->FUN_0058c74c(0, 0, 10.0f, 0.0f, 1.0f);
+    }
+}
+
+// The original copies what getAngle returns as a block, keeps the offset's three numbers in registers from before the
+// matrix is made, and its frame is 16 bytes larger; the registers differ from there on.
+void uPlayer::FUN_005882d4(const MtVector3& target, f32 angle, f32 time, const MtVector3& offset, bool isHeight) {
+    MtVector3 current = getPos();
+    MtVector3 rotation = getAngle();
+    MtMatrix m;
+    rotationY(angle + MT_PI_3141593, m);
+    MtVector3 to = target + project(m, offset);
+    if (!isHeight) {
+        to.y = current.y;
+    }
+    unkEF8.start(current, to, time, FUN_005f2118);
+    unkF28.start(rotation.y, angle, time, FUN_005f2118);
 }
 
 // The original copies what getAngle returns as a block before it reads the angle about y, here and in

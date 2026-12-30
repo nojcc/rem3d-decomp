@@ -75,6 +75,9 @@ class uPlayer : public uCharaBase {
     s32 FUN_0070dbd0() const; // probably the number of a set of motions
     bool FUN_0058a9e4();
     bool FUN_0058a968(); // the same test as FUN_0058a9e4
+    // Sets a motion and remembers it for its layer, or only remembers it while the lower body is taken.
+    void FUN_00586038(u32 layer, u32 no, u32 attr, f32 interp, f32 frame, f32 speed);
+    void FUN_005842a0(bool isAim); // probably goes back to the motions of standing
     void FUN_005884ec();
     s32 FUN_00587fb8(u32 state, u8 no); // probably the number of the voice or motion for a reaction, or -1
     bool FUN_005830fc();                // probably a frame of the turn; false once it has ended
@@ -87,6 +90,8 @@ class uPlayer : public uCharaBase {
     u32 FUN_00588194(const Unk00498bf0* hit);             // probably how a hit is taken
     void FUN_00581b54(const MtVector3& target, f32 time); // probably turns to face a point
     void FUN_00581bfc(f32 angle, f32 time);               // probably turns to an angle
+    // Probably starts a move to the offset beside the target, the offset turned half a turn past the angle.
+    void FUN_005882d4(const MtVector3& target, f32 angle, f32 time, const MtVector3& offset, bool isHeight);
     void FUN_00588270();
     void FUN_00585588(); // probably what is done once it has been hit
     void FUN_00586b24();

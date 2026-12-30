@@ -192,6 +192,16 @@ inline void translation(const MtVector3& t, MtMatrix& m) {
     m.v[3].w = 1.0f;
 }
 
+// The rotation about y by an angle. The name is ours.
+inline void rotationY(f32 angle, MtMatrix& m) {
+    f32 s = sinf(angle);
+    f32 c = cosf(angle);
+    m.v[0] = MtVector4(c, 0.0f, -s, 0.0f);
+    m.v[1] = MtVector4(0.0f, 1.0f, 0.0f, 0.0f);
+    m.v[2] = MtVector4(s, 0.0f, c, 0.0f);
+    m.v[3] = MtVector4(0.0f, 0.0f, 0.0f, 1.0f);
+}
+
 // The rotation about x, then y, then z, by those angles. The name is ours.
 inline void rotationXYZ(f32 x, f32 y, f32 z, MtMatrix& m) {
     f32 sx = sinf(x), sy = sinf(y), sz = sinf(z);
