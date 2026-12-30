@@ -63,7 +63,7 @@ u32 uCharaBase::vfB0() const {
 
 bool uCharaBase::vf68(u32 layer, u32 no, u32 attr, f32 interp, f32 frame, f32 speed) {
     if ((mNetInterpMove->unk84 & 2) && layer == 0 &&
-        !(isPlayerId(FUN_006fc83c()) && static_cast<uPlayer*>(this)->unkD4A == 8)) {
+        !(isPlayerId(FUN_006fc83c()) && static_cast<uPlayer*>(this)->mLowerStatus == 8)) {
         return false;
     }
     return uModel::vf68(layer, no, attr, interp, frame, speed);

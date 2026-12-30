@@ -220,7 +220,7 @@ void uEnemyBase::vf78() {
             unk10FC = 0;
             break;
         default:
-            switch (getDTI()->mID & 0xf00f00f0) {
+            switch (getDTI()->mID & ID_CHARACTER_MASK) {
                 case ID_MAJINI:
                     unk10FC = 1;
                     break;

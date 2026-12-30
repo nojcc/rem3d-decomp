@@ -107,7 +107,7 @@ void PlayerPulleyMove::vf18(uCharaBase* chara, u32 arg, const void* param) {
     player->vf64(0xe00, 4, 10.0f, 1.0f, 1.0f);
     player->mAttackCollision->FUN_005ed954(true);
     player->FUN_00588f94(11);
-    player->unkDDC->FUN_004fed24(false);
+    player->mItemPack->FUN_004fed24(false);
     FUN_0050c860(0);
 }
 #endif
@@ -141,7 +141,7 @@ void PlayerPulleyMove::vf30(uCharaBase* chara) {
         chara->mStageAdj->putUnk130(true);
     }
     chara->mAttackCollision->FUN_005ed954(false);
-    static_cast<uPlayer*>(chara)->unkDDC->FUN_004fed24(true);
+    static_cast<uPlayer*>(chara)->mItemPack->FUN_004fed24(true);
 }
 
 } // namespace mercs

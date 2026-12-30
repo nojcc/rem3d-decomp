@@ -117,6 +117,7 @@ class sPad : public cSystem {
     void FUN_00472890(bool used); // mAccUsed
     void FUN_004728fc(bool used); // mGyroUsed
     u8 FUN_004d31f4(s32 index);
+    s8 FUN_006f85b8() const;
     u8 FUN_004d324c(s32 index);
     u8 FUN_004d3260(s32 index);
     bool readDevices(Pad& pad, Sample& sample);  // reads what a pad's update needs; the name is ours

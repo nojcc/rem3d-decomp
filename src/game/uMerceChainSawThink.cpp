@@ -272,7 +272,7 @@ bool uMerceChainSawThink::FUN_0051ef3c(u32 arg) {
         }
         if (no == 16 || no == 17 || no == 19) {
             bool flag = false;
-            f32 rate = static_cast<uPlayer*>(target)->unk100C->FUN_005aa11c();
+            f32 rate = static_cast<uPlayer*>(target)->mSkillManager->FUN_005aa11c();
             f32 value = unk68->FUN_004f8518(100) * 0.01f;
             if (rate > 0.0f && value <= rate) {
                 flag = true;
@@ -282,7 +282,7 @@ bool uMerceChainSawThink::FUN_0051ef3c(u32 arg) {
                 return true;
             }
         }
-        if ((unkA4 < 12.0f && static_cast<uPlayer*>(target)->unkD48 == 2) || target->isFlag(3)) {
+        if ((unkA4 < 12.0f && static_cast<uPlayer*>(target)->mActiveStatus == 2) || target->isFlag(3)) {
             unk68->unk110C.f = 2.0f;
             no = 1;
         }
@@ -300,7 +300,7 @@ void uMerceChainSawThink::FUN_0051f17c() {
     unk48 += toSeconds(unk68->mDeltaTime);
     if (unk68->mpTarget && isPlayerId(unk68->mpTarget->getDTI()->mID)) {
         if (uPlayer* target = static_cast<uPlayer*>(unk68->mpTarget)) {
-            if (target->unkD48 != 2) {
+            if (target->mActiveStatus != 2) {
                 unkA4 = 0.0f;
             } else {
                 unkA4 += toSeconds(unk68->mDeltaTime);

@@ -24,7 +24,7 @@ void OpeningState::vf30(uCharaBase* chara) {
         if (isPlayerId(it.mpNode->mpObject->getDTI()->mID)) {
             uPlayer* player = it.mpNode->mpObject;
             player->unk04_10 |= 2; // Draw
-            player->unkDDC->FUN_004fed24(true);
+            player->mItemPack->FUN_004fed24(true);
         }
     }
 }

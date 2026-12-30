@@ -138,6 +138,7 @@ class uCharaBase : public uGameModel {
     void FUN_004fb7c0(u32 arg);
     void FUN_005ed948(); // probably turns unkCFC off
     bool FUN_006fcb10() const;
+    bool FUN_006fcb84() const; // probably whether something has hit it
     // Sets mNetOriginalHostPlayerSerialID. Callers read the member in a way that suggests a getter too.
     void FUN_004ef9b4(s32 id);
     void FUN_004fb04c(u32 arg1, u32 arg2);

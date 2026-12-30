@@ -9,6 +9,12 @@ namespace mercs {
 // enumerators' names are ours, made from the class names. ID_NONE is no registration's: it stands for no item.
 enum ClassId {
     ID_NONE = 0x80000000,
+    ID_PL_CHRIS = 0x80010000,
+    ID_PL_HUNK = 0x80010040,
+    ID_PL_BARRY = 0x80010050,
+    ID_PL_KRAUSER = 0x80010060,
+    ID_PL_WESKER = 0x80010070,
+    ID_PL_WESKER_COS2 = 0x80010170,
     ID_MAJINI = 0x80030000,
     ID_MAJINI_ARMED = 0x80030010,
     ID_MAJINI_EVIL_BELIEVER = 0x80030020,
@@ -37,6 +43,7 @@ enum ClassId {
     ID_WP_MGN_M29 = 0x80050100,
     ID_WP_MHG_MP5 = 0x80050200,
     ID_WP_SHG_M37 = 0x80050300,
+    ID_WP_SHG_HYDRA = 0x80050310,
     ID_WP_RLF_S75 = 0x80050400,
     ID_WP_GND_LAUNCHER_EXP = 0x80050500,
     ID_WP_GND_LAUNCHER_EXP_SHELL = 0x80050501,
@@ -47,6 +54,7 @@ enum ClassId {
     ID_WP_GND_LAUNCHER_2WAY = 0x80050530,
     ID_WP_RKT_LAUNCHER = 0x80050600,
     ID_WP_RKT_LAUNCHER_SHELL = 0x80050601,
+    ID_WP_ARCHERY = 0x80050700,
     ID_WP_KNF_JILL = 0x80050800,
     ID_WP_GND_HAND = 0x80050900,
     ID_WP_GND_FLASH = 0x80050920,
@@ -65,6 +73,8 @@ enum ClassId {
 enum {
     ID_CATEGORY_MASK = 0xf00f0000,
     ID_KIND_MASK = 0xf00fff00,
+    // Keeps the category and the second lowest digit: of a player, which character it is, whatever the costume.
+    ID_CHARACTER_MASK = 0xf00f00f0,
     ID_CATEGORY_PLAYER = 0x80010000,
     ID_CATEGORY_WEAPON = 0x80050000,
     ID_KIND_GND_HAND_EM_GG = 0x80050c00 // no class has this as its ID

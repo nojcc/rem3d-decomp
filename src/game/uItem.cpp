@@ -89,7 +89,7 @@ void uItem::FUN_00561428() {
             sSoundManager::getInstance()->FUN_005ab734(
                 sNetworkManage::getInstance()->FUN_005e2e24() == unkE24->unkCBC ? 0 : 100, this);
         } else {
-            player->unkDDC->vf1C(ITEM_SLOT_NUM, this, 0);
+            player->mItemPack->vf1C(ITEM_SLOT_NUM, this, 0);
             player->FUN_005a9978();
         }
         unkE20 = 0;
@@ -179,7 +179,7 @@ void uItem::FUN_005620c4(uCharaBase* owner) {
             sSoundManager::getInstance()->FUN_005ab734(100, this);
         }
     } else {
-        player->unkDDC->vf1C(ITEM_SLOT_NUM, this, 0);
+        player->mItemPack->vf1C(ITEM_SLOT_NUM, this, 0);
         player->FUN_005a9978();
     }
 }
@@ -325,7 +325,7 @@ void uItem::vf24() {
     unkD7C.unk14 = distSq;
     if (unkD54) {
         u32 flags = unkD54->mFlag;
-        if (flags & player->unkDDC->FUN_004fe6d8() & AMMO_FLAGS) {
+        if (flags & player->mItemPack->FUN_004fe6d8() & AMMO_FLAGS) {
             return;
         }
         if ((FUN_006fc83c() & ID_KIND_MASK) != ID_WP_GND_HAND && FUN_006fc83c() != ID_IT_GREEN_PLANT &&

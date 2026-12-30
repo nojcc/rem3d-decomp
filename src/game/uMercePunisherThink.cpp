@@ -11,7 +11,7 @@ void uMercePunisherThink::FUN_00524e68() {
     unk48 += toSeconds(unk68->mDeltaTime);
     if (unk68->mpTarget && isPlayerId(unk68->mpTarget->getDTI()->mID)) {
         if (uPlayer* target = static_cast<uPlayer*>(unk68->mpTarget)) {
-            if (target->unkD48 != 2) {
+            if (target->mActiveStatus != 2) {
                 unk94 = 0.0f;
             } else {
                 unk94 += toSeconds(unk68->mDeltaTime);
