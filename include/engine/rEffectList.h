@@ -50,7 +50,8 @@ class rEffectList : public cResource {
         u32 unk00_0 : 8;  // added to the unit's draw mode
         u32 unk00_8 : 8;  // probably how the particles are blended
         u32 unk00_16 : 1; // whether it has an Unk3C
-        u32 unk00_17 : 7;
+        u32 unk00_17 : 1;
+        u32 unk00_18 : 6;
         u32 unk00_24 : 8;
         u32 unk04; // flags
         u32 unk08;
@@ -78,6 +79,10 @@ class rEffectList : public cResource {
         f32 unk58; // probably the animation's speed
         char unk5C[0x114];
 
+        // The most that the number at unk14_16 can come to is above nothing.
+        bool hasUnk14() const {
+            return unk14_16 + unk14_24 != 0;
+        }
         const Unk3C* getUnk3C() const {
             return unk3C_16 ? reinterpret_cast<const Unk3C*>(reinterpret_cast<const u8*>(this) + unk3C_16) : 0;
         }

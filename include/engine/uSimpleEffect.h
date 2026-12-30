@@ -98,6 +98,10 @@ class uSimpleEffect : public uBaseEffect {
     void FUN_0021bae4(Particle* particle); // the sizes of the particles of type 2
     void FUN_0021d400(Particle* particle); // the sizes of the particles of type 20
 
+    // Whether a particle that would be drawn at pos is worth drawing.
+    bool FUN_006c29c0(cDraw* context, const Particle* particle, const MtVector3& pos) const;
+    MtVector3 FUN_006c2a68() const; // where the effect is
+
     // Gives back the particles. The name is ours.
     void deleteParticles() {
         Particle* particle = mpParticle;

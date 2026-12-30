@@ -1,6 +1,7 @@
 #include "engine/uSimpleEffect.h"
 
 #include "engine/MtPropertyList.h"
+#include "engine/cDraw.h"
 #include "engine/rEffectAnim.h"
 #include "engine/rVertices.h"
 #include "engine/sEffect.h"
@@ -383,3 +384,25 @@ void uSimpleEffect::setListNo(u32 no) {
         }
     }
 }
+
+bool uSimpleEffect::FUN_006c29c0(cDraw* context, const Particle* particle, const MtVector3& pos) const {
+    if (!particle->isAlive() || !(particle->unk44.rgba & 0xff000000)) {
+        return false;
+    }
+    if (mCullingGroup != 8) {
+        const MtMatrix* view = context->FUN_0048f538();
+        const MtVector4& eye = view->v[3];
+        MtVector3 offset = pos - MtVector3(eye.x, eye.y, eye.z);
+        if (offset.lengthSq() > sEffect::mpInstance->getCullDistSq(mCullingGroup)) {
+            return false;
+        }
+    }
+    return true;
+}
+
+#ifdef NON_MATCHING
+// Not matching: the compiler here gives the loads of the two vectors other registers (10 words).
+MtVector3 uSimpleEffect::FUN_006c2a68() const {
+    return mOfsInvalidMode ? mPos : mPos + MtVector3(unk1BC->unk20.x, unk1BC->unk20.y, unk1BC->unk20.z);
+}
+#endif

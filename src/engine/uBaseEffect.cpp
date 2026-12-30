@@ -365,6 +365,78 @@ f32 uBaseEffect::getDeltaTimeCoef() const {
     return mDeltaTimeCoef;
 }
 
+u32 uBaseEffect::FUN_006be484(const rEffectList::ParticleParam* param) const {
+    u32 type = param->unk04;
+    u32 flags = 0;
+    if (type & 0xc00000) {
+        flags = 0x20000;
+    }
+    if ((type & 0x1000) | getNoFogMode()) {
+        flags |= 0x1000;
+    }
+    if (type & 0x4000000) {
+        flags |= 0x10;
+    }
+    if (type & 4) {
+        flags |= 0x100;
+    }
+    if (type & 0x20) {
+        flags |= 2;
+    }
+    if (type & 0x80) {
+        flags |= 8;
+    }
+    if (type & 0x2000) {
+        flags |= 0x40000;
+    }
+    if (type & 0x8000000) {
+        flags |= 0x4000000;
+    }
+    if (type & 0x8000) {
+        flags |= 0x40000;
+    }
+    if (param->unk00_17) {
+        return flags | 0x20;
+    }
+    if (type & 0x60000010) {
+        flags |= 1;
+        if (type & 0x20000000) {
+            flags |= 0x1000000;
+        } else if (type & 0x40000000) {
+            flags |= 0x2000000;
+        }
+        if (param->hasUnk14() && !(mFlag & 0x100)) {
+            flags |= 0x200;
+        }
+    } else if (type & 0x4000) {
+        flags |= 0x200000;
+        if (param->hasUnk14() && !(mFlag & 0x100)) {
+            flags |= 0x200;
+        }
+    } else if (type & 0x1000000) {
+        if (param->hasUnk14() && !(mFlag & 0x100)) {
+            flags |= 0x200;
+        }
+    } else if (type & 0x2000000) {
+        if (param->hasUnk14() && !(mFlag & 0x100)) {
+            flags |= 0x200;
+        }
+    } else if (type & 0x10000000) {
+        return flags | 0x200000 | 1;
+    } else if (param->hasUnk14() && !(mFlag & 0x100)) {
+        if (type & 0x400) {
+            flags |= 0x800;
+        } else if (type & 0x800) {
+            flags |= 0x400;
+        } else if (type & 8) {
+            flags |= 0x100000;
+        } else {
+            flags |= 0x200;
+        }
+    }
+    return flags;
+}
+
 bool uBaseEffect::getSchedulerMode() const {
     return (mFlag & 4) != 0;
 }

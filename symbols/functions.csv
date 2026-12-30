@@ -5278,6 +5278,8 @@ vaddr,name,mangled
 006c2908,uGUISubtitles::Subtitles::MyDTI::newInstance,_ZNK13uGUISubtitles9Subtitles5MyDTI11newInstanceEv
 006c2974,uMotionCamera::MyDTI::newInstance,_ZNK13uMotionCamera5MyDTI11newInstanceEv
 006c29b4,uMotionCamera::getDTI,_ZNK13uMotionCamera6getDTIEv
+006c29c0,uSimpleEffect::FUN_006c29c0,_ZNK13uSimpleEffect12FUN_006c29c0EP5cDrawPKNS_8ParticleERK9MtVector3
+006c2a68,uSimpleEffect::FUN_006c2a68,_ZNK13uSimpleEffect12FUN_006c2a68Ev
 006c2ad8,uSimpleEffect::getOfsInvalidMode,_ZNK13uSimpleEffect17getOfsInvalidModeEv
 006c2ae8,uSimpleEffect::MyDTI::newInstance,_ZNK13uSimpleEffect5MyDTI11newInstanceEv
 006c2b94,uSimpleEffect::getDTI,_ZNK13uSimpleEffect6getDTIEv

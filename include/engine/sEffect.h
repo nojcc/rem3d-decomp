@@ -123,6 +123,11 @@ class sEffect : public cSystem {
     void setForceVec(const MtVector3& vec);
     u32 FUN_0065e494(u32 own); // a random number, from this system's generator if own
 
+    // The square of the culling distance of the group. The name is ours.
+    f32 getCullDistSq(u32 group) const {
+        return mCullDist[group].distSq;
+    }
+
     // The random number for a unit with these flags. The name is ours.
     u32 getRandom(u32 flags) {
         return FUN_0065e494(flags & 8);
