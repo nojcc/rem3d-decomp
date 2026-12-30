@@ -121,6 +121,12 @@ void sEffect::setEffectVolume(u32 volume) {
     mEffectVolume = volume;
 }
 
+void sEffect::FUN_0065f65c(const uMultiFilter::Pass* pass, cResource* texture) {
+    FUN_0064eee4();
+    mMBF.draw(pass, texture);
+    FUN_0064ef7c();
+}
+
 void sEffect::FUN_0065f6e4(u32 num) {
     mMBF.mNum = num;
 }
@@ -274,13 +280,6 @@ u32 sEffect::FUN_0071aa9c() const {
 }
 
 #ifdef NON_MATCHING
-// 0065f65c. The original calls the unlock and returns; here it is a tail call.
-void sEffect::FUN_0065f65c(const uMultiFilter::Pass* pass, cResource* texture) {
-    FUN_0064eee4();
-    mMBF.draw(pass, texture);
-    FUN_0064ef7c();
-}
-
 // 0065f9c8. The original ends with what are probably six removed calls, does not unroll the loop over the ranges and
 // loads the culling distances in another order.
 sEffect::sEffect() {

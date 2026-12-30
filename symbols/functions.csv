@@ -4533,6 +4533,7 @@ vaddr,name,mangled
 0065e5f8,sEffect::FUN_0065e5f8,_ZN7sEffect12FUN_0065e5f8ERK7MtRange
 0065f640,sEffect::FUN_0065f640,_ZN7sEffect12FUN_0065f640Ejf
 0065f654,sEffect::setEffectVolume,_ZN7sEffect15setEffectVolumeEj
+0065f65c,sEffect::FUN_0065f65c,_ZN7sEffect12FUN_0065f65cEPKN12uMultiFilter4PassEP9cResource
 0065f6e4,sEffect::FUN_0065f6e4,_ZN7sEffect12FUN_0065f6e4Ej
 0065f6ec,sEffect::FUN_0065f6ec,_ZN7sEffect12FUN_0065f6ecEj
 0065f6f4,sEffect::FUN_0065f6f4,_ZN7sEffect12FUN_0065f6f4Eb

@@ -3429,6 +3429,7 @@ address,name,unit
 0065e5f8,_ZN7sEffect12FUN_0065e5f8ERK7MtRange,src/engine/sEffect
 0065f640,_ZN7sEffect12FUN_0065f640Ejf,src/engine/sEffect
 0065f654,_ZN7sEffect15setEffectVolumeEj,src/engine/sEffect
+0065f65c,_ZN7sEffect12FUN_0065f65cEPKN12uMultiFilter4PassEP9cResource,src/engine/sEffect
 0065f6e4,_ZN7sEffect12FUN_0065f6e4Ej,src/engine/sEffect
 0065f6ec,_ZN7sEffect12FUN_0065f6ecEj,src/engine/sEffect
 0065f6f4,_ZN7sEffect12FUN_0065f6f4Eb,src/engine/sEffect
