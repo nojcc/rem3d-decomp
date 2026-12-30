@@ -60,6 +60,40 @@ sCollision::cSbcArrayBP::~cSbcArrayBP() {
 sCollision::Sbc::Parts::~Parts() {
 }
 
+void sCollision::cSbcArrayBP::FUN_0014dc3c(Sbc* sbc, u32 before, u32 group) {
+    if (group == before || !sbc->unk54) {
+        return;
+    }
+    if (sbc->unk28) {
+        s32 kind = sbc->unk24;
+        cDynamicBVHCollision* from = &mDBVTStopSbc[before];
+        cDynamicBVHCollision* to = &mDBVTStopSbc[group];
+        const MtAABB& box = sbc->unk54->mHeader.BoundingAABB;
+        from->FUN_00300e80(sbc->unk28);
+        sbc->unk28 = to->FUN_00300c64(box, sbc);
+        sbc->unk24 = kind;
+    }
+    u32 num = sbc->unk58.mLength;
+    for (u32 i = 0; i < num; i++) {
+        Sbc::Parts* parts = i < sbc->unk58.mLength ? static_cast<Sbc::Parts*>(sbc->unk58.mpArray[i]) : 0;
+        cDynamicBVHCollision::Node* leaf = parts->unk10;
+        cDynamicBVHCollision* from;
+        cDynamicBVHCollision* to;
+        if (parts->unk14 == 0) {
+            from = &mDBVTStopSbcParts[before];
+            to = &mDBVTStopSbcParts[group];
+        } else if (parts->unk14 == 1) {
+            from = &mDBVTMoveSbcParts[before];
+            to = &mDBVTMoveSbcParts[group];
+        } else {
+            continue;
+        }
+        MtAABB box = leaf->unk10;
+        from->FUN_00300e80(leaf);
+        to->FUN_00300c64(box, parts);
+    }
+}
+
 void sCollision::cSbcArrayBP::FUN_0014d5f4(Sbc* sbc, s32 kind) {
     if (!sbc->unk28 && sbc->unk54) {
         u32 no = sbc->unk0C.unk0C;
@@ -75,6 +109,35 @@ void sCollision::cSbcArrayBP::FUN_0014d5f4(Sbc* sbc, s32 kind) {
         }
         sbc->unk28 = tree->FUN_00300c64(sbc->unk54->mHeader.BoundingAABB, sbc);
         sbc->unk24 = kind;
+    }
+}
+
+void sCollision::cSbcArrayBP::FUN_0014dd80(Sbc* sbc, s32 kind, s32 before) {
+    if (kind == before) {
+        return;
+    }
+    switch (before) {
+        case 0:
+        case 1:
+            if (kind == -1) {
+                if (--sbc->mMovePartsNum < sbc->unk58.mLength) {
+                    if (!sbc->unk2C.mFlgMoveEnable) {
+                        FUN_0014d5f4(sbc, -1);
+                    } else if (sbc->unk2C.mFlgMatResetSet) {
+                        FUN_0014d5f4(sbc, 0);
+                    } else {
+                        FUN_0014d5f4(sbc, 1);
+                    }
+                }
+            }
+            break;
+        case -1:
+            if (kind != -1) {
+                if (++sbc->mMovePartsNum >= sbc->unk58.mLength) {
+                    remove(sbc);
+                }
+            }
+            break;
     }
 }
 
@@ -111,15 +174,109 @@ void sCollision::cSbcArrayBP::vf18(MtObject* element, u32 index) {
     }
 }
 
-#ifdef NON_MATCHING
-// The original tests the leaf before it adds the array's offset to the instance, ours after.
-void sCollision::Sbc::FUN_00178930() {
+sCollision::Sbc::Sbc() {
+    unk54 = 0;
+    MtCollisionUtil::MtArrayCustom& parts = unk58;
+    parts.mAutoDelete = true;
+    MtCollisionUtil::MtDtiObject* type = new (16) MtCollisionUtil::MtDtiObject;
+    parts.unk14 = type;
+    type->unk04 = &Parts::DTI;
+    parts.unk18 = true;
+    unk04 = true;
+    unk05 = true;
+    mRefCount = 0;
+    mMovePartsNum = 0;
+    unk1C = 0;
+    unk74 = 0;
+    mpUserPtr = 0;
+    mFlgUserPtrAutoDelete = true;
+    unk24 = -1;
+    unk28 = 0;
+}
+
+inline void sCollision::Sbc::releaseMesh() {
     if (unk54) {
         unk54->FUN_00697960();
         unk54 = 0;
     }
+}
+
+inline void sCollision::Sbc::leaveTree() {
     FUN_00177c88(0);
     mpInstance->mSbcArray.remove(this);
+}
+
+void sCollision::Sbc::FUN_001780d4(u32 group) {
+    u8 before = unk0C.unk0C;
+    unk0C.FUN_00138498(group);
+    mpInstance->mSbcArray.FUN_0014dc3c(this, before, unk0C.unk0C);
+}
+
+#ifdef NON_MATCHING
+// Only FUN_0014d98c, which does not match yet, uses it.
+inline void sCollision::Sbc::setMesh(rCollision* mesh) {
+    releaseMesh();
+    unk54 = mesh;
+    if (!mesh) {
+        leaveTree();
+    } else {
+        mesh->FUN_00697924();
+        FUN_00177c88(mesh->mHeader.PartsInfoNum);
+    }
+    mpInstance->mSbcArray.FUN_0014d5f4(this, -1);
+}
+
+// The original keeps group in a register across the call that sets it; ours reads it from the stack again, and the
+// group before is in another register. The registers of the search for an empty place differ too.
+u32 sCollision::cSbcArrayBP::FUN_0014d98c(rCollision* mesh, u32 type, u8 group, u32 a, u32 b) {
+    u32 num = mLength;
+    if (!a) {
+        u32 i = 0;
+        for (; i < num; i++) {
+            Sbc* sbc = static_cast<Sbc*>(mpArray[i]);
+            if (sbc && sbc->unk54 && sbc->unk54 == mesh) {
+                break;
+            }
+        }
+        if (i < num) {
+            return i;
+        }
+    }
+    Sbc* sbc = 0;
+    u32 no = 0;
+    for (; no < num; no++) {
+        Sbc* found = static_cast<Sbc*>(mpArray[no]);
+        if (!found) {
+            break;
+        }
+        if (!found->unk54) {
+            sbc = found;
+            break;
+        }
+    }
+    if (no < num) {
+        if (!sbc) {
+            sbc = new Sbc;
+            insert(no, sbc);
+        }
+    } else {
+        sbc = new Sbc;
+        FUN_0064d7a4(sbc);
+    }
+    sbc->mSbcArrayIndex = no;
+    sbc->unk0C.mScrType = type;
+    sbc->setGroup(group);
+    sbc->unk05 = true;
+    sbc->mRefCount++;
+    sbc->unk74 = b;
+    sbc->setMesh(mesh);
+    return no;
+}
+
+// The original tests the leaf before it adds the array's offset to the instance, ours after.
+void sCollision::Sbc::FUN_00178930() {
+    releaseMesh();
+    leaveTree();
 }
 
 // The same difference.

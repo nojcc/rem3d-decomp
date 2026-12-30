@@ -310,6 +310,7 @@ vaddr,name,mangled
 00178f50,sCollision::Sbc::FUN_00178f50,_ZN10sCollision3Sbc12FUN_00178f50Ej
 00178f68,sCollision::Sbc::FUN_00178f68,_ZN10sCollision3Sbc12FUN_00178f68Eb
 00178f70,sCollision::Sbc::Sbc,_ZN10sCollision3SbcC1Ev
+00179024,sCollision::Sbc::~Sbc,_ZN10sCollision3SbcD0Ev
 0017aefc,sCollision::Node::Node,_ZN10sCollision4NodeC1EP10MtGeometryiij
 0017afac,sCollision::Node::operator new,_ZN10sCollision4NodenwEjj
 0017afe4,sCollision::vf1C,_ZN10sCollision4vf1CEv
@@ -1245,6 +1246,8 @@ vaddr,name,mangled
 0023efa4,uUniformShadow::vf24,_ZN14uUniformShadow4vf24Ev
 0023f204,uUniformShadow::~uUniformShadow,_ZN14uUniformShadowD0Ev
 0023f57c,MtCollisionUtil::MtDtiObject::FUN_0023f57c,_ZN15MtCollisionUtil11MtDtiObject12FUN_0023f57cEj
+0023f6d4,MtCollisionUtil::MtDtiObject::MtDtiObject,_ZN15MtCollisionUtil11MtDtiObjectC1Ev
+0023f714,MtCollisionUtil::MtDtiObject::operator new,_ZN15MtCollisionUtil11MtDtiObjectnwEjj
 00240db0,MtCollisionUtil::MtArrayCustom::vf10,_ZN15MtCollisionUtil13MtArrayCustom4vf10EP14MtPropertyList
 0024135c,sCollision::cColArray::~cColArray,_ZN10sCollision9cColArrayD1Ev
 00241360,MtCollisionUtil::MtArrayCustom::~MtArrayCustom,_ZN15MtCollisionUtil13MtArrayCustomD1Ev

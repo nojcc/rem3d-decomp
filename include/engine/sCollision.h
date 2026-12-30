@@ -170,11 +170,33 @@ class sCollision : public cSystem {
         void FUN_0014e33c(const cSbcMoveResetReserveInfo* info);
         void FUN_0014e434(cSbcRegistReserveInfo* info); // makes the sbc and lets the mesh go
         // Probably makes an sbc for the mesh and returns its index.
-        u32 FUN_0014d98c(rCollision* mesh, u32 value, u8 flag, u32 a, u32 b);
+        u32 FUN_0014d98c(rCollision* mesh, u32 type, u8 group, u32 a, u32 b);
         void FUN_0014e4a0(const cSbcMoveResetReserveInfoAll* info);
         void FUN_0014de94(); // empties the trees of the stopped sbcs, their parts and the moving parts
         // Puts sbc in a tree of the array that kind picks, unless it is in one.
         void FUN_0014d5f4(Sbc* sbc, s32 kind);
+        // Counts the moving parts of sbc as one of them goes from the kind before to kind, -1 being at rest, and
+        // moves sbc between the trees when all of them move or one stops.
+        void FUN_0014dd80(Sbc* sbc, s32 kind, s32 before);
+        // Moves sbc to the trees of group from those of the group before.
+        void FUN_0014dc3c(Sbc* sbc, u32 before, u32 group);
+        // Puts element at index, moving those from there on up unless the place is empty. The name is ours.
+        void insert(u32 index, MtObject* element) {
+            u32 num = mLength;
+            MtObject** array = mpArray;
+            if (index < num && !array[index]) {
+                array[index] = element;
+            } else {
+                u32 above = num - index;
+                FUN_0064d7a4(0);
+                array = mpArray;
+                for (u32 i = 0; i < above; i++) {
+                    u32 from = num - i - 1;
+                    array[from + 1] = array[from];
+                }
+                array[index] = element;
+            }
+        }
         // Takes sbc out of its tree, if it is in one. The name is ours.
         void remove(Sbc* sbc) {
             if (sbc->unk28) {
@@ -190,8 +212,8 @@ class sCollision : public cSystem {
                     return;
                 }
                 tree->FUN_00300e80(sbc->unk28);
-                sbc->unk24 = -1;
                 sbc->unk28 = 0;
+                sbc->unk24 = -1;
             }
         }
 
@@ -243,8 +265,8 @@ class sCollision : public cSystem {
 
             u32 mPartsIndex;
             Sbc* mpOwnerSbc;
-            bool mFlgActive; // whether the part takes part in tests
-            u32 unk10;
+            bool mFlgActive;                   // whether the part takes part in tests
+            cDynamicBVHCollision::Node* unk10; // its leaf in the tree of parts
             u32 unk14;
             cSbcMoveMatrix mMatrixInfo;
         };
@@ -271,9 +293,19 @@ class sCollision : public cSystem {
         void FUN_0017810c(Parts* parts, u32 index);
         void FUN_00178794(u32 num);
 
-        void FUN_00177c88(u32 num); // gives it num parts
-        void FUN_001780d4(u32 unused);
-        void FUN_00178930(); // probably frees what it holds
+        void releaseMesh(); // lets its mesh go; the name is ours
+        void leaveTree();   // gives it no parts and takes it out of its tree; the name is ours
+        // Lets the mesh it has go and takes this one. The name is ours.
+        void setMesh(rCollision* mesh);
+        // Changes the number of the filter's group and moves it to that group's trees. The name is ours.
+        void setGroup(u32 group) {
+            u8 before = unk0C.unk0C;
+            unk0C.FUN_00138324(group);
+            mpInstance->mSbcArray.FUN_0014dc3c(this, before, group);
+        }
+        void FUN_00177c88(u32 num);   // gives it num parts
+        void FUN_001780d4(u32 group); // puts it in the group of the mask's lowest bit
+        void FUN_00178930();          // lets its mesh go and takes it out of its tree
         // Takes one from the number of its users; true when none is left. The name is ours.
         bool removeUser() {
             bool none;
@@ -291,15 +323,15 @@ class sCollision : public cSystem {
         u32 mSbcArrayIndex;                 // its index in the list of sbcs
         nCollision::cScrCommonFilter unk0C; // which queries meet it; the number of its group picks its tree
         u32 unk1C;
-        u32 mRefCount; // the number of its users
-        s32 unk24;     // which array of trees it is in
-        s32 unk28;     // its leaf there, else 0
+        u32 mRefCount;                     // the number of its users
+        s32 unk24;                         // which array of trees it is in
+        cDynamicBVHCollision::Node* unk28; // its leaf there, else 0
         cSbcMoveMatrix unk2C;
         rCollision* unk54;                    // its mesh
         MtCollisionUtil::MtArrayCustom unk58; // the parts
-        bool unk74;
+        u8 unk74;
         char unk75[0x3];
-        u32 mMovePartsNum;
+        u32 mMovePartsNum; // the parts that move
         MtObject* mpUserPtr;
         bool mFlgUserPtrAutoDelete;
         char unk81[0x3];
