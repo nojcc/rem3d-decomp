@@ -42,7 +42,7 @@ sEnemy::sEnemy() : unk70(0), unk74(0) {
     unkA4[1] = -1;
     unkAC = 0;
     unkB0.clear();
-    unk104.reset(new (16) Unk00884750);
+    unk104.reset(new (16) cNetEnemySync);
     unk108 = 0.0f;
     unk10C = 0.0f;
     unk110 = 0;

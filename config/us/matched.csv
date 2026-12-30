@@ -2165,6 +2165,7 @@ address,name,unit
 00502298,_ZN5mercs12cSwitchPartsD1Ev,src/game/cSwitchParts
 00502310,_ZN5mercs12rSwitchParts4vf10EP14MtPropertyList,src/game/rSwitchParts
 005029d8,_ZN5mercs12rSwitchPartsD0Ev,src/game/rSwitchParts
+00504ba8,_ZN5mercs13cNetEnemySync14cEnemySyncDataC1Ev,src/game/cNetEnemySync
 005069d8,_ZN5mercs10uCharaBase4vf88Ev,src/game/uCharaBase
 00507244,_ZN5mercs14uCnsGlobalRotX4vf10EP14MtPropertyList,src/game/uCnsGlobalRotX
 00507394,_ZN5mercs14uCnsGlobalRotX4vf3CEv,src/game/uCnsGlobalRotX
@@ -5082,6 +5083,7 @@ address,name,unit
 006fdae8,_ZNK5mercs12rSwitchParts12FUN_006fdae8Ej,src/game/rSwitchParts
 006fdbd4,_ZNK5mercs12rSwitchParts6getDTIEv,src/game/rSwitchParts
 006fdbe0,_ZNK5mercs12rSwitchParts4vf1CEv,src/game/rSwitchParts
+006fe694,_ZNK5mercs13cNetEnemySync14cEnemySyncData5MyDTI11newInstanceEv,src/game/cNetEnemySync
 006ff23c,_ZNK5mercs14uCnsGlobalRotX5MyDTI11newInstanceEv,src/game/uCnsGlobalRotX
 006ff2bc,_ZNK5mercs14uCnsGlobalRotX6getDTIEv,src/game/uCnsGlobalRotX
 006ff324,_ZNK5mercs14uMerceChainSaw5MyDTI11newInstanceEv,src/game/uMerceChainSaw

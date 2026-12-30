@@ -2,25 +2,15 @@
 #define GAME_S_ENEMY_H
 
 #include "engine/MtNullptr.h"
-#include "engine/cRemoteProcedure.h"
 #include "game/Owned.h"
 #include "game/Unk00899464.h"
 #include "game/Unk00899720.h"
+#include "game/cNetEnemySync.h"
 
 namespace mercs {
 
 class uCharaBase;
 class uEnemyBase;
-
-// The cRemoteProcedure that sEnemy keeps. Its functions lie apart from sEnemy's.
-class Unk00884750 : public cRemoteProcedure {
-  public:
-    Unk00884750() {
-        FUN_0025eb64(0x27f6, MtString(""));
-    }
-    virtual ~Unk00884750();
-    virtual bool vf28(cRemoteCall* call, u32 arg1, u32 arg2);
-};
 
 // The members whose names start with m are named by its property list.
 class sEnemy : public cSystem, public Unk00899720<sEnemy> {
@@ -96,7 +86,7 @@ class sEnemy : public cSystem, public Unk00899720<sEnemy> {
     u32 unkAC;
     Unk00899464<Unk008919e0> unkB0;
     Unk008919e0 unkC4[2];
-    OwnedPtr<Unk00884750> unk104;
+    OwnedPtr<cNetEnemySync> unk104;
     f32 unk108;
     f32 unk10C;
     u32 unk110;
