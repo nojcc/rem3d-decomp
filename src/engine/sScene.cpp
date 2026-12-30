@@ -132,7 +132,19 @@ bool sScene::FUN_00620178(cDraw* view, u32 group) {
     }
     return false;
 }
+#endif
 
+void sScene::FUN_00620258(u32 range) {
+    if (range != 0xffffffff) {
+        FUN_0064eee4();
+        u32 mask = ((1 << (range >> 24)) - 1) << (range << 8 >> 20);
+        u32 bits = mUseBit[range & 0xfff];
+        mUseBit[range & 0xfff] = bits & ~mask;
+        FUN_0064ef7c();
+    }
+}
+
+#ifdef NON_MATCHING
 // 00621020. The original keeps the number of units and the first one's place in each other's registers.
 bool sScene::FUN_00621020(cDraw* view) {
     u32 bit = 1 << view->mState.unkB4_1;
@@ -219,6 +231,21 @@ void sScene::vf18() {
     mKdEntityPt = 0;
 }
 
+void sScene::vf30() {
+}
+
+void sScene::FUN_006212e8(cUnit* unit) {
+    if (unit) {
+        FUN_0064eee4();
+        if (mUnitNum >= mUnitMax >> 1) {
+            FUN_0064ef7c();
+            return;
+        }
+        mpUnit[mUnitNum++] = unit;
+        FUN_0064ef7c();
+    }
+}
+
 int sScene::FUN_00621404(const void* a, const void* b) {
     u32 first = FUN_0062143c(*static_cast<cUnit* const*>(a));
     u32 second = FUN_0062143c(*static_cast<cUnit* const*>(b));
@@ -286,26 +313,4 @@ u32 sScene::FUN_0062143c(cUnit* unit) {
     return kind << 28 | order << 20 | (reinterpret_cast<u32>(unit) >> 4 & 0xfffff);
 }
 
-// 00620258. The original calls the unlock and returns; here it is a tail call.
-void sScene::vf30() {
-}
-
-void sScene::FUN_00620258(u32 range) {
-    if (range != 0xffffffff) {
-        FUN_0064eee4();
-        mUseBit[range & 0xfff] &= ~(((1 << (range >> 24)) - 1) << (range << 8 >> 20));
-        FUN_0064ef7c();
-    }
-}
-
-// 006212e8. The original calls the unlock and returns; here it is a tail call.
-void sScene::FUN_006212e8(cUnit* unit) {
-    if (unit) {
-        FUN_0064eee4();
-        if (mUnitNum < mUnitMax >> 1) {
-            mpUnit[mUnitNum++] = unit;
-        }
-        FUN_0064ef7c();
-    }
-}
 #endif

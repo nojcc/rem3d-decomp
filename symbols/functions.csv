@@ -4296,6 +4296,7 @@ vaddr,name,mangled
 0061dc44,sScene::FUN_0061dc44,_ZN6sScene12FUN_0061dc44Ejj
 0061f1d8,sScene::vf10,_ZN6sScene4vf10EP14MtPropertyList
 0061f974,sScene::FUN_0061f974,_ZN6sScene12FUN_0061f974Ev
+00620258,sScene::FUN_00620258,_ZN6sScene12FUN_00620258Ej
 0062114c,sScene::vf2C,_ZN6sScene4vf2CEv
 00621234,sScene::MyDTI::~MyDTI,_ZN6sScene5MyDTID1Ev
 00621238,sScene::vf28,_ZN6sScene4vf28Ev
