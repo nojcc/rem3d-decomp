@@ -28,6 +28,24 @@ void sLtSound::removeTask(MtObject* object, void (MtObject::*task)()) {
     mTaskLock.FUN_0080aa64();
 }
 
+// 0068cbd0. Not matched: the original has the object and the lock in each other's registers, and copies the lock's
+// address before the leave that it has in place.
+#ifdef NON_MATCHING
+bool sLtSound::FUN_0068cbd0(MtObject* object, void (MtObject::*task)()) {
+    mTaskLock.FUN_0080a9f0();
+    for (u32 i = 0; i < TASK_COUNT; ++i) {
+        if (!mTask[i].mpObject) {
+            mTask[i].mpObject = object;
+            mTask[i].mpFunc = task;
+            mTaskLock.leave();
+            return true;
+        }
+    }
+    mTaskLock.FUN_0080aa64();
+    return false;
+}
+#endif
+
 void sLtSound::vf10(MtPropertyList* list) {
     cSystem::vf10(list);
     list->FUN_002234b8(MtProperty(this, "Listener0", MtProperty::TYPE_PAGE_BEGIN));
@@ -635,6 +653,23 @@ void sLtSound::FUN_0068c6a0(uSoundSequence::Channel* channel, f32 brightness) {
 void sLtSound::FUN_0068cf38(uSoundSequence::Channel* channel, f32 reverb) {
     FUN_00683558(0, -1, channel, &reverb, 0, 6, 21, 0, 0);
 }
+
+// 00687a9c. Not matched: the original reads the voice's owner only after it has compared the resource and the number,
+// and saves one register more.
+#ifdef NON_MATCHING
+u8 sLtSound::FUN_00687a9c(const cResource* resource, s32 id, s32 owner) {
+    if (!resource && id == -1 && owner == -1) {
+        return 0;
+    }
+    for (u32 i = 0; i < mSeVoiceNum; ++i) {
+        SeVoice& voice = mSeVoice[i];
+        if (voice.isInUse() && voice.matches(resource, id, owner)) {
+            return mSeVoice[i].mState;
+        }
+    }
+    return 0;
+}
+#endif
 
 void sLtSound::FUN_00688054(uSoundSequence::Channel* channel, s32 value) {
     FUN_00683558(0, -1, channel, &value, 0, 6, 7, 0, 0);

@@ -162,6 +162,45 @@ class sLtSound : public cSystem {
         Unk00686c60 mChange[REVERB_COUNT];
     };
 
+    // One playing sound; the two kinds below derive from it. The types and the names are ours.
+    struct Voice {
+        virtual ~Voice(); // its other virtual functions are not declared
+
+        // Whether it has a sound that has not been told to end. Probably: mState is set once the sound plays, and
+        // mRequested is what has been asked of it.
+        bool isInUse() const {
+            return mState ? mRequested != 2 : mRequested == 1 || mRequested == 5;
+        }
+        // Whether it plays what is asked for; no resource and -1 ask for any.
+        bool matches(const cResource* resource, s32 id, s32 owner) const {
+            u32 count = 0;
+            count += mpResource == resource || !resource;
+            count += mId == id || id == -1;
+            count += mOwner == owner || owner == -1;
+            bool all = count == 3;
+            return all;
+        }
+
+        u8 mState;
+        u8 mRequested;
+        cResource* mpResource; // probably the sound bank
+        s32 mId;
+        s32 mOwner; // probably
+    };
+
+    // Probably a sound that is streamed from a file.
+    struct StreamVoice : public Voice {
+        char unk14[0x2ec];
+    };
+
+    // Probably a sound effect held in memory.
+    struct SeVoice : public Voice {
+        char unk14[0x364];
+    };
+
+    static const u32 STREAM_VOICE_COUNT = 32;
+    static const u32 SE_VOICE_COUNT = 8;
+
     // The names of the members are ours.
     struct Listener {
         char unk00[0x10];
@@ -253,6 +292,8 @@ class sLtSound : public cSystem {
     void FUN_0068927c(f32 value, bool decibels); // the sound effects'
     void FUN_0068bd7c(f32 value, bool decibels); // the voices'
     void FUN_0068c1e0(f32 value, bool decibels); // the system's
+    // The state of the first sound effect voice in use that plays what is asked for; 0 if none does.
+    u8 FUN_00687a9c(const cResource* resource, s32 id, s32 owner);
     // Probably asks for a change of one of the reverbs.
     void FUN_00684884(u32 value, u32 bus, u32 time);
     void FUN_00687c80(); // not written
@@ -291,7 +332,8 @@ class sLtSound : public cSystem {
     void FUN_00689cc8(uSoundSequence::Channel* channel, s32 value);
     void FUN_0068aedc(uSoundSequence::Channel* channel, f32 volume);
     void FUN_0068c6a0(uSoundSequence::Channel* channel, f32 brightness);
-    bool FUN_0068cbd0(MtObject* object, void (MtObject::*task)()); // probably adds a task
+    // Probably adds a task in the first free slot; false if there is none.
+    bool FUN_0068cbd0(MtObject* object, void (MtObject::*task)());
     void FUN_0068cf38(uSoundSequence::Channel* channel, f32 reverb);
     void FUN_00690f18(s32 note, uSoundSequence::Channel* channel); // stops a note, every one for -1
     void FUN_00691690(rLtSoundBank* bank, u32 program, u32 region, s32 pan, u32 priority,
@@ -309,11 +351,16 @@ class sLtSound : public cSystem {
 
     bool mPauseRequest; // the names of these two are ours
     bool mPaused;
-    char unk13[0x7bc5];
+    char unk13[0x5];
+    StreamVoice mStreamVoice[STREAM_VOICE_COUNT];
+    SeVoice mSeVoice[SE_VOICE_COUNT];
     Request mRequest[REQUEST_COUNT];
     char unk8BD8[0x700];
     Unk00267658 mRequestLock;
-    char unk92E4[0x44];
+    char unk92E4[0x24];
+    u32 mStreamVoiceNum;
+    u32 mSeVoiceNum;
+    char unk9310[0x18];
     Request* mpRequestRead;
     Request* mpRequestWrite;
     char unk9330[0x70];
