@@ -8,6 +8,7 @@
 #include "engine/MtMath.h"
 #include "engine/MtVector.h"
 #include "engine/cPrimTexHandle.h"
+#include "engine/nPrim.h"
 
 #include <string.h>
 
@@ -45,12 +46,6 @@ class cPrim : public cPrimObj {
         u32 unk0C;
     };
 
-    // A rectangle of a texture, in its texels. The name is ours.
-    struct TexRect {
-        TexRect(u16 x, u16 y, u16 w, u16 h) : x(x), y(y), w(w), h(h) {
-        }
-        u16 x, y, w, h;
-    };
     struct Block {
         Block() {
             memset(this, 0, sizeof(*this));
@@ -115,7 +110,7 @@ class cPrim : public cPrimObj {
     }
 
     // A rectangle with a texture: uv is the part of the texture that is drawn.
-    void drawRect(f32 z, f32 x, f32 y, const MtVector2& size, const TexRect& uv, const MtColor& color,
+    void drawRect(f32 z, f32 x, f32 y, const MtVector2& size, const nPrim::TexRect& uv, const MtColor& color,
                   const cPrimTagList::Tag::Head& head, s32 depth) {
         addRect(z, x, y, size.x, size.y, uv.x, uv.y, uv.w, uv.h, true, unk68, color, head, depth);
     }

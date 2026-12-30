@@ -74,8 +74,6 @@
     {"file": "include/engine/cDraw.h", "symbol": "cDraw::Vectors", "kind": "layout", "reason": "Two vectors in the draw context's frame memory; uBaseEffect::Unk180 is eight separate transparency floats."},
     {"file": "include/engine/cGeometryJoint.h", "symbol": "nCollision::cGeometryJoint::Free", "kind": "layout", "reason": "The four words registered as Free0 to Free3 of a joint."},
     {"file": "include/engine/cPrim.h", "symbol": "cPrim::Block1E8", "kind": "layout", "reason": "The constructor zeroes six of its eight words (0x4928a4 to 0x4928b8) and nothing hands it to cPrimBuffer."},
-    {"file": "include/engine/cPrim.h", "symbol": "cPrim::TexRect", "kind": "layout", "reason": "A rectangle of a texture made for one draw; sPad's Clamp is one axis of a stick's limits."},
-    {"file": "include/engine/sPad.h", "symbol": "sPad::Pad::Clamp", "kind": "layout", "reason": "One axis of a stick's limits; cPrim's TexRect is a rectangle of a texture made for one draw."},
     {"file": "include/engine/cPrim.h", "symbol": "cPrim::Quad", "kind": "layout", "reason": "Four words cleared when cPrim is made; nothing shows them to be a rectangle."},
     {"file": "include/engine/cPrim.h", "symbol": "cPrim::Saved", "kind": "layout", "reason": "One saved level that push at 0x492314 zeroes, holding a context; cPrimTexHandle's key holds a texture."},
     {"file": "include/engine/cPrim.h", "symbol": "cPrim::Unk74", "kind": "layout", "reason": "A record of the frame's memory that 0x25ce5c fills for the drawing; the points of a vertex or collision file are other objects."},

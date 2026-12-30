@@ -7,6 +7,16 @@
 
 namespace nPrim {
 
+// A rectangle of a texture, in its texels. The names are ours.
+struct TexRect {
+    TexRect(u32 x, u32 y, u32 w, u32 h) : x(x), y(y), w(w), h(h) {
+    }
+    u32 x : 16;
+    u32 y : 16;
+    u32 w : 16;
+    u32 h : 16;
+};
+
 // Probably a vertex of a primitive. The member names are the property names.
 class PrimVertex : public MtObject {
     MT_CLASS(PrimVertex)

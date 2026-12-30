@@ -15,7 +15,7 @@ void uSubBG_Union::vf2C(cDraw* context) {
     }
     cPrim* prim = sLtPrimitive::getInstance()->FUN_001f7714(context, 2, 0);
     prim->setTexture(texture);
-    prim->drawRect(0.0f, 0.0f, 0.0f, MtVector2(320.0f, 240.0f), cPrim::TexRect(41, 1, 320, 240),
+    prim->drawRect(0.0f, 0.0f, 0.0f, MtVector2(320.0f, 240.0f), nPrim::TexRect(41, 1, 320, 240),
                    MtColor(128, 128, 128, 255), DAT_008be768, 0);
 }
 #endif

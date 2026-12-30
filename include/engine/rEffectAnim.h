@@ -3,6 +3,7 @@
 
 #include "engine/MtRect.h"
 #include "engine/cResource.h"
+#include "engine/nPrim.h"
 
 // The animations of an effect's pictures, declared as far as its users need. The names of the members and of the
 // structure are ours.
@@ -23,10 +24,8 @@ class rEffectAnim : public cResource {
 
     // One frame of an animation.
     struct Frame {
-        s16 unk00;
-        s16 unk02;
-        u16 unk04;
-        char unk06[0x12];
+        nPrim::TexRect mRect; // the picture's place in the texture
+        char unk08[0x10];
     };
 
     // Animation number no. The name is ours.

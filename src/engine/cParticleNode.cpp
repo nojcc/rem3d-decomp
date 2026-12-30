@@ -92,9 +92,9 @@ void cParticleNode::vf20() {
             unk22C_0 = sequence->unk18_16;
         } else {
             const rEffectAnim::Frame* frame = unk24->unk14->getFrame(param->unk50_16, param->unk54_0);
-            unk220.x = frame->unk00;
-            unk220.y = frame->unk02;
-            unk228_0 = frame->unk04;
+            unk220.x = static_cast<s16>(frame->mRect.x);
+            unk220.y = static_cast<s16>(frame->mRect.y);
+            unk228_0 = frame->mRect.w;
             unk228_16 = 1;
             unk22C_0 = 1;
         }
