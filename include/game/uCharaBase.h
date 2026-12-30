@@ -137,6 +137,8 @@ class uCharaBase : public uGameModel {
     void FUN_004ef72c();                      // called when unkD28's unk68 is back at 0
     f32 FUN_004e6cb4(const MtVector3& pos);   // probably the direction to a point
     void FUN_004fafc8(const MtVector3& pos);
+    // Probably turns towards a point by at most step; true when it is within margin steps of it.
+    bool FUN_004e6658(const MtVector3& to, f32 step, f32 margin);
     void FUN_004fb548(u32 arg1, u32 arg2);
     void FUN_005a99a0();
     void FUN_004faed8(f32 value, u32 arg);

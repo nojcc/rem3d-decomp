@@ -757,7 +757,8 @@ void uMajini::FUN_00578a58(f32 height) {
 }
 
 #ifdef NON_MATCHING
-// The original returns through ip and reads unk13E4 by adding to this; here the result is in r3.
+// The original returns through ip and reads unk13E4 by adding to this; here the result is in r3 and
+// the member's offset is a literal.
 bool uMajini::FUN_00578f30() {
     bool near = false;
     if (mpTarget) {
@@ -765,7 +766,7 @@ bool uMajini::FUN_00578f30() {
         if (unk13E4 == 2) {
             rangeSq = unk1704 * unk1704;
         }
-        if (getDistanceSq(mPos, static_cast<uCharaBase*>(mpTarget)->mPos) < rangeSq) {
+        if (getDistanceSq(mPos, static_cast<uCharaBase*>(mpTarget)->getPos()) < rangeSq) {
             near = true;
         }
     }

@@ -324,6 +324,15 @@ void uMerceEnemy::FUN_004fb1a8(const Unk00498bf0* hit, cCharaEffect::Handle* eff
 }
 #endif
 
+void uMerceEnemy::FUN_004fb004() {
+    if (mpTarget) {
+        const MtVector3& pos = static_cast<uCharaBase*>(mpTarget)->getPos();
+        if (getMotion(0)->mSequence[1] & 1) {
+            FUN_004e6658(pos, mDeltaTime * unk124C * MT_DEG_TO_RAD, 1.0f);
+        }
+    }
+}
+
 void uMerceEnemy::FUN_004fb608(const f32* chances, u32 num) {
     if (chances) {
         for (u32 i = 0; i < 5; i++) {
