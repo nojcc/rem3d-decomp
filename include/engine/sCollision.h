@@ -24,6 +24,7 @@ struct Unk0017b300;
 
 extern const u32 DAT_0083f974;
 extern const u32 DAT_0083fc30;
+extern const u32 DAT_00839eec; // the version of a collision file
 extern const u32 DAT_00840c18;
 
 // Collision between the objects of the game. The translated names of members are those of the property labels.
@@ -125,7 +126,9 @@ class sCollision : public cSystem {
 
         bool unk04;
         bool unk05;
-        char unk06[0xa];
+        char unk06[0x2];
+        u32 unk08; // probably its index in the list of sbcs
+        char unk0C[0x4];
         u32 unk10;
         u32 unk14;
         char unk18[0x40];
@@ -562,8 +565,10 @@ class sCollision : public cSystem {
     void FUN_001617f8();
     f32 FUN_001730ec(); // the length
     void FUN_00173294(f32 length);
+    u32 FUN_00160d58();
     u32 FUN_00174298();
     Sbc* FUN_0017b5f4(u32 index);
+    void FUN_0017b60c(Sbc* sbc, u32 index);
     void FUN_0017c65c();
     // These take a node into a step's tests; func is called on owner for what it meets.
     void FUN_0017d70c(nCollision::cCollisionNodeObject* node, u32 type);

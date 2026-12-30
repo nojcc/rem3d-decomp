@@ -202,6 +202,7 @@ address,name,unit
 0015c554,_ZN10sCollision12FUN_0015c554Ev,src/engine/sCollision
 0015eb80,_ZN10sCollision20ScrColInfoCastConvexD0Ev,src/engine/sCollisionScrColInfo
 0015ebb8,_ZN10sCollision20ScrColInfoCastConvexD1Ev,src/engine/sCollisionScrColInfo
+00160d58,_ZN10sCollision12FUN_00160d58Ev,src/engine/sCollision
 00160f04,_ZN10sCollision21ScrColInfoPreTraverseD0Ev,src/engine/sCollisionScrColInfo
 00160f3c,_ZN10sCollision21ScrColInfoPreTraverseD1Ev,src/engine/sCollisionScrColInfo
 00160fb4,_ZN10sCollision21cSbcRegistReserveInfoD0Ev,src/engine/sCollisionReserveInfo
@@ -238,6 +239,7 @@ address,name,unit
 0017b420,_ZN11Unk0017b300aSERKS_,src/engine/sCollision
 0017b5cc,_ZN10sCollision4vf18Ev,src/engine/sCollision
 0017b5f4,_ZN10sCollision12FUN_0017b5f4Ej,src/engine/sCollision
+0017b60c,_ZN10sCollision12FUN_0017b60cEPNS_3SbcEj,src/engine/sCollision
 0017b61c,_ZN10sCollision7SbcInfo4vf18Ev,src/engine/sCollisionSbcInfo
 0017b920,_ZN10sCollision7SbcInfoC1Ev,src/engine/sCollisionSbcInfo
 0017b974,_ZN10sCollision7SbcInfoD0Ev,src/engine/sCollisionSbcInfo

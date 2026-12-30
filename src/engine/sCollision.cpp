@@ -203,6 +203,10 @@ void sCollision::FUN_00173294(f32 length) {
     unk5008 = length * length;
 }
 
+u32 sCollision::FUN_00160d58() {
+    return DAT_00839eec;
+}
+
 u32 sCollision::FUN_00174298() {
     return DAT_00840c18;
 }
@@ -384,6 +388,11 @@ Unk0017b300& Unk0017b300::operator=(const Unk0017b300& other) {
 
 sCollision::Sbc* sCollision::FUN_0017b5f4(u32 index) {
     return getSbc(index);
+}
+
+void sCollision::FUN_0017b60c(Sbc* sbc, u32 index) {
+    sbc->unk08 = index;
+    mSbcArray.mpArray[index] = sbc;
 }
 
 void sCollision::vf18() {
