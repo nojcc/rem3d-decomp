@@ -119,6 +119,17 @@ class rEffectList : public cResource {
         MtFloat3 unk20; // probably where the effect is placed
     };
 
+    // How what is near a camera or far from it fades out. The names are ours.
+    struct DistanceFade {
+        u32 unk00_0 : 16;
+        u32 mFlags : 16; // 0x4000: nothing is drawn nearer than mNearEnd; 0x8000: nothing farther than mFarStart
+        char unk04[0xc];
+        f32 mNearStart; // nothing is drawn this near
+        f32 mNearEnd;   // from here on the alpha is whole
+        f32 mFarStart;  // from here on it fades again
+        f32 mFarEnd;    // nothing is drawn this far
+    };
+
     struct Unk48 {
         char unk00[0x48];
         u32 unk48_0 : 8;

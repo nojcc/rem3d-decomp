@@ -1056,6 +1056,7 @@ vaddr,name,mangled
 00220e28,uSimpleEffect::vf2C,_ZN13uSimpleEffect4vf2CEP5cDraw
 002211d8,uSimpleEffect::vf20,_ZN13uSimpleEffect4vf20Ev
 002213c8,uSimpleEffect::MyDTI::~MyDTI,_ZN13uSimpleEffect5MyDTID1Ev
+002213cc,uSimpleEffect::Particle::FUN_002213cc,_ZN13uSimpleEffect8Particle12FUN_002213ccEPKN11rEffectList12DistanceFadeEf
 0022149c,uSimpleEffect::Particle::~Particle,_ZN13uSimpleEffect8ParticleD0Ev
 002214c4,uSimpleEffect::vf68,_ZN13uSimpleEffect4vf68Ev
 002214c8,uSimpleEffect::setListNo,_ZN13uSimpleEffect9setListNoEj

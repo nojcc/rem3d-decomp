@@ -791,6 +791,7 @@ address,name,unit
 0021d400,_ZN13uSimpleEffect12FUN_0021d400EPNS_8ParticleE,src/engine/uSimpleEffect
 002211d8,_ZN13uSimpleEffect4vf20Ev,src/engine/uSimpleEffect
 002213c8,_ZN13uSimpleEffect5MyDTID1Ev,src/engine/uSimpleEffect
+002213cc,_ZN13uSimpleEffect8Particle12FUN_002213ccEPKN11rEffectList12DistanceFadeEf,src/engine/uSimpleEffect
 002214c4,_ZN13uSimpleEffect4vf68Ev,src/engine/uSimpleEffect
 002214c8,_ZN13uSimpleEffect9setListNoEj,src/engine/uSimpleEffect
 00221548,_ZN13uSimpleEffectD0Ev,src/engine/uSimpleEffect

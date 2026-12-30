@@ -406,3 +406,26 @@ MtVector3 uSimpleEffect::FUN_006c2a68() const {
     return mOfsInvalidMode ? mPos : mPos + MtVector3(unk1BC->unk20.x, unk1BC->unk20.y, unk1BC->unk20.z);
 }
 #endif
+
+MtColor uSimpleEffect::Particle::FUN_002213cc(const rEffectList::DistanceFade* fade, f32 distance) {
+    u32 flags = fade->mFlags;
+    MtColor color = unk44;
+    if (fade->mNearStart >= distance || fade->mFarEnd <= distance) {
+        color.c.a = 0;
+    } else if (fade->mNearEnd > distance) {
+        if (flags & 0x4000) {
+            color.c.a = 0;
+        } else {
+            color.c.a = static_cast<u8>((distance - fade->mNearStart) / (fade->mNearEnd - fade->mNearStart) *
+                                        (color.rgba >> 24));
+        }
+    } else if (fade->mFarStart < distance) {
+        if (flags & 0x8000) {
+            color.c.a = 0;
+        } else {
+            color.c.a = static_cast<u8>((1.0f - (distance - fade->mFarStart) / (fade->mFarEnd - fade->mFarStart)) *
+                                        (color.rgba >> 24));
+        }
+    }
+    return color;
+}

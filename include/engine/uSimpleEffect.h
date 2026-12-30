@@ -37,6 +37,9 @@ class uSimpleEffect : public uBaseEffect {
         virtual ~Particle() {
         }
 
+        // The particle's color, with its alpha as it is that far from a camera.
+        MtColor FUN_002213cc(const rEffectList::DistanceFade* fade, f32 distance);
+
         bool isAlive() const {
             return unk24_24;
         }
