@@ -204,14 +204,8 @@ bool MtGeomLineSegment::vfB4(const MtTriangle& triangle, const MtVector3& move, 
 }
 
 // The end of the segment furthest along dir.
-// Differs from the original in which registers hold two of the values.
-#ifdef NON_MATCHING
-MtSphere MtGeomLineSegment::vfC8(const MtVector3& dir) const {
+MtVector4 MtGeomLineSegment::vfC8(const MtVector3& dir) const {
     const MtLineSegment& s = mLineSegment;
     const MtVector3& end = MtDot(dir, s.p0) > MtDot(dir, s.p1) ? s.p0 : s.p1;
-    MtSphere point;
-    point.r = 0.0f;
-    point.pos = end;
-    return point;
+    return MtVector4(end, 0.0f);
 }
-#endif

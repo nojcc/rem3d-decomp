@@ -46,7 +46,7 @@ class MtGeomLineSegment : public MtGeomConvex {
     virtual bool vfAC(const MtPlane& plane, const MtVector3& move, MtRayHit* hit) const;
     virtual bool vfB0(const MtPlaneXZ& plane, const MtVector3& move, MtRayHit* hit) const;
     virtual bool vfB4(const MtTriangle& triangle, const MtVector3& move, MtRayHit* hit) const;
-    virtual MtSphere vfC8(const MtVector3& dir) const;
+    virtual MtVector4 vfC8(const MtVector3& dir) const;
 
     MtLineSegment mLineSegment;
 };

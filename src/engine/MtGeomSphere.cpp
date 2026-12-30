@@ -213,16 +213,16 @@ bool MtGeomSphere::vfBC(const MtCapsule& capsule, const MtVector3& move, const M
 // The point of the sphere furthest along dir, which is probably of length 1.
 // Differs from the original in the order of the loads.
 #ifdef NON_MATCHING
-MtSphere MtGeomSphere::vfC8(const MtVector3& dir) const {
+MtVector4 MtGeomSphere::vfC8(const MtVector3& dir) const {
     const MtSphere& s = mSphere;
     f32 x = s.pos.x + dir.x * s.r;
     f32 y = s.pos.y + dir.y * s.r;
     f32 z = s.pos.z + dir.z * s.r;
-    MtSphere point;
-    point.pos.x = x;
-    point.pos.y = y;
-    point.pos.z = z;
-    point.r = 0.0f;
+    MtVector4 point;
+    point.x = x;
+    point.y = y;
+    point.z = z;
+    point.w = 0.0f;
     return point;
 }
 #endif

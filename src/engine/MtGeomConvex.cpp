@@ -21,11 +21,11 @@ void MtGeomConvex::vf18(Unk002223f4& source) {
 void MtGeomConvex::vf30(const MtGeometry& other) {
 }
 
-MtSphere MtGeomConvex::vfC8(const MtVector3& dir) const {
-    MtSphere sphere;
-    sphere.pos.x = DAT_008edab0.x;
-    sphere.pos.y = DAT_008edab0.y;
-    sphere.pos.z = DAT_008edab0.z;
-    sphere.r = 0.0f;
-    return sphere;
+MtVector4 MtGeomConvex::vfC8(const MtVector3& dir) const {
+    MtVector4 point;
+    point.x = DAT_008edab0.x;
+    point.y = DAT_008edab0.y;
+    point.z = DAT_008edab0.z;
+    point.w = 0.0f;
+    return point;
 }

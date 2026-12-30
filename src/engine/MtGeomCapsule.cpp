@@ -210,11 +210,8 @@ bool MtGeomCapsule::vfBC(const MtCapsule& capsule, const MtVector3& move, const 
 // The point of the capsule furthest along dir, which is probably of length 1.
 // Differs from the original in how the end is picked, and is shorter.
 #ifdef NON_MATCHING
-MtSphere MtGeomCapsule::vfC8(const MtVector3& dir) const {
+MtVector4 MtGeomCapsule::vfC8(const MtVector3& dir) const {
     MtVector3 end = MtDot(dir, mCapsule.p0) > MtDot(dir, mCapsule.p1) ? mCapsule.p0 : mCapsule.p1;
-    MtSphere point;
-    point.pos = end + dir * mCapsule.r;
-    point.r = 0.0f;
-    return point;
+    return MtVector4(end + dir * mCapsule.r, 0.0f);
 }
 #endif

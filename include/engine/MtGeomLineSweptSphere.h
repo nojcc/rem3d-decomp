@@ -27,14 +27,8 @@ class MtGeomLineSweptSphere : public MtGeomCapsule {
     // The sphere at p0, and the way to p1. The names are ours.
     MtSphere getSphere() const {
         f32 r = mCapsule.r;
-        f32 x = mCapsule.p0.x;
-        f32 y = mCapsule.p0.y;
-        f32 z = mCapsule.p0.z;
         MtSphere sphere;
-        sphere.pos.x = x;
-        sphere.pos.y = y;
-        sphere.pos.z = z;
-        sphere.r = r;
+        sphere.set(mCapsule.p0, r);
         return sphere;
     }
     MtVector3 getSweep() const {

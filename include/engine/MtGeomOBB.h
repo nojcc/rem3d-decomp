@@ -43,7 +43,7 @@ class MtGeomOBB : public MtGeomConvex {
     virtual bool vf90(const MtCapsule& capsule, MtRayHit* hit) const;
     virtual bool vf94(const MtAABB& box, MtRayHit* hit) const;
     virtual bool vf98(const MtOBB& box, MtRayHit* hit) const;
-    virtual MtSphere vfC8(const MtVector3& dir) const;
+    virtual MtVector4 vfC8(const MtVector3& dir) const;
 
     MtOBB mOBB;
 };

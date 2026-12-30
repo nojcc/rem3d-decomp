@@ -53,7 +53,7 @@ class MtGeomSphere : public MtGeomConvex {
                       MtRayHit* sphereHit) const;
     virtual bool vfBC(const MtCapsule& capsule, const MtVector3& move, const MtVector3& capsuleMove, MtRayHit* hit,
                       MtRayHit* capsuleHit) const;
-    virtual MtSphere vfC8(const MtVector3& dir) const;
+    virtual MtVector4 vfC8(const MtVector3& dir) const;
 
     MtSphere mSphere;
 };

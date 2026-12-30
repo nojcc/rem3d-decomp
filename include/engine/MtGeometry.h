@@ -121,7 +121,7 @@ class MtGeomConvex : public MtGeometry {
     virtual void vfC0(); // removed from the vtables in the image
     virtual void vfC4(); // removed from the vtables in the image
     // Probably the point of the shape furthest along a direction; the origin here.
-    virtual MtSphere vfC8(const MtVector3& dir) const;
+    virtual MtVector4 vfC8(const MtVector3& dir) const;
     // The table has five more slots, all empty in the image.
     virtual void vfCC();
     virtual void vfD0();

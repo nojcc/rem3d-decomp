@@ -85,7 +85,7 @@ bool MtGeomTriangle::vf88(const MtTriangle& triangle, MtRayHit* hit) const {
 // The corner furthest along dir, taking (1, 1, 1) for no direction.
 // Differs from the original only in which registers hold the values, and in where one move of them is.
 #ifdef NON_MATCHING
-MtSphere MtGeomTriangle::vfC8(const MtVector3& dir) const {
+MtVector4 MtGeomTriangle::vfC8(const MtVector3& dir) const {
     MtFloat3 d;
     d = dir;
     if (d.x * d.x + d.y * d.y + d.z * d.z == 0.0f) {
@@ -94,17 +94,23 @@ MtSphere MtGeomTriangle::vfC8(const MtVector3& dir) const {
     f32 best = d.x * mTriangle.p0.x + d.y * mTriangle.p0.y + d.z * mTriangle.p0.z;
     f32 dot1 = d.x * mTriangle.p1.x + d.y * mTriangle.p1.y + d.z * mTriangle.p1.z;
     f32 dot2 = d.x * mTriangle.p2.x + d.y * mTriangle.p2.y + d.z * mTriangle.p2.z;
-    MtSphere sphere;
-    sphere.r = 0.0f;
+    MtVector4 point;
+    point.w = 0.0f;
     if (best > dot1) {
-        sphere.pos = mTriangle.p0;
+        point.x = mTriangle.p0.x;
+        point.y = mTriangle.p0.y;
+        point.z = mTriangle.p0.z;
     } else {
-        sphere.pos = mTriangle.p1;
+        point.x = mTriangle.p1.x;
+        point.y = mTriangle.p1.y;
+        point.z = mTriangle.p1.z;
         best = dot1;
     }
     if (dot2 > best) {
-        sphere.pos = mTriangle.p2;
+        point.x = mTriangle.p2.x;
+        point.y = mTriangle.p2.y;
+        point.z = mTriangle.p2.z;
     }
-    return sphere;
+    return point;
 }
 #endif

@@ -198,11 +198,13 @@ void cGeomConvexHull::vf20(MtAABB* box) const {
 // The vertex furthest along dir, found by climbing from the first to a neighbour that is further, as long as one is.
 // Ours calls the projection, which the original has in place.
 #ifdef NON_MATCHING
-MtSphere cGeomConvexHull::vfC8(const MtVector3& dir) const {
-    MtSphere point;
-    point.r = 0.0f;
+MtVector4 cGeomConvexHull::vfC8(const MtVector3& dir) const {
+    MtVector4 point;
+    point.w = 0.0f;
     if (!mpResource || !mpResource->unk68) {
-        point.pos = DAT_008edab0;
+        point.x = DAT_008edab0.x;
+        point.y = DAT_008edab0.y;
+        point.z = DAT_008edab0.z;
         return point;
     }
     MtMatrix inverse = unk60;
@@ -226,7 +228,10 @@ MtSphere cGeomConvexHull::vfC8(const MtVector3& dir) const {
         }
     }
     const MtVector3& v = mpResource->unk6C[vertex];
-    point.pos = project(mTransform, MtVector3(v.x + unk10.x, v.y + unk10.y, v.z + unk10.z));
+    const MtVector3 world = project(mTransform, MtVector3(v.x + unk10.x, v.y + unk10.y, v.z + unk10.z));
+    point.x = world.x;
+    point.y = world.y;
+    point.z = world.z;
     return point;
 }
 #endif

@@ -19,7 +19,7 @@ class cGeomConvexHull : public MtGeomConvex {
     virtual void vf24(MtSphere* sphere) const;
     virtual void vf2C(const MtGeometry& other, const MtMatrix& matrix);
     virtual void vf30(const MtGeometry& other);
-    virtual MtSphere vfC8(const MtVector3& dir) const;
+    virtual MtVector4 vfC8(const MtVector3& dir) const;
 
     // The "Resource" and "Transform" properties; the names of three are ours, and
     // the link order rules out ours for the fourth.

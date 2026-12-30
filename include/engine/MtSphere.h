@@ -11,12 +11,6 @@ struct MtSphere {
 
     MtSphere() {
     }
-    MtSphere(const MtSphere& s) {
-        pos.x = s.pos.x;
-        pos.y = s.pos.y;
-        pos.z = s.pos.z;
-        r = s.r;
-    }
     void set(const MtVector3& center, const f32& radius) {
         pos = center;
         r = radius;

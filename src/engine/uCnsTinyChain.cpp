@@ -631,8 +631,7 @@ MtOBB uCnsTinyChain::FUN_00216238(const Unk00623d0c::Info& info) {
 }
 #endif
 
-// NON_MATCHING: the original returns the four floats in s0 to s3, ours through a pointer, as MtSphere has a copy
-// constructor; its loads are also ordered differently (0x2165cc).
+// NON_MATCHING: the loads and the sums of the transform are ordered differently (0x2165cc).
 #ifdef NON_MATCHING
 MtSphere uCnsTinyChain::FUN_002165cc(const Unk00623d0c::Info& info) {
     uModel::Joint* joint = mpModelCol->getJoint(info.mJointNo);

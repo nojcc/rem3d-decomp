@@ -40,7 +40,7 @@ class MtGeomTriangle : public MtGeomConvex {
     virtual bool vf80(const MtPlane& plane, MtRayHit* hit) const;
     virtual bool vf84(const MtPlaneXZ& plane, MtRayHit* hit) const;
     virtual bool vf88(const MtTriangle& triangle, MtRayHit* hit) const;
-    virtual MtSphere vfC8(const MtVector3& dir) const;
+    virtual MtVector4 vfC8(const MtVector3& dir) const;
 
     MtTriangle mTriangle;
 };
