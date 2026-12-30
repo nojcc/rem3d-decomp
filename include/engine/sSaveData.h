@@ -77,6 +77,7 @@ class sSaveData : public cSystem {
     static void FUN_006a7378(sSaveData* saveData); // probably a task that checks and ends
     bool FUN_006a8a74(); // probably lets a task go on, after a wait where it is not on the main thread
     static void FUN_006a8258(sSaveData* saveData); // probably the task that only ends
+    static void FUN_006a87c0(sSaveData* saveData); // probably the task that deletes an extra save data
     static void FUN_006a8bf4(sSaveData* saveData); // probably the task that reads the files
     void releaseFiles() {
         if (mpFiles) {

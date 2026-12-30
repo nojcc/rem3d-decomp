@@ -60,8 +60,9 @@ s32 FUN_00321b58(const wchar_t* path);
 s32 FUN_003219c4(Handle* handle, const wchar_t* path);
 s32 FUN_00321a50(s32* count, Handle handle, Unk00321a50* files, s32 num);
 void FUN_00321960(Handle handle);
-// Probably what mounts the save data and mounts an extra save data. Each gives a result.
+// Probably what mounts the save data, mounts an extra save data and deletes one. Each gives a result.
 s32 FUN_00320a3c(const char* name);
+s32 FUN_00320cc0(s64 id);
 s32 FUN_00320c08(const char* name, s64 id);
 } // namespace fs
 } // namespace nn

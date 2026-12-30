@@ -324,6 +324,49 @@ s32 sSaveData::FUN_006a83ac(const char* name, u32 archive) {
 #endif
 
 #ifdef NON_MATCHING
+// The original compares with 130 and with 280 as signed values, branches to the block that returns -6 where this one
+// falls into it, puts that block and the one that returns -7 after the check for 229, and passes the zero in r6 to
+// FUN_006a9244 where this one loads it.
+void sSaveData::FUN_006a87c0(sSaveData* saveData) {
+    s32 error = 0;
+    s32 result = nn::fs::FUN_00320cc0(saveData->unk38);
+    if (isFailure(result)) {
+        if (isFsError(result) && getDescription(result) >= 100 && getDescription(result) <= 179) {
+            if (getDescription(result) < 130) {
+                error = -14;
+            } else if (FUN_008049ec()) {
+                error = -7;
+            } else {
+                error = -6;
+            }
+        } else if (isFsError(result) && getDescription(result) >= 220 && getDescription(result) <= 229) {
+            error = -6;
+        } else if (isFsError(result) && getDescription(result) >= 360 && getDescription(result) <= 389) {
+            error = -18;
+        } else if (isFsError(result) && getDescription(result) >= 230 && getDescription(result) < 340) {
+            if (getDescription(result) >= 260 && getDescription(result) < 280) {
+                error = -8;
+            } else if (getDescription(result) >= 280) {
+                error = -7;
+            } else {
+                error = -11;
+                FUN_008066c8(result, "nn::fs::DeleteExtSaveData");
+            }
+        } else {
+            FUN_008066c8(result, "nn::fs::DeleteExtSaveData");
+            error = -13;
+        }
+    } else if (saveData->unk38 == saveData->unk20) {
+        saveData->unk20 = -1;
+    }
+    saveData->releaseFiles();
+    saveData->FUN_006a832c();
+    saveData->FUN_006a9244(0);
+    saveData->FUN_006a711c(error);
+}
+#endif
+
+#ifdef NON_MATCHING
 // The code is the original's, but the constant that it reads shares a section here with strings that the original
 // reads elsewhere.
 bool sSaveData::FUN_006a8a74() {

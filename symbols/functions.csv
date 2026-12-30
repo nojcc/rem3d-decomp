@@ -2091,6 +2091,7 @@ vaddr,name,mangled
 0031f560,rSoundSequenceIntermediate::~rSoundSequenceIntermediate,_ZN26rSoundSequenceIntermediateD0Ev
 00320a3c,nn::fs::FUN_00320a3c,_ZN2nn2fs12FUN_00320a3cEPKc
 00320c08,nn::fs::FUN_00320c08,_ZN2nn2fs12FUN_00320c08EPKcx
+00320cc0,nn::fs::FUN_00320cc0,_ZN2nn2fs12FUN_00320cc0Ex
 00321960,nn::fs::FUN_00321960,_ZN2nn2fs12FUN_00321960E6Handle
 003219c4,nn::fs::FUN_003219c4,_ZN2nn2fs12FUN_003219c4EP6HandlePKw
 00321a50,nn::fs::FUN_00321a50,_ZN2nn2fs12FUN_00321a50EPi6HandleP11Unk00321a50i
@@ -6133,6 +6134,7 @@ vaddr,name,mangled
 006a8258,sSaveData::FUN_006a8258,_ZN9sSaveData12FUN_006a8258EPS_
 006a832c,sSaveData::FUN_006a832c,_ZN9sSaveData12FUN_006a832cEv
 006a83ac,sSaveData::FUN_006a83ac,_ZN9sSaveData12FUN_006a83acEPKcj
+006a87c0,sSaveData::FUN_006a87c0,_ZN9sSaveData12FUN_006a87c0EPS_
 006a897c,sSaveData::vf1C,_ZN9sSaveData4vf1CEv
 006a8984,sSaveData::FUN_006a8984,_ZN9sSaveData12FUN_006a8984ENS_4FileEjPb
 006a8a74,sSaveData::FUN_006a8a74,_ZN9sSaveData12FUN_006a8a74Ev
