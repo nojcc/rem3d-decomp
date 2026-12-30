@@ -137,16 +137,15 @@ void uCnsTinyChain::cChainGroup::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }
 
-// NON_MATCHING: ours inlines FUN_002165cc and FUN_00216238, which the original calls (0x210068).
+// NON_MATCHING: ours inlines FUN_002165cc and FUN_00216238, which the original calls (0x210068). Where they are
+// called, the sphere comes back through memory and not in s0 to s3, and mR is loaded after the centre is stored.
 #ifdef NON_MATCHING
 void uCnsTinyChain::cChainGroup::FUN_00210068(u32 no) {
-    cChainNode* node = mpChainNodes[no];
     MtRayHit hit;
     MtSphere sphere;
-    sphere.pos.x = node->mMat.v[3].x;
-    sphere.pos.y = node->mMat.v[3].y;
-    sphere.pos.z = node->mMat.v[3].z;
-    sphere.r = node->mR;
+    cChainNode* node = mpChainNodes[no];
+    MtVector3 center(node->mMat.v[3]);
+    sphere.set(center, node->mR);
     u32 num = mpChainOwner->mpModelColRes ? mpChainOwner->mpModelColRes->mColInfoNum : 0;
     for (u32 i = 0; i < num; i++) {
         const Unk00623d0c::Info* info = mpChainOwner->mpModelColRes->getInfo(i);
@@ -166,11 +165,12 @@ void uCnsTinyChain::cChainGroup::FUN_00210068(u32 no) {
         }
         if (hit.unk28) {
             node->unk170 |= 2;
-            hit.normal *= hit.unk20;
+            MtVector3& push = hit.normal;
+            push *= hit.unk20;
             if (node->mAttach == 0) {
-                FUN_0020ed58(MtVector3(node->mMat.v[3]), node->unkB0, hit.normal);
-                node->mMat.v[3] += MtVector4(hit.normal.x, hit.normal.y, hit.normal.z, 0.0f);
-                FUN_0020f9f0(MtVector3(node->mMat.v[3]), node->unkB0, hit.normal);
+                FUN_0020ed58(MtVector3(node->mMat.v[3]), node->unkB0, push);
+                node->mMat.v[3] += MtVector4(push.x, push.y, push.z, 0.0f);
+                FUN_0020f9f0(MtVector3(node->mMat.v[3]), node->unkB0, push);
             }
         }
     }
