@@ -21,9 +21,15 @@ class Unk006248ec : public cResource {
         u32 unk00; // flags; bit 0: probably the joint does not move
         u16 mJointNo;
         u8 unk06;
-        char unk07[0x31];
+        char unk07[0x15];
+        f32 unk1C; // probably how far the joint is carried along with the model
+        char unk20[0x10];
+        f32 unk30; // probably the joint's weight
+        char unk34[0x4];
         f32 unk38; // probably how thick the joint is
-        char unk3C[0x20];
+        char unk3C[0xC];
+        f32 unk48; // probably how much of its speed the joint loses
+        char unk4C[0x10];
     };
 
     // A chain.
@@ -31,7 +37,9 @@ class Unk006248ec : public cResource {
         u8 mNodeNum;
         u8 unk01;        // probably the kind of chain
         u32 mNodeOffset; // from this Info to its first Node
-        char unk08[0x18];
+        char unk08[0x8];
+        f32 unk10; // probably how heavy the chain is
+        char unk14[0xC];
 
         const Node* getNodes() const {
             return reinterpret_cast<const Node*>(reinterpret_cast<const u8*>(this) + mNodeOffset);
@@ -106,7 +114,10 @@ class uChain : public uJointAnimator {
         MtMatrix unk00; // the unit matrix at first
         char unk40[0x20];
         MtVector3 unk60; // probably where the joint is
-        char unk70[0xD0];
+        char unk70[0x10];
+        MtVector3 unk80; // probably the joint's speed
+        MtVector3 unk90; // probably a speed still to be added
+        char unkA0[0xA0];
     };
 
     // Probably a shape of mpCollision at work. Named after its constructor.
@@ -166,7 +177,8 @@ class uChain : public uJointAnimator {
     void FUN_00624a44(u32 num); // the event "StabilizeForDemo"
     void FUN_00624fb0();
     void FUN_006273b4();
-    void updateBounds(); // the name is ours
+    void updateBounds();       // the name is ours
+    void FUN_00629edc(u32 no); // gives the joints of a chain their speed
     void FUN_0062a210();
     void FUN_0062b26c();        // makes mpColliderNode
     void FUN_0062b3b0();        // the event "Restart"
@@ -174,6 +186,11 @@ class uChain : public uJointAnimator {
     void FUN_0062bf14(u32 num); // the event "Stabilize"
     // Called for each thing mpColliderNode meets.
     void FUN_0062b214(u32 a, u32 b, nCollision::cCollisionNode* node, u32 c, u32 d, u32 e, u32 f, u32 index);
+
+    // Where the joint of that number is. The name is ours.
+    MtVector3 jointPos(u32 no) const {
+        return MtVector3(unk3C[unk48[no]].unk00.v[3]);
+    }
 
     // Deletes mpColliderNode. The name is ours.
     void deleteColliderNode();

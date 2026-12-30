@@ -427,6 +427,49 @@ void uChain::FUN_0062a1c4(bool value) {
     }
 }
 
+// NON_MATCHING: every step is the original's, but the original keeps one more register in its loops, so the registers
+// differ throughout, and a few loads and the last additions of the speed come in another order.
+#ifdef NON_MATCHING
+void uChain::FUN_00629edc(u32 no) {
+    const Unk006248ec::Info& info = mpChain->mpChainInfo[no];
+    Unk00613eac* state = mpNodes[no];
+    f32 num = 0.0f;
+    MtVector3 center = DAT_008edab0;
+    const Unk006248ec::Node* node = info.getNodes();
+    for (u32 i = 0; i < info.mNodeNum; i++) {
+        if (node[i].unk00 & 1) {
+            num += 1.0f;
+            center += jointPos(node[i].mJointNo);
+        }
+    }
+    center *= 1.0f / num;
+    f32 radiusSq = 0.0f;
+    for (u32 i = 0; i < info.mNodeNum; i++) {
+        f32 distSq = (jointPos(node[i].mJointNo) - center).lengthSq();
+        if (radiusSq < distSq) {
+            radiusSq = distSq;
+        }
+    }
+    f32 radius = sqrtf(radiusSq) * 1.1f;
+    for (u32 i = 0; i < info.mNodeNum; i++) {
+        if (!(node[i].unk00 & 1)) {
+            f32 fall = node[i].unk30 * info.unk10 * -mCP.mGravity;
+            MtVector3 force = DAT_008edab0;
+            MtVector3 pos = jointPos(node[i].mJointNo);
+            if (mCP.mTransApplyWorld) {
+                force = unkE0 * node[i].unk30 * node[i].unk1C;
+            }
+            f32 share = 1.0f - (pos - center).length() / radius;
+            MtVector3 speed = (pos - state[i].unk60) * (1.0f - node[i].unk48);
+            force *= share;
+            speed *= share;
+            force += MtVector3(0.0f, fall, 0.0f);
+            state[i].unk80 = speed + force + state[i].unk90;
+        }
+    }
+}
+#endif
+
 void uChain::FUN_0062a210() {
     if (mForcedInvalid || !mpColModel || !mStaticColEnable) {
         return;
