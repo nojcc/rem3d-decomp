@@ -103,6 +103,8 @@ class uCnsIK : public uConstraint {
 
     // The accessors of the properties of these names.
     JointInfo* FUN_0062ea28(u32 index); // "mJointInfo"
+    // Probably the cosine of the angle opposite side a in a triangle with sides a, b and c.
+    static f32 FUN_0062ea3c(f32 a, f32 b, f32 c);
     u32 FUN_006324bc();
     void FUN_00634da4(JointInfo* info, u32 index);
     void FUN_006324c4(u32 num);

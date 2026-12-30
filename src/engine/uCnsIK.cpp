@@ -161,6 +161,71 @@ uCnsIK::JointInfo* uCnsIK::FUN_0062ea28(u32 index) {
     return &mJointInfo[index];
 }
 
+f32 uCnsIK::FUN_0062ea3c(f32 a, f32 b, f32 c) {
+    f32 cosine = (b * b + c * c - a * a) / (2.0f * b * c);
+    if (cosine > 1.0f) {
+        cosine = 1.0f;
+    }
+    if (cosine < -1.0f) {
+        cosine = -1.0f;
+    }
+    return cosine;
+}
+
+u32 uCnsIK::vf48() {
+    u32 num = 0;
+    if (mEffectorTargetModelEnable && unkCB0) {
+        uModel::Joint* joint = unkCB0->getJoint(unkCB4);
+        if (joint) {
+            num++;
+        }
+    }
+    if (mUpVectorTargetModelEnable && unkCB8) {
+        uModel::Joint* joint = unkCB8->getJoint(unkCBC);
+        if (joint) {
+            num++;
+        }
+    }
+    return num;
+}
+
+uModel::Joint* uCnsIK::vf4C(u32 no) {
+    if (mEffectorTargetModelEnable && !mUpVectorTargetModelEnable) {
+        if (unkCB0) {
+            uModel::Joint* joint = unkCB0->getJoint(unkCB4);
+            if (joint) {
+                return joint;
+            }
+        }
+    } else if (!mEffectorTargetModelEnable && mUpVectorTargetModelEnable) {
+        if (unkCB8) {
+            uModel::Joint* joint = unkCB8->getJoint(unkCBC);
+            if (joint) {
+                return joint;
+            }
+        }
+    } else if (mEffectorTargetModelEnable && mUpVectorTargetModelEnable) {
+        switch (no) {
+            case 0:
+                if (unkCB0) {
+                    uModel::Joint* joint = unkCB0->getJoint(unkCB4);
+                    if (joint) {
+                        return joint;
+                    }
+                }
+                // falls through
+            case 1:
+                if (unkCB8) {
+                    uModel::Joint* joint = unkCB8->getJoint(unkCBC);
+                    if (joint) {
+                        return joint;
+                    }
+                }
+        }
+    }
+    return 0;
+}
+
 u32 uCnsIK::FUN_006324bc() {
     return 4;
 }

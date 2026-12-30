@@ -3543,10 +3543,13 @@ address,name,unit
 0062c2dc,_ZN6uChainD0Ev,src/engine/uChain
 0062e5e4,_ZN6uCnsIK4vf64Ev,src/engine/uCnsIK
 0062ea28,_ZN6uCnsIK12FUN_0062ea28Ej,src/engine/uCnsIK
+0062ea3c,_ZN6uCnsIK12FUN_0062ea3cEfff,src/engine/uCnsIK
 0062eeb8,_ZN6uCnsIK4vf10EP14MtPropertyList,src/engine/uCnsIK
 00630234,_ZN6uCnsIK12FUN_00630234ERK8MtMatrix,src/engine/uCnsIK
 006324bc,_ZN6uCnsIK12FUN_006324bcEv,src/engine/uCnsIK
 006324c4,_ZN6uCnsIK12FUN_006324c4Ej,src/engine/uCnsIK
+006324c8,_ZN6uCnsIK4vf4CEj,src/engine/uCnsIK
+006325f0,_ZN6uCnsIK4vf48Ev,src/engine/uCnsIK
 00632688,_ZN6uCnsIK4vf88EP14MtPropertyList,src/engine/uCnsIK
 006327d8,_ZN6uCnsIK12FUN_006327d8Ev,src/engine/uCnsIK
 00632800,_ZN6uCnsIK12FUN_00632800Ej,src/engine/uCnsIK
