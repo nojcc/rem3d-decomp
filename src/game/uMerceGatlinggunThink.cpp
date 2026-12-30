@@ -4,6 +4,7 @@
 #include "game/cFightCollision.h"
 #include "game/classId.h"
 #include "game/getPosition.h"
+#include "engine/MtMath.h"
 #include "game/uPlayer.h"
 
 namespace mercs {
@@ -346,5 +347,130 @@ void uMerceGatlinggunThink::vf68() {
         FUN_004fd31c();
     }
 }
+
+#ifdef NON_MATCHING
+// The original tests the flags 0x1000 and 0x2000 one after the other where this tests both at once, and keeps
+// the zero and the one that it stores in each other's registers.
+u32 uMerceGatlinggunThink::vf6C() {
+    u32 no = -1;
+    if (unk68->unk1194 & 0x100) {
+        return no;
+    }
+    if (unk68->unk1194 & 2) {
+        return no;
+    }
+    if (!(unk68->mVitality > 0.0f)) {
+        return no;
+    }
+    if (unk68->unk1188 & 1) {
+        if (unk68->unk1188 & 0x40000) {
+            return no;
+        }
+        if (unk68->unk1188 & 0x1000 || unk68->unk1188 & 0x2000) {
+            if (unk68->unk14D0) {
+                unk68->unk14D0++;
+            }
+            return unk68->unk1138 == 2 ? 22 : 21;
+        }
+        if (unk68->unk14D0) {
+            unk68->unk14D0++;
+        }
+        return 25;
+    }
+    if (unk68->unk14D0 > 1 && !(unk68->unk1188 & 0x80000)) {
+        unk68->unk14D0 = 0;
+        unk68->unk14D4 = 0;
+        unk68->unk14D8 = 0;
+    }
+    if (unk68->unk1194 & 0x400000) {
+        return no;
+    }
+    if (unk68->unk1194 & 0x40000) {
+        return no;
+    }
+    if (unk68->unk1188 & 0x20000 && !(unk68->unk1188 & 8) && !(unk68->unk1188 & 0x4000) && !(unk68->unk1188 & 0x20) &&
+        !(unk68->unk1188 & 0x10)) {
+        unk68->unk14D0 = 1;
+        unk68->unk14D8 = 2;
+        return 25;
+    }
+    if (!(unk68->unk1188 & 0x400)) {
+        return no;
+    }
+    if (!(unk68->unk1188 & 0x4000)) {
+        if (unk68->unk1188 & 0x20) {
+            return unk68->unk1138 == 2 ? 24 : 23;
+        }
+        if (unk68->unk1188 & 8 || unk68->unk1139 == 5 || unk68->unk1139 == 6) {
+            unk68->unk14D0 = 1;
+            unk68->unk14D8 = 1;
+            return 27;
+        }
+    }
+    unk68->unk14D0 = 1;
+    unk68->unk14D8 = 0;
+    return 26;
+}
+#endif
+
+#ifdef NON_MATCHING
+// Two instructions more: the original copies where the target is one part at a time, and reads unk1188 and
+// unk1140 through registers in another way.
+u32 uMerceGatlinggunThink::FUN_0052ee00(u32 no) {
+    if (!unk68->mpTarget) {
+        unk68->setUnk1124(unk68->getAngle().y);
+        return no;
+    }
+    switch (no) {
+        case 0:
+            if (unk34 == 1) {
+                unk68->FUN_004f87e0(getPosition(static_cast<uCharaBase*>(unk68->mpTarget)), 0);
+            } else {
+                unk68->setUnk1124(unk68->getAngle().y);
+            }
+            break;
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+        case 10:
+        case 11:
+        case 12:
+        case 13:
+        case 14:
+        case 15:
+        case 16:
+        case 17:
+            break;
+        case 18:
+        case 19:
+        case 20:
+            unk68->FUN_004f87e0(getPosition(static_cast<uCharaBase*>(unk68->mpTarget)), 0);
+            unk68->setUnk1128(getPosition(static_cast<uCharaBase*>(unk68->mpTarget)));
+            break;
+        case 21:
+        case 22:
+        case 23:
+        case 24:
+        case 25:
+        case 26:
+        case 27:
+        case 28:
+            if (unk68->unk1188 & 1) {
+                unk68->setUnk1124(static_cast<uCharaBase*>(unk68->mpTarget)->getAngle().y + MT_PI);
+            } else {
+                const MtVector3& way = unk68->unk1140;
+                unk68->setUnk1124(FUN_004e6230(atan2f(way.x, way.z)) + MT_PI);
+            }
+            break;
+    }
+    return no;
+}
+#endif
 
 } // namespace mercs

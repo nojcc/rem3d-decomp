@@ -30,7 +30,8 @@ class uMerceGatlinggunThink : public uMerceThink {
     // The original has zero in the slot of vf88: nothing is known of its body.
     virtual void vf88();
 
-    bool FUN_0052e830(); // probably picks what to do after the current action
+    bool FUN_0052e830();      // probably picks what to do after the current action
+    u32 FUN_0052ee00(u32 no); // turns the enemy for the action of a number; returns the number
     bool FUN_0052f058();
     void FUN_0052f530();
     bool FUN_0052f7b0();
