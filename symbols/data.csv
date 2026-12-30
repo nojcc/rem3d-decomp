@@ -231,6 +231,7 @@ vaddr,name,unit
 00841054,.constdata,src/engine/sVibration
 00841124,.constdata,src/engine/uCnsGroup
 00841768,.constdata,src/engine/uFog
+00841958,.constdata,src/engine/uSimpleEffect
 00841aa0,configuration_table,src/zlib/1.2.1/deflate
 00841b18,lenfix,src/zlib/1.2.1/inflate
 00849848,.constdata,src/demo/rAttackParam

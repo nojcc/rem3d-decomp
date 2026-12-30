@@ -1019,6 +1019,7 @@ vaddr,name,mangled
 002193b8,uMotionCamera::~uMotionCamera,_ZN13uMotionCameraD0Ev
 00219410,uMotionCamera::~uMotionCamera,_ZN13uMotionCameraD1Ev
 00219448,uSimpleEffect::getVertices,_ZN13uSimpleEffect11getVerticesEv
+00219450,uSimpleEffect::setVertices,_ZN13uSimpleEffect11setVerticesEP9rVertices
 00219548,uSimpleEffect::FUN_00219548,_ZN13uSimpleEffect12FUN_00219548Ev
 00219678,uSimpleEffect::FUN_00219678,_ZN13uSimpleEffect12FUN_00219678EPNS_8ParticleE
 0021999c,uSimpleEffect::vf84,_ZN13uSimpleEffect4vf84EPNS_8ParticleE

@@ -1,5 +1,6 @@
 #include "engine/uSimpleEffect.h"
 
+#include "engine/MtPropertyList.h"
 #include "engine/rEffectAnim.h"
 #include "engine/rVertices.h"
 #include "engine/sEffect.h"
@@ -219,6 +220,65 @@ void uSimpleEffect::setEffectList(rEffectList* list) {
     if (mParticleNum) {
         unk1C4_28 = 1;
     }
+}
+
+void uSimpleEffect::vf10(MtPropertyList* list) {
+    cUnit::vf10(list);
+    list->FUN_002234b8(MtProperty(this, "Coord", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "mPos", &mPos, MtProperty::ATTR_200 | MtProperty::ATTR_400));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 0));
+    list->FUN_002234b8(MtProperty(this, "Mode", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "SleepMode", MtProperty::TYPE_BOOL, &uSimpleEffect::getSleepMode,
+                                  &uSimpleEffect::setSleepMode));
+    list->FUN_002234b8(MtProperty(this, "SchedulerMode", MtProperty::TYPE_BOOL, &uSimpleEffect::getSchedulerMode,
+                                  &uSimpleEffect::setSchedulerMode));
+    list->FUN_002234b8(MtProperty(this, "EventMode", MtProperty::TYPE_BOOL, &uSimpleEffect::getEventMode,
+                                  &uSimpleEffect::setEventMode));
+    list->FUN_002234b8(MtProperty(this, "TimerControlMode", MtProperty::TYPE_BOOL, &uSimpleEffect::getTimerControlMode,
+                                  &uSimpleEffect::setTimerControlMode));
+    list->FUN_002234b8(MtProperty(this, "TextureOmitMode", MtProperty::TYPE_BOOL, &uSimpleEffect::getTextureOmitMode,
+                                  &uSimpleEffect::setTextureOmitMode));
+    list->FUN_002234b8(MtProperty(this, "VBInvalidMode", MtProperty::TYPE_BOOL, &uSimpleEffect::getVBInvalidMode,
+                                  &uSimpleEffect::setVBInvalidMode));
+    list->FUN_002234b8(MtProperty(this, "NoFogMode", MtProperty::TYPE_BOOL, &uSimpleEffect::getNoFogMode,
+                                  &uSimpleEffect::setNoFogMode));
+    list->FUN_002234b8(MtProperty(this, "OfsInvalidMode", MtProperty::TYPE_BOOL, &uSimpleEffect::getOfsInvalidMode,
+                                  &uSimpleEffect::setOfsInvalidMode));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 0));
+    list->FUN_002234b8(MtProperty(this, "Flag", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 0));
+    list->FUN_002234b8(MtProperty(this, "VFR", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "mDeltaTimeCoef", MtProperty::TYPE_F32, &uSimpleEffect::getDeltaTimeCoef,
+                                  &uSimpleEffect::setDeltaTimeCoef));
+    list->FUN_002234b8(MtProperty(this, "mDeltaTimeRate", &mDeltaTimeRate, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "mTimeInterpolationRate", &mTimeInterpolationRate, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "mBaseFps", &mBaseFps, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 0));
+    list->FUN_002234b8(MtProperty(this, "Control", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(
+        MtProperty(this, "mTimer", MtProperty::TYPE_U32, &uSimpleEffect::getTimer, &uSimpleEffect::setTimer));
+    list->FUN_002234b8(MtProperty(this, "mLoopFrame", MtProperty::TYPE_U32, &uSimpleEffect::getLoopFrame,
+                                  &uSimpleEffect::setLoopFrame));
+    list->FUN_002234b8(
+        MtProperty(this, "mKillNo", MtProperty::TYPE_U32, &uSimpleEffect::getKillNo, &uSimpleEffect::setKillNo));
+    list->FUN_002234b8(MtProperty(this, "mCullingGroup", MtProperty::TYPE_U32, &uSimpleEffect::getCullingGroup,
+                                  &uSimpleEffect::setCullingGroup));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 0));
+    list->FUN_002234b8(MtProperty(this, "Resource", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "mpEffectList", "resource",
+                                  reinterpret_cast<MtProperty::GetResource>(&uSimpleEffect::getEffectList),
+                                  reinterpret_cast<MtProperty::SetResource>(&uSimpleEffect::setEffectList)));
+    list->FUN_002234b8(
+        MtProperty(this, "mListNo", MtProperty::TYPE_U32, &uSimpleEffect::getListNo, &uSimpleEffect::setListNo));
+    list->FUN_002234b8(MtProperty(this, "mpVertices", "resource",
+                                  reinterpret_cast<MtProperty::GetResource>(&uSimpleEffect::getVertices),
+                                  reinterpret_cast<MtProperty::SetResource>(&uSimpleEffect::setVertices)));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 0));
+    list->FUN_002234b8(MtProperty(this, "Particle", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "mParticleNum", &mParticleNum, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "mParticleCreateNum", &mParticleCreateNum, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "mParticleBuffSize", &mParticleBuffSize, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 0));
 }
 
 #ifdef NON_MATCHING
