@@ -5,6 +5,7 @@
 #include "engine/MtObject.h"
 
 class Draw;
+class rGUI;
 
 // An element of a GUI layout, with children and animations. Where a property's label lacks the m, the member's name
 // adds it; the names that no property gives are ours.
@@ -119,7 +120,7 @@ class cGUIObject : public MtObject {
     cGUIObject* mpNext;
     cGUIObject* mpParent;
     u32 unk74;
-    u32 unk78;
+    rGUI* unk78; // probably the layout the object is from
 };
 
 #endif

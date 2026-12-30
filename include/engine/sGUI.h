@@ -59,6 +59,7 @@ class sGUI : public cSystem {
     void FUN_004716f0(rGUIIconInfo* info);  // loads the icons of info
     void FUN_00471770(rGUIFont* font);      // the setter of "RubyFont"
     u32 FUN_004717ac();                     // takes a free polygon, else 0xffff
+    void FUN_00471670(u32 polygon);         // probably frees one
     void FUN_004717f8(cGUITextNode** text); // frees the steps
     void FUN_004718bc(cGUITextNode* node);  // frees one step
     void freeNode(cGUITextNode* node);      // what both frees do; the name is ours

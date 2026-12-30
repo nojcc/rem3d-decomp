@@ -20,6 +20,17 @@ class rGUI : public cResource {
         u32 unk08;
     };
 
+    // An entry of the table of the layout's data at unkCC; 0x46f844 releases its resource.
+    struct UnkCC {
+        u32 unk00; // the number it is found by
+        u32 unk04;
+        u32 unk08;
+        cResource* unk0C;
+        u32 unk10;
+    };
+
+    UnkCC* FUN_006f0390(u32 no) const; // the entry of a number, else null
+
     // The font and the filter of a number, else null. rGUI's own virtual at 0x46f844 releases the fonts of the
     // table the first searches, and deletes the objects of the array the second searches.
     Font* FUN_006f0334(u32 no) const;
@@ -34,15 +45,6 @@ class rGUI : public cResource {
 
 // The tables of a GUI layout, as loaded. Only what is read is declared. The names of the members are ours.
 struct Unk00475c18 {
-    // An entry of the table at unkCC; 0x46f844 releases its resource.
-    struct UnkCC {
-        u32 unk00; // the number 0x6f0390 finds it by
-        u32 unk04;
-        u32 unk08;
-        cResource* unk0C;
-        u32 unk10;
-    };
-
     char unk00[0x40];
     u32 unk40; // the number of steps at unkA8
     u32 unk44; // the number of entries uGUI keeps at unk114
@@ -57,7 +59,7 @@ struct Unk00475c18 {
     char unk94[0x14];
     Unk006f0994* unkA8;
     char unkAC[0x20];
-    UnkCC* unkCC;
+    rGUI::UnkCC* unkCC;
     rGUI::Font* mpFont;
 };
 
