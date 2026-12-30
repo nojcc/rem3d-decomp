@@ -64,6 +64,18 @@ def rotated(word):
     return ((value >> by) | (value << (32 - by))) & 0xFFFFFFFF
 
 
+def shifted(word, value):
+    """The last operand of a data processing instruction: the register's value, shifted by the constant in the word."""
+    kind, by = (word >> 5) & 3, (word >> 7) & 31
+    if kind == 0:
+        return (value << by) & 0xFFFFFFFF
+    if kind == 1:
+        return value >> (by or 32)
+    if kind == 2:
+        return ((value - ((value & 0x80000000) << 1)) >> (by or 32)) & 0xFFFFFFFF
+    return ((value >> by) | (value << (32 - by))) & 0xFFFFFFFF if by else None  # by 0 it takes in the carry
+
+
 def registrations(image):
     """The classes the initialisers register, read by following constants through each initialiser in order."""
     text_end = image.project.segments[".text"][1]
@@ -87,6 +99,13 @@ def registrations(image):
                 value = a + 8 if rn == 15 else reg.get(rn)
                 step = rotated(w) if w & 0x00800000 else -rotated(w)
                 reg[rd] = None if value is None else (value + step) & 0xFFFFFFFF
+            elif w & 0x0FE00010 in (0x00800000, 0x00400000):  # add or sub rd, rn, rm, shifted by a constant
+                value, step = reg.get(rn), reg.get(w & 15)
+                step = None if step is None else shifted(w, step)
+                if value is None or step is None:
+                    reg[rd] = None
+                else:
+                    reg[rd] = (value + (step if w & 0x00800000 else -step)) & 0xFFFFFFFF
             elif w & 0x0FFF0000 == 0x058D0000:  # str rd, [sp, #n]
                 stack[w & 0xFFF] = reg.get(rd)
             elif w & 0x0FFF0FF0 in (0x01CD00F0, 0x01CD08F0):  # strd rd, rd+1, [sp, #n]
