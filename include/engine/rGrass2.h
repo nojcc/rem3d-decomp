@@ -143,6 +143,10 @@ class rGrass2 : public cResource {
     virtual void vf44();
     virtual MtVector4 vf48();
 
+    rGrass2Setting* getSetting(u32 no) const { // the name is ours
+        return mpSetting[no];
+    }
+
     Header mHeader;
     bool unk68;
     bool mOnlineMode;

@@ -4416,6 +4416,7 @@ address,name,unit
 00656f98,_ZN7rGrass24vf10EP14MtPropertyList,src/engine/rGrass2
 006573f4,_ZN7rGrass211Unk006573f4C1Ev,src/engine/rGrass2
 00657ac0,_ZN7rGrass211Unk00657ac0C1Ev,src/engine/rGrass2
+00657b4c,_ZN7uGrass26Unk5A8D1Ev,src/engine/uGrass2
 00657b74,_ZN7rGrass25MyDTID1Ev,src/engine/rGrass2
 00657fd8,_ZN7rGrass211Unk00657fd8C1Ev,src/engine/rGrass2
 00658068,_ZN7rGrass211Unk00657fd8D1Ev,src/engine/rGrass2
@@ -4516,6 +4517,13 @@ address,name,unit
 00668274,_ZN7uEffectD1Ev,src/engine/uEffect
 00668650,_ZN7uFilter4vf10EP14MtPropertyList,src/engine/uLtFilter
 00668ba0,_ZN7uFilter5MyDTID1Ev,src/engine/uLtFilter
+00668c7c,_ZN7uGrass212FUN_00668c7cEv,src/engine/uGrass2
+00668c84,_ZN7uGrass212FUN_00668c84EP7rGrass2,src/engine/uGrass2
+00668d78,_ZN7uGrass24vf10EP14MtPropertyList,src/engine/uGrass2
+0066ae7c,_ZN7uGrass24vf28Ev,src/engine/uGrass2
+0066ae80,_ZN7uGrass25MyDTID1Ev,src/engine/uGrass2
+0066ae84,_ZN7uGrass24vf18Ev,src/engine/uGrass2
+0066b024,_ZN7uGrass2D0Ev,src/engine/uGrass2
 0066b264,_ZN7uShadow10setMapSizeEj,src/engine/uShadow
 0066b2d0,_ZN7uShadow10setStandByEb,src/engine/uShadow
 0066b320,_ZN7uShadow4vf40EP5cDraw,src/engine/uShadow
@@ -6768,6 +6776,8 @@ address,name,unit
 0071ae58,_ZNK7uEffect4vfA8Eib,src/engine/uEffect
 0071aee8,_ZNK7uEffect5MyDTI11newInstanceEv,src/engine/uEffect
 0071af28,_ZNK7uEffect6getDTIEv,src/engine/uEffect
+0071af48,_ZNK7uGrass25MyDTI11newInstanceEv,src/engine/uGrass2
+0071af8c,_ZNK7uGrass26getDTIEv,src/engine/uGrass2
 0071af98,_ZNK7uShadow10getMapSizeEv,src/engine/uShadow
 0071afa0,_ZNK7uShadow18getShadowDepthBiasEv,src/engine/uShadow
 0071afa8,_ZNK7uShadow19getShadowDepthScaleEv,src/engine/uShadow
@@ -6969,6 +6979,7 @@ address,name,unit
 0073b9bc,__sti___11_sRecord_cpp,src/game/sRecord
 0073bb78,__sti___11_sRecord_cpp,src/demo/sRecord
 0073be00,__sti___11_uBioGUI_cpp,src/game/uBioGUI
+0073bfb0,__sti___11_uGrass2_cpp,src/engine/uGrass2
 0073e30c,__sti___12_MtObject_cpp,src/engine/MtObject
 0073ea40,__sti___12_cPrimObj_cpp,src/engine/cPrimObj
 00740174,__sti___12_sLtSound_cpp,src/engine/sLtSound

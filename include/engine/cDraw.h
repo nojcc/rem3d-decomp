@@ -47,6 +47,7 @@ class cDraw : public MtObject {
         STATE_0FC = 0xfc,
         STATE_13F = 0x13f,       // memory for constants, taken as allocConstants takes it
         STATE_CONSTANTS = 0x142, // the memory for the constants of the shader that is set
+        STATE_157 = 0x157,       // probably the constants of the grass
         STATE_15A = 0x15a,       // a texture
         STATE_172 = 0x172,
         STATE_TEXTURE = 0x178,

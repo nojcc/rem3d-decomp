@@ -248,6 +248,7 @@ vaddr,name,unit
 0083d270,.constdata,src/engine/uEffect
 0083d660,.constdata,src/engine/uGUI
 0083d760,.constdata,src/engine/uGas
+0083d97c,.constdata,src/engine/uGrass2
 0083d9e4,.constdata,src/engine/uGsParticle
 0083ddfc,.constdata,src/engine/uImagePlaneFilter
 0083dfa4,.constdata,src/engine/uShadow
@@ -533,6 +534,7 @@ vaddr,name,unit
 0085ea78,_ZTV7sEffect,
 0085eae4,_ZTV7uCamera,
 0085eb34,_ZTV7uEffect,
+0085ec78,_ZTV7uGrass2,
 0085ecc0,_ZTV7uShadow,
 0085edbc,_ZTV8MtObject,
 0085ee6c,_ZTV8cAIAStar,
@@ -1357,6 +1359,7 @@ vaddr,name,unit
 0089b24c,_ZTVN7rGrass211Unk00657ac0E,
 0089b25c,_ZTVN7rGrass25MyDTIE,
 0089b354,_ZTVN7uFilter5MyDTIE,
+0089b368,_ZTVN7uGrass25MyDTIE,
 0089b390,_ZTVN8MtObject5MyDTIE,
 0089b400,_ZTV11Unk0066fd64,
 0089b448,_ZTVN8cAIGraph4AreaE,
@@ -1546,6 +1549,7 @@ vaddr,name,unit
 008be7b0,_ZN10sCollision10mpInstanceE,
 008be7b4,_ZN7sEffect10mpInstanceE,
 008be7b8,_ZN4sGUI10mpInstanceE,
+008be7c8,_ZN6sGrass10mpInstanceE,
 008be7d0,_ZN14sLtGpuParticle10mpInstanceE,
 008be7d4,_ZN12sLtPrimitive10mpInstanceE,
 008be7d8,_ZN9sLtRender10mpInstanceE,
@@ -2105,6 +2109,7 @@ vaddr,name,unit
 0091039c,_ZN13uGUISubtitles3DTIE,
 009103c0,_ZN13uGUISubtitles9Subtitles3DTIE,
 009103e4,_ZN4uGas3DTIE,
+00910408,_ZN7uGrass23DTIE,
 0091042c,_ZN11uGsParticle3DTIE,
 009104bc,_ZN6uLight3DTIE,
 009104e0,_ZN14uInfiniteLight3DTIE,

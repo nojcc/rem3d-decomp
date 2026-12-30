@@ -19,6 +19,8 @@ class sLtShader : public cSystem {
     struct Unk18 {
         char unk00[0x14];
         u32 unk14; // where its own entries start in the file's table; for the constants, the low half is their words
+        char unk18[8];
+        const u8* unk20; // for the constants, probably the values they start with
     };
 
     // The value a state starts with, which the low 12 bits of the state's name index; probably. The draw context

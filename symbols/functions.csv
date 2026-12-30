@@ -5738,6 +5738,8 @@ vaddr,name,mangled
 00617e84,rGrass::~rGrass,_ZN6rGrassD1Ev
 00618d60,rModel::MyDTI::~MyDTI,_ZN6rModel5MyDTID1Ev
 0061902c,rModel::~rModel,_ZN6rModelD0Ev
+00619308,sGrass::FUN_00619308,_ZN6sGrass12FUN_00619308EP5cUnit
+00619b64,sGrass::FUN_00619b64,_ZN6sGrass12FUN_00619b64EP5cUnit
 0061c25c,sMouse::vf10,_ZN6sMouse4vf10EP14MtPropertyList
 0061c558,sMouse::vf1C,_ZN6sMouse4vf1CEv
 0061c698,sMouse::MyDTI::~MyDTI,_ZN6sMouse5MyDTID1Ev
@@ -6014,8 +6016,10 @@ vaddr,name,mangled
 006573f4,rGrass2::Unk006573f4::Unk006573f4,_ZN7rGrass211Unk006573f4C1Ev
 00657408,rGrass2::vf2C,_ZN7rGrass24vf2CER8MtStream
 006579e8,rGrass2::Unk00657ac0::FUN_006579e8,_ZN7rGrass211Unk00657ac012FUN_006579e8Ev
+00657abc,uGrass2::Unk5A8::Unk5A8,_ZN7uGrass26Unk5A8C1Ev
 00657ac0,rGrass2::Unk00657ac0::Unk00657ac0,_ZN7rGrass211Unk00657ac0C1Ev
 00657b10,rGrass2::Unk00657ac0::~Unk00657ac0,_ZN7rGrass211Unk00657ac0D0Ev
+00657b4c,uGrass2::Unk5A8::~Unk5A8,_ZN7uGrass26Unk5A8D1Ev
 00657b50,rGrass2::Unk00657ac0::~Unk00657ac0,_ZN7rGrass211Unk00657ac0D1Ev
 00657b74,rGrass2::MyDTI::~MyDTI,_ZN7rGrass25MyDTID1Ev
 00657fd8,rGrass2::Unk00657fd8::Unk00657fd8,_ZN7rGrass211Unk00657fd8C1Ev
@@ -6133,6 +6137,16 @@ vaddr,name,mangled
 00668ba0,uFilter::MyDTI::~MyDTI,_ZN7uFilter5MyDTID1Ev
 00668ba4,uFilter::uFilter,_ZN7uFilterC1Ev
 00668c48,uFilter::~uFilter,_ZN7uFilterD1Ev
+00668c7c,uGrass2::FUN_00668c7c,_ZN7uGrass212FUN_00668c7cEv
+00668c84,uGrass2::FUN_00668c84,_ZN7uGrass212FUN_00668c84EP7rGrass2
+00668d78,uGrass2::vf10,_ZN7uGrass24vf10EP14MtPropertyList
+0066964c,uGrass2::vf2C,_ZN7uGrass24vf2CEP5cDraw
+0066aa90,uGrass2::vf20,_ZN7uGrass24vf20Ev
+0066ae7c,uGrass2::vf28,_ZN7uGrass24vf28Ev
+0066ae80,uGrass2::MyDTI::~MyDTI,_ZN7uGrass25MyDTID1Ev
+0066ae84,uGrass2::vf18,_ZN7uGrass24vf18Ev
+0066ae98,uGrass2::uGrass2,_ZN7uGrass2C1Ev
+0066b024,uGrass2::~uGrass2,_ZN7uGrass2D0Ev
 0066b12c,"uShadow::FUN_0066b12c(cDraw*, MtMatrix const&, MtMatrix const&, MtRect const&, unsigned int)",_ZN7uShadow12FUN_0066b12cEP5cDrawRK8MtMatrixS4_RK6MtRectj
 0066b264,uShadow::setMapSize,_ZN7uShadow10setMapSizeEj
 0066b2d0,uShadow::setStandBy,_ZN7uShadow10setStandByEb
@@ -8584,6 +8598,8 @@ vaddr,name,mangled
 0071ae58,uEffect::vfA8,_ZNK7uEffect4vfA8Eib
 0071aee8,uEffect::MyDTI::newInstance,_ZNK7uEffect5MyDTI11newInstanceEv
 0071af28,uEffect::getDTI,_ZNK7uEffect6getDTIEv
+0071af48,uGrass2::MyDTI::newInstance,_ZNK7uGrass25MyDTI11newInstanceEv
+0071af8c,uGrass2::getDTI,_ZNK7uGrass26getDTIEv
 0071af98,uShadow::getMapSize,_ZNK7uShadow10getMapSizeEv
 0071afa0,uShadow::getShadowDepthBias,_ZNK7uShadow18getShadowDepthBiasEv
 0071afa8,uShadow::getShadowDepthScale,_ZNK7uShadow19getShadowDepthScaleEv
@@ -8823,6 +8839,7 @@ vaddr,name,mangled
 00738ca0,__sti___10_uOcean_cpp,__sti___10_uOcean_cpp
 0073b384,__sti___11_rGrass2_cpp,__sti___11_rGrass2_cpp
 0073be00,__sti___11_uBioGUI_cpp,__sti___11_uBioGUI_cpp
+0073bfb0,__sti___11_uGrass2_cpp,
 0073e30c,__sti___12_MtObject_cpp,__sti___12_MtObject_cpp
 00740434,__sti___15_uActorModel_cpp,__sti___15_uActorModel_cpp
 0074073c,__sti___12_uSoundSe_cpp,__sti___12_uSoundSe_cpp
