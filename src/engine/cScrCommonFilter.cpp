@@ -1,6 +1,7 @@
 #include "engine/cScrCommonFilter.h"
 
 #include "engine/MtPropertyList.h"
+#include "engine/cScrCollisionMoveMatrix.h"
 
 namespace nCollision {
 
@@ -37,9 +38,6 @@ void cScrCommonFilter::FUN_00138498(u32 group) {
     unk0C = no == 32 ? 0 : no;
 }
 
-// The two property functions are right but for the offsets into the file's constant table: the file also declares the
-// properties of the classes that follow this one, which fill the table first.
-#ifdef NON_MATCHING
 void cScrCommonFilter::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "mScrType", &mScrType));
     list->FUN_002234b8(MtProperty(this, "ScrGroup", MtProperty::TYPE_U32, &cScrCommonFilter::getScrGroup,
@@ -56,6 +54,24 @@ void cScrCommonFilter::FUN_001384d0(MtPropertyList* list, MtObject* owner, const
     list->FUN_002234b8(MtProperty(this, indexName, MtProperty::TYPE_U8, &cScrCommonFilter::FUN_006b698c,
                                   &cScrCommonFilter::FUN_00138324, MtProperty::ATTR_READ_ONLY));
 }
-#endif
+
+void cScrCollisionMoveMatrix::vf10(MtPropertyList* list) {
+    list->FUN_002234b8(MtProperty(this, "mFlgMoveEnable", &mFlgMoveEnable, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "mFlgMatResetSet", &mFlgMatResetSet, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "Matrix Page", MtProperty::TYPE_PAGE_BEGIN));
+    list->FUN_002234b8(MtProperty(this, "Matrix Now", MtProperty::TYPE_MATRIX, &cScrCollisionMoveMatrix::FUN_0013c2f0,
+                                  &cScrCollisionMoveMatrix::FUN_0013cba0));
+    list->FUN_002234b8(MtProperty(this, "Matrix Old", MtProperty::TYPE_MATRIX, &cScrCollisionMoveMatrix::FUN_0013ca84,
+                                  &cScrCollisionMoveMatrix::FUN_0013b57c, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "Matrix Half", MtProperty::TYPE_MATRIX, &cScrCollisionMoveMatrix::FUN_0013cb10,
+                                  &cScrCollisionMoveMatrix::FUN_0013b574, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "Matrix Move", MtProperty::TYPE_MATRIX, &cScrCollisionMoveMatrix::FUN_006b6eb4,
+                                  &cScrCollisionMoveMatrix::FUN_0013c158,
+                                  MtProperty::ATTR_READ_ONLY | MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END));
+}
+
+void cScrCollisionMoveMatrix::FUN_0013c158(const MtMatrix&) {
+}
 
 } // namespace nCollision
