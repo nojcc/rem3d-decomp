@@ -470,7 +470,7 @@ void uMerceGatlinggunThink::vf60() {
     switch (unk6C) {
         case 29:
             if (unk68->unk1194 & 0x800000) {
-                const MtObject* none = 0;
+                const MtObject* none = nullptr;
                 if (unk68->getMotion(0)->mSequence[0] & 0x800000) {
                     unk68->mDamageCollision->FUN_005ed648();
                     if (unk68->FUN_006fcb84()) {
@@ -564,9 +564,6 @@ u32 uMerceGatlinggunThink::vf6C() {
 }
 #endif
 
-#ifdef NON_MATCHING
-// Two instructions more: the original copies where the target is one part at a time, and reads unk1188 and
-// unk1140 through registers in another way.
 u32 uMerceGatlinggunThink::FUN_0052ee00(u32 no) {
     if (!unk68->mpTarget) {
         unk68->setUnk1124(unk68->getAngle().y);
@@ -575,7 +572,7 @@ u32 uMerceGatlinggunThink::FUN_0052ee00(u32 no) {
     switch (no) {
         case 0:
             if (unk34 == 1) {
-                unk68->FUN_004f87e0(getPosition(static_cast<uCharaBase*>(unk68->mpTarget)), 0);
+                unk68->FUN_004f87e0(copyPosition(static_cast<uCharaBase*>(unk68->mpTarget)), 0);
             } else {
                 unk68->setUnk1124(unk68->getAngle().y);
             }
@@ -601,8 +598,8 @@ u32 uMerceGatlinggunThink::FUN_0052ee00(u32 no) {
         case 18:
         case 19:
         case 20:
-            unk68->FUN_004f87e0(getPosition(static_cast<uCharaBase*>(unk68->mpTarget)), 0);
-            unk68->setUnk1128(getPosition(static_cast<uCharaBase*>(unk68->mpTarget)));
+            unk68->FUN_004f87e0(copyPosition(static_cast<uCharaBase*>(unk68->mpTarget)), 0);
+            unk68->setUnk1128(copyPosition(static_cast<uCharaBase*>(unk68->mpTarget)));
             break;
         case 21:
         case 22:
@@ -613,15 +610,16 @@ u32 uMerceGatlinggunThink::FUN_0052ee00(u32 no) {
         case 27:
         case 28:
             if (unk68->unk1188 & 1) {
-                unk68->setUnk1124(static_cast<uCharaBase*>(unk68->mpTarget)->getAngle().y + MT_PI);
+                unk68->setUnk1124(static_cast<uCharaBase*>(unk68->mpTarget)->getAngle().y + MT_PI_3141593);
             } else {
                 const MtVector3& way = unk68->unk1140;
-                unk68->setUnk1124(FUN_004e6230(atan2f(way.x, way.z)) + MT_PI);
+                const f32 x = way.x, z = way.z;
+                const f32 direction = FUN_004e6230(atan2f(x, z)) + MT_PI_3141593;
+                unk68->setUnk1124(direction);
             }
             break;
     }
     return no;
 }
-#endif
 
 } // namespace mercs
