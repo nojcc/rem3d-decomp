@@ -59,6 +59,14 @@ class MtString {
         return mpData ? mpData->mStr : "";
     }
 
+    // Whether there are any characters. The name is ours.
+    bool hasText() const {
+        return mpData && mpData->mLength;
+    }
+
+    // Probably formats the string as printf does.
+    MtString& FUN_0066e700(const char* format, ...);
+
     // Assigns, and takes a null pointer too: the body of FUN_0066e958, for a file that has it inline. Defining that
     // function here inlines it in the constructors of cAIFSMNode and rAIFSM, which call it. The name is ours.
     void set(const char* str) {
