@@ -18,6 +18,14 @@ struct __attribute__((aligned(8))) MtQuaternion {
         w = q.w;
         return *this;
     }
+    MtQuaternion operator-() const {
+        MtQuaternion out;
+        out.x = -x;
+        out.y = -y;
+        out.z = -z;
+        out.w = -w;
+        return out;
+    }
     MtQuaternion operator*(f32 s) const {
         MtQuaternion out;
         out.x = x * s;

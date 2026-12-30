@@ -167,10 +167,12 @@ class uModel : public uBaseModel {
         virtual void vf2C();
     };
 
-    // What is worked out for one of the joints while the model is drawn or moved; only the size is known.
+    // The pose a joint had, which a motion that takes over is blended from.
     struct Unk0063d290 {
-        s32 unk00; // a joint's number, -1 for none
-        char unk04[0x34];
+        s32 unk00; // the layer that blends from it, an index in mMotion; -1 for none
+        MtQuaternion unk08;
+        MtVector3 unk18; // as mTrans
+        MtVector3 unk28; // as mScale
     };
 
     // A node of a graph of joints, each as deep as the nodes it leads to make it.

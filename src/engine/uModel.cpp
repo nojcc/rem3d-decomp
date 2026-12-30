@@ -241,6 +241,53 @@ void uModel::vf44() {
     FUN_0063ffa8();
 }
 
+#ifdef NON_MATCHING
+// Part of the way from a to b, component by component. The names of these three are ours.
+static inline MtQuaternion lerp(const MtQuaternion& a, const MtQuaternion& b, f32 t) {
+    MtQuaternion out;
+    out.x = a.x * (1.0f - t) + b.x * t;
+    out.y = a.y * (1.0f - t) + b.y * t;
+    out.z = a.z * (1.0f - t) + b.z * t;
+    out.w = a.w * (1.0f - t) + b.w * t;
+    return out;
+}
+static inline MtVector3 lerp(const MtVector3& a, const MtVector3& b, f32 t) {
+    return MtVector3(a.x * (1.0f - t) + b.x * t, a.y * (1.0f - t) + b.y * t, a.z * (1.0f - t) + b.z * t);
+}
+// The same for two rotations, the shorter way round.
+static inline MtQuaternion nlerp(const MtQuaternion& a, const MtQuaternion& b, f32 t) {
+    if (a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w < 0.0f) {
+        return lerp(a, -b, t);
+    }
+    return lerp(a, b, t);
+}
+
+// The original takes the address of the motion before reading its state, negates the parts of the pose's quaternion one
+// at a time, reading them again after the dot product, and gives the values other registers. Ours is 11 words shorter.
+void uModel::FUN_0063ffa8() {
+    for (u32 i = 0; i < mBlendNum; i++) {
+        if (mMotion[i].mState & 0x100) {
+            u32 num = unk258;
+            for (u32 j = 0; j < num; j++) {
+                const Unk0063d290& pose = unkC40[j];
+                if (pose.unk00 == -1) {
+                    continue;
+                }
+                f32 rate = mMotion[pose.unk00].unk60;
+                if (rate == 0.0f) {
+                    continue;
+                }
+                Joint& joint = unk25C[j];
+                joint.mQuat = nlerp(joint.mQuat, pose.unk08, rate);
+                joint.mTrans = lerp(joint.mTrans, pose.unk18, rate);
+                joint.mScale = lerp(joint.mScale, pose.unk28, rate);
+            }
+            return;
+        }
+    }
+}
+#endif
+
 void uModel::vf48() {
     if (mMotionCalcFlag & 0x82004140) {
         vf60(0);
