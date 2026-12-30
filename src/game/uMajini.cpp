@@ -562,6 +562,67 @@ void uMajini::FUN_0057d4b8(u32 id) {
     }
 }
 
+void uMajini::vf134() {
+    if (FUN_006fc83c() == ID_MAJINI_BIGMAN) {
+        return;
+    }
+    switch (unk1394) {
+        case ID_WP_BOTTLE:
+            if (unk1410 & 0x10000) {
+                mSwitchParts->FUN_00501ac8("BrokenBottle", 2);
+            } else {
+                mSwitchParts->FUN_00501ac8("Bottle", 2);
+            }
+            break;
+        case ID_WP_DYNAMITE:
+        case ID_WP_DYNAMITE2:
+            mSwitchParts->FUN_00501ac8("Dynamite", 2);
+            break;
+        case ID_WP_RKT_LAUNCHER_EM2:
+            mSwitchParts->FUN_00501ac8("Rocket", 2);
+            break;
+        case ID_WP_AXE:
+            mSwitchParts->FUN_00501ac8("Axe", 2);
+            break;
+        case ID_WP_SHOVEL:
+            mSwitchParts->FUN_00501ac8("Shovel", 2);
+            break;
+        case ID_WP_PICKAXE:
+            mSwitchParts->FUN_00501ac8("Pick", 2);
+            break;
+        case ID_WP_BOW_GUN:
+        case ID_WP_BOW_GUN2:
+            mSwitchParts->FUN_00501ac8("Crossbow", 2);
+            break;
+        case ID_NONE:
+            mSwitchParts->FUN_00501ac8("BareHand", 2);
+            break;
+        case ID_WP_STUN_ROD:
+            mSwitchParts->FUN_00501ac8("StunRod", 2);
+            if (unk1398 == ID_WP_SHIELD_METAL) {
+                mSwitchParts->FUN_00501ac8("Shield", 3);
+                FUN_00580f18(true);
+            }
+            break;
+        case ID_WP_COMBAT_KNIFE:
+            mSwitchParts->FUN_00501ac8("Knife", 2);
+            break;
+        case ID_WP_RKT_LAUNCHER_EM:
+            mSwitchParts->FUN_00501ac8("RPG", 2);
+            break;
+        case ID_WP_FLAIL:
+            mSwitchParts->FUN_00501ac8("Flail", 2);
+            if (unk1398 == ID_WP_SHIELD_WOOD) {
+                mSwitchParts->FUN_00501ac8("Shield", 3);
+                FUN_00580f18(true);
+            }
+            break;
+        case ID_WP_SCYTHE:
+            mSwitchParts->FUN_00501ac8("Scythe", 2);
+            break;
+    }
+}
+
 void uMajini::vf138() {
     switch (unk139C) {
         case 0:
