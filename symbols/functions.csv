@@ -3453,6 +3453,7 @@ vaddr,name,mangled
 00576408,mercs::uMajini::FUN_00576408,_ZN5mercs7uMajini12FUN_00576408Ejjfff
 00577b84,mercs::uMajini::vf94,_ZN5mercs7uMajini4vf94ERKNS_11Unk00498bf0E
 00577b8c,mercs::uMajini::vfE0,_ZN5mercs7uMajini4vfE0Ej
+00577dbc,mercs::uMajini::FUN_00577dbc,_ZN5mercs7uMajini12FUN_00577dbcEjj
 005788e4,mercs::uMajini::FUN_005788e4,_ZN5mercs7uMajini12FUN_005788e4Ej
 00578934,mercs::uMajini::vf74,_ZN5mercs7uMajini4vf74EP9cResourcej
 00578c80,mercs::uMajini::FUN_00578c80,_ZN5mercs7uMajini12FUN_00578c80Ejjfff
@@ -3464,8 +3465,10 @@ vaddr,name,mangled
 0057e630,mercs::uMajini::FUN_0057e630,_ZN5mercs7uMajini12FUN_0057e630Ej
 0057e6f8,mercs::uMajini::vfC4,_ZN5mercs7uMajini4vfC4Ei
 0057e77c,mercs::uMajini::FUN_0057e77c,_ZN5mercs7uMajini12FUN_0057e77cEb
+0057e8cc,mercs::uMajini::FUN_0057e8cc,_ZN5mercs7uMajini12FUN_0057e8ccEv
 0057e9c8,mercs::uMajini::FUN_0057e9c8,_ZN5mercs7uMajini12FUN_0057e9c8Ev
 005803dc,mercs::uMajini::vf88,_ZN5mercs7uMajini4vf88Ev
+00580b4c,mercs::uMajini::vfDC,_ZN5mercs7uMajini4vfDCEjj
 00581434,mercs::uMajini::uMajini,_ZN5mercs7uMajiniC1Ev
 005819f4,mercs::uPlayer::vf98,_ZN5mercs7uPlayer4vf98ERKNS_11Unk00498bf0E
 00581b3c,mercs::uPlayer::FUN_00581b3c,_ZN5mercs7uPlayer12FUN_00581b3cEb
@@ -6138,6 +6141,7 @@ vaddr,name,mangled
 0070099c,mercs::uMerceBigChainSaw::getDTI,_ZNK5mercs17uMerceBigChainSaw6getDTIEv
 007009c0,mercs::uMerceChainSawRed::MyDTI::newInstance,_ZNK5mercs17uMerceChainSawRed5MyDTI11newInstanceEv
 00700a0c,mercs::uMerceChainSawRed::getDTI,_ZNK5mercs17uMerceChainSawRed6getDTIEv
+00700ef8,mercs::cCharaStateManager::FUN_00700ef8,_ZNK5mercs18cCharaStateManager12FUN_00700ef8Ev
 00700f08,mercs::cCharaStateManager::FUN_00700f08,_ZNK5mercs18cCharaStateManager12FUN_00700f08Ev
 007010d8,mercs::cMerceChickenState::MyDTI::newInstance,_ZNK5mercs18cMerceChickenState5MyDTI11newInstanceEv
 007015ec,mercs::cMerceChainSawState::MyDTI::newInstance,_ZNK5mercs19cMerceChainSawState5MyDTI11newInstanceEv

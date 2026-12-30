@@ -2655,7 +2655,9 @@ address,name,unit
 0057e424,_ZN5mercs7uMajini12FUN_0057e424Ev,src/game/uMajini
 0057e630,_ZN5mercs7uMajini12FUN_0057e630Ej,src/game/uMajini
 0057e6f8,_ZN5mercs7uMajini4vfC4Ei,src/game/uMajini
+0057e8cc,_ZN5mercs7uMajini12FUN_0057e8ccEv,src/game/uMajini
 0057e9c8,_ZN5mercs7uMajini12FUN_0057e9c8Ev,src/game/uMajini
+00580b4c,_ZN5mercs7uMajini4vfDCEjj,src/game/uMajini
 00581434,_ZN5mercs7uMajiniC1Ev,src/game/uMajini
 005819f4,_ZN5mercs7uPlayer4vf98ERKNS_11Unk00498bf0E,src/game/uPlayer
 00581b3c,_ZN5mercs7uPlayer12FUN_00581b3cEb,src/game/uPlayer

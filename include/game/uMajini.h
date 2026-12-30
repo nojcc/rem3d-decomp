@@ -55,12 +55,14 @@ class uMajini : public uMerceEnemy {
     bool FUN_00576408(u32 no, u32 attr, f32 interp, f32 frame, f32 speed); // probably plays a motion
     u32 FUN_005788e4(u32 no); // probably the number of a motion in the bank it uses
     bool FUN_00578c80(u32 no, u32 attr, f32 interp, f32 frame, f32 speed); // probably plays a motion with its voice
-    bool FUN_00578f30();          // probably whether the target is within walking range of a parasite
+    bool FUN_00578f30(); // probably whether the target is within walking range of a parasite
+    void FUN_00577dbc(u32 state, u32 arg1);
     void FUN_0057d4b8(u32 id);    // probably sets the second weapon, if the first allows it
     void FUN_0057e2f0(bool on);   // probably starts or ends the effects of its weapon
     u32 FUN_0057e424();           // the getter of "PlagaType"
     void FUN_0057e630(u32 type);  // the setter of "PlagaType"
     void FUN_0057e77c(bool move); // probably takes the second weapon out
+    bool FUN_0057e8cc();          // probably whether it is in one of two states
     f32 FUN_0057e9c8();           // probably the speed of the motion of the state
 
     // The speeds of the property list's group "追加配置モーション速度", motion speeds for added placements.

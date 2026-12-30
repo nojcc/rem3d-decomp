@@ -1,5 +1,6 @@
 #include "game/uMajini.h"
 #include "engine/Unk0066de50.h"
+#include "game/cCharaStateManager.h"
 #include "game/classId.h"
 #include "game/getDistanceSq.h"
 #include "game/rCnsWaistControl.h"
@@ -318,6 +319,12 @@ u32 uMajini::vfC4(s32 state) {
     return result;
 }
 
+void uMajini::vfDC(u32 state, u32 arg1) {
+    if (mStateManager->FUN_00700ef8() != 3) {
+        FUN_00577dbc(state, arg1);
+    }
+}
+
 bool uMajini::vfE0(u32 state) {
     bool result = true;
     if (state != 87 && state != 89) {
@@ -465,6 +472,15 @@ void uMajini::FUN_0057e77c(bool move) {
     unk138C->putDraw(true);
 }
 #endif
+
+bool uMajini::FUN_0057e8cc() {
+    bool result = false;
+    u32 state = mStateManager->unk40;
+    if (state == 94 || state == 96) {
+        result = true;
+    }
+    return result;
+}
 
 f32 uMajini::FUN_0057e9c8() {
     f32 speed = DAT_008abb98;
