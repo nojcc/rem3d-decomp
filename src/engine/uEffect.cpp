@@ -731,9 +731,9 @@ void uEffect::FUN_00667550(rEffectList* list, u32 group, u32 material, const MtQ
     mAxisType = 6;
 }
 
-void uEffect::FUN_006675b8(rEffectList* list, u32 group, u32 material, const MtMatrix& mat, const MtVector3& scale,
+void uEffect::FUN_006675b8(rEffectList* list, u32 group, u32 material, const MtMatrix& mat, const MtVector3& ofs,
                            u32 order) {
-    FUN_001d1044(mat, scale, order);
+    FUN_001d1044(mat, ofs, order);
     FUN_006647c4(list, group, material);
     mAxisType = 6;
 }

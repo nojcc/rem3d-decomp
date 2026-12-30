@@ -60,7 +60,7 @@ class uBaseEffect : public uCoord {
     void setEndType(u32 type);
     // These set up the place of a new effect and what it hangs from, in different ways.
     void FUN_001d0e08(const MtQuaternion& quat, const MtVector3& pos, u32 order);
-    void FUN_001d1044(const MtMatrix& mat, const MtVector3& scale, u32 order); // probably what scale is
+    void FUN_001d1044(const MtMatrix& mat, const MtVector3& ofs, u32 order);
     void FUN_001d18d8(const MtQuaternion& quat, uCoord* parent, s32 parentNo, const MtVector3& ofs, u32 order);
     // As FUN_001d18d8 and FUN_001d0e08 with no turn of their own, the axis type and the direction set after.
     void FUN_001d1800(const MtVector3& dir, uCoord* parent, s32 parentNo, const MtVector3& ofs, u32 order,

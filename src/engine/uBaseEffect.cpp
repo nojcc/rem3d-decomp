@@ -33,6 +33,18 @@ void uBaseEffect::FUN_001d0e08(const MtQuaternion& quat, const MtVector3& pos, u
 }
 #endif
 
+#ifdef NON_MATCHING
+// 46 words are off, all in the last step: mOfs is moved by the same products and sums as the image's, taken in
+// another order.
+void uBaseEffect::FUN_001d1044(const MtMatrix& mat, const MtVector3& ofs, u32 order) {
+    unkB0 = unk120 = mat;
+    mOfs = ofs;
+    matrixToQuat(mQuat, unkB0);
+    mPos = transform(unkB0, mOfs);
+    mOrder = order;
+}
+#endif
+
 void uBaseEffect::setEndType(u32 type) {
     mEndType = type;
 }
