@@ -89,9 +89,8 @@ void uCnsTinyChain::cChainGroup::vf34() {
     mpChainOwner->vf7C();
 }
 
-// NON_MATCHING: the original loads normal's x and z before its y and orders the float instructions differently;
-// 0x20f9f0, same size, 35 words off.
 #ifdef NON_MATCHING
+// The original's instructions in the original's order, but the float registers differ (0x20f9f0); 35 words off.
 void uCnsTinyChain::cChainGroup::FUN_0020f9f0(const MtVector3& from, MtVector3& pos, const MtVector3& normal) {
     MtVector3 dir = from - pos;
     MtVector3 n = normal;
@@ -166,9 +165,9 @@ static inline MtQuaternion rotationBetween(const MtVector3& from, const MtVector
     return q;
 }
 
-// NON_MATCHING: the original has the whole product of the two matrices in place, where ours calls rowTimes, picks the
-// axis for a half turn with branches and keeps other values in other registers (0x20f3b4).
 #ifdef NON_MATCHING
+// The original has the whole product of the two matrices in place, where ours calls rowTimes, picks the axis for a
+// half turn with branches and keeps other values in other registers (0x20f3b4).
 void uCnsTinyChain::cChainGroup::FUN_0020f3b4() {
     if (!unk18) {
         return;
@@ -206,9 +205,9 @@ void uCnsTinyChain::cChainGroup::FUN_0020f3b4() {
 }
 #endif
 
-// NON_MATCHING: ours inlines FUN_002165cc and FUN_00216238, which the original calls (0x210068). Where they are
-// called, mR is loaded after the centre's z is stored, not before it.
 #ifdef NON_MATCHING
+// Ours inlines FUN_002165cc and FUN_00216238, which the original calls (0x210068). Where they are called, mR is loaded
+// after the centre's z is stored, not before it.
 void uCnsTinyChain::cChainGroup::FUN_00210068(u32 no) {
     MtRayHit hit;
     MtSphere sphere;
@@ -246,9 +245,9 @@ void uCnsTinyChain::cChainGroup::FUN_00210068(u32 no) {
 }
 #endif
 
-// NON_MATCHING: the original keeps the values in other float registers throughout and stores the inverse of m in
-// another order; the size is the same (0x20ed58).
 #ifdef NON_MATCHING
+// The original keeps the values in other float registers throughout and stores the inverse of m in another order; the
+// size is the same (0x20ed58).
 void uCnsTinyChain::cChainGroup::FUN_0020ed58(const MtVector3& from, MtVector3& pos, const MtVector3& normal) {
     MtVector3 back = from - pos;
     if (MtDot(normal, back) < 0.0f) {
@@ -270,9 +269,9 @@ void uCnsTinyChain::cChainGroup::FUN_0020ed58(const MtVector3& from, MtVector3& 
 }
 #endif
 
-// NON_MATCHING: the original saves only r4 where ours saves r4, r5 and d8 (0x20f09c), loads the two positions in
-// another order and uses other float registers; ours is one word shorter.
 #ifdef NON_MATCHING
+// The original saves only r4 where ours saves r4, r5 and d8 (0x20f09c), loads the two positions in another order and
+// uses other float registers; ours is one word shorter.
 void uCnsTinyChain::cChainGroup::FUN_0020f088() {
     for (u32 i = 1; i < mNodeNum; i++) {
         cChainNode* parent = mpChainNodes[i - 1];
@@ -314,9 +313,9 @@ void uCnsTinyChain::cChainGroup::FUN_0020f088() {
 }
 #endif
 
-// NON_MATCHING: ours has the three shape functions in place, as this is their only caller here; where they are called,
-// only registers and the order of two loads differ (0x2114e4).
 #ifdef NON_MATCHING
+// Ours has the three shape functions in place, as this is their only caller here; where they are called, only
+// registers and the order of two loads differ (0x2114e4).
 void uCnsTinyChain::cChainGroup::FUN_002114e4(u32 no) {
     if (no == mNodeNum - 1) {
         return;
@@ -381,9 +380,9 @@ void uCnsTinyChain::cChainGroup::FUN_002114e4(u32 no) {
 }
 #endif
 
-// NON_MATCHING: the original stores mColGroup through the node's address, as where a call was (0x2103d8), and sets
-// r0 before r1 for the call of FUN_0013a618 (0x2103e0).
 #ifdef NON_MATCHING
+// The original stores mColGroup through the node's address, as where a call was (0x2103d8), and sets r0 before r1 for
+// the call of FUN_0013a618 (0x2103e0).
 void uCnsTinyChain::cChainGroup::FUN_002102bc() {
     if (mAttr & 0x30) {
         if (unk180) {
@@ -477,8 +476,8 @@ cResource* uCnsTinyChain::vf64() {
     return mpCnsTinyChainRes;
 }
 
-// NON_MATCHING: the original keeps the two addresses that isA reads in r3 and r2, ours in r2 and r3; 8 words off.
 #ifdef NON_MATCHING
+// The original keeps the two addresses that isA reads in r3 and r2, ours in r2 and r3; 8 words off.
 void uCnsTinyChain::vf60(cResource* res) {
     if (res && isA<rCnsTinyChain>(res)) {
         FUN_00215a68(static_cast<rCnsTinyChain*>(res));
@@ -532,9 +531,9 @@ Unk00623d0c* uCnsTinyChain::FUN_0021596c() {
     return mpModelColRes;
 }
 
-// NON_MATCHING: the original moves its two arguments to their registers in the other order and lowers the stack
-// pointer later; 5 words off.
 #ifdef NON_MATCHING
+// The original moves its two arguments to their registers in the other order and lowers the stack pointer later; 5
+// words off.
 void uCnsTinyChain::vf90(cChainGroup* group) {
     u32 type = group->mColType;
     sCollision::Node* node = &group->mNode;
@@ -622,9 +621,9 @@ u32 uCnsTinyChain::vf48() {
     return unk1EC;
 }
 
-// NON_MATCHING: the original returns before it saves any register and then keeps hit and no in r4 and r5; ours needs
-// no saved register. 48 words off.
 #ifdef NON_MATCHING
+// The original returns before it saves any register and then keeps hit and no in r4 and r5; ours needs no saved
+// register. 3 words shorter.
 void uCnsTinyChain::FUN_00215e0c(u32 other, nCollision::cCollisionNodeObject* object, nCollision::cCollisionNode* node,
                                  const MtRayHit* hit, u32 unk1, u32 unk2, u32 no, u32 unk3, u32 unk4) {
     if (other) {
@@ -730,9 +729,9 @@ void uCnsTinyChain::vf7C() {
 void uCnsTinyChain::vf54(uModel::Joint* joint, uModel* model) {
 }
 
-// NON_MATCHING: the original loads the seven numbers of the shape before it stores any, and adds the terms of the
-// two transforms in other pairs (0x20d344).
 #ifdef NON_MATCHING
+// The original loads the seven numbers of the shape before it stores any, and adds the terms of the two transforms in
+// other pairs (0x20d344).
 MtCapsule uCnsTinyChain::FUN_0020d310(const Unk00623d0c::Info& info) {
     uModel::Joint* joint = mpModelCol->getJoint(info.mJointNo);
     uModel::Joint* other = mpModelCol->getJoint(info.unk06);
@@ -750,8 +749,8 @@ MtCapsule uCnsTinyChain::FUN_0020d310(const Unk00623d0c::Info& info) {
 }
 #endif
 
-// NON_MATCHING: the original has the whole matrix product inline (0x216238); ours calls rowTimes.
 #ifdef NON_MATCHING
+// The original has the whole matrix product inline (0x216238); ours calls rowTimes.
 MtOBB uCnsTinyChain::FUN_00216238(const Unk00623d0c::Info& info) {
     uModel::Joint* joint = mpModelCol->getJoint(info.mJointNo);
     MtMatrix coord;
@@ -767,8 +766,8 @@ MtOBB uCnsTinyChain::FUN_00216238(const Unk00623d0c::Info& info) {
 }
 #endif
 
-// NON_MATCHING: the loads and the sums of the transform are ordered differently (0x2165cc).
 #ifdef NON_MATCHING
+// The loads and the sums of the transform are ordered differently (0x2165cc).
 MtSphere uCnsTinyChain::FUN_002165cc(const Unk00623d0c::Info& info) {
     uModel::Joint* joint = mpModelCol->getJoint(info.mJointNo);
     f32 x = info.unk10.x, y = info.unk10.y, z = info.unk10.z;
