@@ -188,8 +188,6 @@ uCameraManage::~uCameraManage() {
     mProc.deleteAll();
 }
 
-#ifdef NON_MATCHING
-// 3 words off: the original holds the address of DAT_008be5b0 in r1.
 void uCameraManage::FUN_005be48c() {
     unkD0 = -1;
     mpParent = 0;
@@ -223,14 +221,13 @@ void uCameraManage::FUN_005be48c() {
     mSlopePitch = 0.0f;
     mSlopePitchBak = 0.0f;
     mLerpSec = 0.2f;
-    mSurveyAngle = MtVector2(DAT_008be5b0.x, DAT_008be5b0.y);
+    mSurveyAngle = DAT_008be5b0;
     unk1B0 = 5.0f;
     unk1B4 = 36.0f;
     unk1B8 = 1.0f;
     mbInterpDepthEnable = false;
     unk1BD = false;
 }
-#endif
 
 // Updates this camera and, first, the other players' cameras that are not being moved.
 void uCameraManage::vf20() {

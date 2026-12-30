@@ -2908,6 +2908,7 @@ address,name,unit
 005bddc0,_ZN5mercs13uCameraManage4vf2CEP5cDraw,src/game/uCameraManage
 005be3c0,_ZN5mercs13uCameraManage4vf20Ev,src/game/uCameraManage
 005be488,_ZN5mercs13uCameraManage5MyDTID1Ev,src/game/uCameraManage
+005be48c,_ZN5mercs13uCameraManage12FUN_005be48cEv,src/game/uCameraManage
 005be6ac,_ZN5mercs13uCameraManage4vf18Ev,src/game/uCameraManage
 005becf0,_ZN5mercs13uCameraManage12FUN_005becf0Ej,src/game/uCameraManage
 005bf37c,_ZN5mercs13uCameraManageC1Ei,src/game/uCameraManage
