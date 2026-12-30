@@ -13,7 +13,7 @@ namespace mercs {
 class cNeckControl : public uModel::Constraint {
     MT_CLASS(cNeckControl)
 
-    // Probably the place to look at when there is no target.
+    // Probably stands for no position: mTargetPos takes it at construction and when the neck aims at a model.
     static const MtVector3 DAT_008d76d0;
 
     // Probably the limits of one bone of the neck.
