@@ -1,6 +1,8 @@
 #include "game/uMerceGarradorThink.h"
+#include <math.h>
 #include "engine/MtNullptr.h"
 #include "engine/Unk0066de50.h"
+#include "engine/sCollision.h"
 #include "game/FrameTime.h"
 #include "game/cAttackParam.h"
 #include "game/cCharaStateManager.h"
@@ -11,6 +13,7 @@
 #include "game/getDistanceSq.h"
 #include "game/sNetworkManage.h"
 #include "game/uPlayer.h"
+#include "game/uWeapon.h"
 
 namespace mercs {
 
@@ -149,6 +152,34 @@ void uMerceGarradorThink::vf68() {
     }
 }
 
+// NON_MATCHING: the original keeps the angle in s0 until it has set up the result of the cast, and only then saves
+// it, where this saves it at once. The numbers of the saved registers differ with that.
+#ifdef NON_MATCHING
+// Where an angle about the y axis points. The name is ours.
+static inline MtVector3 getForward(f32 angle) {
+    return MtVector3(sinf(angle), 0.0f, cosf(angle));
+}
+
+bool uMerceGarradorThink::FUN_00521b58(f32 near, f32 far, f32 height) {
+    bool hit = false;
+    f32 angle = unk68->getAngle().y;
+    MtVector3 hitPos;
+    uWeapon::UnkEB0 result;
+    MtVector3 offset = getForward(angle);
+    offset *= 1.0f / offset.length() * near;
+    MtVector3 from = unk68->mPos + offset;
+    from.y += height;
+    offset *= 1.0f / offset.length() * far;
+    MtVector3 to = unk68->mPos + offset;
+    to.y += height;
+    if (FUN_005f0910(sCollision::getInstance(), from, to, &hitPos, 0, &result, 8, sCollision::ATTRIBUTE_BITS) & 4 &&
+        result.unk40 == sCollision::ATTRIBUTE_BITS) {
+        hit = true;
+    }
+    return hit;
+}
+#endif
+
 // NON_MATCHING: the original calls FUN_00522174, which this inlines for lack of other callers. Apart from that it
 // keeps a zero in a saved register and loads its constants in another order.
 #ifdef NON_MATCHING
@@ -185,6 +216,80 @@ void uMerceGarradorThink::FUN_00521cd8() {
         mSearchTimer -= toSeconds(unk68->mDeltaTime);
     }
     mActionNo = unk68->mStateManager->unk3C;
+}
+#endif
+
+void uMerceGarradorThink::FUN_00521350() {
+    if (!unk68->unk1150 && !isNewNoise() && !mCanCloseAttack) {
+        return;
+    }
+    switch (getHateLevel()) {
+        case -1:
+            if (unk68->unk1150) {
+                u32 no = mActionNo != 1;
+                unk3C = -1;
+                vf4C(no, 0, nullptr);
+            }
+            break;
+        case 0:
+            if (unk68->FUN_004fc714(unk68->mPos, unk90.unk08, unk68->getAngle().y) == 3) {
+                vf4C(6, 0, nullptr);
+            } else if (!FUN_00520600()) {
+                FUN_00522894();
+            }
+            break;
+        case 1:
+            if (unk68->FUN_004fc714(unk68->mPos, unk90.unk08, unk68->getAngle().y) == 3) {
+                vf4C(6, 0, nullptr);
+            } else if (!FUN_00520600()) {
+                FUN_00522494();
+            }
+            break;
+    }
+}
+
+// NON_MATCHING: in the comparison of the two places of isNewNoise, the original loads the one heard last into s1 and
+// the other into s0, this the other way round.
+#ifdef NON_MATCHING
+void uMerceGarradorThink::FUN_00521504() {
+    if (FUN_005209d0()) {
+        return;
+    }
+    if (unk68->mStageAdj->unk74 & 4) {
+        vf4C(6, 0, nullptr);
+        return;
+    }
+    if (!(unk68->getMotion(0)->mState & 4) && !isNewNoise() && !mCanCloseAttack) {
+        if (mSearchTimer < 0.0f) {
+            unkC0 = mNoObstacle;
+            vf4C(mActionNo, 0, nullptr);
+            return;
+        }
+        if (unkC0 && mNoObstacle) {
+            unkC0 = false;
+            vf4C(mActionNo, 0, nullptr);
+            return;
+        }
+    }
+    switch (getHateLevel()) {
+        case -1:
+            FUN_00522894();
+            break;
+        case 0:
+            if (unk68->FUN_004fc714(unk68->mPos, unk90.unk08, unk68->getAngle().y) == 3) {
+                vf4C(6, 0, nullptr);
+            } else if (!FUN_00520600()) {
+                FUN_00522894();
+            }
+            break;
+        case 1:
+            if (unk68->FUN_004fc714(unk68->mPos, unk90.unk08, unk68->getAngle().y) == 3) {
+                vf4C(6, 0, nullptr);
+            } else if (!FUN_00520600()) {
+                FUN_00522494();
+            }
+            break;
+    }
 }
 #endif
 

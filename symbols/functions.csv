@@ -2936,6 +2936,7 @@ vaddr,name,mangled
 0052114c,mercs::uMerceGarradorThink::FUN_0052114c,_ZN5mercs19uMerceGarradorThink12FUN_0052114cEv
 005212a8,mercs::uMerceGarradorThink::vf4C,_ZN5mercs19uMerceGarradorThink4vf4CEjjPKv
 005212f0,mercs::uMerceGarradorThink::vf44,_ZN5mercs19uMerceGarradorThink4vf44EPNS_10uCharaBaseE
+00521350,mercs::uMerceGarradorThink::FUN_00521350,_ZN5mercs19uMerceGarradorThink12FUN_00521350Ev
 00521b3c,mercs::uMerceGarradorThink::vf70,_ZN5mercs19uMerceGarradorThink4vf70Ev
 00521cd8,mercs::uMerceGarradorThink::FUN_00521cd8,_ZN5mercs19uMerceGarradorThink12FUN_00521cd8Ev
 00521f20,mercs::uMerceGarradorThink::vf6C,_ZN5mercs19uMerceGarradorThink4vf6CEv

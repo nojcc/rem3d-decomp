@@ -37,7 +37,9 @@ class uWeapon : public uItem {
         MtVector3 unk00;
         MtVector3 unk10;
         MtVector3 unk20;
-        char unk30[0x18];
+        char unk30[0x10];
+        u32 unk40; // probably the attribute word of what was met
+        char unk44[4];
     };
 
     uWeapon();
@@ -153,9 +155,9 @@ class uWeapon : public uItem {
     MtMatrix unkFC8;
 };
 
-// Probably casts a ray from one place to another, and tells whether it met something.
-bool FUN_005f0910(sCollision* collision, const MtVector3& from, const MtVector3& to, MtVector3* hitPos, u32 arg4,
-                  uWeapon::UnkEB0* result, u32 arg6, u32 mask);
+// Probably casts a ray from one place to another. What it returns is not 0 where it met something.
+u32 FUN_005f0910(sCollision* collision, const MtVector3& from, const MtVector3& to, MtVector3* hitPos, u32 arg4,
+                 uWeapon::UnkEB0* result, u32 arg6, u32 mask);
 
 } // namespace mercs
 

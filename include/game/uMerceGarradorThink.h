@@ -44,6 +44,8 @@ class uMerceGarradorThink : public uMerceThink {
     bool FUN_00520600(); // probably goes for the place it hates
     bool FUN_005209d0();
     void FUN_0052114c();
+    void FUN_00521350(); // acts by how much it hates, once it has noticed something
+    void FUN_00521504(); // as FUN_00521350, searching again first when the time for it has come
     bool FUN_00521b58(f32 length, f32 arg, f32 height); // probably whether something is in front
     void FUN_00521cd8();                                // probably advances the timers and listens
     bool FUN_00522174();                                // whether the target is near enough to attack
