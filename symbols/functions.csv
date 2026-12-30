@@ -229,6 +229,7 @@ vaddr,name,mangled
 0014d594,sCollision::cSbcArrayBP::cDBVTMaster::~cDBVTMaster,_ZN10sCollision11cSbcArrayBP11cDBVTMasterD0Ev
 0014d674,sCollision::cSbcArrayBP::vf10,_ZN10sCollision11cSbcArrayBP4vf10EP14MtPropertyList
 0014e6f8,sCollision::cSbcArrayBP::vf18,_ZN10sCollision11cSbcArrayBP4vf18EP8MtObjectj
+0014e710,sCollision::cSbcArrayBP::cSbcArrayBP,_ZN10sCollision11cSbcArrayBPC1Ev
 0014e79c,sCollision::cSbcArrayBP::~cSbcArrayBP,_ZN10sCollision11cSbcArrayBPD0Ev
 0014e850,sCollision::cSbcArrayBP::~cSbcArrayBP,_ZN10sCollision11cSbcArrayBPD1Ev
 0014eec8,sCollision::TriangleInfo::TriangleInfo,_ZN10sCollision12TriangleInfoC1Ev
@@ -1445,6 +1446,7 @@ vaddr,name,mangled
 002f9844,uColorCorrectFilter::Corrector::~Corrector,_ZN19uColorCorrectFilter9CorrectorD1Ev
 002fe074,MtPerformanceCounter::~MtPerformanceCounter,_ZN20MtPerformanceCounterD0Ev
 002fe20c,cAICopiableParameter::~cAICopiableParameter,_ZN20cAICopiableParameterD0Ev
+00300c64,cDynamicBVHCollision::FUN_00300c64,_ZN20cDynamicBVHCollision12FUN_00300c64ERK6MtAABBP8MtObject
 00301eb4,cDynamicBVHCollision::cDynamicBVHCollision,_ZN20cDynamicBVHCollisionC1Ev
 00301f38,cDynamicBVHCollision::~cDynamicBVHCollision,_ZN20cDynamicBVHCollisionD1Ev
 00302bf8,cGUIFontFilterBorder::setDistance,_ZN20cGUIFontFilterBorder11setDistanceEi

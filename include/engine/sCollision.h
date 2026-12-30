@@ -130,6 +130,7 @@ class sCollision : public cSystem {
         virtual ~cColArray();
     };
 
+    class Sbc;
     class cSbcRegistReserveInfo;
     class cSbcMoveReserveInfo;
     class cSbcMoveReserveInfoAll;
@@ -158,9 +159,7 @@ class sCollision : public cSystem {
             cDynamicBVHCollision unk158;
         };
 
-        cSbcArrayBP() {
-            mAutoDelete = true;
-        }
+        cSbcArrayBP();
         virtual ~cSbcArrayBP();
         virtual void vf10(MtPropertyList* list);
         virtual void vf18(MtObject* element, u32 index);
@@ -174,6 +173,8 @@ class sCollision : public cSystem {
         u32 FUN_0014d98c(rCollision* mesh, u32 value, u8 flag, u32 a, u32 b);
         void FUN_0014e4a0(const cSbcMoveResetReserveInfoAll* info);
         void FUN_0014de94(); // empties the trees of the stopped sbcs, their parts and the moving parts
+        // Puts sbc in a tree of the array that kind picks, unless it is in one.
+        void FUN_0014d5f4(Sbc* sbc, s32 kind);
 
         u32 unk1C;
         cDynamicBVHCollision mDBVTStopSbc[32];
@@ -248,10 +249,13 @@ class sCollision : public cSystem {
         char unk0C[0x4];
         u32 unk10;
         u32 unk14;
-        char unk18[0x4];
+        u8 unk18; // which tree it is in, probably its thread's
+        char unk19[0x3];
         u32 unk1C;
         u32 unk20; // the number of its users, probably
-        char unk24[0x30];
+        s32 unk24; // which array of trees it is in
+        s32 unk28; // its leaf there, else 0
+        char unk2C[0x28];
         rCollision* unk54; // its mesh
         MtArray unk58;     // the parts
         char unk6C[0x18];

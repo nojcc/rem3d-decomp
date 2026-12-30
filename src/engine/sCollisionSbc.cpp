@@ -1,5 +1,10 @@
 // The registered meshes and their array. One static initialiser registers these classes; it is not here yet.
+#include "engine/rCollision.h"
 #include "engine/sCollision.h"
+
+sCollision::cSbcArrayBP::cSbcArrayBP() {
+    mAutoDelete = true;
+}
 
 MT_NEW_INSTANCE(sCollision::cSbcArrayBP::cDBVTMaster)
 MT_NEW_INSTANCE(sCollision::cSbcArrayBP)
@@ -13,6 +18,24 @@ sCollision::cSbcArrayBP::~cSbcArrayBP() {
 }
 
 sCollision::Sbc::Parts::~Parts() {
+}
+
+void sCollision::cSbcArrayBP::FUN_0014d5f4(Sbc* sbc, s32 kind) {
+    if (!sbc->unk28 && sbc->unk54) {
+        u32 no = sbc->unk18;
+        cDynamicBVHCollision* tree;
+        if (kind == -1) {
+            tree = &mDBVTStopSbc[no];
+        } else if (kind == 0) {
+            tree = &unk1420[no];
+        } else if (kind == 1) {
+            tree = &unkA20[no];
+        } else {
+            return;
+        }
+        sbc->unk28 = tree->FUN_00300c64(sbc->unk54->mHeader.BoundingAABB, sbc);
+        sbc->unk24 = kind;
+    }
 }
 
 void sCollision::cSbcArrayBP::FUN_0014de94() {
