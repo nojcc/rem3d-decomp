@@ -9,6 +9,8 @@ class cAIPathTrace;
 class cAISvDynamicPathFinding : public cAIService {
     MT_CLASS(cAISvDynamicPathFinding)
 
+    cAISvDynamicPathFinding();
+
     void FUN_00319ee8(cAIPathTrace* trace); // takes on a path to keep up to date
 
     char unk20[0x110];

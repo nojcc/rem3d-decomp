@@ -196,13 +196,13 @@ void cAINavPathTrace::FUN_00246024() {
             service = static_cast<cAISvPathFinding*>(sAI::getInstance()->FUN_00467908(&cAISvNavPathFinding::DTI, 0));
         }
         if (service) {
-            const u32 areas = service->unk30 ? service->unk30->unk60 : 0;
+            const u32 areas = service->mpGraph ? service->mpGraph->unk60 : 0;
             unk60 = areas;
             if (unk60 < 2) {
                 FUN_0064e8bc();
                 return;
             }
-            set = FUN_0066f004(mpStartNode, mpEndNode, service->unk30->getArea(0));
+            set = FUN_0066f004(mpStartNode, mpEndNode, service->mpGraph->getArea(0));
             if (!set) {
                 unk120 = mpStartNode && mpEndNode ? 0x110 : 0x90;
             }
@@ -239,7 +239,7 @@ void cAINavPathTrace::FUN_00246154() {
             FUN_0064e938();
             return;
         }
-        unk58 = service->unk30 ? service->unk30->unk58 : 0;
+        unk58 = service->mpGraph ? service->mpGraph->unk58 : 0;
         if (!searchOn()) {
             FUN_0064e938();
             return;
