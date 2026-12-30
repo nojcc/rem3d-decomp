@@ -5,24 +5,48 @@
 #include "engine/MtVector.h"
 #include "engine/cResource.h"
 
-// A list of effects, declared as far as its users need. The names of the members and of the structure are ours.
+class rEffectAnim;
+
+// A list of effects, declared as far as its users need. The names of the members and of the structures are ours.
 class rEffectList : public cResource {
     MT_CLASS(rEffectList)
 
-    // The start of the file's data.
-    // One of the records at 0x6c; what it describes is not known.
+    // One of the records at 0x6c, one for each effect of the list.
     struct Unk6C {
         u32 unk00;
         u32 unk04;
-        char unk08[0x30];
+        u32 unk08;
+        u32 unk0C;
+        u32 unk10;
+        rEffectAnim* unk14;
+        char unk18[0x14];
+        MtFloat3 unk2C;
     };
 
-    // What the rest of the data holds, declared by the users that read it.
-    struct Unk00;
-    struct Unk74;
+    // The first words of the records that start the data.
+    struct Unk64 {
+        u32 unk00_0 : 8;
+        u32 unk00_8 : 24; // an offset into the data, or 0
+        u32 unk04_0 : 8;  // the type of the effect
+        u32 unk04_8 : 24; // the offset of a ParticleParam into the data, or 0
+        char unk08[8];
+    };
+
+    // What Unk64::unk00_8 points at.
+    struct Unk00 {
+        char unk00[0xc];
+        u32 unk0C_0 : 24;
+        u32 unk0C_24 : 8; // the number of values
+        u32 unk10[1];
+    };
 
     // What the particles of an effect are made from. Each type of effect adds its own members.
     struct ParticleParam {
+        // A record that some of them have, unk3C_16 bytes from their start.
+        struct Unk3C {
+            u32 unk00;
+        };
+
         u32 unk00_0 : 8;  // added to the unit's draw mode
         u32 unk00_8 : 8;  // probably how the particles are blended
         u32 unk00_16 : 1; // whether it has an Unk3C
@@ -53,6 +77,16 @@ class rEffectList : public cResource {
         u32 unk54_16 : 16;
         f32 unk58; // probably the animation's speed
         char unk5C[0x114];
+
+        const Unk3C* getUnk3C() const {
+            return unk3C_16 ? reinterpret_cast<const Unk3C*>(reinterpret_cast<const u8*>(this) + unk3C_16) : 0;
+        }
+    };
+
+    struct ParticleParam0 : public ParticleParam {
+        MtRange unk170;
+        char unk178[8];
+        MtRange unk180;
     };
 
     struct ParticleParam2 : public ParticleParam {
@@ -74,11 +108,10 @@ class rEffectList : public cResource {
         MtVector2 unk1A0; // what the two sizes are multiplied by
     };
 
-    // The first words of the records that start the data.
-    struct Unk64 {
-        u32 unk00_0 : 8;
-        u32 unk00_8 : 24; // an offset into the data, or 0
-        char unk04[0xc];
+    // What the table of offsets at unk74_16 points at.
+    struct Unk74 {
+        char unk00[0x20];
+        MtFloat3 unk20; // probably where the effect is placed
     };
 
     struct Unk48 {
@@ -89,6 +122,7 @@ class rEffectList : public cResource {
         u32 unk48_16 : 16;
     };
 
+    // The start of the file's data.
     struct Header {
         u32 unk00_0 : 1;
         u32 unk00_1 : 1;
@@ -125,7 +159,9 @@ class rEffectList : public cResource {
     Unk6C* unk6C;
     u32 unk70_0 : 16; // the number of effects
     u32 unk70_16 : 16;
-    char unk74[8];
+    u32 unk74_0 : 16;
+    u32 unk74_16 : 16;
+    u32 unk78;
     u32 unk7C;
     char unk80[0xc];
     u32 mDataOffset;

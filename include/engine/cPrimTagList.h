@@ -18,14 +18,21 @@ class cPrimTagList : public cPrimObj {
     // One tag, 32 bytes; only 28 are copied in.
     struct Tag {
         struct Head {
-            u32 unk0 : 31;
-            u32 unk0High : 1; // cleared on the way in
+            union {
+                u32 unk0; // the first word as a whole
+                struct {
+                    u32 unk0_0 : 26;
+                    u32 unk0_26 : 4;
+                    u32 unk0_30 : 1;
+                    u32 unk0High : 1; // cleared on the way in
+                } bits;
+            };
             u32 unk4;
         };
 
         void set(const Tag& tag) {
             unk00 = tag.unk00;
-            unk00.unk0High = 0;
+            unk00.bits.unk0High = 0;
             unk08 = tag.unk08;
             unk0C = tag.unk0C;
             unk10 = tag.unk10;

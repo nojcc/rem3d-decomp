@@ -1,5 +1,6 @@
 #include "engine/uSimpleEffect.h"
 
+#include "engine/rEffectAnim.h"
 #include "engine/rVertices.h"
 #include "engine/sEffect.h"
 
@@ -36,6 +37,179 @@ rVertices* uSimpleEffect::getVertices() {
     return mpVertices;
 }
 
+#ifdef NON_MATCHING
+// Not matching: the compiler here keeps the unit, the particle and others in other registers, and places the
+// loads of the frame and of the address of the primitive head differently.
+void uSimpleEffect::FUN_00219678(Particle* particle) {
+    particle->unk24_24 = 1;
+    const rEffectList::ParticleParam* param = unk1B8;
+    u32 value = DAT_008b6588[++unk1D8 & 0xfff];
+    f32 frame = static_cast<u32>(param->unk54_16 ? param->unk54_0 + value % (param->unk54_16 + 1) : param->unk54_0);
+    u32 flags = FUN_001d13cc(param->unk50_0, &unk1D8);
+    rEffectAnim* anim = unk1B0->unk14;
+    f32 step = unk1B8->unk58 * unk1C8;
+    u32 value2 = DAT_008b6588[++unk1D8 & 0xfff];
+    u32 no = unk1B8->unk50_24 ? unk1B8->unk50_16 + value2 % (unk1B8->unk50_24 + 1) : unk1B8->unk50_16;
+    particle->unk28 = flags;
+    particle->unk2A = no;
+    if (!anim) {
+        particle->unk2C = 1;
+    } else {
+        particle->unk2C = anim->getSequence(no)->unk04;
+    }
+    particle->unk2E = particle->unk2C - 1;
+    particle->unk30 = frame;
+    particle->unk34 = MtFmod(step, static_cast<u32>(particle->unk2C));
+    particle->unk40 = frame;
+    const cPrimTagList::Tag::Head& head = FUN_001d1788(unk1B8->unk00_24, flags, unk1CC);
+    particle->unk38 = head;
+    particle->unk38.bits.unk0High = 0;
+    particle->unk38.bits.unk0_26 = unk1B8->unk18_12;
+    particle->unk24_0 = 0x100;
+    particle->unk44 = FUN_001d142c(unk1B8->unk48, unk1B8->unk40_0, &unk1D8);
+    particle->unk48 = particle->unk44.rgba >> 24;
+    particle->unk4C = 1.0f;
+    particle->unk24_25 = 0;
+    if (mFlag & 0x100) {
+        particle->unk24_16 = 0;
+    } else {
+        const rEffectList::ParticleParam* life = unk1B8;
+        if (life->unk14_24) {
+            u32 value3 = DAT_008b6588[++unk1D8 & 0xfff];
+            particle->unk24_16 = life->unk14_16 + value3 % (life->unk14_24 + 1);
+        } else {
+            particle->unk24_16 = life->unk14_16;
+        }
+    }
+    switch (unk1C4_0) {
+        case 0: {
+            const rEffectList::ParticleParam0* param0 = static_cast<const rEffectList::ParticleParam0*>(unk1B8);
+            particle->unk50[2] = random(param0->unk170);
+            particle->unk60 = random(param0->unk28);
+            particle->unk64 = random(param0->unk180);
+            break;
+        }
+        case 2:
+            FUN_0021bae4(particle);
+            break;
+        case 20:
+            FUN_0021d400(particle);
+            break;
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+// Not matching: where an animation that does not repeat stops, the original also tests bit 3 of the flags and does
+// nothing with the result.
+void uSimpleEffect::vf84(Particle* particle) {
+    particle->unk34 = MtFmod(unk1B8->unk58 * unk1C8, static_cast<u32>(particle->unk2C));
+    if (particle->unk28 & 1) {
+        if (particle->unk28 & 4) {
+            particle->unk30 -= particle->unk34;
+            if (particle->unk30 < 0.0f) {
+                if (particle->unk28 & 2) {
+                    particle->unk30 += static_cast<u32>(particle->unk2C);
+                } else {
+                    particle->unk30 = 0.0f;
+                }
+            }
+        } else {
+            particle->unk30 += particle->unk34;
+            if (particle->unk30 >= static_cast<u32>(particle->unk2C)) {
+                if (particle->unk28 & 2) {
+                    particle->unk30 -= static_cast<u32>(particle->unk2C);
+                } else {
+                    particle->unk30 = static_cast<u32>(particle->unk2E) + 0.999999f;
+                }
+            }
+        }
+    }
+    particle->unk40 = particle->unk30;
+    if (particle->unk24_25) {
+        particle->unk44.c.a = static_cast<u32>(particle->unk48 * particle->unk4C);
+        particle->unk24_25 = 0;
+    }
+}
+#endif
+
+void uSimpleEffect::FUN_00219ac0() {
+    s32 seed;
+    if (unk1B4->unk0C_24 < 2) {
+        seed = unk1B4->unk10[0];
+    } else {
+        u32 index = sEffect::mpInstance->getRandom(mFlag);
+        seed = unk1B4->unk10[index % unk1B4->unk0C_24];
+    }
+    if (seed < 0) {
+        seed = sEffect::mpInstance->getRandom(mFlag) & 0xfff;
+    }
+    unk1D8 = seed;
+    unk1C2 = seed;
+    switch (unk1C4_0) {
+        case 0:
+            if (unk1B8->unk04 & 0x10000) {
+                unk1C4_16 = 1;
+            } else {
+                unk1C4_16 = 0;
+            }
+            break;
+        case 2:
+            if (!(static_cast<const rEffectList::ParticleParam2*>(unk1B8)->unk1A0 & 0xf00000)) {
+                unk1C4_16 = 2;
+            } else {
+                unk1C4_16 = 3;
+            }
+            break;
+        case 20:
+            if (unk1B8->unk04 & 0x10000) {
+                unk1C4_16 = 5;
+            } else {
+                unk1C4_16 = 4;
+            }
+            break;
+        default:
+            unk1C4_16 = 0;
+            break;
+    }
+    if (unk1B8->unk00_16) {
+        const rEffectList::ParticleParam::Unk3C* record = unk1B8->getUnk3C();
+        if (record && (record->unk00 & 0x20000000)) {
+            unk1C4_16 += 6;
+        }
+    }
+    switch (unk1B8->unk00_8) {
+        case 0:
+            unk1C4_8 = 6;
+            break;
+        case 1:
+            unk1C4_8 = 10;
+            break;
+        case 2:
+            unk1C4_8 = 8;
+            break;
+        case 3:
+            unk1C4_8 = 4;
+            break;
+        default:
+            unk1C4_8 = 6;
+            break;
+    }
+    unk1CC = 0;
+    unk1D4 = 0;
+    if (!(mFlag & 0x80)) {
+        unk1D4 = unk1B8->unk08;
+        if (unk1D4) {
+            unk1CC = 0x80;
+        }
+        if (unk1B0->unk10) {
+            unk1CC |= 0x10000;
+        }
+    }
+    unk1CC |= FUN_006be484(unk1B8);
+    mDrawMode |= unk1B8->unk00_0;
+}
+
 void uSimpleEffect::setEffectList(rEffectList* list) {
     reset();
     uBaseEffect::setEffectList(list);
@@ -46,6 +220,29 @@ void uSimpleEffect::setEffectList(rEffectList* list) {
         unk1C4_28 = 1;
     }
 }
+
+#ifdef NON_MATCHING
+// Not matching: the compiler here loads the address of DAT_008edab0 before it stores the vtable (11 words).
+uSimpleEffect::Particle* uSimpleEffect::FUN_0021a97c() {
+    Particle* particle = new Particle;
+    if (particle) {
+        if (mpParticle) {
+            mpParticle->mpPrev = particle;
+            particle->mpNext = mpParticle;
+        }
+        mpParticle = particle;
+        particle->mpPrev = 0;
+        particle->mNo = mParticleCreateNum;
+        mParticleCreateNum++;
+        mParticleNum++;
+        mParticleBuffSize = mParticleNum * sizeof(Particle);
+        if (unk118_24) {
+            FUN_00219678(particle);
+        }
+    }
+    return particle;
+}
+#endif
 
 void uSimpleEffect::FUN_0021bae4(Particle* particle) {
     const rEffectList::ParticleParam2* param = static_cast<const rEffectList::ParticleParam2*>(unk1B8);

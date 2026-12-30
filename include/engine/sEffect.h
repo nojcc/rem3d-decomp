@@ -121,7 +121,12 @@ class sEffect : public cSystem {
     void FUN_0065e3b8(u32 num);           // the number of culling distances cannot be changed
     void setForceDir(const MtVector3& dir);
     void setForceVec(const MtVector3& vec);
-    u32 FUN_0065e494(bool own); // a random number, from this system's generator if own
+    u32 FUN_0065e494(u32 own); // a random number, from this system's generator if own
+
+    // The random number for a unit with these flags. The name is ours.
+    u32 getRandom(u32 flags) {
+        return FUN_0065e494(flags & 8);
+    }
     void setKillNoMax(u32 no);
     void setKillNoMin(u32 no);
     void setForcePower(f32 power);

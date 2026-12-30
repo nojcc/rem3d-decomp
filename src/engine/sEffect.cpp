@@ -49,7 +49,7 @@ void sEffect::setForceVec(const MtVector3& vec) {
     mForceDir = normalized(mForceVec, length);
 }
 
-u32 sEffect::FUN_0065e494(bool own) {
+u32 sEffect::FUN_0065e494(u32 own) {
     if (!own) {
         return DAT_0090dc70.FUN_0066dd6c();
     }

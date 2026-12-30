@@ -27,7 +27,8 @@ class uSimpleEffect : public uBaseEffect {
         Particle() {
             unk28 = unk2A = unk2C = unk2E = 0;
             unk30 = unk34 = 0.0f;
-            unk38 = cPrimTagList::Tag::Head();
+            unk38.unk0 = 0;
+            unk38.unk4 = 0;
             mPos = DAT_008edab0;
             mpPrev = mpNext = 0;
             mNo = 0;

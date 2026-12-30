@@ -1,11 +1,12 @@
 #ifndef ENGINE_U_BASE_EFFECT_H
 #define ENGINE_U_BASE_EFFECT_H
 
+#include "engine/MtColor.h"
 #include "engine/MtMatrix.h"
 #include "engine/MtVector.h"
+#include "engine/cPrimTagList.h"
+#include "engine/rEffectList.h"
 #include "engine/uCoord.h"
-
-class rEffectList;
 
 // Tables of 4096 random numbers: any 32 bits, and from 0 to 1. Probably.
 extern const u32 DAT_008b6588[];
@@ -77,6 +78,12 @@ class uBaseEffect : public uCoord {
     void FUN_001d3424(); // arguments not known; ends the effect
     bool FUN_001d3dbc(); // ends the effect the way mEndType says
     void setKillNo(u32 no);
+    // How the primitives of particles made from the record are drawn.
+    u32 FUN_006be484(const rEffectList::ParticleParam* param) const;
+    // The first words of a particle's primitive.
+    static cPrimTagList::Tag::Head FUN_001d1788(u32 type, u32 flags, u32 value);
+    // A colour from the pair, taken at random as mode says.
+    MtColor FUN_001d142c(const MtColor* colors, u32 mode, u32* seed);
 
     u32 getEndType() const;
     u32 getAxisType() const;

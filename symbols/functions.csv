@@ -712,6 +712,7 @@ vaddr,name,mangled
 001d1398,uBaseEffect::setAxisType,_ZN11uBaseEffect11setAxisTypeEj
 001d13c8,uBaseEffect::FUN_001d13c8,_ZN11uBaseEffect12FUN_001d13c8Ej
 001d13cc,uBaseEffect::FUN_001d13cc,_ZN11uBaseEffect12FUN_001d13ccEjPj
+001d142c,uBaseEffect::FUN_001d142c,_ZN11uBaseEffect12FUN_001d142cEPK7MtColorjPj
 001d1604,uBaseEffect::setEventMode,_ZN11uBaseEffect12setEventModeEb
 001d161c,uBaseEffect::setLoopFrame,_ZN11uBaseEffect12setLoopFrameEj
 001d1630,uBaseEffect::setNoFogMode,_ZN11uBaseEffect12setNoFogModeEb
@@ -721,6 +722,7 @@ vaddr,name,mangled
 001d166c,uBaseEffect::getEffectList,_ZN11uBaseEffect13getEffectListEv
 001d1674,uBaseEffect::setEffectList,_ZN11uBaseEffect13setEffectListEP11rEffectList
 001d1770,uBaseEffect::setRestartFlag,_ZN11uBaseEffect14setRestartFlagEb
+001d1788,uBaseEffect::FUN_001d1788,_ZN11uBaseEffect12FUN_001d1788Ejjj
 001d17c8,uBaseEffect::setBoundaryType,_ZN11uBaseEffect15setBoundaryTypeEj
 001d17e4,uBaseEffect::setCullingGroup,_ZN11uBaseEffect15setCullingGroupEj
 001d186c,uBaseEffect::vf50,_ZN11uBaseEffect4vf50EP6uCoord
@@ -1011,9 +1013,12 @@ vaddr,name,mangled
 00219448,uSimpleEffect::getVertices,_ZN13uSimpleEffect11getVerticesEv
 00219548,uSimpleEffect::FUN_00219548,_ZN13uSimpleEffect12FUN_00219548Ev
 00219678,uSimpleEffect::FUN_00219678,_ZN13uSimpleEffect12FUN_00219678EPNS_8ParticleE
+0021999c,uSimpleEffect::vf84,_ZN13uSimpleEffect4vf84EPNS_8ParticleE
 00219abc,uSimpleEffect::vf74,_ZN13uSimpleEffect4vf74Ev
+00219ac0,uSimpleEffect::FUN_00219ac0,_ZN13uSimpleEffect12FUN_00219ac0Ev
 00219cb8,uSimpleEffect::setEffectList,_ZN13uSimpleEffect13setEffectListEP11rEffectList
 00219d28,uSimpleEffect::vf10,_ZN13uSimpleEffect4vf10EP14MtPropertyList
+0021a97c,uSimpleEffect::FUN_0021a97c,_ZN13uSimpleEffect12FUN_0021a97cEv
 0021af1c,uSimpleEffect::setOfsInvalidMode,_ZN13uSimpleEffect17setOfsInvalidModeEb
 0021bae4,uSimpleEffect::FUN_0021bae4,_ZN13uSimpleEffect12FUN_0021bae4EPNS_8ParticleE
 0021d400,uSimpleEffect::FUN_0021d400,_ZN13uSimpleEffect12FUN_0021d400EPNS_8ParticleE
@@ -4316,7 +4321,7 @@ vaddr,name,mangled
 0065e3b8,sEffect::FUN_0065e3b8,_ZN7sEffect12FUN_0065e3b8Ej
 0065e3bc,sEffect::setForceDir,_ZN7sEffect11setForceDirERK9MtVector3
 0065e410,sEffect::setForceVec,_ZN7sEffect11setForceVecERK9MtVector3
-0065e494,sEffect::FUN_0065e494,_ZN7sEffect12FUN_0065e494Eb
+0065e494,sEffect::FUN_0065e494,_ZN7sEffect12FUN_0065e494Ej
 0065e4d8,sEffect::setKillNoMax,_ZN7sEffect12setKillNoMaxEj
 0065e508,sEffect::setKillNoMin,_ZN7sEffect12setKillNoMinEj
 0065e534,sEffect::setForcePower,_ZN7sEffect13setForcePowerEf
@@ -5046,6 +5051,7 @@ vaddr,name,mangled
 006be468,uBaseEffect::getRelationType,_ZNK11uBaseEffect15getRelationTypeEv
 006be474,uBaseEffect::getTransparency,_ZNK11uBaseEffect15getTransparencyEv
 006be47c,uBaseEffect::getDeltaTimeCoef,_ZNK11uBaseEffect16getDeltaTimeCoefEv
+006be484,uBaseEffect::FUN_006be484,_ZNK11uBaseEffect12FUN_006be484EPKN11rEffectList13ParticleParamE
 006be648,uBaseEffect::getSchedulerMode,_ZNK11uBaseEffect16getSchedulerModeEv
 006be658,uBaseEffect::getVBInvalidMode,_ZNK11uBaseEffect16getVBInvalidModeEv
 006be668,uBaseEffect::getExclusionTrait,_ZNK11uBaseEffect17getExclusionTraitEv

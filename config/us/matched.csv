@@ -756,6 +756,7 @@ address,name,unit
 00219410,_ZN13uMotionCameraD1Ev,src/engine/uMotionCamera
 00219448,_ZN13uSimpleEffect11getVerticesEv,src/engine/uSimpleEffect
 00219abc,_ZN13uSimpleEffect4vf74Ev,src/engine/uSimpleEffect
+00219ac0,_ZN13uSimpleEffect12FUN_00219ac0Ev,src/engine/uSimpleEffect
 00219cb8,_ZN13uSimpleEffect13setEffectListEP11rEffectList,src/engine/uSimpleEffect
 0021af1c,_ZN13uSimpleEffect17setOfsInvalidModeEb,src/engine/uSimpleEffect
 0021bae4,_ZN13uSimpleEffect12FUN_0021bae4EPNS_8ParticleE,src/engine/uSimpleEffect
@@ -3261,7 +3262,7 @@ address,name,unit
 0065e3b8,_ZN7sEffect12FUN_0065e3b8Ej,src/engine/sEffect
 0065e3bc,_ZN7sEffect11setForceDirERK9MtVector3,src/engine/sEffect
 0065e410,_ZN7sEffect11setForceVecERK9MtVector3,src/engine/sEffect
-0065e494,_ZN7sEffect12FUN_0065e494Eb,src/engine/sEffect
+0065e494,_ZN7sEffect12FUN_0065e494Ej,src/engine/sEffect
 0065e4d8,_ZN7sEffect12setKillNoMaxEj,src/engine/sEffect
 0065e508,_ZN7sEffect12setKillNoMinEj,src/engine/sEffect
 0065e534,_ZN7sEffect13setForcePowerEf,src/engine/sEffect
