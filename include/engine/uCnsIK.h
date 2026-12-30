@@ -95,8 +95,15 @@ class uCnsIK : public uConstraint {
     virtual void vf60(cResource* res);
     virtual cResource* vf64();
     virtual void vf6C(uModel* model);
-    virtual void vf7C();
-    virtual void vf80();
+    // Holds m, the matrix of a joint, within the limits about parent: offset, which it is to reach along its x axis,
+    // within the pitch and the distance limits, and its x axis within the rotation limits. pos is moved to the joint's
+    // end; up gives the z axis. True when the rotation had to be held.
+    virtual bool vf7C(MtMatrix& m, MtVector3& offset, MtVector3& pos, const MtVector3& up, MtVector3* axis,
+                      const MtMatrix& parent, f32 pitchMin, f32 pitchMax, f32 rotMin, f32 rotMax, f32 distMin,
+                      f32 distMax);
+    // The rotation limits, in degrees about parent's z axis. axis, unless 0, keeps the limit nearer to the x axis of
+    // m, so that the same one is taken again. True when m was turned.
+    virtual bool vf80(MtMatrix& m, const MtMatrix& parent, MtVector3* axis, f32 rotMin, f32 rotMax);
     // Probably puts pos, the effector's, on the ground under it: 0 when there is none near enough, 1 when pos
     // was moved onto it, 2 when the effector stays above it.
     virtual u32 vf84(MtVector3& pos, sCollision::TriangleInfo& info);
@@ -152,7 +159,8 @@ class uCnsIK : public uConstraint {
     s32 mEffNo;    // the last of them
     u32 unkC8;
     sCollision::TriangleInfo unkD0;
-    u32 unk168;
+    bool unk168; // what vf7C last returned
+    u8 unk168Pad[3];
     u8 unk16C; // "Dir"
     u8 unk170Pad[3];
     u8 unk170; // "Up"

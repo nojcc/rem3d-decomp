@@ -62,6 +62,10 @@ class uConstraint : public cUnit {
     void FUN_001d5c9c(f32 blend, f32 speed);
     void FUN_001d5ce0(); // sorts the joint's list by mPri
 
+    // The matrix at pos with x as its x axis and z as near its z axis as that allows; only the position is set when
+    // x and z are parallel.
+    static void FUN_001d4d8c(MtMatrix& m, const MtVector3& x, const MtVector3& z, const MtVector4& pos);
+
     cConstraint mConstraint;
     uConstraint* mpPrevCns;
     uConstraint* mpNextCns;

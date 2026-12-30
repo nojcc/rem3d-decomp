@@ -478,6 +478,105 @@ u32 uCnsIK::vf84(MtVector3& pos, sCollision::TriangleInfo& info) {
 }
 #endif
 
+// NON_MATCHING: the original keeps all of the inverse of parent on the stack, and here its stores are dropped.
+#ifdef NON_MATCHING
+bool uCnsIK::vf7C(MtMatrix& m, MtVector3& offset, MtVector3& pos, const MtVector3& up, MtVector3* axis,
+                  const MtMatrix& parent, f32 pitchMin, f32 pitchMax, f32 rotMin, f32 rotMax, f32 distMin,
+                  f32 distMax) {
+    f32 minPitch = pitchMin * MT_DEG_TO_RAD;
+    f32 maxPitch = pitchMax * MT_DEG_TO_RAD;
+    MtVector3 dir = rotate(offset, inverseRigid(parent));
+    dir *= 1.0f / dir.length();
+    if (dir.z > sinf(-minPitch)) {
+        dir.z = 0.0f;
+        if (dir.lengthSq() > FLT_EPSILON) {
+            dir *= cosf(-minPitch) * (1.0f / dir.length());
+            dir.z = sinf(-minPitch);
+        }
+    } else if (dir.z < sinf(-maxPitch)) {
+        dir.z = 0.0f;
+        if (dir.lengthSq() > FLT_EPSILON) {
+            dir *= cosf(-maxPitch) * (1.0f / dir.length());
+            dir.z = sinf(-maxPitch);
+        }
+    }
+    dir = rotate(dir, parent);
+    FUN_001d4d8c(m, dir, up, parent.v[3]);
+    bool result = vf80(m, parent, axis, rotMin, rotMax);
+    FUN_001d4d8c(m, MtVector3(m.v[0]), up, m.v[3]);
+    f32 distance = (pos.x - m.v[3].x) * m.v[0].x + (pos.y - m.v[3].y) * m.v[0].y + (pos.z - m.v[3].z) * m.v[0].z;
+    if (distance < distMin) {
+        distance = distMin;
+    } else if (distance > distMax) {
+        distance = distMax;
+    }
+    offset = MtVector3(m.v[0]);
+    offset *= distance;
+    pos = MtVector3(m.v[3]);
+    pos += offset;
+    return result;
+}
+#endif
+
+// NON_MATCHING: the original keeps the inverse of parent on the stack twice over, and here its stores are dropped.
+#ifdef NON_MATCHING
+bool uCnsIK::vf80(MtMatrix& m, const MtMatrix& parent, MtVector3* axis, f32 rotMin, f32 rotMax) {
+    bool result = false;
+    MtMatrix inverse = inverseRigid(parent);
+    MtVector3 local = rotate(MtVector3(m.v[0]), inverse);
+    MtVector3 rise(0.0f, 0.0f, local.z);
+    local.z = 0.0f;
+    f32 length = local.length();
+    MtVector3 dir = local * (1.0f / length);
+    f32 minAngle = rotMin * MT_DEG_TO_RAD;
+    MtVector3 minDir(cosf(minAngle), sinf(minAngle), 0.0f);
+    f32 maxAngle = rotMax * MT_DEG_TO_RAD;
+    MtVector3 maxDir(cosf(maxAngle), sinf(maxAngle), 0.0f);
+    MtVector3 middle;
+    f32 dot = MtDot(maxDir, minDir);
+    if (dot > 0.9999f) {
+        if (rotMin != rotMax) {
+            return false;
+        }
+        middle = minDir;
+    } else if (dot < -0.9999f) {
+        middle = MtVector3(maxDir.y, -maxDir.x, 0.0f);
+    } else {
+        MtVector3 normal = MtCross(minDir, maxDir);
+        MtVector3 sum = minDir + maxDir;
+        f32 scale = 1.0f / sum.length();
+        if (normal.z > 0.0f) {
+            middle = sum * scale;
+        } else {
+            middle = -(sum * scale);
+        }
+    }
+    if (axis && !(*axis != DAT_008edab0)) {
+        *axis = maxDir;
+    }
+    if (MtDot(dir, middle) < MtDot(minDir, middle)) {
+        MtVector3 limit;
+        result = true;
+        if (axis) {
+            limit = *axis;
+        } else if (MtDot(minDir, dir) > MtDot(maxDir, dir)) {
+            limit = minDir;
+        } else {
+            limit = maxDir;
+        }
+        MtVector3 x = rotate(limit.getNormalized() * length + rise, parent);
+        FUN_001d4d8c(m, x, MtVector3(m.v[2]), m.v[3]);
+    } else if (axis) {
+        if (MtDot(minDir, dir) > MtDot(maxDir, dir)) {
+            *axis = minDir;
+        } else {
+            *axis = maxDir;
+        }
+    }
+    return result;
+}
+#endif
+
 cResource* uCnsIK::vf64() {
     return mpCnsIKRes;
 }
