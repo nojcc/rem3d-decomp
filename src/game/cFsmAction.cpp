@@ -126,7 +126,7 @@ u32 cFsmAction::FUN_006f3168() const {
 // Not exact: where the inlined Unk008d5820::find compares the two IDs, they are loaded into each other's registers.
 f32 cFsmAction::FUN_006f31dc() const {
     if (!sNetworkManage::getInstance()->FUN_005e35cc()) {
-        cFlagsInterface* flags = Unk008d5820::getInstance()->find(cGameFlags<Mission>::DTI);
+        cFlagsInterface* flags = Unk008d5820::getInstance()->find<Mission>();
         if (flags->vf28(15)) {
             return 0.0f;
         }

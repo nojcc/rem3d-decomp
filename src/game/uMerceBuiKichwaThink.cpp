@@ -112,7 +112,7 @@ bool uMerceBuiKichwaThink::FUN_0052ac7c(bool now) {
 void uMerceBuiKichwaThink::vf4C(u32 no, u32 arg, const void* param) {
     unk160 = false;
     unk161 = false;
-    if (Unk008d5820::getInstance()->find(cGameFlags<Enemy>::DTI)->vf28(0)) {
+    if (Unk008d5820::getInstance()->find<Enemy>()->vf28(0)) {
         switch (no) {
             case 0:
             case 1:

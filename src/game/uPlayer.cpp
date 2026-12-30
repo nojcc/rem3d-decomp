@@ -1209,7 +1209,7 @@ bool uPlayer::vfA4() const {
     if (uCharaBase::vfA4()) {
         return true;
     }
-    if (Unk008d5820::getInstance()->find(cGameFlags<Player>::DTI)->vf28(0)) {
+    if (Unk008d5820::getInstance()->find<Player>()->vf28(0)) {
         return true;
     }
     return false;

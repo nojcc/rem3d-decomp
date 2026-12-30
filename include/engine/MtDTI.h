@@ -30,6 +30,10 @@ class MtDTI {
     // Sorts the children of this registration and theirs.
     void FUN_00478d7c();
 
+    // The number made from the class's name. The name of the function is ours.
+    u32 getID() const {
+        return mID;
+    }
     // Whether this registration stands for the class that type registers, in the running program.
     bool isSame(const MtDTI& type) const {
         if ((unk20 == 0 || unk20 == DAT_008b6554) && mName == type.mName) {

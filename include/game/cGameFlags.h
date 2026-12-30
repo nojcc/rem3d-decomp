@@ -39,12 +39,12 @@ template <class T> class cGameFlags : public cFlagsInterface {
 // Probably the system that keeps the sets of flags. Only the members used are declared; the names are ours.
 class Unk008d5820 : public MtSingleton<Unk008d5820> {
   public:
-    // The set of a class, or null.
-    cFlagsInterface* find(const MtDTI& type) const {
+    // The set of the group that T names, or null.
+    template <class T> cFlagsInterface* find() const {
         cFlagsInterface* found = 0;
         for (u32 i = 0; i < unk18.mLength; i++) {
             cFlagsInterface* flags = static_cast<cFlagsInterface*>(unk18.mpArray[i]);
-            if (flags && flags->getDTI()->mID == type.mID) {
+            if (flags && flags->getDTI()->getID() == cGameFlags<T>::DTI.getID()) {
                 found = flags;
                 break;
             }

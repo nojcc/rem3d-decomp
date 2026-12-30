@@ -42,7 +42,7 @@ uMerceGatlinggunThink::~uMerceGatlinggunThink() {
 
 void uMerceGatlinggunThink::vf4C(u32 no, u32 arg, const void* param) {
     unk48 = 0.0f;
-    if (Unk008d5820::getInstance()->find(cGameFlags<Enemy>::DTI)->vf28(0)) {
+    if (Unk008d5820::getInstance()->find<Enemy>()->vf28(0)) {
         switch (no) {
             case 21:
             case 22:
