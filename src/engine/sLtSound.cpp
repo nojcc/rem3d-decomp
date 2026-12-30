@@ -15,11 +15,11 @@ static inline f32 ratioToCents(f64 ratio) {
 // 00691ae8. Not matched: the original calls FUN_0068402c in the second loop; with only two calls of it in the file the
 // compiler puts it in place here.
 sLtSound::sLtSound() {
-    for (u32 i = 0; i < STREAM_VOICE_COUNT; ++i) {
-        mStreamVoice[i].FUN_00690634();
-    }
     for (u32 i = 0; i < SE_VOICE_COUNT; ++i) {
-        mSeVoice[i].FUN_0068402c();
+        mSeVoice[i].FUN_00690634();
+    }
+    for (u32 i = 0; i < STREAM_VOICE_COUNT; ++i) {
+        mStreamVoice[i].FUN_0068402c();
     }
     unk990C = static_cast<u8*>(DTI.FUN_008048e0()->memAlloc(0x4000, 16));
     unk97E0 = static_cast<u8*>(DAT_008ee120[21]->memAlloc(0xc800, 16));
@@ -33,8 +33,8 @@ sLtSound::sLtSound() {
     unk97D8 = 0;
     unk97DC = false;
     unk97DD = false;
-    mStreamVoiceNum = STREAM_VOICE_COUNT;
     mSeVoiceNum = SE_VOICE_COUNT;
+    mStreamVoiceNum = STREAM_VOICE_COUNT;
     mCorrectVolume = 0;
     unk97EC = 0;
     unk97F4 = -1;
@@ -59,11 +59,11 @@ sLtSound::~sLtSound() {
     mThread.FUN_0066ebb0();
     FUN_00684928();
     FUN_00687b90();
-    for (u32 i = 0; i < STREAM_VOICE_COUNT; ++i) {
-        mStreamVoice[i].shutDown();
-    }
     for (u32 i = 0; i < SE_VOICE_COUNT; ++i) {
         mSeVoice[i].shutDown();
+    }
+    for (u32 i = 0; i < STREAM_VOICE_COUNT; ++i) {
+        mStreamVoice[i].shutDown();
     }
     DTI.FUN_008048e0()->memFree(unk990C);
     DAT_008ee120[21]->memFree(unk97E0);
@@ -108,7 +108,7 @@ void sLtSound::Voice::FUN_0068e318() {
     }
 }
 
-void sLtSound::SoundEffect::vf08() {
+void sLtSound::StreamVoice::vf08() {
     if (mState == 0) {
         FUN_0068dbb8();
         setSndPitch();
@@ -120,11 +120,11 @@ void sLtSound::SoundEffect::vf08() {
     unk234 = 0;
 }
 
-void sLtSound::SoundEffect::vf0C() {
+void sLtSound::StreamVoice::vf0C() {
     Voice::vf0C();
 }
 
-void sLtSound::SoundEffect::vf14() {
+void sLtSound::StreamVoice::vf14() {
     Voice::vf14();
     DAT_008ee120[21]->memFree(unk31C);
     unk31C = 0;
@@ -133,14 +133,14 @@ void sLtSound::SoundEffect::vf14() {
     unk328 = 0;
 }
 
-void sLtSound::SoundEffect::vf18() {
+void sLtSound::StreamVoice::vf18() {
     FUN_0068e318();
     if (mState == 1) {
         unk234 = 0;
     }
 }
 
-void sLtSound::StrmVoice::vf08() {
+void sLtSound::SeVoice::vf08() {
     if (mState == 0) {
         FUN_0068dbb8();
         setSndPitch();
@@ -152,7 +152,7 @@ void sLtSound::StrmVoice::vf08() {
 // 0068f6f4. Not matched: the original calls FUN_0068f774 at the end; here the compiler puts it in place, as in the
 // destructor below.
 #ifdef NON_MATCHING
-void sLtSound::StrmVoice::vf0C() {
+void sLtSound::SeVoice::vf0C() {
     Voice::vf0C();
     mState = 0;
     vf14();
@@ -160,14 +160,14 @@ void sLtSound::StrmVoice::vf0C() {
 }
 #endif
 
-void sLtSound::StrmVoice::vf14() {
+void sLtSound::SeVoice::vf14() {
     Voice::vf14();
 }
 
 // 0068402c. Not matched: the original keeps the word of the bit fields in another register, forms the zero before
 // the last two steps on it, and stores unk248 before that word.
 #ifdef NON_MATCHING
-void sLtSound::SoundEffect::FUN_0068402c() {
+void sLtSound::StreamVoice::FUN_0068402c() {
     FUN_0068e100();
     unk24C_0 = -1;
     unk24C_4 = -1;
@@ -200,7 +200,7 @@ void sLtSound::SoundEffect::FUN_0068402c() {
 }
 #endif
 
-void sLtSound::StrmVoice::FUN_00690634() {
+void sLtSound::SeVoice::FUN_00690634() {
     FUN_0068e100();
     unkF0 = 0;
     unk20C = 1.0f;
@@ -269,7 +269,7 @@ void sLtSound::Unk0068c2f0::FUN_0068c268() {
     unk74 = 0.7f;
 }
 
-void sLtSound::SoundEffect::FUN_006841b0() {
+void sLtSound::StreamVoice::FUN_006841b0() {
     if (!mpSource->vf5C(&mAdpcmState, sizeof(mAdpcmState))) {
         mFlags |= FLAG_UNK1;
         return;
@@ -300,12 +300,12 @@ void sLtSound::SoundEffect::FUN_006841b0() {
     unk233 = 1;
 }
 
-sLtSound::SoundEffect::SoundEffect() {
+sLtSound::StreamVoice::StreamVoice() {
     unk31C = 0;
     unk320 = 0;
     unk324 = 0;
     unk328 = 0;
-    unk1F0 = SE_PRIORITY;
+    unk1F0 = STREAM_PRIORITY;
     unk23C = 0;
     unkE4 = 1;
     FUN_0068402c();
@@ -314,7 +314,7 @@ sLtSound::SoundEffect::SoundEffect() {
 // 00690d94. Not matched: the original calls FUN_00690634 here; with only this call and the one in the system's
 // constructor the compiler puts it in place.
 #ifdef NON_MATCHING
-sLtSound::StrmVoice::StrmVoice() {
+sLtSound::SeVoice::SeVoice() {
     unk200 = 0;
     unk1F0 = PRIORITY;
     unk280 = 0;
@@ -323,7 +323,7 @@ sLtSound::StrmVoice::StrmVoice() {
 }
 #endif
 
-sLtSound::SoundEffect::~SoundEffect() {
+sLtSound::StreamVoice::~StreamVoice() {
     releaseResource(unk23C);
     releaseResource(mpSource);
 }
@@ -331,18 +331,18 @@ sLtSound::SoundEffect::~SoundEffect() {
 // 00690e64. Not matched: the original calls FUN_0068f774 here, and with only this call of it in the file the compiler
 // puts it in place. The others are in functions that are not written.
 #ifdef NON_MATCHING
-sLtSound::StrmVoice::~StrmVoice() {
+sLtSound::SeVoice::~SeVoice() {
     FUN_0068f774();
 }
 #endif
 
-void sLtSound::StrmVoice::FUN_0068f774() {
+void sLtSound::SeVoice::FUN_0068f774() {
     releaseResource(unk280);
     releaseResource(unk200);
     releaseResource(mpSource);
 }
 
-void sLtSound::SoundEffect::FUN_006845bc() {
+void sLtSound::StreamVoice::FUN_006845bc() {
     mState = 0;
     if (mpSource) {
         mpSource->FUN_002320bc();
@@ -1062,10 +1062,10 @@ u8 sLtSound::FUN_00687a9c(const cResource* resource, s32 id, s32 owner) {
     if (!resource && id == -1 && owner == -1) {
         return 0;
     }
-    for (u32 i = 0; i < mSeVoiceNum; ++i) {
-        SoundEffect& voice = mSeVoice[i];
+    for (u32 i = 0; i < mStreamVoiceNum; ++i) {
+        StreamVoice& voice = mStreamVoice[i];
         if (voice.isInUse() && voice.matches(resource, id, owner)) {
-            return mSeVoice[i].mState;
+            return mStreamVoice[i].mState;
         }
     }
     return 0;
@@ -1407,7 +1407,7 @@ static inline void limitFadeGain(f32& gain) {
 // 0068374c. Not matched: the original has the second test and the silencing of the third state after the return and
 // writes the two volumes once, at the end of the other states' code; ours writes them after the third state's.
 #ifdef NON_MATCHING
-void sLtSound::SoundEffect::FUN_0068374c() {
+void sLtSound::StreamVoice::FUN_0068374c() {
     switch (unk1FD) {
         case 1:
         case 2:
@@ -1447,11 +1447,11 @@ void sLtSound::FUN_00687c80() {
     unk9870.FUN_0080a9f0();
     FUN_00684928();
     FUN_00687b90();
-    for (u32 i = 0; i < STREAM_VOICE_COUNT; ++i) {
-        mStreamVoice[i].vf0C();
-    }
     for (u32 i = 0; i < SE_VOICE_COUNT; ++i) {
-        mSeVoice[i].stopAndWait();
+        mSeVoice[i].vf0C();
+    }
+    for (u32 i = 0; i < STREAM_VOICE_COUNT; ++i) {
+        mStreamVoice[i].stopAndWait();
     }
     releaseResource(mpCurveSet);
     releaseResource(mpDirectionalSet);
@@ -1476,13 +1476,13 @@ void sLtSound::FUN_006883e0() {
     }
     unk97D4 = FUN_00271744();
     FUN_00684a1c();
-    for (u32 i = 0; i < mStreamVoiceNum; ++i) {
-        mStreamVoice[i].applyRequest();
-        mStreamVoice[i].FUN_006908e8();
+    for (u32 i = 0; i < mSeVoiceNum; ++i) {
+        mSeVoice[i].applyRequest();
+        mSeVoice[i].FUN_006908e8();
     }
     FUN_00685c64();
-    for (u32 i = 0; i < SE_VOICE_COUNT; ++i) {
-        mSeVoice[i].FUN_00683d38();
+    for (u32 i = 0; i < STREAM_VOICE_COUNT; ++i) {
+        mStreamVoice[i].FUN_00683d38();
     }
     unk97D0 = unk97CC;
     unk9870.FUN_0080aa64();
@@ -1490,8 +1490,8 @@ void sLtSound::FUN_006883e0() {
 #endif
 
 void sLtSound::FUN_00685c64() {
-    for (u32 i = 0; i < mSeVoiceNum; ++i) {
-        SoundEffect& voice = mSeVoice[i];
+    for (u32 i = 0; i < mStreamVoiceNum; ++i) {
+        StreamVoice& voice = mStreamVoice[i];
         u32 request = voice.mRequested;
         voice.mRequested = 0;
         switch (request) {
@@ -1516,23 +1516,12 @@ void sLtSound::FUN_00685c64() {
                 voice.vf18();
                 break;
         }
-        mSeVoice[i].vf10();
+        mStreamVoice[i].vf10();
     }
 }
 
 void sLtSound::FUN_00691934() {
     unk9870.FUN_0080a9f0();
-    for (u32 i = 0; i < mStreamVoiceNum; ++i) {
-        if (!unk97DC) {
-            mStreamVoice[i].unkA4 &= ~Voice::PAUSE_UNK4;
-        }
-        if (!unk97DD) {
-            mStreamVoice[i].unkA4 &= ~Voice::PAUSE_UNK8;
-        }
-        if (mStreamVoice[i].unkA4 == 0) {
-            mStreamVoice[i].FUN_0068e318();
-        }
-    }
     for (u32 i = 0; i < mSeVoiceNum; ++i) {
         if (!unk97DC) {
             mSeVoice[i].unkA4 &= ~Voice::PAUSE_UNK4;
@@ -1541,7 +1530,18 @@ void sLtSound::FUN_00691934() {
             mSeVoice[i].unkA4 &= ~Voice::PAUSE_UNK8;
         }
         if (mSeVoice[i].unkA4 == 0) {
-            mSeVoice[i].vf18();
+            mSeVoice[i].FUN_0068e318();
+        }
+    }
+    for (u32 i = 0; i < mStreamVoiceNum; ++i) {
+        if (!unk97DC) {
+            mStreamVoice[i].unkA4 &= ~Voice::PAUSE_UNK4;
+        }
+        if (!unk97DD) {
+            mStreamVoice[i].unkA4 &= ~Voice::PAUSE_UNK8;
+        }
+        if (mStreamVoice[i].unkA4 == 0) {
+            mStreamVoice[i].vf18();
         }
     }
     unk9870.FUN_0080aa64();

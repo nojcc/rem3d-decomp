@@ -326,7 +326,7 @@ class sLtSound : public cSystem {
     // One playing sound; the two kinds below derive from it. The types and the names are ours.
     struct Voice {
         static const s32 PRIORITY = 128; // the names of the two are ours
-        static const s32 SE_PRIORITY = 0x7fff;
+        static const s32 STREAM_PRIORITY = 0x7fff;
 
         Voice() {
             unk1F0 = PRIORITY;
@@ -428,7 +428,7 @@ class sLtSound : public cSystem {
         char unkA8[0xc];
         f32 unkB4; // probably the pitch
         char unkB8[0x2c];
-        u8 unkE4; // probably 1 for a sound effect and 0 for a stream
+        u8 unkE4; // probably 0 for a sound effect and 1 for a stream
         char unkE5[0xb];
         u32 unkF0; // probably the time it started at
         u32 unkF4; // probably the time it was paused at
@@ -454,10 +454,10 @@ class sLtSound : public cSystem {
         u32 unk1FC_2 : 1; // nothing is known of it
     };
 
-    // Probably a sound that is streamed from a file.
-    struct StrmVoice : public Voice {
-        StrmVoice();
-        virtual ~StrmVoice();
+    // Probably a sound effect held in memory. The names of the two kinds of voice are ours.
+    struct SeVoice : public Voice {
+        SeVoice();
+        virtual ~SeVoice();
         virtual void vf08(); // probably starts it
         virtual void vf0C();
         virtual void vf10(); // not written
@@ -495,13 +495,13 @@ class sLtSound : public cSystem {
         char unk2F0[0x10];
     };
 
-    // Probably a sound effect held in memory.
-    struct SoundEffect : public Voice {
+    // Probably a sound that is streamed from a file.
+    struct StreamVoice : public Voice {
         static const u32 FLAG_UNK1 = 1; // nothing is known of it; the names of the two are ours
         static const u32 FLAG_HAS_ADPCM_STATE = 2;
 
-        SoundEffect();
-        virtual ~SoundEffect();
+        StreamVoice();
+        virtual ~StreamVoice();
         virtual void vf08(); // probably starts it
         virtual void vf0C();
         virtual void vf10(); // not written
@@ -638,8 +638,8 @@ class sLtSound : public cSystem {
         Unk0068c2f0 mChange[CATEGORY_FILTER_COUNT];
     };
 
-    static const u32 STREAM_VOICE_COUNT = 32;
-    static const u32 SE_VOICE_COUNT = 8;
+    static const u32 SE_VOICE_COUNT = 32;
+    static const u32 STREAM_VOICE_COUNT = 8;
 
     // Probably a listener. Named after its constructor; the names of its members are ours.
     struct Unk006911b4 {
@@ -736,7 +736,7 @@ class sLtSound : public cSystem {
     void FUN_0068942c(f32 value, bool decibels); // the environment's
     void FUN_0068bd7c(f32 value, bool decibels); // the voices'
     void FUN_0068c1e0(f32 value, bool decibels); // the system's
-    // The state of the first sound effect voice in use that plays what is asked for; 0 if none does.
+    // The state of the first streamed voice in use that plays what is asked for; 0 if none does.
     u8 FUN_00687a9c(const cResource* resource, s32 id, s32 owner);
     // Empty the two rings of requests.
     void FUN_00684928();
@@ -756,7 +756,7 @@ class sLtSound : public cSystem {
     void FUN_00687c80(); // probably stops every sound and lets go of the two sets
     void FUN_006883e0(); // probably what the sound thread does each time
     void FUN_00684a1c(); // not written
-    void FUN_00685c64(); // probably does what was asked of each sound effect voice and moves it on
+    void FUN_00685c64(); // probably does what was asked of each streamed voice and moves it on
     void FUN_00691934(); // probably goes on with the voices that nothing keeps paused
     void FUN_0068c16c(cResource* se, u32 id, MtObject* owner, s32 value, u32 unk);
     // Probably stop the sound effects and the streams that are asked for, as FUN_00687a9c asks: no resource and -1 ask
@@ -820,16 +820,16 @@ class sLtSound : public cSystem {
     bool mPauseRequest; // the names of these two are ours
     bool mPaused;
     char unk13[0x5];
-    StrmVoice mStreamVoice[STREAM_VOICE_COUNT];
-    SoundEffect mSeVoice[SE_VOICE_COUNT];
+    SeVoice mSeVoice[SE_VOICE_COUNT];
+    StreamVoice mStreamVoice[STREAM_VOICE_COUNT];
     Request mRequest[REQUEST_COUNT];
     StreamRequest mStreamRequest[STREAM_REQUEST_COUNT];
     Unk00267658 mRequestLock;
     Unk00267658 unk92E4;
     Unk00267658 unk92F0;
     Unk00267658 unk92FC;
-    u32 mStreamVoiceNum;
     u32 mSeVoiceNum;
+    u32 mStreamVoiceNum;
     char unk9310[0x18];
     Request* mpRequestRead;
     Request* mpRequestWrite;
