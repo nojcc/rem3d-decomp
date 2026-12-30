@@ -6,18 +6,18 @@ MT_NEW_INSTANCE(sCollision::cSbcHeightField::cHeightField)
 MT_NEW_INSTANCE(sCollision::cSbcHeightField)
 
 sCollision::cSbcHeightField::cHeightField::~cHeightField() {
-    releaseResource(unk18);
+    releaseResource(mpHeightField);
 }
 
 cResource* sCollision::cSbcHeightField::cHeightField::FUN_0015334c() {
-    return unk18;
+    return mpHeightField;
 }
 
 void sCollision::cSbcHeightField::cHeightField::FUN_00153354(cResource* resource) {
-    releaseResource(unk18);
-    unk18 = resource;
-    if (unk18) {
-        unk18->FUN_00697924();
+    releaseResource(mpHeightField);
+    mpHeightField = resource;
+    if (mpHeightField) {
+        mpHeightField->FUN_00697924();
         unk04 = true;
     }
 }
@@ -34,14 +34,14 @@ void sCollision::cSbcHeightField::cHeightField::vf10(MtPropertyList* list) {
 void sCollision::cSbcHeightField::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "\x93o\x98^\x83n\x83\x43\x83g\x83t\x83\x42\x81[\x83\x8b\x83h\x88\xea\x97\x97",
                                   MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
-    list->FUN_002234b8(MtProperty(this, "mHeightFieldArray", unk04));
+    list->FUN_002234b8(MtProperty(this, "mHeightFieldArray", mHeightFieldArray));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }
 
 sCollision::cSbcHeightField::~cSbcHeightField() {
-    unk04.deleteAll();
+    mHeightFieldArray.deleteAll();
 }
 
 void sCollision::cSbcHeightField::FUN_00153600() {
-    unk04.deleteAll();
+    mHeightFieldArray.deleteAll();
 }

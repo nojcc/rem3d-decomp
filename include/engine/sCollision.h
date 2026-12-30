@@ -405,7 +405,7 @@ class sCollision : public cSystem {
 
             cHeightField() {
                 unk04 = true;
-                unk18 = 0;
+                mpHeightField = 0;
             }
             virtual ~cHeightField();
             virtual void vf10(MtPropertyList* list);
@@ -416,7 +416,7 @@ class sCollision : public cSystem {
 
             bool unk04; // "Active"
             nCollision::cScrCommonFilter unk08;
-            cResource* unk18; // "mpHeightField"; released when this is deleted
+            cResource* mpHeightField; // released when this is deleted
         };
 
         cSbcHeightField() {
@@ -426,7 +426,7 @@ class sCollision : public cSystem {
 
         void FUN_00153600(); // deletes the height fields
 
-        MtArray unk04; // owns its elements
+        MtArray mHeightFieldArray; // owns its elements
     };
 
     // What is reserved for the next update: probably sbcs to register, move and reset. Layout from the factory and
