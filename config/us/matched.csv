@@ -3540,6 +3540,7 @@ address,name,unit
 0065f954,_ZN7sEffect12FUN_0065f954Ev,src/engine/sEffect
 0065f97c,_ZN7sEffect12FUN_0065f97cEv,src/engine/sEffect
 0065fcb8,_ZN7sEffectD0Ev,src/engine/sEffect
+0065fd78,_ZN7uCamera4vf10EP14MtPropertyList,src/engine/uCamera
 006616e8,_ZN7uCamera5MyDTID1Ev,src/engine/uCamera
 006616ec,_ZN7uCameraC2Ev,src/engine/uCamera
 006617c4,_ZN7uEffect4vf84Ev,src/engine/uEffect
