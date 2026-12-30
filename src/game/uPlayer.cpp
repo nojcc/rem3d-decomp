@@ -293,6 +293,37 @@ void uPlayer::FUN_00588f94(u32 id) {
 }
 
 #ifdef NON_MATCHING
+// The original keeps the 0 it stores to unkF4A in a saved register from before the last test of FUN_0070db2c; here the
+// 0 is made after the stores to unkF44 and unkF48, so one register fewer is saved and arg2 is kept in r8, not r9.
+void uPlayer::FUN_00587288(uCharaBase* chara, u32 arg1, u32 arg2) {
+    if (chara && FUN_0070db2c()) {
+        if (isEnemyId(chara->FUN_006fc83c())) {
+            u32 motionNo = arg1;
+            if (mSkillManager->FUN_005aa234()) {
+                switch (motionNo) {
+                    case 1:
+                    case 2:
+                    case 4:
+                        motionNo = 6;
+                        break;
+                    case 3:
+                    case 5:
+                        motionNo = 7;
+                        break;
+                }
+            }
+            const rMotionList::Motion* motion = FUN_0063ce68(motionNo + 0x100);
+            if (motion && motion->mSequence[1].unk24 && (chara->mVitality <= 0.0f || chara->isFlag(1))) {
+                return;
+            }
+        }
+        unkF44 = chara->getSerialID();
+        unkF48 = arg1;
+        unkF49 = arg2;
+        unkF4A = false;
+    }
+}
+
 // The original keeps the 1 it stores to unkF4A and the 0 of the other stores in saved registers from before the first
 // test on, reads a half word of the motion's second sequence before the branch on the motion, and tests the address of
 // mMotion[1] in one register while it forms the address of its mBlend from this plus one motion's size.
