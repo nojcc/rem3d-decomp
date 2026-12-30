@@ -81,6 +81,8 @@ class uMerceEnemy : public uEnemyBase {
     void FUN_004f9dc0(bool flag);
     bool FUN_004f90c4(); // whether it has somewhere to be added next
     bool FUN_004f9f94();
+    s8 FUN_004f8540(); // called through a table of members, as the next
+    s8 FUN_004f8adc();
     s8 FUN_004f9fc0();   // called through a table of members, as the one before
     bool FUN_004faa10(); // probably whether it has arrived where it was to be added
     void FUN_004fab6c();
@@ -314,7 +316,7 @@ class uMerceEnemy : public uEnemyBase {
     bool unk1362;
     s8 unk1363;
     u32 unk1364;
-    u8 unk1368;
+    s8 unk1368;
     UnkRow unk136C;
     // The members end here, at 0x1384: the first member of a derived class fills the padding up to sizeof.
 };

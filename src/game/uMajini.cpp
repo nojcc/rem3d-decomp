@@ -222,6 +222,38 @@ void uMajini::FUN_00578b24() {
     }
 }
 
+#ifdef NON_MATCHING
+// The original asks for the character's ID again for a parasite of kind 2 and masks it, then does not use it: what
+// it was compared with is not known. It also keeps 1200 in a register from the start.
+void uMajini::FUN_00578d54(f32 damage) {
+    unk1168 += damage;
+    if ((FUN_006fc83c() & ID_CHARACTER_MASK) == ID_MAJINI_ARMED) {
+        if (!mpPlaga && unk1168 > 200.0f) {
+            unk1168 = 0.0f;
+            unk1410 |= 0x200000;
+        }
+    } else {
+        unk1168 += damage;
+    }
+    if (mpPlaga) {
+        if (unk13E4 == 2) {
+            if (unk1168 >= 1200.0f) {
+                unk1168 = 0.0f;
+                unk1410 |= 0x200000;
+            }
+        } else if (unk13E4 == 1) {
+            if (unk1168 >= 1000.0f) {
+                unk1168 = 0.0f;
+                unk1410 |= 0x200000;
+            }
+        }
+    } else if (FUN_006fc83c() == ID_MAJINI_BIGMAN && unk1168 >= 1200.0f) {
+        unk1168 = 0.0f;
+        unk1410 |= 0x200000;
+    }
+}
+#endif
+
 bool uMajini::FUN_00578c80(u32 no, u32 attr, f32 interp, f32 frame, f32 speed) {
     FUN_004f9e5c();
     u32 bank = (no & 0xff00) >> 8;

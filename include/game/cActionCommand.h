@@ -24,6 +24,9 @@ class cActionCommand : public MtObject {
     }
 
     void FUN_0049bebc();
+    void showIcon(u32 id, bool flag) { // the name is ours
+        unk8C->FUN_0049ad10(id, flag);
+    }
     void FUN_0049cf98(u32 button, u32 arg2);
     void FUN_0049c7e8(u16 no, f32 arg2); // sets unk0C and the number after it
     Unk0049d4ec* FUN_0049d4ec(u32 no, f32 arg2);

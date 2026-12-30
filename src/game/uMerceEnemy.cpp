@@ -17,6 +17,7 @@
 #include "game/sNetworkManage.h"
 #include "game/sPlayer.h"
 #include "game/sSoundManager.h"
+#include "game/uActionIcon.h"
 #include "game/uCameraManage.h"
 #include "game/uPlayer.h"
 
@@ -34,6 +35,41 @@ bool uMerceEnemy::vf74(cResource* resource, u32 no) {
         unk1298++;
     }
     return uEnemyBase::vf74(resource, no);
+}
+
+s8 uMerceEnemy::FUN_004f8540() {
+    uCharaBase* player = FUN_004fcd1c(sNetworkManage::getInstance()->FUN_005e2e24());
+    if (player) {
+        if (unk12BC.unk05 == 2) {
+            return 1;
+        }
+        if (unk12BC.unk05 != 3 && static_cast<uPlayer*>(player)->FUN_0070db2c() && unk1368) {
+            if (!unk1363) {
+                unk1363 = 1;
+                unk12BC.showIcon(0x40, true);
+            }
+            return unk1363;
+        }
+    }
+    return 0;
+}
+
+s8 uMerceEnemy::FUN_004f8adc() {
+    uCharaBase* player = FUN_004fcd1c(sNetworkManage::getInstance()->FUN_005e2e24());
+    if (player) {
+        if (unk12BC.unk05 == 2) {
+            return 1;
+        }
+        if (unk12BC.unk05 != 3 && unk1368) {
+            if (unk1360 != unk1361) {
+                u8 no = FUN_004e6bec(mPos, player->mPos, getAngle().y, MT_PI_3141593 / 2.0f) ? unk1360 : unk1361;
+                s8 voice = static_cast<uPlayer*>(player)->FUN_00587fb8(16, no);
+                unk12BC.showIcon(voice, false);
+            }
+            return unk1363;
+        }
+    }
+    return 0;
 }
 
 void uMerceEnemy::FUN_004f8f6c(const Unk00498bf0& hit, u32 kind) {
