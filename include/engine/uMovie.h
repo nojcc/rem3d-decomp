@@ -6,16 +6,10 @@
 #include "engine/Unk00267658.h"
 #include "engine/Unk0089b074.h"
 #include "engine/cUnit.h"
+#include "sdk/snd.h"
 #include "sdk/svc.h"
 
 class cDraw;
-
-// Probably destroys a thread. It hands the handle to the object whose pointer is at 0x91bd2c, so it is taken to be a
-// static member of that object's class: the link order does not allow a free function here.
-class Unk0091bd2c {
-  public:
-    static void FUN_003a502c(u32 thread);
-};
 
 extern MtAllocator* DAT_008be728;
 
@@ -145,7 +139,7 @@ class uMovie : public cUnit {
             char unk8C[0x2c];
             u32 unkB8; // the thread's state
             char unkBC[0xc];
-            u32 unkC8; // the thread
+            SndVoice* unkC8; // probably its voice
             char unkCC[0x44];
             InvalidatedId unk110;
             bool unk114; // set while the thread runs
