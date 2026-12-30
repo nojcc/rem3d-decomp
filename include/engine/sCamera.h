@@ -41,6 +41,8 @@ class sCamera : public cSystem {
     // Probably whether a box, or a sphere, is in the view of a viewport's camera.
     bool FUN_00659a70(u8 view, const MtAABB& box);
     bool FUN_00659b64(u8 view, const MtSphere& sphere);
+    // A point of the world with unkD18 added; probably where it is drawn.
+    MtVector3 FUN_0065a144(const MtVector3& pos);
 
     char unk14[0x14];
     Viewport mViewport[8];

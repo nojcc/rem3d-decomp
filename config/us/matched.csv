@@ -4241,6 +4241,7 @@ address,name,unit
 0064efec,_ZN7cSystemD0Ev,src/engine/cSystem
 0064f028,_ZN7cSystemdlEPv,src/engine/cSystem
 0064f050,_ZN7cSystemnwEjj,src/engine/cSystem
+0065a144,_ZN7sCamera12FUN_0065a144ERK9MtVector3,src/engine/sCamera
 0065e38c,_ZN7sEffect12FUN_0065e38cEjj,src/engine/sEffect
 0065e3b8,_ZN7sEffect12FUN_0065e3b8Ej,src/engine/sEffect
 0065e3bc,_ZN7sEffect11setForceDirERK9MtVector3,src/engine/sEffect
