@@ -6,9 +6,9 @@
 #include "engine/MtRect.h"
 #include "engine/cGUIObject.h"
 
-class Unk006f0944;
 class rGUI;
 class Draw;
+class uGUI;
 
 // Probably an object a GUI shows: it has a parent, a list of children and a matrix. Where a property's label lacks the
 // m, the member's name adds it; the names that no property gives are ours.
@@ -76,8 +76,8 @@ class cGUIInstance : public MtObject {
 
     u32 unk04;
     MtMatrix mMatrix;
-    Unk006f0944* unk48; // probably the GUI this belongs to
-    rGUI* unk4C;        // only ever set from uGUI::mpResource
+    uGUI* unk48; // the GUI this belongs to
+    rGUI* unk4C; // only ever set from uGUI::mpResource
     u32 mId;
     s32 unk54;
     u32 mFlag;

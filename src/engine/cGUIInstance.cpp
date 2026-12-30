@@ -7,8 +7,8 @@
 #include "engine/cGUIInstRoot.h"
 #include "engine/cGUIVariable.h"
 #include "engine/MtPropertyList.h"
-#include "engine/Unk006f0944.h"
 #include "engine/Draw.h"
+#include "engine/uGUI.h"
 
 // The original pushes lr alone: it knows the stack needs of cGUIInstance's constructor, which does not match yet.
 #ifdef NON_MATCHING

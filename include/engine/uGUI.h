@@ -10,6 +10,7 @@
 class Draw;
 class cDraw;
 class cGUIInstance;
+class cGUIVariable;
 
 struct Unk00475634;
 
@@ -101,7 +102,8 @@ class uGUI : public uCoord {
     virtual bool vfA8(Unk006f0994* step);
     virtual bool vfAC(Unk006f0994* step);
 
-    void FUN_0047591c(f32 delta); // runs the steps and advances by delta frames
+    void FUN_0047591c(f32 delta);             // runs the steps and advances by delta frames
+    cGUIVariable* FUN_006f0944(u32 id) const; // finds a variable
     // The step with the number. The function has no address: the name is ours.
     Unk006f0994* findStep(u32 id) const {
         if (mpResource) {
