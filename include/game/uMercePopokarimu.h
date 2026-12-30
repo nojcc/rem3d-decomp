@@ -34,7 +34,8 @@ class uMercePopokarimu : public uMerceEnemy {
     void FUN_005133b4(u32 no);                  // probably moves it to place no of seven
 
     s8 unk1384;
-    f32 unk1388; // probably how long it still waits
+    bool unk1385; // probably set when it is to be seen to do action 13
+    f32 unk1388;  // probably how long it still waits
     f32 unk138C;
     f32 unk1390; // probably the time it cannot grab again
     u32 unk1394; // probably the place it warps to

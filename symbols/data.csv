@@ -928,6 +928,7 @@ vaddr,name,unit
 0088b150,_ZTVN5mercs24cMerceChickenStateEscapeE,
 0088b290,_ZTVN5mercs24cMercePopokarimuStateDieE,
 0088b2e0,_ZTVN5mercs24cMercePopokarimuStateFlyE,
+0088b330,_ZTVN5mercs24cMercePopokarimuStateNetE,
 0088b364,_ZTVN5mercs24cMercePopokarimuStateRunE,
 0088b668,_ZTVN5mercs25cMerceChainSawStateAtkCutE,
 0088b6b8,_ZTVN5mercs25cMerceChainSawStateDieLieE,

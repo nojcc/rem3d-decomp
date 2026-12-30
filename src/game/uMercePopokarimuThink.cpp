@@ -1,6 +1,7 @@
 #include "game/uMercePopokarimuThink.h"
 #include "engine/sMain.h"
 #include "game/FrameTime.h"
+#include "game/cMercePopokarimuStateNet.h"
 #include "game/classId.h"
 #include "game/getPosition.h"
 #include "game/cMercePopokarimuState.h"
@@ -9,6 +10,38 @@
 namespace mercs {
 
 MT_NEW_INSTANCE(uMercePopokarimuThink)
+
+// NON_MATCHING: for 33 and 34 the original loads unk1394, stores 8 and then stores 8 again; what chose between the
+// two equal values is not known.
+#ifdef NON_MATCHING
+void uMercePopokarimuThink::vf4C(u32 no, u32 arg, const void* param) {
+    if (unk68->unk1385) {
+        no = 13;
+        unk68->unk1385 = false;
+    }
+    switch (no) {
+        case 0:
+        case 16:
+            unk48 = 0.66f;
+            break;
+        case 2:
+        case 6:
+            unk48 = 0.66f;
+        default:
+            unk48 = 8.0f;
+            break;
+    }
+    if (no == 2 || no == 6) {
+        cMercePopokarimuStateNet net;
+        net.unk08 = unk68->getUnk1128();
+        net.unk18 = unk68->unk1124;
+        net.unk1C = unk94;
+        uMerceThink::vf4C(no, 0, &net);
+        return;
+    }
+    uMerceThink::vf4C(no, arg, param);
+}
+#endif
 
 #ifdef NON_MATCHING
 // The original calls FUN_00532044, which is inlined here while the file has no other call of it.
