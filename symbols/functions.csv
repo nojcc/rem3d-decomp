@@ -5497,6 +5497,7 @@ vaddr,name,mangled
 005da0dc,mercs::rStartPosition::PointData::vf10,_ZN5mercs14rStartPosition9PointData4vf10EP14MtPropertyList
 005da398,mercs::rStartPosition::PointData::MyDTI::~MyDTI,_ZN5mercs14rStartPosition9PointData5MyDTID1Ev
 005da39c,mercs::rStartPosition::PointData::~PointData,_ZN5mercs14rStartPosition9PointDataD0Ev
+005dc61c,mercs::sMission::FUN_005dc61c,_ZN5mercs8sMission12FUN_005dc61cEv
 005ddd40,mercs::sMission::vf10,_ZN5mercs8sMission4vf10EP14MtPropertyList
 005dea9c,mercs::sMission::FUN_005dea9c,_ZN5mercs8sMission12FUN_005dea9cEv
 005deadc,mercs::sMission::FUN_005deadc,_ZN5mercs8sMission12FUN_005deadcEj
@@ -9377,6 +9378,7 @@ vaddr,name,mangled
 007f49c8,uGas::FUN_007f48e8<8>,_ZN4uGas12FUN_007f48e8ILj8EEEvRK7MtColor
 007f4be8,Unk007f4be8::Unk007f4be8,_ZN11Unk007f4be8C1EPP8MtObjectjjj
 007f535c,Unk007f535c::~Unk007f535c,_ZN11Unk007f535cD1Ev
+007f5c18,mercs::Unk008d5820::FUN_007f5c18,_ZN5mercs11Unk008d582012FUN_007f5c18Ev
 007f5cc4,mercs::sFsmManager::getFlagNum<mercs::Enemy>,_ZN5mercs11sFsmManager10getFlagNumINS_5EnemyEEEjv
 007f5d48,mercs::sFsmManager::getFlagNum<mercs::Event>,_ZN5mercs11sFsmManager10getFlagNumINS_5EventEEEjv
 007f5dcc,mercs::sFsmManager::getFlagNum<mercs::Common>,_ZN5mercs11sFsmManager10getFlagNumINS_6CommonEEEjv

@@ -1,21 +1,34 @@
 #include "game/sMission.h"
+#include "engine/MtMath.h"
 #include "engine/cAIFSM.h"
 #include "engine/sLtSound.h"
+#include "engine/sMain.h"
+#include "engine/sUnit.h"
 #include "game/cFsmAction.h"
+#include "game/cGameFlags.h"
+#include "game/sAchievement.h"
 #include "game/sEnemy.h"
 #include "game/sGameConfig.h"
+#include "game/sNetworkManage.h"
 #include "game/sSoundManager.h"
+#include "game/uPlayer.h"
+
+#include <float.h>
 
 extern s32* DAT_008b5d58[]; // the numbers of the music of each stage, by the mission's group and place
 extern s8* DAT_008b5d70[];  // by group and place, whether the last seconds have a music of their own; or 0
 
+extern template class MtSingleton<mercs::sAchievement>;
 extern template class MtSingleton<mercs::sGameConfig>;
 extern template class MtSingleton<mercs::sMission>;
 extern template class MtSingleton<mercs::sSoundManager>;
+extern template class MtSingleton<mercs::Unk008d5820>;
 
 namespace mercs {
 
 extern template class Unk00899720<sEnemy>;
+extern template class cGameFlags<Common>;
+extern template class cGameFlags<System>;
 
 void sMission::FUN_005de9c8(cResource* mission) {
     setHeldResource(unk54, mission);
@@ -159,6 +172,119 @@ void sMission::FUN_005df42c(rAIFSM* fsm) {
             mFsm.push(machine);
             machine->FUN_00613514(action, fsm, 0, 0);
         }
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+// The registers differ, and the original stores cRemoteCall's vtable into the call when it goes out of
+// scope, as if cRemoteCall's destructor had a body.
+void sMission::vf1C() {
+    if (!Unk008d5820::getInstance()->find<System>()->vf28(1)) {
+        return;
+    }
+    FUN_005dc61c();
+    cFlagsInterface* mission = Unk008d5820::getInstance()->FUN_007f5c18();
+    if (!mission->vf28(13) && !mission->vf28(0)) {
+        return;
+    }
+    sMain* main = sMain::getInstance();
+    f32 time = main->mDeltaTime / main->getFps();
+    mElaps += time;
+    unk6C = mLimitSec;
+    unkB4 = false;
+    unkB5 = false;
+    cFlagsInterface* common = Unk008d5820::getInstance()->find<Common>();
+    mission = Unk008d5820::getInstance()->FUN_007f5c18();
+    if (!mission->vf28(1) && !common->vf28(1) && !sMain::getInstance()->isPaused() && !mission->vf28(0)) {
+        bool busy = false;
+        for (s32 i = 0; i < sNetworkManage::getInstance()->unk1D8; i++) {
+            uPlayer* player = sNetworkManage::getInstance()->FUN_005e3894(i);
+            if (player && player->isUnkCB0()) {
+                busy = true;
+            }
+        }
+        if (!busy) {
+            mLimitSec -= time;
+            if (mLimitSec < 0.0f) {
+                if (sNetworkManage::getInstance()->FUN_005e35cc()) {
+                    mLimitSec = 0.0f;
+                } else {
+                    mLimitSec = FLT_EPSILON;
+                }
+            }
+        }
+    }
+    if (sNetworkManage::getInstance()->FUN_005e35cc()) {
+        bool ended = mission->vf28(0);
+        if (ended) {
+            mComboSec = 0.0f;
+        }
+        if (ended || (!mission->vf28(1) && !common->vf28(1) && !sMain::getInstance()->isPaused())) {
+            mComboSec -= time;
+            if (mComboSec < 0.0f) {
+                unk90 = MtMax(mComboCount, unk90);
+                if (mComboCount && mLimitSec != 0.0f && !mission->vf28(0)) {
+                    sAchievement::getInstance()->unk19 = 0;
+                }
+                mComboSec = 0.0f;
+                mComboCount = 0;
+                unk8C = 0;
+            }
+            if (unk98 > 0.0f || mission->vf28(0)) {
+                unk84 = mComboScore;
+                mComboScore = 0;
+                FUN_005df7b4(unk84);
+            }
+            mComboBonusSec -= time;
+            if (mComboBonusSec <= 0.0f) {
+                mComboBonusSec = 0.0f;
+                unkA8 = unkA4;
+                unkA4 = 0;
+                unkAC = 0;
+                unkB0 = 0;
+            }
+        }
+    }
+    if (sNetworkManage::getInstance()->FUN_005e35cc()) {
+        bool send = false;
+        unkF8 += sMain::getInstance()->mDeltaTime;
+        u32 size = 4;
+        if (unkF8 >= 30.0f) {
+            unkF8 = 0.0f;
+            send = true;
+        }
+        if (sMission::getInstance()->unkB4 || sMission::getInstance()->unkB5 || mission->vf28(0)) {
+            size = 16;
+            send = true;
+        }
+        if (send) {
+            cNetSyncData* data = unkF0.get();
+            if (data && sNetworkManage::getInstance()->FUN_005e37fc()) {
+                cNetSyncData::cLimitSecSyncData call;
+                call.unk08 = sMission::getInstance()->mLimitSec;
+                call.unk0C = sMission::getInstance()->mComboSec;
+                call.unk10 = sMission::getInstance()->mComboBonusSec;
+                data->FUN_0025e3c0(data->unk2C, call, size);
+            }
+        }
+    }
+    if (Unk008d5820::getInstance()->FUN_007f5c18()->vf28(0) && !sAchievement::getInstance()->unk24) {
+        sAchievement::getInstance()->unk24 = 1;
+        bool none = true;
+        u32 num = sUnit::mpInstance->FUN_00609790(10);
+        cUnit* unit = sUnit::mpInstance->mMoveLine[10].mpTop;
+        for (u32 i = 0; i < num; i++) {
+            if (unit && static_cast<uCharaBase*>(unit)->mVitality > 0.0f) {
+                none = false;
+                break;
+            }
+            unit = unit->mpNext;
+        }
+        sAchievement::getInstance()->unk25 = none;
+    }
+    for (u32 i = 0; i < mFsm.mLength; i++) {
+        static_cast<cAIFSM*>(mFsm.mpArray[i])->vf20();
     }
 }
 #endif

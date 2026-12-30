@@ -26,6 +26,18 @@ class sMission : public MtSingleton<sMission> {
     // What the players of a session tell each other about the mission.
     class cNetSyncData : public cRemoteProcedure {
       public:
+        // The time left and the combo's two times, as the host has them.
+        class cLimitSecSyncData : public cRemoteCallWithAttribute<2> {
+            MT_CLASS(cLimitSecSyncData)
+
+            cLimitSecSyncData() : unk08(0.0f), unk0C(0.0f), unk10(0.0f) {
+            }
+
+            f32 unk08; // mLimitSec
+            f32 unk0C; // mComboSec
+            f32 unk10; // mComboBonusSec
+        };
+
         cNetSyncData() {
             FUN_0025eb64(0x27f0, MtString(""));
         }
@@ -39,6 +51,7 @@ class sMission : public MtSingleton<sMission> {
     virtual void vf18(); // clears everything
     virtual void vf1C(); // runs the mission
 
+    void FUN_005dc61c();
     void FUN_005dd864();                   // probably frees the state machines
     void FUN_005de9c8(cResource* mission); // takes the mission's resource and what it says
     void FUN_005dea60();                   // probably starts the music of the last seconds

@@ -1353,6 +1353,7 @@ vaddr,name,unit
 00897970,_ZTVN5mercs17rScrollVisibilityE,
 00897ff0,_ZTVN5mercs14rStartPosition9PointDataE,
 00898010,_ZTVN5mercs14rStartPositionE,
+008981e4,_ZTVN5mercs8sMission12cNetSyncData17cLimitSecSyncDataE,
 008982fc,_ZTVN5mercs8sMission12cNetSyncDataE,
 00898348,_ZTVN5mercs8sMissionE,
 008986b4,_ZTVN5mercs16cSessionListener5MyDTIE,
