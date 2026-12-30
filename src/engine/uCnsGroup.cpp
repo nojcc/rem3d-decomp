@@ -103,6 +103,9 @@ uCnsGroup::cNode::cNode() {
     mJointNo = 0xff;
 }
 
+uCnsGroup::cNode::~cNode() {
+}
+
 void uCnsGroup::vf7C() {
 }
 

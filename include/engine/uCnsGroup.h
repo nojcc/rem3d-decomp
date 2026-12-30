@@ -16,6 +16,7 @@ class uCnsGroup : public uConstraint {
         MT_CLASS(cNode)
 
         cNode();
+        virtual ~cNode();
         virtual void vf10(MtPropertyList* list);
 
         u32 mJointNo;
