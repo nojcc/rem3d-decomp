@@ -1388,6 +1388,7 @@ vaddr,name,mangled
 0025eb64,cRemoteProcedure::FUN_0025eb64,_ZN16cRemoteProcedure12FUN_0025eb64EjRK8MtString
 0025ebe8,cRemoteProcedure::FUN_0025ebe8,_ZN16cRemoteProcedure12FUN_0025ebe8Ev
 0025ee78,cRemoteProcedure::cRemoteProcedure,_ZN16cRemoteProcedureC1Ev
+0025f0f4,cRemoteProcedure::operator delete,_ZN16cRemoteProceduredlEPv
 0025f11c,cRemoteProcedure::operator new,_ZN16cRemoteProcedurenwEjj
 00266520,uMultiBlurFilter::FUN_00266520,_ZN16uMultiBlurFilter12FUN_00266520EPKN12uMultiFilter4PassEP9cResource
 00267294,CoprocessorObject::vf10,_ZN17CoprocessorObject4vf10EP14MtPropertyList
@@ -3770,6 +3771,8 @@ vaddr,name,mangled
 005823f0,mercs::Unk0089211c::FUN_005823f0,_ZN5mercs11Unk0089211c12FUN_005823f0ERKNS_11Unk00583d28E
 00582404,mercs::Unk0089211c::FUN_00582404,_ZN5mercs11Unk0089211c12FUN_00582404Ev
 00582418,mercs::Unk0089211c::Unk0089211c,_ZN5mercs11Unk0089211cC1EPNS_7uPlayerEj
+005824d8,mercs::Unk0089211c::~Unk0089211c,_ZN5mercs11Unk0089211cD0Ev
+005824e8,mercs::Unk0089211c::~Unk0089211c,_ZN5mercs11Unk0089211cD1Ev
 00582c70,mercs::uPlayer::FUN_00582c70,_ZN5mercs7uPlayer12FUN_00582c70ERK9MtVector3
 00583098,mercs::uPlayer::vf94,_ZN5mercs7uPlayer4vf94ERKNS_11Unk00498bf0E
 005830f8,mercs::uPlayer::vfBC,_ZN5mercs7uPlayer4vfBCERKNS_11Unk00498bf0E
@@ -7466,6 +7469,8 @@ vaddr,name,mangled
 007ce4d8,Unk007ce378<unsigned int>::~Unk007ce378,_ZN11Unk007ce378IjED1Ev
 007d7fa8,app::OwnedPtr<app::cFlowStateBase>::~OwnedPtr,_ZN3app8OwnedPtrINS_14cFlowStateBaseEED1Ev
 007d8014,app::Unk007d8014::~Unk007d8014,_ZN3app11Unk007d8014D1Ev
+007da4f4,"__rw::__rb_tree<MtString, MtString, __rw::__ident<MtString, MtString>, std::less<MtString>, MtStlAllocator<MtString> >::erase",_ZN4__rw9__rb_treeI8MtStringS1_NS_7__identIS1_S1_EESt4lessIS1_E14MtStlAllocatorIS1_EE5eraseENS_14__rw_tree_iterIS1_iPS1_RS1_NS_17__rw_rb_tree_nodeIS7_S1_S1_S3_EEEESE_
+007dacac,"__rw::__rb_tree<MtString, MtString, __rw::__ident<MtString, MtString>, std::less<MtString>, MtStlAllocator<MtString> >::_C_erase",_ZN4__rw9__rb_treeI8MtStringS1_NS_7__identIS1_S1_EESt4lessIS1_E14MtStlAllocatorIS1_EE8_C_eraseEPNS_17__rw_rb_tree_nodeIS7_S1_S1_S3_EE
 007f8320,mercs::OwnedPtr<mercs::cFlowStateBase>::~OwnedPtr,_ZN5mercs8OwnedPtrINS_14cFlowStateBaseEED1Ev
 007f838c,mercs::Unk007f838c::~Unk007f838c,_ZN5mercs11Unk007f838cD1Ev
 007f87c8,mercs::Unk00899464<mercs::uEnemyBase>::find,_ZNK5mercs11Unk00899464INS_10uEnemyBaseEE4findEPNS_11Unk00899590IS1_EE
