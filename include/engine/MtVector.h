@@ -273,6 +273,8 @@ inline MtFloat3& MtFloat3::operator=(const MtVector3& v) {
 
 extern const MtVector3 DAT_008edab0; // zero
 extern const MtVector3 DAT_008edac0;
+extern MtVector2 DAT_008be5b0;       // zero
+extern MtVector2 DAT_008be5b8;       // zero
 extern const MtVector4 DAT_008eda00; // zero
 extern const MtVector4 DAT_008eda10;
 extern const MtAABB DAT_00916648;    // Probably the box that holds nothing

@@ -13,8 +13,6 @@ class cCameraBase;
 class cCameraProc;
 class cMotionCamera;
 
-extern MtVector2 DAT_008be5b0; // probably the survey angles a camera starts with
-
 class uCameraManage : public uCamera {
     MT_CLASS(uCameraManage)
 
