@@ -178,6 +178,7 @@ vaddr,name,unit
 0083862c,.constdata,src/engine/MtGeomSphere
 0083866c,.constdata,src/engine/MtGeomConvex
 008386e8,.constdata,src/engine/uMovie
+008388e0,.constdata,src/engine/rSoundAttributeSe
 00838920,.constdata,src/engine/rSoundMotionSe
 00838a38,.constdata,src/engine/uSoundSe
 00838b28,.constdata,src/engine/cAIFSM
@@ -434,6 +435,7 @@ vaddr,name,unit
 0085c4c8,_ZTV17MtGeomLineSegment,
 0085c5d8,_ZTV17cAIFSMNodeProcess,
 0085c65c,_ZTV17cGUIInstAnimation,
+0085c718,_ZTV17rSoundAttributeSe,
 0085c8dc,_ZTV18MtDefaultAllocator,
 0085ca00,_ZTV18MtVirtualAllocator,
 0085cb08,_ZTV18cAITaskJobPrimList,
@@ -447,6 +449,7 @@ vaddr,name,unit
 0085d1dc,_ZTV20cAINavMultiPathTrace,
 0085d2f4,_ZTV20cGUIFontFilterShadow,
 0085d32c,_ZTV20cGUIInstAnimVariable,
+0085d474,_ZTV20rSoundAttributeSeXml,
 0085d588,_ZTV21MtGeomLineSweptSphere,
 0085d6ac,_ZTV21cPrimTexHandleManager,
 0085d714,_ZTV21rLtSoundStreamRequest,
@@ -680,6 +683,9 @@ vaddr,name,unit
 00861ed0,_ZTVN16MtBlockAllocator5MyDTIE,
 00862190,_ZTVN16cParticleManager5MyDTIE,
 00862568,_ZTVN16rAIWayPointGraph4LinkE,
+008627d0,_ZTVN17rSoundAttributeSe21cSoundAttributeSeData5MyDTIE,
+008627e4,_ZTVN17rSoundAttributeSe21cSoundAttributeSeDataE,
+00862808,_ZTVN17rSoundAttributeSe5MyDTIE,
 00862880,_ZTVN18MtDefaultAllocator5MyDTIE,
 008628bc,_ZTVN18MtVirtualAllocator5MyDTIE,
 00862954,_ZTVN18cAITaskJobPrimList5MyDTIE,
@@ -689,6 +695,7 @@ vaddr,name,unit
 00862b8c,_ZTVN19uColorCorrectFilter9Corrector5MyDTIE,
 00862ba0,_ZTVN19uColorCorrectFilter9CorrectorE,
 00862c94,_ZTVN20cAINavMultiPathTrace5MyDTIE,
+00862d7c,_ZTVN20rSoundAttributeSeXml5MyDTIE,
 00862df4,_ZTVN21cPrimTexHandleManager5MyDTIE,
 00862e1c,_ZTVN21rLtSoundStreamRequest11Unk00862e24E,
 00862e3c,_ZTVN21rLtSoundStreamRequest5MyDTIE,
@@ -1805,6 +1812,8 @@ vaddr,name,unit
 0090de5c,_ZN6uMovie6Player11AsyncReader3DTIE,
 0090de80,_ZN6uMovie6Player7Decoder3DTIE,
 0090dea4,_ZN17rSoundAttributeSe3DTIE,
+0090dec8,_ZN17rSoundAttributeSe21cSoundAttributeSeData3DTIE,
+0090deec,_ZN20rSoundAttributeSeXml3DTIE,
 0090df10,_ZN14rSoundMotionSe3DTIE,
 0090df34,_ZN14rSoundMotionSe18cSoundMotionSeData3DTIE,
 0090df7c,_ZN8uSoundSe3DTIE,
