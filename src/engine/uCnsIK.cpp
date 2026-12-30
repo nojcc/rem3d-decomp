@@ -414,6 +414,70 @@ void uCnsIK::vf60(cResource* res) {
 }
 #endif
 
+// The order of the loads and sums that make the line differs, and the address of the normal is formed before the
+// first test.
+#ifdef NON_MATCHING
+u32 uCnsIK::vf84(MtVector3& pos, sCollision::TriangleInfo& info) {
+    u32 result = 0;
+    MtLineEnds line;
+    line.unk00 = pos + MtVector3(0.0f, 1.0f, 0.0f) * unkAEC * mJointInfo[0].unk198;
+    line.unk10 = pos + MtVector3(0.0f, -1.0f, 0.0f) * unkAF0 * mJointInfo[0].unk198;
+    mGroundDistance = unkAF0 * mJointInfo[0].unk198;
+    unkC8 = sCollision::mpInstance->FUN_00156058(line, 0, &info, unkBB0);
+    f32 heelHeight = mHeelHeight * mJointInfo[0].unk198;
+    f32 heelOffset = mHeelOffset * mJointInfo[0].unk198;
+    if (unkC8) {
+        if (unkAE9 && !unkCC4) {
+            mGroundDistance = pos.y - heelOffset - mpModel->getPos().y;
+            mGroundDistance = mGroundDistance > 0.0f ? mGroundDistance : 0.0f;
+            pos.y = info.unk70.y + mGroundDistance + heelOffset;
+            unkCC0 = info.unk70.y;
+        } else {
+            mGroundDistance = pos.y - heelOffset - info.unk70.y;
+            mGroundDistance = mGroundDistance > 0.0f ? mGroundDistance : 0.0f;
+        }
+        if (mGroundDistance <= heelHeight) {
+            unkAF8 = MtVector3(info.unk60.x, info.unk60.y, info.unk60.z);
+            unkAF8 = unkAF8 * (1.0f / unkAF8.length());
+            if (mGroundDistance == 0.0f) {
+                pos.y = unkD0.unk70.y + heelOffset;
+                result = 1;
+            } else {
+                result = 2;
+            }
+        }
+    } else {
+        mGroundDistance = pos.y - heelOffset - unkB0C;
+        mGroundDistance = mGroundDistance > 0.0f ? mGroundDistance : 0.0f;
+        if (unkAE9 && !unkCC4) {
+            f32 above = pos.y - heelOffset - mpModel->getPos().y;
+            if (above < 0.0f) {
+                above = 0.0f;
+            }
+            f32 ground = mGroundDistance;
+            if (ground >= unkAF0) {
+                ground = unkCC0;
+            }
+            pos.y = ground + above + heelOffset;
+        }
+        if (mGroundDistance <= heelHeight) {
+            unkC8 = 1;
+            info.unk60 = unkAF8;
+            info.unk70.x = pos.x;
+            info.unk70.y = unkB0C;
+            info.unk70.z = pos.z;
+            if (mGroundDistance == 0.0f) {
+                pos.y = unkD0.unk70.y + heelOffset;
+                result = 1;
+            } else {
+                result = 2;
+            }
+        }
+    }
+    return result;
+}
+#endif
+
 cResource* uCnsIK::vf64() {
     return mpCnsIKRes;
 }

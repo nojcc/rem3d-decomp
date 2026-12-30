@@ -97,7 +97,9 @@ class uCnsIK : public uConstraint {
     virtual void vf6C(uModel* model);
     virtual void vf7C();
     virtual void vf80();
-    virtual void vf84();
+    // Probably puts pos, the effector's, on the ground under it: 0 when there is none near enough, 1 when pos
+    // was moved onto it, 2 when the effector stays above it.
+    virtual u32 vf84(MtVector3& pos, sCollision::TriangleInfo& info);
     virtual void vf88(MtPropertyList* list); // adds the collision parameters
     // The original has zero in the slot of vf8C: nothing is known of its body.
     virtual void vf8C();
@@ -209,10 +211,10 @@ class uCnsIK : public uConstraint {
     u32 unkCB4;     // "mEffectorTargetJointNo"
     uModel* unkCB8; // "mpUpVectorTargetModel"
     u32 unkCBC;     // "mUpVectorTargetJointNo"
-    u32 unkCC0;
-    bool unkCC4; // "Manipulate EffectorPos"
-    bool unkCC5; // "Manipulate EffectorRot"
-    bool unkCC6; // "Manipulate Up Vector"
+    f32 unkCC0;     // probably the height of the ground last found
+    bool unkCC4;    // "Manipulate EffectorPos"
+    bool unkCC5;    // "Manipulate EffectorRot"
+    bool unkCC6;    // "Manipulate Up Vector"
     bool mEffectorTargetModelEnable;
     bool mUpVectorTargetModelEnable;
     bool mUseScale;

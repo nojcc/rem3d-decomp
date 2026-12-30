@@ -4754,7 +4754,7 @@ vaddr,name,mangled
 0062bf14,uChain::FUN_0062bf14,_ZN6uChain12FUN_0062bf14Ej
 0062c0ec,uChain::uChain,_ZN6uChainC1Ev
 0062c2dc,uChain::~uChain,_ZN6uChainD0Ev
-0062e2c4,uCnsIK::vf84,_ZN6uCnsIK4vf84Ev
+0062e2c4,uCnsIK::vf84,_ZN6uCnsIK4vf84ER9MtVector3RN10sCollision12TriangleInfoE
 0062e5e4,uCnsIK::vf64,_ZN6uCnsIK4vf64Ev
 0062e5ec,uCnsIK::vf60,_ZN6uCnsIK4vf60EP9cResource
 0062ea28,uCnsIK::FUN_0062ea28,_ZN6uCnsIK12FUN_0062ea28Ej
