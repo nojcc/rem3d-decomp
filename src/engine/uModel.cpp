@@ -462,12 +462,11 @@ uModel::uModel() {
     unkC40 = 0;
 }
 
-// NON_MATCHING: the original calls Joint's operator delete[], which is inlined here, and keeps the address of each
-// motion list's slot in another way.
-#ifdef NON_MATCHING
 uModel::~uModel() {
-    delete[] unk25C;
-    unk25C = 0;
+    if (unk25C) {
+        delete[] unk25C;
+        unk25C = 0;
+    }
     DTI.FUN_008048e0()->memFree(unk264);
     if (unkC04) {
         for (u32 i = 0; i < unkC08; i++) {
@@ -476,11 +475,13 @@ uModel::~uModel() {
         DTI.FUN_008048e0()->memFree(unkC04);
     }
     for (u32 i = 0; i < 16; i++) {
-        releaseResource(mpMotionList[i]);
+        if (mpMotionList[i]) {
+            mpMotionList[i]->FUN_00697960();
+            mpMotionList[i] = 0;
+        }
     }
     DTI.FUN_008048e0()->memFree(unkC40);
 }
-#endif
 
 void uModel::FUN_006447ac(Joint* joint, u32 no) {
 }

@@ -3283,6 +3283,7 @@ address,name,unit
 006439a0,_ZN6uModel5JointC1Ev,src/engine/uModel
 006439d8,_ZN6uModel5JointD0Ev,src/engine/uModel
 00643a14,_ZN6uModel5JointD1Ev,src/engine/uModel
+00643a2c,_ZN6uModel5JointdaEPv,src/engine/uModelMotion
 00643a90,_ZN6uModel6Motion11setMotionNoEj,src/engine/uModel
 00643aac,_ZN6uModel6Motion12FUN_00643aacEjii,src/engine/uModel
 00643b1c,_ZN6uModel6Motion4vf10EP14MtPropertyList,src/engine/uModelMotion
@@ -3295,6 +3296,8 @@ address,name,unit
 006447ac,_ZN6uModel12FUN_006447acEPNS_5JointEj,src/engine/uModel
 00644efc,_ZN6uModel4vf64Ejjfff,src/engine/uModel
 00644f14,_ZN6uModelC1Ev,src/engine/uModel
+006450c0,_ZN6uModelD0Ev,src/engine/uModel
+006450f0,_ZN6uModelD1Ev,src/engine/uModel
 0064523c,_ZN6uMovie4vf10EP14MtPropertyList,src/engine/uMovie
 00645fa4,_ZN6uMovie4vf3CEv,src/engine/uMovie
 00645fe0,_ZN6uMovie5MyDTID1Ev,src/engine/uMovie
@@ -5239,6 +5242,7 @@ address,name,unit
 00719eb0,_ZNK6uModel6Motion12FUN_00719eb0Ev,src/engine/uModelMotion
 00719eb8,_ZNK6uModel6Motion5MyDTI11newInstanceEv,src/engine/uModel
 00719ef8,_ZNK6uModel6Motion6getDTIEv,src/engine/uModel
+00719f04,_ZNK6uModel6getDTIEv,src/engine/uModel
 00719f10,_ZNK6uMovie5MyDTI11newInstanceEv,src/engine/uMovie
 0071a038,_ZNK6uMovie6Player5MyDTI11newInstanceEv,src/engine/uMovie
 0071a078,_ZNK6uMovie6Player6getDTIEv,src/engine/uMovie

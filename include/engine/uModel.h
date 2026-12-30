@@ -103,7 +103,7 @@ class uModel : public uBaseModel {
 
     class Joint : public MtObject {
         MT_CLASS(Joint)
-        MT_ARRAY_DELETE
+        static void operator delete[](void* p);
 
         Joint();
         virtual ~Joint() {

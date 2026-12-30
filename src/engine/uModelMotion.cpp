@@ -54,3 +54,6 @@ void uModel::FUN_0063febc() {
         }
     }
 }
+
+// Here and not in uModel.cpp, where its caller is, for the same reason.
+MT_ARRAY_DELETE_OUT_OF_LINE(uModel::Joint)
