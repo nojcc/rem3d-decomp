@@ -23,6 +23,7 @@ class cScrCollisionMoveMatrix : public MtObject {
     void FUN_0013b574(const MtMatrix& matrix);
     MtMatrix FUN_006b6eb4() const;
     void FUN_0013c158(const MtMatrix& matrix);
+    void FUN_0013b584(const MtMatrix& matrix, u32 no); // sets the matrix of unk0C[no] and its inverse
 
     char unk04[0x3];
     bool mFlgMoveEnable;

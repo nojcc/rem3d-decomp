@@ -71,6 +71,40 @@ void cScrCollisionMoveMatrix::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_PAGE_END));
 }
 
+MtMatrix cScrCollisionMoveMatrix::FUN_0013c2f0() {
+    return *unk0C[0];
+}
+
+MtMatrix cScrCollisionMoveMatrix::FUN_0013ca84() {
+    return *unk0C[2];
+}
+
+MtMatrix cScrCollisionMoveMatrix::FUN_0013cb10() {
+    return *unk0C[1];
+}
+
+#ifdef NON_MATCHING
+// 006b6eb4. The original has the sixteen sums in place; here rowTimes is not inlined.
+MtMatrix cScrCollisionMoveMatrix::FUN_006b6eb4() const {
+    return product(*unk18[2], *unk0C[0]);
+}
+#endif
+
+void cScrCollisionMoveMatrix::FUN_0013cba0(const MtMatrix& matrix) {
+    FUN_0013b584(matrix, 0);
+}
+
+void cScrCollisionMoveMatrix::FUN_0013b574(const MtMatrix& matrix) {
+    FUN_0013b584(matrix, 1);
+}
+
+#ifdef NON_MATCHING
+// 0013b57c. The original runs on into FUN_0013b584, which follows it; here the last instruction is a branch.
+void cScrCollisionMoveMatrix::FUN_0013b57c(const MtMatrix& matrix) {
+    FUN_0013b584(matrix, 2);
+}
+#endif
+
 void cScrCollisionMoveMatrix::FUN_0013c158(const MtMatrix&) {
 }
 
