@@ -8,6 +8,16 @@ namespace mercs {
 
 class uCharaBase;
 
+// Probably what the last check against the stage found. The name is ours.
+struct Unk005e6e2c {
+    MtVector3 unk00;
+    MtVector3 unk10;
+    MtVector3 unk20;
+    u32 unk30[4]; // flags in the first
+    u32 unk40;
+    u32 unk44;
+};
+
 // A part of a character. Only the members used are declared; the names of the members and setters are ours.
 class cStageAdjust : public MtObject {
     MT_CLASS(cStageAdjust)
@@ -25,6 +35,10 @@ class cStageAdjust : public MtObject {
     void setUnk04(bool value);
     void setUnk71(bool value);
     void setUnk130(bool value);
+    u32 isUnk88() const { // the 0x40 of the first flags; the name is ours
+        Unk005e6e2c found = unk88;
+        return found.unk30[0] & 0x40;
+    }
     void putUnk130(bool value) { // the name is ours
         unk130 = value;
     }
@@ -53,7 +67,9 @@ class cStageAdjust : public MtObject {
     u8 unk71;
     char unk72[2];
     u32 unk74; // bit 0: probably whether it is on the ground
-    char unk78[0xb8];
+    char unk78[0x10];
+    Unk005e6e2c unk88;
+    char unkD0[0x60];
     bool unk130;
     char unk131[7];
     void (uCharaBase::*unk138)(); // probably called when the stage adjusts the character

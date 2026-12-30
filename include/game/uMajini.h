@@ -63,6 +63,7 @@ class uMajini : public uMerceEnemy {
     u32 FUN_005788e4(u32 no);      // probably the number of a motion in the bank it uses
     void FUN_00577bb8();           // probably puts its weapon away
     void FUN_00578a58(f32 height); // probably hurts it when it has fallen from a height
+    void FUN_00578b24();           // probably hurts it for what the stage check found
     bool FUN_00578c80(u32 no, u32 attr, f32 interp, f32 frame, f32 speed); // probably plays a motion with its voice
     bool FUN_00578f30(); // probably whether the target is within walking range of a parasite
     void FUN_00577dbc(u32 state, u32 arg1);

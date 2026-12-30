@@ -3067,6 +3067,7 @@ address,name,unit
 005788e4,_ZN5mercs7uMajini12FUN_005788e4Ej,src/game/uMajini
 00578934,_ZN5mercs7uMajini4vf74EP9cResourcej,src/game/uMajini
 00578a58,_ZN5mercs7uMajini12FUN_00578a58Ef,src/game/uMajini
+00578b24,_ZN5mercs7uMajini12FUN_00578b24Ev,src/game/uMajini
 0057d4b8,_ZN5mercs7uMajini12FUN_0057d4b8Ej,src/game/uMajini
 0057d538,_ZN5mercs7uMajini5vf134Ev,src/game/uMajini
 0057d7fc,_ZN5mercs7uMajini12FUN_0057d7fcEv,src/game/uMajini

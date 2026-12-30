@@ -10,6 +10,7 @@
 #include "game/getDistance.h"
 #include "game/getDistanceSq.h"
 #include "game/rCnsWaistControl.h"
+#include "game/sAchievement.h"
 #include "game/sItem.h"
 #include "game/uBioSoundMotionSe.h"
 #include "game/uLaserSight.h"
@@ -20,6 +21,8 @@
 #include <math.h>
 #include <stdio.h>
 #include <string.h>
+
+extern template class MtSingleton<mercs::sAchievement>;
 
 namespace mercs {
 
@@ -204,6 +207,18 @@ bool uMajini::vf74(cResource* resource, u32 no) {
         mWaistControl->FUN_00510db8(static_cast<rCnsWaistControl*>(resource));
     }
     return uMerceEnemy::vf74(resource, no);
+}
+
+void uMajini::FUN_00578b24() {
+    if (mStageAdj->isUnk88()) {
+        rAttackParam::AttackParam* attack = mAttackParam->FUN_005ad4e4(14);
+        if ((getDTI()->mID & ID_CHARACTER_MASK) == ID_MAJINI_ARMED ||
+            (getDTI()->mID & ID_CHARACTER_MASK) == ID_MAJINI_EVIL_BELIEVER) {
+            attack = mAttackParam->FUN_005ad4e4(12);
+        }
+        FUN_005ec724(getSerialID(), attack, this, this, -1, DAT_008edab0);
+        sAchievement::getInstance()->FUN_0049764c();
+    }
 }
 
 #ifdef NON_MATCHING
