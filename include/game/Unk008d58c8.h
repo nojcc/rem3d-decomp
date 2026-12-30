@@ -17,8 +17,12 @@ struct Unk008d58c8 {
         return true;
     }
 
+    char FUN_005ce368(u32 no); // unk2C[no], or 0
+    void FUN_005ce3e0(u32 no); // sets unk2C[no]
+
     char unk00[0x1c];
     char unk1C[16]; // probably for each of 16 things, whether it is done
+    char unk2C[9];
 };
 
 extern Unk008d58c8* DAT_008d58c8;

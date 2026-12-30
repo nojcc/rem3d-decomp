@@ -167,6 +167,7 @@ vaddr,name,unit
 00815c9c,.constdata,src/game/rEventCollision
 00815de4,.constdata,src/game/rCollisionAdjust
 00816090,.constdata,src/game/rEffectParamList
+00816be4,_ZN5mercs12DAT_00816be4E,
 00817474,.constdata,src/game/rStartPosition
 008177e0,.constdata,src/game/rScrollVisibility
 0081798c,DAT_0081798c,
@@ -900,6 +901,8 @@ vaddr,name,unit
 00879bc4,_ZTVN5mercs11sGameConfigE,
 00879d4c,_ZTVN5mercs11uActionIcon10cIconParamE,
 0087b318,_ZTVN5mercs17cArrangeListParam12cArrangeListE,
+0087dfb8,_ZTVN5mercs23uGUI_CharacterSelectSub5MyDTIE,
+0087dfcc,_ZTVN5mercs23uGUI_CharacterSelectSubE,
 0087e438,_ZTVN5mercs7uBioGUI5MyDTIE,
 0087e44c,_ZTVN5mercs7uBioGUIE,
 0087eb60,_ZTVN5mercs10aStageBase12cNetSyncDataE,
@@ -1472,6 +1475,9 @@ vaddr,name,unit
 008b47f0,_ZN5mercs12DAT_008b47f0E,
 008b5968,.data,src/game/cEventCollision
 008b5970,.data,src/game/rEventCollision
+008b5c58,_ZN5mercs10uGUI_CutIn10mpInstanceE,
+008b5c68,_ZN5mercs17uGUI_MainMenuMain10mpInstanceE,
+008b5ca8,_ZN5mercs7sBioGUI10mpInstanceE,
 008b5d58,DAT_008b5d58,
 008b5d70,DAT_008b5d70,
 008b6368,.data,src/game/cKillCount
@@ -1818,6 +1824,10 @@ vaddr,name,unit
 008de804,_ZN5mercs17cArrangeListParam12cArrangeList3DTIE,
 008def9c,_ZN5mercs11sGameConfig3DTIE,
 008defc0,_ZN5mercs11sGameConfig8cControl3DTIE,
+008e0200,_ZN5mercs23uGUI_CharacterSelectSub3DTIE,
+008e0228,_ZN5mercs12DAT_008e0228E,
+008e0268,_ZN5mercs12DAT_008e0268E,
+008e02b0,_ZN5mercs12DAT_008e02b0E,
 008e0694,_ZN5mercs7uBioGUI3DTIE,
 008e07b4,_ZN5mercs8sMission3DTIE,
 008e08f8,_ZN5mercs14rStartPosition3DTIE,
@@ -1976,6 +1986,7 @@ vaddr,name,unit
 0090f254,_ZN13rCnsTinyChain3DTIE,
 0090f278,_ZN10rCollision3DTIE,
 0090f29c,_ZN11rConstraint3DTIE,
+0090f2e4,_ZN4rGUI3DTIE,
 0090f3e0,_ZN12rLtSoundBank3DTIE,
 0090f404,_ZN22rLtSoundCategoryFilter3DTIE,
 0090f428,_ZN22rLtSoundCategoryFilter19cCategoryFilterData3DTIE,

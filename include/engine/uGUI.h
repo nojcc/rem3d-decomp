@@ -102,8 +102,10 @@ class uGUI : public uCoord {
     virtual bool vfA8(Unk006f0994* step);
     virtual bool vfAC(Unk006f0994* step);
 
-    void FUN_0047591c(f32 delta);             // runs the steps and advances by delta frames
-    cGUIVariable* FUN_006f0944(u32 id) const; // finds a variable
+    void FUN_0047591c(f32 delta);                       // runs the steps and advances by delta frames
+    cGUIVariable* FUN_006f0944(u32 id) const;           // finds a variable
+    cGUIInstance* FUN_004756ac(cGUIInstance* instance); // a copy of an instance and what is under it
+    void FUN_00474b10(cGUIInstance* instance);          // puts an instance under the root
     // The instance with the id, or null. The second argument is not used.
     cGUIInstance* FUN_006f091c(u32 id, bool arg1) const;
     // The step with the number. The function has no address: the name is ours.

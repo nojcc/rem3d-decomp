@@ -110,7 +110,8 @@ class cGUIInstMessage : public cGUIInstNull {
     MtFloat2 FUN_006c6ef0() const;
     void FUN_0024d288(const MtFloat2& point);
 
-    rGUIFont* FUN_0024d254(u32 no); // the font of a number
+    rGUIFont* FUN_0024d254(u32 no);               // the font of a number
+    void FUN_0024b400(const char* text, u32 arg); // calls vf50
 
     enum { TEXT_AUTO_WRAP = 1, TEXT_ANALYZE_TAG = 2, TEXT_AUTO_SCALE = 4, TEXT_MONOSPACE = 8, TEXT_USE_RUBY = 0x10 };
 

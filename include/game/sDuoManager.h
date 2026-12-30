@@ -26,8 +26,14 @@ class sDuoManager : public MtSingleton<sDuoManager> {
     void FUN_005e1f40(bool succeeded, const MtNetObject::Fatal* error);
     void FUN_005e2914();
     void FUN_005e2948();
+    void FUN_005e14b4();
+    void FUN_005e2458();
+    bool FUN_00714e44(const MtNetObject::Fatal* error) const;
 
-    char unk18[0x84];
+    char unk18[2];
+    u8 unk1A;
+    u8 unk1B;
+    char unk1C[0x80];
 };
 
 } // namespace mercs

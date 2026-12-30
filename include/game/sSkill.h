@@ -18,6 +18,8 @@ class sSkill : public MtSingleton<sSkill> {
     f32 FUN_005ab140(s32 type); // the most the effects of a type can add up to
     s8 FUN_005ab16c(s8 id);     // probably whether the skill is had
     u32 FUN_005ab128(s8 id);    // probably its level
+    s32 FUN_005aaeb8(s8 id);    // figures of the skill that the menus show
+    s32 FUN_005ab0f4(s8 id);
 
     // An effect of a skill, or null. The name is ours. Of an effect, unk00 is its type, unk02 its flags and unk04
     // its value by the skill's level.

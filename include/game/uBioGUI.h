@@ -23,6 +23,7 @@ class uBioGUI : public uGUI {
     // Shows an instance and starts it playing, or hides and stops it.
     void FUN_004d1f64(cGUIInstance* instance, bool visible);
     void FUN_004d1fdc(u32 id, s32 value); // sets the integer variable with the id, if the layout has it
+    s32 FUN_004d2044(bool arg);           // probably the id of the instance at the touched point
     cGUIInstance* FUN_004d2154(u32 id);   // the instance with the id
     void FUN_004d2464(s8 arg0, u8 arg1);
     cGUIInstance* FUN_004d24c4(u32 id); // the instance with the id
