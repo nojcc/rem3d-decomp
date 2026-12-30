@@ -658,3 +658,39 @@ rCollision* sCollision::FUN_0014ecc0(u32 index) {
     Sbc* sbc = getSbc(index);
     return sbc ? sbc->unk54 : 0;
 }
+
+u32 sCollision::FUN_00160c3c(u32 type, f32 normalY) {
+    bool ground = normalY > unk2C;
+    bool slope = normalY > unk30;
+    bool wall = normalY > 0.0f ? normalY <= unk30 : normalY >= unk34;
+    switch (type & 0xffff) {
+        case 0:
+            if (ground) {
+                return 1;
+            }
+            if (slope) {
+                return 2;
+            }
+            return wall ? 4 : 8;
+        case 1:
+            if (ground || slope) {
+                return 1;
+            }
+            return wall ? 4 : 8;
+        case 2:
+            if (ground || slope) {
+                return 2;
+            }
+            return wall ? 4 : 8;
+        case 3:
+            return ground || slope || wall ? 4 : 8;
+        case 4:
+            return 16;
+        case 5:
+            if (ground) {
+                return 1;
+            }
+            return slope || wall ? 4 : 8;
+    }
+    return 2;
+}

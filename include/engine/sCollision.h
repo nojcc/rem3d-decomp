@@ -877,6 +877,9 @@ class sCollision : public cSystem {
                       TriangleInfo* hit, const Unk0017b300& param);
     void FUN_001540c0();
     f32 FUN_00156104(); // the ceiling angle
+    // What a surface is, from the y of its normal and how it is asked for: probably 1 for ground, 2 for slope, 4 for
+    // wall and 8 for ceiling, going by the angles.
+    u32 FUN_00160c3c(u32 type, f32 normalY);
     void FUN_00156634();
     void FUN_00156678(f32 angle); // sets the ceiling angle
     void FUN_0015a01c();
