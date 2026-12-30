@@ -3363,6 +3363,7 @@ address,name,unit
 00664950,_ZN7uEffect17setChainResetFlagEb,src/engine/uEffect
 00664968,_ZN7uEffect17setChildLifeFrameEj,src/engine/uEffect
 00664974,_ZN7uEffect17setChildLoopFrameEj,src/engine/uEffect
+00664980,_ZN7uEffect12FUN_00664980EPKS_,src/engine/uEffect
 00664994,_ZN7uEffect17setChildWaitFrameEj,src/engine/uEffect
 00664c9c,_ZN7uEffect4vfB8EjjRK9MtVector4,src/engine/uEffect
 00664cc4,_ZN7uEffect4vfD4Ev,src/engine/uEffect
@@ -3385,6 +3386,7 @@ address,name,unit
 00666fa0,_ZN7uEffect4vfE0Ev,src/engine/uEffect
 00667180,_ZN7uEffect4vf20Ev,src/engine/uEffect
 00667214,_ZN7uEffect4vf28Ev,src/engine/uEffect
+006672c8,_ZN7uEffect5MyDTID1Ev,src/engine/uEffect
 00667414,_ZN7uEffect4vf70Ev,src/engine/uEffect
 00667450,_ZN7uEffect4vf78Ev,src/engine/uEffect
 0066747c,_ZN7uEffect4vf68Ev,src/engine/uEffect
@@ -5229,6 +5231,7 @@ address,name,unit
 0071ab1c,_ZNK7uEffect12getWaitFrameEv,src/engine/uEffect
 0071ab28,_ZNK7uEffect12FUN_0071ab28Ev,src/engine/uEffect
 0071ab30,_ZNK7uEffect13getSeStopModeEv,src/engine/uEffect
+0071ab40,_ZNK7uEffect4vf4CEi,src/engine/uEffect
 0071ab8c,_ZNK7uEffect15getGeneratorNumEv,src/engine/uEffect
 0071ab98,_ZNK7uEffect12FUN_0071ab98Ej,src/engine/uEffect
 0071abb0,_ZNK7uEffect15getJointFixModeEv,src/engine/uEffect
@@ -5240,6 +5243,7 @@ address,name,unit
 0071accc,_ZNK7uEffect17getChildLifeFrameEv,src/engine/uEffect
 0071acd8,_ZNK7uEffect17getChildLoopFrameEv,src/engine/uEffect
 0071ace4,_ZNK7uEffect17getChildWaitFrameEv,src/engine/uEffect
+0071acf0,_ZNK7uEffect12FUN_0071acf0Ev,src/engine/uEffect
 0071ad14,_ZNK7uEffect18getConstUpdateModeEv,src/engine/uEffect
 0071ad24,_ZNK7uEffect18getJointUpdateFlagEv,src/engine/uEffect
 0071ad34,_ZNK7uEffect12FUN_0071ad34Ej,src/engine/uEffect
@@ -5250,7 +5254,9 @@ address,name,unit
 0071ad98,_ZNK7uEffect4vfC4Ev,src/engine/uEffect
 0071ada8,_ZNK7uEffect4vfC8Ev,src/engine/uEffect
 0071adb0,_ZNK7uEffect4vfC0Ev,src/engine/uEffect
+0071adc0,_ZNK7uEffect4vfA4Eib,src/engine/uEffect
 0071ae50,_ZNK7uEffect4vfCCEv,src/engine/uEffect
+0071ae58,_ZNK7uEffect4vfA8Eib,src/engine/uEffect
 0071aee8,_ZNK7uEffect5MyDTI11newInstanceEv,src/engine/uEffect
 0071af28,_ZNK7uEffect6getDTIEv,src/engine/uEffect
 0071af98,_ZNK7uShadow10getMapSizeEv,src/engine/uShadow

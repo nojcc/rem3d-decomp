@@ -4453,6 +4453,7 @@ vaddr,name,mangled
 00664950,uEffect::setChainResetFlag,_ZN7uEffect17setChainResetFlagEb
 00664968,uEffect::setChildLifeFrame,_ZN7uEffect17setChildLifeFrameEj
 00664974,uEffect::setChildLoopFrame,_ZN7uEffect17setChildLoopFrameEj
+00664980,uEffect::FUN_00664980,_ZN7uEffect12FUN_00664980EPKS_
 00664994,uEffect::setChildWaitFrame,_ZN7uEffect17setChildWaitFrameEj
 00664c9c,uEffect::vfB8,_ZN7uEffect4vfB8EjjRK9MtVector4
 00664cc4,uEffect::vfD4,_ZN7uEffect4vfD4Ev
@@ -4477,6 +4478,7 @@ vaddr,name,mangled
 00666fa8,uEffect::vf2C,_ZN7uEffect4vf2CEP5cDraw
 00667180,uEffect::vf20,_ZN7uEffect4vf20Ev
 00667214,uEffect::vf28,_ZN7uEffect4vf28Ev
+006672c8,uEffect::MyDTI::~MyDTI,_ZN7uEffect5MyDTID1Ev
 00667414,uEffect::vf70,_ZN7uEffect4vf70Ev
 00667450,uEffect::vf78,_ZN7uEffect4vf78Ev
 0066747c,uEffect::vf68,_ZN7uEffect4vf68Ev
@@ -6493,6 +6495,7 @@ vaddr,name,mangled
 0071ab1c,uEffect::getWaitFrame,_ZNK7uEffect12getWaitFrameEv
 0071ab28,uEffect::FUN_0071ab28,_ZNK7uEffect12FUN_0071ab28Ev
 0071ab30,uEffect::getSeStopMode,_ZNK7uEffect13getSeStopModeEv
+0071ab40,uEffect::vf4C,_ZNK7uEffect4vf4CEi
 0071ab8c,uEffect::getGeneratorNum,_ZNK7uEffect15getGeneratorNumEv
 0071ab98,uEffect::FUN_0071ab98,_ZNK7uEffect12FUN_0071ab98Ej
 0071abb0,uEffect::getJointFixMode,_ZNK7uEffect15getJointFixModeEv
@@ -6504,6 +6507,7 @@ vaddr,name,mangled
 0071accc,uEffect::getChildLifeFrame,_ZNK7uEffect17getChildLifeFrameEv
 0071acd8,uEffect::getChildLoopFrame,_ZNK7uEffect17getChildLoopFrameEv
 0071ace4,uEffect::getChildWaitFrame,_ZNK7uEffect17getChildWaitFrameEv
+0071acf0,uEffect::FUN_0071acf0,_ZNK7uEffect12FUN_0071acf0Ev
 0071ad14,uEffect::getConstUpdateMode,_ZNK7uEffect18getConstUpdateModeEv
 0071ad24,uEffect::getJointUpdateFlag,_ZNK7uEffect18getJointUpdateFlagEv
 0071ad34,uEffect::FUN_0071ad34,_ZNK7uEffect12FUN_0071ad34Ej
@@ -6514,7 +6518,9 @@ vaddr,name,mangled
 0071ad98,uEffect::vfC4,_ZNK7uEffect4vfC4Ev
 0071ada8,uEffect::vfC8,_ZNK7uEffect4vfC8Ev
 0071adb0,uEffect::vfC0,_ZNK7uEffect4vfC0Ev
+0071adc0,uEffect::vfA4,_ZNK7uEffect4vfA4Eib
 0071ae50,uEffect::vfCC,_ZNK7uEffect4vfCCEv
+0071ae58,uEffect::vfA8,_ZNK7uEffect4vfA8Eib
 0071aee8,uEffect::MyDTI::newInstance,_ZNK7uEffect5MyDTI11newInstanceEv
 0071af28,uEffect::getDTI,_ZNK7uEffect6getDTIEv
 0071af98,uShadow::getMapSize,_ZNK7uShadow10getMapSizeEv

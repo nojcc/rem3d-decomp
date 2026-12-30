@@ -719,3 +719,51 @@ void uEffect::FUN_00661d9c() {
         }
     }
 }
+
+void uEffect::FUN_00664980(const uEffect* source) {
+    u32 level = source->unk1BB;
+    unk1BB = level + 1;
+}
+
+const MtMatrix& uEffect::vf4C(s32 no) const {
+    if (no >= 0 && no < mGeneratorNum) {
+        for (const Unk1F0* p = unk1F0; p; p = p->mpNext) {
+            s32 number = p->unk10_0;
+            if (no == number) {
+                return *p->unk14;
+            }
+        }
+    }
+    return unkB0;
+}
+
+bool uEffect::FUN_0071acf0() const {
+    return unk1BB < sEffect::mpInstance->mChildUnitLevel;
+}
+
+inline const MtMatrix& uEffect::getParentMatrix(s32 no, bool mirror) const {
+    uCoord* coord = mpParent;
+    if (!coord || no < 0) {
+        return unk120;
+    }
+    if (unk118_26 && getParentSymmetryMode() && mirror) {
+        const uModel* model = static_cast<const uModel*>(coord);
+        const uModel::Joint* joint = model->getJoint(no);
+        if (joint) {
+            u32 symmetry = joint->getSymmetry();
+            if (symmetry != 255) {
+                const uModel::Joint& other = model->unk25C[symmetry];
+                return other.unk08;
+            }
+        }
+    }
+    return coord->vf4C(no);
+}
+
+const MtMatrix& uEffect::vfA4(s32 no, bool mirror) const {
+    return getParentMatrix(no, mirror);
+}
+
+const MtMatrix& uEffect::vfA8(s32 no, bool mirror) const {
+    return getParentMatrix(no, mirror);
+}

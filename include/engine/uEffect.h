@@ -29,7 +29,10 @@ class uEffect : public uBaseEffect {
         u32 unk04;
         Unk1F0* mpNext;
         u32 unk0C;
-        char unk10[0x2c];
+        u32 unk10_0 : 16; // probably the number of the joint it is at
+        u32 unk10_16 : 16;
+        const MtMatrix* unk14; // probably that joint's matrix
+        char unk18[0x24];
         u32 unk3C;
     };
 
@@ -87,10 +90,11 @@ class uEffect : public uBaseEffect {
     virtual bool vf90();
     virtual bool vf94(u32 no);
     virtual void vf98();
-    virtual void vf9C();       // arguments not known
-    virtual void vfA0();       // arguments not known
-    virtual void vfA4() const; // arguments not known
-    virtual void vfA8() const; // arguments not known
+    virtual void vf9C(); // arguments not known
+    virtual void vfA0(); // arguments not known
+    // Both are getParentMatrix.
+    virtual const MtMatrix& vfA4(s32 no, bool mirror) const;
+    virtual const MtMatrix& vfA8(s32 no, bool mirror) const;
     virtual void vfAC();
     virtual void vfB0();
     virtual void vfB4();
@@ -111,6 +115,12 @@ class uEffect : public uBaseEffect {
     virtual void vfF0();
     virtual void setEffectList(rEffectList* list);
 
+    // The matrix of the parent's joint, or with mirror set, of the joint it mirrors if the effect is to use that one.
+    // The name is ours.
+    const MtMatrix& getParentMatrix(s32 no, bool mirror) const;
+
+    void FUN_00664980(const uEffect* source); // counts itself one level below source
+    bool FUN_0071acf0() const;                // whether another level may be made below this one
     // These two store what the effect is set up with and then call setEffectList.
     void FUN_006647c4(rEffectList* list, u32 group, u32 material);
     void FUN_006647ec(rEffectList* list, u32 group, u32 material, uEffect* a, s32 b, f32 c);
