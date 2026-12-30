@@ -1,4 +1,6 @@
 #include "game/uPlayer.h"
+
+#include "engine/Unk001c4810.h"
 #include "engine/MtMath.h"
 #include "engine/sMain.h"
 #include "engine/sPad.h"
@@ -130,6 +132,49 @@ void Unk0089211c::FUN_00582404() {
         mpPlayer->FUN_004febb4();
     }
 }
+
+#ifdef NON_MATCHING
+// The original also stores to the stack the vectors it forms on the way, among them the ray drawn back by 200 and the
+// step along it to the plane. Here those stores are left out, the frame is smaller and the registers differ.
+f32 uPlayer::FUN_00582c70(const MtVector3& target) {
+    if (!unkDE0) {
+        return 0.0f;
+    }
+    MtVector3 aim = target;
+    MtVector3 pos = mPos;
+    MtVector3 start = unkDE0->FUN_004f5ea0() + unkDE0->FUN_004f5e70() * -200.0f;
+    Unk001c4810 line;
+    line.unk00 = start;
+    line.unk10 = unkDE0->FUN_004f5e70();
+    MtVector3 front(unkB0.v[2].x, 0.0f, unkB0.v[2].z);
+    MtVector4 plane(front.x, front.y, front.z, -MtDot(mPos, front));
+    f32 t;
+    FUN_001c4810(line, plane, &t);
+    MtVector3 hit = start + unkDE0->FUN_004f5e70() * t;
+    MtVector3 toAim(aim.x - pos.x, 0.0f, aim.z - pos.z);
+    f32 distance = toAim.length();
+    if (!(distance < FLT_EPSILON)) {
+        toAim *= 1.0f / distance;
+    }
+    f32 toHit = MtVector3(hit.x - pos.x, 0.0f, hit.z - pos.z).length();
+    MtVector3 dir = unkDE0->FUN_004f5e70();
+    dir.y = 0.0f;
+    dir = dir.getNormalized();
+    MtVector3 side = MtVector3(unkB0.v[0].x, 0.0f, unkB0.v[0].z).getNormalized();
+    f32 a = acosf(MtClamp(MtDot(dir, side), -1.0f, 1.0f));
+    f32 b = asinf(sinf(a) / distance * toHit);
+    MtVector3 point = hit + dir * (distance / sinf(a) * sinf(MT_PI_3141593 - b - a));
+    MtVector3 toPoint = MtVector3(point.x - pos.x, 0.0f, point.z - pos.z).getNormalized();
+    f32 angle = acosf(MtClamp(MtDot(toAim, toPoint), -1.0f, 1.0f));
+    if (MtDot(DAT_008edaf0, MtCross(toPoint, toAim)) < 0.0f) {
+        angle = -angle;
+    }
+    if (isnan(angle)) {
+        angle = 0.0f;
+    }
+    return angle;
+}
+#endif
 
 void uPlayer::FUN_0058428c(bool on) {
     if (unkDE0) {

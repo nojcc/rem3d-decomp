@@ -5,11 +5,13 @@
 
 namespace mercs {
 
-// The sight of a weapon, itself registered as a weapon. Only the member function used is declared.
+// The sight of a weapon, itself registered as a weapon. Only the member functions used are declared.
 class uLaserSight : public uWeapon {
     MT_CLASS(uLaserSight)
 
     uLaserSight();
+    MtVector3 FUN_004f5e70();                               // probably which way its ray goes
+    MtVector3 FUN_004f5ea0();                               // probably where the ray starts
     bool FUN_004f5d60(const MtVector3& target, f32 radius); // probably casts its ray at a point
     bool FUN_004f5e48();                                    // probably whether it is shown
     void FUN_004f5ee8(bool on);                             // probably turns it on or off
