@@ -3604,7 +3604,9 @@ address,name,unit
 0068923c,_ZN8sLtSound12FUN_0068923cEP9cResource,src/engine/sLtSound
 0068927c,_ZN8sLtSound12FUN_0068927cEfb,src/engine/sLtSound
 00689304,_ZN8sLtSound12FUN_00689304EP9cResourcejP8MtObjectij,src/engine/sLtSound
+00689360,_ZN8sLtSound12FUN_00689360Ev,src/engine/sLtSound
 00689cc8,_ZN8sLtSound12FUN_00689cc8EPN14uSoundSequence7ChannelEi,src/engine/sLtSound
+0068a650,_ZN8sLtSound12FUN_0068a650Ev,src/engine/sLtSound
 0068a6f4,_ZN8sLtSound12FUN_0068a6f4ERK8MtMatrix,src/engine/sLtSound
 0068a6fc,_ZN8sLtSound12FUN_0068a6fcERK8MtMatrix,src/engine/sLtSound
 0068a704,_ZN8sLtSound12FUN_0068a704ERK8MtMatrix,src/engine/sLtSound

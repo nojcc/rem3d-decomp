@@ -648,22 +648,19 @@ void sLtSound::FUN_00684884(u32 value, u32 bus, u32 time) {
     mReverbControl.change(value, bus, time);
 }
 
-// 00689360 and 0068a650. Not matched: two registers are the other way round in the wait.
-#ifdef NON_MATCHING
 void sLtSound::FUN_00689360() {
     mPauseRequest = true;
     while (!mPaused) {
-        FUN_008085f4(milliSeconds(1));
+        sleepFor(milliSeconds(1));
     }
 }
 
 void sLtSound::FUN_0068a650() {
     mPauseRequest = false;
     while (mPaused) {
-        FUN_008085f4(milliSeconds(1));
+        sleepFor(milliSeconds(1));
     }
 }
-#endif
 
 // 0068e89c. Not matched: the original calls the two ends of the lock under a branch; here the call is conditional and
 // the last one is a tail call.

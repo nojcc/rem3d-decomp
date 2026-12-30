@@ -20,6 +20,10 @@ void FUN_008085f4(s64 nanoSeconds);
 inline s64 milliSeconds(s64 ms) {
     return ms * 1000000;
 }
+// Sleeps for a time in that unit. The time is taken by reference. The name is ours.
+inline void sleepFor(const s64& nanoSeconds) {
+    FUN_008085f4(nanoSeconds);
+}
 
 // The names of this constant and this helper are ours.
 static const Handle CURRENT_THREAD = { 0xffff8000 };
