@@ -15,8 +15,8 @@ class cResource : public MtObject {
     virtual void vf18();
     virtual const char* vf1C() const; // the file's extension
     virtual void vf20();
-    virtual bool vf24(); // probably fills it with default contents
-    virtual void vf28();
+    virtual bool vf24();                 // probably fills it with default contents
+    virtual bool vf28();                 // probably finishes loading, and says whether it did
     virtual bool vf2C(MtStream& stream); // probably loads the file
     // Slots the vtable has; nothing is known of these functions.
     virtual void vf30();
@@ -40,7 +40,7 @@ class cResource : public MtObject {
     void FUN_00697538(u32 quality);
 
     // The names are ours.
-    bool getState(u32 no) const {
+    u32 getState(u32 no) const {
         return (mState & (1 << no)) >> no;
     }
     bool isLoaded() const {
@@ -52,7 +52,7 @@ class cResource : public MtObject {
     u32 mAttr;
     u32 mState : 8;
     u32 mQuality : 3;
-    u32 mTag : 21;
+    u32 mTag : 21; // set when the resource has been loaded, probably a serial number
     u32 mSize;
     u32 unk54;
     u64 mID;
