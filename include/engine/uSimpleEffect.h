@@ -104,6 +104,12 @@ class uSimpleEffect : public uBaseEffect {
 
     // Draws the particles as turned pictures.
     void FUN_0021cfb4(cDraw* context, cPrim* prim);
+    // Draws the particles as points.
+    void FUN_0021bbd4(cDraw* context, cPrim* prim);
+    // Draws the particles as tilted pictures.
+    void FUN_0021fae4(cDraw* context, cPrim* prim);
+    // Draws the particles as turned pictures that fade with the distance from the camera.
+    void FUN_0021ff54(cDraw* context, cPrim* prim);
 
     // Whether a particle that would be drawn at pos is worth drawing.
     bool FUN_006c29c0(cDraw* context, const Particle* particle, const MtVector3& pos) const;

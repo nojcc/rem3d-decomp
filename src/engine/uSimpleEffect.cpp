@@ -463,6 +463,28 @@ MtVector3 uSimpleEffect::FUN_006c2a68() const {
 #endif
 
 #ifdef NON_MATCHING
+// 0021bbd4. Differs: the original calls cPrimTagList::FUN_001f04cc and has cPrimBuffer::FUN_001ca3a0 in place, where
+// this does the reverse. It also copies the rectangle of the frame as a whole, and adds up the position and the depth
+// along the view in other registers.
+void uSimpleEffect::FUN_0021bbd4(cDraw* context, cPrim* prim) {
+    const rEffectAnim* anim = unk1B0->unk14;
+    u32 param = unk1B8->unk0C;
+    MtVector3 offset = FUN_006c2a68();
+    MtVector3 pos;
+    for (Particle* particle = mpParticle; particle; particle = particle->mpNext) {
+        pos = particle->mPos + offset;
+        if (!FUN_006c29c0(context, particle, pos)) {
+            continue;
+        }
+        const rEffectAnim::Frame* frame = anim ? anim->getFrame(particle->unk2A, static_cast<u32>(particle->unk40)) : 0;
+        prim->drawPointSprite(pos, particle->unk60, particle->unk64, frame->mRect,
+                              static_cast<s16>(particle->unk50[2] * (32768.0f / MT_PI)), param, particle->unk44,
+                              particle->unk38);
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
 // 0021cfb4. Differs: the original calls FUN_006c2a68 and FUN_006c29c0, which are put in place here while this is
 // the only drawing function of the file, and has cPrimBuffer::FUN_001ca3a0 in place, where this calls it. The frame
 // is looked up and the depth along the view is summed in other registers, and the tag sits elsewhere on the stack.
@@ -470,8 +492,9 @@ void uSimpleEffect::FUN_0021cfb4(cDraw* context, cPrim* prim) {
     const rEffectAnim* anim = unk1B0->unk14;
     u32 param = unk1B8->unk0C;
     MtVector3 offset = FUN_006c2a68();
+    MtVector3 pos;
     for (Particle* particle = mpParticle; particle; particle = particle->mpNext) {
-        MtVector3 pos = particle->mPos + offset;
+        pos = particle->mPos + offset;
         if (!FUN_006c29c0(context, particle, pos)) {
             continue;
         }
@@ -479,6 +502,52 @@ void uSimpleEffect::FUN_0021cfb4(cDraw* context, cPrim* prim) {
         prim->drawSprite(pos, particle->unk60, particle->unk64, frame->mRect,
                          static_cast<s16>(particle->unk50[2] * (32768.0f / MT_PI)), param, particle->unk44,
                          particle->unk38);
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0021fae4. Differs as FUN_0021bbd4 does, and the values of the tilt are loaded in other registers.
+void uSimpleEffect::FUN_0021fae4(cDraw* context, cPrim* prim) {
+    const rEffectAnim* anim = unk1B0->unk14;
+    u32 param = unk1B8->unk0C;
+    MtVector3 offset = FUN_006c2a68();
+    MtVector3 pos;
+    for (Particle* particle = mpParticle; particle; particle = particle->mpNext) {
+        pos = particle->mPos + offset;
+        if (!FUN_006c29c0(context, particle, pos)) {
+            continue;
+        }
+        const rEffectAnim::Frame* frame = anim ? anim->getFrame(particle->unk2A, static_cast<u32>(particle->unk40)) : 0;
+        prim->drawTiltedSprite(pos, particle->unk50[0], particle->unk50[1], particle->unk60, particle->unk64,
+                               frame->mRect, static_cast<s16>(particle->unk50[2] * (32768.0f / MT_PI)), param,
+                               particle->unk44, particle->unk38);
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+// 0021ff54. Differs as FUN_0021bbd4 does, and has Particle::FUN_002213cc in place while the drawing functions here are
+// too few for it to be called.
+void uSimpleEffect::FUN_0021ff54(cDraw* context, cPrim* prim) {
+    const rEffectList::DistanceFade* fade = unk1B8->getDistanceFade();
+    MtVector3 eye(context->FUN_0048f538()->v[3]);
+    const rEffectAnim* anim = unk1B0->unk14;
+    u32 param = unk1B8->unk0C;
+    MtVector3 offset = FUN_006c2a68();
+    MtVector3 pos;
+    for (Particle* particle = mpParticle; particle; particle = particle->mpNext) {
+        pos = particle->mPos + offset;
+        if (!FUN_006c29c0(context, particle, pos)) {
+            continue;
+        }
+        MtColor color = particle->FUN_002213cc(fade, (eye - pos).length());
+        if (!(color.rgba & 0xff000000)) {
+            continue;
+        }
+        const rEffectAnim::Frame* frame = anim ? anim->getFrame(particle->unk2A, static_cast<u32>(particle->unk40)) : 0;
+        prim->drawSprite(pos, particle->unk60, particle->unk64, frame->mRect,
+                         static_cast<s16>(particle->unk50[2] * (32768.0f / MT_PI)), param, color, particle->unk38);
     }
 }
 #endif

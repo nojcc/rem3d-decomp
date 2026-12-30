@@ -110,7 +110,7 @@ class cPrim : public cPrimObj {
         if (unk5C == 6 || unk5C == 10) {
             const MtMatrix* view = context->FUN_00489930();
             MtVector3 world = pos + context->unkE0;
-            f32 z = view->v[0].z * world.x + view->v[1].z * world.y + view->v[2].z * world.z + view->v[3].z;
+            f32 z = MtDot(MtVector3(view->v[0].z, view->v[1].z, view->v[2].z), world) + view->v[3].z;
             s32 depth = MtMax(0, MtMin(static_cast<s32>(-z), 0x7fff));
             return 0x7fff - ((0x7fff - depth) & 0xfffff);
         }
@@ -120,16 +120,24 @@ class cPrim : public cPrimObj {
     // Draws a picture, turned, at a point of the world. uv is the part of the texture that is drawn. The name is ours.
     void drawSprite(const MtVector3& pos, f32 width, f32 height, nPrim::TexRect uv, s16 angle, u32 param,
                     const MtColor& color, const cPrimTagList::Tag::Head& head, s32 depth = DAT_0083997c) {
-        if (!(color.rgba & 0xff000000)) {
+        addSprite(false, 0.0f, 0.0f, pos, width, height, uv, angle, param, color, head, depth);
+    }
+
+    // The same with three more values in the first element, probably a tilt about the axes across the view. The
+    // name is ours.
+    void drawTiltedSprite(const MtVector3& pos, f32 tiltX, f32 tiltY, f32 width, f32 height, nPrim::TexRect uv,
+                          s16 angle, u32 param, const MtColor& color, const cPrimTagList::Tag::Head& head,
+                          s32 depth = DAT_0083997c) {
+        addSprite(true, tiltX, tiltY, pos, width, height, uv, angle, param, color, head, depth);
+    }
+
+    // Draws a picture as one point of the hardware's, which is square: size is its width and aspect its height over
+    // that. The name is ours.
+    void drawPointSprite(const MtVector3& pos, f32 size, f32 aspect, nPrim::TexRect uv, s16 angle, u32 param,
+                         const MtColor& color, const cPrimTagList::Tag::Head& head, s32 depth = DAT_0083997c) {
+        if (!sortDepth(pos, color, depth)) {
             return;
         }
-        if (depth == DAT_0083997c) {
-            depth = getDepth(pos, 1.0f);
-        }
-        if (depth < 0) {
-            return;
-        }
-        depth = MtMin(depth, DAT_00839978);
         cPrimTagList::Tag::Head tagHead = head;
         tagHead.bits.mTexture = unk68;
         u32 base = 0;
@@ -139,25 +147,23 @@ class cPrim : public cPrimObj {
             return;
         }
         memset(&elements[0], 0, sizeof(cPrimBuffer::Element));
-        elements[0].head.unk16 = 10;
-        cPrimBuffer::Element::Sprite& vertex = elements[1].sprite;
+        elements[0].head.unk1F = 10;
+        cPrimBuffer::Element::PointSprite& vertex = elements[1].pointSprite;
         MtVector3 world = pos + DAT_008be7a8->unkD18;
-        vertex.x = world.x;
-        vertex.y = world.y;
-        vertex.z = world.z;
+        vertex.setPosition(world);
         vertex.mColor = color.rgba;
         vertex.mU = uv.x;
         vertex.mV = uv.y;
         vertex.unk14 = param;
+        vertex.mSize = static_cast<u32>(size * 256.0f);
+        vertex.setAngle(angle & 0xfffu);
         vertex.mFlip = getFlip(tagHead);
-        vertex.mAngle = angle;
-        vertex.mWidth = static_cast<u32>(width);
-        vertex.mHeight = static_cast<u32>(height);
-        vertex.mTexSize = ((uv.w >> 3) << 8) + (uv.h >> 3);
+        vertex.setTexSize(uv.w >> 3, uv.h >> 3);
+        vertex.mAspect = static_cast<s32>(aspect * 16.0f);
         if (mpBuffer->FUN_001ca3a0(2) != cPrimBuffer::RESULT_OK) {
             return;
         }
-        tagHead.bits4.unk4_22 = 0;
+        tagHead.bits4.unk4_22 = 1;
         add(tagHead, 4, depth, base, index);
     }
 
@@ -247,6 +253,61 @@ class cPrim : public cPrimObj {
             tagHead.bits4.unk4_22 = 1;
         }
         add(tagHead, 13, depth, base, index);
+    }
+
+    // What both kinds of sprite ask first: whether anything is drawn, and what it is sorted by, which goes to depth.
+    // The name is ours.
+    bool sortDepth(const MtVector3& pos, const MtColor& color, s32& depth) const {
+        if (!(color.rgba & 0xff000000)) {
+            return false;
+        }
+        if (depth == DAT_0083997c) {
+            depth = getDepth(pos, 1.0f);
+        }
+        if (depth < 0) {
+            return false;
+        }
+        depth = MtMin(depth, DAT_00839978);
+        return true;
+    }
+
+    // The sprite of the two above that are turned. The name is ours.
+    void addSprite(bool tilted, f32 tiltX, f32 tiltY, const MtVector3& pos, f32 width, f32 height, nPrim::TexRect uv,
+                   s16 angle, u32 param, const MtColor& color, const cPrimTagList::Tag::Head& head, s32 depth) {
+        if (!sortDepth(pos, color, depth)) {
+            return;
+        }
+        cPrimTagList::Tag::Head tagHead = head;
+        tagHead.bits.mTexture = unk68;
+        u32 base = 0;
+        u32 index = 0;
+        cPrimBuffer::Element* elements = mpBuffer->lock(2, &base, &index);
+        if (!elements) {
+            return;
+        }
+        memset(&elements[0], 0, sizeof(cPrimBuffer::Element));
+        elements[0].head.unk16 = 10;
+        if (tilted) {
+            MtFloat3 tilt(tiltX, tiltY, 1.0f);
+            memcpy(elements[0].head.mTilt, &tilt, sizeof(tilt));
+        }
+        cPrimBuffer::Element::Sprite& vertex = elements[1].sprite;
+        MtVector3 world = pos + DAT_008be7a8->unkD18;
+        vertex.setPosition(world);
+        vertex.mColor = color.rgba;
+        vertex.mU = uv.x;
+        vertex.mV = uv.y;
+        vertex.unk14 = param;
+        vertex.mFlip = getFlip(tagHead);
+        vertex.mAngle = angle;
+        vertex.mWidth = static_cast<u32>(width);
+        vertex.mHeight = static_cast<u32>(height);
+        vertex.mTexSize = ((uv.w >> 3) << 8) + (uv.h >> 3);
+        if (mpBuffer->FUN_001ca3a0(2) != cPrimBuffer::RESULT_OK) {
+            return;
+        }
+        tagHead.bits4.unk4_22 = 0;
+        add(tagHead, 4, depth, base, index);
     }
 
     // Adds the tag of the two elements just written. The name is ours.
