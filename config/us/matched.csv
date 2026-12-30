@@ -555,6 +555,13 @@ address,name,unit
 001c98f4,_ZN11cGUIObjRoot12FUN_001c98f4Ej,src/engine/cGUIObjRoot
 001c9b84,_ZN11cGUIObjRoot5MyDTID1Ev,src/engine/cGUIObjRoot
 001c9b88,_ZN11cGUIObjRootD0Ev,src/engine/cGUIObjRoot
+001c9bb4,_ZN11cGUIObjText12FUN_001c9bb4Ev,src/engine/cGUIObjText
+001c9d08,_ZN11cGUIObjText4vf44EPKcj,src/engine/cGUIObjText
+001c9f60,_ZN11cGUIObjText4vf64EP4DrawP13cGUITextStateP12cGUITextData,src/engine/cGUIObjText
+001c9f64,_ZN11cGUIObjText4vf5CEf,src/engine/cGUIObjText
+001c9f6c,_ZN11cGUIObjText4vf60EP12cGUITextData,src/engine/cGUIObjText
+001ca108,_ZN11cGUIObjText4vf48EP4DrawP13cGUITextState,src/engine/cGUIObjText
+001ca248,_ZN11cGUIObjTextD0Ev,src/engine/cGUIObjText
 001ca380,_ZN11cPrimBuffer12FUN_001ca380Ev,src/engine/cPrimBuffer
 001ca39c,_ZN11cPrimBuffer4vf10EP14MtPropertyList,src/engine/cPrimBuffer
 001ca3a0,_ZN11cPrimBuffer12FUN_001ca3a0Ej,src/engine/cPrimBuffer
@@ -5034,6 +5041,9 @@ address,name,unit
 006bd7b4,_ZNK11cGUIObjNull12FUN_006bd7b4Ev,src/engine/cGUIObjNull
 006bd7bc,_ZNK11cGUIObjRoot5MyDTI11newInstanceEv,src/engine/cGUIObjRoot
 006bd80c,_ZNK11cGUIObjRoot6getDTIEv,src/engine/cGUIObjRoot
+006bd818,_ZNK11cGUIObjText12FUN_006bd818Ev,src/engine/cGUIObjText
+006bd820,_ZNK11cGUIObjText5MyDTI11newInstanceEv,src/engine/cGUIObjText
+006bd8a0,_ZNK11cGUIObjText6getDTIEv,src/engine/cGUIObjText
 006bd8ac,_ZNK11cPrimBuffer5MyDTI11newInstanceEv,src/engine/cPrimBuffer
 006bd908,_ZNK11cPrimBuffer6getDTIEv,src/engine/cPrimBuffer
 006bda64,_ZNK11rAIPathBase13HierarchyArea5MyDTI11newInstanceEv,src/engine/rAIPathBase

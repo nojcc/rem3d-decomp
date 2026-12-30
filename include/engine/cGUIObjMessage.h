@@ -6,6 +6,8 @@
 #include "engine/MtRect.h"
 #include "engine/cGUIInstMessage.h"
 #include "engine/cGUIObj2D.h"
+#include "engine/rGUI.h"
+#include "engine/sGUI.h"
 
 struct cGUITextState;
 
@@ -15,9 +17,12 @@ class cGUIObjMessage : public cGUIObj2D {
     MT_CLASS(cGUIObjMessage)
 
     cGUIObjMessage();
-    virtual ~cGUIObjMessage();
+    // The destructor of cGUIObjText holds its body.
+    virtual ~cGUIObjMessage() {
+        sGUI::getInstance()->FUN_004717f8(&mpText);
+    }
+    virtual void vf20(f32 delta); // declared first: the table of virtual functions goes with it
     virtual void vf10(MtPropertyList* list);
-    virtual void vf20(f32 delta);
     virtual void vf28(Draw* context);
     virtual bool vf34(s32 x, s32 y) const;
     virtual void vf44(const char* text, u32 arg); // lays the text out
@@ -28,6 +33,20 @@ class cGUIObjMessage : public cGUIObj2D {
     virtual void vf58(Draw* context, cGUITextState* state, const cGUITextNode* node);
 
     rGUIFont* FUN_00227a24(u32 no); // the font of a number
+    // The body of the above, which cGUIObjText holds too: the font of the layout, or of the system without one. The
+    // name is ours.
+    rGUIFont* findFont(u32 no) {
+        rGUIFont* font = 0;
+        if (!unk78) {
+            font = sGUI::mpInstance->FUN_00472344(no);
+        } else {
+            rGUI::Font* entry = unk78->FUN_006f0334(no);
+            if (entry) {
+                font = entry->mpFont;
+            }
+        }
+        return font;
+    }
 
     // Behind the properties, from Color to Size.
     MtColor FUN_006c4100() const; // Color

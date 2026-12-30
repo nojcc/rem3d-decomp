@@ -791,6 +791,15 @@ vaddr,name,mangled
 001c991c,cGUIObjRoot::vf10,_ZN11cGUIObjRoot4vf10EP14MtPropertyList
 001c9b84,cGUIObjRoot::MyDTI::~MyDTI,_ZN11cGUIObjRoot5MyDTID1Ev
 001c9b88,cGUIObjRoot::~cGUIObjRoot,_ZN11cGUIObjRootD0Ev
+001c9bb4,cGUIObjText::FUN_001c9bb4,_ZN11cGUIObjText12FUN_001c9bb4Ev
+001c9d08,cGUIObjText::vf44,_ZN11cGUIObjText4vf44EPKcj
+001c9e0c,cGUIObjText::vf10,_ZN11cGUIObjText4vf10EP14MtPropertyList
+001c9f60,cGUIObjText::vf64,_ZN11cGUIObjText4vf64EP4DrawP13cGUITextStateP12cGUITextData
+001c9f64,cGUIObjText::vf5C,_ZN11cGUIObjText4vf5CEf
+001c9f6c,cGUIObjText::vf60,_ZN11cGUIObjText4vf60EP12cGUITextData
+001c9f70,cGUIObjText::vf20,_ZN11cGUIObjText4vf20Ef
+001ca108,cGUIObjText::vf48,_ZN11cGUIObjText4vf48EP4DrawP13cGUITextState
+001ca248,cGUIObjText::~cGUIObjText,_ZN11cGUIObjTextD0Ev
 001ca380,cPrimBuffer::FUN_001ca380,_ZN11cPrimBuffer12FUN_001ca380Ev
 001ca39c,cPrimBuffer::vf10,_ZN11cPrimBuffer4vf10EP14MtPropertyList
 001ca3a0,cPrimBuffer::FUN_001ca3a0,_ZN11cPrimBuffer12FUN_001ca3a0Ej
@@ -6614,6 +6623,9 @@ vaddr,name,mangled
 006bd7b4,cGUIObjNull::FUN_006bd7b4,_ZNK11cGUIObjNull12FUN_006bd7b4Ev
 006bd7bc,cGUIObjRoot::MyDTI::newInstance,_ZNK11cGUIObjRoot5MyDTI11newInstanceEv
 006bd80c,cGUIObjRoot::getDTI,_ZNK11cGUIObjRoot6getDTIEv
+006bd818,cGUIObjText::FUN_006bd818,_ZNK11cGUIObjText12FUN_006bd818Ev
+006bd820,cGUIObjText::MyDTI::newInstance,_ZNK11cGUIObjText5MyDTI11newInstanceEv
+006bd8a0,cGUIObjText::getDTI,_ZNK11cGUIObjText6getDTIEv
 006bd8ac,cPrimBuffer::MyDTI::newInstance,_ZNK11cPrimBuffer5MyDTI11newInstanceEv
 006bd908,cPrimBuffer::getDTI,_ZNK11cPrimBuffer6getDTIEv
 006bda64,rAIPathBase::HierarchyArea::MyDTI::newInstance,_ZNK11rAIPathBase13HierarchyArea5MyDTI11newInstanceEv

@@ -130,16 +130,7 @@ void cGUIObjMessage::FUN_00227260(bool value) {
 }
 
 rGUIFont* cGUIObjMessage::FUN_00227a24(u32 no) {
-    rGUIFont* font = 0;
-    if (!unk78) {
-        font = sGUI::mpInstance->FUN_00472344(no);
-    } else {
-        rGUI::Font* entry = unk78->FUN_006f0334(no);
-        if (entry) {
-            font = entry->mpFont;
-        }
-    }
-    return font;
+    return findFont(no);
 }
 
 void cGUIObjMessage::FUN_00227a68(const MtFloat2& size) {
@@ -209,10 +200,6 @@ cGUIObjMessage::cGUIObjMessage()
       mFontFilter(0x7fffffff) {
 }
 #endif
-
-cGUIObjMessage::~cGUIObjMessage() {
-    sGUI::getInstance()->FUN_004717f8(&mpText);
-}
 
 void cGUIObjMessage::vf20(f32 delta) {
     cGUIObject::vf20(delta);
