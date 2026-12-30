@@ -6,7 +6,7 @@
 
 namespace mercs {
 
-class Unk00583a80;
+class uPlayer;
 
 class uMercePunisher : public uMerceEnemy {
     MT_CLASS(uMercePunisher)
@@ -19,7 +19,7 @@ class uMercePunisher : public uMerceEnemy {
     void FUN_0050aa58();
     cMercePunisherStateBaseNet* FUN_0050ab8c(); // fills the one it keeps
 
-    Unk00583a80* unk1384;
+    uPlayer* unk1384;
     char unk1388[0x34];
     cMercePunisherStateBaseNet unk13BC;
     char unk13CC[4];

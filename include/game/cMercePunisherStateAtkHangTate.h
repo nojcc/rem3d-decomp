@@ -6,7 +6,6 @@
 namespace mercs {
 
 class uMerceEnemy;
-class cMercePunisherStateAtkHangTate;
 
 class cMercePunisherState : public cMerceState {
     MT_CLASS(cMercePunisherState)
@@ -27,12 +26,6 @@ class cMercePunisherStateAtkHangTate : public cMercePunisherState {
     f32 unk2C;
     u8 unk30;
     char unk31[7];
-};
-
-// The class of the object an enemy holds at 0x1384, named after the function used.
-class Unk00583a80 {
-  public:
-    void FUN_00583a80(cMercePunisherStateAtkHangTate* state);
 };
 
 } // namespace mercs
