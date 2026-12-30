@@ -1220,6 +1220,64 @@ bool cParticleGenerator::FUN_002798bc(Unk0029262c* particle, Unk0028b260* record
 }
 #endif
 
+#ifdef NON_MATCHING
+// The loop does the same work in another order and two values have each other's register.
+void cParticleGenerator::FUN_00277a58(const Unk002c9ff8* particle, MtVector3* points) {
+    blendLine(particle, points);
+}
+
+// The same loop as FUN_00277a58's, for the points as they are drawn.
+void cParticleGenerator::FUN_00277b58(const Unk002c9ff8* particle, Unk00277b58* points) {
+    blendLine(particle, points);
+}
+
+// The original has FUN_00277a58 built into it.
+void cParticleGenerator::FUN_0027aa78(const Unk002c9ff8* particle, MtVector3* points) {
+    FUN_00277a58(particle, points);
+    u32 range[2];
+    if (FUN_00278b1c(points, particle->unk7C_8, range)) {
+        dropStart(points, range);
+    }
+}
+
+// The original has FUN_00277b58 built into it.
+void cParticleGenerator::FUN_0027ac4c(const Unk002c9ff8* particle, Unk00277b58* points) {
+    FUN_00277b58(particle, points);
+    u32 range[2];
+    if (FUN_00278c10(points, particle->unk7C_8, range)) {
+        dropStart(points, range);
+    }
+}
+#endif
+
+bool cParticleGenerator::FUN_00278b1c(const MtVector3* points, u32 count, u32* range) {
+    return findApart(points, count, range);
+}
+
+#ifdef NON_MATCHING
+// In the second loop two loaded values have each other's register.
+bool cParticleGenerator::FUN_00278c10(const Unk00277b58* points, u32 count, u32* range) {
+    return findApart(points, count, range);
+}
+#endif
+
+void cParticleGenerator::FUN_002c5968(Unk00277b58* vertices, const MtVector2* corners, s32 no, f32 step, bool turned) {
+    const f32 a = no * step;
+    if (turned) {
+        vertices[0].unk18 = corners[0].x + (corners[2].x - corners[0].x) * a;
+        vertices[1].unk18 = corners[1].x + (corners[3].x - corners[1].x) * a;
+        const f32 b = (no + 1) * step;
+        vertices[2].unk18 = corners[0].x + (corners[2].x - corners[0].x) * b;
+        vertices[3].unk18 = corners[1].x + (corners[3].x - corners[1].x) * b;
+    } else {
+        vertices[0].unk1C = corners[0].y + (corners[2].y - corners[0].y) * a;
+        vertices[1].unk1C = corners[1].y + (corners[3].y - corners[1].y) * a;
+        const f32 b = (no + 1) * step;
+        vertices[2].unk1C = corners[0].y + (corners[2].y - corners[0].y) * b;
+        vertices[3].unk1C = corners[1].y + (corners[3].y - corners[1].y) * b;
+    }
+}
+
 bool cParticleGenerator::FUN_002ab388(Unk0028b260* record, MtVector3* start, MtVector3* move, MtVector3* position,
                                       MtVector3* unk) {
     if (record->unk10_4) {

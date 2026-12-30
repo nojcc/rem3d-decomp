@@ -175,6 +175,15 @@ struct Unk002c9ff8 : public Unk002779c4 {
     u32 unk7C_16 : 16;
 };
 
+// A point of a line as it is made for drawing. The name is ours.
+struct Unk00277b58 {
+    MtFloat3 unk00; // where it is
+    char unk0C[0xC];
+    f32 unk18; // probably where it is in the picture, across
+    f32 unk1C; // and down
+    char unk20[0x20];
+};
+
 // A particle of the movement numbered 11. The name is ours.
 struct Unk00276200 : public Unk002779c4 {
     char unk50[0x10];
@@ -395,6 +404,18 @@ class cParticleGenerator : public cParticleManager {
     MtVector3 FUN_00278ed8(u32 no, u32 kind, u32 flags, const Unk0025d194::Unk60* values, u32 arg);
     MtVector3 FUN_0029ee20(u32 no);
     void FUN_002b8e50(Unk0027d638* point); // probably chooses a point of a shape made of lines
+    // The points of a particle's line, between where they were and where they are by how far the frame has got.
+    void FUN_00277a58(const Unk002c9ff8* particle, MtVector3* points);
+    void FUN_00277b58(const Unk002c9ff8* particle, Unk00277b58* points);
+    void FUN_0027aa78(const Unk002c9ff8* particle,
+                      MtVector3* points); // and drops the ones at the start that are at one
+    void FUN_0027ac4c(const Unk002c9ff8* particle, Unk00277b58* points); // place
+    // The first run of points that lie apart, from the first of them to the first that does not; false where there is
+    // none.
+    bool FUN_00278b1c(const MtVector3* points, u32 count, u32* range);
+    bool FUN_00278c10(const Unk00277b58* points, u32 count, u32* range);
+    // Writes where the four vertices of one piece of a line are in the picture.
+    void FUN_002c5968(Unk00277b58* vertices, const MtVector2* corners, s32 no, f32 step, bool turned);
     void FUN_00286490(bool first);
     bool FUN_00297a40(); // whether a particle is to be started in this step
     void FUN_00297b40(Unk0029262c* particle, const rEffectList::Unk00297b40* line, u32 arg);
@@ -492,6 +513,88 @@ class cParticleGenerator : public cParticleManager {
     bool FUN_0029cb04(Unk0029262c* particle, Unk0028b260* record, u32 arg);
     bool FUN_0028ace4(Unk0029262c* particle, Unk0028b260* record);
     bool FUN_002a4000(Unk0029262c* particle, const Unk0028b260* record);
+
+    // The points of a particle's line, which follow its record. The name is ours.
+    const MtVector3* linePoints(const Unk002c9ff8* particle) const {
+        return reinterpret_cast<const MtVector3*>(reinterpret_cast<const u8*>(particle) + unkCC_0);
+    }
+
+    // Where a point of a line is, and putting one there. The names are ours.
+    static const MtVector3& pointOf(const MtVector3& point) {
+        return point;
+    }
+    static MtVector3 pointOf(const Unk00277b58& point) {
+        MtVector3 position;
+        position = point.unk00;
+        return position;
+    }
+    static void setPoint(MtVector3& point, const MtVector3& position) {
+        point = position;
+    }
+    static void setPoint(Unk00277b58& point, const MtVector3& position) {
+        point.unk00 = MtFloat3(position);
+    }
+
+    // Writes the points of a particle's line between the step before and this one. The name is ours.
+    template <class T> void blendLine(const Unk002c9ff8* particle, T* points) {
+        const MtVector3* buffers = linePoints(particle);
+        const f32 rate = unk90;
+        const u32 count = particle->unk7C_8;
+        const MtVector3* current;
+        const MtVector3* previous;
+        if (particle->unk0C_24) {
+            current = buffers + count;
+            previous = buffers;
+        } else {
+            current = buffers;
+            previous = buffers + count;
+        }
+        const MtVector3 from = particle->unk20[particle->unk0C_25];
+        const MtVector3 to = particle->unk20[particle->unk0C_24];
+        for (u32 i = 0; i < count; i++) {
+            const MtVector3 a = from + previous[i];
+            const MtVector3 b = to + current[i];
+            const f32 inv = 1.0f - rate;
+            setPoint(points[i], MtVector3(a.x * inv + b.x * rate, a.y * inv + b.y * rate, a.z * inv + b.z * rate));
+        }
+    }
+
+    // The same as FUN_00278b1c says, for either kind of point. The name is ours.
+    template <class T> bool findApart(const T* points, u32 count, u32* range) const {
+        const f32 limit = unk108[2] * unk108[2] * 0.1f;
+        u32 begin = 0;
+        u32 end = 0;
+        for (; begin < count; begin++) {
+            if ((pointOf(points[begin]) - pointOf(points[begin + 1])).lengthSq() > limit) {
+                break;
+            }
+        }
+        if (begin < count) {
+            for (end = begin + 1; end < count; end++) {
+                if ((pointOf(points[end]) - pointOf(points[end + 1])).lengthSq() <= limit) {
+                    break;
+                }
+            }
+            if (begin < end) {
+                range[0] = begin;
+                range[1] = end;
+                return true;
+            }
+        }
+        range[0] = begin;
+        range[1] = end;
+        return false;
+    }
+
+    // Leaves out the points before the first run that lies apart. The name is ours.
+    template <class T> static void dropStart(T* points, const u32* range) {
+        if (range[0]) {
+            const u32 count = range[1] - range[0] + 1;
+            for (u32 i = 0; i < count; i++) {
+                setPoint(points[i], pointOf(points[range[0] + i]));
+            }
+        }
+    }
 
     // The record that moves a particle, in the memory at unk20. The name is ours.
     Unk0028b260* moveRecord(const Unk0029262c* particle) const {
