@@ -6,6 +6,7 @@
 #include "game/sNetworkManage.h"
 #include "game/uEnemyBase.h"
 #include "game/uMerceEnemy.h"
+#include "game/uPlayer.h"
 
 namespace mercs {
 
@@ -103,6 +104,34 @@ void sEnemy::FUN_00570370(u32 serial) {
     for (u32 i = 0; i < 2; i++) {
         if (unkA4[i] == serial) {
             unkA4[i] = -1;
+        }
+    }
+}
+
+void sEnemy::FUN_0057086c(Unk00899590<uEnemyBase>* link) {
+    if (unk5C.size() < mThinkCharaMax && sNetworkManage::getInstance()->FUN_005e35cc()) {
+        for (Unk00899464<uEnemyBase>::Iterator it = unk5C.begin(); it != unk5C.end(); ++it) {
+            if (*it == link->get()) {
+                return;
+            }
+        }
+        unk5C.pushBack(link);
+        if (sNetworkManage::getInstance()->FUN_005e37fc()) {
+            if (link->get()->mpTarget == sNetworkManage::getInstance()->FUN_005e3894(0)) {
+                for (s32 i = 0; i < mThinkNetHostMax; i++) {
+                    if (!unk70[i]) {
+                        unk70[i] = link->get();
+                        break;
+                    }
+                }
+            } else if (link->get()->mpTarget == sNetworkManage::getInstance()->FUN_005e3894(1)) {
+                for (s32 i = 0; i < mThinkNetGestMax; i++) {
+                    if (!unk74[i]) {
+                        unk74[i] = link->get();
+                        break;
+                    }
+                }
+            }
         }
     }
 }
