@@ -499,6 +499,26 @@ class sCollision : public cSystem {
         char unk04[0x4];
     };
 
+    // What a node that takes part in tests carries. Layout from the factory.
+    class ActiveNodeInfo : public MtObject {
+        MT_CLASS(ActiveNodeInfo)
+
+        typedef void (MtObject::*Callback)();
+
+        ActiveNodeInfo() : unk04(0), unk08(0), unk0C(0), unk14(0), unk1C(0), unk24(0), unk28(1) {
+        }
+        virtual ~ActiveNodeInfo();
+        virtual void vf10(MtPropertyList* list);
+
+        u32 unk04;
+        u32 unk08;
+        Callback unk0C; // probably the functions the tests call, as the two below
+        Callback unk14;
+        Callback unk1C;
+        u32 unk24;
+        u32 unk28;
+    };
+
     class ColliderActiveNodeInfo;
     class ColliderPassiveNodeInfo;
 
@@ -526,6 +546,9 @@ class sCollision : public cSystem {
         virtual void vf10(MtPropertyList* list);
 
         void FUN_0017c568();
+        // Adds a node to the list at index among those of the user at list, and returns what it carries, or null.
+        ColliderActiveNodeInfo* FUN_0017cdfc(nCollision::cCollisionNodeObject* node, u32 list, u32 index, u32 type,
+                                             ActiveNodeInfo::Callback func, u32 a, u32 b);
         ColliderPassiveNodeInfo* FUN_0017c9c0(nCollision::cCollisionNodeObject* node, u32 i, u32 index);
         void setUnk2F() {
             unk2F = 1;
@@ -597,26 +620,6 @@ class sCollision : public cSystem {
         MtArray unk120;
         MtArray unk134;
         cDynamicBVHCollision unk148;
-    };
-
-    // What a node that takes part in tests carries. Layout from the factory.
-    class ActiveNodeInfo : public MtObject {
-        MT_CLASS(ActiveNodeInfo)
-
-        typedef void (MtObject::*Callback)();
-
-        ActiveNodeInfo() : unk04(0), unk08(0), unk0C(0), unk14(0), unk1C(0), unk24(0), unk28(1) {
-        }
-        virtual ~ActiveNodeInfo();
-        virtual void vf10(MtPropertyList* list);
-
-        u32 unk04;
-        u32 unk08;
-        Callback unk0C; // probably the functions the tests call, as the two below
-        Callback unk14;
-        Callback unk1C;
-        u32 unk24;
-        u32 unk28;
     };
 
     // Layout from the factory.
@@ -949,6 +952,8 @@ class sCollision : public cSystem {
     void FUN_0017c65c();
     // Pass the call on to the collider.
     ColliderPassiveNodeInfo* FUN_0017c9b4(nCollision::cCollisionNodeObject* node, u32 i, u32 index);
+    ColliderActiveNodeInfo* FUN_001743ec(nCollision::cCollisionNodeObject* node, u32 list, u32 index, u32 type,
+                                         ActiveNodeInfo::Callback func, u32 a, u32 b);
     void FUN_0017d10c(ColliderPassiveNodeInfo* info);
     void FUN_0017d1c0(ColliderActiveNodeInfo* info);
     // These take a node into a step's tests; func is called on owner for what it meets.

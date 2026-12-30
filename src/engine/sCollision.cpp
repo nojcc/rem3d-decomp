@@ -356,6 +356,12 @@ sCollision::ColliderPassiveNodeInfo* sCollision::FUN_0017c9b4(nCollision::cColli
     return mCollider.FUN_0017c9c0(node, i, index);
 }
 
+sCollision::ColliderActiveNodeInfo* sCollision::FUN_001743ec(nCollision::cCollisionNodeObject* node, u32 list,
+                                                             u32 index, u32 type, ActiveNodeInfo::Callback func, u32 a,
+                                                             u32 b) {
+    return mCollider.FUN_0017cdfc(node, list, index, type, func, a, b);
+}
+
 void sCollision::FUN_0017d10c(ColliderPassiveNodeInfo* info) {
     mCollider.FUN_0017d118(info);
 }
