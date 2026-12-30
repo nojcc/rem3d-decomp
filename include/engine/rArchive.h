@@ -6,6 +6,8 @@
 class rArchive : public cResource {
     MT_CLASS(rArchive)
 
+    static void FUN_0067fea8(); // probably tidies up what reads archives
+
     char unk60[0x18];
 };
 
