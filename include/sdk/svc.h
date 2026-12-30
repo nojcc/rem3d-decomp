@@ -28,9 +28,9 @@ inline void sleepFor(const s64& nanoSeconds) {
 // The names of this constant and this helper are ours.
 static const Handle CURRENT_THREAD = { 0xffff8000 };
 
-static inline u32 getCurrentThreadId() {
+static inline u32 getThreadId(Handle thread) {
     u32 id;
-    s32 result = FUN_0080723c(&id, CURRENT_THREAD);
+    s32 result = FUN_0080723c(&id, thread);
     s32 level = static_cast<u32>(result) >> 27;
     if (result & 0x80000000) {
         level -= 32;
@@ -39,6 +39,10 @@ static inline u32 getCurrentThreadId() {
         FUN_008088d8(result);
     }
     return id;
+}
+
+static inline u32 getCurrentThreadId() {
+    return getThreadId(CURRENT_THREAD);
 }
 
 #endif
