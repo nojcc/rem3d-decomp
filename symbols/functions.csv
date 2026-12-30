@@ -3590,6 +3590,7 @@ vaddr,name,mangled
 00568c98,mercs::BlowActionCommandState::MyDTI::~MyDTI,_ZN5mercs22BlowActionCommandState5MyDTID1Ev
 0056928c,mercs::BlowActionCommandState::~BlowActionCommandState,_ZN5mercs22BlowActionCommandStateD0Ev
 00569e24,mercs::GrappleActionCommandState::vf1C,_ZN5mercs25GrappleActionCommandState4vf1CEPNS_10uCharaBaseE
+0056a0f0,mercs::FUN_0056a0f0,_ZN5mercs12FUN_0056a0f0Eji
 0056de14,mercs::FlyOut::MyDTI::~MyDTI,_ZN5mercs6FlyOut5MyDTID1Ev
 0056dff8,mercs::FlyOut::~FlyOut,_ZN5mercs6FlyOutD0Ev
 0056e0e4,mercs::ClimbOver::MyDTI::~MyDTI,_ZN5mercs9ClimbOver5MyDTID1Ev
@@ -3692,6 +3693,7 @@ vaddr,name,mangled
 00587288,mercs::uPlayer::FUN_00587288,_ZN5mercs7uPlayer12FUN_00587288EPNS_10uCharaBaseEjj
 00587470,mercs::uPlayer::FUN_00587470,_ZN5mercs7uPlayer12FUN_00587470Ev
 005874b0,mercs::uPlayer::FUN_005874b0,_ZN5mercs7uPlayer12FUN_005874b0Ei
+00587660,mercs::GrappleActionCommandState::vf30,_ZN5mercs25GrappleActionCommandState4vf30EPNS_10uCharaBaseE
 00587730,mercs::uPlayer::FUN_00587730,_ZN5mercs7uPlayer12FUN_00587730Ef
 00587740,mercs::uPlayer::FUN_00587740,_ZN5mercs7uPlayer12FUN_00587740Ebb
 0058787c,mercs::uPlayer::FUN_0058787c,_ZN5mercs7uPlayer12FUN_0058787cEv

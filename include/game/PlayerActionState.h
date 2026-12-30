@@ -142,8 +142,13 @@ class GrappleActionCommandState : public LowerStateBase {
     virtual void vf2C(uCharaBase* chara);
     virtual void vf30(uCharaBase* chara);
 
-    char unk14[0x14];
+    s32 unk14; // probably which time to take
+    char unk18[8];
+    f32 unk20;
+    f32 unk24;
 };
+
+f32 FUN_0056a0f0(u32 id, s32 no); // probably a time of a character's class
 
 } // namespace mercs
 

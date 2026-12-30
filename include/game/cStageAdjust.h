@@ -44,7 +44,10 @@ class cStageAdjust : public MtObject {
     u8 unk40;
     char unk41[3];
     u32 unk44;
-    char unk48[0x28];
+    char unk48[4];
+    f32 unk4C;
+    f32 unk50;
+    char unk54[0x1c];
     bool unk70;
     u8 unk71;
     char unk72[2];

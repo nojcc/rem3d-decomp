@@ -3,6 +3,7 @@
 // to zero that only functions that are not written use.
 #include "game/PlayerActionState.h"
 
+#include "game/cSwitchParts.h"
 #include "game/uCharaBase.h"
 #include "game/uPlayer.h"
 
@@ -106,6 +107,26 @@ void ClimbOver::vf2C(uCharaBase* chara) {
             }
             break;
     }
+}
+
+void GrappleActionCommandState::vf30(uCharaBase* chara) {
+    uPlayer* player = static_cast<uPlayer*>(chara);
+    player->FUN_005839d4(this);
+    player->FUN_00586114(0);
+    player->FUN_005860a4(0);
+    player->mAttackCollision->FUN_005ed954(false);
+    uItem* item = player->mItemPack->vf18(player->mItemPack->unk2C);
+    if (item) {
+        item->putDraw(true);
+    }
+    player->mStageAdj->putUnk70(true);
+    player->mStageAdj->unk4C = unk20;
+    player->mStageAdj->unk50 = unk24;
+    player->mObjectAdj->FUN_005e8eac(8, -1);
+    player->FUN_00586568();
+    player->mSwitchParts->unk08 = 1;
+    player->unkED8 = 0;
+    player->FUN_00587730(FUN_0056a0f0(player->FUN_006fc83c(), unk14));
 }
 
 } // namespace mercs

@@ -2821,6 +2821,7 @@ address,name,unit
 00586630,_ZN5mercs7uPlayer12FUN_00586630Eh,src/game/uPlayer
 00586700,_ZN5mercs7uPlayer12FUN_00586700Ef,src/game/uPlayer
 0058670c,_ZN5mercs7uPlayer12FUN_0058670cEv,src/game/uPlayer
+00587660,_ZN5mercs25GrappleActionCommandState4vf30EPNS_10uCharaBaseE,src/game/PlayerActionState
 00587730,_ZN5mercs7uPlayer12FUN_00587730Ef,src/game/uPlayer
 0058787c,_ZN5mercs7uPlayer12FUN_0058787cEv,src/game/uPlayer
 005878ec,_ZN5mercs7uPlayer12FUN_005878ecEP9cResourcej,src/game/uPlayer
