@@ -75,7 +75,7 @@ bool uCharaBase::vf74(cResource* resource, u32 no) {
         return true;
     }
     if (isA<rCollisionAdjust>(resource)) {
-        const char* use = strchr(resource->mPath, '_');
+        const char* use = strrchr(resource->mPath, '_');
         if (use) {
             use++;
             if (!strcmp(use, "obj")) {
@@ -118,7 +118,7 @@ bool uCharaBase::vf74(cResource* resource, u32 no) {
         mCharaEffect->FUN_005c64e8(static_cast<rEffectListTable*>(resource));
     }
     if (isA<rEffectParamList>(resource)) {
-        const char* use = strchr(resource->mPath, '_');
+        const char* use = strrchr(resource->mPath, '_');
         if (use) {
             use++;
             if (!strcmp(use, "mot")) {

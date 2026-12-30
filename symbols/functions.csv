@@ -4,7 +4,8 @@ vaddr,name,mangled
 001015d0,FUN_001015d0,_Z12FUN_001015d0PwPKcj
 00101b18,qsort,qsort
 00101c1c,strtok,strtok
-00101c4c,strchr,strchr
+00101c28,strchr,strchr
+00101c4c,strrchr,strrchr
 00101e48,strncmp,strncmp
 00102110,__aeabi_memset,__aeabi_memset
 0010245c,__aeabi_vec_dtor_cookie,__aeabi_vec_dtor_cookie
