@@ -75,6 +75,10 @@ sCollision::cSbcRegistReserveInfo::~cSbcRegistReserveInfo() {
     releaseResource(unk04);
 }
 
+void sCollision::FUN_0016bd58(u32 index, u32 parts, const MtMatrix* matrix, bool flag) {
+    FUN_0015669c(index, parts, matrix, flag);
+}
+
 sCollision::cSbcMoveReserveInfoAll::~cSbcMoveReserveInfoAll() {
 }
 

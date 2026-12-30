@@ -915,6 +915,7 @@ class sCollision : public cSystem {
     void FUN_001730fc(u32 index, u32 parts, const MtMatrix& matrix, bool flag);
     void FUN_001658b4(u32 index, const MtMatrix& matrix, bool flag); // the same for the whole sbc
     void FUN_0015669c(u32 index, u32 parts, const MtMatrix* matrix, bool flag);
+    void FUN_0016bd58(u32 index, u32 parts, const MtMatrix* matrix, bool flag); // the same
     // Queues the same move for every part of an sbc whose entry in the mesh has this value at 0x44.
     void FUN_00158e94(u32 index, u32 value, const MtMatrix& matrix, bool flag);
     // Probably whether a moving part is to be tested against geometry.

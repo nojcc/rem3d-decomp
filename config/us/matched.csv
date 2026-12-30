@@ -268,6 +268,7 @@ address,name,unit
 0016a87c,_ZN10sCollision12FUN_0016a87cERK7MtRange,src/engine/sCollision
 0016b938,_ZN10rCollision12FUN_0016b938Ej,src/engine/rCollision
 0016b948,_ZN10sCollision12FUN_0016b948Ev,src/engine/sCollision
+0016bd58,_ZN10sCollision12FUN_0016bd58EjjPK8MtMatrixb,src/engine/sCollisionReserveInfo
 0016d768,_ZN10rCollision12FUN_0016d768Ej,src/engine/rCollision
 0016d784,_ZN10sCollision12FUN_0016d784Ej,src/engine/sCollision
 0016d7ac,_ZN10sCollision12FUN_0016d7acEv,src/engine/sCollision
