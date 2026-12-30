@@ -1229,12 +1229,16 @@ bool cParticleGenerator::FUN_002798bc(Unk0029262c* particle, Unk0028b260* record
 void cParticleGenerator::FUN_00277a58(const Unk002c9ff8* particle, MtVector3* points) {
     blendLine(particle, points);
 }
+#endif
 
+#ifdef NON_MATCHING
 // The same loop as FUN_00277a58's, for the points as they are drawn.
 void cParticleGenerator::FUN_00277b58(const Unk002c9ff8* particle, Unk00277b58* points) {
     blendLine(particle, points);
 }
+#endif
 
+#ifdef NON_MATCHING
 // The original has FUN_00277a58 built into it.
 void cParticleGenerator::FUN_0027aa78(const Unk002c9ff8* particle, MtVector3* points) {
     FUN_00277a58(particle, points);
@@ -1243,7 +1247,9 @@ void cParticleGenerator::FUN_0027aa78(const Unk002c9ff8* particle, MtVector3* po
         dropStart(points, range);
     }
 }
+#endif
 
+#ifdef NON_MATCHING
 // The original has FUN_00277b58 built into it.
 void cParticleGenerator::FUN_0027ac4c(const Unk002c9ff8* particle, Unk00277b58* points) {
     FUN_00277b58(particle, points);
