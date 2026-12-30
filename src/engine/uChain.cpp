@@ -2,10 +2,16 @@
 #include "engine/MtNew.h"
 #include "engine/MtPropertyList.h"
 #include "engine/Unk0017b300.h"
+#include "engine/Unk0066de50.h"
 #include "engine/sCollision.h"
 #include "engine/uModel.h"
 
 #include <float.h>
+
+// The next random number, from 0 up to 1. The name is ours.
+static inline f32 randomUnit() {
+    return static_cast<u16>(DAT_0090dc70.FUN_0066dd6c()) * (1.0f / 65536.0f);
+}
 
 uChain::MyDTI uChain::DTI("uChain", dtiOf<uJointAnimator>(), sizeof(uChain));
 
@@ -679,6 +685,114 @@ void uChain::vf24() {
     FUN_0062a210();
     unkD0 = MtVector3(mpTargetModel->unkB0.v[3].x, mpTargetModel->unkB0.v[3].y, mpTargetModel->unkB0.v[3].z);
 }
+
+// NON_MATCHING: every step is the original's and the length is the same, but some registers differ, and loads and sums
+// come in another order at the start, in the gust and its turn by the model's rotation, and where the joints are moved.
+#ifdef NON_MATCHING
+void uChain::FUN_0062b534(u32 no) {
+    const Unk006248ec::Info& info = mpChain->mpChainInfo[no];
+    f32 step = mCP.unk08 * info.unk14;
+    f32 time = mCP.mTimeScale * info.unk14;
+    const Unk006248ec::Node* node = info.getNodes();
+    Unk00613eac* state = mpNodes[no];
+    bool gust = false;
+    if (mCP.mExforceFlag) {
+        mCP.unk50 -= time;
+        if (mCP.unk50 < 0.0f) {
+            gust = true;
+            mCP.unk50 = mCP.mRandomForceStep;
+            mCP.unk4C = 0.0f;
+            state[0].unkA0.x = randomUnit() * mCP.mRandomExforce.x;
+            state[0].unkA0.y = randomUnit() * mCP.mRandomExforce.y;
+            state[0].unkA0.z = randomUnit() * mCP.mRandomExforce.z;
+        }
+        if (mCP.mRandomForceStep / time < 4.0f) {
+            mCP.unk4C = MT_PI * 0.5f;
+        } else {
+            mCP.unk4C += time * (MT_PI / mCP.mRandomForceStep);
+        }
+    }
+    for (u32 i = 0; i < info.mNodeNum; i++) {
+        if (node[i].unk00 & 1) {
+            state[i].unk60 = jointPos(node[i].mJointNo);
+        } else if (!mCP.mTransApplyWorld) {
+            state[i].unk60 += unkE0;
+        }
+        if (mCP.mExforceFlag) {
+            if (gust) {
+                if (mCP.mRandomDumpingFlag) {
+                    state[i].unkA0.x = randomUnit() * mCP.mRandomExforce.x;
+                    state[i].unkA0.y = randomUnit() * mCP.mRandomExforce.y;
+                    state[i].unkA0.z = randomUnit() * mCP.mRandomExforce.z;
+                } else {
+                    state[i].unkA0 = state[0].unkA0;
+                }
+            }
+            state[i].unk90 = mCP.mConstantExforce;
+            state[i].unk90 += state[i].unkA0 * sinf(mCP.unk4C);
+            if (!mCP.mExforceApplyWorld) {
+                state[i].unk90 = rotate(state[i].unk90, unkF0);
+            }
+        } else {
+            state[i].unk90 = DAT_008edab0;
+        }
+    }
+    if (!mForcedInvalid && mpColModel && mStaticColEnable) {
+        for (u32 i = 0; i < mCP.mColInfoNum; i++) {
+            if (mpColNodes[i].unk00 & 1) {
+                mpColNodes[i].unkD8 = mpColNodes[i].unkE8;
+                mpColNodes[i].unkA8 = mpColNodes[i].unkB8;
+                mpColNodes[i].unkF8 = 0.0f;
+            }
+        }
+    }
+    for (u32 k = 0; k < mCP.mSolve; k++) {
+        FUN_00624620();
+        for (u32 i = 0; i < info.mNodeNum; i++) {
+            const Unk006248ec::Info& chain = mpChain->mpChainInfo[no];
+            switch (chain.unk01) {
+                case 1:
+                    FUN_00629b64(no);
+                    break;
+                case 2:
+                    FUN_00629edc(no);
+                    break;
+            }
+            if (mColliderCollision) {
+                FUN_0062a3fc(no);
+            }
+            if (mStaticColEnable) {
+                FUN_006283e8(no);
+            }
+            if (mScrCollision) {
+                FUN_00624a4c(no);
+            }
+            FUN_00621c4c(no);
+            f32 h = step / (info.mNodeNum * mCP.mSolve);
+            for (u32 j = 0; j < info.mNodeNum; j++) {
+                if (!(node[j].unk00 & 1)) {
+                    if (node[j].unk30 > 0.0f) {
+                        state[j].unk50 += state[j].unk80 * (1.0f / node[j].unk30 * h);
+                    } else {
+                        state[j].unk50 += state[j].unk80 * h;
+                    }
+                    state[j].unk60 += state[j].unk50 * h;
+                }
+            }
+        }
+    }
+    for (u32 i = 0; i < info.mNodeNum; i++) {
+        state[i].unk50 *= 1.0f - step * node[i].unk3C;
+        f32 drag = mCP.mSpeedDump * info.unk18;
+        if (mCP.mRandomDumpingFlag) {
+            state[i].unk50 *= 1.0f - step * (static_cast<u16>(DAT_0090dc70.FUN_0066dd6c()) * drag * (1.0f / 65536.0f));
+        } else {
+            state[i].unk50 *= 1.0f - step * drag;
+        }
+    }
+    FUN_006259e0(no);
+}
+#endif
 
 void uChain::FUN_0062bf14(u32 num) {
     if (mForcedInvalid || !FUN_00621af8()) {

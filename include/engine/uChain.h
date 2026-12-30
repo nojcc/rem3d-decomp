@@ -30,7 +30,8 @@ class Unk006248ec : public cResource {
         u8 unk35; // 2: probably the links collide too, not only the joint
         char unk36[0x2];
         f32 unk38; // probably how thick the joint is
-        char unk3C[0x8];
+        f32 unk3C; // probably how much of its speed the joint loses in a second
+        char unk40[0x4];
         f32 unk44; // probably the joint's friction
         f32 unk48; // probably how much of its speed the joint loses
         f32 unk4C; // probably how hard the joint resists bending
@@ -44,7 +45,9 @@ class Unk006248ec : public cResource {
         u32 mNodeOffset; // from this Info to its first Node
         char unk08[0x8];
         f32 unk10; // probably how heavy the chain is
-        char unk14[0xC];
+        f32 unk14; // probably how fast time runs for the chain
+        f32 unk18; // probably how much the chain is slowed
+        char unk1C[0x4];
 
         const Node* getNodes() const {
             return reinterpret_cast<const Node*>(reinterpret_cast<const u8*>(this) + mNodeOffset);
@@ -123,7 +126,7 @@ class uChain : public uJointAnimator {
         char unk70[0x10];
         MtVector3 unk80; // probably what the joint is pushed by
         MtVector3 unk90; // probably a push still to be added
-        char unkA0[0x10];
+        MtVector3 unkA0; // probably the gust that pushes the joint
         // The joint's links to others of its chain.
         MtVector3 unkB0[4]; // probably the way to the other at rest
         f32 unkF0[4];       // probably how long the link is at rest
@@ -187,16 +190,20 @@ class uChain : public uJointAnimator {
     void FUN_0062a1c4(bool value);
 
     bool FUN_00621af8(); // whether the chains can be worked out, after taking up what changed
+    void FUN_00621c4c(u32 no);
     void FUN_00623dd8();
     void FUN_00624620();
     void FUN_00624a4c(u32 no);  // keeps a chain out of the sbcs
     void FUN_00624a44(u32 num); // the event "StabilizeForDemo"
     void FUN_00624fb0();
+    void FUN_006259e0(u32 no);
     void FUN_006273b4();
+    void FUN_006283e8(u32 no);
     void updateBounds();       // the name is ours
     void FUN_00629b64(u32 no); // adds up what pushes the joints of a chain
     void FUN_00629edc(u32 no); // pushes the joints of a chain outwards
     void FUN_0062a210();
+    void FUN_0062a3fc(u32 no);
     void FUN_0062b26c();        // makes mpColliderNode
     void FUN_0062b3b0();        // the event "Restart"
     void FUN_0062b534(u32 no);  // works out a chain
