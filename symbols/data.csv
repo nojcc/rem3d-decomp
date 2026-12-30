@@ -170,6 +170,7 @@ vaddr,name,unit
 00838dbc,.constdata,src/engine/cArea
 00838e1c,.constdata,src/engine/cGUIInstMessage
 0083955c,.constdata,src/engine/cGUIVariable
+00839600,.constdata,src/engine/cRemoteCall
 00839650,.constdata,src/engine/cResource
 008396d8,.constdata,src/engine/cUnit
 0083997c,DAT_0083997c,

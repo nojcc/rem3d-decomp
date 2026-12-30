@@ -475,6 +475,7 @@ address,name,unit
 001ca4fc,_ZN11cPrimBufferC1Ev,src/engine/cPrimBuffer
 001ca524,_ZN11cPrimBufferD0Ev,src/engine/cPrimBuffer
 001ca54c,_ZN11cPrimBuffernwEjj,src/engine/cPrimBuffer
+001ca5d0,_ZN11cRemoteCall4vf10EP14MtPropertyList,src/engine/cRemoteCall
 001ca690,_ZN11cRemoteCall5MyDTID1Ev,src/engine/cRemoteCall
 001ca8a0,_ZN11cRemoteCallC1Ev,src/engine/cRemoteCall
 001cb120,_ZN11rAIPathBase13HierarchyArea12FUN_001cb120Ej,src/engine/rAIPathBase

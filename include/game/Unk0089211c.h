@@ -13,7 +13,7 @@ struct Unk005861f4;
 struct Unk00586298;
 
 // The names of the members of the three calls are ours.
-class cPlayerDyingSyncData : public cRemoteCallWithUnk04<1> {
+class cPlayerDyingSyncData : public cRemoteCallWithAttribute<1> {
     MT_CLASS(cPlayerDyingSyncData)
 
     virtual void vf10(MtPropertyList* list);
@@ -36,13 +36,13 @@ class cPlayerRecoverySyncData : public cRemoteCall {
     virtual void vf1C();
 
     cPlayerRecoverySyncData() : unk08(0) {
-        unk04 = 0;
+        mAttribute = 0;
     }
 
     u16 unk08;
 };
 
-class cPlayerForceReloadSyncData : public cRemoteCallWithUnk04<1> {
+class cPlayerForceReloadSyncData : public cRemoteCallWithAttribute<1> {
     MT_CLASS(cPlayerForceReloadSyncData)
 
     virtual void vf10(MtPropertyList* list);
@@ -61,7 +61,7 @@ class cPlayerPadSyncData : public cRemoteCall {
     cPlayerPadSyncData()
         : mMoveAnalog(DAT_008be58c), mRotateAnalog(DAT_008be58c), mAimAnalog(DAT_008be58c), mWaistRotateX(0.0f),
           mIsRun(false), mIsAim(false) {
-        unk04 = 0;
+        mAttribute = 0;
     }
 
     MtVector2 mMoveAnalog;
