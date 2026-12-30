@@ -527,7 +527,7 @@ void uPlayer::FUN_00586630(u8 status) {
     u8 old = mActiveStatus;
     mActiveStatus = status;
     if (old != 1 && old != 2 && (mActiveStatus == 1 || mActiveStatus == 2)) {
-        unkE04.FUN_005f22a8(true, 0.0f);
+        unkE04.FUN_005f22a8(0.0f, true);
     } else {
         unkE04.FUN_005f22c8(false);
     }
@@ -538,7 +538,7 @@ void uPlayer::FUN_00586700(f32 angle) {
 }
 
 void uPlayer::FUN_00587730(f32 time) {
-    unkD54.FUN_005f22a8(true, time);
+    unkD54.FUN_005f22a8(time, true);
 }
 
 void uPlayer::FUN_0058787c() {
@@ -1050,7 +1050,7 @@ void uPlayer::FUN_005860a4(u8 status) {
     mObjectAdj->FUN_005e8eac(status ? 8 : 5, -1);
     if (mLowerStatus == 3) {
         if (old != 3) {
-            unkE14.FUN_005f22a8(true, 0.0f);
+            unkE14.FUN_005f22a8(0.0f, true);
         }
     } else {
         unkE14.FUN_005f22c8(false);

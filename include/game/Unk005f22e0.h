@@ -18,7 +18,7 @@ class Unk005f22e0 {
     f32 unk08;
     u32 unk0C;
 
-    void FUN_005f22a8(bool arg, f32 time); // probably starts it
+    void FUN_005f22a8(f32 time, bool arg); // probably starts it
     bool FUN_00715d6c() const;             // probably whether it has run out
     bool FUN_00715dd8() const;             // probably whether it is running
     f32 FUN_00715d7c() const;              // probably how much of the time has passed, from 0 to 1

@@ -329,7 +329,7 @@ void uWeapon::FUN_0058cb18(f32 frame) {
     if (frame == 0.0f) {
         frame = vfFC();
     }
-    unkF50.FUN_005f22a8(true, frame);
+    unkF50.FUN_005f22a8(frame, true);
     unkF50.FUN_005f22c8(true);
 }
 

@@ -287,7 +287,7 @@ void FallState::vf28(uCharaBase* chara) {
         case 0:
             if (ladder->unkD90.FUN_00715d6c()) {
                 cfc->FUN_005ed954(true);
-                ladder->unkD90.FUN_005f22a8(true, 0.2f);
+                ladder->unkD90.FUN_005f22a8(0.2f, true);
                 unk10 = 1;
             }
             break;
