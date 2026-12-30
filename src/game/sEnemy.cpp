@@ -36,6 +36,8 @@ static inline bool isRunning(f32 time) {
     return time > 0.0f;
 }
 
+MT_NEW_INSTANCE(sEnemy)
+
 sEnemy::sEnemy() : unk70(0), unk74(0) {
     unk1C.clear();
     mLodHigMaxNum = 4;

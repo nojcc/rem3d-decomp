@@ -5370,6 +5370,7 @@ address,name,unit
 0070bd7c,_ZNK5mercs25GrappleActionCommandState5MyDTI11newInstanceEv,src/game/PlayerActionState
 0070c160,_ZNK5mercs6FlyOut5MyDTI11newInstanceEv,src/game/PlayerActionState
 0070c1bc,_ZNK5mercs9ClimbOver5MyDTI11newInstanceEv,src/game/PlayerActionState
+0070c33c,_ZNK5mercs6sEnemy5MyDTI11newInstanceEv,src/game/sEnemy
 0070c37c,_ZNK5mercs6sEnemy6getDTIEv,src/game/sEnemy
 0070d3cc,_ZNK5mercs7uMajini5MyDTI11newInstanceEv,src/game/uMajini
 0070d710,_ZNK5mercs7uPlayer12FUN_0070d710Ev,src/game/uPlayer
