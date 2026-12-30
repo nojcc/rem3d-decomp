@@ -190,6 +190,7 @@ vaddr,name,unit
 00838ab8,.constdata,src/engine/uSoundStream
 00838b28,.constdata,src/engine/cAIFSM
 00838bf8,.constdata,src/engine/cAIPathTrace
+00838d48,.constdata,src/engine/cAISvUserProcess
 00838d7c,.constdata,src/engine/cAIUserProcessContainer
 00838dbc,.constdata,src/engine/cArea
 00838e1c,.constdata,src/engine/cGUIInstMessage
@@ -460,6 +461,7 @@ vaddr,name,unit
 0085bcc0,_ZTV15rLtSoundRequest,
 0085bda0,_ZTV15uCnsJointOffset,
 0085bed0,_ZTV16MtBlockAllocator,
+0085bfe4,_ZTV16cAISvUserProcess,
 0085c074,_ZTV16cParticleManager,
 0085c0d4,_ZTV16cRemoteProcedure,
 0085c440,_ZTV17CoprocessorObject,
@@ -748,6 +750,7 @@ vaddr,name,unit
 00861ed0,_ZTVN16MtBlockAllocator5MyDTIE,
 008620c8,_ZTVN16cAISvPathManager11ServiceInfoE,
 00862114,_ZTVN16cAISvPathManager9PartsInfoE,
+00862148,_ZTVN16cAISvUserProcess14UserObjectInfoE,
 00862190,_ZTVN16cParticleManager5MyDTIE,
 00862568,_ZTVN16rAIWayPointGraph4LinkE,
 008626b8,_ZTVN17MtGeomLineSegment5MyDTIE,
@@ -2062,6 +2065,8 @@ vaddr,name,unit
 0090e24c,_ZN16cAISvPathFinding3DTIE,
 0090e270,_ZN16cAISvPathFinding4Node3DTIE,
 0090e294,_ZN19cAISvNavPathFinding3DTIE,
+0090e36c,_ZN16cAISvUserProcess3DTIE,
+0090e390,_ZN16cAISvUserProcess14UserObjectInfo3DTIE,
 0090e3b4,_ZN23cAIUserProcessContainer3DTIE,
 0090e3d8,_ZN14cAIUserProcess3DTIE,
 0090e3fc,_ZN22cAIUserProcessCallback3DTIE,

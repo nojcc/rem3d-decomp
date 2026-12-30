@@ -18,8 +18,8 @@ class cAIUserProcess : public cAIObject {
     bool FUN_00225f40(MtObject* object, MtObject* parameter, cAIFSM::Core* core); // runs it, if vf1C allows it
 
     MtString mName;
-    u32 unk08; // vf1C refuses a null object if this is set
-    u32 unk0C; // vf1C wants a parameter if this is set, and none if not
+    const MtDTI* unk08; // probably the class of object it works on; vf1C refuses a null object if this is set
+    u32 unk0C;          // vf1C wants a parameter if this is set, and none if not
     u32 unk10;
     cAIUserProcess* mpNext;
 };

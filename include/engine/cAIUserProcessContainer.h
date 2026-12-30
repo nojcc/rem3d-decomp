@@ -26,8 +26,8 @@ class cAIUserProcessContainer : public cAIObject {
     MtString mName;
     cAIUserProcess* mpList;
     u32 unk0C;
-    u32 unk10;
-    u32 unk14;
+    cAIUserProcessContainer* unk10; // the one before it in the service's list
+    cAIUserProcessContainer* unk14; // the one after it
 };
 
 #endif

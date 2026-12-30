@@ -97,7 +97,7 @@ bool cAIUserProcessCallback::vf18(MtObject* object, MtObject* parameter, cAIFSM:
 
 // 00315f18. The original also checks the name for null, which MtString's assignment does not.
 #ifdef NON_MATCHING
-cAIUserProcessCallback::cAIUserProcessCallback(const char* name, u32 value08, Function function, u32 value0C) {
+cAIUserProcessCallback::cAIUserProcessCallback(const char* name, const MtDTI* value08, Function function, u32 value0C) {
     mpFunction = function;
     mName = name;
     unk0C = value0C;

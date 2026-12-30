@@ -9,7 +9,7 @@ class cAIUserProcessCallback : public cAIUserProcess {
 
     typedef bool (MtObject::*Function)(MtObject* parameter, cAIFSM::Core* core);
 
-    cAIUserProcessCallback(const char* name = 0, u32 value08 = 0, Function function = 0, u32 value0C = 0);
+    cAIUserProcessCallback(const char* name = 0, const MtDTI* value08 = 0, Function function = 0, u32 value0C = 0);
     virtual void vf10(MtPropertyList* list);
     virtual bool vf18(MtObject* object, MtObject* parameter, cAIFSM::Core* core);
 

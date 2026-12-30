@@ -10,6 +10,7 @@
 class cAIService : public cAIObject {
     MT_CLASS(cAIService)
 
+    cAIService();
     virtual ~cAIService();
     virtual void vf10(MtPropertyList* list);
     virtual void vf18();

@@ -386,6 +386,7 @@ class MtPropertyList : public MtObject {
     virtual ~MtPropertyList();
 
     MtProperty* FUN_00222d9c();                       // takes a property from the pool
+    void FUN_00223058();                              // probably gives the entries back to the pool
     MtProperty* FUN_006c34a8(const char* name) const; // finds one by name
     // Finds the newest entry of that type and name.
     MtProperty* FUN_006c344c(u32 type, const char* name) const;
