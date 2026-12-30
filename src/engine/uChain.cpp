@@ -55,8 +55,8 @@ uChain::uChain() {
     mpCollision = 0;
     mpColNodes = 0;
     mStaticColEnable = false;
-    unk198.unk10.min = DAT_008edab0;
-    unk198.unk10.max = DAT_008edab0;
+    unk198.mAABB.min = DAT_008edab0;
+    unk198.mAABB.max = DAT_008edab0;
     unk1C8 = 0;
     mDrawMode = 1;
     unk2F8.setUnk404(1);
@@ -378,8 +378,8 @@ void uChain::FUN_006273b4() {
                 }
                 MtVector3 half(info.unk20.x * 0.5f, info.unk20.y * 0.5f, info.unk20.z * 0.5f);
                 MtVector3 center(info.unk10.x, info.unk10.y, info.unk10.z);
-                shape->unk10.min = center - half;
-                shape->unk10.max = center + half;
+                shape->mAABB.min = center - half;
+                shape->mAABB.max = center + half;
                 delete mpColNodes[i].unk110;
                 mpColNodes[i].unk110 = shape;
                 break;
@@ -392,8 +392,8 @@ void uChain::FUN_006273b4() {
                 }
                 MtVector3 half(info.unk20.x * 0.5f, info.unk20.y * 0.5f, info.unk20.z * 0.5f);
                 MtVector3 center(info.unk10.x, info.unk10.y, info.unk10.z);
-                shape->unk10.min = center - half;
-                shape->unk10.max = center + half;
+                shape->mAABB.min = center - half;
+                shape->mAABB.max = center + half;
                 delete mpColNodes[i].unk110;
                 mpColNodes[i].unk110 = shape;
                 break;
@@ -425,8 +425,8 @@ void uChain::updateBounds() {
             min = MtVector3(MtMin(min.x, lo.x), MtMin(min.y, lo.y), MtMin(min.z, lo.z));
         }
     }
-    unk198.unk10.min = min;
-    unk198.unk10.max = max;
+    unk198.mAABB.min = min;
+    unk198.mAABB.max = max;
     if (mScrCollision) {
         Unk0017b300 param(0x7fffffff, COLLISION_FILTER, 0, 0, 10, 0, 1, 1, 0, true);
         param.FUN_0017b0a0(mSbcType, mSbcFilter, 1, 1);

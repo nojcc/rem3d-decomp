@@ -30,6 +30,14 @@ class Unk001a0bcc {
     static bool FUN_001bf2ac(const MtTriangle& triangle, const MtAABB& box);
     static bool FUN_001c0048(const MtTriangle& triangle, const MtTriangle& other);
     static bool FUN_001c4104(const MtAABB& box, const MtRay& ray);
+    static bool FUN_001c43b0(const MtAABB& box, const MtLine& line);
+    static bool FUN_001c461c(const MtAABB& box, const MtPlane& plane);
+    static bool FUN_001c3fb8(const MtAABB& box, const MtOBB& other);
+    // The first three of these pass a number on the stack to these, which take where to write it. Probably how far
+    // along the line, the ray and the segment they meet.
+    static bool FUN_001c43c0(const MtAABB& box, const MtLine& line, f32* t);
+    static bool FUN_001c4114(const MtAABB& box, const MtRay& ray, f32* t);
+    static bool FUN_001c3be0(const MtAABB& box, const MtLineSegment& segment, f32* t);
 
     // Whether a sphere and a shape meet.
     static bool FUN_001bfc80(const MtTriangle& triangle, const MtSphere& sphere);
@@ -110,6 +118,14 @@ class Unk001a0bcc {
     static bool FUN_001a7d00(const MtTriangle& triangle, const MtLineSegment& segment, MtRayHit* hit, f32* segmentT);
     static bool FUN_001aa9ac(const MtLineSegment& segment, const MtPlaneXZ& plane, f32* segmentT, MtRayHit* planeHit);
     static bool FUN_001b08d4(const MtAABB& box, const MtLineSegment& segment, MtRayHit* hit, f32* segmentT);
+    static bool FUN_001b1518(const MtAABB& box, const MtLine& line, MtRayHit* hit, f32* lineT);
+    static bool FUN_001b144c(const MtAABB& box, const MtRay& ray, MtRayHit* hit, f32* rayT);
+    static bool FUN_001a8db0(const MtTriangle& triangle, const MtAABB& box, MtRayHit* hit, MtRayHit* boxHit);
+    // What the flags are for is not known.
+    static bool FUN_001b15d8(const MtAABB& box, const MtPlane& plane, MtRayHit* hit, MtRayHit* planeHit, bool unk0);
+    static bool FUN_001b1b58(const MtAABB& box, const MtPlaneXZ& plane, MtRayHit* hit, MtRayHit* planeHit);
+    static bool FUN_001b21b0(const MtAABB& box, const MtAABB& other, MtRayHit* hit, MtRayHit* otherHit, bool unk0,
+                             bool unk1);
     // The plane's test; what the numbers other than segmentT are is not known.
     static bool FUN_00196944(const MtPlane& plane, const MtLineSegment& segment, f32* unk0, f32* unk1, MtRayHit* hit,
                              f32* segmentT, u32 unk2);
@@ -145,6 +161,21 @@ class Unk001a0bcc {
                              MtRayHit* boxHit);
     static bool FUN_001a42fc(const MtCapsule& capsule, const MtAABB& box, const MtVector3& move, f32* t, MtRayHit* hit,
                              MtRayHit* boxHit);
+    static bool FUN_0019ea58(const MtAABB& box, const MtSphere& sphere, const MtVector3& move, f32* t, MtRayHit* hit,
+                             MtRayHit* sphereHit);
+    static bool FUN_0019ebf4(const MtAABB& box, const MtCapsule& capsule, const MtVector3& move, f32* t, MtRayHit* hit,
+                             MtRayHit* capsuleHit);
+    static bool FUN_0019ede0(const MtAABB& box, const MtAABB& other, const MtVector3& move, f32* t, MtRayHit* hit,
+                             MtRayHit* otherHit);
+    static bool FUN_0019e61c(const MtAABB& box, const MtOBB& other, const MtVector3& move, f32* t, MtRayHit* hit,
+                             MtRayHit* otherHit);
+    static bool FUN_0019e7b0(const MtAABB& box, const MtPlane& plane, const MtVector3& move, f32* t, MtRayHit* hit,
+                             MtRayHit* planeHit);
+    static bool FUN_0019ed88(const MtAABB& box, const MtPlaneXZ& plane, const MtVector3& move, f32* t, MtRayHit* hit,
+                             MtRayHit* planeHit);
+    // unk0 is probably how close counts as meeting.
+    static bool FUN_0019e178(const MtAABB& box, const MtTriangle& triangle, const MtVector3& move, f32* t,
+                             MtRayHit* hit, MtRayHit* triangleHit, f32 unk0);
     static bool FUN_001a4664(const MtCapsule& capsule, const MtSphere& sphere, const MtVector3& move, f32* t,
                              MtRayHit* hit, MtRayHit* sphereHit);
     static bool FUN_001a49c4(const MtCapsule& capsule, const MtCapsule& other, const MtVector3& move, f32* t,
