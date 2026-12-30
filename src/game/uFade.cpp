@@ -64,7 +64,7 @@ void uFade::vf20() {
             bool end = unk11C.FUN_005e5334();
             s32 ratio = static_cast<s32>(unk11C.FUN_00715d7c() * 256.0f);
             blend(mCurColor, mSrcColor, mDstColor, ratio);
-            MtVector4 color = unk38;
+            MtVector4 color = mColor;
             color.w = (mCurColor.rgba >> 24) * (1.0f / 255.0f);
             FUN_0026d858(color);
             if (end) {
@@ -85,9 +85,9 @@ void uFade::vf18() {
     }
     mPriority = 0x07fffffe;
     mPass = 6;
-    unk10C = 1;
-    setUnk4C(Corner(0.0f, 0.0f));
-    setUnk54(Corner(1.0f, 1.0f));
+    mBlendType = 1;
+    setPos(Pair(0.0f, 0.0f));
+    setScale(Pair(1.0f, 1.0f));
 }
 
 uFade::uFade() {
