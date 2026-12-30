@@ -61,3 +61,14 @@ bool Unk001a0bcc::FUN_001c43b0(const MtAABB& box, const MtLine& line) {
     f32 t;
     return FUN_001c43c0(box, line, &t);
 }
+
+bool Unk001a0bcc::FUN_001a7d00(const MtTriangle& triangle, const MtLineSegment& segment, MtRayHit* hit, f32* segmentT) {
+    f32 unk0, unk1;
+    MtVector3 point;
+    return FUN_001966c0(triangle, segment, &point, &unk0, &unk1, hit, segmentT, 0);
+}
+
+bool Unk001a0bcc::FUN_001bdf5c(const MtTriangle& triangle, const MtLineSegment& segment) {
+    MtVector3 point;
+    return FUN_001bdf80(triangle, segment, &point);
+}

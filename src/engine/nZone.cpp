@@ -782,8 +782,8 @@ bool ShapeInfoPanel::vf24(const MtVector3& pos) const {
     halves[1].p0 = mVertex[2];
     halves[1].p1 = mVertex[3];
     halves[1].p2 = mVertex[1];
-    return MtTriangle::FUN_001bfdc0(halves[0], pos, 0.001f, true) ||
-           MtTriangle::FUN_001bfdc0(halves[1], pos, 0.001f, true);
+    return MtTriangle::FUN_001bfdc0(halves[0], pos, true, 0.001f) ||
+           MtTriangle::FUN_001bfdc0(halves[1], pos, true, 0.001f);
 }
 
 MtVector3 ShapeInfoPanel::vf34() const {

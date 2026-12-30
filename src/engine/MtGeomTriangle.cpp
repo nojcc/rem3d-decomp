@@ -2,8 +2,14 @@
 #include "engine/MtGeomTriangle.h"
 #include "engine/MtMatrix.h"
 #include "engine/MtPropertyList.h"
+#include "engine/MtTriangle.h"
+
+MtGeomTriangle::MyDTI MtGeomTriangle::DTI("MtGeomTriangle", dtiOf<MtGeomConvex>(), sizeof(MtGeomTriangle));
 
 MT_NEW_INSTANCE(MtGeomTriangle)
+
+MtGeomTriangle::MtGeomTriangle() : MtGeomConvex(11) {
+}
 
 MtGeomTriangle::~MtGeomTriangle() {
 }
@@ -50,12 +56,36 @@ void MtGeomTriangle::vf30(const MtGeometry& other) {
     mTriangle = static_cast<const MtGeomTriangle&>(other).mTriangle;
 }
 
+bool MtGeomTriangle::vf34(const MtVector3& point) const {
+    return MtTriangle::FUN_001bfdc0(mTriangle, point, true, 0.001f);
+}
+
+bool MtGeomTriangle::vf38(const MtLine& line) const {
+    return Unk001a0bcc::FUN_001bf984(mTriangle, line);
+}
+
 bool MtGeomTriangle::vf3C(const MtRay& ray) const {
     return Unk001a0bcc::FUN_001befac(mTriangle, ray);
 }
 
+bool MtGeomTriangle::vf40(const MtLineSegment& segment) const {
+    return Unk001a0bcc::FUN_001bdf5c(mTriangle, segment);
+}
+
+bool MtGeomTriangle::vf44(const MtSphere& sphere) const {
+    return Unk001a0bcc::FUN_001bfc80(mTriangle, sphere);
+}
+
+bool MtGeomTriangle::vf48(const MtCapsule& capsule) const {
+    return Unk001a0bcc::FUN_001bfcf0(mTriangle, capsule);
+}
+
 bool MtGeomTriangle::vf4C(const MtAABB& box) const {
     return Unk001a0bcc::FUN_001bf2ac(mTriangle, box);
+}
+
+bool MtGeomTriangle::vf50(const MtOBB& box) const {
+    return Unk001a0bcc::FUN_001be7fc(mTriangle, box);
 }
 
 bool MtGeomTriangle::vf54(const MtPlane& plane) const {
@@ -68,6 +98,34 @@ bool MtGeomTriangle::vf58(const MtPlaneXZ& plane) const {
 
 bool MtGeomTriangle::vf5C(const MtTriangle& other) const {
     return Unk001a0bcc::FUN_001c0048(mTriangle, other);
+}
+
+bool MtGeomTriangle::vf64(const MtLine& line, MtRayHit* hit) const {
+    return Unk001a0bcc::FUN_001a990c(mTriangle, line, hit, 0);
+}
+
+bool MtGeomTriangle::vf68(const MtRay& ray, MtRayHit* hit) const {
+    return Unk001a0bcc::FUN_001a86f4(mTriangle, ray, hit, 0);
+}
+
+bool MtGeomTriangle::vf6C(const MtLineSegment& segment, MtRayHit* hit) const {
+    return Unk001a0bcc::FUN_001a7d00(mTriangle, segment, hit, 0);
+}
+
+bool MtGeomTriangle::vf70(const MtSphere& sphere, MtRayHit* hit) const {
+    return Unk001a0bcc::FUN_001a9f90(mTriangle, sphere, hit, 0);
+}
+
+bool MtGeomTriangle::vf74(const MtCapsule& capsule, MtRayHit* hit) const {
+    return Unk001a0bcc::FUN_001aa0d4(mTriangle, capsule, hit, 0);
+}
+
+bool MtGeomTriangle::vf78(const MtAABB& box, MtRayHit* hit) const {
+    return Unk001a0bcc::FUN_001a8db0(mTriangle, box, hit, 0);
+}
+
+bool MtGeomTriangle::vf7C(const MtOBB& box, MtRayHit* hit) const {
+    return Unk001a0bcc::FUN_001a7d58(mTriangle, box, hit, 0);
 }
 
 bool MtGeomTriangle::vf80(const MtPlane& plane, MtRayHit* hit) const {

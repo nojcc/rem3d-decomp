@@ -41,6 +41,7 @@ class Unk001a0bcc {
 
     // Whether a sphere and a shape meet.
     static bool FUN_001bfc80(const MtTriangle& triangle, const MtSphere& sphere);
+    static bool FUN_001bf984(const MtTriangle& triangle, const MtLine& line);
     static bool FUN_001c46d0(const MtAABB& box, const MtSphere& sphere);
     static bool FUN_001c4aec(const MtSphere& sphere, const MtLineSegment& segment);
     static bool FUN_001c4b34(const MtSphere& sphere, const MtOBB& box);
@@ -66,6 +67,7 @@ class Unk001a0bcc {
     static bool FUN_001c3a00(const MtOBB& box, const MtOBB& other);
     static bool FUN_001c3fa8(const MtOBB& box, const MtAABB& other);
     static bool FUN_001bdf5c(const MtTriangle& triangle, const MtLineSegment& segment);
+    static bool FUN_001bdf80(const MtTriangle& triangle, const MtLineSegment& segment, MtVector3* point);
     static bool FUN_001c0a94(const MtLineSegment& segment, const MtRay& ray);
     static bool FUN_001c0acc(const MtLineSegment& segment, const MtLine& line);
     static bool FUN_001c0af8(const MtLineSegment& segment, const MtPlane& plane);
@@ -116,6 +118,11 @@ class Unk001a0bcc {
     static bool FUN_001b0640(const MtOBB& box, const MtOBB& other, MtRayHit* hit, MtRayHit* otherHit);
     static bool FUN_001b12c8(const MtAABB& box, const MtOBB& other, MtRayHit* hit, MtRayHit* otherHit);
     static bool FUN_001a7d00(const MtTriangle& triangle, const MtLineSegment& segment, MtRayHit* hit, f32* segmentT);
+    // point gets probably where they meet; what the other two numbers are is not known.
+    static bool FUN_001966c0(const MtTriangle& triangle, const MtLineSegment& segment, MtVector3* point, f32* unk0,
+                             f32* unk1, MtRayHit* hit, f32* segmentT, u32 unk2);
+    static bool FUN_001a86f4(const MtTriangle& triangle, const MtRay& ray, MtRayHit* hit, f32* rayT);
+    static bool FUN_001a990c(const MtTriangle& triangle, const MtLine& line, MtRayHit* hit, f32* lineT);
     static bool FUN_001aa9ac(const MtLineSegment& segment, const MtPlaneXZ& plane, f32* segmentT, MtRayHit* planeHit);
     static bool FUN_001b08d4(const MtAABB& box, const MtLineSegment& segment, MtRayHit* hit, f32* segmentT);
     static bool FUN_001b1518(const MtAABB& box, const MtLine& line, MtRayHit* hit, f32* lineT);

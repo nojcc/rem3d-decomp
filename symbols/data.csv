@@ -666,6 +666,7 @@ vaddr,name,unit
 008613ac,_ZTVN13uGUISubtitles9SubtitlesE,
 008613e0,_ZTVN13uSimpleEffect5MyDTIE,
 008613f4,_ZTVN13uSimpleEffect8ParticleE,
+00861468,_ZTVN14MtGeomTriangle5MyDTIE,
 008614cc,_ZTVN14cAITaskJobPrim5MyDTIE,
 00861558,_ZTVN14cPrimTexHandle5MyDTIE,
 008616b8,_ZTVN14rLtSoundReverb16cSoundReverbData5MyDTIE,

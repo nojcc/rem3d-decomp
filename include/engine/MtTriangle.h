@@ -49,7 +49,7 @@ struct MtTriangle {
         return (p.x - a.x) * (b.z - a.z) - (b.x - a.x) * (p.z - a.z);
     }
     // Probably whether the position lies on the triangle, within the tolerance; what the flag asks for is not known.
-    static bool FUN_001bfdc0(const MtTriangle& triangle, const MtVector3& pos, f32 tolerance, bool unk);
+    static bool FUN_001bfdc0(const MtTriangle& triangle, const MtVector3& pos, bool unk, f32 tolerance);
 };
 
 #endif

@@ -4,13 +4,11 @@
 #include "engine/MtIntersect.h"
 #include "engine/MtGeometry.h"
 #include "engine/MtRayY.h"
-#include "engine/MtIntersect.h"
 
 class MtGeomTriangle : public MtGeomConvex {
     MT_CLASS(MtGeomTriangle)
 
-    MtGeomTriangle() : MtGeomConvex(11) {
-    }
+    MtGeomTriangle();
     virtual ~MtGeomTriangle();
     virtual void vf10(MtPropertyList* list);
     virtual void vf18(Unk002223f4& source);
