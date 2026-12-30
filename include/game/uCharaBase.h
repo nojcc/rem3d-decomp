@@ -48,7 +48,8 @@ struct Unk00498bf0 {
     u32 unk5C; // flags
     char unk60[0x10];
     f32 unk70; // probably the damage
-    char unk74[0x14];
+    char unk74[0x10];
+    f32 unk84; // probably how long it holds what it struck
 };
 
 // A word read as an integer or as a number. The names are ours.

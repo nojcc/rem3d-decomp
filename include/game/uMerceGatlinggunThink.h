@@ -15,7 +15,7 @@ class uMerceGatlinggunThink : public uMerceThink {
     virtual ~uMerceGatlinggunThink();
     virtual void vf10(MtPropertyList* list);
     virtual void vf4C(u32 no, u32 arg, const void* param);
-    virtual void vf54();
+    virtual void vf54(uMerceEnemy* enemy, const Unk00498bf0* hit);
     virtual void vf58();
     virtual void vf5C();
     virtual void vf60();

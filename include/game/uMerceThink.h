@@ -7,6 +7,8 @@
 namespace mercs {
 
 class uCharaBase;
+class uMerceEnemy;
+struct Unk00498bf0;
 
 // Probably a value for each level and above: the first pair whose level is not below the one asked for counts.
 // The names are ours.
@@ -29,7 +31,7 @@ class uMerceThink : public uEnemyThink {
     virtual void vf4C(u32 no, u32 arg, const void* param); // probably enters the action of a number
     // The original has zero in the slot of vf50: nothing is known of its body.
     virtual void vf50();
-    virtual void vf54();
+    virtual void vf54(uMerceEnemy* enemy, const Unk00498bf0* hit); // probably told of a hit
     virtual void vf58();
     virtual void vf5C();
     virtual void vf60();

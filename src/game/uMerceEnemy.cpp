@@ -54,6 +54,53 @@ s8 uMerceEnemy::FUN_004f8540() {
     return 0;
 }
 
+#ifdef NON_MATCHING
+// The original puts zero in a register at the start and passes and stores it from there; here it is made twice, and
+// the registers follow from that.
+void uMerceEnemy::FUN_004f8868(const Unk00498bf0* hit) {
+    if (!hit) {
+        return;
+    }
+    if (!mpTarget) {
+        uCharaBase* other = hit->unk3C;
+        if (other && isPlayerId(other->FUN_006fc83c()) && (hit->unk3C->getPos() - getPos()).length() <= 5000.0f) {
+            uCharaBase* target = hit->unk3C;
+            unk1220->vf44(target);
+            FUN_004f3654(target, 15.0f, 10.0f);
+        }
+    }
+    if (unk1220) {
+        unk1220->vf54(this, hit);
+    }
+    if (mVitality <= 0.0f && !unk1121) {
+        FUN_004f1da8(hit, 0);
+        unk1121 = 1;
+    }
+    if (!(hit->unk58 & 8) || unk1190 <= 0.0f) {
+        if (hit->unk58 & 8) {
+            unk1190 = 10.0f / 60.0f;
+        }
+        unk118C = 1;
+    }
+    if (vfD0(*hit)) {
+        vfD4(*hit);
+    }
+    if (hit->unk5C & 0x600) {
+        FUN_004faac8();
+    }
+    uCharaBase* from = hit->unk38;
+    u8 player = 2;
+    if (from && isPlayerId(from->getDTI()->mID) && sPlayer::getInstance()->FUN_00572fec(from)) {
+        player = from->getSerialID();
+    }
+    f32 time = hit->unk84;
+    s8 no = player;
+    if (unk1178[no] <= 0.0f || unk1178[no] < time) {
+        unk1178[no] = time;
+    }
+}
+#endif
+
 s8 uMerceEnemy::FUN_004f8adc() {
     uCharaBase* player = FUN_004fcd1c(sNetworkManage::getInstance()->FUN_005e2e24());
     if (player) {

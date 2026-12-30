@@ -139,7 +139,7 @@ void uMerceGatlinggunThink::vf5C() {
     runOpeningSteps();
 }
 
-void uMerceGatlinggunThink::vf54() {
+void uMerceGatlinggunThink::vf54(uMerceEnemy* enemy, const Unk00498bf0* hit) {
 }
 
 void uMerceGatlinggunThink::FUN_0052f530() {

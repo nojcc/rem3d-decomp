@@ -3581,6 +3581,7 @@ vaddr,name,mangled
 004f8540,mercs::uMerceEnemy::FUN_004f8540,_ZN5mercs11uMerceEnemy12FUN_004f8540Ev
 004f87d8,mercs::uMerceEnemy::vfE0,_ZN5mercs11uMerceEnemy4vfE0Ej
 004f87e0,mercs::uMerceEnemy::FUN_004f87e0,_ZN5mercs11uMerceEnemy12FUN_004f87e0ERK9MtVector3j
+004f8868,mercs::uMerceEnemy::FUN_004f8868,_ZN5mercs11uMerceEnemy12FUN_004f8868EPKNS_11Unk00498bf0E
 004f8adc,mercs::uMerceEnemy::FUN_004f8adc,_ZN5mercs11uMerceEnemy12FUN_004f8adcEv
 004f8dec,mercs::uMerceEnemy::FUN_004f8dec,_ZN5mercs11uMerceEnemy12FUN_004f8decEv
 004f8e00,mercs::uMerceEnemy::vf74,_ZN5mercs11uMerceEnemy4vf74EP9cResourcej
@@ -3922,7 +3923,7 @@ vaddr,name,mangled
 0052aee4,mercs::uMerceBuiKichwaThink::FUN_0052aee4,_ZN5mercs20uMerceBuiKichwaThink12FUN_0052aee4Ev
 0052b00c,mercs::uMerceBuiKichwaThink::FUN_0052b00c,_ZN5mercs20uMerceBuiKichwaThink12FUN_0052b00cEv
 0052b164,mercs::uMerceBuiKichwaThink::FUN_0052b164,_ZN5mercs20uMerceBuiKichwaThink12FUN_0052b164Ej
-0052b1e8,mercs::uMerceBuiKichwaThink::vf54,_ZN5mercs20uMerceBuiKichwaThink4vf54Ev
+0052b1e8,mercs::uMerceBuiKichwaThink::vf54,_ZN5mercs20uMerceBuiKichwaThink4vf54EPNS_11uMerceEnemyEPKNS_11Unk00498bf0E
 0052b1ec,mercs::uMerceBuiKichwaThink::vf80,_ZN5mercs20uMerceBuiKichwaThink4vf80ERj
 0052b254,mercs::uMerceBuiKichwaThink::FUN_0052b254,_ZN5mercs20uMerceBuiKichwaThink12FUN_0052b254Ev
 0052b3fc,mercs::uMerceBuiKichwaThink::FUN_0052b3fc,_ZN5mercs20uMerceBuiKichwaThink12FUN_0052b3fcEv
@@ -3957,7 +3958,7 @@ vaddr,name,mangled
 0052eda0,mercs::uMerceGatlinggunThink::vf5C,_ZN5mercs21uMerceGatlinggunThink4vf5CEv
 0052ee00,mercs::uMerceGatlinggunThink::FUN_0052ee00,_ZN5mercs21uMerceGatlinggunThink12FUN_0052ee00Ej
 0052f530,mercs::uMerceGatlinggunThink::FUN_0052f530,_ZN5mercs21uMerceGatlinggunThink12FUN_0052f530Ev
-00530230,mercs::uMerceGatlinggunThink::vf54,_ZN5mercs21uMerceGatlinggunThink4vf54Ev
+00530230,mercs::uMerceGatlinggunThink::vf54,_ZN5mercs21uMerceGatlinggunThink4vf54EPNS_11uMerceEnemyEPKNS_11Unk00498bf0E
 005303c4,mercs::uMerceGatlinggunThink::vf80,_ZN5mercs21uMerceGatlinggunThink4vf80ERj
 0053042c,mercs::uMerceGatlinggunThink::vf4C,_ZN5mercs21uMerceGatlinggunThink4vf4CEjjPKv
 00530864,mercs::uMerceGatlinggunThink::vf10,_ZN5mercs21uMerceGatlinggunThink4vf10EP14MtPropertyList

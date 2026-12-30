@@ -225,7 +225,7 @@ u32 uMerceBuiKichwaThink::FUN_0052b164(u32 no) {
     return turn >= 0.0f ? 6 : 7;
 }
 
-void uMerceBuiKichwaThink::vf54() {
+void uMerceBuiKichwaThink::vf54(uMerceEnemy* enemy, const Unk00498bf0* hit) {
 }
 
 bool uMerceBuiKichwaThink::vf80(u32& no) {

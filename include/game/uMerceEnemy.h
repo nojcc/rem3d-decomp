@@ -81,7 +81,8 @@ class uMerceEnemy : public uEnemyBase {
     void FUN_004f9dc0(bool flag);
     bool FUN_004f90c4(); // whether it has somewhere to be added next
     bool FUN_004f9f94();
-    s8 FUN_004f8540(); // called through a table of members, as the next
+    void FUN_004f8868(const Unk00498bf0* hit); // probably what a hit does besides its damage
+    s8 FUN_004f8540();                         // called through a table of members, as the next
     s8 FUN_004f8adc();
     s8 FUN_004f9fc0();   // called through a table of members, as the one before
     bool FUN_004faa10(); // probably whether it has arrived where it was to be added
