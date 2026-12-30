@@ -193,7 +193,8 @@ class uMerceEnemy : public uEnemyBase {
     void FUN_004f8160();
     void FUN_004ed208(f32 value);
     bool FUN_004f8124(u32 shift); // probably a random check
-    u32 FUN_004fcd9c(u32 no);     // entry no of unk119C, or zero
+    bool FUN_004f20fc();
+    u32 FUN_004fcd9c(u32 no); // entry no of unk119C, or zero
     void FUN_004fcc18(u32 arg, const MtVector3& pos, f32 value1, f32 value2);
     bool FUN_004fc3f4();
 
