@@ -39,6 +39,10 @@ class sLtSound : public cSystem {
         virtual ~CategoryFilter();
         virtual void vf10(MtPropertyList* list);
 
+        f32 getFreq() const {
+            return mFreq;
+        }
+
         bool mEnable;
         u32 mType;
         u32 mFreq;
@@ -194,19 +198,26 @@ class sLtSound : public cSystem {
         u32 unk10;
     };
 
+    // What the settings of a reverb and of a category filter start with. The type and its names are ours.
+    struct SettingTarget {
+        static const u32 KIND_REVERB = 0;
+        static const u32 KIND_FILTER = 1;
+
+        u32 mKind;
+        u32 mIndex; // which of the reverbs or of the category filters
+    };
+
     // Probably one state of a reverb. The type and its names are ours.
-    struct ReverbSetting {
+    struct ReverbSetting : public SettingTarget {
         void reset() {
-            unk0 = 0;
-            mEnable = false;
-            unk4 = 0;
+            mKind = KIND_REVERB;
+            mEnable = 0;
+            mIndex = 0;
             mOutputLevel = 0.0f;
             mParam.reset();
         }
 
-        u32 unk0;
-        u32 unk4;
-        bool mEnable;
+        s8 mEnable;
         f32 mOutputLevel;
         Unk006911c4::Param mParam;
     };
@@ -570,14 +581,12 @@ class sLtSound : public cSystem {
     };
 
     // The same for a setting as a category filter and a voice's filter have it; the type and its names are ours.
-    struct FilterSlot {
-        u32 unk0;
-        u32 unk4;
+    struct FilterSlot : public SettingTarget {
         Unk0068a1dc::Setting mSetting;
 
         void reset() {
-            unk4 = 0;
-            unk0 = 1;
+            mIndex = 0;
+            mKind = KIND_FILTER;
             mSetting.reset();
         }
     };
@@ -757,6 +766,8 @@ class sLtSound : public cSystem {
     void FUN_0068d0c0(); // not written
     void FUN_0069155c(); // not written
 
+    // Reads the values the reverb or the category filter that a setting is about has now into the setting.
+    void FUN_0068e730(SettingTarget* setting);
     void FUN_0068f400(u32 no, bool enable);
     // The listening matrix of a listener, and setting it.
     MtMatrix FUN_0071d684(u32 no) const;

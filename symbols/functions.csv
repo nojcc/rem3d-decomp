@@ -5185,6 +5185,7 @@ vaddr,name,mangled
 0068e2b8,sLtSound::Voice::vf0C,_ZN8sLtSound5Voice4vf0CEv
 0068e318,sLtSound::Voice::FUN_0068e318,_ZN8sLtSound5Voice12FUN_0068e318Ev
 0068e6dc,sLtSound::Voice::vf14,_ZN8sLtSound5Voice4vf14Ev
+0068e730,sLtSound::FUN_0068e730,_ZN8sLtSound12FUN_0068e730EPNS_13SettingTargetE
 0068e89c,sLtSound::vf18,_ZN8sLtSound4vf18Ev
 0068eb94,sLtSound::Reverb::setDensity,_ZN8sLtSound6Reverb10setDensityEf
 0068ebf4,sLtSound::Reverb::setERLevel,_ZN8sLtSound6Reverb10setERLevelEf

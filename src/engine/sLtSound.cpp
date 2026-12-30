@@ -649,6 +649,42 @@ s8 sLtSound::Reverb::isEnable() const {
     return mEnable;
 }
 
+void sLtSound::FUN_0068e730(SettingTarget* setting) {
+    if (!setting) {
+        return;
+    }
+    switch (setting->mKind) {
+        case SettingTarget::KIND_FILTER:
+            if (setting->mIndex < CATEGORY_FILTER_COUNT) {
+                FilterSlot* slot = static_cast<FilterSlot*>(setting);
+                const CategoryFilter& filter = mFilter[setting->mIndex];
+                slot->mSetting.mOn = filter.mEnable;
+                slot->mSetting.mType = filter.mType;
+                slot->mSetting.mFrequency = filter.getFreq();
+                slot->mSetting.mGain = filter.mGain;
+                slot->mSetting.mQ = filter.mQ;
+            }
+            break;
+        case SettingTarget::KIND_REVERB: {
+            ReverbSetting* state = static_cast<ReverbSetting*>(setting);
+            if (state->mIndex < REVERB_COUNT) {
+                const Reverb& reverb = mReverb[state->mIndex];
+                state->mEnable = reverb.isEnable();
+                state->mParam.mInitialDelay = reverb.getInitialDelay();
+                state->mParam.mReverbDelay = reverb.getReverbDelay();
+                state->mParam.mReverbTime = reverb.getReverbTime();
+                state->mParam.mRoomSize = reverb.getRoomSize();
+                state->mParam.mHighDamping = reverb.getHighDamping();
+                state->mParam.mDensity = reverb.getDensity();
+                state->mParam.mERLevel = reverb.getERLevel();
+                state->mParam.mFRLevel = reverb.getFRLevel();
+                state->mOutputLevel = reverb.getOutputLevel();
+            }
+            break;
+        }
+    }
+}
+
 bool sLtSound::FUN_00683544() {
     return false;
 }

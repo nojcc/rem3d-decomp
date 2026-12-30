@@ -3948,6 +3948,7 @@ address,name,unit
 0068e2b8,_ZN8sLtSound5Voice4vf0CEv,src/engine/sLtSound
 0068e318,_ZN8sLtSound5Voice12FUN_0068e318Ev,src/engine/sLtSound
 0068e6dc,_ZN8sLtSound5Voice4vf14Ev,src/engine/sLtSound
+0068e730,_ZN8sLtSound12FUN_0068e730EPNS_13SettingTargetE,src/engine/sLtSound
 0068e89c,_ZN8sLtSound4vf18Ev,src/engine/sLtSound
 0068eb94,_ZN8sLtSound6Reverb10setDensityEf,src/engine/sLtSound
 0068ebf4,_ZN8sLtSound6Reverb10setERLevelEf,src/engine/sLtSound
