@@ -257,6 +257,8 @@
     {"file": "include/engine/nDrawTexture.h", "symbol": "Texture::Texture data", "kind": "param", "count": 2, "reason": "The image's initial bytes, whose layout depends on the format."},
     {"file": "include/engine/nDrawTexture.h", "symbol": "Unk008be748 unk18", "kind": "field", "reason": "Raw graphics memory: the next buffer's memory, or a block given back."},
     {"file": "include/engine/nDrawTexture.h", "symbol": "Unk008be748::FUN_005f8a54 buffer", "kind": "param", "reason": "Raw graphics memory: the next buffer's memory, or a block given back."},
+    {"file": "include/engine/nDrawTexture.h", "symbol": "Unk008be748::FUN_005f8a6c FUN_005f8a6c", "kind": "return", "reason": "A buffer of memory with no type of its own: the object hands it out and takes it back."},
+    {"file": "include/engine/nDrawTexture.h", "symbol": "Texture::Unk005ff2a8 unk0", "kind": "field", "reason": "The pixels of a locked image, whose type is that of its format: callers write them as words or as bytes."},
     {"file": "include/engine/nYuv.h", "symbol": "YuvBuffer mpData", "kind": "field", "reason": "A raw image buffer of mSize bytes."},
     {"file": "include/engine/rNavigationMesh.h", "symbol": "rNavigationMesh::nodeData unk2C", "kind": "field", "reason": "A stream-loaded array with its count beside it, freed by the destructor; its elements are not identified."},
     {"file": "include/engine/rNavigationMesh.h", "symbol": "rNavigationMesh::nodeData unk34", "kind": "field", "reason": "A stream-loaded array with its count beside it, freed by the destructor; its elements are not identified."},

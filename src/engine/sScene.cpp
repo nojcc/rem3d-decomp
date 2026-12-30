@@ -1,8 +1,12 @@
+#include "engine/MtColor.h"
 #include "engine/MtPropertyList.h"
-#include "engine/sApp.h"
+#include "engine/Unk0066de50.h"
 #include "engine/cResource.h"
 #include "engine/nDrawTexture.h"
+#include "engine/rTexture.h"
+#include "engine/sApp.h"
 #include "engine/sLtShader.h"
+#include "engine/sResource.h"
 #include "engine/sScene.h"
 #include "engine/uFilter.h"
 #include "engine/uFog.h"
@@ -70,6 +74,129 @@ sScene::sScene(u32 unitNum, u32 entityNum) {
     unk568[3] = FUN_0061ce78(3, sLtShader::getInstance()->unk2C[9].unk0);
     sApp::mpInstance->FUN_00470b34(2, MtProperty(this, "TextureDetail", &mTextureDetail), sDetailItems, 0, 0, 1);
     sApp::mpInstance->FUN_00470b34(2, MtProperty(this, "TextureMipLimite", &mTextureMipLimit), sMipLimitItems, 0, 0, 1);
+}
+#endif
+
+#ifdef NON_MATCHING
+// The last table's code differs in two places: its two constants lie the other way round, and the
+// original puts the index of the first step in the register of the count.
+void sScene::FUN_0061f974() {
+    memset(unk534, 0, sizeof(unk534));
+    unk55C =
+        static_cast<rTexture*>(sResource::getInstance()->vf30(rTexture::DTI, "system\\texture\\sysfont_BM_NOMIP", 1));
+    unk560 =
+        static_cast<rTexture*>(sResource::getInstance()->vf30(rTexture::DTI, "system\\texture\\DefaultCube_CM", 1));
+    unk564 = static_cast<rTexture*>(
+        sResource::getInstance()->vf30(rTexture::DTI, "system\\texture\\HbmIcon_GSM_HQ_NOMIP", 1));
+    unk534[3] = unk55C ? unk55C->mpTexture : 0;
+    if (unk534[3]) {
+        unk534[3]->FUN_006023ec();
+    }
+    unk534[5] = unk560 ? unk560->mpTexture : 0;
+    if (unk534[5]) {
+        unk534[5]->FUN_006023ec();
+    }
+    unk118[0] = Unk008be748::getInstance()->FUN_005f8a6c(0, 1, 2048, 128);
+    unk118[1] = Unk008be748::getInstance()->FUN_005f8a6c(1, 1, 2048, 128);
+    u32 mode = 3; // Probably how the small textures can be locked.
+    {
+        nDraw::Texture* texture = new (16) nDraw::Texture(8, 8, 1, 1, 6, 0, 0, mode, 0, 0, 0);
+        nDraw::Texture::Unk005ff2a8 map = texture->FUN_005ff2a8(0, 3, 0);
+        u32* pixels = static_cast<u32*>(map.unk0);
+        for (u32 i = 0; i < 16; i++) {
+            pixels[i] = 0xffffffff;
+        }
+        texture->FUN_005ff620(0);
+        unk534[0] = texture;
+    }
+    {
+        nDraw::Texture* texture = new (16) nDraw::Texture(8, 8, 1, 1, 10, 0, 0, mode, 0, 0, 0);
+        nDraw::Texture::Unk005ff2a8 map = texture->FUN_005ff2a8(0, 3, 0);
+        u32* pixels = static_cast<u32*>(map.unk0);
+        for (u32 i = 0; i < 32; i++) {
+            pixels[i] = 0x80808080;
+        }
+        texture->FUN_005ff620(0);
+        unk534[1] = texture;
+    }
+    {
+        nDraw::Texture* texture = new (16) nDraw::Texture(8, 8, 1, 1, 6, 0, 0, mode, 0, 0, 0);
+        nDraw::Texture::Unk005ff2a8 map = texture->FUN_005ff2a8(0, 3, 0);
+        u32* pixels = static_cast<u32*>(map.unk0);
+        memset(pixels, 0, 64);
+        texture->FUN_005ff620(0);
+        unk534[2] = texture;
+    }
+    // Which of a pixel's four neighbours it is in a block of two by two, probably for a dither.
+    u8 pattern[8 * 8];
+    for (u32 y = 0; y < 8; y++) {
+        for (u32 x = 0; x < 8; x++) {
+            u8 value = 0;
+            if (x & ~y & 1) {
+                value = 2;
+            }
+            if (y & ~x & 1) {
+                value = 3;
+            }
+            if (x & y & 1) {
+                value = 1;
+            }
+            pattern[y * 8 + x] = value;
+        }
+    }
+    {
+        nDraw::Texture* texture = new (16) nDraw::Texture(8, 8, 1, 1, 6, 0, 0, mode, 0, 0, 0);
+        nDraw::Texture::Unk005ff2a8 map = texture->FUN_005ff2a8(0, 3, 0);
+        u8* pixels = static_cast<u8*>(map.unk0);
+        for (s32 i = 0; i < 64; i++) {
+            s32 x = (i & 1) | ((static_cast<u32>(i) >> 1) & 2) | (i / 8 * 2 & 4);
+            s32 y = ((static_cast<u32>(i) >> 1) & 1) | ((i / 8 & 1) << 1) | (i / 8 & 4);
+            *pixels++ = pattern[(7 - y) * 8 + x] << 1;
+        }
+        texture->FUN_005ff620(0);
+        unk534[8] = texture;
+    }
+    {
+        nDraw::Texture* texture = new (16) nDraw::Texture(8, 8, 1, 1, 3, 0, 0, mode, 0, 0, 0);
+        nDraw::Texture::Unk005ff2a8 map = texture->FUN_005ff2a8(0, 3, 0);
+        u32* pixels = static_cast<u32*>(map.unk0);
+        for (s32 i = 0; i < 64; i++) {
+            s32 x = (i & 1) | ((static_cast<u32>(i) >> 1) & 2) | (i / 8 * 2 & 4);
+            s32 y = ((static_cast<u32>(i) >> 1) & 1) | ((i / 8 & 1) << 1) | (i / 8 & 4);
+            u32 value = pattern[(7 - y) * 8 + x];
+            *pixels++ = value << 25 | value << 16 | value << 9 | 0xff;
+        }
+        texture->FUN_005ff620(0);
+        unk534[9] = texture;
+    }
+    {
+        Unk0066de50 random(12345);
+        nDraw::Texture* texture = new (16) nDraw::Texture(32, 32, 1, 1, 6, 0, 0, mode, 0, 0, 0);
+        nDraw::Texture::Unk005ff2a8 map = texture->FUN_005ff2a8(0, 3, 0);
+        u32* pixels = static_cast<u32*>(map.unk0);
+        for (u32 i = 0; i < 256; i++) {
+            pixels[i] = MtColor(random.FUN_0066dd6c() >> 8, random.FUN_0066dd6c() >> 8, random.FUN_0066dd6c() >> 8,
+                                random.FUN_0066dd6c() >> 8)
+                            .rgba;
+        }
+        texture->FUN_005ff620(0);
+        unk534[4] = texture;
+    }
+    // A table of the graphics hardware: a falling line, and the step to each next value.
+    {
+        f32 table[512];
+        s16 num = 256;
+        f32 step = 1.0f / 256.0f;
+        f32 x = 0.0f;
+        for (s32 i = 0; i <= num; i++) {
+            table[i] = 1.0f - x;
+            x += step;
+        }
+        for (s32 i = num - 1; i >= 0; i--) {
+            table[num + i] = table[i + 1] - table[i];
+        }
+        unk534[6] = new (16) nDraw::Texture(512, 1, 1, 13, 0, 0, 1, 0, 0, table);
+    }
 }
 #endif
 

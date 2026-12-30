@@ -5484,6 +5484,7 @@ vaddr,name,mangled
 005f2308,mercs::Unk005e535c::~Unk005e535c,_ZN5mercs11Unk005e535cD1Ev
 005f230c,mercs::Unk005f22e0::~Unk005f22e0,_ZN5mercs11Unk005f22e0D1Ev
 005f8a54,Unk008be748::FUN_005f8a54,_ZN11Unk008be74812FUN_005f8a54EjjPv
+005f8a6c,Unk008be748::FUN_005f8a6c,_ZN11Unk008be74812FUN_005f8a6cEjjjj
 005f90f8,nDraw::SamplerState::SamplerState,_ZN5nDraw12SamplerStateC1ERKNS0_4DescE
 005f9658,nDraw::SamplerState::operator new,_ZN5nDraw12SamplerStatenwEjj
 005f9690,nDraw::VertexBuffer::FUN_005f9690,_ZN5nDraw12VertexBuffer12FUN_005f9690Ei
@@ -5511,8 +5512,10 @@ vaddr,name,mangled
 005fdd54,nDraw::Texture::FUN_005fdd54,_ZN5nDraw7Texture12FUN_005fdd54Ejjjj
 005fde28,nDraw::Texture::vf10,_ZN5nDraw7Texture4vf10EP14MtPropertyList
 005fec1c,nDraw::Texture::FUN_005fec1c,_ZN5nDraw7Texture12FUN_005fec1cEj
+005ff2a8,nDraw::Texture::FUN_005ff2a8,_ZN5nDraw7Texture12FUN_005ff2a8Ejjj
 005ff4ac,nDraw::Texture::FUN_005ff4ac,_ZN5nDraw7Texture12FUN_005ff4acEjjjjjjjjjPKv
 005ff61c,nDraw::Texture::MyDTI::~MyDTI,_ZN5nDraw7Texture5MyDTID1Ev
+005ff620,nDraw::Texture::FUN_005ff620,_ZN5nDraw7Texture12FUN_005ff620Ej
 005ff674,nDraw::Texture::FUN_005ff674,_ZN5nDraw7Texture12FUN_005ff674EjjPKv
 00600930,nDraw::Texture::Texture,_ZN5nDraw7TextureC1EPKcS2_jjjjjjjj
 00600a2c,nDraw::Texture::Texture,_ZN5nDraw7TextureC1EjjjjjjjjjPKv
@@ -6294,6 +6297,7 @@ vaddr,name,mangled
 0066dcb4,sEffect::FUN_0066dcb4,_ZN7sEffect12FUN_0066dcb4Ej
 0066dcc0,Unk0066de50::FUN_0066dcc0,_ZN11Unk0066de5012FUN_0066dcc0Ej
 0066dd6c,Unk0066de50::FUN_0066dd6c,_ZN11Unk0066de5012FUN_0066dd6cEv
+0066dda4,Unk0066de50::Unk0066de50,_ZN11Unk0066de50C1Ej
 0066de50,Unk0066de50::Unk0066de50,_ZN11Unk0066de50C1Ev
 0066def8,Unk0066def8::Unk0066def8,_ZN11Unk0066def8C1Ev
 0066e958,MtString::FUN_0066e958,_ZN8MtString12FUN_0066e958EPKc

@@ -18,7 +18,8 @@ class Unk008be748 {
     u8 unk20;
     u8 unk21;
 
-    void FUN_005f8a54(u32 arg0, u32 arg1, void* buffer); // probably takes a buffer back
+    void FUN_005f8a54(u32 arg0, u32 arg1, void* buffer);         // probably takes a buffer back
+    void* FUN_005f8a6c(u32 arg0, u32 arg1, u32 size, u32 align); // probably makes a buffer
 };
 
 // Probably two functions of the graphics library that delete names.
@@ -123,6 +124,13 @@ class Texture : public Buffer {
         u32 unk4; // probably the number of rows
     };
 
+    // Probably where the pixels of a locked level lie, and the bytes of a row and of a slice.
+    struct Unk005ff2a8 {
+        void* unk0;
+        u32 unk4;
+        u32 unk8;
+    };
+
     // Probably other views of the image.
     struct Unk00600bb4 {
         u8 unk00[0x18];
@@ -197,6 +205,8 @@ class Texture : public Buffer {
     void FUN_005ff4ac(u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, u32 arg6, u32 arg7, u32 arg8,
                       const void* data); // probably makes the image
     void FUN_005ff674(u32 arg0, u32 arg1, const void* data);
+    Unk005ff2a8 FUN_005ff2a8(u32 level, u32 mode, u32 arg2); // probably locks a level
+    void FUN_005ff620(u32 level);                            // probably unlocks it
 
     u32 unk1C0 : 16;  // probably the width
     u32 unk1C16 : 13; // probably the height
