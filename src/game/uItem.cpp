@@ -77,7 +77,8 @@ void uItem::vf10(MtPropertyList* list) {
 #endif
 
 // NON_MATCHING: the original stores the base's vtable into the call when it goes out of scope, as if cRemoteCall's
-// destructor had a body; this is 4 bytes short.
+// destructor had a body; this is 4 bytes short. It also keeps 0 and two constants in other registers: 33 words of 109
+// differ.
 #ifdef NON_MATCHING
 void uItem::FUN_00561428() {
     if ((getBeFlag() == 2 || getBeFlag() == 1) && unkE24 &&
@@ -190,7 +191,7 @@ bool uItem::FUN_005621e4() {
 }
 
 // NON_MATCHING: the original gives 0 and the first fraction other registers, orders the operands of a multiply-add and
-// some argument loads differently and passes 8 to vf40 last. 144 words against 143, 59 off.
+// some argument loads differently and passes 8 to vf40 last. 144 words against 143, 57 off.
 #ifdef NON_MATCHING
 void uItem::vf8C() {
     if (unkD58 != 3 && unkD5C.FUN_00715dd8()) {

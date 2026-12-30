@@ -267,7 +267,7 @@ uWeapon* sItem::FUN_005605a8(uCharaBase* owner, uWeapon* source, bool create) {
 #endif
 
 #ifdef NON_MATCHING
-// The original keeps the kind and the owner in each other's register. 27 words of 158 differ.
+// The original keeps the kind and the owner in each other's register. 28 words of 158 differ.
 uWeapon* sItem::UnkE4::FUN_0055faf8(u32 id, uCharaBase* owner, uCoord* parent, s32 joint) {
     uWeapon* item = 0;
     if (!unk04 || !owner) {
