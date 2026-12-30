@@ -65,11 +65,13 @@ class uMajini : public uMerceEnemy {
     bool FUN_00578c80(u32 no, u32 attr, f32 interp, f32 frame, f32 speed); // probably plays a motion with its voice
     bool FUN_00578f30(); // probably whether the target is within walking range of a parasite
     void FUN_00577dbc(u32 state, u32 arg1);
-    void FUN_0057d4b8(u32 id);    // probably sets the second weapon, if the first allows it
-    void FUN_0057d7fc();          // probably shows the parts of a cephalo
-    void FUN_0057d93c();          // probably shows the parts of a duvalia
-    void FUN_0057e0e8();          // probably puts both weapons away
-    void FUN_0057e2f0(bool on);   // probably starts or ends the effects of its weapon
+    void FUN_0057d4b8(u32 id);  // probably sets the second weapon, if the first allows it
+    void FUN_0057d7fc();        // probably shows the parts of a cephalo
+    void FUN_0057d93c();        // probably shows the parts of a duvalia
+    void FUN_0057e0e8();        // probably puts both weapons away
+    void FUN_0057e2f0(bool on); // probably starts or ends the effects of its weapon
+    void FUN_0057e368(const MtVector3& from, const MtVector3& to); // probably bends its waist towards a point
+    void FUN_0057e430(u32 id);    // probably sets its weapon to one that its kind can hold
     u32 FUN_0057e424();           // the getter of "PlagaType"
     void FUN_0057e630(u32 type);  // the setter of "PlagaType"
     void FUN_0057e77c(bool move); // probably takes the second weapon out

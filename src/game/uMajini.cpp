@@ -562,6 +562,105 @@ void uMajini::FUN_0057d4b8(u32 id) {
     }
 }
 
+#ifdef NON_MATCHING
+// The original places the upper half of each kind's compares after the next kind's test.
+void uMajini::FUN_0057e430(u32 id) {
+    unk1394 = ID_NONE;
+    if ((FUN_006fc83c() & ID_CHARACTER_MASK) == ID_MAJINI) {
+        switch (id) {
+            case ID_NONE:
+            case ID_WP_AXE:
+            case ID_WP_BOTTLE:
+            case ID_WP_SHOVEL:
+            case ID_WP_PICKAXE:
+            case ID_WP_DYNAMITE:
+            case ID_WP_BOW_GUN:
+                unk1394 = id;
+                return;
+        }
+        switch (FUN_004f8518(5)) {
+            case 0:
+                unk1394 = ID_NONE;
+                break;
+            case 1:
+                unk1394 = ID_WP_AXE;
+                break;
+            case 2:
+                unk1394 = ID_WP_BOTTLE;
+                break;
+            case 3:
+                unk1394 = ID_WP_SHOVEL;
+                break;
+            case 4:
+                unk1394 = ID_WP_PICKAXE;
+                break;
+        }
+    } else if ((FUN_006fc83c() & ID_CHARACTER_MASK) == ID_MAJINI_ARMED) {
+        switch (id) {
+            case ID_WP_STUN_ROD:
+            case ID_WP_COMBAT_KNIFE:
+            case ID_WP_RKT_LAUNCHER_EM:
+                unk1394 = id;
+                return;
+        }
+        switch (FUN_004f8518(2)) {
+            case 0:
+                unk1394 = ID_WP_STUN_ROD;
+                break;
+            case 1:
+                unk1394 = ID_WP_COMBAT_KNIFE;
+                break;
+        }
+    } else if ((FUN_006fc83c() & ID_CHARACTER_MASK) == ID_MAJINI_EVIL_BELIEVER) {
+        switch (id) {
+            case ID_NONE:
+            case ID_WP_DYNAMITE2:
+            case ID_WP_FLAIL:
+            case ID_WP_SCYTHE:
+            case ID_WP_BOW_GUN2:
+            case ID_WP_RKT_LAUNCHER_EM2:
+                unk1394 = id;
+                return;
+        }
+        switch (FUN_004f8518(3)) {
+            case 0:
+                unk1394 = ID_NONE;
+                break;
+            case 1:
+                unk1394 = ID_WP_FLAIL;
+                break;
+            case 2:
+                unk1394 = ID_WP_SCYTHE;
+                break;
+        }
+    }
+}
+#endif
+
+// The angle stays within 60 degrees of level and moves by no more than 2 degrees at a time.
+void uMajini::FUN_0057e368(const MtVector3& from, const MtVector3& to) {
+    f32 limit = 1.0471977f;
+    f32 upper = mWaistRotate.x + 0.03490659f;
+    f32 lower = mWaistRotate.x - 0.03490659f;
+    MtVector3 d = to - from;
+    f32 y = d.y;
+    d.y = 0.0f;
+    f32 angle = -atan2f(y, d.length());
+    if (angle > limit) {
+        angle = limit;
+    }
+    if (angle < -limit) {
+        angle = -limit;
+    }
+    if (angle > upper) {
+        angle = upper;
+    }
+    if (angle < lower) {
+        angle = lower;
+    }
+    mWaistRotate.x = angle;
+}
+
 void uMajini::vf134() {
     if (FUN_006fc83c() == ID_MAJINI_BIGMAN) {
         return;
