@@ -628,9 +628,12 @@ class Layout:
             if w == "<":
                 break
             name.append(w)
-        name = "".join(name).lstrip(":")
+        written = "".join(name)
+        name = written.lstrip(":")
         if name.startswith("@"):
             return self.ix.types.get(name[1:])
+        if written.startswith("::"):
+            return self.ix.types.get(name)
         prefixes = self.scopes(ctx) if bases else ["::".join([*ctx.scope][:n]) for n in range(len(ctx.scope), -1, -1)]
         for p in prefixes:
             full = p + "::" + name if p else name

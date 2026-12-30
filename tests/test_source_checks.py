@@ -202,6 +202,15 @@ def test_duplicate_layouts_unknown_type():
     assert kinds(duplicate_layouts, {"include/engine/a.h": code}) == ["unknown-layout"]
 
 
+def test_duplicate_layouts_global_base():
+    # a class derived from the global class of its own name, one class in between
+    code = (
+        "struct S {\n    u32 a, b;\n};\nnamespace n {\nstruct Mid : ::S {\n};\nstruct S : Mid {\n};\n}\n"
+        "struct Same {\n    n::S s;\n    u32 c;\n};\nstruct Other {\n    u32 a, b, c;\n};\n"
+    )
+    assert [f.symbol for f in duplicate_layouts.find_in({"include/engine/a.h": code})] == ["Same", "Other"]
+
+
 LESSER = "static inline f32 lesser(f32 a, f32 b) {\n    return a < b ? a : b;\n}\n"
 HELPERS = {
     "macro": {"a.h": "#define LIMIT 10\n", "b.cpp": "#define LIMIT 10\n"},

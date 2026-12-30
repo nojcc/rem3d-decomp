@@ -131,6 +131,8 @@ def base_of(decl, known):
     """The base's full name, looked up as C++ does: from the class outwards, in each enclosing class and its bases."""
     if not decl["base"]:
         return None
+    if decl["base"].startswith("::"):
+        return decl["base"][2:]
     for depth in range(len(decl["scope"]), -1, -1):
         outer, seen = "::".join(decl["scope"][:depth]), set()
         while outer not in seen:
