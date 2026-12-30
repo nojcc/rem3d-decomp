@@ -47,7 +47,9 @@ class cAIPathTrace : public cAIAStar {
     virtual MtObject* vf24(u32 no);
     virtual void vf28();
     virtual void vf2C();
-    virtual void vf30();
+    // Gives some of the curve's points, from the first one named, the node under them; the node is looked for between
+    // two points of the walk.
+    virtual void vf30(u32 from, u32 to, u32 first, MtArray& curve);
     virtual void vf34();
     virtual void vf38();
     virtual void vf3C();

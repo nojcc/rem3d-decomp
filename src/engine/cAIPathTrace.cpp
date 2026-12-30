@@ -1,4 +1,7 @@
+#include "engine/MtIntersect.h"
 #include "engine/MtPropertyList.h"
+#include "engine/MtRayY.h"
+#include "engine/MtTriangle.h"
 #include "engine/cAIFieldPathTrace.h"
 #include "engine/cAINavMultiPathTrace.h"
 #include "engine/cAINavPathTrace.h"
@@ -26,6 +29,9 @@ MT_NEW_INSTANCE(cAIPathTrace::TracePoint)
 MT_NEW_INSTANCE(cAINavMultiPathTrace::MultiTracePoint)
 MT_NEW_INSTANCE(cAIFieldPathTrace::FieldTracePoint)
 #endif
+
+void cAIPathTrace::vf30(u32 from, u32 to, u32 first, MtArray& curve) {
+}
 
 cAIPathTrace::cAIPathTrace() : unk108(false), unk198(false) {
     unkA0.mFunction = static_cast<void (MtObject::*)()>(&cAIPathTrace::vf48);
@@ -262,6 +268,72 @@ void cAIFieldPathTrace::vf18(cAITaskJobPrimList* list) {
         new (16) cAITaskJobPrim(this, static_cast<void (MtObject::*)()>(&cAIFieldPathTrace::FUN_00268544), 0));
     list->FUN_00273e18(
         new (16) cAITaskJobPrim(this, static_cast<void (MtObject::*)()>(&cAIFieldPathTrace::FUN_00268074), 1));
+}
+
+#ifdef NON_MATCHING
+// The address of the zero vector is kept in a register over the loops, where the original loads it at each use: the
+// first walk point then does not get a register, and the corners are read by predicated loads and not by branches.
+void cAINavPathTrace::vf30(u32 from, u32 to, u32 first, MtArray& curve) {
+    const cAISvNavPathFinding* service = static_cast<const cAISvNavPathFinding*>(unk158);
+    if (!service) {
+        service =
+            static_cast<const cAISvNavPathFinding*>(sAI::getInstance()->FUN_00467908(&cAISvNavPathFinding::DTI, 0));
+    }
+    if (!service) {
+        return;
+    }
+    const TracePoint* start = static_cast<const TracePoint*>(unk108.mpArray[from]);
+    const TracePoint* end = static_cast<const TracePoint*>(unk108.mpArray[to]);
+    const u32 last = first + mNumberOfCurvePoint;
+    for (u32 i = first; i < last; i++) {
+        TracePoint* point = static_cast<TracePoint*>(curve.mpArray[i]);
+        const MtVector3 pos = point->unk10;
+        u32 no = start->unk08;
+        const u32 stop = end->unk08;
+        for (; no <= stop; no++) {
+            const cAISvPathFinding::Node* node = static_cast<const cAISvPathFinding::Node*>(FUN_0066fe08(no, true));
+            const cAISvNavPathFinding::Polygon* polygon = service->getPolygon(node->unk06);
+            const u16* corners = polygon->unk08;
+            const MtTriangle triangle(service->getVertex(corners[0]), service->getVertex(corners[1]),
+                                      service->getVertex(corners[2]));
+            const MtPlane& plane = triangle.getPlane();
+            MtRayHit hit;
+            Unk001a0bcc::FUN_001b4e14(plane, pos, &hit);
+            if (MtTriangle::FUN_001bfdc0(triangle, hit.pos, true, 0.001f)) {
+                point->unk08 = no;
+                break;
+            }
+        }
+    }
+}
+#endif
+
+bool cAINavPathTrace::FUN_0024a048(const MtLineSegment& a, const MtLineSegment& b, u32 axis) {
+    MtVector3 along, fromStart, fromEnd, other, toStart, toEnd;
+    along = a.p1 - a.p0;
+    fromStart = a.p1 - b.p0;
+    fromEnd = a.p1 - b.p1;
+    other = b.p1 - b.p0;
+    toStart = b.p1 - a.p0;
+    toEnd = b.p1 - a.p1;
+    f32 sideStart, sideEnd, otherStart, otherEnd;
+    if (axis == 0) {
+        sideStart = along.y * fromStart.z - along.z * fromStart.y;
+        sideEnd = along.y * fromEnd.z - along.z * fromEnd.y;
+        otherStart = other.y * toStart.z - other.z * toStart.y;
+        otherEnd = other.y * toEnd.z - other.z * toEnd.y;
+    } else if (axis == 1) {
+        sideStart = along.x * fromStart.z - along.z * fromStart.x;
+        sideEnd = along.x * fromEnd.z - along.z * fromEnd.x;
+        otherStart = other.x * toStart.z - other.z * toStart.x;
+        otherEnd = other.x * toEnd.z - other.z * toEnd.x;
+    } else {
+        sideStart = along.x * fromStart.y - along.y * fromStart.x;
+        sideEnd = along.x * fromEnd.y - along.y * fromEnd.x;
+        otherStart = other.x * toStart.y - other.y * toStart.x;
+        otherEnd = other.x * toEnd.y - other.y * toEnd.x;
+    }
+    return !(sideStart * sideEnd <= 0.0f && otherStart * otherEnd <= 0.0f);
 }
 
 void cAINavMultiPathTrace::FUN_002fe41c() {

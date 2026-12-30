@@ -589,6 +589,7 @@ vaddr,name,mangled
 001b1b58,Unk001a0bcc::FUN_001b1b58,_ZN11Unk001a0bcc12FUN_001b1b58ERK6MtAABBRK9MtPlaneXZP8MtRayHitS7_
 001b1e94,Unk001a0bcc::FUN_001b1e94,_ZN11Unk001a0bcc12FUN_001b1e94ERK6MtAABBRK9MtVector3P8MtRayHit
 001b21b0,Unk001a0bcc::FUN_001b21b0,_ZN11Unk001a0bcc12FUN_001b21b0ERK6MtAABBS2_P8MtRayHitS4_bb
+001b4e14,Unk001a0bcc::FUN_001b4e14,_ZN11Unk001a0bcc12FUN_001b4e14ERK7MtPlaneRK9MtVector3P8MtRayHit
 001b4f58,MtGeomSphere::vf6C,_ZNK12MtGeomSphere4vf6CERK13MtLineSegmentP8MtRayHit
 001b4f64,Unk001a0bcc::FUN_001b4f64,_ZN11Unk001a0bcc12FUN_001b4f64ERK8MtSphereRK13MtLineSegmentP8MtRayHitPf
 001b50d0,MtGeomSphere::vf68,_ZNK12MtGeomSphere4vf68ERK5MtRayP8MtRayHit
@@ -1032,6 +1033,7 @@ vaddr,name,mangled
 001e8860,cAIPathTrace::TracePoint::MyDTI::~MyDTI,_ZN12cAIPathTrace10TracePoint5MyDTID1Ev
 001e88ac,cAIPathTrace::TracePoint::~TracePoint,_ZN12cAIPathTrace10TracePointD0Ev
 001e88d4,cAIPathTrace::FUN_001e88d4,_ZN12cAIPathTrace12FUN_001e88d4Ev
+001e92ec,cAIPathTrace::vf30,_ZN12cAIPathTrace4vf30EjjjR7MtArray
 001e92f0,cAIPathTrace::vf48,_ZN12cAIPathTrace4vf48Ev
 001e93c4,cAIPathTrace::vf10,_ZN12cAIPathTrace4vf10EP14MtPropertyList
 001e9ba8,cAIPathTrace::vf54,_ZN12cAIPathTrace4vf54Ev
@@ -1586,7 +1588,7 @@ vaddr,name,mangled
 00245898,MtHeapAllocator::memAlloc,_ZN15MtHeapAllocator8memAllocEjjj
 002458a4,MtHeapAllocator::~MtHeapAllocator,_ZN15MtHeapAllocatorD0Ev
 00245af4,cAINavPathTrace::vf40,_ZN15cAINavPathTrace4vf40EP8MtObjectPf
-00245bcc,cAINavPathTrace::vf30,_ZN15cAINavPathTrace4vf30Ev
+00245bcc,cAINavPathTrace::vf30,_ZN15cAINavPathTrace4vf30EjjjR7MtArray
 00245e84,cAINavPathTrace::vf18,_ZN15cAINavPathTrace4vf18EP18cAITaskJobPrimList
 00245fd0,cAINavPathTrace::vf24,_ZN15cAINavPathTrace4vf24Ej
 00246024,cAINavPathTrace::FUN_00246024,_ZN15cAINavPathTrace12FUN_00246024Ev
@@ -1599,6 +1601,7 @@ vaddr,name,mangled
 00247214,cAINavPathTrace::FUN_00247214,_ZN15cAINavPathTrace12FUN_00247214ERK9MtVector3
 002488d0,cAINavPathTrace::FUN_002488d0,_ZN15cAINavPathTrace12FUN_002488d0ERK9MtVector3
 0024a044,cAINavPathTrace::MyDTI::~MyDTI,_ZN15cAINavPathTrace5MyDTID1Ev
+0024a048,cAINavPathTrace::FUN_0024a048,_ZN15cAINavPathTrace12FUN_0024a048ERK13MtLineSegmentS2_j
 0024a1cc,cAINavPathTrace::~cAINavPathTrace,_ZN15cAINavPathTraceD0Ev
 0024a1f8,cAIWayPathTrace::FUN_0024a1f8,_ZN15cAIWayPathTrace12FUN_0024a1f8Ev
 0024a6e0,cAIWayPathTrace::vf18,_ZN15cAIWayPathTrace4vf18EP18cAITaskJobPrimList

@@ -759,6 +759,7 @@ address,name,unit
 001df438,_ZN12MtGeomSphereD0Ev,src/engine/MtGeomSphere
 001df460,_ZN12MtGeomSphereD1Ev,src/engine/MtGeomSphere
 001e88ac,_ZN12cAIPathTrace10TracePointD0Ev,src/engine/cAIPathTrace
+001e92ec,_ZN12cAIPathTrace4vf30EjjjR7MtArray,src/engine/cAIPathTrace
 001e9f30,_ZN12cAIPathTraceC1Ev,src/engine/cAIPathTrace
 001ed274,_ZN12cGUIInstNull11setDrawPassEj,src/engine/cGUIInstance
 001ed28c,_ZN12cGUIInstNull12FUN_001ed28cERK9MtVector4,src/engine/cGUIInstance
@@ -1187,6 +1188,7 @@ address,name,unit
 00246288,_ZN15cAINavPathTrace4vf4CEPK8MtObjectS2_PbS3_S2_,src/engine/cAIPathTrace
 002462ec,_ZN15cAINavPathTrace4vf50EPtPK11Unk0066ee18j,src/engine/cAIPathTrace
 0024a044,_ZN15cAINavPathTrace5MyDTID1Ev,src/engine/cAIPathTrace
+0024a048,_ZN15cAINavPathTrace12FUN_0024a048ERK13MtLineSegmentS2_j,src/engine/cAIPathTrace
 0024a1cc,_ZN15cAINavPathTraceD0Ev,src/engine/cAIPathTrace
 0024a6e0,_ZN15cAIWayPathTrace4vf18EP18cAITaskJobPrimList,src/engine/cAIPathTrace
 0024b40c,_ZN15cGUIInstMessage12FUN_0024b40cEb,src/engine/cGUIInstMessage
