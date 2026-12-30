@@ -16,7 +16,7 @@ class sMakeNoiseManager : public cSystem {
         return MtSingleton<sMakeNoiseManager>::sInstances.mp[0];
     }
 
-    void FUN_005a87cc(const MtVector3& pos, bool arg);
+    void FUN_005a87cc(const MtVector3& pos, s32 level);
 
     char unk14[0x594];
 };

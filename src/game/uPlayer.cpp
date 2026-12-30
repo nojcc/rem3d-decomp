@@ -3,6 +3,7 @@
 #include "engine/Unk001c4810.h"
 #include "engine/MtMath.h"
 #include "engine/sMain.h"
+#include "engine/Unk0066de50.h"
 #include "engine/sPad.h"
 #include "game/FrameTime.h"
 #include "game/PlayerActionState.h"
@@ -10,6 +11,7 @@
 #include "game/Unk0089211c.h"
 #include "game/Unk005f205c.h"
 #include "game/cAttackParam.h"
+#include "game/cMotionBlendProc.h"
 #include "game/cDyingControl.h"
 #include "game/cFightCollision.h"
 #include "game/cGameFlags.h"
@@ -25,19 +27,33 @@
 #include "game/uCameraManage.h"
 #include "game/uCnsWaistControl.h"
 #include "game/uItem.h"
+#include "game/sItem.h"
+#include "game/sMakeNoiseManager.h"
 #include "game/uLaserSight.h"
 #include "game/uWeapon.h"
+#include "game/uWpShotGun.h"
+#include "game/weaponKinds.h"
 
 extern template class MtSingleton<mercs::sActionCommand>;
 extern template class MtSingleton<mercs::sGameConfig>;
 extern template class MtSingleton<mercs::sGameEffect>;
 extern template class MtSingleton<mercs::sIDCockpit>;
+extern template class MtSingleton<mercs::sMakeNoiseManager>;
 extern template class MtSingleton<mercs::Unk008d5820>;
 extern template class MtSingleton<mercs::sNetworkManage>;
 extern template class MtSingleton<mercs::sSoundManager>;
 
 extern const char DAT_00815ab8[]; // the path of this file, for the checks
 extern const u32 DAT_00812518;    // probably the buttons of an action command
+
+#ifdef NON_MATCHING
+// Probably the angles that the pellets of a shot spread by, in degrees: the least and the most off the line, then
+// round it from the pellet's place in the ring.
+extern const s32 DAT_00815094;
+extern const s32 DAT_00815098;
+extern const s32 DAT_0081509c;
+extern const s32 DAT_008150a0;
+#endif
 
 namespace mercs {
 
@@ -173,6 +189,112 @@ f32 uPlayer::FUN_00582c70(const MtVector3& target) {
         angle = 0.0f;
     }
     return angle;
+}
+#endif
+
+#ifdef NON_MATCHING
+// A random number from min to max. The name is ours.
+static inline s32 randomRange(s32 min, s32 max) {
+    return min + DAT_0090dc70.FUN_0066dd6c() % (max - min + 1);
+}
+
+// Probably where shell no leaves the launcher that fires two from, and which way. A member of uWpGndLauncher2Way,
+// which is not declared.
+void FUN_0051b2b8(uWeapon* launcher, u32 no, MtVector3* pos, MtVector3* dir);
+
+// The noise a shot makes, by its weapon.
+static inline void makeShotNoise(const uWeapon* weapon, const MtVector3& pos) {
+    struct Noise {
+        Noise(bool (*isOfWeapon)(u32 id), s8 level) : isOfWeapon(isOfWeapon), level(level) {
+        }
+
+        bool (*isOfWeapon)(u32 id);
+        s8 level;
+    };
+    const Noise noises[] = {
+        Noise(FUN_005d9aa8, 2), Noise(FUN_005d9ac4, 2), Noise(FUN_005d9a68, 3), Noise(FUN_005d9a48, 2),
+        Noise(FUN_005d9a28, 2), Noise(FUN_005d9a08, 2), Noise(FUN_005d9a88, 3),
+    };
+    for (const Noise* noise = noises; noise != noises + 7; noise++) {
+        if (noise->isOfWeapon(weapon->FUN_006fc83c())) {
+            sMakeNoiseManager::getInstance()->FUN_005a87cc(pos, noise->level);
+            return;
+        }
+    }
+}
+
+// The original's frame is 8 bytes larger, with the weapon and the vectors elsewhere in it, and registers differ. In
+// the loop it reads the least number of each range before the random number is drawn, where here it is read after.
+void uPlayer::FUN_005879cc() {
+    uWeapon* weapon = static_cast<uWeapon*>(mItemPack->vf18(mItemPack->unk2C));
+    MtVector3 muzzle = unkDE0->FUN_004f5ea0();
+    MtVector3 pos = muzzle;
+    MtVector3 dir = unkDE0->FUN_004f5e70();
+    if (getIdCategory(weapon->FUN_006fc83c()) != ID_CATEGORY_WEAPON) {
+        return;
+    }
+    bool isSpread = (weapon->unkE30 & 0x40) != 0;
+    u32 flags = weapon->unkD54 ? weapon->unkD54->mFlag : 0;
+    if (flags & 0x3a400) {
+        if (weapon->FUN_006fc83c() == ID_WP_GND_LAUNCHER_2WAY) {
+            MtVector3 pos0;
+            MtVector3 pos1;
+            MtVector3 dir0;
+            MtVector3 dir1;
+            FUN_0051b2b8(weapon, 0, &pos0, &dir0);
+            sItem::mpInstance->FUN_005607b0(this, weapon, &pos0, &dir0);
+            FUN_0051b2b8(weapon, 1, &pos1, &dir1);
+            sItem::mpInstance->FUN_005607b0(this, weapon, &pos1, &dir1);
+        } else {
+            sItem::mpInstance->FUN_005607b0(this, weapon, &pos, &dir);
+        }
+    } else if (!(flags & 8)) {
+        if (flags & 0x1000) {
+            sItem::mpInstance->FUN_0055e670(this, weapon);
+        } else {
+            if (isSpread) {
+                pos = muzzle + dir * (1.0f / dir.length() * 100.0f);
+            }
+            sItem::mpInstance->FUN_00560aa4(this, weapon, &pos, &dir);
+        }
+    }
+
+    if (isSpread) {
+        s32 num = static_cast<uWpShotGun*>(weapon)->vf10C();
+        for (s32 i = 0; i < num; i++) {
+            f32 off = randomRange(DAT_00815094, DAT_00815098) * MT_DEG_TO_RAD;
+            f32 angle = static_cast<s32>(360 * i / num + 360 / num / 2 + randomRange(DAT_0081509c, DAT_008150a0)) *
+                        MT_DEG_TO_RAD;
+            dir = unkDE0->FUN_004f5f3c(off * (fabsf(cosf(angle) * 0.5f) + 0.7f), angle);
+            pos = muzzle + dir * (1.0f / dir.length() * 100.0f);
+            sItem::mpInstance->FUN_00560aa4(this, weapon, &pos, &dir);
+        }
+    }
+
+    u32 shake = 0;
+    if (getIdKind(weapon->FUN_006fc83c()) == ID_WP_SHG_M37) {
+        shake = 0x2000;
+    }
+    if (getIdKind(weapon->FUN_006fc83c()) == ID_WP_MGN_M29) {
+        shake = 0x2001;
+    }
+    if (getIdKind(weapon->FUN_006fc83c()) == ID_WP_RKT_LAUNCHER) {
+        shake = 0x2002;
+    }
+    if (getIdKind(weapon->FUN_006fc83c()) == ID_WP_GND_LAUNCHER_EXP) {
+        shake = 0x2003;
+    }
+    if (shake != 0) {
+        uCamera* camera = static_cast<sGameCamera*>(DAT_008be7a8)->FUN_005b989c();
+        if (camera && camera->getDTI()->mID == uCameraManage::DTI.mID) {
+            uCameraManage* manage = static_cast<uCameraManage*>(camera);
+            if (manage->FUN_005bdb80()) {
+                static_cast<cMotionBlendProc*>(manage->FUN_005bdb80())->vf54(shake, mPos);
+            }
+        }
+    }
+
+    makeShotNoise(weapon, mPos);
 }
 #endif
 

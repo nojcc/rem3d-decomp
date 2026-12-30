@@ -2654,6 +2654,7 @@ vaddr,name,mangled
 004f5ea0,mercs::uLaserSight::FUN_004f5ea0,_ZN5mercs11uLaserSight12FUN_004f5ea0Ev
 004f5ed0,mercs::uLaserSight::FUN_004f5ed0,_ZN5mercs11uLaserSight12FUN_004f5ed0Eb
 004f5ee8,mercs::uLaserSight::FUN_004f5ee8,_ZN5mercs11uLaserSight12FUN_004f5ee8Eb
+004f5f3c,mercs::uLaserSight::FUN_004f5f3c,_ZN5mercs11uLaserSight12FUN_004f5f3cEff
 004f78d4,mercs::uLaserSight::FUN_004f78d4,_ZN5mercs11uLaserSight12FUN_004f78d4EPNS_10uCharaBaseE
 004f7918,mercs::uLaserSight::uLaserSight,_ZN5mercs11uLaserSightC1Ev
 004f7a5c,mercs::uLaserSight::operator new,_ZN5mercs11uLaserSightnwEjj
@@ -3789,6 +3790,7 @@ vaddr,name,mangled
 005879a0,mercs::uPlayer::FUN_005879a0,_ZN5mercs7uPlayer12FUN_005879a0Ev
 005879a8,mercs::uPlayer::FUN_005879a8,_ZN5mercs7uPlayer12FUN_005879a8ERK9MtVector3f
 005879c8,mercs::uPlayer::FUN_005879c8,_ZN5mercs7uPlayer12FUN_005879c8Ej
+005879cc,mercs::uPlayer::FUN_005879cc,_ZN5mercs7uPlayer12FUN_005879ccEv
 00588194,mercs::uPlayer::FUN_00588194,_ZN5mercs7uPlayer12FUN_00588194EPKNS_11Unk00498bf0E
 00588270,mercs::uPlayer::FUN_00588270,_ZN5mercs7uPlayer12FUN_00588270Ev
 005884d8,mercs::uPlayer::FUN_005884d8,_ZN5mercs7uPlayer12FUN_005884d8Ej
@@ -3973,7 +3975,7 @@ vaddr,name,mangled
 005a8274,mercs::cMoviePlayer::FUN_005a8274,_ZN5mercs12cMoviePlayer12FUN_005a8274Ev
 005a82c0,mercs::cMoviePlayer::FUN_005a82c0,_ZN5mercs12cMoviePlayer12FUN_005a82c0EPKc
 005a8438,mercs::cMoviePlayer::FUN_005a8438,_ZN5mercs12cMoviePlayer12FUN_005a8438Ev
-005a87cc,mercs::sMakeNoiseManager::FUN_005a87cc,_ZN5mercs17sMakeNoiseManager12FUN_005a87ccERK9MtVector3b
+005a87cc,mercs::sMakeNoiseManager::FUN_005a87cc,_ZN5mercs17sMakeNoiseManager12FUN_005a87ccERK9MtVector3i
 005a8b5c,mercs::cSkillPack::vf10,_ZN5mercs10cSkillPack4vf10EP14MtPropertyList
 005a8bb0,mercs::cSkillPack::FUN_005a8bb0,_ZN5mercs10cSkillPack12FUN_005a8bb0Ev
 005a8bd4,mercs::cSkillPack::MyDTI::~MyDTI,_ZN5mercs10cSkillPack5MyDTID1Ev
@@ -4111,6 +4113,7 @@ vaddr,name,mangled
 005b972c,mercs::rCameraBase::rCameraBase,_ZN5mercs11rCameraBaseC2Ev
 005b9764,mercs::rCameraBase::~rCameraBase,_ZN5mercs11rCameraBaseD0Ev
 005b9790,mercs::rCameraBase::~rCameraBase,_ZN5mercs11rCameraBaseD2Ev
+005b989c,mercs::sGameCamera::FUN_005b989c,_ZN5mercs11sGameCamera12FUN_005b989cEv
 005b9a1c,mercs::sGameCamera::FUN_005b9a1c,_ZN5mercs11sGameCamera12FUN_005b9a1cEv
 005bb19c,mercs::rScopeCamera::vf44,_ZN5mercs12rScopeCamera4vf44EP14MtPropertyList
 005bb2d0,mercs::rScopeCamera::vf2C,_ZN5mercs12rScopeCamera4vf2CER8MtStream
@@ -4220,6 +4223,13 @@ vaddr,name,mangled
 005d0ec4,mercs::cArrangeInfoMajini::cArrangeInfoMajini,_ZN5mercs18cArrangeInfoMajiniC1Ev
 005d15e4,mercs::rArrange::ArrangeList::ArrangeList,_ZN5mercs8rArrange11ArrangeListC1Ev
 005d224c,mercs::Unk005d224c::FUN_005d224c,_ZN5mercs11Unk005d224c12FUN_005d224cEPNS_10uCharaBaseEPj
+005d9a08,mercs::FUN_005d9a08,_ZN5mercs12FUN_005d9a08Ej
+005d9a28,mercs::FUN_005d9a28,_ZN5mercs12FUN_005d9a28Ej
+005d9a48,mercs::FUN_005d9a48,_ZN5mercs12FUN_005d9a48Ej
+005d9a68,mercs::FUN_005d9a68,_ZN5mercs12FUN_005d9a68Ej
+005d9a88,mercs::FUN_005d9a88,_ZN5mercs12FUN_005d9a88Ej
+005d9aa8,mercs::FUN_005d9aa8,_ZN5mercs12FUN_005d9aa8Ej
+005d9ac4,mercs::FUN_005d9ac4,_ZN5mercs12FUN_005d9ac4Ej
 005d9b60,mercs::FUN_005d9b60,_ZN5mercs12FUN_005d9b60Eh
 005d9cfc,mercs::rStartPosition::vf10,_ZN5mercs14rStartPosition4vf10EP14MtPropertyList
 005da0dc,mercs::rStartPosition::PointData::vf10,_ZN5mercs14rStartPosition9PointData4vf10EP14MtPropertyList
@@ -7505,5 +7515,6 @@ vaddr,name,mangled
 0080dac4,__cxa_guard_acquire,__cxa_guard_acquire
 0080dc80,__aeabi_uldivmod,__aeabi_uldivmod
 0080df7c,__aeabi_memcpy4,__aeabi_memcpy4
+0080f224,__aeabi_idivmod,__aeabi_idivmod
 0080f450,__aeabi_uidivmod,__aeabi_uidivmod
 008be800,sPad::mpInstance,_ZN4sPad10mpInstanceE

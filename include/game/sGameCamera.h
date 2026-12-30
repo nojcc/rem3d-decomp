@@ -11,6 +11,7 @@ class sGameCamera : public sCamera {
     MT_CLASS(sGameCamera)
 
     void FUN_005b9a1c();
+    uCamera* FUN_005b989c(); // probably the camera of the screen that is being handled
 
     // The two cameras: uPlayer::FUN_005861c4 picks one by the player.
     uCameraManage* unkD8C;

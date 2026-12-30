@@ -10,6 +10,8 @@ class uLaserSight : public uWeapon {
     MT_CLASS(uLaserSight)
 
     uLaserSight();
+    // Probably a way out of the sight that is radius off its line, angle round it.
+    MtVector3 FUN_004f5f3c(f32 radius, f32 angle);
     MtVector3 FUN_004f5e70();                               // probably which way its ray goes
     MtVector3 FUN_004f5ea0();                               // probably where the ray starts
     bool FUN_004f5d60(const MtVector3& target, f32 radius); // probably casts its ray at a point

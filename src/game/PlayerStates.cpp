@@ -397,7 +397,7 @@ void PlayerClimbLadder::vf18(uCharaBase* chara, u32 arg, const void* param) {
     unk1C = arg & 0xff;
     unk20 = arg & 0xff00;
     unk28 = MtVector3(0.0f, 0.0f, 0.0f);
-    sMakeNoiseManager::getInstance()->FUN_005a87cc(chara->mPos, true);
+    sMakeNoiseManager::getInstance()->FUN_005a87cc(chara->mPos, 1);
 }
 #endif
 

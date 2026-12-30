@@ -113,6 +113,7 @@ class uPlayer : public uCharaBase {
     bool FUN_005830fc();                // probably a frame of the turn; false once it has ended
     void FUN_00587288(uCharaBase* chara, u32 arg1, u32 arg2);
     void FUN_0058428c(bool on); // passes it to the laser sight, if there is one
+    void FUN_005879cc();        // probably fires the weapon that is held
     // Probably how far to turn so that the laser sight's ray meets the point, seen from above.
     f32 FUN_00582c70(const MtVector3& target);
     void FUN_004febb4();
