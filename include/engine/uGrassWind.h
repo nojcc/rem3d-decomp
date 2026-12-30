@@ -5,24 +5,33 @@
 #include "engine/MtVector.h"
 #include "engine/cResource.h"
 #include "engine/cUnit.h"
+#include "engine/rGrassWind.h"
 #include "engine/sScene.h"
 #include "engine/uCoord.h"
 
 // The names of the members of these classes that are not properties are ours.
+
 class uGrassEffect : public cUnit {
     MT_CLASS(uGrassEffect)
 
-    uGrassEffect(u32 unk);
+    uGrassEffect(u32 priority);
     virtual ~uGrassEffect();
     virtual void vf10(MtPropertyList* list);
     virtual void vf18();
 
     void FUN_001f9820(); // probably a step of the effect
 
-    u32 unk30_0 : 8;
-    u32 unk30_8 : 24;
-    char unk34[0x790];
-    cResource* unk7C4;
+    // The functions of the properties.
+    cResource* FUN_001f954c();
+    void FUN_001f955c(cResource* resource);
+    u32 FUN_006c0e60() const {
+        return mPriority;
+    }
+    void FUN_001f9554(u32 priority);
+
+    u32 mPriority;
+    Unk0014b490 unk34;
+    rGrassWind* mpResource;
     f32 unk7C8;
 };
 
@@ -63,7 +72,7 @@ class uGrassWind : public uGrassEffect {
     uGrassWind(u32 unk, f32 x, f32 y, f32 z);
     virtual ~uGrassWind() {
         sScene::getInstance()->FUN_0062133c(this);
-        releaseResource(unk7C4);
+        releaseResource(mpResource);
     }
     virtual void vf10(MtPropertyList* list);
     virtual void vf40(); // a slot the vtable has; nothing is known of this function

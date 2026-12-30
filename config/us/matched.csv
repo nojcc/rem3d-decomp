@@ -902,7 +902,15 @@ address,name,unit
 001f7850,_ZN12sLtPrimitiveC1Ejjj,src/engine/sLtPrimitive
 001f7918,_ZN12sLtPrimitiveD0Ev,src/engine/sLtPrimitive
 001f7944,_ZN12sLtPrimitiveD1Ev,src/engine/sLtPrimitive
+001f954c,_ZN12uGrassEffect12FUN_001f954cEv,src/engine/uGrassEffect
+001f9554,_ZN12uGrassEffect12FUN_001f9554Ej,src/engine/uGrassEffect
+001f955c,_ZN12uGrassEffect12FUN_001f955cEP9cResource,src/engine/uGrassEffect
+001f9820,_ZN12uGrassEffect12FUN_001f9820Ev,src/engine/uGrassEffect
 001f9854,_ZN12uGrassEffect5MyDTID1Ev,src/engine/uGrassEffect
+001f9858,_ZN12uGrassEffect4vf18Ev,src/engine/uGrassEffect
+001f9874,_ZN12uGrassEffectC1Ej,src/engine/uGrassEffect
+001f98b4,_ZN12uGrassEffectD0Ev,src/engine/uGrassEffect
+001f9918,_ZN12uGrassEffectD1Ev,src/engine/uGrassEffect
 001fa2a4,_ZN12uOrthoCamera5MyDTID1Ev,src/engine/uOrthoCamera
 001fa2a8,_ZN12uOrthoCameraD0Ev,src/engine/uOrthoCamera
 001fa728,_ZN12uPointShadow4vf10EP14MtPropertyList,src/engine/uShadow

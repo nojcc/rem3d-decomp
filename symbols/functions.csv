@@ -246,6 +246,9 @@ vaddr,name,mangled
 0014a92c,rGeometry2::cGeometry::vf34,_ZN10rGeometry29cGeometry4vf34Eb
 0014a964,rGeometry2::cGeometry::~cGeometry,_ZN10rGeometry29cGeometryD0Ev
 0014a9e0,rGeometry2::~rGeometry2,_ZN10rGeometry2D0Ev
+0014b1a0,Unk0014b490::FUN_0014b1a0,_ZN11Unk0014b49012FUN_0014b1a0EP8MtObjectP10rGrassWind
+0014b354,Unk0014b490::FUN_0014b354,_ZN11Unk0014b49012FUN_0014b354Ef
+0014b490,Unk0014b490::Unk0014b490,_ZN11Unk0014b490C1Ev
 0014b930,rGrassWind::MyDTI::~MyDTI,_ZN10rGrassWind5MyDTID1Ev
 0014bd00,rGrassWind::cParamSet::MyDTI::~MyDTI,_ZN10rGrassWind9cParamSet5MyDTID1Ev
 0014bdf4,rGrassWind::cParamSet::cParamSet,_ZN10rGrassWind9cParamSetC1Ej
@@ -1219,11 +1222,15 @@ vaddr,name,mangled
 001f7918,sLtPrimitive::~sLtPrimitive,_ZN12sLtPrimitiveD0Ev
 001f7944,sLtPrimitive::~sLtPrimitive,_ZN12sLtPrimitiveD1Ev
 001f9390,uCuboidLight::uCuboidLight,_ZN12uCuboidLightC1Ev
+001f954c,uGrassEffect::FUN_001f954c,_ZN12uGrassEffect12FUN_001f954cEv
+001f9554,uGrassEffect::FUN_001f9554,_ZN12uGrassEffect12FUN_001f9554Ej
+001f955c,uGrassEffect::FUN_001f955c,_ZN12uGrassEffect12FUN_001f955cEP9cResource
 001f95b4,uGrassEffect::vf10,_ZN12uGrassEffect4vf10EP14MtPropertyList
 001f9820,uGrassEffect::FUN_001f9820,_ZN12uGrassEffect12FUN_001f9820Ev
 001f9854,uGrassEffect::MyDTI::~MyDTI,_ZN12uGrassEffect5MyDTID1Ev
 001f9858,uGrassEffect::vf18,_ZN12uGrassEffect4vf18Ev
 001f9874,uGrassEffect::uGrassEffect,_ZN12uGrassEffectC1Ej
+001f98b4,uGrassEffect::~uGrassEffect,_ZN12uGrassEffectD0Ev
 001f9918,uGrassEffect::~uGrassEffect,_ZN12uGrassEffectD1Ev
 001fa2a4,uOrthoCamera::MyDTI::~MyDTI,_ZN12uOrthoCamera5MyDTID1Ev
 001fa2a8,uOrthoCamera::~uOrthoCamera,_ZN12uOrthoCameraD0Ev

@@ -429,7 +429,7 @@ u32 sScene::FUN_0062143c(cUnit* unit) {
             kind = KIND_GAS;
         } else if (unit->FUN_0071b9a0(uGrassWind::DTI)) {
             kind = unit->FUN_0071b9a0(uGrassWindDirection::DTI) ? KIND_GRASS_WIND_DIRECTION : KIND_GRASS_WIND;
-            order = 0xff - static_cast<uGrassWind*>(unit)->unk30_0;
+            order = 0xff - (static_cast<uGrassWind*>(unit)->mPriority & 0xff);
         }
     }
     return kind << 28 | order << 20 | (reinterpret_cast<u32>(unit) >> 4 & 0xfffff);

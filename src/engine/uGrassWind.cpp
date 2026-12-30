@@ -48,7 +48,7 @@ void uGrassWind::cSwingParameters::vf10(MtPropertyList* list) {
 
 uGrassWind::uGrassWind(u32 unk, f32 x, f32 y, f32 z)
     : uGrassEffect(unk), mAmplification(x), mFrequency(y), mPhase(z), mElapsedPhase(0.0f) {
-    unk7C4 = 0;
+    mpResource = 0;
     mWindGroup = 1;
     unk7C8 = 1.0f;
     sScene::getInstance()->FUN_006212e8(this);

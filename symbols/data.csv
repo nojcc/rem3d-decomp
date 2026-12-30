@@ -420,6 +420,7 @@ vaddr,name,unit
 0085a0a0,_ZTV12cPrimTagList,
 0085a150,_ZTV12rLtSoundBank,
 0085a1f0,_ZTV12sLtPrimitive,
+0085a2f4,_ZTV12uGrassEffect,
 0085a38c,_ZTV12uPointShadow,
 0085a3e0,_ZTV12uSoundStream,
 0085a448,_ZTV13MtDtiSelecter,
