@@ -795,6 +795,54 @@ sLtSound::Request::Request() {
 }
 #endif
 
+// 006836bc. Not matched: the original sets the second reset's arguments before it clears the members and keeps
+// mParam's address from the first; here the address is formed again, one instruction more.
+#ifdef NON_MATCHING
+sLtSound::StreamRequest::StreamRequest() : mpSe(0), mId(0), mpOwner(0), mType(0), mCommand(0), unk30(0) {
+    mParam.reset();
+    mpSeRef = 0;
+    clear();
+}
+#endif
+
+// 00684928. Not matched: the original calls the leave of mRequestLock at the end, after a nop, and returns; here it is
+// a tail call.
+#ifdef NON_MATCHING
+void sLtSound::FUN_00684928() {
+    mRequestLock.FUN_0080a9f0();
+    unk92F0.FUN_0080a9f0();
+    Request* request = mpRequestRead;
+    while (request != mpRequestWrite) {
+        request->FUN_0068f62c();
+        if (++request - mRequest == REQUEST_COUNT) {
+            request = mRequest;
+        }
+    }
+    mpRequestRead = mpRequestWrite = unk9330 = request;
+    unk92F0.FUN_0080aa64();
+    mRequestLock.FUN_0080aa64();
+}
+#endif
+
+// 00687b90. Not matched: the original ends like 00684928. It also keeps both locks' addresses in registers and releases
+// mpSeRef through its offset; here the first address is kept on the stack and mpSeRef's is formed first.
+#ifdef NON_MATCHING
+void sLtSound::FUN_00687b90() {
+    unk92E4.FUN_0080a9f0();
+    unk92FC.FUN_0080a9f0();
+    StreamRequest* request = mpStreamRequestRead;
+    while (request != mpStreamRequestWrite) {
+        request->clear();
+        if (++request - mStreamRequest == STREAM_REQUEST_COUNT) {
+            request = mStreamRequest;
+        }
+    }
+    mpStreamRequestRead = mpStreamRequestWrite = unk933C = request;
+    unk92FC.FUN_0080aa64();
+    unk92E4.FUN_0080aa64();
+}
+#endif
+
 void sLtSound::Request::FUN_0068f62c() {
     mpSe = 0;
     mId = 0;

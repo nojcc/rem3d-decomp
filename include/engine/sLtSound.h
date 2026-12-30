@@ -146,6 +146,34 @@ class sLtSound : public cSystem {
 
     static const s32 REQUEST_COUNT = 64; // the size of the ring
 
+    // The same for a streamed sound, in a ring of its own. The names are ours.
+    struct StreamRequest {
+        StreamRequest();
+        void clear() {
+            mpSe = 0;
+            mId = 0;
+            mpOwner = 0;
+            mType = 0;
+            mCommand = 0;
+            unk30 = 0;
+            mParam.reset();
+            releaseResource(mpSeRef);
+        }
+
+        cResource* mpSe;
+        u32 mId;
+        MtObject* mpOwner; // the object whose sound it is
+        u8 mType;
+        u32 mCommand;
+        RequestParam mParam;
+        u32 unk28;
+        u32 unk2C;
+        u8 unk30;
+        cResource* mpSeRef; // holds a reference to mpSe
+    };
+
+    static const s32 STREAM_REQUEST_COUNT = 32;
+
     // Probably a change of a reverb bus that is asked for; only what set() writes is declared. Named after its
     // constructor.
     struct Unk00686c60 {
@@ -417,7 +445,7 @@ class sLtSound : public cSystem {
     void FUN_0068c1e0(f32 value, bool decibels); // the system's
     // The state of the first sound effect voice in use that plays what is asked for; 0 if none does.
     u8 FUN_00687a9c(const cResource* resource, s32 id, s32 owner);
-    // Probably empty the two rings of requests; not written.
+    // Empty the two rings of requests.
     void FUN_00684928();
     void FUN_00687b90();
     // Probably asks for a change of one of the reverbs.
@@ -481,7 +509,7 @@ class sLtSound : public cSystem {
     StrmVoice mStreamVoice[STREAM_VOICE_COUNT];
     SoundEffect mSeVoice[SE_VOICE_COUNT];
     Request mRequest[REQUEST_COUNT];
-    char unk8BD8[0x700];
+    StreamRequest mStreamRequest[STREAM_REQUEST_COUNT];
     Unk00267658 mRequestLock;
     Unk00267658 unk92E4;
     Unk00267658 unk92F0;
@@ -491,7 +519,10 @@ class sLtSound : public cSystem {
     char unk9310[0x18];
     Request* mpRequestRead;
     Request* mpRequestWrite;
-    char unk9330[0x10];
+    Request* unk9330; // emptied with the two above
+    StreamRequest* mpStreamRequestRead;
+    StreamRequest* mpStreamRequestWrite;
+    StreamRequest* unk933C;                        // emptied with the two above
     CategoryFilter mFilter[CATEGORY_FILTER_COUNT]; // the name is ours
     Reverb mReverb[REVERB_COUNT];
     f32 mTotalMasterVol; // the master volumes, as gains
