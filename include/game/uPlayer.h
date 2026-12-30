@@ -86,12 +86,12 @@ class uPlayer : public uCharaBase {
     void FUN_00588270();
     u32 FUN_0058a378(); // zero
     bool FUN_00589400();
-    void FUN_0058446c(f32 angle); // turns the waist up or down
-    void FUN_00581b3c(bool on);   // bit 0 of mPlayerFlag
-    void FUN_0058a950(bool on);   // bit 1 of mPlayerFlag
-    void FUN_005878ec(rCameraList* list, u32 no);
-    void FUN_0058852c(rCnsWaistControl* res, u32 no);
-    s32 FUN_0070dce8(bool arg) const; // probably the number of a set of motions
+    void FUN_0058446c(f32 angle);                   // turns the waist up or down
+    void FUN_00581b3c(bool on);                     // bit 0 of mPlayerFlag
+    void FUN_0058a950(bool on);                     // bit 1 of mPlayerFlag
+    void FUN_005878ec(cResource* resource, u32 no); // sets one of mCameraList
+    void FUN_0058852c(cResource* resource, u32 no); // sets one of mWaistParams
+    s32 FUN_0070dce8(bool arg) const;               // probably the number of a set of motions
 
     // The accessors of the properties. The names are ours.
     rCameraList* FUN_0070db14(u32 no) const;              // mCameraList

@@ -179,6 +179,14 @@ u32 uPlayer::FUN_00588194(const Unk00498bf0* hit) {
     return reaction;
 }
 
+void uPlayer::FUN_005878ec(cResource* resource, u32 no) {
+    setHeldResource(mCameraList, no, resource);
+}
+
+void uPlayer::FUN_0058852c(cResource* resource, u32 no) {
+    setHeldResource(mWaistParams, no, resource);
+}
+
 #ifdef NON_MATCHING
 // The original calls FUN_0070d710 at the end of this; here the compiler inlines it instead.
 bool uPlayer::FUN_0058a9e4() {
@@ -297,35 +305,6 @@ bool uPlayer::FUN_0058a968() {
         return true;
     }
     return false;
-}
-
-// The original forms the member's address in other steps, and calls FUN_00697924 with a conditional movne and
-// blne; ours differs in 9 words.
-void uPlayer::FUN_005878ec(rCameraList* list, u32 no) {
-    if (mCameraList[no].mp != list) {
-        if (list) {
-            list->FUN_00697924();
-        }
-        rCameraList* old = mCameraList[no].mp;
-        mCameraList[no].mp = list;
-        if (old) {
-            old->FUN_00697960();
-        }
-    }
-}
-
-// As FUN_005878ec.
-void uPlayer::FUN_0058852c(rCnsWaistControl* res, u32 no) {
-    if (mWaistParams[no].mp != res) {
-        if (res) {
-            res->FUN_00697924();
-        }
-        rCnsWaistControl* old = mWaistParams[no].mp;
-        mWaistParams[no].mp = res;
-        if (old) {
-            old->FUN_00697960();
-        }
-    }
 }
 
 // The original keeps 0 for the pad's number in a saved register across the call to FUN_004ff06c; here it is set

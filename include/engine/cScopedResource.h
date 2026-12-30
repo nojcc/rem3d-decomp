@@ -30,4 +30,19 @@ template <class T> class cScopedResource : public MtObject {
     }
 };
 
+// Makes one of an array of holders hold a resource, releasing the one it held. The name is ours.
+template <class T> inline void setHeldResource(cScopedResource<T>* holders, u32 no, cResource* resource) {
+    if (holders[no].mp != resource) {
+        T* res = static_cast<T*>(resource);
+        if (res) {
+            res->FUN_00697924();
+        }
+        T* old = holders[no].mp;
+        holders[no].mp = res;
+        if (old) {
+            old->FUN_00697960();
+        }
+    }
+}
+
 #endif

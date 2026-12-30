@@ -3385,6 +3385,7 @@ vaddr,name,mangled
 005861f4,mercs::uPlayer::FUN_005861f4,_ZN5mercs7uPlayer12FUN_005861f4ERKNS_11Unk005861f4E
 00586298,mercs::uPlayer::FUN_00586298,_ZN5mercs7uPlayer12FUN_00586298ERKNS_11Unk00586298E
 0058789c,mercs::uCharaBase::FUN_0058789c,_ZN5mercs10uCharaBase12FUN_0058789cEv
+005878ec,mercs::uPlayer::FUN_005878ec,_ZN5mercs7uPlayer12FUN_005878ecEP9cResourcej
 005879a0,mercs::uPlayer::FUN_005879a0,_ZN5mercs7uPlayer12FUN_005879a0Ev
 005879c8,mercs::uPlayer::FUN_005879c8,_ZN5mercs7uPlayer12FUN_005879c8Ej
 00588194,mercs::uPlayer::FUN_00588194,_ZN5mercs7uPlayer12FUN_00588194EPKNS_11Unk00498bf0E
@@ -3392,6 +3393,7 @@ vaddr,name,mangled
 005884e4,mercs::uPlayer::FUN_005884e4,_ZN5mercs7uPlayer12FUN_005884e4Ej
 005884e8,mercs::uPlayer::FUN_005884e8,_ZN5mercs7uPlayer12FUN_005884e8EPNS_16uCnsWaistControlEj
 00588520,mercs::uPlayer::FUN_00588520,_ZN5mercs7uPlayer12FUN_00588520Ej
+0058852c,mercs::uPlayer::FUN_0058852c,_ZN5mercs7uPlayer12FUN_0058852cEP9cResourcej
 0058911c,mercs::uPlayer::FUN_0058911c,_ZN5mercs7uPlayer12FUN_0058911cEv
 0058912c,mercs::uPlayer::FUN_0058912c,_ZN5mercs7uPlayer12FUN_0058912cEv
 00589134,mercs::uPlayer::FUN_00589134,_ZN5mercs7uPlayer12FUN_00589134EPNS_16uCnsWaistControlE

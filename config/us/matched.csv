@@ -2577,6 +2577,7 @@ address,name,unit
 005830f8,_ZN5mercs7uPlayer4vfBCERKNS_11Unk00498bf0E,src/game/uPlayer
 0058428c,_ZN5mercs7uPlayer12FUN_0058428cEb,src/game/uPlayer
 005861c4,_ZN5mercs7uPlayer12FUN_005861c4Ev,src/game/uPlayer
+005878ec,_ZN5mercs7uPlayer12FUN_005878ecEP9cResourcej,src/game/uPlayer
 005879a0,_ZN5mercs7uPlayer12FUN_005879a0Ev,src/game/uPlayer
 005879c8,_ZN5mercs7uPlayer12FUN_005879c8Ej,src/game/uPlayer
 00588194,_ZN5mercs7uPlayer12FUN_00588194EPKNS_11Unk00498bf0E,src/game/uPlayer
@@ -2584,6 +2585,7 @@ address,name,unit
 005884e4,_ZN5mercs7uPlayer12FUN_005884e4Ej,src/game/uPlayer
 005884e8,_ZN5mercs7uPlayer12FUN_005884e8EPNS_16uCnsWaistControlEj,src/game/uPlayer
 00588520,_ZN5mercs7uPlayer12FUN_00588520Ej,src/game/uPlayer
+0058852c,_ZN5mercs7uPlayer12FUN_0058852cEP9cResourcej,src/game/uPlayer
 0058911c,_ZN5mercs7uPlayer12FUN_0058911cEv,src/game/uPlayer
 0058912c,_ZN5mercs7uPlayer12FUN_0058912cEv,src/game/uPlayer
 00589134,_ZN5mercs7uPlayer12FUN_00589134EPNS_16uCnsWaistControlE,src/game/uPlayer
