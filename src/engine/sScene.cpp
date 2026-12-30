@@ -254,13 +254,8 @@ int sScene::FUN_00621404(const void* a, const void* b) {
     return first < second ? -1 : 1;
 }
 
-#ifdef NON_MATCHING
-// 0062116c. The original stores the first node's two words at once: 3 words differ.
 void sScene::vf1C() {
-    Node first;
-    first.unk0 = 0;
-    first.unk4 = 0;
-    mpNode[0] = first;
+    memset(mpNode, 0, sizeof(Node));
     mpNode[0].unk0 |= 1;
     mKdEntityPt = 1;
     mUnitPoolPt = mUnitMax - 1;
@@ -280,6 +275,7 @@ void sScene::vf1C() {
     }
 }
 
+#ifdef NON_MATCHING
 // 0062143c. The original reads a grass wind's order after it has chosen the kind, through a copy of the pointer:
 // one instruction more.
 u32 sScene::FUN_0062143c(cUnit* unit) {
