@@ -3,6 +3,7 @@
 
 #include "engine/cPrimBuffer.h"
 #include "engine/cPrimTagList.h"
+#include "engine/MtVector.h"
 #include "engine/cPrimTexHandle.h"
 
 #include <string.h>
@@ -30,7 +31,13 @@ class cPrim : public cPrimObj {
     // One level of what FUN_00492314 saves.
     struct Saved {
         u32 unk0;
-        u32 unk4;
+        cDraw* unk4;
+    };
+
+    // What a particle leaves with its primitives for the drawing; probably.
+    struct Unk74 {
+        MtFloat3 unk00; // where its joint is
+        u32 unk0C;
     };
 
     // Zeroed when made.
@@ -42,9 +49,10 @@ class cPrim : public cPrimObj {
     };
     struct Block {
         Block() {
-            memset(unk0, 0, sizeof(unk0));
+            memset(this, 0, sizeof(*this));
         }
-        u32 unk0[7];
+        const Unk74* unk0;
+        u32 unk4[6];
     };
     struct Quad {
         Quad() : unk0(0), unk4(0), unk8(0), unkC(0) {
@@ -89,11 +97,16 @@ class cPrim : public cPrimObj {
     void FUN_004923d4(cDraw* context);                // probably: begin
     void FUN_004925e0(cPrimTagList::SortEntry* work); // probably: sort
 
+    // What the primitives being made are drawn with. The name is ours.
+    cDraw* getContext() const {
+        return unk0C[unk3C].unk4;
+    }
+
     cPrimTagList* mpTagList;
     cPrimBuffer* mpBuffer;
     Saved unk0C[6];
-    u32 unk3C; // the levels saved
-    char unk40[0x10];
+    u32 unk3C;       // the levels saved
+    MtVector4 unk40; // probably the plane that depths are measured from
     u32 unk50;
     Pair unk54;
     u32 unk5C;

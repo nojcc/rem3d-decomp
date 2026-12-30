@@ -44,6 +44,9 @@ class PrimVertex : public MtObject {
     u32 unk50; // the Elements
 };
 
+// Probably the sort key of a position: how far it is from the plane, scaled, and no more than 0x7ffd.
+u32 FUN_00602adc(const MtVector4& position, const MtVector4& plane, f32 scale);
+
 } // namespace nPrim
 
 #endif

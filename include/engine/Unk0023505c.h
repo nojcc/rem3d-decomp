@@ -51,6 +51,8 @@ struct Unk008be760 {
 };
 
 extern const Unk008be760 DAT_008be760;
+extern const s32 DAT_00839974; // probably the least sort key of an effect
+extern const s32 DAT_00839978; // probably the most
 extern const u32 DAT_0083997c;
 
 // What the two texture setters are handed; what it holds is unknown.
