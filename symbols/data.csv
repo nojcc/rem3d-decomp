@@ -201,6 +201,7 @@ vaddr,name,unit
 00839980,.constdata,src/engine/nPrim
 00839c10,.constdata,src/engine/rAIFSM
 00839ef0,.constdata,src/engine/rConstraint
+0083a00c,.constdata,src/engine/rGrass2
 0083a05c,.constdata,src/engine/rLtSoundCategoryFilter
 0083a094,.constdata,src/engine/rLtSoundReverb
 0083a0cc,.constdata,src/engine/rLtSoundSource
@@ -427,6 +428,7 @@ vaddr,name,unit
 0085b20c,_ZTV14cGUIObjPolygon,
 0085b258,_ZTV14cGUIObjTexture,
 0085b2c4,_ZTV14cPrimTexHandle,
+0085b374,_ZTV14rGrass2Setting,
 0085b3bc,_ZTV14rLtSoundReverb,
 0085b404,_ZTV14rLtSoundSource,
 0085b51c,_ZTV14rSoundMotionSe,
@@ -515,6 +517,7 @@ vaddr,name,unit
 0085e8c8,_ZTV7cAITask,
 0085e8ec,_ZTV7cSystem,
 0085e91c,_ZTVN6uChain11Unk0085e924E,
+0085e948,_ZTV7rGrass2,
 0085ea78,_ZTV7sEffect,
 0085eae4,_ZTV7uCamera,
 0085eb34,_ZTV7uEffect,
@@ -689,6 +692,7 @@ vaddr,name,unit
 00861468,_ZTVN14MtGeomTriangle5MyDTIE,
 008614cc,_ZTVN14cAITaskJobPrim5MyDTIE,
 00861558,_ZTVN14cPrimTexHandle5MyDTIE,
+008616a4,_ZTVN14rGrass2Setting5MyDTIE,
 008616b8,_ZTVN14rLtSoundReverb16cSoundReverbData5MyDTIE,
 008616cc,_ZTVN14rLtSoundReverb16cSoundReverbDataE,
 008616f0,_ZTVN14rLtSoundReverb5MyDTIE,
@@ -1327,6 +1331,8 @@ vaddr,name,unit
 0089b12c,_ZTVN6uMovie6PlayerE,
 0089b188,_ZTVN7cAITask5MyDTIE,
 0089b19c,_ZTVN7cSystem5MyDTIE,
+0089b24c,_ZTVN7rGrass211Unk00657ac0E,
+0089b25c,_ZTVN7rGrass25MyDTIE,
 0089b354,_ZTVN7uFilter5MyDTIE,
 0089b390,_ZTVN8MtObject5MyDTIE,
 0089b400,_ZTV11Unk0066fd64,
@@ -1862,6 +1868,7 @@ vaddr,name,unit
 008e4bc8,_ZN16MtBlockAllocator3DTIE,
 008e4bec,_ZN18MtVirtualAllocator3DTIE,
 008e4cc4,_ZN7MtArray3DTIE,
+008e5208,DAT_008e5208,
 008e5740,DAT_008e5740,
 008e5780,_ZN6MtFile3DTIE,
 008e57a4,DAT_008e57a4,
@@ -1993,6 +2000,8 @@ vaddr,name,unit
 0090f278,_ZN10rCollision3DTIE,
 0090f29c,_ZN11rConstraint3DTIE,
 0090f2e4,_ZN4rGUI3DTIE,
+0090f374,_ZN14rGrass2Setting3DTIE,
+0090f398,_ZN7rGrass23DTIE,
 0090f3e0,_ZN12rLtSoundBank3DTIE,
 0090f404,_ZN22rLtSoundCategoryFilter3DTIE,
 0090f428,_ZN22rLtSoundCategoryFilter19cCategoryFilterData3DTIE,
@@ -2112,6 +2121,7 @@ vaddr,name,unit
 00916584,_ZN11MtNetObject3DTIE,
 009165a8,_ZN20MtPerformanceCounter3DTIE,
 009165cc,_ZN13MtPerformance3DTIE,
+00916628,DAT_00916628,
 00916648,DAT_00916648,
 009168b8,_ZN8MtThread3DTIE,
 009168dc,_ZN9cAIPacket3DTIE,

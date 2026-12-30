@@ -1091,6 +1091,9 @@ address,name,unit
 0022f5b8,_ZN14cPrimTexHandle5MyDTID1Ev,src/engine/cPrimTexHandle
 0022f5bc,_ZN14cPrimTexHandleC1Ev,src/engine/cPrimTexHandle
 0022f5ec,_ZN14cPrimTexHandleD0Ev,src/engine/cPrimTexHandle
+00230684,_ZN14rGrass2Setting4vf10EP14MtPropertyList,src/engine/rGrass2
+00230798,_ZN14rGrass2Setting5MyDTID1Ev,src/engine/rGrass2
+0023079c,_ZN14rGrass2SettingD0Ev,src/engine/rGrass2
 002307f0,_ZN14rLtSoundReverb4vf10EP14MtPropertyList,src/engine/rLtSoundReverb
 0023087c,_ZN14rLtSoundReverb16cSoundReverbData4vf10EP14MtPropertyList,src/engine/rLtSoundReverb
 00230c24,_ZN14rLtSoundReverb16cSoundReverbData4vf18EPKNS0_5ParamEjRK8MtStringf,src/engine/rLtSoundReverb
@@ -4311,6 +4314,14 @@ address,name,unit
 0064efec,_ZN7cSystemD0Ev,src/engine/cSystem
 0064f028,_ZN7cSystemdlEPv,src/engine/cSystem
 0064f050,_ZN7cSystemnwEjj,src/engine/cSystem
+00656f98,_ZN7rGrass24vf10EP14MtPropertyList,src/engine/rGrass2
+006573f4,_ZN7rGrass211Unk006573f4C1Ev,src/engine/rGrass2
+00657ac0,_ZN7rGrass211Unk00657ac0C1Ev,src/engine/rGrass2
+00657b74,_ZN7rGrass25MyDTID1Ev,src/engine/rGrass2
+00657fd8,_ZN7rGrass211Unk00657fd8C1Ev,src/engine/rGrass2
+00658068,_ZN7rGrass211Unk00657fd8D1Ev,src/engine/rGrass2
+00658220,_ZN7rGrass211Unk00658220C1Ev,src/engine/rGrass2
+006584fc,_ZN7rGrass24vf48Ev,src/engine/rGrass2
 0065a144,_ZN7sCamera12FUN_0065a144ERK9MtVector3,src/engine/sCamera
 0065e38c,_ZN7sEffect12FUN_0065e38cEjj,src/engine/sEffect
 0065e3b8,_ZN7sEffect12FUN_0065e3b8Ej,src/engine/sEffect
@@ -5378,6 +5389,9 @@ address,name,unit
 006c4abc,_ZNK14cGUIObjTexture5MyDTI11newInstanceEv,src/engine/cGUIObjTexture
 006c4cf4,_ZNK14cPrimTexHandle5MyDTI11newInstanceEv,src/engine/cPrimTexHandle
 006c4d58,_ZNK14cPrimTexHandle6getDTIEv,src/engine/cPrimTexHandle
+006c543c,_ZNK14rGrass2Setting5MyDTI11newInstanceEv,src/engine/rGrass2
+006c54a8,_ZNK14rGrass2Setting6getDTIEv,src/engine/rGrass2
+006c54b4,_ZNK14rGrass2Setting4vf1CEv,src/engine/rGrass2
 006c54c4,_ZNK14rLtSoundReverb16cSoundReverbData5MyDTI11newInstanceEv,src/engine/rLtSoundReverb
 006c5504,_ZNK14rLtSoundReverb16cSoundReverbData6getDTIEv,src/engine/rLtSoundReverb
 006c55b0,_ZNK14rLtSoundReverb6getDTIEv,src/engine/rLtSoundReverb
@@ -6564,6 +6578,9 @@ address,name,unit
 0071a2b4,_ZNK7cAITask6getDTIEv,src/engine/cAITask
 0071a2c0,_ZNK7cSystem5MyDTI11newInstanceEv,src/engine/cSystem
 0071a2c8,_ZNK7cSystem6getDTIEv,src/engine/cSystem
+0071a518,_ZNK7rGrass25MyDTI11newInstanceEv,src/engine/rGrass2
+0071a608,_ZNK7rGrass26getDTIEv,src/engine/rGrass2
+0071a614,_ZNK7rGrass24vf1CEv,src/engine/rGrass2
 0071a878,_ZNK7sEffect11getForceDirEv,src/engine/sEffect
 0071a8a0,_ZNK7sEffect11getForceVecEv,src/engine/sEffect
 0071a8c8,_ZNK7sEffect12getKillNoMaxEv,src/engine/sEffect
@@ -6822,6 +6839,7 @@ address,name,unit
 007385c8,__sti___10_uCoord_cpp,src/engine/uCoord
 00738b74,__sti___8_uFog_cpp,src/engine/uFog
 0073b15c,__sti___11_cSystem_cpp,src/engine/cSystem
+0073b384,__sti___11_rGrass2_cpp,src/engine/rGrass2
 0073b9bc,__sti___11_sRecord_cpp,src/game/sRecord
 0073bb78,__sti___11_sRecord_cpp,src/demo/sRecord
 0073be00,__sti___11_uBioGUI_cpp,src/game/uBioGUI

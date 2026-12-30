@@ -1463,6 +1463,10 @@ vaddr,name,mangled
 0022f5b8,cPrimTexHandle::MyDTI::~MyDTI,_ZN14cPrimTexHandle5MyDTID1Ev
 0022f5bc,cPrimTexHandle::cPrimTexHandle,_ZN14cPrimTexHandleC1Ev
 0022f5ec,cPrimTexHandle::~cPrimTexHandle,_ZN14cPrimTexHandleD0Ev
+00230684,rGrass2Setting::vf10,_ZN14rGrass2Setting4vf10EP14MtPropertyList
+00230714,rGrass2Setting::vf2C,_ZN14rGrass2Setting4vf2CER8MtStream
+00230798,rGrass2Setting::MyDTI::~MyDTI,_ZN14rGrass2Setting5MyDTID1Ev
+0023079c,rGrass2Setting::~rGrass2Setting,_ZN14rGrass2SettingD0Ev
 002307f0,rLtSoundReverb::vf10,_ZN14rLtSoundReverb4vf10EP14MtPropertyList
 0023087c,rLtSoundReverb::cSoundReverbData::vf10,_ZN14rLtSoundReverb16cSoundReverbData4vf10EP14MtPropertyList
 00230c24,rLtSoundReverb::cSoundReverbData::vf18,_ZN14rLtSoundReverb16cSoundReverbData4vf18EPKNS0_5ParamEjRK8MtStringf
@@ -5869,6 +5873,20 @@ vaddr,name,mangled
 0064f050,cSystem::operator new,_ZN7cSystemnwEjj
 0065197c,Unk0065197c::FUN_0065197c,_ZNK11Unk0065197c12FUN_0065197cEjf
 0065202c,Unk0065197c::FUN_0065202c,_ZNK11Unk0065197c12FUN_0065202cEjt
+00656f98,rGrass2::vf10,_ZN7rGrass24vf10EP14MtPropertyList
+006573f4,rGrass2::Unk006573f4::Unk006573f4,_ZN7rGrass211Unk006573f4C1Ev
+00657408,rGrass2::vf2C,_ZN7rGrass24vf2CER8MtStream
+006579e8,rGrass2::Unk00657ac0::FUN_006579e8,_ZN7rGrass211Unk00657ac012FUN_006579e8Ev
+00657ac0,rGrass2::Unk00657ac0::Unk00657ac0,_ZN7rGrass211Unk00657ac0C1Ev
+00657b10,rGrass2::Unk00657ac0::~Unk00657ac0,_ZN7rGrass211Unk00657ac0D0Ev
+00657b50,rGrass2::Unk00657ac0::~Unk00657ac0,_ZN7rGrass211Unk00657ac0D1Ev
+00657b74,rGrass2::MyDTI::~MyDTI,_ZN7rGrass25MyDTID1Ev
+00657fd8,rGrass2::Unk00657fd8::Unk00657fd8,_ZN7rGrass211Unk00657fd8C1Ev
+00658068,rGrass2::Unk00657fd8::~Unk00657fd8,_ZN7rGrass211Unk00657fd8D1Ev
+00658220,rGrass2::Unk00658220::Unk00658220,_ZN7rGrass211Unk00658220C1Ev
+00658224,rGrass2::vf44,_ZN7rGrass24vf44Ev
+006584fc,rGrass2::vf48,_ZN7rGrass24vf48Ev
+0065913c,rGrass2::~rGrass2,_ZN7rGrass2D0Ev
 0065a144,sCamera::FUN_0065a144,_ZN7sCamera12FUN_0065a144ERK9MtVector3
 0065e38c,sEffect::FUN_0065e38c,_ZN7sEffect12FUN_0065e38cEjj
 0065e3b8,sEffect::FUN_0065e3b8,_ZN7sEffect12FUN_0065e3b8Ej
@@ -7062,6 +7080,9 @@ vaddr,name,mangled
 006c4abc,cGUIObjTexture::MyDTI::newInstance,_ZNK14cGUIObjTexture5MyDTI11newInstanceEv
 006c4cf4,cPrimTexHandle::MyDTI::newInstance,_ZNK14cPrimTexHandle5MyDTI11newInstanceEv
 006c4d58,cPrimTexHandle::getDTI,_ZNK14cPrimTexHandle6getDTIEv
+006c543c,rGrass2Setting::MyDTI::newInstance,_ZNK14rGrass2Setting5MyDTI11newInstanceEv
+006c54a8,rGrass2Setting::getDTI,_ZNK14rGrass2Setting6getDTIEv
+006c54b4,rGrass2Setting::vf1C,_ZNK14rGrass2Setting4vf1CEv
 006c54c4,rLtSoundReverb::cSoundReverbData::MyDTI::newInstance,_ZNK14rLtSoundReverb16cSoundReverbData5MyDTI11newInstanceEv
 006c5504,rLtSoundReverb::cSoundReverbData::getDTI,_ZNK14rLtSoundReverb16cSoundReverbData6getDTIEv
 006c5510,rLtSoundReverb::MyDTI::newInstance,_ZNK14rLtSoundReverb5MyDTI11newInstanceEv
@@ -8323,6 +8344,9 @@ vaddr,name,mangled
 0071a2b4,cAITask::getDTI,_ZNK7cAITask6getDTIEv
 0071a2c0,cSystem::MyDTI::newInstance,_ZNK7cSystem5MyDTI11newInstanceEv
 0071a2c8,cSystem::getDTI,_ZNK7cSystem6getDTIEv
+0071a518,rGrass2::MyDTI::newInstance,_ZNK7rGrass25MyDTI11newInstanceEv
+0071a608,rGrass2::getDTI,_ZNK7rGrass26getDTIEv
+0071a614,rGrass2::vf1C,_ZNK7rGrass24vf1CEv
 0071a878,sEffect::getForceDir,_ZNK7sEffect11getForceDirEv
 0071a8a0,sEffect::getForceVec,_ZNK7sEffect11getForceVecEv
 0071a8c8,sEffect::getKillNoMax,_ZNK7sEffect12getKillNoMaxEv
@@ -8622,6 +8646,7 @@ vaddr,name,mangled
 00737d48,__sti___10_rModel_cpp,__sti___10_rModel_cpp
 0073849c,__sti___10_uCnsIK_cpp,__sti___10_uCnsIK_cpp
 00738b74,__sti___8_uFog_cpp,__sti___8_uFog_cpp
+0073b384,__sti___11_rGrass2_cpp,__sti___11_rGrass2_cpp
 0073be00,__sti___11_uBioGUI_cpp,__sti___11_uBioGUI_cpp
 0073e30c,__sti___12_MtObject_cpp,__sti___12_MtObject_cpp
 00740434,__sti___15_uActorModel_cpp,__sti___15_uActorModel_cpp
