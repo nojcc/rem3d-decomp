@@ -8,6 +8,7 @@
 extern u8 DAT_0083e2d4[];
 
 MT_NEW_INSTANCE(uModel::Joint)
+MT_NEW_INSTANCE(uModel::JointDAGNode)
 
 uModel::Constraint::MyDTI uModel::Constraint::DTI("uModel::Constraint", dtiOf<MtObject>(), sizeof(uModel::Constraint),
                                                   0, 1);

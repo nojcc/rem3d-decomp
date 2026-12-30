@@ -174,6 +174,9 @@ class uModel : public uBaseModel {
 
         JointDAGNode() : mChildren(4, false), unk18(0), mDepth(0), mVisited(false) {
         }
+        virtual ~JointDAGNode() {
+            mChildren.release();
+        }
 
         MtArray mChildren; // the nodes it leads to
         Joint* unk18;      // the joint it stands for

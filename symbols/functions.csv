@@ -4405,6 +4405,7 @@ vaddr,name,mangled
 0063b2f4,uModel::FUN_0063b2f4,_ZN6uModel12FUN_0063b2f4Ej
 0063b2f8,uModel::vf68,_ZN6uModel4vf68Ejjjfff
 0063c258,uModel::JointDAGNode::MyDTI::~MyDTI,_ZN6uModel12JointDAGNode5MyDTID1Ev
+0063c25c,uModel::JointDAGNode::~JointDAGNode,_ZN6uModel12JointDAGNodeD0Ev
 0063c708,uModel::FUN_0063c708,_ZN6uModel12FUN_0063c708EPNS_5JointEj
 0063ce68,uModel::FUN_0063ce68,_ZN6uModel12FUN_0063ce68Ej
 0063ceb4,uModel::FUN_0063ceb4,_ZN6uModel12FUN_0063ceb4EP11rMotionListj
@@ -6612,6 +6613,8 @@ vaddr,name,mangled
 007199a0,uCoord::MyDTI::newInstance,_ZNK6uCoord5MyDTI11newInstanceEv
 007199b4,uCoord::getAngle,_ZNK6uCoord8getAngleEv
 00719ba0,uModel::Constraint::MyDTI::newInstance,_ZNK6uModel10Constraint5MyDTI11newInstanceEv
+00719bb8,uModel::JointDAGNode::MyDTI::newInstance,_ZNK6uModel12JointDAGNode5MyDTI11newInstanceEv
+00719c5c,uModel::JointDAGNode::getDTI,_ZNK6uModel12JointDAGNode6getDTIEv
 00719c68,uModel::vf4C,_ZNK6uModel4vf4CEi
 00719cac,uModel::Joint::getChildNum,_ZNK6uModel5Joint11getChildNumEv
 00719cbc,uModel::Joint::FUN_00719cbc,_ZNK6uModel5Joint12FUN_00719cbcEv
