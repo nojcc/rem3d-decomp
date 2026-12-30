@@ -23,7 +23,9 @@ class Unk00267658 {
     ~Unk00267658() {
         unk08 = -1;
     }
-    void FUN_0080a9f0(); // probably enters it
+    // Probably enters it. Probably a weak symbol: none of its 114 calls is conditional, 3 of them where the compiler
+    // would make it so.
+    __attribute__((weak)) void FUN_0080a9f0();
     // Probably leaves it. Probably a weak symbol: 44 functions end with a call to it and not one of them branches to
     // it, as the compiler does for any other function.
     __attribute__((weak)) void FUN_0080aa64();

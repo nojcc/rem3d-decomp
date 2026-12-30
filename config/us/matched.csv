@@ -3787,6 +3787,7 @@ address,name,unit
 0068cf8c,_ZN8sLtSound12FUN_0068cf8cEf,src/engine/sLtSound
 0068d00c,_ZN8sLtSound12FUN_0068d00cEP8MtObjectMS0_FvvE,src/engine/sLtSound
 0068da88,_ZN8sLtSound5MyDTID1Ev,src/engine/sLtSound
+0068e89c,_ZN8sLtSound4vf18Ev,src/engine/sLtSound
 0068eb94,_ZN8sLtSound6Reverb10setDensityEf,src/engine/sLtSound
 0068ebf4,_ZN8sLtSound6Reverb10setERLevelEf,src/engine/sLtSound
 0068ec8c,_ZN8sLtSound6Reverb10setFRLevelEf,src/engine/sLtSound

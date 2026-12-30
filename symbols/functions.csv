@@ -4958,6 +4958,7 @@ vaddr,name,mangled
 0068cf8c,sLtSound::FUN_0068cf8c,_ZN8sLtSound12FUN_0068cf8cEf
 0068d00c,sLtSound::FUN_0068d00c,_ZN8sLtSound12FUN_0068d00cEP8MtObjectMS0_FvvE
 0068da88,sLtSound::MyDTI::~MyDTI,_ZN8sLtSound5MyDTID1Ev
+0068e89c,sLtSound::vf18,_ZN8sLtSound4vf18Ev
 0068eb94,sLtSound::Reverb::setDensity,_ZN8sLtSound6Reverb10setDensityEf
 0068ebf4,sLtSound::Reverb::setERLevel,_ZN8sLtSound6Reverb10setERLevelEf
 0068ec8c,sLtSound::Reverb::setFRLevel,_ZN8sLtSound6Reverb10setFRLevelEf

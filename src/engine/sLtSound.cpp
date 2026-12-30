@@ -773,8 +773,6 @@ void sLtSound::FUN_0068a650() {
     }
 }
 
-// 0068e89c. Not matched: the original calls the first end of the lock under a branch; here the call is conditional.
-#ifdef NON_MATCHING
 void sLtSound::vf18() {
     if (isShared()) {
         mCriticalSection.FUN_0080a9f0();
@@ -785,7 +783,6 @@ void sLtSound::vf18() {
         mCriticalSection.FUN_0080aa64();
     }
 }
-#endif
 
 void sLtSound::FUN_00690f18(s32 note, uSoundSequence::Channel* channel) {
     RequestParam param = RequestParam();
