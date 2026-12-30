@@ -77,7 +77,8 @@ class cDraw : public MtObject {
         u32 unkB0_5 : 27;
         u32 unkB4_0 : 1;
         u32 unkB4_1 : 5; // probably the number of the view
-        u32 unkB4_6 : 2;
+        u32 unkB4_6 : 1;
+        u32 unkB4_7 : 1; // most GUIs of the game are drawn with it clear
         u32 unkB4_8 : 8;
         u32 unkB4_16 : 16; // compared with the units' draw modes
         char unkB8[8];
