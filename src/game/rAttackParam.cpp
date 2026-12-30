@@ -96,6 +96,8 @@ rAttackParam::AttackParam::MyDTI rAttackParam::AttackParam::DTI("rAttackParam::A
                                                                 sizeof(rAttackParam::AttackParam), 0, 0, 0, 1);
 
 #ifdef NON_MATCHING
+// 34 of the original's 78 words differ, and this is 1 word shorter. For "paramList" it holds the attribute 0xa0 in r10,
+// which takes one more saved register and leaves a frame 4 bytes smaller, and stores two of the words with one strd.
 void rAttackParam::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "magic", &magic, MtProperty::ATTR_READ_ONLY));
     list->FUN_002234b8(MtProperty(this, "version", &version, MtProperty::ATTR_READ_ONLY));
