@@ -26,22 +26,29 @@ class rEffectList : public cResource {
     // The first words of the records that start the data.
     struct Unk64 {
         u32 unk00_0 : 8;
-        u32 unk00_8 : 24; // an offset into the data, or 0
-        u32 unk04_0 : 8;  // the type of the effect
-        u32 unk04_8 : 24; // the offset of a ParticleParam into the data, or 0
-        char unk08[8];
+        u32 unk00Offset : 24; // of the words of flags or of an Unk00 in the data, or 0
+        u32 unk04_0 : 8;      // the type of the effect
+        u32 unk04Offset : 24; // of a ParticleParam in the data, or 0
+        u32 unk08_0 : 4;
+        u32 unk08_4 : 4;
+        u32 unk08Offset : 24; // of an Unk08 in the data, or 0
+        char unk0C[4];
     };
 
-    // What the word at 8 of Unk64 points at.
+    // What Unk64::unk08Offset leads to.
     struct Unk08 {
-        char unk00[0xc];
+        u32 unk00;
+        u32 unk04;
+        u32 unk08;
         u32 unk0C_0 : 1;
         u32 unk0C_1 : 31;
     };
 
-    // What Unk64::unk00_8 points at.
+    // What Unk64::unk00Offset leads to.
     struct Unk00 {
-        char unk00[0xc];
+        u32 unk00;
+        u32 unk04;
+        u32 unk08; // flags
         u32 unk0C_0 : 24;
         u32 unk0C_24 : 8; // the number of values
         u32 unk10[1];
@@ -180,10 +187,15 @@ class rEffectList : public cResource {
         return offset ? reinterpret_cast<const Header*>(mpBuffer + offset) : 0;
     }
 
+    // The records that start the data, one for each effect.
+    const Unk64* getEntries() const {
+        return reinterpret_cast<const Unk64*>(mpBuffer);
+    }
+
     // The words of flags named by record number no of those that start the data, or null.
     const u32* getFlags(u32 no) const {
-        const Unk64& entry = reinterpret_cast<const Unk64*>(mpBuffer)[no];
-        return entry.unk00_8 ? reinterpret_cast<const u32*>(mpBuffer + entry.unk00_8) : 0;
+        const Unk64& entry = getEntries()[no];
+        return entry.unk00Offset ? reinterpret_cast<const u32*>(mpBuffer + entry.unk00Offset) : 0;
     }
 
     f32 mBaseFps; // probably
