@@ -1917,6 +1917,7 @@ address,name,unit
 004efa2c,_ZN5mercs10uCharaBase4vf3CEv,src/game/uCharaBase
 004efb8c,_ZN5mercs10uEnemyBase4vf28Ev,src/game/uEnemyBase
 004efb90,_ZN5mercs10uCharaBase4vf28Ev,src/game/uCharaBase
+004efcfc,_ZN5mercs10uCharaBase4vf78Ev,src/game/uCharaBase
 004f0268,_ZN5mercs10uCharaBase7getNameEv,src/game/uCharaBase
 004f026c,_ZN5mercs10uEnemyBase4vf90Ev,src/game/uEnemyBase
 004f038c,_ZN5mercs10uCharaBase4vf7CEv,src/game/uCharaBase

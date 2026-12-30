@@ -86,7 +86,8 @@
     {"file": "include/engine/uSoundSequence.h", "symbol": "uSoundSequence::Track", "kind": "layout", "reason": "A track's read state; only the size and field count agree with cPrimTagList::Mark."},
     {"file": "include/engine/cPrimTagList.h", "symbol": "cPrimTagList::Mark", "kind": "layout", "reason": "A track's read state; only the size and field count agree with cPrimTagList::Mark."},
     {"file": "include/game/aStageBase.h", "symbol": "mercs::aStageBase::cNetSyncData", "kind": "layout", "reason": "A stage's remote procedure and an item's are two classes with their own vtables: each is the base and a pointer to its owner."},
-    {"file": "include/game/uItem.h", "symbol": "mercs::uItem::cNetSyncData", "kind": "layout", "reason": "A stage's remote procedure and an item's are two classes with their own vtables: each is the base and a pointer to its owner."}
+    {"file": "include/game/uItem.h", "symbol": "mercs::uItem::cNetSyncData", "kind": "layout", "reason": "A stage's remote procedure and an item's are two classes with their own vtables: each is the base and a pointer to its owner."},
+    {"file": "include/game/cCharaStateManager.h", "symbol": "mercs::Unk00517414", "kind": "layout", "reason": "A state manager's remote procedure has its own vtable, whose handler takes cStateSyncData; like a stage's and an item's it is the base and a pointer."}
   ],
   "offsets": [
     {"file": "include/engine/MtGeomAABB4.h", "symbol": "MtAABB4::maxOf", "kind": "member-address-as-array", "reason": "The four lanes x, y, z, w of an MtLane4 are walked by axis number as an array from x."},

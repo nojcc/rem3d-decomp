@@ -5,11 +5,16 @@
 
 namespace mercs {
 
-// Nothing of it is declared yet but its registered size, 0x2c.
+class uCharaBase;
+
+// Only the members used are declared.
 class cCameraCumberControl : public MtObject {
     MT_CLASS(cCameraCumberControl)
 
     virtual ~cCameraCumberControl();
+
+    void FUN_00525960(uCharaBase* owner); // probably sets it up
+    void FUN_00525f54(bool on);
 
     u8 unk04[0x28];
 };

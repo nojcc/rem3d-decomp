@@ -23,6 +23,7 @@
 #include "game/cZoneUser.h"
 #include "game/uPlayer.h"
 #include "game/uBioSoundMotionSe.h"
+#include "game/uEnemyThink.h"
 
 #include <string.h>
 
@@ -129,6 +130,59 @@ bool uCharaBase::vf74(cResource* resource, u32 no) {
         }
     }
     return uGameModel::vf74(resource, no);
+}
+
+void uCharaBase::vf78() {
+    if (!isItemId(FUN_006fc83c()) && !isWeaponId(FUN_006fc83c())) {
+        mStateManager->FUN_00518164(this, new (16) uCallThink);
+        mStateManager->FUN_00517a84(unkCC0);
+    }
+    mStageAdj->FUN_005e7ae4(40.0f, 40.0f, DAT_008edab0, this, 3, 0x3fffffff, 0, -981.0f);
+    u32 id = getDTI()->mID;
+    u32 category = getIdCategory(id);
+    if (isPlayerId(id)) {
+        mStageAdj->unk44 = 0x40;
+    } else if (isEnemyId(id)) {
+        if (getIdKind(id) == ID_MAJINI_BIGMAN) {
+            mStageAdj->unk44 = 0x100;
+        } else if (getIdKind(id) == ID_MERCE_POPOKARIMU) {
+            mStageAdj->unk44 = 0x200;
+        } else if (getIdKind(id) == getIdKind(ID_MERCE_BUI_KICHWA)) {
+            mStageAdj->unk44 = 0x400;
+        } else {
+            mStageAdj->unk44 = 0x80;
+        }
+    }
+    mSwitchParts->FUN_00502144(this);
+    mSkipModel->FUN_004ebc30();
+    mMotionSe->vf18();
+    mStream->vf18();
+    if (category == ID_CATEGORY_PLAYER || category == ID_CATEGORY_ENEMY) {
+        unkCB0.set(3);
+    }
+    mZoneUser->vf18(this);
+    if (isPlayerId(getDTI()->mID)) {
+        mZoneUser->FUN_004eaf40(0);
+    } else if (isEnemyId(getDTI()->mID)) {
+        mZoneUser->FUN_004eaf40(1);
+    } else if (isItemId(getDTI()->mID) || isWeaponId(getDTI()->mID) ||
+               getIdCategory(getDTI()->mID) == ID_CATEGORY_UNK6) {
+        mZoneUser->FUN_004eaf40(2);
+    }
+    if (isFlag(0x80) && unkCBC != 0xffffffff) {
+        u32 serial = unkCBC;
+        cNetSyncData* data = new (16) cNetSyncData(this, serial + 1000);
+        data->unk64 = 1.0f;
+        unkD28.reset(data);
+        mStateManager->FUN_005180e4(new (16) Unk00517414(this, serial + 2024));
+        if (isEnemyId(FUN_006fc83c())) {
+            mStageAdj->FUN_005e7a00(serial);
+        }
+    }
+    mCameraCumberControl->FUN_00525960(this);
+    if (isEnemyId(FUN_006fc83c()) || isPlayerId(FUN_006fc83c()) || isWeaponId(FUN_006fc83c())) {
+        mCameraCumberControl->FUN_00525f54(true);
+    }
 }
 
 f32 uCharaBase::vf98(const Unk00498bf0& hit) {
@@ -256,7 +310,7 @@ void uCharaBase::vf24() {
     mCharaEffect->FUN_005c6928();
     unkCC8 = mVitality;
     mNetInterpMove->FUN_00506e9c();
-    Unk004edc5c* shared = unkD28.get();
+    cNetSyncData* shared = unkD28.get();
     if (shared) {
         shared->FUN_004edc5c();
         if (shared->unk68 == 0.0f) {

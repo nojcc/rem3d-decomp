@@ -8,6 +8,7 @@ namespace mercs {
 class uCallThink : public cUnit {
     MT_CLASS(uCallThink)
 
+    uCallThink();
     virtual void vf3C();
 
     char unk30[4];

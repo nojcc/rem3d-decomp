@@ -76,7 +76,10 @@ enum {
     // Keeps the category and the second lowest digit: of a player, which character it is, whatever the costume.
     ID_CHARACTER_MASK = 0xf00f00f0,
     ID_CATEGORY_PLAYER = 0x80010000,
+    ID_CATEGORY_ENEMY = 0x80030000,
+    ID_CATEGORY_ITEM = 0x80040000,
     ID_CATEGORY_WEAPON = 0x80050000,
+    ID_CATEGORY_UNK6 = 0x80060000,
     ID_KIND_GND_HAND_EM_GG = 0x80050c00 // no class has this as its ID
 };
 
@@ -90,6 +93,14 @@ inline u32 getIdKind(u32 id) {
 
 inline bool isPlayerId(u32 id) {
     return getIdCategory(id) == ID_CATEGORY_PLAYER;
+}
+
+inline bool isEnemyId(u32 id) {
+    return getIdCategory(id) == ID_CATEGORY_ENEMY;
+}
+
+inline bool isItemId(u32 id) {
+    return getIdCategory(id) == ID_CATEGORY_ITEM;
 }
 
 inline bool isWeaponId(u32 id) {

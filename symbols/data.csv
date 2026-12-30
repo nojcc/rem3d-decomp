@@ -801,6 +801,7 @@ vaddr,name,unit
 00880dc8,_ZTVN5mercs5uFade5MyDTIE,
 00880ddc,_ZTVN5mercs5uFadeE,
 00880fec,_ZTVN5mercs10rItemParam9ItemParamE,
+00881180,_ZTVN5mercs10uCharaBase12cNetSyncDataE,
 008811dc,_ZTVN5mercs10uCharaBaseE,
 008812c8,_ZTVN5mercs10uEnemyBaseE,
 008822d8,_ZTVN5mercs11cMerceState5MyDTIE,

@@ -70,17 +70,6 @@ struct __attribute__((aligned(8))) UnkAngle {
     }
 };
 
-// What uCharaBase's unkD28 points at. Probably shares something about the character with the other players.
-// Its class has no registration and only the members used are declared; the name is ours.
-class Unk004edc5c : public cRemoteProcedure {
-  public:
-    void FUN_004edc5c(); // moves unk68 towards 1
-
-    u32 unk60;
-    f32 unk64;
-    f32 unk68;
-};
-
 // The base of the characters. Members named mXxx have their property's name; the others are named after their
 // offsets.
 // Not MT_CLASS: operator delete is not inline here.
@@ -88,6 +77,23 @@ class uCharaBase : public uGameModel {
     MT_CLASS_COMMON;
     static MyDTI DTI;
     static void operator delete(void* p);
+
+    // What unkD28 points at. Probably shares the character with the other players. Only the members used are
+    // declared.
+    class cNetSyncData : public cRemoteProcedure {
+      public:
+        cNetSyncData(uCharaBase* owner, u32 id) : mpChara(owner), unk64(0.0f), unk68(0.0f) {
+            FUN_0025eb64(id, "");
+        }
+        virtual ~cNetSyncData();
+        virtual bool vf28(cRemoteCall* call, u32 arg1, u32 arg2);
+
+        void FUN_004edc5c(); // moves unk68 towards 1
+
+        uCharaBase* mpChara; // the name is ours
+        f32 unk64;
+        f32 unk68;
+    };
 
     uCharaBase();
     virtual ~uCharaBase();
@@ -151,7 +157,7 @@ class uCharaBase : public uGameModel {
 
     // The names are ours.
     bool isFlag(u32 bit) const {
-        return (unkCB0.getWord(0) & bit) != 0;
+        return (unkCB0.mWords[0] & bit) != 0;
     }
     bool isUnkCB0() const {
         return isFlag(1);
@@ -187,7 +193,7 @@ class uCharaBase : public uGameModel {
     OwnedPtr<uBioSoundMotionSe> mMotionSe;
     OwnedPtr<uSoundStream> mStream;
     OwnedPtr<cZoneUser> mZoneUser;
-    OwnedPtr<Unk004edc5c> unkD28;
+    OwnedPtr<cNetSyncData> unkD28;
     OwnedPtr<cNetInterpMove> mNetInterpMove;
     OwnedPtr<cCameraCumberControl> mCameraCumberControl; // derived classes' members start at 0xd34
 };

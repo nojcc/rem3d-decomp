@@ -14,6 +14,10 @@ class cStageAdjust : public MtObject {
 
     void unkEmpty(); // empty; out of line, so that calling it leaves the image's nop; the name is ours
     void FUN_005e6e2c();
+    void FUN_005e7a00(u32 id); // probably makes its remote procedure
+    // Probably sets it up: its size, where, for whom, which shape and the gravity.
+    void FUN_005e7ae4(f32 arg1, f32 arg2, const MtVector3& pos, uCharaBase* owner, u32 arg5, u32 arg6, u32 arg7,
+                      f32 gravity);
     void FUN_005e6eb8(MtVector3* pos); // probably moves the position out of the stage
     MtVector3 getUnk30() const {       // the name is ours
         return unk30;
