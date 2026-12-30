@@ -857,6 +857,7 @@ class sCollision : public cSystem {
         NodeFunc unk84; // probably the function for what it meets
     };
 
+    sCollision();
     virtual ~sCollision();
     virtual void vf10(MtPropertyList* list);
     virtual void vf18();

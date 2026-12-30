@@ -297,6 +297,7 @@ address,name,unit
 00178f68,_ZN10sCollision3Sbc12FUN_00178f68Eb,src/engine/sCollisionSbc
 00178f70,_ZN10sCollision3SbcC1Ev,src/engine/sCollisionSbc
 0017afe4,_ZN10sCollision4vf1CEv,src/engine/sCollision
+0017b084,_ZN10sCollision5MyDTID1Ev,src/engine/sCollision
 0017b088,_ZN11Unk0017b30012FUN_0017b088EP8MtObjectMS0_FvvES1_,src/engine/sCollision
 0017b0a0,_ZN11Unk0017b30012FUN_0017b0a0Ejjjj,src/engine/sCollision
 0017b0b4,_ZN11Unk0017b30012FUN_0017b0b4Ejjbb,src/engine/sCollision
@@ -4578,6 +4579,7 @@ address,name,unit
 006baa68,_ZNK10sCollision3Sbc5Parts12FUN_006baa68Ev,src/engine/sCollisionSbc
 006baa70,_ZNK10sCollision3Sbc5Parts12FUN_006baa70Ev,src/engine/sCollisionSbc
 006baa84,_ZNK10sCollision3Sbc12FUN_006baa84Ev,src/engine/sCollisionSbc
+006bab00,_ZNK10sCollision5MyDTI11newInstanceEv,src/engine/sCollision
 006bab4c,_ZN11Unk0017b30012FUN_006bab4cEv,src/engine/sCollision
 006bab54,_ZNK11Unk0017b30012FUN_006bab54Ev,src/engine/sCollision
 006bab6c,_ZNK11Unk0017b30012FUN_006bab6cEv,src/engine/sCollision

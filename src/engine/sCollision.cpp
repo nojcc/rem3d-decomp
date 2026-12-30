@@ -10,6 +10,8 @@ static inline void increment(s32& count) {
     count++;
 }
 
+MT_NEW_INSTANCE(sCollision)
+
 MT_NEW_INSTANCE(sCollision::cColArray)
 
 MT_NEW_INSTANCE(sCollision::cSbcMoveMatrix)
