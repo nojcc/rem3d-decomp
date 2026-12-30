@@ -228,11 +228,7 @@ bool cParticleNode::vf48() {
         case 3:
         case 5: {
             Unk00208c44* trail = getTrail();
-            trail->unk0C_24 ^= 1;
-            trail->unk0C_25 ^= 1;
-            trail->unk20[trail->unk0C_24] = trail->unk20[trail->unk0C_25];
-            trail->unk0C_0 = 0;
-            ++trail->unk14;
+            trail->beginStep(0);
             Unk0025d224* state = &getTrail()->unk60;
             bool alive = true;
             switch (unk3C_12) {

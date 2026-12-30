@@ -76,11 +76,10 @@ struct Unk002c9ff8 : public Unk002779c4 {
 // A particle of the movement numbered 11. The name is ours.
 struct Unk00276200 : public Unk002779c4 {
     char unk50[0x10];
-    f32 unk60;
-    f32 unk64;
-    f32 unk68; // probably the size it starts with
-    f32 unk6C; // probably how much that changes
-    f32 unk70; // probably the largest
+    f32 unk60[2]; // probably the size it has, in this step and the one before
+    f32 unk68;    // probably the size it starts with
+    f32 unk6C;    // probably how much that changes
+    f32 unk70;    // probably the largest
 
     void setSize(f32 low, f32 width, f32 step) { // the name is ours
         unk68 = low;
@@ -90,7 +89,82 @@ struct Unk00276200 : public Unk002779c4 {
             unk10 |= 1;
         }
     }
+
+    // Changes the size by a step, up to the largest; false once there is none left. The name is ours.
+    bool grow(f32& size) {
+        size = unk68;
+        if (unk10 & 1) {
+            size += unk6C;
+            if (size < 0.0f) {
+                return false;
+            }
+            if (unk70 < size) {
+                size = unk70;
+                unk10 &= ~1;
+            }
+            unk68 = size;
+        }
+        return true;
+    }
 };
+
+// The particles whose colours the effect object is told of, each kind with them in its own place. The names of the
+// records and of their colours are ours.
+struct Unk00276444 : public Unk002779c4 {
+    f32 unk50[2]; // probably how bright the colours are, for this step and the one before
+};
+
+struct Unk002968e0 : public Unk00276444 {
+    char unk58[0x38];
+    MtColor colors[2][1];
+};
+
+// The kinds that FUN_002926a8, FUN_0028bbf0 and FUN_002aafbc step.
+struct Unk002926a8 : public Unk00276444 {
+    char unk58[8];
+    MtColor colors[2][2];
+};
+
+struct Unk0028b7e8 : public Unk00276444 {
+    char unk58[0x78];
+    MtColor colors[2][1];
+};
+
+struct Unk00283180 : public Unk00276444 {
+    char unk58[0x98];
+    MtColor colors[2][1];
+};
+
+struct Unk00296bc8 : public Unk00276444 {
+    char unk58[0xa8];
+    MtColor colors[2][2];
+};
+
+struct Unk00664cc8 : public Unk00276444 {
+    char unk58[0x20];
+    MtColor colors[2][1];
+};
+
+struct Unk002b0868 : public Unk00276444 {
+    char unk58[0x40];
+    MtColor colors[2][1];
+};
+
+struct Unk0029c6e8 : public Unk00276444 {
+    char unk58[0x70];
+    MtColor colors[2][1];
+};
+
+// A particle of the movement numbered 9. The name is ours.
+struct Unk0024b0f4 : public Unk002779c4 {
+    char unk50[0x58];
+    MtColor unkA8;
+    u32 unkAC_0 : 16; // what its colour is read with
+    u32 unkAC_16 : 16;
+};
+
+// Moves the two ends of a particle of the movement numbered 9 and takes its alpha.
+void FUN_0024b0f4(Unk0029262c* particle, const rEffectList::ParticleParam* param, f32 alpha);
 
 // A particle of the movement numbered 23. The name is ours.
 struct Unk00276304 : public Unk002779c4 {
@@ -112,6 +186,13 @@ struct Unk00276240 {
     char unk00[0x40];
     MtRange unk40;
     f32 unk48;
+};
+
+// The keys of a value or of a colour that changes over a particle's life. The name is ours.
+struct Unk0065197c {
+    u32 unk00; // how many keys there are and how they are read
+    f32 FUN_0065197c(u32 frame, f32 value) const;
+    MtColor FUN_0065202c(u32 frame, u16 seed) const;
 };
 
 // What the generator keeps for one joint that it follows. The name is ours.
@@ -171,6 +252,24 @@ class cParticleGenerator : public cParticleManager {
     void FUN_002dbcb0();
     void FUN_002dbdbc();
 
+    // Steps every live particle of one of the movements; false takes the particle out.
+    bool FUN_002968e0(Unk0029262c* particle);
+    bool FUN_002926a8(Unk0029262c* particle);
+    bool FUN_0028b7e8(Unk0029262c* particle);
+    bool FUN_0028bbf0(Unk0029262c* particle);
+    bool FUN_00283180(Unk0029262c* particle);
+    bool FUN_00296bc8(Unk0029262c* particle);
+    bool FUN_00282c9c(Unk0029262c* particle);
+    bool FUN_002aafbc(Unk0029262c* particle);
+    bool FUN_002b0868(Unk0029262c* particle);
+    bool FUN_0029c6e8(Unk0029262c* particle);
+    void FUN_00292058();
+    void FUN_002af1fc();
+    void FUN_002b90f8();
+    void FUN_002b93ec(); // one of the ways of stepping takes all of them at once
+    void FUN_002a3744();
+    bool FUN_0028353c(Unk0029262c* particle, f32 limit);
+
     // The starts of a particle, one for each way of starting.
     void FUN_002891d4(Unk0029262c* particle, Unk0028b260* record, u32 arg);
     void FUN_002899b0(Unk0029262c* particle, Unk0028b260* record, u32 arg);
@@ -201,12 +300,14 @@ class cParticleGenerator : public cParticleManager {
     void FUN_002aec10(Unk0029262c* particle, Unk002798bc* info);
 
     // The steps of a particle, one for each way of stepping.
-    void FUN_002922f0(Unk0029262c* particle, Unk0028b260* record, u32 arg);
-    void FUN_002aa984(Unk0029262c* particle, Unk0028b260* record, u32 arg);
-    void FUN_002afca8(Unk0029262c* particle, Unk0028b260* record, u32 arg);
-    void FUN_002b0294(Unk0029262c* particle, Unk0028b260* record, u32 arg);
-    void FUN_002bf858(Unk0029262c* particle, Unk0028b260* record, u32 arg);
+    bool FUN_002922f0(Unk0029262c* particle, Unk0028b260* record, u32 arg);
+    bool FUN_002aa984(Unk0029262c* particle, Unk0028b260* record, u32 arg);
+    bool FUN_002afca8(Unk0029262c* particle, Unk0028b260* record, u32 arg);
+    bool FUN_002b0294(Unk0029262c* particle, Unk0028b260* record, u32 arg);
+    bool FUN_002bf858(Unk0029262c* particle, Unk0028b260* record, u32 arg);
     bool FUN_0029cb04(Unk0029262c* particle, Unk0028b260* record, u32 arg);
+    bool FUN_0028ace4(Unk0029262c* particle, Unk0028b260* record);
+    bool FUN_002a4000(Unk0029262c* particle, const Unk0028b260* record);
 
     // The record that moves a particle, in the memory at unk20. The name is ours.
     Unk0028b260* moveRecord(const Unk0029262c* particle) const {
@@ -229,6 +330,27 @@ class cParticleGenerator : public cParticleManager {
 
     // Takes the particle out of the live ones, puts it with the free ones and hands back the one after it.
     Unk0029262c* FUN_00277d18(Unk0029262c* particle);
+
+    // Squares the alpha of a particle. The name is ours.
+    void squareAlpha(const Unk0029262c* particle) {
+        Unk0025d224* state = animState(particle);
+        state->unk00 *= state->unk00;
+    }
+
+    // The colours of a particle for this step. The name is ours.
+    template <class T> static MtColor* stepColors(T* particle) {
+        return particle->colors[particle->unk0C_24];
+    }
+
+    // Tells the effect object of the colours that each live particle has for this step. The name is ours.
+    template <class T> void tellColors() {
+        if (unk3C_24) {
+            for (T* particle = static_cast<T*>(unkA8); particle; particle = static_cast<T*>(particle->unk04)) {
+                mpEffect->vfB0(this, stepColors(particle), sizeof(particle->colors[0]) / sizeof(MtColor),
+                               &particle->unk50[particle->unk0C_24]);
+            }
+        }
+    }
 
     // Gives back every live particle. The name is ours.
     void freeParticles() {
@@ -292,6 +414,7 @@ class cParticleGenerator : public cParticleManager {
 
     MtColor FUN_00277c64(MtColor color, f32 rate); // the colour, faded by the rate
     bool FUN_0029262c(Unk0029262c* particle, const Unk0028b260* source);
+    bool FUN_002aaf44(Unk0029262c* particle, const Unk0028b260* source);
     bool FUN_0028b260(Unk0029262c* particle, const Unk0028b260* source, u32 arg);
     bool FUN_002b4990(Unk0029262c* particle, const Unk0028b260* source, u32 arg);
 

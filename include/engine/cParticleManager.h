@@ -26,6 +26,16 @@ struct Unk0029262c {
     u32 unk14; // the steps it has taken
     char unk18[8];
     MtVector3 unk20[2];
+
+    // Turns to the other of the two positions, which starts where the last one is, and counts the step. The name is
+    // ours.
+    void beginStep(u32 flags) {
+        unk0C_24 ^= 1;
+        unk0C_25 ^= 1;
+        unk20[unk0C_24] = unk20[unk0C_25];
+        unk0C_0 = flags;
+        ++unk14;
+    }
 };
 
 // A rate in 256ths as a float. The name is ours.

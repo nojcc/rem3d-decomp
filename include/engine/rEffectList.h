@@ -9,6 +9,8 @@
 class rEffectAnim;
 class rTexture;
 
+struct Unk0065197c;
+
 // A list of effects, declared as far as its users need. The names of the members and of the structures are ours.
 class rEffectList : public cResource {
     MT_CLASS(rEffectList)
@@ -102,6 +104,13 @@ class rEffectList : public cResource {
         // The most that the number at unk14_16 can come to is above nothing.
         bool hasUnk14() const {
             return unk14_16 + unk14_24 != 0;
+        }
+
+        // In the parameters of some types the low half of the first colour's place says where the keys of the colour
+        // are, from the start of the record. The name is ours.
+        const Unk0065197c* getColorKeys() const {
+            const u32 offset = unk48[0].rgba & 0xffff;
+            return offset ? reinterpret_cast<const Unk0065197c*>(reinterpret_cast<const u8*>(this) + offset) : 0;
         }
         const Unk3C* getUnk3C() const {
             return unk3C_16 ? reinterpret_cast<const Unk3C*>(reinterpret_cast<const u8*>(this) + unk3C_16) : 0;

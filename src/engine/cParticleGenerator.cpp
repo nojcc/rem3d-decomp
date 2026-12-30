@@ -25,8 +25,6 @@ cParticleGenerator::cParticleGenerator() {
     unk178 = DAT_008edac0;
 }
 
-#ifdef NON_MATCHING
-// The original calls FUN_00277d18 here; the compiler puts its body in while the file has so few calls to it.
 cParticleGenerator::~cParticleGenerator() {
     if (unkA8 && unkE4_10) {
         freeParticles();
@@ -38,7 +36,6 @@ cParticleGenerator::~cParticleGenerator() {
         unkF0 = 0;
     }
 }
-#endif
 
 void cParticleGenerator::vf24() {
     cParticleManager::vf24();
@@ -46,15 +43,12 @@ void cParticleGenerator::vf24() {
     unkE4_14 = 0;
 }
 
-#ifdef NON_MATCHING
-// As in the destructor, the original calls FUN_00277d18.
 void cParticleGenerator::vf28() {
     cParticleManager::vf28();
     updateUnk3C_28();
     unkE4_14 = 0;
     freeParticles();
 }
-#endif
 
 void cParticleGenerator::vf2C(u32 value) {
     cParticleManager::vf2C(value);
@@ -140,6 +134,14 @@ bool cParticleGenerator::FUN_0029262c(Unk0029262c* particle, const Unk0028b260* 
         return false;
     }
     return FUN_002b4990(particle, source, 1);
+}
+
+bool cParticleGenerator::FUN_002aaf44(Unk0029262c* particle, const Unk0028b260* source) {
+    particle->unk20[particle->unk0C_24] = source->unk60;
+    if (!FUN_002a4000(particle, source)) {
+        return false;
+    }
+    return FUN_002b4990(particle, source, 0);
 }
 
 MtColor cParticleGenerator::FUN_00277c64(MtColor color, f32 rate) {
@@ -300,6 +302,411 @@ bool cParticleGenerator::vf48() {
         return false;
     }
     return true;
+}
+#endif
+
+#ifdef NON_MATCHING
+// The original has other registers in a few of the loops, finds where the brightness is before where the colours are
+// for the kinds with two, reads the keys through the register that holds their offset, and limits the size without a
+// branch.
+void cParticleGenerator::FUN_00276444() {
+    unkC8_16 = 0;
+    if (!(unk0C & 4) || !unkA8) {
+        return;
+    }
+    Unk0029262c* particle;
+    switch (unk3C_20) {
+        case 0:
+            particle = unkA8;
+            do {
+                particle->beginStep(unkD4_16);
+                if (FUN_002922f0(particle, moveRecord(particle), 0)) {
+                    particle = particle->unk04;
+                } else {
+                    particle = FUN_00277d18(particle);
+                }
+            } while (particle);
+            break;
+        case 1:
+            particle = unkA8;
+            do {
+                particle->beginStep(unkD4_16);
+                if (FUN_0028ace4(particle, moveRecord(particle))) {
+                    particle = particle->unk04;
+                } else {
+                    particle = FUN_00277d18(particle);
+                }
+            } while (particle);
+            break;
+        case 2:
+            particle = unkA8;
+            do {
+                particle->beginStep(unkD4_16);
+                if (FUN_0028b260(particle, moveRecord(particle), 1)) {
+                    particle = particle->unk04;
+                } else {
+                    particle = FUN_00277d18(particle);
+                }
+            } while (particle);
+            break;
+        case 3:
+            particle = unkA8;
+            do {
+                particle->beginStep(unkD4_16);
+                if (FUN_002b0294(particle, moveRecord(particle), 0)) {
+                    particle = particle->unk04;
+                } else {
+                    particle = FUN_00277d18(particle);
+                }
+            } while (particle);
+            break;
+        case 4:
+            particle = unkA8;
+            do {
+                particle->beginStep(unkD4_16);
+                if (FUN_002afca8(particle, moveRecord(particle), 0)) {
+                    particle = particle->unk04;
+                } else {
+                    particle = FUN_00277d18(particle);
+                }
+            } while (particle);
+            break;
+        case 5:
+            particle = unkA8;
+            do {
+                particle->beginStep(unkD4_16);
+                if (FUN_002bf858(particle, moveRecord(particle), 0)) {
+                    particle = particle->unk04;
+                } else {
+                    particle = FUN_00277d18(particle);
+                }
+            } while (particle);
+            break;
+        case 6:
+            particle = unkA8;
+            do {
+                particle->beginStep(unkD4_16);
+                if (FUN_002aa984(particle, moveRecord(particle), 0)) {
+                    particle = particle->unk04;
+                } else {
+                    particle = FUN_00277d18(particle);
+                }
+            } while (particle);
+            break;
+        case 9:
+            FUN_002b93ec();
+            break;
+        case 10:
+            particle = unkA8;
+            do {
+                particle->beginStep(unkD4_16);
+                if (FUN_002a4000(particle, moveRecord(particle))) {
+                    particle = particle->unk04;
+                } else {
+                    particle = FUN_00277d18(particle);
+                }
+            } while (particle);
+            break;
+        case 7:
+            particle = unkA8;
+            do {
+                particle->beginStep(unkD4_16);
+                if (FUN_0029cb04(particle, moveRecord(particle), 0)) {
+                    particle = particle->unk04;
+                } else {
+                    particle = FUN_00277d18(particle);
+                }
+            } while (particle);
+            break;
+        case 8:
+            particle = unkA8;
+            do {
+                particle->beginStep(unkD4_16);
+                if (FUN_0029262c(particle, moveRecord(particle))) {
+                    particle = particle->unk04;
+                } else {
+                    particle = FUN_00277d18(particle);
+                }
+            } while (particle);
+            break;
+        case 11:
+            particle = unkA8;
+            do {
+                particle->beginStep(unkD4_16);
+                if (FUN_002aaf44(particle, moveRecord(particle))) {
+                    particle = particle->unk04;
+                } else {
+                    particle = FUN_00277d18(particle);
+                }
+            } while (particle);
+            break;
+    }
+
+    if (!unkA8) {
+        return;
+    }
+    switch (unk3C_12) {
+        case 1:
+        case 2:
+            if (unk3C_30) {
+                particle = unkA8;
+                do {
+                    if (FUN_0025d53c(particle, animState(particle))) {
+                        squareAlpha(particle);
+                        particle = particle->unk04;
+                    } else {
+                        particle = FUN_00277d18(particle);
+                    }
+                } while (particle);
+            } else {
+                particle = unkA8;
+                do {
+                    if (FUN_0025d53c(particle, animState(particle))) {
+                        particle = particle->unk04;
+                    } else {
+                        particle = FUN_00277d18(particle);
+                    }
+                } while (particle);
+            }
+            break;
+        case 3:
+        case 4:
+            if (unk3C_30) {
+                particle = unkA8;
+                do {
+                    if (FUN_0025d964(particle, animState(particle))) {
+                        squareAlpha(particle);
+                        particle = particle->unk04;
+                    } else {
+                        particle = FUN_00277d18(particle);
+                    }
+                } while (particle);
+            } else {
+                particle = unkA8;
+                do {
+                    if (FUN_0025d964(particle, animState(particle))) {
+                        particle = particle->unk04;
+                    } else {
+                        particle = FUN_00277d18(particle);
+                    }
+                } while (particle);
+            }
+            break;
+        case 5:
+        case 6:
+            if (unk3C_30) {
+                particle = unkA8;
+                do {
+                    if (FUN_0025dd84(particle, animState(particle))) {
+                        squareAlpha(particle);
+                        particle = particle->unk04;
+                    } else {
+                        particle = FUN_00277d18(particle);
+                    }
+                } while (particle);
+            } else {
+                particle = unkA8;
+                do {
+                    if (FUN_0025dd84(particle, animState(particle))) {
+                        particle = particle->unk04;
+                    } else {
+                        particle = FUN_00277d18(particle);
+                    }
+                } while (particle);
+            }
+            break;
+    }
+
+    if (!unkA8) {
+        return;
+    }
+    switch (unk3C_0) {
+        case 0:
+            particle = unkA8;
+            do {
+                if (FUN_002968e0(particle)) {
+                    particle = particle->unk04;
+                } else {
+                    particle = FUN_00277d18(particle);
+                }
+                ++unkC8_16;
+            } while (particle);
+            tellColors<Unk002968e0>();
+            break;
+        case 1:
+            particle = unkA8;
+            do {
+                if (FUN_002926a8(particle)) {
+                    particle = particle->unk04;
+                } else {
+                    particle = FUN_00277d18(particle);
+                }
+                ++unkC8_16;
+            } while (particle);
+            tellColors<Unk002926a8>();
+            break;
+        case 2:
+            particle = unkA8;
+            do {
+                if (FUN_0028b7e8(particle)) {
+                    particle = particle->unk04;
+                } else {
+                    particle = FUN_00277d18(particle);
+                }
+                ++unkC8_16;
+            } while (particle);
+            tellColors<Unk0028b7e8>();
+            break;
+        case 3:
+            particle = unkA8;
+            do {
+                if (FUN_0028bbf0(particle)) {
+                    particle = particle->unk04;
+                } else {
+                    particle = FUN_00277d18(particle);
+                }
+                ++unkC8_16;
+            } while (particle);
+            tellColors<Unk002926a8>();
+            break;
+        case 4:
+            FUN_00292058();
+            break;
+        case 5:
+            particle = unkA8;
+            do {
+                if (FUN_00283180(particle)) {
+                    particle = particle->unk04;
+                } else {
+                    particle = FUN_00277d18(particle);
+                }
+                ++unkC8_16;
+            } while (particle);
+            if (unk3C_24) {
+                for (particle = unkA8; particle; particle = particle->unk04) {
+                    Unk00283180* drawn = static_cast<Unk00283180*>(particle);
+                    mpEffect->vfB0(this, stepColors(drawn), 1, &drawn->unk50[drawn->unk0C_24]);
+                    drawn->unk10 |= 2;
+                }
+            }
+            break;
+        case 6:
+            particle = unkA8;
+            do {
+                if (FUN_00296bc8(particle)) {
+                    particle = particle->unk04;
+                } else {
+                    particle = FUN_00277d18(particle);
+                }
+                ++unkC8_16;
+            } while (particle);
+            tellColors<Unk00296bc8>();
+            break;
+        case 7:
+            FUN_002af1fc();
+            break;
+        case 9:
+            particle = unkA8;
+            do {
+                if (particle->unk10 & 0x20000) {
+                    Unk0024b0f4* sprite = static_cast<Unk0024b0f4*>(particle);
+                    const Unk0065197c* keys = unk30->getColorKeys();
+                    const u16 seed = sprite->unkAC_0;
+                    const MtColor color = keys->FUN_0065202c(mpEffect->FUN_0071ac28(keys, this, particle), seed);
+                    sprite->unkA8 = color;
+                }
+                if (particle->unk10 & 0x100100 && !FUN_0028353c(particle, 0.01f)) {
+                    particle = FUN_00277d18(particle);
+                } else {
+                    if (!unk30->unk40_0) {
+                        FUN_0024b0f4(particle, unk30, animState(particle)->unk00);
+                    }
+                    particle = particle->unk04;
+                }
+                ++unkC8_16;
+            } while (particle);
+            break;
+        case 10:
+            particle = unkA8;
+            do {
+                if (FUN_00282c9c(particle)) {
+                    particle = particle->unk04;
+                } else {
+                    particle = FUN_00277d18(particle);
+                }
+                ++unkC8_16;
+            } while (particle);
+            break;
+        case 11:
+            particle = unkA8;
+            do {
+                Unk00276200* sized = static_cast<Unk00276200*>(particle);
+                const f32 scale = unk108[2];
+                f32 size;
+                if (sized->grow(size)) {
+                    sized->unk60[sized->unk0C_24] = size * scale;
+                    particle = particle->unk04;
+                } else {
+                    particle = FUN_00277d18(particle);
+                }
+                ++unkC8_16;
+            } while (particle);
+            break;
+        case 15:
+            particle = unkA8;
+            do {
+                if (FUN_002aafbc(particle)) {
+                    particle = particle->unk04;
+                } else {
+                    particle = FUN_00277d18(particle);
+                }
+                ++unkC8_16;
+            } while (particle);
+            tellColors<Unk002926a8>();
+            break;
+        case 16:
+            particle = unkA8;
+            do {
+                if (mpEffect->vfD8(this, particle)) {
+                    particle = particle->unk04;
+                } else {
+                    particle = FUN_00277d18(particle);
+                }
+                ++unkC8_16;
+            } while (particle);
+            tellColors<Unk00664cc8>();
+            break;
+        case 20:
+            particle = unkA8;
+            do {
+                if (FUN_002b0868(particle)) {
+                    particle = particle->unk04;
+                } else {
+                    particle = FUN_00277d18(particle);
+                }
+                ++unkC8_16;
+            } while (particle);
+            tellColors<Unk002b0868>();
+            break;
+        case 21:
+            particle = unkA8;
+            do {
+                if (FUN_0029c6e8(particle)) {
+                    particle = particle->unk04;
+                } else {
+                    particle = FUN_00277d18(particle);
+                }
+                ++unkC8_16;
+            } while (particle);
+            tellColors<Unk0029c6e8>();
+            break;
+        case 23:
+            FUN_002b90f8();
+            break;
+    }
+    if (unkC4 && unkA8) {
+        FUN_002a3744();
+    }
 }
 #endif
 
@@ -592,7 +999,7 @@ bool cParticleGenerator::FUN_00275bdc(Unk0029262c* particle, f32) {
                 const Unk00276240* param = reinterpret_cast<const Unk00276240*>(unk30);
                 sized->setSize(param->unk40.low, param->unk40.width, param->unk48);
             }
-            sized->unk60 = sized->unk64 = unk108[2] * sized->unk68;
+            sized->unk60[0] = sized->unk60[1] = unk108[2] * sized->unk68;
             break;
         }
         case 15:
