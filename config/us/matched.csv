@@ -3516,6 +3516,7 @@ address,name,unit
 00683554,_ZN8sLtSound12FUN_00683554Eb,src/engine/sLtSound
 0068364c,_ZN8sLtSound12FUN_0068364cEb,src/engine/sLtSound
 00684884,_ZN8sLtSound12FUN_00684884Ejjj,src/engine/sLtSound
+00685a24,_ZN8sLtSound12FUN_00685a24EP9cResourcejP8MtObjectj,src/engine/sLtSound
 0068617c,_ZN8sLtSound12FUN_0068617cEP9cResourcejP8MtObjectij,src/engine/sLtSound
 0068653c,_ZN8sLtSound14CategoryFilter4vf10EP14MtPropertyList,src/engine/sLtSound
 00686738,_ZN8sLtSound14CategoryFilter5MyDTID1Ev,src/engine/sLtSound
@@ -3533,6 +3534,7 @@ address,name,unit
 006891fc,_ZN8sLtSound12FUN_006891fcEP9cResource,src/engine/sLtSound
 0068923c,_ZN8sLtSound12FUN_0068923cEP9cResource,src/engine/sLtSound
 0068927c,_ZN8sLtSound12FUN_0068927cEfb,src/engine/sLtSound
+00689304,_ZN8sLtSound12FUN_00689304EP9cResourcejP8MtObjectij,src/engine/sLtSound
 00689cc8,_ZN8sLtSound12FUN_00689cc8EPN14uSoundSequence7ChannelEi,src/engine/sLtSound
 0068a6f4,_ZN8sLtSound12FUN_0068a6f4ERK8MtMatrix,src/engine/sLtSound
 0068a6fc,_ZN8sLtSound12FUN_0068a6fcERK8MtMatrix,src/engine/sLtSound
@@ -3541,6 +3543,7 @@ address,name,unit
 0068bc00,_ZN8sLtSound12FUN_0068bc00Ev,src/engine/sLtSound
 0068bc08,_ZN8sLtSound12FUN_0068bc08Efb,src/engine/sLtSound
 0068bc90,_ZN8sLtSound12FUN_0068bc90Eb,src/engine/sLtSound
+0068bc94,_ZN8sLtSound12FUN_0068bc94EP9cResourcejP8MtObjectjf,src/engine/sLtSound
 0068bcf4,_ZN8sLtSound12FUN_0068bcf4Efb,src/engine/sLtSound
 0068bd7c,_ZN8sLtSound12FUN_0068bd7cEfb,src/engine/sLtSound
 0068c1e0,_ZN8sLtSound12FUN_0068c1e0Efb,src/engine/sLtSound

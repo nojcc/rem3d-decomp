@@ -582,6 +582,19 @@ void sLtSound::FUN_006918d8(cResource* se, u32 id, MtObject* owner, const MtVect
     FUN_00683558(se, id, owner, pos, 0, 1, 1, unk0, unk1);
 }
 
+void sLtSound::FUN_00685a24(cResource* se, u32 id, MtObject* owner, u32 unk) {
+    RequestParam param = RequestParam();
+    FUN_00687978(se, id, owner, &param, unk, 5, -1, 0, 0);
+}
+
+void sLtSound::FUN_00689304(cResource* se, u32 id, MtObject* owner, s32 pitch, u32 unk) {
+    FUN_00687978(se, id, owner, &pitch, unk, 6, 10, 0, 0);
+}
+
+void sLtSound::FUN_0068bc94(cResource* se, u32 id, MtObject* owner, u32 unk, f32 volume) {
+    FUN_00687978(se, id, owner, &volume, unk, 6, 3, 0, 0);
+}
+
 void sLtSound::FUN_0068aedc(uSoundSequence::Channel* channel, f32 volume) {
     FUN_00683558(0, -1, channel, &volume, 0, 6, 1, 0, 0);
 }

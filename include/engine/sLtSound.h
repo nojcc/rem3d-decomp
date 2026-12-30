@@ -266,6 +266,12 @@ class sLtSound : public cSystem {
     // Adds a request to the ring, unless it is full.
     void FUN_00683558(cResource* se, u32 id, const void* owner, const void* param, u32 unk0, u32 type, u32 command,
                       u32 unk1, u32 unk2);
+    // The same for the sounds that are streamed; probably adds to a second ring. Not written.
+    void FUN_00687978(cResource* se, u32 id, MtObject* owner, const void* param, u32 unk0, u32 type, u32 command,
+                      u32 unk1, u32 unk2);
+    void FUN_00685a24(cResource* se, u32 id, MtObject* owner, u32 unk);
+    void FUN_00689304(cResource* se, u32 id, MtObject* owner, s32 pitch, u32 unk);
+    void FUN_0068bc94(cResource* se, u32 id, MtObject* owner, u32 unk, f32 volume);
     // Probably removes a task that runs on the object. The function at 0068d00c; the name is ours.
     void removeTask(MtObject* object, void (MtObject::*task)());
     void FUN_006893a4(f32 value, bool arg); // not written
