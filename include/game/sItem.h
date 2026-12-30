@@ -5,6 +5,7 @@
 #include "engine/MtSingleton.h"
 #include "engine/cRemoteProcedure.h"
 #include "game/Owned.h"
+#include "game/Unk00899464.h"
 #include "game/rItemParam.h"
 #include "game/uWeapon.h"
 
@@ -58,6 +59,9 @@ class sItem : public cSystem, public Unk00899730 {
     virtual uWeapon* vf2C(u32 no);              // one of unk40
 
     void FUN_0055cfe4();
+    // Sets an item up with how many it holds and puts it into the list.
+    void FUN_0055e584(uItem* item, s32 num);
+    void FUN_00560508(Unk00899590<uItem>* link); // probably takes an item out of the list
     void FUN_0055ce98(uItem* item);              // takes an item out of the game
     rItemParam::ItemParam* FUN_0055e408(u32 id); // the parameters of a kind of item
     // Puts out a weapon of the sets, or a new one.
@@ -76,7 +80,10 @@ class sItem : public cSystem, public Unk00899730 {
     uWeapon* FUN_005609fc(uCharaBase* owner, const MtVector3* pos, const MtVector3* dir, u32 arg);
     uWeapon* FUN_00560aa4(uCharaBase* owner, uWeapon* weapon, const MtVector3* pos, const MtVector3* dir);
 
-    char unk1C[0x20];
+    Unk00899464<uItem> unk1C; // the items in play
+    u32 unk30;
+    u32 unk34;
+    f32 unk38;
     rItemParam* unk3C;
     uWeapon* unk40[30];
     uItem* unkB8[10];

@@ -45,6 +45,15 @@ template <class T> class Unk00899464 {
     Iterator end() const {
         return mpEnd;
     }
+    // The link of the list that is for the same object as link, or no link.
+    Iterator find(Unk00899590<T>* link) const {
+        for (Iterator it = begin(), last = end(); it != last; ++it) {
+            if (it.getLink()->mpObject == link->mpObject) {
+                return it;
+            }
+        }
+        return Iterator(0);
+    }
     // Takes every link out of the list.
     void clear();
     // Takes a link out and returns the one that followed it.

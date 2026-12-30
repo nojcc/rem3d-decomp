@@ -10,6 +10,8 @@
 
 namespace mercs {
 
+extern template Unk00899464<uItem>::Iterator Unk00899464<uItem>::sNone;
+
 enum {
     ITEM_LIGHT_GROUP = 0x8008, // what the items put out are given
     MINE_LIGHT_GROUP = 0x2002, // what a mine set off by another is given
@@ -243,6 +245,27 @@ uWeapon* sItem::UnkE4::FUN_0055faf8(u32 id, uCharaBase* owner, uCoord* parent, s
     return item;
 }
 #endif
+
+void sItem::FUN_0055e584(uItem* item, s32 num) {
+    if (!item) {
+        return;
+    }
+    rItemParam::ItemParam* param = FUN_0055e408(item->FUN_006fc83c());
+    if (param) {
+        item->unkD54 = param;
+        f32 scale = param->mPlacementData[0];
+        item->mScale = MtVector3(scale, scale, scale);
+        if (item->FUN_006fc83c() == ID_WP_GND_HAND || item->FUN_006fc83c() == ID_WP_GND_FLASH) {
+            MtVector3 pos = item->mPos;
+            pos.y += item->mScale.y * 5.768f;
+            item->mPos = pos;
+        }
+        item->unkD48.mValue = num;
+    }
+    item->unkD58 = 1;
+    item->mDrawMode &= ~8;
+    unk1C.pushBack(&item->unkD34);
+}
 
 // NON_MATCHING: the original stores the new bullet's vtable pointer before it forms the address of its link; here the
 // address is formed first. 6 words of 116 differ.
@@ -515,6 +538,16 @@ uWeapon* sItem::FUN_00560aa4(uCharaBase* owner, uWeapon* weapon, const MtVector3
         }
     }
     return item;
+}
+#endif
+
+// NON_MATCHING: the original keeps the link in r0 from the start and returns what find gives through memory. 33 words
+// against 40.
+#ifdef NON_MATCHING
+void sItem::FUN_00560508(Unk00899590<uItem>* link) {
+    if (unk1C.find(link) != unk1C.sNone) {
+        unk1C.erase(link);
+    }
 }
 #endif
 

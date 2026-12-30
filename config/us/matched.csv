@@ -2673,6 +2673,7 @@ address,name,unit
 0055cca4,_ZN5mercs5cItemC1Ev,src/game/cItem
 0055ccc0,_ZN5mercs5cItemD0Ev,src/game/cItem
 0055e580,_ZN5mercs5sItem4vf10EP14MtPropertyList,src/game/sItem
+0055e584,_ZN5mercs5sItem12FUN_0055e584EPNS_5uItemEi,src/game/sItem
 0055eb64,_ZN5mercs5sItem12FUN_0055eb64EjP6uCoordijj,src/game/sItem
 0055f8d8,_ZN5mercs5sItem5UnkE412FUN_0055f8d8Ev,src/game/sItem
 0055fa24,_ZN5mercs5sItem5UnkE412FUN_0055fa24EPNS_10uCharaBaseE,src/game/sItem
