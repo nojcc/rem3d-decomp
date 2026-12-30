@@ -3,6 +3,7 @@
 
 #include <string.h>
 
+#include "engine/MtIntersect.h"
 #include "engine/MtMatrix.h"
 #include "engine/MtPropertyList.h"
 
@@ -717,7 +718,7 @@ u32 ShapeInfoLine::vf20() const {
 }
 
 bool ShapeInfoLine::vf24(const MtVector3& pos) const {
-    return MtLineSegment::FUN_001c0c08(mLineSegment, pos);
+    return Unk001a0bcc::FUN_001c0c08(mLineSegment, pos);
 }
 
 MtVector3 ShapeInfoLine::vf34() const {

@@ -61,7 +61,7 @@ void MtGeomLineSegment::vf30(const MtGeometry& other) {
 }
 
 bool MtGeomLineSegment::vf34(const MtVector3& point) const {
-    return MtLineSegment::FUN_001c0c08(mLineSegment, point);
+    return Unk001a0bcc::FUN_001c0c08(mLineSegment, point);
 }
 
 bool MtGeomLineSegment::vf38(const MtLine& line) const {

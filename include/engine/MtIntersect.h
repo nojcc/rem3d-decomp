@@ -71,6 +71,7 @@ class Unk001a0bcc {
     static bool FUN_001c0a94(const MtLineSegment& segment, const MtRay& ray);
     static bool FUN_001c0acc(const MtLineSegment& segment, const MtLine& line);
     static bool FUN_001c0af8(const MtLineSegment& segment, const MtPlane& plane);
+    static bool FUN_001c0c08(const MtLineSegment& segment, const MtVector3& pos);
     static bool FUN_001c0c3c(const MtLineSegment& segment, const MtLineSegment& other);
     static bool FUN_001c3bd0(const MtAABB& box, const MtLineSegment& segment);
     static bool FUN_001bd6a0(const MtCylinder& cylinder, const MtLine& line);
@@ -121,6 +122,13 @@ class Unk001a0bcc {
     static bool FUN_001b0640(const MtOBB& box, const MtOBB& other, MtRayHit* hit, MtRayHit* otherHit);
     static bool FUN_001b12c8(const MtAABB& box, const MtOBB& other, MtRayHit* hit, MtRayHit* otherHit);
     static bool FUN_001a7d00(const MtTriangle& triangle, const MtLineSegment& segment, MtRayHit* hit, f32* segmentT);
+    // Probably the same for a ray and a line.
+    static bool FUN_001befd4(const MtTriangle& triangle, const MtRay& ray, MtVector3* point, f32* unk0);
+    static bool FUN_001bf9ac(const MtTriangle& triangle, const MtLine& line, MtVector3* point, f32* unk0);
+    // Probably where the segment meets the plane, within the tolerance.
+    static bool FUN_001c0b10(const MtLineSegment& segment, const MtPlane& plane, f32* t, f32 tolerance);
+    // Probably the squared distance from the point to the triangle.
+    static f32 FUN_00192554(const MtTriangle& triangle, const MtVector3& point);
     // point gets probably where they meet; what the other two numbers are is not known.
     static bool FUN_001966c0(const MtTriangle& triangle, const MtLineSegment& segment, MtVector3* point, f32* unk0,
                              f32* unk1, MtRayHit* hit, f32* segmentT, u32 unk2);
@@ -145,6 +153,7 @@ class Unk001a0bcc {
     static bool FUN_00196944(const MtPlane& plane, const MtLineSegment& segment, f32* unk0, f32* unk1, MtRayHit* hit,
                              f32* segmentT, u32 unk2);
     // How far apart two shapes are; the numbers along them are written where asked.
+    static f32 FUN_00192b90(const MtLineSegment& segment, const MtVector3& point, f32* segmentT);
     static f32 FUN_00192814(const MtLineSegment& segment, const MtLine& line, f32* segmentT, f32* lineT);
     static f32 FUN_00192c88(const MtLineSegment& segment, const MtLineSegment& other, f32* segmentT, f32* otherT);
     static f32 FUN_00193998(const MtRay& ray, const MtLineSegment& segment, f32* rayT, f32* segmentT);

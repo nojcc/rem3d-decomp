@@ -1,4 +1,7 @@
 #include "engine/MtIntersect.h"
+#include "engine/MtCapsule.h"
+#include "engine/MtSphere.h"
+#include "engine/MtLineSegment.h"
 #include "engine/MtLine.h"
 #include "engine/MtRay.h"
 #include "engine/MtRayY.h"
@@ -71,4 +74,35 @@ bool Unk001a0bcc::FUN_001a7d00(const MtTriangle& triangle, const MtLineSegment& 
 bool Unk001a0bcc::FUN_001bdf5c(const MtTriangle& triangle, const MtLineSegment& segment) {
     MtVector3 point;
     return FUN_001bdf80(triangle, segment, &point);
+}
+
+bool Unk001a0bcc::FUN_001c0c08(const MtLineSegment& segment, const MtVector3& pos) {
+    f32 t = 0.0f;
+    return Unk001a0bcc::FUN_00192b90(segment, pos, &t) < FLT_EPSILON;
+}
+
+bool Unk001a0bcc::FUN_001c0c3c(const MtLineSegment& segment, const MtLineSegment& other) {
+    return FUN_00192c88(segment, other, 0, 0) < FLT_EPSILON;
+}
+
+bool Unk001a0bcc::FUN_001befac(const MtTriangle& triangle, const MtRay& ray) {
+    f32 unk0;
+    MtVector3 point;
+    return FUN_001befd4(triangle, ray, &point, &unk0);
+}
+
+bool Unk001a0bcc::FUN_001bf984(const MtTriangle& triangle, const MtLine& line) {
+    f32 unk0;
+    MtVector3 point;
+    return FUN_001bf9ac(triangle, line, &point, &unk0);
+}
+
+bool Unk001a0bcc::FUN_001bfc80(const MtTriangle& triangle, const MtSphere& sphere) {
+    MtVector3 center = sphere.getPos();
+    return FUN_00192554(triangle, center) - sphere.r * sphere.r <= 0.001f;
+}
+
+bool Unk001a0bcc::FUN_001c0af8(const MtLineSegment& segment, const MtPlane& plane) {
+    f32 t;
+    return FUN_001c0b10(segment, plane, &t, FLT_EPSILON);
 }
