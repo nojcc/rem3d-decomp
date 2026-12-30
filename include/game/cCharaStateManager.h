@@ -25,7 +25,8 @@ class Unk00517414 : public cRemoteProcedure {
 class cCharaStateManager : public MtObject {
     MT_CLASS(cCharaStateManager)
 
-    void FUN_00517a84(u32 no); // called with the number uCharaBase keeps at unkCC0
+    cCharaStateManager(u32 arg); // a player passes 1; probably the kind of its owner
+    void FUN_00517a84(u32 no);   // called with the number uCharaBase keeps at unkCC0
     void FUN_00518108();
     void FUN_005181e8();
     void FUN_00518164(uCharaBase* owner, uCallThink* think);            // probably sets what drives it

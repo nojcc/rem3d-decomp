@@ -14,6 +14,9 @@ vaddr,name,mangled
 00102d34,__cxa_pure_virtual,__cxa_pure_virtual
 00123e24,mercs::OwnedPtr<mercs::cFlowStateBase>::<Func1>,<Func1>@src/game/cFlowStateManager
 00123e30,app::OwnedPtr<app::cFlowStateBase>::<Func1>,<Func1>@src/demo/cFlowStateManager
+00123f6c,mercs::OwnedPtr<mercs::uCnsWaistControl>::<Func1>,<Func1>@src/game/uPlayer
+00123f78,cScopedResource<rCameraList>::<Func2>,<Func2>@src/game/uPlayer
+00123f90,cScopedResource<mercs::rCnsWaistControl>::<Func4>,<Func4>@src/game/uPlayer
 001254cc,FUN_001254cc,_Z12FUN_001254ccPx
 001254e4,FUN_001254e4,_Z12FUN_001254e4Px
 00125cd0,FUN_00125cd0,_Z12FUN_00125cd0Pc
@@ -3111,6 +3114,7 @@ vaddr,name,mangled
 0049ec64,mercs::cActionCommand::vf1C,_ZN5mercs14cActionCommand4vf1CEv
 0049ee30,mercs::cActionCommand::cActionCommand,_ZN5mercs14cActionCommandC1Ev
 0049eebc,mercs::cActionCommand::~cActionCommand,_ZN5mercs14cActionCommandD1Ev
+0049f118,mercs::cActionCommand::operator new,_ZN5mercs14cActionCommandnwEjj
 004a0698,mercs::sActionCommand::FUN_004a0698,_ZN5mercs14sActionCommand12FUN_004a0698Ev
 004a11e0,mercs::sActionCommand::FUN_004a11e0,_ZN5mercs14sActionCommand12FUN_004a11e0EPNS_14cActionCommandE
 004a3070,mercs::cFsmAction::FUN_004a3070,_ZN5mercs10cFsmAction12FUN_004a3070Eb
@@ -3929,6 +3933,7 @@ vaddr,name,mangled
 005017a8,mercs::cNeckControl::cNeckControl,_ZN5mercs12cNeckControlC1Ev
 00501910,mercs::cNeckControl::~cNeckControl,_ZN5mercs12cNeckControlD0Ev
 00501980,mercs::cNeckControl::~cNeckControl,_ZN5mercs12cNeckControlD1Ev
+005019d8,mercs::cNeckControl::operator new,_ZN5mercs12cNeckControlnwEjj
 00501a10,mercs::cSwitchParts::FUN_00501a10,_ZN5mercs12cSwitchParts12FUN_00501a10EPNS_12rSwitchPartsE
 00501ac8,mercs::cSwitchParts::FUN_00501ac8,_ZN5mercs12cSwitchParts12FUN_00501ac8EPKci
 0050212c,mercs::cSwitchParts::FUN_0050212c,_ZN5mercs12cSwitchParts12FUN_0050212cEv
@@ -3942,6 +3947,8 @@ vaddr,name,mangled
 005029d8,mercs::rSwitchParts::~rSwitchParts,_ZN5mercs12rSwitchPartsD0Ev
 00502d10,mercs::uWpGndHandEm::operator new,_ZN5mercs12uWpGndHandEmnwEjj
 00503b58,mercs::cDyingControl::FUN_00503b58,_ZN5mercs13cDyingControl12FUN_00503b58Ev
+005048d0,mercs::cDyingControl::cDyingControl,_ZN5mercs13cDyingControlC1Ev
+0050496c,mercs::cDyingControl::operator new,_ZN5mercs13cDyingControlnwEjj
 00504a4c,mercs::cNetEnemySync::cEnemySyncData::vf10,_ZN5mercs13cNetEnemySync14cEnemySyncData4vf10EP14MtPropertyList
 00504ba8,mercs::cNetEnemySync::cEnemySyncData::cEnemySyncData,_ZN5mercs13cNetEnemySync14cEnemySyncDataC1Ev
 00504be8,mercs::cNetEnemySync::cEnemySyncData::~cEnemySyncData,_ZN5mercs13cNetEnemySync14cEnemySyncDataD0Ev
@@ -4052,6 +4059,7 @@ vaddr,name,mangled
 005181e8,mercs::cCharaStateManager::FUN_005181e8,_ZN5mercs18cCharaStateManager12FUN_005181e8Ev
 00518508,mercs::uMerceEnemy::vfDC,_ZN5mercs11uMerceEnemy4vfDCEjj
 00518514,mercs::cCharaStateManager::FUN_00518514,_ZN5mercs18cCharaStateManager12FUN_00518514EjjPKv
+00518780,mercs::cCharaStateManager::cCharaStateManager,_ZN5mercs18cCharaStateManagerC1Ej
 00519090,mercs::cMerceChickenState::MyDTI::~MyDTI,_ZN5mercs18cMerceChickenState5MyDTID1Ev
 00519094,mercs::cMerceChickenState::vf18,_ZN5mercs18cMerceChickenState4vf18EPNS_10uCharaBaseEjPKv
 005197b0,mercs::uMerceChickenThink::vf5C,_ZN5mercs18uMerceChickenThink4vf5CEv
@@ -4871,6 +4879,7 @@ vaddr,name,mangled
 005728ac,mercs::sEnemy::~sEnemy,_ZN5mercs6sEnemyD1Ev
 00572f68,mercs::sPlayer::FUN_00572f68,_ZN5mercs7sPlayer12FUN_00572f68ERK9MtVector3
 00572fec,mercs::sPlayer::FUN_00572fec,_ZN5mercs7sPlayer12FUN_00572fecEP8MtObject
+0057303c,mercs::sPlayer::FUN_0057303c,_ZN5mercs7sPlayer12FUN_0057303cEPNS_11Unk00899590INS_7uPlayerEEE
 0057318c,mercs::uMajini::vf98,_ZN5mercs7uMajini4vf98ERKNS_11Unk00498bf0E
 0057336c,mercs::uMajini::FUN_0057336c,_ZN5mercs7uMajini12FUN_0057336cEv
 005734e4,mercs::uMajini::FUN_005734e4,_ZN5mercs7uMajini12FUN_005734e4Ev
@@ -5008,6 +5017,7 @@ vaddr,name,mangled
 0058a388,mercs::uPlayer::vf8C,_ZN5mercs7uPlayer4vf8CEv
 0058a950,mercs::uPlayer::FUN_0058a950,_ZN5mercs7uPlayer12FUN_0058a950Eb
 0058aa54,mercs::uPlayer::vf24,_ZN5mercs7uPlayer4vf24Ev
+0058aafc,mercs::uPlayer::uPlayer,_ZN5mercs7uPlayerC1Ev
 0058b3ec,mercs::uWeapon::cNetSyncData::FUN_0058b3ec,_ZN5mercs7uWeapon12cNetSyncData12FUN_0058b3ecEPNS1_18cShootDownSyncDataEj
 0058b704,mercs::uWeapon::cNetSyncData::~cNetSyncData,_ZN5mercs7uWeapon12cNetSyncDataD0Ev
 0058b714,mercs::uWeapon::cNetSyncData::~cNetSyncData,_ZN5mercs7uWeapon12cNetSyncDataD1Ev
@@ -5257,6 +5267,7 @@ vaddr,name,mangled
 005aac5c,mercs::cSkillManager::FUN_005aac5c,_ZN5mercs13cSkillManager12FUN_005aac5cEfj
 005aadc0,mercs::cSkillManager::cSkillManager,_ZN5mercs13cSkillManagerC1EP8MtObject
 005aae30,mercs::cSkillManager::~cSkillManager,_ZN5mercs13cSkillManagerD0Ev
+005aae80,mercs::cSkillManager::operator new,_ZN5mercs13cSkillManagernwEjj
 005aaeb8,mercs::sSkill::FUN_005aaeb8,_ZN5mercs6sSkill12FUN_005aaeb8Ea
 005aaefc,mercs::sSkill::FUN_005aaefc,_ZN5mercs6sSkill12FUN_005aaefcEij
 005ab0f4,mercs::sSkill::FUN_005ab0f4,_ZN5mercs6sSkill12FUN_005ab0f4Ea

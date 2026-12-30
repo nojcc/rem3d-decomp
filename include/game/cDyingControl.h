@@ -9,6 +9,7 @@ namespace mercs {
 class cDyingControl : public MtObject {
     MT_CLASS(cDyingControl)
 
+    cDyingControl();
     void FUN_00503b58(); // probably ends its signs
 
     char unk04[0x38];

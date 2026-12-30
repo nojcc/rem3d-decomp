@@ -13,10 +13,8 @@ template <class T> class cScopedResource : public MtObject {
 
     typedef void (cScopedResource::*Bool)() const;
 
-    cScopedResource() : mp(0) {
-    }
     // Holds the resource, with a reference added.
-    explicit cScopedResource(T* resource) : mp(resource) {
+    explicit cScopedResource(T* const& resource = 0) : mp(resource) {
         if (mp) {
             mp->FUN_00697924();
         }

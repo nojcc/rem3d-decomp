@@ -22,6 +22,7 @@
 #include "game/sGameEffect.h"
 #include "game/sIDCockpit.h"
 #include "game/sNetworkManage.h"
+#include "game/sPlayer.h"
 #include "game/sSoundManager.h"
 #include "game/uBioSoundMotionSe.h"
 #include "game/uCameraManage.h"
@@ -40,6 +41,7 @@ extern template class MtSingleton<mercs::sGameEffect>;
 extern template class MtSingleton<mercs::sIDCockpit>;
 extern template class MtSingleton<mercs::Unk008d5820>;
 extern template class MtSingleton<mercs::sNetworkManage>;
+extern template class MtSingleton<mercs::sPlayer>;
 extern template class MtSingleton<mercs::sSoundManager>;
 
 extern const char DAT_00815ab8[]; // the path of this file, for the checks
@@ -63,6 +65,39 @@ extern const f32 DAT_008b47f0[]; // probably an offset
 
 MtObject* uPlayer::MyDTI::newInstance() const {
     return 0;
+}
+
+uPlayer::uPlayer()
+    : mActiveStatus(0), unkD49(0), mLowerStatus(0), mUpperStatus(0), mRotateStatus(0), mInvincibleCount(0),
+      mUpperStateManager(1), unkDE0(0), unkE78(0), unkEA0(0), unkF3C(0), unkF40(0.0f), unkF44(-1), unkF48(0), unkF49(0),
+      unkF4A(0), unkF4B(0), unkF50(0.0f) {
+    unkE58.reset(new (16) cNeckControl);
+    unkECC.reset(new (16) cActionCommand);
+    mItemPack.reset(new (16) cBioItemPack);
+    mWaistControl[0].reset(new (16) uCnsWaistControl);
+    mWaistControl[1].reset(new (16) uCnsWaistControl);
+    mSkillManager.reset(new (16) cSkillManager(this));
+    mDyingControl.reset(new (16) cDyingControl);
+    if (!mDyingControl.get()) {
+        FUN_005f205c(DAT_00815ab8, 376, "mDyingControl.get() != nullptr");
+    }
+    mLightGroup = 0x2002;
+    unkD34.mpObject = this;
+    sPlayer::getInstance()->FUN_0057303c(&unkD34);
+    mMoveAnalog = DAT_008be5b0;
+    mRotateAnalog = DAT_008be5b0;
+    mAimAnalog = DAT_008be5b0;
+    mIsRun_Net = false;
+    mIsAim_Net = false;
+    mWaistRotate = DAT_008be5b0;
+    unkE50 = DAT_008be5b0;
+    mActiveWaistControlIndex = 0;
+    unkEA8 = DAT_008edab0;
+    unkEB8 = DAT_008edab0;
+    unkED8 = 0;
+    unkEE0 = DAT_008edab0;
+    unkEF0 = 0.0f;
+    unkEF4 = 0;
 }
 
 void uPlayer::FUN_005879c8(u32 num) {
@@ -542,8 +577,8 @@ void uPlayer::FUN_00587730(f32 time) {
 }
 
 void uPlayer::FUN_0058787c() {
-    unkF58.FUN_005c6668();
-    unkF60 = 0;
+    unkF58.mHandle.FUN_005c6668();
+    unkF58.unk08 = 0;
 }
 
 void uPlayer::FUN_00587930(rMotionList* list, rMotionList* list2) {
@@ -978,7 +1013,7 @@ bool uPlayer::FUN_0058a9e4() {
     return true;
 }
 
-// The original keeps the 0 of unkF60 in a saved register through both tests of the systems' pointers; here it is
+// The original keeps the 0 of unkF58.unk08 in a saved register through both tests of the systems' pointers; here it is
 // loaded at the end.
 void uPlayer::vf3C() {
     mWaistControl[0]->vf3C();
@@ -991,8 +1026,8 @@ void uPlayer::vf3C() {
     if (sActionCommand::getInstance()) {
         sActionCommand::getInstance()->FUN_004a11e0(unkECC.get());
     }
-    unkF58.FUN_005c6668();
-    unkF60 = 0;
+    unkF58.mHandle.FUN_005c6668();
+    unkF58.unk08 = 0;
 }
 
 // The original stores all the blends but the first through the address of the motion, and keeps copies of 1.0 and 0.0

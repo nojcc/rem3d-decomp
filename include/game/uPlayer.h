@@ -206,8 +206,13 @@ class uPlayer : public uCharaBase {
     OwnedPtr<Unk0089211c> unkF4C;
     f32 unkF50;
     OwnedPtr<cDyingControl> mDyingControl;
-    cCharaEffect::Handle unkF58;
-    u8 unkF60;
+    // The handle of some effects, with a byte that is cleared when they are ended. The name of the type is ours.
+    struct UnkF58 {
+        UnkF58() : unk08(0) {
+        }
+        cCharaEffect::Handle mHandle;
+        u8 unk08;
+    } unkF58;
     OwnedPtr<cPlayerActionOffset> unkF64;
     cScopedResource<rCameraList> mCameraList[16];
     u8 unkFE8;

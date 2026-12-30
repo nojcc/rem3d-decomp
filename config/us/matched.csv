@@ -1,6 +1,9 @@
 address,name,unit
 00123e24,<Func1>,src/game/cFlowStateManager
 00123e30,<Func1>,src/demo/cFlowStateManager
+00123f6c,<Func1>,src/game/uPlayer
+00123f78,<Func2>,src/game/uPlayer
+00123f90,<Func4>,src/game/uPlayer
 001263ac,_ZN10MtGeomAABB4vf10EP14MtPropertyList,src/engine/MtGeomAABB
 0012669c,_ZN10MtGeomAABB4vf30ERK10MtGeometry,src/engine/MtGeomAABB
 001266e8,_ZN10MtGeomAABB4vf18ER11Unk002223f4,src/engine/MtGeomAABB
@@ -3708,6 +3711,7 @@ address,name,unit
 0058a378,_ZN5mercs7uPlayer12FUN_0058a378Ev,src/game/uPlayer
 0058a380,_ZN5mercs7uPlayer4vfC0Ev,src/game/uPlayer
 0058a950,_ZN5mercs7uPlayer12FUN_0058a950Eb,src/game/uPlayer
+0058aafc,_ZN5mercs7uPlayerC2Ev,src/game/uPlayer
 0058b3ec,_ZN5mercs7uWeapon12cNetSyncData12FUN_0058b3ecEPNS1_18cShootDownSyncDataEj,src/game/uWeapon
 0058b704,_ZN5mercs7uWeapon12cNetSyncDataD0Ev,src/game/uWeapon
 0058b714,_ZN5mercs7uWeapon12cNetSyncDataD1Ev,src/game/uWeapon
