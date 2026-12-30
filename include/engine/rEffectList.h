@@ -166,7 +166,9 @@ class rEffectList : public cResource {
     u32 unk70_16 : 16;
     u32 unk74_0 : 16;
     u32 unk74_16 : 16;
-    u32 unk78;
+    u32 unk78_0 : 4;
+    u32 unk78_4 : 4; // probably the type of a drawing's parameters
+    u32 unk78_8 : 24;
     u32 unk7C;
     char unk80[0xc];
     u32 mDataOffset;

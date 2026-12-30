@@ -3443,6 +3443,7 @@ address,name,unit
 00664974,_ZN7uEffect17setChildLoopFrameEj,src/engine/uEffect
 00664980,_ZN7uEffect12FUN_00664980EPKS_,src/engine/uEffect
 00664994,_ZN7uEffect17setChildWaitFrameEj,src/engine/uEffect
+006649a0,_ZN7uEffect12FUN_006649a0Ev,src/engine/uEffect
 00664c9c,_ZN7uEffect4vfB8EjjRK9MtVector4,src/engine/uEffect
 00664cc4,_ZN7uEffect4vfD4Ev,src/engine/uEffect
 00664cc8,_ZN7uEffect4vfD8Ev,src/engine/uEffect
@@ -3454,6 +3455,7 @@ address,name,unit
 00665854,_ZN7uEffect4vfB0Ev,src/engine/uEffect
 00665aec,_ZN7uEffect21setParentSymmetryModeEb,src/engine/uEffect
 00665b04,_ZN7uEffect12FUN_00665b04Eb,src/engine/uEffect
+00665b1c,_ZN7uEffect12FUN_00665b1cEv,src/engine/uEffect
 00665bfc,_ZN7uEffect4vfF0Ev,src/engine/uEffect
 00665c00,_ZN7uEffect4vfE4Ev,src/engine/uEffect
 00665c04,_ZN7uEffect4vfE8Ev,src/engine/uEffect

@@ -14,14 +14,14 @@ class uEffect : public uBaseEffect {
     class Unk1F0 {
       public:
         virtual ~Unk1F0();
-        virtual void vf08(); // arguments not known
-        virtual void vf0C(); // arguments not known
-        virtual void vf10(); // arguments not known
-        virtual void vf14(); // arguments not known
-        virtual void vf18(); // arguments not known
-        virtual void vf1C(); // arguments not known
-        virtual void vf20(); // arguments not known
-        virtual void vf24(); // arguments not known
+        virtual void vf08();           // arguments not known
+        virtual void vf0C();           // arguments not known
+        virtual void vf10();           // arguments not known
+        virtual void vf14();           // arguments not known
+        virtual void vf18();           // arguments not known
+        virtual void vf1C(u8* buffer); // probably takes the memory it starts with
+        virtual void vf20();           // arguments not known
+        virtual void vf24();           // arguments not known
         virtual void vf28();
         virtual void vf2C(u32 value);
         virtual void vf30();
@@ -41,7 +41,10 @@ class uEffect : public uBaseEffect {
         u32 unk10_0 : 16; // probably the number of the joint it is at
         u32 unk10_16 : 16;
         const MtMatrix* unk14; // probably that joint's matrix
-        char unk18[0x24];
+        u32 unk18_0 : 16;      // probably where its joint is in unk1F4
+        u32 unk18_16 : 16;     // probably the number of its joint in the effect list
+        u32 unk1C;             // probably the bytes of buffer it starts with
+        char unk20[0x1c];
         u32 unk3C;
         u32 unk40 : 8; // probably the views it is drawn in
         u32 unk40_8 : 24;
@@ -49,6 +52,12 @@ class uEffect : public uBaseEffect {
         u32 unk8C; // probably the bytes of buffer it needs
 
         void FUN_0025d100();
+        void setJointNo(u32 no) { // the name is ours
+            unk18_0 = no;
+        }
+        void setJointMatrix(const MtMatrix& matrix) { // the name is ours
+            unk14 = &matrix;
+        }
     };
 
     // One for each joint, probably. The name is ours.
@@ -60,6 +69,9 @@ class uEffect : public uBaseEffect {
             u32 unk04;
         };
 
+        void FUN_001eb608(uEffect* effect); // probably takes the only joint
+        // Probably takes the joint listNo of the effect list, at no in unk1F4.
+        void FUN_001eb660(uEffect* effect, u32 listNo, u32 no);
         bool FUN_001eb460();
         void FUN_001eb538();
         void FUN_001ec1f4();
@@ -235,7 +247,7 @@ class uEffect : public uBaseEffect {
     u32 mGeneratorBuffSize;
     Unk1F0* unk1F0;
     Unk1F4* unk1F4;
-    u32 unk1F8;
+    u8* unk1F8; // probably a drawing's parameters
     f32 unk1FC;
     f32 unk200;
     u32 unk204_0 : 4;

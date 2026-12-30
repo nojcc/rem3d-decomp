@@ -93,6 +93,7 @@
     {"file": "include/game/Unk0089211c.h", "symbol": "mercs::Unk0089211c", "kind": "layout", "reason": "A player's remote procedure has its own vtable and passes its calls to the player; like a stage's, an item's and a state manager's it is the base and a pointer."}
   ],
   "offsets": [
+    {"file": "src/engine/uEffect.cpp", "symbol": "uEffect::FUN_006649a0", "kind": "reinterpret-cast", "reason": "One block of raw memory holds the joints and after them the generators' buffers."},
     {"file": "include/engine/MtGeomAABB4.h", "symbol": "MtAABB4::maxOf", "kind": "member-address-as-array", "reason": "The four lanes x, y, z, w of an MtLane4 are walked by axis number as an array from x."},
     {"file": "include/engine/MtGeomAABB4.h", "symbol": "MtAABB4::minOf", "kind": "member-address-as-array", "reason": "The four lanes x, y, z, w of an MtLane4 are walked by axis number as an array from x."},
     {"file": "include/engine/MtOBB.h", "symbol": "MtOBB::getRow", "kind": "reinterpret-cast", "reason": "A row of four floats of the box's coordinate matrix is handed out as the 16-byte MtVector3 it is used as."},

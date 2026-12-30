@@ -1,9 +1,14 @@
 #include "engine/uEffect.h"
 
+#include <string.h>
+
+#include "engine/MtAllocator.h"
 #include "engine/MtPropertyList.h"
 #include "engine/cDraw.h"
+#include "engine/cParticleGenerator.h"
 #include "engine/rEffectList.h"
 #include "engine/sEffect.h"
+#include "engine/sMain.h"
 #include "engine/uModel.h"
 
 MtObject* uEffect::MyDTI::newInstance() const {
@@ -621,6 +626,83 @@ bool uEffect::vf88() {
 }
 #endif
 
+bool uEffect::FUN_006649a0() {
+    if (mFlag & 0x80000) {
+        u32 size = sizeof(Unk1F4);
+        unk1F4 = static_cast<Unk1F4*>(DTI.FUN_008048e0()->memAlloc(size, 16));
+        if (!unk1F4) {
+            mJointNum = mJointMoveNum = 0;
+            mGeneratorBuffSize = 0;
+            mFlag |= 0x2000000;
+            return false;
+        }
+        memset(unk1F4, 0, size);
+        mGeneratorBuffSize = size;
+        mJointNum = mJointMoveNum = 1;
+        unk1F4->FUN_001eb608(this);
+        unk1F0->setJointNo(0);
+        unk1F0->setJointMatrix(unk1F4->unk00);
+    } else {
+        u32 num = mpEffectList->unk70_16;
+        u32 mapSize = num * sizeof(s32);
+        s32* map =
+            static_cast<s32*>(sEffect::getInstance()->FUN_0065e38c(sMain::getInstance()->FUN_00608c80(), mapSize));
+        if (!map) {
+            mFlag |= 0x4000000;
+            return false;
+        }
+        u32 drawSize = 0;
+        if (unk1D0) {
+            drawSize = cParticleGenerator::FUN_00288fb8(mpEffectList->unk78_4) + 0x60;
+        }
+        u32 filled = 0;
+        while (filled < num) {
+            map[filled++] = -1;
+        }
+        u32 startSize = 0;
+        u32 jointNum = 0;
+        for (Unk1F0* generator = unk1F0; generator; generator = generator->mpNext) {
+            u32 no = generator->unk18_16;
+            if (map[no] == -1) {
+                map[no] = jointNum++;
+            }
+            generator->unk18_0 = map[no];
+            startSize += generator->unk1C;
+        }
+        u32 jointSize = jointNum * sizeof(Unk1F4);
+        u32 size = jointSize + startSize;
+        u32 total = size + drawSize;
+        u8* buffer = static_cast<u8*>(DTI.FUN_008048e0()->memAlloc(total, 16));
+        if (!buffer) {
+            mJointNum = mJointMoveNum = 0;
+            mGeneratorBuffSize = 0;
+            mFlag |= 0x2000000;
+            return false;
+        }
+        memset(buffer, 0, total);
+        mGeneratorBuffSize = total;
+        unk1F4 = reinterpret_cast<Unk1F4*>(buffer);
+        mJointNum = mJointMoveNum = jointNum;
+        for (u32 i = 0; i < num; i++) {
+            s32 no = map[i];
+            if (no != -1) {
+                unk1F4[no].FUN_001eb660(this, i, no);
+            }
+        }
+        u8* start = buffer + jointSize;
+        for (Unk1F0* generator = unk1F0; generator; generator = generator->mpNext) {
+            generator->unk14 = &unk1F4[generator->unk18_0].unk00;
+            u32 bytes = generator->unk1C;
+            if (bytes) {
+                generator->vf1C(start);
+                start += bytes;
+            }
+        }
+        unk1F8 = drawSize ? buffer + size : 0;
+    }
+    return true;
+}
+
 void uEffect::vf98() {
     unk1F4->unkD0 = DAT_008edab0;
     unk1F0->vf30();
@@ -758,28 +840,29 @@ void uEffect::FUN_00665b04(bool mode) {
     FUN_00665b1c();
 }
 
-#ifdef NON_MATCHING
-// Not matching: the branch that sets the bit is laid out inside the loop and not after it (12 words).
+// Sets the mode bit of each joint.
 void uEffect::FUN_00665b1c() {
-    if (mJointNum) {
-        if (mFlag & 0x40000) {
-            for (u32 i = 0; i < mJointNum; i++) {
-                Unk1F4& joint = unk1F4[i];
-                joint.unk110_7 = 1;
-            }
-        } else {
-            for (u32 i = 0; i < mJointNum; i++) {
-                Unk1F4& joint = unk1F4[i];
-                if (!joint.unk10C_1 && !joint.unk10C_4 && (!(joint.unk104->unk04 & 8) || (!mpParent && !unk1D0))) {
-                    joint.unk110_7 = 0;
-                } else {
-                    joint.unk110_7 = 1;
+    if (!mJointNum) {
+        return;
+    }
+    if (mFlag & 0x40000) {
+        for (u32 i = 0; i < mJointNum; i++) {
+            Unk1F4* joint = &unk1F4[i];
+            joint->unk110_7 = 1;
+        }
+    } else {
+        for (u32 i = 0; i < mJointNum; i++) {
+            Unk1F4* joint = &unk1F4[i];
+            if (!joint->unk10C_1 && !joint->unk10C_4) {
+                if (!(joint->unk104->unk04 & 8) || (!mpParent && !unk1D0)) {
+                    joint->unk110_7 = 0;
+                    continue;
                 }
             }
+            joint->unk110_7 = 1;
         }
     }
 }
-#endif
 
 void uEffect::FUN_00661d9c() {
     mFlag |= 0x8000;
