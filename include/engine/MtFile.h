@@ -2,6 +2,7 @@
 #define ENGINE_MT_FILE_H
 
 #include "engine/MtObject.h"
+#include "engine/MtString.h"
 
 class MtThread;
 
@@ -34,11 +35,61 @@ class MtFileHandle {
 // Probably closes a handle of the system.
 void FUN_00808008(u32 handle);
 
+// Probably the SDK's file system: the session of its service, and what creates, looks for and removes a file.
+u32 FUN_0080b4fc();
+s32 FUN_00807f88(const wchar_t* path, s64 size);
+namespace nn {
+namespace fs {
+s32 FUN_00321ae8(const wchar_t* path);
+}
+} // namespace nn
+s32 FUN_0080af58(const wchar_t* path);
+// Probably says whether an event of the SDK is signalled, and takes the signal.
+bool FUN_00808490(s32* event);
+
+// Probably widens a path, and gives the number of characters.
+u32 FUN_001015d0(wchar_t* dst, const char* src, u32 size);
+
+// Probably a path in the SDK's forms. Only what MtFile calls is declared; the names are ours.
+class Unk00611490 {
+  public:
+    Unk00611490(const char* path, u32 unk); // probably converts the path
+
+    char unk00[0x106];
+    wchar_t unk106[0x105];
+};
+
 // Probably a file.
 class MtFile : public MtObject {
     MT_CLASS(MtFile)
 
-    class ReaderThread; // reads on another thread
+    class ReaderThread;    // reads on another thread
+    class SdmcEventThread; // watches the SD card; named after what the thread is called
+
+    // What FUN_0060ec64 finds about a file. The members that have a name are those of its properties.
+    class FileInfo : public MtObject {
+        MT_CLASS(FileInfo)
+
+        FileInfo();
+        virtual ~FileInfo();
+        virtual void vf10(MtPropertyList* list);
+
+        bool FUN_0060e7fc(const char* path); // probably finds it on device 0, and says whether it did
+        s32 FUN_0060ec64(const char* path);  // probably finds it on any other device, and returns an error
+        bool FUN_006116e4(const char* path); // probably looks with whichever of the two fits
+        void FUN_0061131c();                 // probably closes what unk40 holds
+
+        u64 mSize;
+        MtString mName;
+        MtString unk14;
+        u32 mAttr;
+        u64 mCreation;   // a time
+        u64 mLastAccess; // a time
+        u64 mLastWrite;  // a time
+        MtString unk38;
+        u32 unk3C;
+        MtObject* unk40;
+    };
 
     // With a path it also opens the file. In the mode, bit 0 asks to read, bit 1 to write and bit 2 to read on
     // another thread.
@@ -67,6 +118,17 @@ class MtFile : public MtObject {
     // Probably turns a result of the SDK into an error of its own, by the device.
     static s32 translateNativeError(s32 result, u32 device);
 
+    // Probably says whether a file is there, and returns an error.
+    static s32 FUN_0060f5e4(const char* path, bool* exists);
+    static s32 FUN_0060f64c(const char* path, u32 size); // probably creates a file, and returns an error
+    static char* FUN_0060f6c0();                         // probably the path that others start from
+    static void FUN_0060f6cc(const char* path);          // probably sets it
+    static bool FUN_0060f6dc(const char* path);          // probably whether a file can be opened
+    static s32 FUN_006118ec(const char* path);           // probably removes a file
+    // Probably removes a file on a device other than 0, and says whether it tried.
+    static bool FUN_00610424(const char* path);
+
+    s32 FUN_0060f2f8();         // probably reads the length again, and returns it or an error
     s32 FUN_0060f4b0(u32 size); // probably sets the length, and returns an error
     void FUN_0060f4f8();        // what the thread that reads does
 

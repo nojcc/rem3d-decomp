@@ -2,6 +2,8 @@
 
 #include "engine/MtAllocator.h"
 #include "engine/MtThread.h"
+#include "sdk/svc.h"
+#include <stdio.h>
 #include <string.h>
 
 // The thread that reads for MtFile.
@@ -21,11 +23,51 @@ class MtFile::ReaderThread : public MtThread {
     virtual void vf18(MtFile* file);
 };
 
+// Probably the two events of the SD card going in and out, and what the thread that watches them records. The names
+// are ours.
+extern s32 DAT_008b657c;
+extern s32 DAT_008b6580;
+struct Unk008b6570 {
+    bool unk0; // probably whether the card is in
+};
+extern Unk008b6570 DAT_008b6570;
+
+extern char DAT_008e57a4[264]; // the path that FUN_0060f6c0 gives
+
+class MtFile::SdmcEventThread : public MtThread {
+  public:
+    virtual ~SdmcEventThread() {
+        mRunning = false;
+    }
+    static void operator delete(void* p) { // MtObject's: MtThread has its own
+        MtObject::operator delete(p);
+    }
+    virtual void vf18(MtObject* arg);
+
+    bool mRunning;
+};
+
 inline void MtFileHandle::close() {
     if (unk08 & ~1) {
         FUN_00808008(unk08 & ~1);
         unk08 = 0;
     }
+}
+
+// The SDK's calls with the session fetched first. The names are ours.
+static inline s32 createFile(const wchar_t* path, const s64& size) {
+    FUN_0080b4fc();
+    return FUN_00807f88(path, size);
+}
+
+static inline s32 openFile(const wchar_t* path) {
+    FUN_0080b4fc();
+    return nn::fs::FUN_00321ae8(path);
+}
+
+static inline s32 removeFile(const wchar_t* path) {
+    FUN_0080b4fc();
+    return FUN_0080af58(path);
 }
 
 // Turns a result of the SDK into an error. The name is ours.
@@ -100,6 +142,18 @@ u32 MtFile::FUN_0060f1dc(u8* dst, u32 size) {
     return size;
 }
 
+s32 MtFile::FUN_0060f2f8() {
+    if (!mpHandle) {
+        return -12;
+    }
+    s64 size = 0;
+    s32 error = getError(mpHandle->vf20(&size), mDevice);
+    if (error == 0) {
+        return mSize = size;
+    }
+    return error;
+}
+
 s32 MtFile::FUN_0060f368(u8* dst, u32 size) {
     if (!(mMode & 4)) {
         return FUN_00610cdc(dst, size);
@@ -166,11 +220,93 @@ void MtFile::FUN_0060f4f8() {
 }
 #endif
 
+#ifdef NON_MATCHING
+// Not the original's: it calls FileInfo's constructor, which ours inlines.
+s32 MtFile::FUN_0060f5e4(const char* path, bool* exists) {
+    if (!exists) {
+        return -12;
+    }
+    FileInfo info;
+    s32 error = info.FUN_0060ec64(path);
+    if (error == 0) {
+        *exists = true;
+    } else if (error == -1) {
+        *exists = false;
+        error = 0;
+    }
+    return error;
+}
+
+// Not the original's: five words, in which registers hold the path, the converted path and the zero of the size's
+// upper half, and in the order the two halves are moved.
+s32 MtFile::FUN_0060f64c(const char* path, u32 size) {
+    s32 result = createFile(Unk00611490(path, 0).unk106, size);
+    u32 device = FUN_0060f124(path);
+    if (device >= 4) {
+        return -12;
+    }
+    return translateNativeError(result, device);
+}
+#endif
+
+char* MtFile::FUN_0060f6c0() {
+    return DAT_008e57a4;
+}
+
+void MtFile::FUN_0060f6cc(const char* path) {
+    strcpy(DAT_008e57a4, path);
+}
+
+bool MtFile::FUN_0060f6dc(const char* path) {
+    if (FUN_0060f124(path) == 0) {
+        return false;
+    }
+    s32 result = openFile(Unk00611490(path, 0).unk106);
+    s32 error = getError(result, FUN_0060f124(path));
+    if (error == 0) {
+        return true;
+    }
+    return false;
+}
+
 bool MtFile::vf48() {
     if (mMode & 4) {
         return true;
     }
     return false;
+}
+
+void MtFile::SdmcEventThread::vf18(MtObject*) {
+    while (mRunning) {
+        if (FUN_00808490(&DAT_008b657c)) {
+            DAT_008b6570.unk0 = true;
+        }
+        if (FUN_00808490(&DAT_008b6580)) {
+            DAT_008b6570.unk0 = false;
+        }
+        sleepFor(milliSeconds(100));
+    }
+}
+
+bool MtFile::FUN_0061019c(const char* from, const char* to) {
+    u32 device = FUN_0060f124(from);
+    u32 toDevice = FUN_0060f124(to);
+    if (device == toDevice && device != 0 && FUN_00610848(from, to) == 0) {
+        return true;
+    }
+    return false;
+}
+
+bool MtFile::vf18(const char* path, u32 mode) {
+    vf1C();
+    u32 device = FUN_0060f124(path);
+    bool opened = false;
+    if (device == 0) {
+        opened = FUN_00610520(path, mode);
+    } else if (FUN_00610ad8(path, mode) == 0) {
+        opened = true;
+    }
+    return opened;
 }
 
 u32 MtFile::vf20(void* dst, u32 size) {
@@ -259,6 +395,15 @@ u32 MtFile::vf38() {
     return length;
 }
 #endif
+
+bool MtFile::FUN_00610424(const char* path) {
+    if (FUN_0060f124(path) == 0) {
+        return false;
+    }
+    s32 result = removeFile(Unk00611490(path, 0).unk106);
+    getError(result, FUN_0060f124(path));
+    return true;
+}
 
 #ifdef NON_MATCHING
 // Not the original's: the position and the two sizes are in other registers around the limit of the size.
@@ -397,6 +542,56 @@ s32 MtFile::FUN_00610e04(s32 offset, u32 origin) {
     return -12;
 }
 
+MtFile::FileInfo::FileInfo() : mCreation(0), mLastAccess(0), mLastWrite(0), unk40(0) {
+    unk3C = 4;
+}
+
+MtFile::FileInfo::~FileInfo() {
+    FUN_0061131c();
+}
+
+Unk00611490::Unk00611490(const char* path, u32) {
+    u32 device = MtFile::FUN_0060f124(path);
+    if (device == 0) {
+        const char* root = "rom:";
+        if (strlen(path) != 0 && (path[0] == '\\' || path[0] == '/')) {
+            snprintf(unk00, sizeof(unk00) - 1, "%s%s", root, path);
+        } else {
+            snprintf(unk00, sizeof(unk00) - 1, "%s/%s", root, path);
+        }
+    } else {
+        u32 length;
+        if (device == 1 || device == 2) {
+            length = 5;
+        } else if (device == 3) {
+            length = 8;
+        }
+        if (strlen(path) == length) {
+            snprintf(unk00, sizeof(unk00) - 1, "%s/", path);
+        } else {
+            strncpy(unk00, path, sizeof(unk00) - 1);
+        }
+    }
+    for (u32 i = 0; i < strlen(unk00); i++) {
+        if (unk00[i] == '\\') {
+            unk00[i] = '/';
+        }
+    }
+    if (FUN_001015d0(unk106, unk00, sizeof(unk106) / sizeof(unk106[0])) == 0) {
+        unk106[0] = 0;
+    }
+}
+
+bool MtFile::FileInfo::FUN_006116e4(const char* path) {
+    bool found = false;
+    if ((path && MtFile::FUN_0060f124(path) == 0) || unk3C == 0) {
+        found = FUN_0060e7fc(path);
+    } else if (FUN_0060ec64(path) == 0) {
+        found = true;
+    }
+    return found;
+}
+
 void MtFile::vf28() {
     if ((mMode & 4) && mpReadThread) {
         delete mpReadThread;
@@ -444,6 +639,12 @@ u32 MtFile::vf24(void* dst, u32 size) {
         }
     }
     return done;
+}
+
+s32 MtFile::FUN_006118ec(const char* path) {
+    s32 result = removeFile(Unk00611490(path, 0).unk106);
+    getError(result, FUN_0060f124(path));
+    return 0;
 }
 
 MtFile::~MtFile() {
