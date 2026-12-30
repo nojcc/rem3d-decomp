@@ -689,7 +689,9 @@ class sCollision : public cSystem {
         TriangleInfo();
         virtual ~TriangleInfo();
 
-        char unk5C[0x14];
+        char unk5C[0x4];
+        MtFloat3 unk60; // probably the normal of what was met
+        char unk6C[0x4];
         MtVector3 unk70;
         MtVector3 unk80;
         char unk90[0x8];
@@ -859,8 +861,10 @@ class sCollision : public cSystem {
     void FUN_0014fdf4(const MtRange& range);
     void FUN_0014fdfc(f32 angle); // sets the wall angle
     u32 FUN_00152230();
-    f32 FUN_00152240();                                                    // the slope angle
-    bool FUN_00152248(const MtLineEnds& line, const Unk0017b300& param);   // probably whether the line hits anything
+    f32 FUN_00152240();                                                  // the slope angle
+    bool FUN_00152248(const MtLineEnds& line, const Unk0017b300& param); // probably whether the line hits anything
+    // The same, giving what was met.
+    bool FUN_00156058(const MtLineEnds& line, Unk00152a88* filter, TriangleInfo* hit, const Unk0017b300& param);
     bool FUN_007f8288(const MtLineEnds& line, u32 type, u32 filter) const; // the same for a type and a filter
     void FUN_001523a4();
     void FUN_001523e8(u32 index, u32 parts, bool value);
