@@ -2,6 +2,7 @@
 
 #include "engine/MtFile.h"
 #include "engine/MtFileStream.h"
+#include "engine/MtNullptr.h"
 #include "engine/MtPropertyList.h"
 #include "engine/rArchive.h"
 #include "engine/rVramLoadList.h"
@@ -51,6 +52,11 @@ static inline u32 qualityOfMode(u32 mode) {
 // Bit 4 of the state: probably that loading failed. The name is ours.
 static inline bool isFailed(const cResource* resource) {
     return resource->getState(4);
+}
+
+// A resource that the table gives up instead of handing it out again. The name is ours.
+static inline bool isUnusable(const cResource* resource) {
+    return isFailed(resource) || resource->getState(6);
 }
 
 MT_NEW_INSTANCE(sResource::RemoteInfo)
@@ -135,7 +141,7 @@ void sResource::FUN_006a3348(cResource* resource, u32 probe) {
 
 #ifdef NON_MATCHING
 // Same code where FUN_006a4a18 is a call. The compiler puts that function into this one while fewer than three
-// functions of this file call it, and the third, the loading thread at 0x6a3a70, is not written.
+// functions of this file call it in this build: the third, the loading thread FUN_006a3a70, is not matched.
 cResource* sResource::FUN_006a3700(const MtDTI& dti, const char* path, u64 id, u32 mode) {
     cResource* resource = static_cast<cResource*>(dti.newInstance());
     resource->mID = id;
@@ -171,7 +177,7 @@ cResource* sResource::FUN_006a3700(const MtDTI& dti, const char* path, u64 id, u
     }
     FUN_0064eee4();
     if (cResource* other = FUN_006a5a00(id, 0)) {
-        if (other->getState(4) || other->getState(6)) {
+        if (isUnusable(other)) {
             FUN_006a39d0(other, 0);
         } else {
             ++other->mRefCount;
@@ -205,6 +211,76 @@ void sResource::FUN_006a39d0(cResource* resource, u32 probe) {
         FUN_006a39d0(resource, probe + 1);
     }
 }
+
+// 006a3a70. Not matched: the entry of the lock is not the original's, as at cSystem's FUN_0064eee4; the release
+// lacks a copy of the lock's address; the compiler keeps the constants 0 and 1 in other registers; and the copy of
+// FUN_006a4a18 in it reads the thread's ID into another register.
+#ifdef NON_MATCHING
+// Loads a resource from the file of a name, on the thread that loads. The name is ours.
+static inline bool loadFile(cResource* resource, const char* name) {
+    bool loaded = false;
+    MtFile file(name, 5);
+    MtFileStream stream(&file);
+    if (stream.vf18()) {
+        resource->mSize = stream.vf48();
+        sResource::mpInstance->FUN_006a4a18();
+        if (resource && resource->mSize && resource->vf2C(stream) && resource->vf28()) {
+            loaded = true;
+        }
+    }
+    stream.vf2C();
+    return loaded;
+}
+
+void sResource::FUN_006a3a70(sResource* resources) {
+    while (!resources->unkC034 || resources->unkD074) {
+        cResource* resource = nullptr;
+        if (resources->isShared()) {
+            resources->mCriticalSection.enter();
+        }
+        if (resources->unkD074) {
+            resource = resources->mpLoadQueue[0];
+            for (u32 i = 0; i < resources->unkD074 - 1; ++i) {
+                resources->mpLoadQueue[i] = resources->mpLoadQueue[i + 1];
+            }
+            resources->mpLoadQueue[--resources->unkD074] = 0;
+            resources->unkD0BC = true;
+        } else {
+            resources->unkD0BC = false;
+        }
+        if (resources->isShared()) {
+            resources->mCriticalSection.leave();
+        }
+        if (!resource) {
+            resources->unkC050.FUN_0080d4d8();
+            continue;
+        }
+        if (!resource->getState(0)) {
+            strncpy(resources->unkD078, resource->mPath, sizeof(resources->unkD078));
+            resources->unkD0B8 = resource->mAttr;
+            resources->FUN_006a4a18();
+            char name[264];
+            resources->FUN_006a3144(name, resource);
+            if (resource->getState(6)) {
+                resource->mState |= 0x10;
+            } else {
+                bool loaded = loadFile(resource, name);
+                if (loaded) {
+                    resource->mState |= 1;
+                    resource->mTag = FUN_00804524(&resources->unk25110);
+                } else {
+                    resource->mState |= 0x10;
+                }
+            }
+            resources->unkD078[0] = '\0';
+        }
+        if (resource) {
+            resource->FUN_00697960();
+        }
+    }
+    resources->unkD0BC = false;
+}
+#endif
 
 // 006a478c. Not matched: the original branches around the part that links the node to the one that was first; here
 // those instructions are conditional.
@@ -314,7 +390,7 @@ cResource* sResource::vf30(const MtDTI& dti, const char* path, u32 mode) {
     FUN_0064eee4();
     cResource* resource = FUN_006a5a00(id, 0);
     if (resource) {
-        if (resource->getState(4) || resource->getState(6)) {
+        if (isUnusable(resource)) {
             FUN_006a39d0(resource, 0);
         } else {
             // The results are not used; probably what tested them was a message that the release build lacks.
@@ -354,7 +430,7 @@ cResource* sResource::vf30(const MtDTI& dti, const char* path, u32 mode) {
 
 #ifdef NON_MATCHING
 // Same code where FUN_006a4a18 is a call. The compiler puts that function into this one while fewer than three
-// functions of this file call it, and the third, the loading thread at 0x6a3a70, is not written.
+// functions of this file call it in this build: the third, the loading thread FUN_006a3a70, is not matched.
 cResource* sResource::vf34(MtStream& stream, const MtDTI& dti, const char* path, u32 quality) {
     if (!strlen(path)) {
         return 0;
@@ -362,7 +438,7 @@ cResource* sResource::vf34(MtStream& stream, const MtDTI& dti, const char* path,
     u64 id = makeResourceID(dti, path);
     FUN_0064eee4();
     if (cResource* found = FUN_006a5a00(id, 0)) {
-        if (found->getState(4) || found->getState(6)) {
+        if (isUnusable(found)) {
             FUN_006a39d0(found, 0);
         } else {
             ++found->mRefCount;
@@ -380,7 +456,7 @@ cResource* sResource::vf34(MtStream& stream, const MtDTI& dti, const char* path,
     strncpy(loaded.mPath, path, sizeof(loaded.mPath));
     FUN_0064eee4();
     if (cResource* other = FUN_006a5a00(id, 0)) {
-        if (other->getState(4) || other->getState(6)) {
+        if (isUnusable(other)) {
             FUN_006a39d0(other, 0);
         } else {
             ++other->mRefCount;
@@ -409,7 +485,7 @@ cResource* sResource::vf34(MtStream& stream, const MtDTI& dti, const char* path,
 cResource* sResource::vf38(u64 id) {
     FUN_0064eee4();
     if (cResource* resource = FUN_006a5a00(id, 0)) {
-        if (resource->getState(4) || resource->getState(6)) {
+        if (isUnusable(resource)) {
             FUN_006a39d0(resource, 0);
         } else {
             ++resource->mRefCount;
@@ -479,7 +555,7 @@ cResource* sResource::FUN_006a5ad4(const MtDTI& dti, const char* path, u64 id, u
     strncpy(resource->mPath, path, sizeof(resource->mPath));
     FUN_0064eee4();
     if (cResource* other = FUN_006a5a00(id, 0)) {
-        if (other->getState(4) || other->getState(6)) {
+        if (isUnusable(other)) {
             FUN_006a39d0(other, 0);
         } else {
             ++other->mRefCount;
@@ -505,7 +581,7 @@ cResource* sResource::FUN_006a5c5c(const MtDTI& dti, const char* path, u32 size,
     u64 id = makeResourceID(dti, path);
     FUN_0064eee4();
     if (cResource* found = FUN_006a5a00(id, 0)) {
-        if (found->getState(4) || found->getState(6)) {
+        if (isUnusable(found)) {
             FUN_006a39d0(found, 0);
         } else {
             ++found->mRefCount;
@@ -522,7 +598,7 @@ cResource* sResource::FUN_006a5c5c(const MtDTI& dti, const char* path, u32 size,
     strncpy(resource->mPath, path, sizeof(resource->mPath));
     FUN_0064eee4();
     if (cResource* other = FUN_006a5a00(id, 0)) {
-        if (other->getState(4) || other->getState(6)) {
+        if (isUnusable(other)) {
             FUN_006a39d0(other, 0);
         } else {
             ++other->mRefCount;

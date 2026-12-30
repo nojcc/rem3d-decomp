@@ -103,8 +103,9 @@ class sResource : public cSystem {
     cResource* FUN_006a3700(const MtDTI& dti, const char* path, u64 id, u32 mode);
     cResource* FUN_006a5ad4(const MtDTI& dti, const char* path, u64 id, u32 mode);
     cResource* FUN_006a5c5c(const MtDTI& dti, const char* path, u32 size, u32 quality);
-    bool FUN_006a4bdc(u64 id);                  // whether one of the lists has the ID
-    cResource* FUN_006a5a00(u64 id, u32 probe); // the resource in the table that has the ID
+    bool FUN_006a4bdc(u64 id);                      // whether one of the lists has the ID
+    cResource* FUN_006a5a00(u64 id, u32 probe);     // the resource in the table that has the ID
+    static void FUN_006a3a70(sResource* resources); // probably the thread that loads
     // Whether something is being loaded, probably. The name is ours.
     bool isLoading() {
         FUN_0064eee4();
@@ -141,7 +142,7 @@ class sResource : public cSystem {
     bool mBuildComplete;
     char unkC032;
     bool unkC033;
-    char unkC034;
+    bool unkC034; // asks the thread that loads to end, probably
     bool mAutoUpdate;
     char unkC036[0xa];
     u32 unkC040; // probably the id of the thread that loads
@@ -158,7 +159,8 @@ class sResource : public cSystem {
     char unkC070[4];
     cResource* mpLoadQueue[0x400]; // the resources to load
     u32 unkD074;                   // how many are in mpLoadQueue
-    char unkD078[0x44];
+    char unkD078[0x40];            // the path of the resource that is being loaded
+    u32 unkD0B8;                   // and its attributes
     bool unkD0BC;
     char unkD0BD[0x18053];
     s32 unk25110; // counts the resources that have been loaded, for mTag
