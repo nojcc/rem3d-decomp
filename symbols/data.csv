@@ -369,6 +369,7 @@ vaddr,name,unit
 0085bc78,_ZTV15rGeometry2Group,
 0085bda0,_ZTV15uCnsJointOffset,
 0085bed0,_ZTV16MtBlockAllocator,
+0085c074,_ZTV16cParticleManager,
 0085c440,_ZTV17CoprocessorObject,
 0085c4c8,_ZTV17MtGeomLineSegment,
 0085c5d8,_ZTV17cAIFSMNodeProcess,

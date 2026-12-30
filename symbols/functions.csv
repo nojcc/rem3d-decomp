@@ -1301,7 +1301,18 @@ vaddr,name,mangled
 00257d70,cAIConditionTree::FUN_00257d70,_ZN16cAIConditionTree12FUN_00257d70Ej
 0025800c,cAIConditionTree::cAIConditionTree,_ZN16cAIConditionTreeC1Ev
 002581e0,cAIConditionTree::~cAIConditionTree,_ZN16cAIConditionTreeD1Ev
+0025ce48,cParticleManager::vf24,_ZN16cParticleManager4vf24Ev
+0025d0f8,cParticleManager::vf3C,_ZN16cParticleManager4vf3CEv
+0025d194,cParticleManager::vf18,_ZN16cParticleManager4vf18EP7uEffectjj
+0025d218,cParticleManager::vf1C,_ZN16cParticleManager4vf1CEPh
 0025e010,cParticleManager::MyDTI::~MyDTI,_ZN16cParticleManager5MyDTID1Ev
+0025e018,cParticleManager::vf30,_ZN16cParticleManager4vf30Ev
+0025e030,cParticleManager::vf2C,_ZN16cParticleManager4vf2CEj
+0025e044,cParticleManager::vf28,_ZN16cParticleManager4vf28Ev
+0025e070,cParticleManager::vf20,_ZN16cParticleManager4vf20Ev
+0025e244,cParticleManager::cParticleManager,_ZN16cParticleManagerC2Ev
+0025e394,cParticleManager::~cParticleManager,_ZN16cParticleManagerD0Ev
+0025e3bc,cParticleManager::~cParticleManager,_ZN16cParticleManagerD2Ev
 0025eb64,cRemoteProcedure::FUN_0025eb64,_ZN16cRemoteProcedure12FUN_0025eb64EjRK8MtString
 0025ebe8,cRemoteProcedure::FUN_0025ebe8,_ZN16cRemoteProcedure12FUN_0025ebe8Ev
 0025ee78,cRemoteProcedure::cRemoteProcedure,_ZN16cRemoteProcedureC1Ev
@@ -5609,6 +5620,7 @@ vaddr,name,mangled
 006c8d44,uCnsJointOffset::getDTI,_ZNK15uCnsJointOffset6getDTIEv
 006c8ec8,MtBlockAllocator::MyDTI::newInstance,_ZNK16MtBlockAllocator5MyDTI11newInstanceEv
 006c8f50,MtBlockAllocator::getDTI,_ZNK16MtBlockAllocator6getDTIEv
+006c985c,cParticleManager::getDTI,_ZNK16cParticleManager6getDTIEv
 006ca344,rAIWayPointGraph::Link::MyDTI::newInstance,_ZNK16rAIWayPointGraph4Link5MyDTI11newInstanceEv
 006ca8d8,CoprocessorObject::getDTI,_ZNK17CoprocessorObject6getDTIEv
 006ca930,MtGeomLineSegment::vf88,_ZNK17MtGeomLineSegment4vf88ERK10MtTriangleP8MtRayHit
