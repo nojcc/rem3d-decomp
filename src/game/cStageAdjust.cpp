@@ -2,6 +2,9 @@
 
 namespace mercs {
 
+void cStageAdjust::unkEmpty() {
+}
+
 void cStageAdjust::setUnk04(bool value) {
     unk04 = value;
 }

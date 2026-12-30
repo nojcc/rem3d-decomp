@@ -5,13 +5,17 @@
 
 namespace mercs {
 
-// Nothing of it is declared yet but its registered size, 0x88.
+// Probably moves a character between what the network tells of it. Only the members used are declared.
 class cNetInterpMove : public MtObject {
     MT_CLASS(cNetInterpMove)
 
     virtual ~cNetInterpMove();
+    void FUN_005065c0(u32 arg);
+    void FUN_005069fc();
+    void FUN_00506e9c();
 
-    u8 unk04[0x84];
+    u8 unk04[0x80];
+    u32 unk84; // flags
 };
 
 } // namespace mercs

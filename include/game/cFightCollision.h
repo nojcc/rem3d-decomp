@@ -18,10 +18,20 @@ struct Unk005ed758 {
 class cFightCollision : public MtObject {
     MT_CLASS(cFightCollision)
 
+    virtual void vf18();
+    void FUN_005ed648();
+    void FUN_005ed774(); // probably tests it against others
+    void runIfOn() {     // the name is ours
+        if (unk14 && unk18) {
+            FUN_005ed774();
+        }
+    }
     void FUN_005ed954(bool on);
     Unk005ed758* FUN_005ed758(u32 id);
 
-    char unk04[0x14];
+    u32 unk04; // probably how many it holds
+    char unk08[0xc];
+    u32 unk14;
     u8 unk18; // what FUN_005ed954 was last given
     char unk19[3];
 };

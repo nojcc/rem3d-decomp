@@ -1,6 +1,7 @@
 #ifndef GAME_U_CHARA_BASE_H
 #define GAME_U_CHARA_BASE_H
 
+#include "engine/cRemoteProcedure.h"
 #include "game/Owned.h"
 #include "game/Unk00899590.h"
 #include "game/cCharaEffect.h"
@@ -68,6 +69,17 @@ struct __attribute__((aligned(8))) UnkAngle {
     }
 };
 
+// What uCharaBase's unkD28 points at. Probably shares something about the character with the other players.
+// Its class has no registration and only the members used are declared; the name is ours.
+class Unk004edc5c : public cRemoteProcedure {
+  public:
+    void FUN_004edc5c(); // moves unk68 towards 1
+
+    u32 unk60;
+    f32 unk64;
+    f32 unk68;
+};
+
 // The base of the characters. Members named mXxx have their property's name; the others are named after their
 // offsets.
 // Not MT_CLASS: operator delete is not inline here.
@@ -76,6 +88,7 @@ class uCharaBase : public uGameModel {
     static MyDTI DTI;
     static void operator delete(void* p);
 
+    uCharaBase();
     virtual ~uCharaBase();
     virtual void vf10(MtPropertyList* list);
     virtual void vf20();
@@ -106,6 +119,11 @@ class uCharaBase : public uGameModel {
     virtual void vfB8(const Unk00498bf0& hit, uCharaBase* target); // on the character that hit
     virtual void vfBC(const Unk00498bf0& hit);                     // on the character that was hit
 
+    // Adds to mVitality, keeps it between 0 and mMaxVitality and drops the fraction; returns it with the fraction.
+    f32 FUN_004ed0f8(f32 value);
+    void FUN_004ef230(const MtVector3& move); // probably moves it and what goes with it
+    void FUN_004ef364();
+    void FUN_004ef72c(); // called when unkD28's unk68 is back at 0
     void FUN_004fafc8(const MtVector3& pos);
     void FUN_004fb548(u32 arg1, u32 arg2);
     void FUN_005a99a0();
@@ -167,7 +185,7 @@ class uCharaBase : public uGameModel {
     OwnedPtr<uBioSoundMotionSe> mMotionSe;
     OwnedPtr<uSoundStream> mStream;
     OwnedPtr<cZoneUser> mZoneUser;
-    OwnedPtr<MtObject> unkD28;
+    OwnedPtr<Unk004edc5c> unkD28;
     OwnedPtr<cNetInterpMove> mNetInterpMove;
     OwnedPtr<cCameraCumberControl> mCameraCumberControl; // derived classes' members start at 0xd34
 };

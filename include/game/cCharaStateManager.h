@@ -9,6 +9,9 @@ namespace mercs {
 class cCharaStateManager : public MtObject {
     MT_CLASS(cCharaStateManager)
 
+    void FUN_00517a84(u32 no); // called with the number uCharaBase keeps at unkCC0
+    void FUN_00518108();
+    void FUN_005181e8();
     u32 FUN_00700f08() const;                                           // probably the ID of the state's class
     void FUN_005175e0(const MtDTI* state, u32 arg1, const void* param); // probably requests a state
 

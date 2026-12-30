@@ -2020,6 +2020,7 @@ vaddr,name,mangled
 00498a4c,mercs::sGameConfig::cControl::~cControl,_ZN5mercs11sGameConfig8cControlD1Ev
 00498a50,mercs::sGameConfig::sGameConfig,_ZN5mercs11sGameConfigC2Ev
 00498ab8,mercs::sGameConfig::~sGameConfig,_ZN5mercs11sGameConfigD0Ev
+00498db0,mercs::cHitInfoPool::FUN_00498db0,_ZN5mercs12cHitInfoPool12FUN_00498db0Ev
 0049a914,mercs::uActionIcon::cIconParam::vf10,_ZN5mercs11uActionIcon10cIconParam4vf10EP14MtPropertyList
 0049ac24,mercs::uActionIcon::cIconParam::cIconParam,_ZN5mercs11uActionIcon10cIconParamC1Ev
 0049ac98,mercs::uActionIcon::cIconParam::~cIconParam,_ZN5mercs11uActionIcon10cIconParamD0Ev
@@ -2387,9 +2388,26 @@ vaddr,name,mangled
 004ec8d0,mercs::rItemParam::ItemParam::ItemParam,_ZN5mercs10rItemParam9ItemParamC1Ev
 004ec974,mercs::rItemParam::ItemParam::~ItemParam,_ZN5mercs10rItemParam9ItemParamD0Ev
 004ecb48,mercs::sCharaBase::FUN_004ecb48,_ZN5mercs10sCharaBase12FUN_004ecb48Ej
+004ed0f0,mercs::uCharaBase::vf98,_ZN5mercs10uCharaBase4vf98ERKNS_11Unk00498bf0E
+004ed0f8,mercs::uCharaBase::FUN_004ed0f8,_ZN5mercs10uCharaBase12FUN_004ed0f8Ef
 004ed208,mercs::uMerceEnemy::FUN_004ed208,_ZN5mercs11uMerceEnemy12FUN_004ed208Ef
+004edc5c,mercs::Unk004edc5c::FUN_004edc5c,_ZN5mercs11Unk004edc5c12FUN_004edc5cEv
+004eddb8,mercs::uCharaBase::vf94,_ZN5mercs10uCharaBase4vf94ERKNS_11Unk00498bf0E
+004ee2f4,mercs::uCharaBase::vfAC,_ZN5mercs10uCharaBase4vfACEj
 004ef214,mercs::uMerceEnemy::FUN_004ef214,_ZN5mercs11uMerceEnemy12FUN_004ef214Ef
+004ef230,mercs::uCharaBase::FUN_004ef230,_ZN5mercs10uCharaBase12FUN_004ef230ERK9MtVector3
+004ef364,mercs::uCharaBase::FUN_004ef364,_ZN5mercs10uCharaBase12FUN_004ef364Ev
+004ef72c,mercs::uCharaBase::FUN_004ef72c,_ZN5mercs10uCharaBase12FUN_004ef72cEv
 004ef9b4,mercs::uCharaBase::FUN_004ef9b4,_ZN5mercs10uCharaBase12FUN_004ef9b4Ei
+004ef9c0,mercs::uCharaBase::vf2C,_ZN5mercs10uCharaBase4vf2CEP5cDraw
+004efa2c,mercs::uCharaBase::vf3C,_ZN5mercs10uCharaBase4vf3CEv
+004efb90,mercs::uCharaBase::vf28,_ZN5mercs10uCharaBase4vf28Ev
+004f0268,mercs::uCharaBase::getName,_ZN5mercs10uCharaBase7getNameEv
+004f0270,mercs::uCharaBase::vf90,_ZN5mercs10uCharaBase4vf90Ev
+004f038c,mercs::uCharaBase::vf7C,_ZN5mercs10uCharaBase4vf7CEv
+004f1458,mercs::uCharaBase::vfB8,_ZN5mercs10uCharaBase4vfB8ERKNS_11Unk00498bf0EPS0_
+004f1460,mercs::uCharaBase::vf24,_ZN5mercs10uCharaBase4vf24Ev
+004f1670,mercs::uCharaBase::uCharaBase,_ZN5mercs10uCharaBaseC1Ev
 004f1d80,mercs::uCharaBase::operator delete,_ZN5mercs10uCharaBasedlEPv
 004f1e90,mercs::uMerceEnemy::FUN_004f1e90,_ZN5mercs11uMerceEnemy12FUN_004f1e90Ej
 004f1ea0,mercs::uMerceEnemy::FUN_004f1ea0,_ZN5mercs11uMerceEnemy12FUN_004f1ea0ERK9MtVector3S3_
@@ -2492,6 +2510,7 @@ vaddr,name,mangled
 005017a8,mercs::cNeckControl::cNeckControl,_ZN5mercs12cNeckControlC1Ev
 00501910,mercs::cNeckControl::~cNeckControl,_ZN5mercs12cNeckControlD0Ev
 00501980,mercs::cNeckControl::~cNeckControl,_ZN5mercs12cNeckControlD1Ev
+0050212c,mercs::cSwitchParts::FUN_0050212c,_ZN5mercs12cSwitchParts12FUN_0050212cEv
 00502140,mercs::cSwitchParts::MyDTI::~MyDTI,_ZN5mercs12cSwitchParts5MyDTID1Ev
 005021f4,mercs::cSwitchParts::cSwitchParts,_ZN5mercs12cSwitchPartsC1Ev
 0050223c,mercs::cSwitchParts::~cSwitchParts,_ZN5mercs12cSwitchPartsD0Ev
@@ -2502,6 +2521,10 @@ vaddr,name,mangled
 0050524c,mercs::uMerceChicken::FUN_0050524c,_ZN5mercs13uMerceChicken12FUN_0050524cEv
 00505410,mercs::uMerceChicken::FUN_00505410,_ZN5mercs13uMerceChicken12FUN_00505410Eb
 0050582c,mercs::uMerceChicken::FUN_0050582c,_ZN5mercs13uMerceChicken12FUN_0050582cEf
+005065c0,mercs::cNetInterpMove::FUN_005065c0,_ZN5mercs14cNetInterpMove12FUN_005065c0Ej
+005069d8,mercs::uCharaBase::vf88,_ZN5mercs10uCharaBase4vf88Ev
+005069fc,mercs::cNetInterpMove::FUN_005069fc,_ZN5mercs14cNetInterpMove12FUN_005069fcEv
+00506e9c,mercs::cNetInterpMove::FUN_00506e9c,_ZN5mercs14cNetInterpMove12FUN_00506e9cEv
 00507244,mercs::uCnsGlobalRotX::vf10,_ZN5mercs14uCnsGlobalRotX4vf10EP14MtPropertyList
 00507394,mercs::uCnsGlobalRotX::vf3C,_ZN5mercs14uCnsGlobalRotX4vf3CEv
 00507398,mercs::uCnsGlobalRotX::vf20,_ZN5mercs14uCnsGlobalRotX4vf20Ev
@@ -2577,6 +2600,10 @@ vaddr,name,mangled
 00515a80,mercs::uMerceBigChainSaw::~uMerceBigChainSaw,_ZN5mercs17uMerceBigChainSawD0Ev
 00515b00,mercs::uMerceChainSawRed::~uMerceChainSawRed,_ZN5mercs17uMerceChainSawRedD0Ev
 005175e0,mercs::cCharaStateManager::FUN_005175e0,_ZN5mercs18cCharaStateManager12FUN_005175e0EPK5MtDTIjPKv
+00517a84,mercs::cCharaStateManager::FUN_00517a84,_ZN5mercs18cCharaStateManager12FUN_00517a84Ej
+00518108,mercs::cCharaStateManager::FUN_00518108,_ZN5mercs18cCharaStateManager12FUN_00518108Ev
+005181e0,mercs::uCharaBase::vf8C,_ZN5mercs10uCharaBase4vf8CEv
+005181e8,mercs::cCharaStateManager::FUN_005181e8,_ZN5mercs18cCharaStateManager12FUN_005181e8Ev
 00518514,mercs::cCharaStateManager::FUN_00518514,_ZN5mercs18cCharaStateManager12FUN_00518514EjjPKv
 00519090,mercs::cMerceChickenState::MyDTI::~MyDTI,_ZN5mercs18cMerceChickenState5MyDTID1Ev
 00519094,mercs::cMerceChickenState::vf18,_ZN5mercs18cMerceChickenState4vf18EPNS_10uCharaBaseEjPKv
@@ -3495,6 +3522,7 @@ vaddr,name,mangled
 005c4e58,mercs::cCharaEffect::FUN_005c4e58,_ZN5mercs12cCharaEffect12FUN_005c4e58EjiPNS0_6HandleE
 005c6668,mercs::cCharaEffect::Handle::FUN_005c6668,_ZN5mercs12cCharaEffect6Handle12FUN_005c6668Ev
 005c68e4,mercs::cCharaEffect::Handle::Handle,_ZN5mercs12cCharaEffect6HandleC1Ev
+005c6928,mercs::cCharaEffect::FUN_005c6928,_ZN5mercs12cCharaEffect12FUN_005c6928Ev
 005c76c8,mercs::rEffectParamList::EffectParam::vf10,_ZN5mercs16rEffectParamList11EffectParam4vf10EP14MtPropertyList
 005c7ae4,mercs::rEffectParamList::EffectParam::FUN_005c7ae4,_ZN5mercs16rEffectParamList11EffectParam12FUN_005c7ae4Ev
 005c7ae8,mercs::rEffectParamList::EffectParam::FUN_005c7ae8,_ZN5mercs16rEffectParamList11EffectParam12FUN_005c7ae8EPKc
@@ -3597,6 +3625,10 @@ vaddr,name,mangled
 005e4a78,mercs::cPosInterpolate::~cPosInterpolate,_ZN5mercs15cPosInterpolateD1Ev
 005e5334,mercs::Unk005e535c::FUN_005e5334,_ZN5mercs11Unk005e535c12FUN_005e5334Ev
 005e535c,mercs::Unk005e535c::Unk005e535c,_ZN5mercs11Unk005e535cC1Ev
+005e6e2c,mercs::cStageAdjust::FUN_005e6e2c,_ZN5mercs12cStageAdjust12FUN_005e6e2cEv
+005e6eb8,mercs::cStageAdjust::FUN_005e6eb8,_ZN5mercs12cStageAdjust12FUN_005e6eb8EP9MtVector3
+005e83f8,mercs::cObjectAdjust::FUN_005e83f8,_ZN5mercs13cObjectAdjust12FUN_005e83f8EP9MtVector3
+005e8fac,mercs::cObjectAdjust::FUN_005e8fac,_ZN5mercs13cObjectAdjust12FUN_005e8facEv
 005e9270,mercs::cObjectAdjust::FUN_005e9270,_ZN5mercs13cObjectAdjust12FUN_005e9270Ebf
 005e9fa8,mercs::cEventCollision::FUN_005e9fa8,_ZN5mercs15cEventCollision12FUN_005e9fa8Eii
 005eb230,mercs::cEventCollision::vf10,_ZN5mercs15cEventCollision4vf10EP14MtPropertyList
@@ -3610,7 +3642,9 @@ vaddr,name,mangled
 005eb880,mercs::cEventCollision::cEventCollision,_ZN5mercs15cEventCollisionC1Ev
 005eb8f8,mercs::cEventCollision::~cEventCollision,_ZN5mercs15cEventCollisionD0Ev
 005eb924,mercs::cEventCollision::~cEventCollision,_ZN5mercs15cEventCollisionD1Ev
+005ed648,mercs::cFightCollision::FUN_005ed648,_ZN5mercs15cFightCollision12FUN_005ed648Ev
 005ed758,mercs::cFightCollision::FUN_005ed758,_ZN5mercs15cFightCollision12FUN_005ed758Ej
+005ed774,mercs::cFightCollision::FUN_005ed774,_ZN5mercs15cFightCollision12FUN_005ed774Ev
 005ed948,mercs::uCharaBase::FUN_005ed948,_ZN5mercs10uCharaBase12FUN_005ed948Ev
 005ed954,mercs::cFightCollision::FUN_005ed954,_ZN5mercs15cFightCollision12FUN_005ed954Eb
 005edac8,mercs::rEventCollision::CollisionList::vf10,_ZN5mercs15rEventCollision13CollisionList4vf10EP14MtPropertyList
@@ -5620,6 +5654,7 @@ vaddr,name,mangled
 006fc83c,mercs::uCharaBase::FUN_006fc83c,_ZNK5mercs10uCharaBase12FUN_006fc83cEv
 006fc884,mercs::uCharaBase::FUN_006fc884,_ZNK5mercs10uCharaBase12FUN_006fc884Ev
 006fcb10,mercs::uCharaBase::FUN_006fcb10,_ZNK5mercs10uCharaBase12FUN_006fcb10Ev
+006fcb34,mercs::uCharaBase::MyDTI::newInstance,_ZNK5mercs10uCharaBase5MyDTI11newInstanceEv
 006fd344,mercs::cMerceState::MyDTI::newInstance,_ZNK5mercs11cMerceState5MyDTI11newInstanceEv
 006fd3c8,mercs::rEnemyParam::cParam::MyDTI::newInstance,_ZNK5mercs11rEnemyParam6cParam5MyDTI11newInstanceEv
 006fd41c,mercs::rEnemyParam::cParam::getDTI,_ZNK5mercs11rEnemyParam6cParam6getDTIEv

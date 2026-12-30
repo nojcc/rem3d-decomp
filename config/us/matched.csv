@@ -1882,7 +1882,17 @@ address,name,unit
 004ec5e0,_ZN5mercs10rItemParam9ItemParam4vf10EP14MtPropertyList,src/game/rItemParam
 004ec8d0,_ZN5mercs10rItemParam9ItemParamC1Ev,src/game/rItemParam
 004ec974,_ZN5mercs10rItemParam9ItemParamD0Ev,src/game/rItemParam
+004ed0f0,_ZN5mercs10uCharaBase4vf98ERKNS_11Unk00498bf0E,src/game/uCharaBase
+004ed0f8,_ZN5mercs10uCharaBase12FUN_004ed0f8Ef,src/game/uCharaBase
+004eddb8,_ZN5mercs10uCharaBase4vf94ERKNS_11Unk00498bf0E,src/game/uCharaBase
+004ee2f4,_ZN5mercs10uCharaBase4vfACEj,src/game/uCharaBase
 004ef9b4,_ZN5mercs10uCharaBase12FUN_004ef9b4Ei,src/game/uCharaBase
+004ef9c0,_ZN5mercs10uCharaBase4vf2CEP5cDraw,src/game/uCharaBase
+004efa2c,_ZN5mercs10uCharaBase4vf3CEv,src/game/uCharaBase
+004efb90,_ZN5mercs10uCharaBase4vf28Ev,src/game/uCharaBase
+004f0268,_ZN5mercs10uCharaBase7getNameEv,src/game/uCharaBase
+004f038c,_ZN5mercs10uCharaBase4vf7CEv,src/game/uCharaBase
+004f1458,_ZN5mercs10uCharaBase4vfB8ERKNS_11Unk00498bf0EPS0_,src/game/uCharaBase
 004f1d80,_ZN5mercs10uCharaBasedlEPv,src/game/uCharaBase
 004f4354,_ZN5mercs11cMerceState4vf30EPNS_10uCharaBaseE,src/game/cMerceState
 004f4358,_ZN5mercs11cMerceState5MyDTID1Ev,src/game/cMerceState
@@ -1949,6 +1959,7 @@ address,name,unit
 00502298,_ZN5mercs12cSwitchPartsD1Ev,src/game/cSwitchParts
 00502310,_ZN5mercs12rSwitchParts4vf10EP14MtPropertyList,src/game/rSwitchParts
 005029d8,_ZN5mercs12rSwitchPartsD0Ev,src/game/rSwitchParts
+005069d8,_ZN5mercs10uCharaBase4vf88Ev,src/game/uCharaBase
 00507244,_ZN5mercs14uCnsGlobalRotX4vf10EP14MtPropertyList,src/game/uCnsGlobalRotX
 00507394,_ZN5mercs14uCnsGlobalRotX4vf3CEv,src/game/uCnsGlobalRotX
 00507398,_ZN5mercs14uCnsGlobalRotX4vf20Ev,src/game/uCnsGlobalRotX
@@ -1991,6 +2002,7 @@ address,name,unit
 00514410,_ZN5mercs16uMercePopokarimu12FUN_00514410EPKNS_11Unk00514410E,src/game/uMercePopokarimu
 00515a80,_ZN5mercs17uMerceBigChainSawD0Ev,src/game/uMerceChainSaw
 00515b00,_ZN5mercs17uMerceChainSawRedD0Ev,src/game/uMerceChainSaw
+005181e0,_ZN5mercs10uCharaBase4vf8CEv,src/game/uCharaBase
 00519090,_ZN5mercs18cMerceChickenState5MyDTID1Ev,src/game/cMerceChickenState
 005197b0,_ZN5mercs18uMerceChickenThink4vf5CEv,src/game/uMerceChickenThink
 0051cf94,_ZN5mercs19cMerceChainSawState5MyDTID1Ev,src/game/cMerceChainSawState
@@ -4512,6 +4524,7 @@ address,name,unit
 006fbb20,_ZNK5mercs7aCapcom6getDTIEv,src/game/aCapcom
 006fc234,_ZNK5mercs5uFade6getDTIEv,src/game/uFade
 006fc738,_ZNK5mercs10rItemParam9ItemParam6getDTIEv,src/game/rItemParam
+006fcb34,_ZNK5mercs10uCharaBase5MyDTI11newInstanceEv,src/game/uCharaBase
 006fd344,_ZNK5mercs11cMerceState5MyDTI11newInstanceEv,src/game/cMerceState
 006fd3c8,_ZNK5mercs11rEnemyParam6cParam5MyDTI11newInstanceEv,src/game/rEnemyParam
 006fd41c,_ZNK5mercs11rEnemyParam6cParam6getDTIEv,src/game/rEnemyParam

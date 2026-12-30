@@ -2,6 +2,7 @@
 #define GAME_C_STAGE_ADJUST_H
 
 #include "engine/MtObject.h"
+#include "engine/MtVector.h"
 
 namespace mercs {
 
@@ -9,6 +10,12 @@ namespace mercs {
 class cStageAdjust : public MtObject {
     MT_CLASS(cStageAdjust)
 
+    void unkEmpty(); // empty; out of line, so that calling it leaves the image's nop; the name is ours
+    void FUN_005e6e2c();
+    void FUN_005e6eb8(MtVector3* pos); // probably moves the position out of the stage
+    MtVector3 getUnk30() const {       // the name is ours
+        return unk30;
+    }
     void setUnk04(bool value);
     void setUnk71(bool value);
     void setUnk130(bool value);
@@ -26,7 +33,9 @@ class cStageAdjust : public MtObject {
     u8 unk05;
     u8 unk06;
     u8 unk07;
-    char unk08[0x3c];
+    char unk08[0x28];
+    MtVector3 unk30; // added to the position's move
+    char unk40[4];
     u32 unk44;
     char unk48[0x28];
     bool unk70;

@@ -22,6 +22,7 @@ class cCharaEffect : public MtObject {
     };
 
     void FUN_005c4e58(u32 arg1, s32 arg2, Handle* handle);
+    void FUN_005c6928(); // once a frame
 
     char unk04[0x70];
 };

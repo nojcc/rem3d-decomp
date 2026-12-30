@@ -20,6 +20,7 @@ class cSwitchParts : public MtObject {
     void FUN_00501ef8(u32 crc);                        // sets the sequence set's crc
     bool FUN_00501f58(const char* setName, s32 index); // probably whether the set turns that part on
     void FUN_00501ffc();                               // not written; probably applies the sets to the model
+    void FUN_0050212c();
 
     uModel* mpModel;
     s8 unk08;

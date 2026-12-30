@@ -10,6 +10,7 @@ class cHitInfoPool : public MtObject {
     MT_CLASS(cHitInfoPool)
 
     virtual ~cHitInfoPool();
+    void FUN_00498db0();
 
     u8 unk04[0x18];
 };

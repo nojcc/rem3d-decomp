@@ -17,6 +17,140 @@
 
 namespace mercs {
 
+MT_NEW_INSTANCE(uCharaBase)
+
+f32 uCharaBase::vf98(const Unk00498bf0& hit) {
+    return hit.unk48;
+}
+
+f32 uCharaBase::FUN_004ed0f8(f32 value) {
+    f32 vitality = mVitality + value;
+    if (vitality < 0.0f) {
+        vitality = 0.0f;
+    }
+    if (mMaxVitality < vitality) {
+        vitality = mMaxVitality;
+    }
+    mVitality = static_cast<f32>(static_cast<s32>(vitality));
+    return vitality;
+}
+
+u32 uCharaBase::vf94(const Unk00498bf0& hit) {
+    return 2;
+}
+
+void uCharaBase::vfAC(u32 no) {
+    if (unkCC0 == 3 && no != 3) {
+        mNetInterpMove->FUN_005065c0(0);
+    }
+    mStateManager->FUN_00517a84(no);
+    unkCC0 = no;
+}
+
+void uCharaBase::vf2C(cDraw* context) {
+    uBaseModel::vf2C(context);
+    if (!isFlag(0x10)) {
+        mStageAdj->unkEmpty();
+        mObjectAdj->vf18();
+        mAttackCollision->vf18();
+        mDamageCollision->vf18();
+        mBoundingDamageCollision->vf18();
+    }
+}
+
+void uCharaBase::vf3C() {
+    if (!isFix() && (mBeFlag == 2 || mBeFlag == 1)) {
+        mBeFlag = 3;
+    }
+    mMotionSe->vf3C();
+    mStream->vf3C();
+    mStateManager->FUN_00518108();
+    if (unkD28.get()) {
+        unkD28->FUN_0025ebe8();
+        unkD28.reset();
+    }
+}
+
+void uCharaBase::vf28() {
+}
+
+// NON_MATCHING: 15 words off, 4 bytes short. The original adds unkCD0 in other registers and takes its address twice.
+#ifdef NON_MATCHING
+void uCharaBase::vf90() {
+    MtVector3 pos = mPos;
+    pos += unkCD0;
+    mPos = pos;
+    unkCD0 = DAT_008edab0;
+    if (!isFlag(0x10)) {
+        mObjectAdj->FUN_005e8fac();
+    }
+    mSwitchParts->FUN_0050212c();
+    if (!isFlag(0x10)) {
+        mHitInfoPool->FUN_00498db0();
+        mAttackCollision->runIfOn();
+        if (mBoundingDamageCollision->unk04) {
+            mBoundingDamageCollision->runIfOn();
+        } else {
+            mDamageCollision->runIfOn();
+        }
+    }
+}
+#endif
+
+const char* uCharaBase::getName() {
+    return cUnit::getName();
+}
+
+void uCharaBase::vf7C() {
+}
+
+void uCharaBase::vfB8(const Unk00498bf0& hit, uCharaBase* target) {
+}
+
+// NON_MATCHING: 16 words off. Only the registers of the two sums of vectors differ.
+#ifdef NON_MATCHING
+void uCharaBase::vf24() {
+    uBaseModel::vf24();
+    unkCE8 = 0;
+    uCharaBase* parent = static_cast<uCharaBase*>(mpParent);
+    if (!parent) {
+        if (!isFlag(0x10)) {
+            MtVector3 pos = mPos;
+            mObjectAdj->FUN_005e83f8(&pos);
+            mPos = pos;
+            if (!mSkipModel->unk10) {
+                mStageAdj->FUN_005e6eb8(&pos);
+                mPos = pos;
+                mStageAdj->FUN_005e6e2c();
+            }
+            mAttackCollision->FUN_005ed648();
+            if (!mSkipModel->unk10) {
+                FUN_004ef230(mObjectAdj->getUnk48() + mStageAdj->getUnk30());
+            }
+        }
+    } else {
+        if (!isFlag(0x10)) {
+            mAttackCollision->FUN_005ed648();
+        }
+        if (parent->unkCE8 == 1) {
+            FUN_004ef230(parent->mObjectAdj->getUnk48() + parent->mStageAdj->getUnk30());
+        }
+    }
+    mMotionSe->vf20();
+    mStream->vf20();
+    mCharaEffect->FUN_005c6928();
+    unkCC8 = mVitality;
+    mNetInterpMove->FUN_00506e9c();
+    Unk004edc5c* shared = unkD28.get();
+    if (shared) {
+        shared->FUN_004edc5c();
+        if (shared->unk68 == 0.0f) {
+            FUN_004ef72c();
+        }
+    }
+}
+#endif
+
 // NON_MATCHING: the original also stores Unk00899554's vtable into the link at 0xca8 and uses other registers for
 // the link's two parts. This is 126 words against 128, and 21 words off.
 // The original's deleting destructor also calls operator delete, which is inlined into it here.
@@ -24,6 +158,17 @@ namespace mercs {
 uCharaBase::~uCharaBase() {
 }
 #endif
+
+void uCharaBase::vf88() {
+    if (isFlag(8)) {
+        FUN_004ef364();
+    }
+    mNetInterpMove->FUN_005069fc();
+}
+
+void uCharaBase::vf8C() {
+    mStateManager->FUN_005181e8();
+}
 
 void uCharaBase::FUN_004ef9b4(s32 id) {
     mNetOriginalHostPlayerSerialID = id;
