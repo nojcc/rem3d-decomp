@@ -176,6 +176,7 @@ address,name,unit
 0014eec8,_ZN10sCollision12TriangleInfoC1Ev,src/engine/sCollisionSbcInfo
 0014ef2c,_ZN10sCollision12TriangleInfoD0Ev,src/engine/sCollisionSbcInfo
 0014efa4,_ZN10sCollision12TriangleInfoD1Ev,src/engine/sCollisionSbcInfo
+0014f2b4,_ZN10sCollision12cSbcSkinMesh4vf10EP14MtPropertyList,src/engine/sCollisionSkinMesh
 0014f74c,_ZN10sCollision12cSbcSkinMeshD0Ev,src/engine/sCollisionSkinMesh
 0014f778,_ZN10sCollision12cSbcSkinMeshD1Ev,src/engine/sCollisionSkinMesh
 0014fddc,_ZN10sCollision12FUN_0014fddcEv,src/engine/sCollision

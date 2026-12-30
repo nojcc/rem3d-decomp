@@ -232,6 +232,7 @@ vaddr,name,unit
 00840bb0,.constdata,src/engine/rCnsMatrix
 00840c44,.constdata,src/engine/rConvexHull
 00840dfc,.constdata,src/engine/rNavigationMesh
+00840ebc,.constdata,src/engine/sCollisionSkinMesh
 00840edc,.constdata,src/engine/sCollisionHeightField
 00841024,.constdata,src/engine/sCollisionSbcObject
 00841054,.constdata,src/engine/sVibration
