@@ -73,7 +73,8 @@ void uChain::vf50() {
     }
 }
 
-// NON_MATCHING: the registers and the order of the loads around the joint index differ.
+// NON_MATCHING: in the matrix copy the original works out the addresses of the two third rows in the other order, and
+// reaches three numbers through a row's address where this one goes through the matrix's; 5 words off.
 #ifdef NON_MATCHING
 void uChain::vf4C() {
     if (!unk54) {
@@ -84,7 +85,7 @@ void uChain::vf4C() {
         const Unk006248ec::Node* node = info->getNodes();
         for (u32 j = 0; j < info->mNodeNum; j++) {
             u8 index = unk48[node[j].mJointNo];
-            mpTargetModel->unk25C[index].unk08 = unk40[index].unk00;
+            mpTargetModel->jointAt(index).setWorld(unk40[index].unk00);
         }
     }
 }
@@ -332,14 +333,16 @@ void uChain::FUN_0062b26c() {
     mColliderCollision = 1;
 }
 
-// NON_MATCHING: two loads of the first call to sCollision come in another order, and updateBounds is not matched.
+// NON_MATCHING: in the second call to sCollision the original takes the address of the callback's constant before it
+// loads the instance; 2 words off. updateBounds, which this calls, is not matched either.
 #ifdef NON_MATCHING
 void uChain::vf20() {
     if (!mForcedInvalid) {
         updateBounds();
         if (mColliderCollision) {
             unk2F0 = 0;
-            sCollision::getInstance()->FUN_0017d70c(mpColliderNode, mColliderType);
+            sCollision::Node* node = mpColliderNode;
+            sCollision::getInstance()->FUN_0017d70c(node, mColliderType);
             sCollision::getInstance()->FUN_0015c184(mpColliderNode, mColliderType, this,
                                                     static_cast<sCollision::NodeFunc>(&uChain::FUN_0062b214), 0, 0);
         }
