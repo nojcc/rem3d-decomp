@@ -20,8 +20,8 @@ class Unk002fe26c : public MtObject {
 
     // Whether unk08 is a node of the finding service, or of a class whose parent is that one. The name is ours.
     bool isNode() const {
-        return unk08->getDTI()->mID == cAISvPathFinding::Node::DTI.mID ||
-               unk08->getDTI()->mpParent->mID == cAISvPathFinding::Node::DTI.mID;
+        return unk08->getDTI()->getID() == cAISvPathFinding::Node::DTI.getID() ||
+               unk08->getDTI()->mpParent->getID() == cAISvPathFinding::Node::DTI.getID();
     }
 };
 

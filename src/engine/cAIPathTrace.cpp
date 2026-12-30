@@ -63,10 +63,8 @@ bool cAIPathTrace::vf4C(const MtObject* from, const MtObject* to, bool* foundFro
 void cAIPathTrace::vf50(u16* marks, const Unk0066ee18* items, u32 num) {
 }
 
-#ifdef NON_MATCHING
-// The original loads the two identifiers of the comparison into each other's registers.
 bool cAIPathTrace::vf54(MtObject* data, u32 no) {
-    if (unk179 && data->getDTI()->mID == cAISvPathFinding::Node::DTI.mID) {
+    if (unk179 && data->getDTI()->getID() == cAISvPathFinding::Node::DTI.getID()) {
         cAISvPathFinding::Node* node = static_cast<cAISvPathFinding::Node*>(data);
         f32 width = node->unk0C[no].unk14;
         f32 height = node->unk0C[no].unk18;
@@ -81,7 +79,6 @@ bool cAIPathTrace::vf54(MtObject* data, u32 no) {
     }
     return true;
 }
-#endif
 
 cAIPathTrace::cAIPathTrace() : unk108(false), unk198(false) {
     unkA0.mFunction = static_cast<f32 (MtObject::*)(MtObject*, MtObject*)>(&cAIPathTrace::vf48);
@@ -558,8 +555,6 @@ void cAINavMultiPathTrace::vf40(MtObject* node, f32* cost) {
     }
 }
 
-#ifdef NON_MATCHING
-// The first kind test loads the two numbers it compares into each other's registers.
 bool cAINavMultiPathTrace::vf44(MtObject* node, MtObject* from) {
     const Unk002fe26c* place = static_cast<const Unk002fe26c*>(node);
     const Unk002fe26c* last = static_cast<const Unk002fe26c*>(from);
@@ -585,7 +580,6 @@ bool cAINavMultiPathTrace::vf44(MtObject* node, MtObject* from) {
     }
     return true;
 }
-#endif
 
 #ifdef NON_MATCHING
 // The same instructions as the original's, but where they read the file's table of constants depends on the property
