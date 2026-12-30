@@ -30,6 +30,7 @@ class uBioGUI : public uGUI {
     u32 unk16C;  // the number of the step last gone to
     u32 unk170;  // the number of the step before it
     bool unk174; // the constructor's argument
+    u8 unk175;   // uGUI_CutIn keeps in it what it was last asked
     s8 unk176;   // the arguments FUN_004b0f04 was last given
     u8 unk177;
 };
