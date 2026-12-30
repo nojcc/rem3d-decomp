@@ -156,6 +156,7 @@ class uCnsTinyChain : public uCnsGroup {
         void FUN_0020f9f0(const MtVector3& from, MtVector3& pos, const MtVector3& normal);
         void FUN_00210068(u32 no); // tests joint no against mpModelColRes
         void FUN_002102bc();       // gives mNode the chain's shapes
+        void FUN_0020f088();       // keeps neighbouring joints their length apart
 
         // The accessors of the properties "AttrCollision" and "AttrForce". The names are ours.
         u32 FUN_0021192c() {

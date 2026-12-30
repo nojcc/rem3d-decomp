@@ -177,6 +177,50 @@ void uCnsTinyChain::cChainGroup::FUN_00210068(u32 no) {
 }
 #endif
 
+// NON_MATCHING: the original saves only r4 where ours saves r4, r5 and d8 (0x20f09c), loads the two positions in
+// another order and uses other float registers; ours is one word shorter.
+#ifdef NON_MATCHING
+void uCnsTinyChain::cChainGroup::FUN_0020f088() {
+    for (u32 i = 1; i < mNodeNum; i++) {
+        cChainNode* parent = mpChainNodes[i - 1];
+        cChainNode* node = mpChainNodes[i];
+        MtVector3 d = MtVector3(parent->mMat.v[3]) - MtVector3(node->mMat.v[3]);
+        f32 lenSq = parent->mLen * parent->mLen;
+        d *= lenSq / (d.lengthSq() + lenSq) - 0.5f;
+        d *= parent->mElasticCoef;
+        MtVector4 move(d.x, d.y, d.z, 0.0f);
+        MtVector4 toParent = move;
+        MtVector4 toNode = move;
+        if (parent->mAttach != 0) {
+            if (node->mAttach == 0) {
+                node->mMat.v[3] -= toParent;
+                node->mMat.v[3] -= toNode;
+            }
+        } else if (node->mAttach != 0) {
+            parent->mMat.v[3] += toParent;
+            parent->mMat.v[3] += toNode;
+        } else if (mAttr & 0x1000) {
+            node->mMat.v[3] -= toParent;
+            node->mMat.v[3] -= toNode;
+        } else {
+            f32 mass = parent->mMass + node->mMass;
+            if (mass != 0.0f) {
+                toParent = move * (node->mMass * 2.0f / mass);
+                toNode = move * (parent->mMass * 2.0f / mass);
+            }
+            if (mAttr & 0x400) {
+                parent->unkB0 -= MtVector3(toParent);
+                node->mMat.v[3] -= move * 2.0f;
+                node->unkB0 -= MtVector3(toParent);
+            } else {
+                parent->mMat.v[3] += toParent;
+                node->mMat.v[3] -= toNode;
+            }
+        }
+    }
+}
+#endif
+
 // NON_MATCHING: the original stores mColGroup through the node's address, as where a call was (0x2103d8), and sets
 // r0 before r1 for the call of FUN_0013a618 (0x2103e0).
 #ifdef NON_MATCHING
