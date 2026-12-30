@@ -587,6 +587,16 @@ MtGeometry* cCollisionNode::vf50(u32 index) {
     return geometry ? geometry->mpGeometry : 0;
 }
 
+bool cCollisionNode::FUN_001315f8(u32 set) {
+    if (unk4C) {
+        return false;
+    }
+    if (set) {
+        unk4C = true;
+    }
+    return true;
+}
+
 void cCollisionNode::vf5C() {
     mGeometryArray.deleteAll();
 }

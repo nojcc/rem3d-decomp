@@ -44,7 +44,9 @@ class cCollisionNode : public cObjectBase {
     virtual void vf6C();
 
     cGeometry* FUN_00131a04(u32 index);
-    void FUN_00131a28();              // sets the box from the shapes' boxes
+    void FUN_00131a28(); // sets the box from the shapes' boxes
+    // Tells whether unk4C is clear, setting it if asked to.
+    bool FUN_001315f8(u32 set);
     const char* FUN_006b6464() const; // "EditDTI"
     // The number of shapes. The original's linker replaced the calls of it with its one load.
     u32 FUN_006b648c() const;

@@ -97,6 +97,7 @@ vaddr,name,mangled
 0013148c,nCollision::cObjectBase::~cObjectBase,_ZN10nCollision11cObjectBaseD0Ev
 00131534,nCollision::cCollisionNode::vf44,_ZN10nCollision14cCollisionNode4vf44EP10MtGeometryb
 001315c8,nCollision::cCollisionNode::vf50,_ZN10nCollision14cCollisionNode4vf50Ej
+001315f8,nCollision::cCollisionNode::FUN_001315f8,_ZN10nCollision14cCollisionNode12FUN_001315f8Ej
 00131624,nCollision::cCollisionNode::vf48,_ZN10nCollision14cCollisionNode4vf48EP10MtGeometryjb
 00131698,nCollision::cCollisionNode::vf10,_ZN10nCollision14cCollisionNode4vf10EP14MtPropertyList
 00131988,nCollision::cCollisionNode::vf5C,_ZN10nCollision14cCollisionNode4vf5CEv
