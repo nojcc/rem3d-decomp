@@ -16,6 +16,11 @@ class MtArray : public MtObject {
     explicit MtArray(bool autoDelete) : mLength(0), unk08(0), mAutoDelete(autoDelete) {
         mpArray = 0;
     }
+    // An empty list with room for num elements.
+    MtArray(u32 num, bool autoDelete) : mLength(0), unk08(num), mAutoDelete(autoDelete) {
+        mpArray = static_cast<MtObject**>(DTI.FUN_008048e0()->memAlloc(num * sizeof(MtObject*), 16));
+        memset(mpArray, 0, num * sizeof(MtObject*));
+    }
     virtual ~MtArray() {
         if (mAutoDelete) {
             deleteAll();

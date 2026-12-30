@@ -1115,6 +1115,7 @@ vaddr,name,unit
 0089aed0,_ZTVN6uCoord5MyDTIE,
 0089aef8,_ZTVN6uModel10Constraint5MyDTIE,
 0089af0c,_ZTVN6uModel12JointDAGNode5MyDTIE,
+0089af20,_ZTVN6uModel12JointDAGNodeE,
 0089af40,_ZTVN6uModel5Joint5MyDTIE,
 0089af54,_ZTVN6uModel5JointE,
 0089af88,_ZTVN6uModel6Motion5MyDTIE,

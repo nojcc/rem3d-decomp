@@ -172,8 +172,11 @@ class uModel : public uBaseModel {
     class JointDAGNode : public MtObject {
         MT_CLASS(JointDAGNode)
 
+        JointDAGNode() : mChildren(4, false), unk18(0), mDepth(0), mVisited(false) {
+        }
+
         MtArray mChildren; // the nodes it leads to
-        u32 unk18;
+        Joint* unk18;      // the joint it stands for
         u32 mDepth;
         bool mVisited;
     };
@@ -240,6 +243,25 @@ class uModel : public uBaseModel {
             return 0;
         }
         return &unk25C[index];
+    }
+    // Marks the joint and all those above it. Inline: it has no address, and the name is ours.
+    void markWithParents(Joint* joint) {
+        joint->unk98_16 = 1;
+        while (joint->mParent != 255) {
+            joint = FUN_006428b8(joint->mParent);
+            joint->unk98_16 = 1;
+        }
+    }
+    // Where target is one of this model's joints, marks it and those above it and makes node lead
+    // to its node. The name is ours.
+    void addTarget(JointDAGNode* node, Joint* target, const MtArray& nodes) {
+        if (target && target->unk9C == this) {
+            markWithParents(target);
+            u8 index = getJointIndex(target->getNo());
+            if (index != 255) {
+                node->mChildren.push(nodes.mpArray[index]);
+            }
+        }
     }
 
     Unk0066def8 unk238[2];

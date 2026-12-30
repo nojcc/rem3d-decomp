@@ -1,6 +1,7 @@
 #include "engine/uModel.h"
 #include "engine/rMotionList.h"
 #include "engine/sScene.h"
+#include "engine/uConstraint.h"
 
 #include <string.h>
 
@@ -198,17 +199,15 @@ const rMotionList::Motion* uModel::FUN_0063ce68(u32 no) {
     return list->getMotion(no & 0xff);
 }
 
-// NON_MATCHING: the original tests for the last joint at the bottom of the inner loop as well as before it, where this
-// has one test at the top; 47 of 83 words off. With "joint->unk98_16 = 1" as the third part of a for loop the test
-// moves and 9 are left: two pairs of registers are exchanged, where the first loop writes unk98_16 and where the
-// second reads mpConstraint.
+// NON_MATCHING: register allocation only, in the second loop: its counter, the offset of mpConstraint and what is read
+// of a joint are in other registers; 23 of 91 words off. The walk of markWithParents written out here matches.
 #ifdef NON_MATCHING
 void uModel::FUN_0063d7a0() {
     Joint work;
     u32 num = unk258;
     for (u32 i = 0; i < num; i++) {
         u32 depth = 0;
-        for (Joint* joint = &unk25C[i]; joint->FUN_00719d9c() != 255; joint = FUN_006428b8(joint->FUN_00719d9c())) {
+        for (Joint* joint = &unk25C[i]; joint->mParent != 255; joint = FUN_006428b8(joint->mParent)) {
             depth++;
         }
         unk25C[i].mDepth = depth;
@@ -218,11 +217,7 @@ void uModel::FUN_0063d7a0() {
         if (unk25C[i].mpConstraint) {
             Joint* joint = &unk25C[i];
             if (joint->unk9C == this) {
-                joint->unk98_16 = 1;
-                while (joint->FUN_00719d9c() != 255) {
-                    joint = FUN_006428b8(joint->FUN_00719d9c());
-                    joint->unk98_16 = 1;
-                }
+                markWithParents(joint);
             }
         }
     }
@@ -316,6 +311,77 @@ void uModel::vf60(u32 flags) {
     }
     putJointsMoved();
 }
+
+// NON_MATCHING: the original falls through to the quick branch of the first push, not the growing one; it tests
+// "failed" straight after the first loop, with the block for a failed allocation behind that test; it reads a list's
+// length and room apart in the second loop; and it gives several values other registers. 234 of 634 words off, this
+// being 6 words shorter.
+#ifdef NON_MATCHING
+void uModel::FUN_00640304() {
+    u32 num = unk258;
+    MtArray nodes(num, false);
+    bool failed = false;
+    for (u32 i = 0; i < num; i++) {
+        Joint* joint = &unk25C[i];
+        joint->unk98_16 = 0;
+        JointDAGNode* node = new JointDAGNode;
+        if (node) {
+            node->unk18 = joint;
+            nodes.push(node);
+        } else {
+            failed = true;
+            for (u32 j = 0; j < i; j++) {
+                delete nodes.mpArray[j];
+            }
+            nodes.release();
+            break;
+        }
+    }
+    if (failed) {
+        return;
+    }
+    for (u32 i = 0; i < num; i++) {
+        JointDAGNode* node = static_cast<JointDAGNode*>(nodes.mpArray[i]);
+        u32 parent = node->unk18->FUN_00719d9c();
+        if (parent != 255) {
+            node->mChildren.push(nodes.mpArray[parent]);
+        }
+    }
+    for (u32 i = 0; i < num; i++) {
+        Joint* joint = &unk25C[i];
+        JointDAGNode* node = static_cast<JointDAGNode*>(nodes.mpArray[i]);
+        if (!joint->mpConstraint) {
+            continue;
+        }
+        if (joint->unk9C == this) {
+            markWithParents(joint);
+        }
+        if (isA<uConstraint::cConstraint>(joint->mpConstraint)) {
+            uConstraint* constraint = static_cast<uConstraint::cConstraint*>(joint->mpConstraint)->mpParent;
+            for (; constraint; constraint = constraint->mpNextCns) {
+                u32 targetNum = constraint->vf48();
+                for (u32 j = 0; j < targetNum; j++) {
+                    addTarget(node, constraint->vf4C(j), nodes);
+                }
+            }
+        } else {
+            u32 targetNum = joint->mpConstraint->vf1C();
+            for (u32 j = 0; j < targetNum; j++) {
+                addTarget(node, joint->mpConstraint->vf20(j), nodes);
+            }
+        }
+    }
+    for (u32 i = 0; i < num; i++) {
+        FUN_00640ea0(static_cast<JointDAGNode*>(nodes.mpArray[i]));
+    }
+    for (u32 i = 0; i < num; i++) {
+        JointDAGNode* node = static_cast<JointDAGNode*>(nodes.mpArray[i]);
+        node->unk18->mDepth = node->mDepth;
+    }
+    nodes.deleteAll();
+    FUN_0063febc();
+}
+#endif
 
 u32 uModel::FUN_00640ea0(JointDAGNode* node) {
     u32 num = node->mChildren.mLength;
