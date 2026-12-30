@@ -19,6 +19,8 @@ class sNetwork : public cSystem {
 
     // What the session keeps of the players, or null without a session.
     nNetwork::SessionDatabase* FUN_0071d9a0() const;
+    s32 FUN_0071d90c() const;                   // probably the state of the connection
+    void FUN_00692d1c(MtNetObject::Fatal* out); // probably copies the error
     // Takes a packet that a protocol received. Not inline.
     void FUN_00693194(u32 type, u32 arg1, const void* data, u32 size);
     void FUN_00693470(const MtNetObject::Fatal* error); // probably reports a session's error
@@ -47,7 +49,9 @@ class sNetwork : public cSystem {
 
     s32 mService;
     s32 mOption;
-    u8 unk1C[0x40];
+    u8 unk1C[0x10];
+    MtNetObject* unk2C; // probably the service in use
+    u8 unk30[0x2c];
     nNetwork::Session* mpSession;
     nNetwork::Connect* mpConnect;
     nNetwork::Transport* mpTransport;
