@@ -2842,6 +2842,7 @@ vaddr,name,mangled
 004ba620,mercs::cOptionMerceParameter::FUN_004ba620,_ZN5mercs21cOptionMerceParameter12FUN_004ba620Eb
 004bbb90,mercs::FUN_004bbb90,_ZN5mercs12FUN_004bbb90Ev
 004bbbc0,mercs::uSubBG_Union::vf2C,_ZN5mercs12uSubBG_Union4vf2CEP5cDraw
+004beedc,mercs::uGUI_StaffRoll::vf2C,_ZN5mercs14uGUI_StaffRoll4vf2CEP5cDraw
 004d1e88,mercs::uBioGUI::vf7C,_ZN5mercs7uBioGUI4vf7CEP11Unk006f0994S2_
 004d1f64,mercs::uBioGUI::FUN_004d1f64,_ZN5mercs7uBioGUI12FUN_004d1f64EP12cGUIInstanceb
 004d1fdc,mercs::uBioGUI::FUN_004d1fdc,_ZN5mercs7uBioGUI12FUN_004d1fdcEji
