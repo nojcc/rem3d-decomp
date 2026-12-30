@@ -35,6 +35,95 @@ sLtSound::~sLtSound() {
 }
 #endif
 
+void sLtSound::Voice::vf0C() {
+    if (mState == 1 || mState == 2 || mState == 3) {
+        mState = 4;
+        setSndState(1);
+    }
+}
+
+void sLtSound::Voice::vf14() {
+    for (u32 i = 0; i < 2; ++i) {
+        if (mpSndVoice[i]) {
+            mpSndVoice[i]->FUN_003a5e74(1);
+            Unk0091bd2c::FUN_003a502c(mpSndVoice[i]);
+            mpSndVoice[i] = 0;
+        }
+    }
+    mSndVoiceNum = 0;
+}
+
+void sLtSound::Voice::FUN_0068e318() {
+    if (mState == 2) {
+        FUN_0068dbb8();
+        setSndPitch();
+        FUN_0068da8c();
+        mState = 1;
+        setSndState(0);
+        unkF0 += FUN_00271744() - unkF4;
+    }
+}
+
+void sLtSound::SoundEffect::vf08() {
+    if (mState == 0) {
+        FUN_0068dbb8();
+        setSndPitch();
+        mState = 1;
+        unkF0 = mpInstance->unk97D4;
+    } else if (mState != 1) {
+        return;
+    }
+    unk234 = 0;
+}
+
+void sLtSound::SoundEffect::vf0C() {
+    Voice::vf0C();
+}
+
+void sLtSound::SoundEffect::vf14() {
+    Voice::vf14();
+    DAT_008ee120[21]->memFree(unk31C);
+    unk31C = 0;
+    unk320 = 0;
+    unk324 = 0;
+    unk328 = 0;
+}
+
+// 006842f8. Not matched: the original calls FUN_0068e318 here, and with only this call of it in the file the compiler
+// puts it in place. The others are in functions that are not written.
+#ifdef NON_MATCHING
+void sLtSound::SoundEffect::vf18() {
+    FUN_0068e318();
+    if (mState == 1) {
+        unk234 = 0;
+    }
+}
+#endif
+
+void sLtSound::StrmVoice::vf08() {
+    if (mState == 0) {
+        FUN_0068dbb8();
+        setSndPitch();
+        mState = 1;
+        unkF0 = mpInstance->unk97D4;
+    }
+}
+
+// 0068f6f4. Not matched: the original calls FUN_0068f774 at the end; here the compiler puts it in place, as in the
+// destructor below.
+#ifdef NON_MATCHING
+void sLtSound::StrmVoice::vf0C() {
+    Voice::vf0C();
+    mState = 0;
+    vf14();
+    FUN_0068f774();
+}
+#endif
+
+void sLtSound::StrmVoice::vf14() {
+    Voice::vf14();
+}
+
 sLtSound::SoundEffect::~SoundEffect() {
     releaseResource(unk23C);
     releaseResource(mpSource);

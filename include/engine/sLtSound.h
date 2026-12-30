@@ -10,6 +10,7 @@
 #include "engine/MtThread.h"
 #include "engine/Unk006911c4.h"
 #include "engine/rLtSoundSource.h"
+#include "sdk/snd.h"
 #include "sdk/svc.h"
 
 #include <math.h>
@@ -223,10 +224,30 @@ class sLtSound : public cSystem {
         virtual ~Voice() {
             releaseResource(mpSource);
         }
-        virtual void vf08(); // nothing is known of these
-        virtual void vf0C();
-        virtual void vf10();
-        virtual void vf14();
+        virtual void vf08(); // nothing is known of it
+        virtual void vf0C(); // probably stops it
+        virtual void vf10(); // not written
+        virtual void vf14(); // frees the library's voices it has
+
+        void FUN_0068dbb8(); // probably works out the volumes and sends them to the library's voices; not written
+        void FUN_0068da8c(); // not written
+        void FUN_0068e318(); // probably goes on after a pause
+
+        // What the library's voices are told. The names of the two are ours.
+        void setSndPitch() {
+            for (u32 i = 0; i < mSndVoiceNum; ++i) {
+                if (mpSndVoice[i]) {
+                    mpSndVoice[i]->FUN_003a3014(unkB4);
+                }
+            }
+        }
+        void setSndState(u32 state) {
+            for (u32 i = 0; i < mSndVoiceNum; ++i) {
+                if (mpSndVoice[i]) {
+                    mpSndVoice[i]->FUN_003a5e74(state);
+                }
+            }
+        }
 
         // Whether it has a sound that has not been told to end. Probably: mState is set once the sound plays, and
         // mRequested is what has been asked of it.
@@ -248,16 +269,24 @@ class sLtSound : public cSystem {
         cResource* mpResource; // probably the sound bank
         s32 mId;
         s32 mOwner; // probably
-        char unk14[0x1d8];
+        char unk14[0xa0];
+        f32 unkB4; // probably the pitch
+        char unkB8[0x38];
+        u32 unkF0; // probably the time it started at
+        u32 unkF4; // probably the time it was paused at
+        char unkF8[0xf4];
         rLtSoundSource* mpSource; // the samples it plays
+        char unk1F0[0x4];
+        SndVoice* mpSndVoice[2]; // the library's voices, one for each channel
+        u32 mSndVoiceNum : 2;
     };
 
     // Probably a sound that is streamed from a file.
     struct StrmVoice : public Voice {
         virtual ~StrmVoice();
-        virtual void vf08(); // not written, nor are the other three
+        virtual void vf08(); // probably starts it
         virtual void vf0C();
-        virtual void vf10();
+        virtual void vf10(); // not written
         virtual void vf14();
 
         void FUN_0068f774(); // releases the resources it holds
@@ -269,7 +298,6 @@ class sLtSound : public cSystem {
             releaseResource(mpSource);
         }
 
-        char unk1F0[0x10];
         cResource* unk200;
         char unk204[0x7c];
         cResource* unk280;
@@ -282,11 +310,11 @@ class sLtSound : public cSystem {
         static const u32 FLAG_HAS_ADPCM_STATE = 2;
 
         virtual ~SoundEffect();
-        virtual void vf08(); // not written, nor are the other four
+        virtual void vf08(); // probably starts it
         virtual void vf0C();
-        virtual void vf10();
+        virtual void vf10(); // not written
         virtual void vf14();
-        virtual void vf18();
+        virtual void vf18(); // probably goes on after a pause
 
         void FUN_006845bc(); // stops it and releases what it holds
 
@@ -310,16 +338,21 @@ class sLtSound : public cSystem {
             releaseResource(mpSource);
         }
 
-        char unk1F0[0x43];
+        char unk1FD[0x36];
         u8 unk233;
-        char unk234[0x8];
+        u8 unk234;
+        char unk235[0x7];
         cResource* unk23C;
         char unk240[0x4];
         u32 mFlags;
         char unk248[0x4];
         u32 unk24C;
         Unk00267658 unk250;
-        char unk25C[0xd0];
+        char unk25C[0xc0];
+        u8* unk31C; // from the allocator
+        u32 unk320;
+        u32 unk324;
+        u32 unk328;
         rLtSoundSource::AdpcmState mAdpcmState;
         char unk348[0x30];
     };
@@ -547,7 +580,9 @@ class sLtSound : public cSystem {
     Listener mListener[4];
     u32 mListenerNo;
     s8 mCorrectVolume;
-    char unk97C5[0x1b];
+    char unk97C5[0xf];
+    u32 unk97D4; // probably the time, as FUN_00271744 gives it
+    char unk97D8[0x8];
     u8* unk97E0; // 0xc800 bytes of the sound library's memory
     char unk97E4[0x14];
     Unk0089c37c mUpdateThread; // the names of the two threads and of mTaskLock are ours
