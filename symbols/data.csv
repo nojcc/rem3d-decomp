@@ -252,6 +252,7 @@ vaddr,name,unit
 0083e3d4,.constdata,src/engine/uModelMotion
 0083e4a4,.constdata,src/engine/uMotionCamera
 0083e70c,.constdata,src/engine/uScheduler
+0083e7c4,.constdata,src/engine/uScrollCollisionSbc
 0083e8cc,.constdata,src/engine/uSoundSequence
 0083ef84,.constdata,src/engine/nHIDCameraParam
 0083f01c,.constdata,src/engine/nYuv
@@ -449,6 +450,7 @@ vaddr,name,unit
 0085ce38,_ZTV19cGUIInstAnimControl,
 0085cec8,_ZTV19rLtSoundSourceADPCM,
 0085cfe0,_ZTV19uGrassWindDirection,
+0085d040,_ZTV19uScrollCollisionSbc,
 0085d154,_ZTV20MtPerformanceCounter,
 0085d1b8,_ZTV20cAICopiableParameter,
 0085d1dc,_ZTV20cAINavMultiPathTrace,
@@ -705,6 +707,7 @@ vaddr,name,unit
 00862b78,_ZTVN19uColorCorrectFilter5MyDTIE,
 00862b8c,_ZTVN19uColorCorrectFilter9Corrector5MyDTIE,
 00862ba0,_ZTVN19uColorCorrectFilter9CorrectorE,
+00862be8,_ZTVN19uScrollCollisionSbc5MyDTIE,
 00862c60,_ZTVN20cAINavMultiPathTrace15MultiTracePoint5MyDTIE,
 00862c74,_ZTVN20cAINavMultiPathTrace15MultiTracePointE,
 00862c94,_ZTVN20cAINavMultiPathTrace5MyDTIE,
@@ -2009,6 +2012,7 @@ vaddr,name,unit
 0091094c,_ZN12uOrthoCamera3DTIE,
 009109b8,_ZN10uScheduler3DTIE,
 009109dc,_ZN14uSchedulerEdit3DTIE,
+00910a00,_ZN19uScrollCollisionSbc3DTIE,
 00910a24,_ZN14uSoundSequence3DTIE,
 009154b8,_ZN3app8rArrange11ArrangeList3DTIE,
 00915914,_ZN3app16cSessionListener3DTIE,
@@ -2129,6 +2133,7 @@ vaddr,name,unit
 009185b4,_ZN7uFilter3DTIE,
 009185d8,_ZN4uFog3DTIE,
 009185fc,_ZN9uColorFog3DTIE,
+00918620,_ZN16uScrollCollision3DTIE,
 009186b0,_ZN13uSimpleEffect3DTIE,
 0091de3c,_ZN3app12rAttackParam3DTIE,
 0091de60,_ZN3app12rAttackParam11AttackParam3DTIE,

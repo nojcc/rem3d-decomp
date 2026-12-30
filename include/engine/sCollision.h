@@ -968,6 +968,16 @@ class sCollision : public cSystem {
     void FUN_0016a87c(const MtRange& range);
     MtRange FUN_0016b948();
     u32 FUN_0016d784(u32 index);
+    // These find the sbc at an index and get or set one thing of it, doing nothing where there is none.
+    u32 FUN_0017bab0(u32 index);
+    void FUN_0017bad8(u32 index, u32 value); // sets what FUN_0017bab0 returns
+    u32 FUN_00160d68(u32 index);             // the same value as FUN_0017bab0
+    u32 FUN_0016fd84(u32 index);             // the number of its filter's group
+    rCollision* FUN_001617d8(u32 index);     // its mesh
+    void FUN_00161b18(cUnit* owner, u32 index);
+    void FUN_00180880(u32 index, bool flag);
+    void FUN_00161ad4(u32 index, u32 parts, bool active);
+    void FUN_00165a34(u32 index); // releases the sbc
     MtRange FUN_0016d7ac();
     void FUN_0016d8cc(u32 value, u32 index);
     void FUN_0016d8f8(const MtRange& range);
