@@ -33,6 +33,58 @@ uWeapon::~uWeapon() {
     unkF94.reset();
 }
 
+MT_NEW_INSTANCE(uWeapon::cNetSyncData::cExplodeSyncData)
+
+MT_NEW_INSTANCE(uWeapon::cNetSyncData::cShootDownSyncData)
+
+#ifdef NON_MATCHING
+// The original copies the position through a register that holds its address in the call, ours through one that holds
+// its address in the weapon.
+void uWeapon::cNetSyncData::FUN_0058b208(cExplodeSyncData* call, u32 arg) {
+    if (mpWeapon) {
+        mpWeapon->setPos(call->mPos);
+        mpWeapon->FUN_005937b8(DAT_008edab0, 1);
+    }
+}
+#endif
+
+#ifdef NON_MATCHING
+// 3 words of 34 differ: the offsets into the file's constant table, which in the original holds more ahead of what this
+// reads. cShootDownSyncData's vf10 (0x58b5d0) does the same.
+void uWeapon::cNetSyncData::cExplodeSyncData::vf10(MtPropertyList* list) {
+    cRemoteCall::vf10(list);
+    list->FUN_002234b8(MtProperty(this, "mPos", &mPos, MtProperty::ATTR_READ_ONLY));
+}
+#endif
+
+void uWeapon::cNetSyncData::FUN_0058b3ec(cShootDownSyncData* call, u32 arg) {
+    if (mpWeapon) {
+        cCharaEffect::Handle effect;
+        mpWeapon->setPos(call->mPos);
+        mpWeapon->FUN_0058e7c4();
+        mpWeapon->vf3C();
+    }
+}
+
+#ifdef NON_MATCHING
+// The original loads a taker's member pointer only once the class matches, and holds the true it returns in a register
+// from before the first comparison.
+bool uWeapon::cNetSyncData::vf28(cRemoteCall* call, u32 arg1, u32 arg2) {
+    if (arg1) {
+        if (takeCall(call, &cNetSyncData::FUN_0058b208, arg2)) {
+            return true;
+        }
+        if (takeCall(call, &cNetSyncData::FUN_0058b3ec, arg2)) {
+            return true;
+        }
+    }
+    if (cRemoteProcedure::vf28(call, arg1, arg2)) {
+        return true;
+    }
+    return vf20(call, arg1, arg2);
+}
+#endif
+
 uWeapon::cNetSyncData::~cNetSyncData() {
 }
 

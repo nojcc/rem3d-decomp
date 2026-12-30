@@ -46,8 +46,55 @@ class uWeapon : public uItem {
     // What the players of a session tell each other about a weapon.
     class cNetSyncData : public cRemoteProcedure {
       public:
+        // It has gone off.
+        class cExplodeSyncData : public cRemoteCall {
+            MT_CLASS(cExplodeSyncData)
+
+            virtual void vf10(MtPropertyList* list);
+            virtual void vf18();
+            virtual void vf1C();
+
+            cExplodeSyncData() {
+                mAttribute = 0;
+            }
+            virtual ~cExplodeSyncData() {
+            }
+
+            MtVector3 mPos;
+        };
+
+        // It has been shot down.
+        class cShootDownSyncData : public cRemoteCall {
+            MT_CLASS(cShootDownSyncData)
+
+            virtual void vf10(MtPropertyList* list);
+            virtual void vf18();
+            virtual void vf1C();
+
+            cShootDownSyncData() {
+                mAttribute = 0;
+            }
+            virtual ~cShootDownSyncData() {
+            }
+
+            MtVector3 mPos;
+        };
+
         virtual ~cNetSyncData();
         virtual bool vf28(cRemoteCall* call, u32 arg1, u32 arg2);
+
+        // These take the calls.
+        void FUN_0058b208(cExplodeSyncData* call, u32 arg);
+        void FUN_0058b3ec(cShootDownSyncData* call, u32 arg);
+
+        // Passes a call of class D to taker; returns whether it was one. The name is ours.
+        template <class D> bool takeCall(cRemoteCall* call, void (cNetSyncData::*taker)(D* call, u32 arg), u32 arg) {
+            if (call->getDTI()->mID != D::DTI.mID) {
+                return false;
+            }
+            (this->*taker)(static_cast<D*>(call), arg);
+            return true;
+        }
 
         uWeapon* mpWeapon; // the name is ours
     };
