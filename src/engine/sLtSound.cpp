@@ -773,8 +773,7 @@ void sLtSound::FUN_0068a650() {
     }
 }
 
-// 0068e89c. Not matched: the original calls the two ends of the lock under a branch; here the call is conditional and
-// the last one is a tail call.
+// 0068e89c. Not matched: the original calls the first end of the lock under a branch; here the call is conditional.
 #ifdef NON_MATCHING
 void sLtSound::vf18() {
     if (isShared()) {
