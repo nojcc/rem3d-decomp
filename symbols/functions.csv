@@ -5245,13 +5245,13 @@ vaddr,name,mangled
 00664994,uEffect::setChildWaitFrame,_ZN7uEffect17setChildWaitFrameEj
 00664c9c,uEffect::vfB8,_ZN7uEffect4vfB8EjjRK9MtVector4
 00664cc4,uEffect::vfD4,_ZN7uEffect4vfD4EP18cParticleGeneratorP11Unk0029262cf
-00664cc8,uEffect::vfD8,_ZN7uEffect4vfD8Ev
+00664cc8,uEffect::vfD8,_ZN7uEffect4vfD8EP18cParticleGeneratorP11Unk0029262c
 00664cd0,uEffect::setJointUpdateFlag,_ZN7uEffect18setJointUpdateFlagEb
 00664ce8,uEffect::FUN_00664ce8,_ZN7uEffect12FUN_00664ce8Ebj
 00664d0c,uEffect::setParticle3DScale,_ZN7uEffect18setParticle3DScaleERK9MtVector3
 00664d38,uEffect::vf98,_ZN7uEffect4vf98Ev
 00664d7c,uEffect::vf90,_ZN7uEffect4vf90Ev
-00665854,uEffect::vfB0,_ZN7uEffect4vfB0Ev
+00665854,uEffect::vfB0,_ZN7uEffect4vfB0EP18cParticleGeneratorP7MtColorjPf
 00665aec,uEffect::setParentSymmetryMode,_ZN7uEffect21setParentSymmetryModeEb
 00665b04,uEffect::FUN_00665b04,_ZN7uEffect12FUN_00665b04Eb
 00665b1c,uEffect::FUN_00665b1c,_ZN7uEffect12FUN_00665b1cEv

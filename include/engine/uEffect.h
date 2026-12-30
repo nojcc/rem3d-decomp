@@ -1,6 +1,7 @@
 #ifndef ENGINE_U_EFFECT_H
 #define ENGINE_U_EFFECT_H
 
+#include "engine/MtColor.h"
 #include "engine/uBaseEffect.h"
 
 class cDraw;
@@ -9,6 +10,7 @@ class cParticleManager;
 struct Unk0028b260;
 struct Unk0029262c;
 struct Unk002798bc;
+struct Unk0065197c;
 
 // An effect. The members that are declared as properties have the engine's names; the others are named after their
 // offsets.
@@ -95,7 +97,8 @@ class uEffect : public uBaseEffect {
     virtual const MtMatrix& vfA4(s32 no, bool mirror) const;
     virtual const MtMatrix& vfA8(s32 no, bool mirror) const;
     virtual void vfAC();
-    virtual void vfB0();
+    // Draws from the colours that a generator's particle has for the step; a particle generator's hook.
+    virtual void vfB0(cParticleGenerator* generator, MtColor* colors, u32 count, f32* unk3);
     virtual void vfB4();
     virtual MtVector4 vfB8(u32 a, u32 b, const MtVector4& value); // hands back the value
     virtual MtVector3 vfBC(u32 a, u32 b, const MtVector3& value); // hands back the value
@@ -105,7 +108,9 @@ class uEffect : public uBaseEffect {
     virtual bool vfCC() const;
     virtual bool vfD0(u32 mode, const MtVector3& step, MtVector3& pos, f32 scale);
     virtual void vfD4(cParticleGenerator* generator, Unk0029262c* particle, f32 arg2); // a particle generator's hook
-    virtual bool vfD8();
+    virtual bool vfD8(cParticleGenerator* generator, Unk0029262c* particle);
+    // The frame at which an animation of values is read for a particle.
+    u32 FUN_0071ac28(const Unk0065197c* record, cParticleGenerator* generator, Unk0029262c* particle);
     virtual void vfDC();
     virtual void vfE0();
     // Hooks of a particle generator: one particle's start, its step, and the drawing of them all.

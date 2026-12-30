@@ -200,7 +200,7 @@ MtVector3 uEffect::vfBC(u32 a, u32 b, const MtVector3& value) {
 void uEffect::vfD4(cParticleGenerator*, Unk0029262c*, f32) {
 }
 
-bool uEffect::vfD8() {
+bool uEffect::vfD8(cParticleGenerator*, Unk0029262c*) {
     return false;
 }
 
@@ -241,7 +241,7 @@ bool uEffect::vf90() {
     return result;
 }
 
-void uEffect::vfB0() {
+void uEffect::vfB0(cParticleGenerator*, MtColor*, u32, f32*) {
 }
 
 void uEffect::setParentSymmetryMode(bool mode) {

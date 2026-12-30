@@ -3937,13 +3937,13 @@ address,name,unit
 006649a0,_ZN7uEffect12FUN_006649a0Ev,src/engine/uEffect
 00664c9c,_ZN7uEffect4vfB8EjjRK9MtVector4,src/engine/uEffect
 00664cc4,_ZN7uEffect4vfD4EP18cParticleGeneratorP11Unk0029262cf,src/engine/uEffect
-00664cc8,_ZN7uEffect4vfD8Ev,src/engine/uEffect
+00664cc8,_ZN7uEffect4vfD8EP18cParticleGeneratorP11Unk0029262c,src/engine/uEffect
 00664cd0,_ZN7uEffect18setJointUpdateFlagEb,src/engine/uEffect
 00664ce8,_ZN7uEffect12FUN_00664ce8Ebj,src/engine/uEffect
 00664d0c,_ZN7uEffect18setParticle3DScaleERK9MtVector3,src/engine/uEffect
 00664d38,_ZN7uEffect4vf98Ev,src/engine/uEffect
 00664d7c,_ZN7uEffect4vf90Ev,src/engine/uEffect
-00665854,_ZN7uEffect4vfB0Ev,src/engine/uEffect
+00665854,_ZN7uEffect4vfB0EP18cParticleGeneratorP7MtColorjPf,src/engine/uEffect
 00665aec,_ZN7uEffect21setParentSymmetryModeEb,src/engine/uEffect
 00665b04,_ZN7uEffect12FUN_00665b04Eb,src/engine/uEffect
 00665b1c,_ZN7uEffect12FUN_00665b1cEv,src/engine/uEffect
