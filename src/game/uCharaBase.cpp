@@ -1,6 +1,9 @@
 // What players, enemies and weapons have in common.
 #include "game/uCharaBase.h"
 #include "engine/uSoundStream.h"
+#include "engine/rLtSoundRequest.h"
+#include "engine/rSoundAttributeSe.h"
+#include "engine/rSoundMotionSe.h"
 #include "game/classId.h"
 #include "game/cAttackParam.h"
 #include "game/cCameraCumberControl.h"
@@ -13,9 +16,15 @@
 #include "game/cSkipModel.h"
 #include "game/cStageAdjust.h"
 #include "game/cSwitchParts.h"
+#include "game/rAttackParam.h"
+#include "game/rCollisionAdjust.h"
+#include "game/rEffectListTable.h"
+#include "game/rEffectParamList.h"
 #include "game/cZoneUser.h"
 #include "game/uPlayer.h"
 #include "game/uBioSoundMotionSe.h"
+
+#include <string.h>
 
 namespace mercs {
 
@@ -58,6 +67,68 @@ bool uCharaBase::vf68(u32 layer, u32 no, u32 attr, f32 interp, f32 frame, f32 sp
         return false;
     }
     return uModel::vf68(layer, no, attr, interp, frame, speed);
+}
+
+bool uCharaBase::vf74(cResource* resource, u32 no) {
+    if (isA<rAttackParam>(resource)) {
+        mAttackParam->FUN_005ad400(static_cast<rAttackParam*>(resource));
+        return true;
+    }
+    if (isA<rCollisionAdjust>(resource)) {
+        const char* use = strchr(resource->mPath, '_');
+        if (use) {
+            use++;
+            if (!strcmp(use, "obj")) {
+                if (mObjectAdj->FUN_005e80d0(static_cast<rCollisionAdjust*>(resource), this)) {
+                    return true;
+                }
+            } else if (!strcmp(use, "atk")) {
+                if (mAttackCollision->FUN_005ec39c(static_cast<rCollisionAdjust*>(resource), this, 0, 0)) {
+                    return true;
+                }
+            } else if (!strcmp(use, "dmg")) {
+                if (mDamageCollision->FUN_005ec39c(static_cast<rCollisionAdjust*>(resource), this, 0, 0)) {
+                    return true;
+                }
+            } else if (!strcmp(use, "bdg")) {
+                if (mBoundingDamageCollision->FUN_005ec39c(static_cast<rCollisionAdjust*>(resource), this, 0, 0)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+    if (isA<rSwitchParts>(resource)) {
+        mSwitchParts->FUN_00501a10(static_cast<rSwitchParts*>(resource));
+        return true;
+    }
+    if (isA<rSoundMotionSe>(resource)) {
+        mMotionSe->FUN_0023a5c4(static_cast<rSoundMotionSe*>(resource));
+        return true;
+    }
+    if (isA<rSoundAttributeSe>(resource)) {
+        mMotionSe->FUN_005ac8f4(static_cast<rSoundAttributeSe*>(resource));
+        return true;
+    }
+    if (isA<rLtSoundRequest>(resource)) {
+        mMotionSe->FUN_005ad0e0(static_cast<rLtSoundRequest*>(resource));
+        return true;
+    }
+    if (isA<rEffectListTable>(resource)) {
+        mCharaEffect->FUN_005c64e8(static_cast<rEffectListTable*>(resource));
+    }
+    if (isA<rEffectParamList>(resource)) {
+        const char* use = strchr(resource->mPath, '_');
+        if (use) {
+            use++;
+            if (!strcmp(use, "mot")) {
+                mCharaEffect->FUN_005c6588(0, static_cast<rEffectParamList*>(resource));
+            } else if (!strcmp(use, "pre")) {
+                mCharaEffect->FUN_005c6588(1, static_cast<rEffectParamList*>(resource));
+            }
+        }
+    }
+    return uGameModel::vf74(resource, no);
 }
 
 f32 uCharaBase::vf98(const Unk00498bf0& hit) {
@@ -146,6 +217,9 @@ void uCharaBase::vf7C() {
 }
 
 void uCharaBase::vfB8(const Unk00498bf0& hit, uCharaBase* target) {
+}
+
+void uCharaBase::vfBC(const Unk00498bf0& hit) {
 }
 
 // NON_MATCHING: 16 words off. Only the registers of the two sums of vectors differ.

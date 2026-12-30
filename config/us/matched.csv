@@ -1893,7 +1893,9 @@ address,name,unit
 004ed0f8,_ZN5mercs10uCharaBase12FUN_004ed0f8Ef,src/game/uCharaBase
 004ed140,_ZN5mercs10uCharaBase4vf68Ejjjfff,src/game/uCharaBase
 004eddb8,_ZN5mercs10uCharaBase4vf94ERKNS_11Unk00498bf0E,src/game/uCharaBase
+004eddc0,_ZN5mercs10uCharaBase4vfBCERKNS_11Unk00498bf0E,src/game/uCharaBase
 004ee2f4,_ZN5mercs10uCharaBase4vfACEj,src/game/uCharaBase
+004ee330,_ZN5mercs10uCharaBase4vf74EP9cResourcej,src/game/uCharaBase
 004ef9b4,_ZN5mercs10uCharaBase12FUN_004ef9b4Ei,src/game/uCharaBase
 004ef9bc,_ZN5mercs10uEnemyBase4vf2CEP5cDraw,src/game/uEnemyBase
 004ef9c0,_ZN5mercs10uCharaBase4vf2CEP5cDraw,src/game/uCharaBase

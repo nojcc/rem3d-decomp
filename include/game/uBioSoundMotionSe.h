@@ -4,6 +4,9 @@
 #include "engine/MtVector.h"
 #include "engine/uSoundMotionSe.h"
 
+class rLtSoundRequest;
+class rSoundAttributeSe;
+
 namespace mercs {
 
 // What plays the sounds of a character. Its members are unknown.
@@ -11,6 +14,8 @@ class uBioSoundMotionSe : public uSoundMotionSe {
     MT_CLASS(uBioSoundMotionSe)
 
     void FUN_005ac7f8(u32 arg);
+    void FUN_005ac8f4(rSoundAttributeSe* resource); // probably sets the resource
+    void FUN_005ad0e0(rLtSoundRequest* resource);   // probably sets the resource
     void FUN_005ac85c(u32 request, const MtVector3& pos);
 
     char unkB8[0x18];

@@ -2,6 +2,7 @@ vaddr,name,mangled
 00100e7c,FUN_00100e7c,FUN_00100e7c
 00101b18,qsort,qsort
 00101c1c,strtok,strtok
+00101c4c,strchr,strchr
 00101e48,strncmp,strncmp
 00102110,__aeabi_memset,__aeabi_memset
 0010245c,__aeabi_vec_dtor_cookie,__aeabi_vec_dtor_cookie
@@ -1100,6 +1101,7 @@ vaddr,name,mangled
 00238808,uEffectEmitter::~uEffectEmitter,_ZN14uEffectEmitterD0Ev
 0023a58c,uSchedulerEdit::MyDTI::~MyDTI,_ZN14uSchedulerEdit5MyDTID1Ev
 0023a590,uSchedulerEdit::~uSchedulerEdit,_ZN14uSchedulerEditD0Ev
+0023a5c4,uSoundMotionSe::FUN_0023a5c4,_ZN14uSoundMotionSe12FUN_0023a5c4EP14rSoundMotionSe
 0023b18c,uSoundSequence::FUN_0023b18c,_ZN14uSoundSequence12FUN_0023b18cEv
 0023b4c8,uSoundSequence::FUN_0023b4c8,_ZN14uSoundSequence12FUN_0023b4c8Ej
 0023b9dc,uSoundSequence::FUN_0023b9dc,_ZN14uSoundSequence12FUN_0023b9dcEj
@@ -2373,6 +2375,7 @@ vaddr,name,mangled
 004e6300,mercs::FUN_004e6300,_ZN5mercs12FUN_004e6300Eff
 004e6390,mercs::FUN_004e6390,_ZN5mercs12FUN_004e6390ERK9MtVector3S2_f
 004e6bec,mercs::FUN_004e6bec,_ZN5mercs12FUN_004e6becERK9MtVector3S2_ff
+004e8c60,mercs::uGameModel::vf74,_ZN5mercs10uGameModel4vf74EP9cResourcej
 004e8e44,mercs::uGameModel::vf18,_ZN5mercs10uGameModel4vf18Ev
 004e9770,mercs::Unk004e9718::FUN_004e9770,_ZN5mercs11Unk004e971812FUN_004e9770Eif
 004e9ba4,mercs::uFade::vf10,_ZN5mercs5uFade4vf10EP14MtPropertyList
@@ -2399,6 +2402,7 @@ vaddr,name,mangled
 004ed208,mercs::uMerceEnemy::FUN_004ed208,_ZN5mercs11uMerceEnemy12FUN_004ed208Ef
 004edc5c,mercs::Unk004edc5c::FUN_004edc5c,_ZN5mercs11Unk004edc5c12FUN_004edc5cEv
 004eddb8,mercs::uCharaBase::vf94,_ZN5mercs10uCharaBase4vf94ERKNS_11Unk00498bf0E
+004eddc0,mercs::uCharaBase::vfBC,_ZN5mercs10uCharaBase4vfBCERKNS_11Unk00498bf0E
 004ee2f4,mercs::uCharaBase::vfAC,_ZN5mercs10uCharaBase4vfACEj
 004ee330,mercs::uCharaBase::vf74,_ZN5mercs10uCharaBase4vf74EP9cResourcej
 004ee9cc,mercs::uCharaBase::vf10,_ZN5mercs10uCharaBase4vf10EP14MtPropertyList
@@ -2536,6 +2540,7 @@ vaddr,name,mangled
 005017a8,mercs::cNeckControl::cNeckControl,_ZN5mercs12cNeckControlC1Ev
 00501910,mercs::cNeckControl::~cNeckControl,_ZN5mercs12cNeckControlD0Ev
 00501980,mercs::cNeckControl::~cNeckControl,_ZN5mercs12cNeckControlD1Ev
+00501a10,mercs::cSwitchParts::FUN_00501a10,_ZN5mercs12cSwitchParts12FUN_00501a10EPNS_12rSwitchPartsE
 0050212c,mercs::cSwitchParts::FUN_0050212c,_ZN5mercs12cSwitchParts12FUN_0050212cEv
 00502140,mercs::cSwitchParts::MyDTI::~MyDTI,_ZN5mercs12cSwitchParts5MyDTID1Ev
 005021f4,mercs::cSwitchParts::cSwitchParts,_ZN5mercs12cSwitchPartsC1Ev
@@ -3435,6 +3440,9 @@ vaddr,name,mangled
 005ab960,mercs::sSoundManager::FUN_005ab960,_ZN5mercs13sSoundManager12FUN_005ab960Eff
 005ac7f8,mercs::uBioSoundMotionSe::FUN_005ac7f8,_ZN5mercs17uBioSoundMotionSe12FUN_005ac7f8Ej
 005ac85c,mercs::uBioSoundMotionSe::FUN_005ac85c,_ZN5mercs17uBioSoundMotionSe12FUN_005ac85cEjRK9MtVector3
+005ac8f4,mercs::uBioSoundMotionSe::FUN_005ac8f4,_ZN5mercs17uBioSoundMotionSe12FUN_005ac8f4EP17rSoundAttributeSe
+005ad0e0,mercs::uBioSoundMotionSe::FUN_005ad0e0,_ZN5mercs17uBioSoundMotionSe12FUN_005ad0e0EP15rLtSoundRequest
+005ad400,mercs::cAttackParam::FUN_005ad400,_ZN5mercs12cAttackParam12FUN_005ad400EPNS_12rAttackParamE
 005ad5b0,mercs::rAttackParam::AttackParam::vf10,_ZN5mercs12rAttackParam11AttackParam4vf10EP14MtPropertyList
 005adb30,mercs::rAttackParam::AttackParam::MyDTI::~MyDTI,_ZN5mercs12rAttackParam11AttackParam5MyDTID1Ev
 005adb34,mercs::rAttackParam::AttackParam::AttackParam,_ZN5mercs12rAttackParam11AttackParamC1Ev
@@ -3551,6 +3559,8 @@ vaddr,name,mangled
 005c16b0,mercs::cCameraControlInfo::~cCameraControlInfo,_ZN5mercs18cCameraControlInfoD1Ev
 005c4d64,mercs::cCharaEffect::Handle::~Handle,_ZN5mercs12cCharaEffect6HandleD1Ev
 005c4e58,mercs::cCharaEffect::FUN_005c4e58,_ZN5mercs12cCharaEffect12FUN_005c4e58EjiPNS0_6HandleE
+005c64e8,mercs::cCharaEffect::FUN_005c64e8,_ZN5mercs12cCharaEffect12FUN_005c64e8EPNS_16rEffectListTableE
+005c6588,mercs::cCharaEffect::FUN_005c6588,_ZN5mercs12cCharaEffect12FUN_005c6588EjPNS_16rEffectParamListE
 005c6668,mercs::cCharaEffect::Handle::FUN_005c6668,_ZN5mercs12cCharaEffect6Handle12FUN_005c6668Ev
 005c68e4,mercs::cCharaEffect::Handle::Handle,_ZN5mercs12cCharaEffect6HandleC1Ev
 005c6928,mercs::cCharaEffect::FUN_005c6928,_ZN5mercs12cCharaEffect12FUN_005c6928Ev
@@ -3660,6 +3670,7 @@ vaddr,name,mangled
 005e535c,mercs::Unk005e535c::Unk005e535c,_ZN5mercs11Unk005e535cC1Ev
 005e6e2c,mercs::cStageAdjust::FUN_005e6e2c,_ZN5mercs12cStageAdjust12FUN_005e6e2cEv
 005e6eb8,mercs::cStageAdjust::FUN_005e6eb8,_ZN5mercs12cStageAdjust12FUN_005e6eb8EP9MtVector3
+005e80d0,mercs::cObjectAdjust::FUN_005e80d0,_ZN5mercs13cObjectAdjust12FUN_005e80d0EPNS_16rCollisionAdjustEPNS_10uCharaBaseE
 005e83f8,mercs::cObjectAdjust::FUN_005e83f8,_ZN5mercs13cObjectAdjust12FUN_005e83f8EP9MtVector3
 005e8fac,mercs::cObjectAdjust::FUN_005e8fac,_ZN5mercs13cObjectAdjust12FUN_005e8facEv
 005e9270,mercs::cObjectAdjust::FUN_005e9270,_ZN5mercs13cObjectAdjust12FUN_005e9270Ebf
@@ -3675,6 +3686,7 @@ vaddr,name,mangled
 005eb880,mercs::cEventCollision::cEventCollision,_ZN5mercs15cEventCollisionC1Ev
 005eb8f8,mercs::cEventCollision::~cEventCollision,_ZN5mercs15cEventCollisionD0Ev
 005eb924,mercs::cEventCollision::~cEventCollision,_ZN5mercs15cEventCollisionD1Ev
+005ec39c,mercs::cFightCollision::FUN_005ec39c,_ZN5mercs15cFightCollision12FUN_005ec39cEPNS_16rCollisionAdjustEPNS_10uCharaBaseEjj
 005ed648,mercs::cFightCollision::FUN_005ed648,_ZN5mercs15cFightCollision12FUN_005ed648Ev
 005ed758,mercs::cFightCollision::FUN_005ed758,_ZN5mercs15cFightCollision12FUN_005ed758Ej
 005ed774,mercs::cFightCollision::FUN_005ed774,_ZN5mercs15cFightCollision12FUN_005ed774Ev

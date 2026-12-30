@@ -6,6 +6,9 @@
 
 namespace mercs {
 
+class rCollisionAdjust;
+class uCharaBase;
+
 // A part of a character. Only the members used are declared.
 class cObjectAdjust : public MtObject {
     MT_CLASS(cObjectAdjust)
@@ -13,7 +16,8 @@ class cObjectAdjust : public MtObject {
     virtual void vf18();
     void FUN_005e83f8(MtVector3* pos); // probably moves the position out of objects
     void FUN_005e8fac();
-    MtVector3 getUnk48() const { // the name is ours
+    bool FUN_005e80d0(rCollisionAdjust* resource, uCharaBase* owner); // probably sets up from it
+    MtVector3 getUnk48() const {                                      // the name is ours
         return unk48;
     }
     void FUN_005e9270(bool flag, f32 value);

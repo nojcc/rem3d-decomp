@@ -6,6 +6,9 @@
 
 namespace mercs {
 
+class rEffectListTable;
+class rEffectParamList;
+
 // The effects of a character. Its members are unknown.
 class cCharaEffect : public MtObject {
     MT_CLASS(cCharaEffect)
@@ -21,6 +24,8 @@ class cCharaEffect : public MtObject {
         void FUN_005c6694(const MtMatrix& matrix);
     };
 
+    void FUN_005c64e8(rEffectListTable* resource);         // probably sets the resource
+    void FUN_005c6588(u32 no, rEffectParamList* resource); // probably sets resource no
     void FUN_005c4e58(u32 arg1, s32 arg2, Handle* handle);
     void FUN_005c6928(); // once a frame
 

@@ -5,6 +5,9 @@
 
 namespace mercs {
 
+class rCollisionAdjust;
+class uCharaBase;
+
 // One of what a cFightCollision holds; its class is unknown.
 struct Unk005ed758 {
     char unk00[0xe9];
@@ -19,6 +22,7 @@ class cFightCollision : public MtObject {
     MT_CLASS(cFightCollision)
 
     virtual void vf18();
+    bool FUN_005ec39c(rCollisionAdjust* resource, uCharaBase* owner, u32 arg3, u32 arg4); // probably sets up from it
     void FUN_005ed648();
     void FUN_005ed774(); // probably tests it against others
     void runIfOn() {     // the name is ours
