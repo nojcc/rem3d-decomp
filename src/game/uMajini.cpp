@@ -1303,6 +1303,26 @@ void uMajini::vfB4(const Unk00498bf0& hit, cCharaEffect::Handle& effect) {
     }
 }
 
+void uMajini::FUN_0057f4b0(s32 angle) {
+    MtMatrix hand = getJoint(8)->unk08;
+    MtMatrix other = getJoint(13)->unk08;
+    MtVector3 pos(hand.v[3].x, hand.v[3].y, hand.v[3].z);
+    MtVector3 axis(hand.v[0]);
+    MtVector3 dir = -axis;
+    dir.x += angle * MT_DEG_TO_RAD;
+    if (unk1410 & 0x40) {
+        if (unk1394 == ID_WP_BOW_GUN) {
+            sItem::getInstance()->FUN_00560708(this, pos, dir, hand);
+        } else {
+            sItem::getInstance()->FUN_005609fc(this, pos, dir, hand);
+        }
+    } else {
+        u32 id = unk1394 == ID_WP_RKT_LAUNCHER_EM ? ID_WP_ROCKET_EM : ID_WP_ROCKET_EM2;
+        uWeapon* weapon = mpWeapon;
+        sItem::getInstance()->FUN_0055cce8(this, weapon, pos, dir, hand, id);
+    }
+}
+
 // Probably makes its first body shape larger or small again, for the parasite.
 void uMajini::FUN_00580f18(bool on) {
     if (mObjectAdj->unk3C > 0 && mObjectAdj->FUN_005e9260(0)->unk8C == 1) {

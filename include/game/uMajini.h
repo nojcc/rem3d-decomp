@@ -72,12 +72,13 @@ class uMajini : public uMerceEnemy {
     void FUN_005734e4();          // probably hides its parasite
     // Probably picks whether it is to step to a side of its target, and which way.
     u32 FUN_00578564(u32* kind);
-    bool FUN_005779dc();        // probably whether it is to draw back from its target
-    void FUN_0057d4b8(u32 id);  // probably sets the second weapon, if the first allows it
-    void FUN_0057d7fc();        // probably shows the parts of a cephalo
-    void FUN_0057d93c();        // probably shows the parts of a duvalia
-    void FUN_0057e0e8();        // probably puts both weapons away
-    void FUN_0057e2f0(bool on); // probably starts or ends the effects of its weapon
+    bool FUN_005779dc();          // probably whether it is to draw back from its target
+    void FUN_0057d4b8(u32 id);    // probably sets the second weapon, if the first allows it
+    void FUN_0057d7fc();          // probably shows the parts of a cephalo
+    void FUN_0057d93c();          // probably shows the parts of a duvalia
+    void FUN_0057f4b0(s32 angle); // probably fires the gun it holds, raised by angle degrees
+    void FUN_0057e0e8();          // probably puts both weapons away
+    void FUN_0057e2f0(bool on);   // probably starts or ends the effects of its weapon
     void FUN_0057e368(const MtVector3& from, const MtVector3& to); // probably bends its waist towards a point
     void FUN_0057e430(u32 id);    // probably sets its weapon to one that its kind can hold
     u32 FUN_0057e424();           // the getter of "PlagaType"

@@ -4031,6 +4031,7 @@ vaddr,name,mangled
 0055cca0,mercs::cItem::MyDTI::~MyDTI,_ZN5mercs5cItem5MyDTID1Ev
 0055cca4,mercs::cItem::cItem,_ZN5mercs5cItemC1Ev
 0055ccc0,mercs::cItem::~cItem,_ZN5mercs5cItemD0Ev
+0055cce8,mercs::sItem::FUN_0055cce8,_ZN5mercs5sItem12FUN_0055cce8EPNS_10uCharaBaseEPNS_7uWeaponERK9MtVector3S7_RK8MtMatrixj
 0055e254,mercs::sItem::cNetSyncData::~cNetSyncData,_ZN5mercs5sItem12cNetSyncDataD0Ev
 0055e264,mercs::sItem::cNetSyncData::~cNetSyncData,_ZN5mercs5sItem12cNetSyncDataD1Ev
 0055e408,mercs::sItem::FUN_0055e408,_ZN5mercs5sItem12FUN_0055e408Ej
@@ -4048,6 +4049,8 @@ vaddr,name,mangled
 005603ec,mercs::sItem::FUN_005603ec,_ZN5mercs5sItem12FUN_005603ecEPNS_10uCharaBaseE
 00560504,mercs::sItem::MyDTI::~MyDTI,_ZN5mercs5sItem5MyDTID1Ev
 00560508,mercs::sItem::FUN_00560508,_ZN5mercs5sItem12FUN_00560508EPNS_11Unk00899590INS_5uItemEEE
+00560708,mercs::sItem::FUN_00560708,_ZN5mercs5sItem12FUN_00560708EPNS_10uCharaBaseERK9MtVector3S5_RK8MtMatrix
+005609fc,mercs::sItem::FUN_005609fc,_ZN5mercs5sItem12FUN_005609fcEPNS_10uCharaBaseERK9MtVector3S5_RK8MtMatrix
 00560b28,mercs::sItem::vf2C,_ZN5mercs5sItem4vf2CEj
 00560b34,mercs::sItem::vf28,_ZN5mercs5sItem4vf28EjPNS_7uWeaponE
 00560b50,mercs::sItem::sItem,_ZN5mercs5sItemC1Ev
@@ -4192,6 +4195,7 @@ vaddr,name,mangled
 0057e9c8,mercs::uMajini::FUN_0057e9c8,_ZN5mercs7uMajini12FUN_0057e9c8Ev
 0057ebb0,mercs::uMajini::FUN_0057ebb0,_ZN5mercs7uMajini12FUN_0057ebb0Ev
 0057ebc8,mercs::uMajini::FUN_0057ebc8,_ZN5mercs7uMajini12FUN_0057ebc8Ev
+0057f4b0,mercs::uMajini::FUN_0057f4b0,_ZN5mercs7uMajini12FUN_0057f4b0Ei
 0057f7b8,mercs::uMajini::FUN_0057f7b8,_ZN5mercs7uMajini12FUN_0057f7b8Ev
 005803dc,mercs::uMajini::vf88,_ZN5mercs7uMajini4vf88Ev
 005804b0,mercs::uMajini::vf12C,_ZN5mercs7uMajini5vf12CEv
