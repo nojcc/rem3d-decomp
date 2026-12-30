@@ -3380,6 +3380,7 @@ address,name,unit
 0066184c,_ZN7uEffect12setWaitFrameEj,src/engine/uEffect
 00661d84,_ZN7uEffect13setSeStopModeEb,src/engine/uEffect
 00661d9c,_ZN7uEffect12FUN_00661d9cEv,src/engine/uEffect
+00661e3c,_ZN7uEffect4vf10EP14MtPropertyList,src/engine/uEffect
 00663dfc,_ZN7uEffect4vfACEv,src/engine/uEffect
 006640ac,_ZN7uEffect4vf50EP6uCoord,src/engine/uEffect
 0066418c,_ZN7uEffect12FUN_0066418cEbj,src/engine/uEffect

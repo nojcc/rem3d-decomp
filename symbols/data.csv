@@ -195,6 +195,7 @@ vaddr,name,unit
 0083cf74,.constdata,src/engine/uColorCorrectFilter
 0083d03c,.constdata,src/engine/uConstraint
 0083d0d4,.constdata,src/engine/uCoord
+0083d270,.constdata,src/engine/uEffect
 0083d660,.constdata,src/engine/uGUI
 0083d9e4,.constdata,src/engine/uGsParticle
 0083dfa4,.constdata,src/engine/uShadow

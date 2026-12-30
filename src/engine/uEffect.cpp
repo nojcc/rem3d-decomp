@@ -420,10 +420,6 @@ void uEffect::setEffectList(rEffectList* list) {
 }
 #endif
 
-#ifdef NON_MATCHING
-// 991 of 2032 words differ. The properties and the table of member pointers they are made from are the
-// original's. With the attribute that the Group and Material entries carry, registers are given out
-// differently through the whole function, and it comes out 29 words longer.
 void uEffect::vf10(MtPropertyList* list) {
     cUnit::vf10(list);
     list->FUN_002234b8(MtProperty(this, "Coord", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
@@ -525,10 +521,9 @@ void uEffect::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 0));
     list->FUN_002234b8(MtProperty(this, "ResourceFlag", MtProperty::TYPE_GROUP, 0));
     list->FUN_002234b8(MtProperty(this, "Group", MtProperty::TYPE_BOOL, &uEffect::FUN_0071ab98, &uEffect::FUN_0066418c,
-                                  MtProperty::ATTR_GROUP, &uEffect::FUN_0071ab28, &uEffect::FUN_001d13c8));
+                                  &uEffect::FUN_0071ab28, &uEffect::FUN_001d13c8));
     list->FUN_002234b8(MtProperty(this, "Material", MtProperty::TYPE_BOOL, &uEffect::FUN_0071ad34,
-                                  &uEffect::FUN_00664ce8, MtProperty::ATTR_GROUP, &uEffect::FUN_0071ab28,
-                                  &uEffect::FUN_001d13c8));
+                                  &uEffect::FUN_00664ce8, &uEffect::FUN_0071ab28, &uEffect::FUN_001d13c8));
     list->FUN_002234b8(MtProperty(this, "mGroupFlag", &mGroupFlag));
     list->FUN_002234b8(MtProperty(this, "mMaterialFlag", &mMaterialFlag));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 0));
@@ -561,6 +556,7 @@ void uEffect::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END, 0));
 }
 
+#ifdef NON_MATCHING
 // Not matching: the exclusion trait is loaded before the record of the list, in other registers (13 words).
 bool uEffect::vf94(u32 no) {
     const rEffectList::Unk6C& record = mpEffectList->unk6C[no];
