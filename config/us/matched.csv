@@ -190,6 +190,7 @@ address,name,unit
 001505f0,_ZN10sCollision14cSbcMoveMatrixD0Ev,src/engine/sCollision
 00152230,_ZN10sCollision12FUN_00152230Ev,src/engine/sCollision
 00152240,_ZN10sCollision12FUN_00152240Ev,src/engine/sCollision
+00152374,_ZN10sCollision12FUN_00152374EP10rCollisionjhjj,src/engine/sCollision
 0015242c,_ZN10sCollision12FUN_0015242cEv,src/engine/sCollision
 00152430,_ZN10sCollision12FUN_00152430Ef,src/engine/sCollision
 00153130,_ZN10sCollision15ScrColInfoBasicD0Ev,src/engine/sCollisionScrColInfo

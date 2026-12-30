@@ -169,7 +169,9 @@ class sCollision : public cSystem {
         void FUN_0014ded8(const cSbcMoveReserveInfo* info);
         void FUN_0014e07c(const cSbcMoveReserveInfoAll* info);
         void FUN_0014e33c(const cSbcMoveResetReserveInfo* info);
-        void FUN_0014e434(const cSbcRegistReserveInfo* info);
+        void FUN_0014e434(cSbcRegistReserveInfo* info); // makes the sbc and lets the mesh go
+        // Probably makes an sbc for the mesh and returns its index.
+        u32 FUN_0014d98c(rCollision* mesh, u32 value, u8 flag, u32 a, u32 b);
         void FUN_0014e4a0(const cSbcMoveResetReserveInfoAll* info);
         void FUN_0014de94(); // empties the trees of the stopped sbcs, their parts and the moving parts
 
@@ -344,10 +346,10 @@ class sCollision : public cSystem {
         }
         virtual ~cSbcRegistReserveInfo();
 
-        cResource* unk04; // released when this is deleted
-        u32 unk08;
+        cResource* unk04; // the mesh; released when this is deleted
+        u32* unk08;       // told the index of the sbc, if not null
         u32 unk0C;
-        bool unk10;
+        u8 unk10;
     };
 
     class cSbcMoveReserveInfo : public MtObject {
@@ -786,7 +788,8 @@ class sCollision : public cSystem {
             sbc->FUN_00178930();
         }
     }
-    void FUN_00157a74(u32 index); // releases the sbc at index
+    u32 FUN_00152374(rCollision* mesh, u32 value, u8 flag, u32 a, u32 b); // FUN_0014d98c of the sbc array
+    void FUN_00157a74(u32 index);                                         // releases the sbc at index
     // Queues the move of a whole sbc to position, turned by rotation.
     void FUN_0016d7d8(u32 index, const MtVector3& position, const MtQuaternion& rotation, bool flag);
     Sbc* FUN_0017b5f4(u32 index);

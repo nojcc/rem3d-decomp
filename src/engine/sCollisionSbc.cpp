@@ -23,6 +23,21 @@ void sCollision::cSbcArrayBP::FUN_0014de94() {
     }
 }
 
+#ifdef NON_MATCHING
+// The original moves the stack pointer before it reads the fields, ours after.
+void sCollision::cSbcArrayBP::FUN_0014e434(cSbcRegistReserveInfo* info) {
+    rCollision* mesh = static_cast<rCollision*>(info->unk04);
+    u32* index = info->unk08;
+    u32 value = info->unk0C;
+    u8 flag = info->unk10;
+    u32 added = sCollision::getInstance()->FUN_00152374(mesh, value, flag, 1, 0);
+    releaseResource(info->unk04);
+    if (index) {
+        *index = added;
+    }
+}
+#endif
+
 // Puts element, which is a mesh, at index of the list, if there is room there, and has it remember that index.
 void sCollision::cSbcArrayBP::vf18(MtObject* element, u32 index) {
     static_cast<Sbc*>(element)->unk08 = index;

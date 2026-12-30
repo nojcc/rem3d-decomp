@@ -211,6 +211,10 @@ MtRange sCollision::FUN_00165884() {
     return makeRange(0.0f, mSlopeAngle);
 }
 
+u32 sCollision::FUN_00152374(rCollision* mesh, u32 value, u8 flag, u32 a, u32 b) {
+    return mSbcArray.FUN_0014d98c(mesh, value, flag, a, b);
+}
+
 void sCollision::FUN_00157a74(u32 index) {
     releaseSbc(getSbc(index));
 }
