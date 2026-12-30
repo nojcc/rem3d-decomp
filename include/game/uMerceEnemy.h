@@ -78,7 +78,7 @@ class uMerceEnemy : public uEnemyBase {
     void FUN_004f8dec(); // probably makes every player forget it
     void FUN_004f8efc(); // probably lets go of the player it targets
     bool FUN_004f9dac(); // whether it has nowhere to be added next
-    void FUN_004f9dc0(u32 arg);
+    void FUN_004f9dc0(bool flag);
     bool FUN_004f90c4(); // whether it has somewhere to be added next
     bool FUN_004f9f94();
     s8 FUN_004f9fc0();   // called through a table of members, as the one before
@@ -86,6 +86,8 @@ class uMerceEnemy : public uEnemyBase {
     void FUN_004fab6c();
     void FUN_004fad00();
     void FUN_004fad28();
+    void FUN_004fa5fc(); // lifts it back when it is below unk11CC
+    void FUN_004fae68();
     bool FUN_004fadcc(const Unk00498bf0* hit); // false when a player's hit comes from far off
     void FUN_004fabac();
     void FUN_004faeac();

@@ -2543,15 +2543,17 @@ vaddr,name,mangled
 004f9c58,mercs::uMerceEnemy::FUN_004f9c58,_ZN5mercs11uMerceEnemy12FUN_004f9c58Ev
 004f9da0,mercs::uMerceEnemy::FUN_004f9da0,_ZN5mercs11uMerceEnemy12FUN_004f9da0Ev
 004f9dac,mercs::uMerceEnemy::FUN_004f9dac,_ZN5mercs11uMerceEnemy12FUN_004f9dacEv
-004f9dc0,mercs::uMerceEnemy::FUN_004f9dc0,_ZN5mercs11uMerceEnemy12FUN_004f9dc0Ej
+004f9dc0,mercs::uMerceEnemy::FUN_004f9dc0,_ZN5mercs11uMerceEnemy12FUN_004f9dc0Eb
 004f9de0,mercs::uMerceEnemy::FUN_004f9de0,_ZN5mercs11uMerceEnemy12FUN_004f9de0Ev
 004f9e5c,mercs::uMerceEnemy::FUN_004f9e5c,_ZN5mercs11uMerceEnemy12FUN_004f9e5cEv
 004f9f58,mercs::uCharaBase::FUN_004f9f58,_ZN5mercs10uCharaBase12FUN_004f9f58Ev
 004f9f94,mercs::uMerceEnemy::FUN_004f9f94,_ZN5mercs11uMerceEnemy12FUN_004f9f94Ev
 004f9fc0,mercs::uMerceEnemy::FUN_004f9fc0,_ZN5mercs11uMerceEnemy12FUN_004f9fc0Ev
+004fa5fc,mercs::uMerceEnemy::FUN_004fa5fc,_ZN5mercs11uMerceEnemy12FUN_004fa5fcEv
 004fa67c,mercs::uMerceEnemy::vfC0,_ZN5mercs11uMerceEnemy4vfC0Ei
 004fa7a0,mercs::uMerceEnemy::FUN_004fa7a0,_ZN5mercs11uMerceEnemy12FUN_004fa7a0Ejjj
 004faa10,mercs::uMerceEnemy::FUN_004faa10,_ZN5mercs11uMerceEnemy12FUN_004faa10Ev
+004faa68,mercs::uMerceEnemy::FUN_004faa68,_ZN5mercs11uMerceEnemy12FUN_004faa68Ev
 004faac8,mercs::uMerceEnemy::FUN_004faac8,_ZN5mercs11uMerceEnemy12FUN_004faac8Ev
 004fab58,mercs::uMerceEnemy::FUN_004fab58,_ZN5mercs11uMerceEnemy12FUN_004fab58Ev
 004fab6c,mercs::uMerceEnemy::FUN_004fab6c,_ZN5mercs11uMerceEnemy12FUN_004fab6cEv
@@ -2559,6 +2561,7 @@ vaddr,name,mangled
 004fad00,mercs::uMerceEnemy::FUN_004fad00,_ZN5mercs11uMerceEnemy12FUN_004fad00Ev
 004fad28,mercs::uMerceEnemy::FUN_004fad28,_ZN5mercs11uMerceEnemy12FUN_004fad28Ev
 004fadcc,mercs::uMerceEnemy::FUN_004fadcc,_ZN5mercs11uMerceEnemy12FUN_004fadccEPKNS_11Unk00498bf0E
+004fae68,mercs::uMerceEnemy::FUN_004fae68,_ZN5mercs11uMerceEnemy12FUN_004fae68Ev
 004faeac,mercs::uMerceEnemy::FUN_004faeac,_ZN5mercs11uMerceEnemy12FUN_004faeacEv
 004faed8,mercs::uCharaBase::FUN_004faed8,_ZN5mercs10uCharaBase12FUN_004faed8Efj
 004fafc8,mercs::uCharaBase::FUN_004fafc8,_ZN5mercs10uCharaBase12FUN_004fafc8ERK9MtVector3
@@ -3378,11 +3381,14 @@ vaddr,name,mangled
 0056e230,mercs::ClimbOver::vf2C,_ZN5mercs9ClimbOver4vf2CEPNS_10uCharaBaseE
 005702b0,mercs::sEnemy::FUN_005702b0,_ZN5mercs6sEnemy12FUN_005702b0Ej
 00570360,mercs::sEnemy::FUN_00570360,_ZN5mercs6sEnemy12FUN_00570360Ejj
+00570370,mercs::sEnemy::FUN_00570370,_ZN5mercs6sEnemy12FUN_00570370Ej
 0057086c,mercs::sEnemy::FUN_0057086c,_ZN5mercs6sEnemy12FUN_0057086cEP11Unk00899590INS_10uEnemyBaseEE
 005709c8,mercs::sEnemy::FUN_005709c8,_ZN5mercs6sEnemy12FUN_005709c8EP11Unk00899590INS_10uEnemyBaseEE
+00570b00,mercs::sEnemy::FUN_00570b00,_ZN5mercs6sEnemy12FUN_00570b00Ejj
 00570f5c,mercs::sEnemy::FUN_00570f5c,_ZN5mercs6sEnemy12FUN_00570f5cEPNS_10uCharaBaseEPNS_10uEnemyBaseEff
 00571334,mercs::sEnemy::FUN_00571334,_ZN5mercs6sEnemy12FUN_00571334Ev
 0057149c,mercs::sEnemy::FUN_0057149c,_ZN5mercs6sEnemy12FUN_0057149cEv
+00572f68,mercs::sPlayer::FUN_00572f68,_ZN5mercs7sPlayer12FUN_00572f68ERK9MtVector3
 00572fec,mercs::sPlayer::FUN_00572fec,_ZN5mercs7sPlayer12FUN_00572fecEP8MtObject
 005819f4,mercs::uPlayer::vf98,_ZN5mercs7uPlayer4vf98ERKNS_11Unk00498bf0E
 00581b3c,mercs::uPlayer::FUN_00581b3c,_ZN5mercs7uPlayer12FUN_00581b3cEb
@@ -3401,6 +3407,7 @@ vaddr,name,mangled
 005861f4,mercs::uPlayer::FUN_005861f4,_ZN5mercs7uPlayer12FUN_005861f4ERKNS_11Unk005861f4E
 00586298,mercs::uPlayer::FUN_00586298,_ZN5mercs7uPlayer12FUN_00586298ERKNS_11Unk00586298E
 00586b24,mercs::uPlayer::FUN_00586b24,_ZN5mercs7uPlayer12FUN_00586b24Ev
+00587288,mercs::uPlayer::FUN_00587288,_ZN5mercs7uPlayer12FUN_00587288EPNS_10uCharaBaseEjj
 0058789c,mercs::uCharaBase::FUN_0058789c,_ZN5mercs10uCharaBase12FUN_0058789cEv
 005878ec,mercs::uPlayer::FUN_005878ec,_ZN5mercs7uPlayer12FUN_005878ecEP9cResourcej
 005879a0,mercs::uPlayer::FUN_005879a0,_ZN5mercs7uPlayer12FUN_005879a0Ev
@@ -3616,6 +3623,7 @@ vaddr,name,mangled
 005aaefc,mercs::sSkill::FUN_005aaefc,_ZN5mercs6sSkill12FUN_005aaefcEij
 005ab140,mercs::sSkill::FUN_005ab140,_ZN5mercs6sSkill12FUN_005ab140Ei
 005ab2fc,mercs::sSoundManager::FUN_005ab2fc,_ZN5mercs13sSoundManager12FUN_005ab2fcEiii
+005ab784,mercs::sSoundManager::FUN_005ab784,_ZN5mercs13sSoundManager12FUN_005ab784EiP6uCoordRK9MtVector3
 005ab7fc,mercs::sSoundManager::FUN_005ab7fc,_ZN5mercs13sSoundManager12FUN_005ab7fcEi
 005ab960,mercs::sSoundManager::FUN_005ab960,_ZN5mercs13sSoundManager12FUN_005ab960Eff
 005ac7f8,mercs::uBioSoundMotionSe::FUN_005ac7f8,_ZN5mercs17uBioSoundMotionSe12FUN_005ac7f8Ej

@@ -3,6 +3,7 @@
 
 #include "engine/MtObject.h"
 #include "engine/MtSingleton.h"
+#include "engine/MtVector.h"
 
 namespace mercs {
 
@@ -45,6 +46,7 @@ class sPlayer : public MtSingleton<sPlayer> {
 
     // Probably whether the list holds the object, a player that is alive.
     bool FUN_00572fec(MtObject* object);
+    uPlayer* FUN_00572f68(const MtVector3& pos); // probably the nearest player
 
     List unk18;
 };

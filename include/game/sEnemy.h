@@ -49,6 +49,8 @@ class sEnemy : public cSystem {
     bool FUN_00571334();
     bool FUN_0057149c();
     void FUN_005702b0(u32 serial); // probably makes every player forget an enemy, by its serial ID
+    void FUN_00570370(u32 serial);
+    void FUN_00570b00(u32 player, u32 enemy);
     Iterator getUnk28() const {
         return unk28;
     }

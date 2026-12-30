@@ -156,6 +156,9 @@ class uCharaBase : public uGameModel {
     bool FUN_006fc884() const; // probably whether its time stands still
 
     // The names are ours.
+    u32 getSerialID() const { // the name is ours, after the property's
+        return unkCBC;
+    }
     bool isFlag(u32 bit) const {
         return (unkCB0.mWords[0] & bit) != 0;
     }

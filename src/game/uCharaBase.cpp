@@ -47,8 +47,7 @@ bool uCharaBase::FUN_006fcb10() const {
 }
 
 MtVector3 uCharaBase::vfA0() const {
-    const MtVector3& pos = mPos;
-    return pos + MtVector3(0.0f, 150.0f, 0.0f);
+    return getPos() + MtVector3(0.0f, 150.0f, 0.0f);
 }
 
 bool uCharaBase::vfA4() const {

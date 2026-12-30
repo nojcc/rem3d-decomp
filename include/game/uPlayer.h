@@ -75,6 +75,7 @@ class uPlayer : public uCharaBase {
     bool FUN_0058a9e4();
     bool FUN_0058a968(); // the same test as FUN_0058a9e4
     void FUN_005884ec();
+    void FUN_00587288(uCharaBase* chara, u32 arg1, u32 arg2);
     void FUN_0058428c(bool on); // passes it to the laser sight, if there is one
     void FUN_004febb4();
     void FUN_00583d28(const Unk00583d28& data);

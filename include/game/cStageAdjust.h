@@ -41,7 +41,8 @@ class cStageAdjust : public MtObject {
     u8 unk07;
     char unk08[0x28];
     MtVector3 unk30; // added to the position's move
-    char unk40[4];
+    u8 unk40;
+    char unk41[3];
     u32 unk44;
     char unk48[0x28];
     bool unk70;

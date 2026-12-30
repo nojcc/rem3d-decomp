@@ -26,6 +26,9 @@ class uCoord : public cUnit {
     void setPos(const MtVector3& pos) { // the name is ours
         mPos = pos;
     }
+    const MtVector3& getPos() const { // the name is ours
+        return mPos;
+    }
     uCoord* getParent();
     u32 getOrder();
     void setOrder(u32 order);

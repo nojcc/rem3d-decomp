@@ -2,6 +2,7 @@
 #define GAME_S_SOUND_MANAGER_H
 
 #include "engine/MtSingleton.h"
+#include "engine/MtVector.h"
 #include "types.h"
 
 class uCoord;
@@ -14,7 +15,8 @@ class sSoundManager : public MtSingleton<sSoundManager> {
     void FUN_005ab960(f32 value, f32 time);
     void FUN_005ab7fc(s32 no);
     void FUN_005ab2fc(s32 no, s32 arg2, s32 arg3);
-    void FUN_005ab734(s32 no, uCoord* unit); // probably plays a sound at the unit
+    void FUN_005ab784(s32 no, uCoord* unit, const MtVector3& pos); // probably plays a sound at a point
+    void FUN_005ab734(s32 no, uCoord* unit);                       // probably plays a sound at the unit
 
     char unk18[0x8c];
 };

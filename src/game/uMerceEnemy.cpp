@@ -7,7 +7,12 @@
 #include "game/cCharaStateManager.h"
 #include "game/sEnemy.h"
 #include "game/sNetworkManage.h"
+#include "game/sPlayer.h"
+#include "game/sSoundManager.h"
 #include "game/uPlayer.h"
+
+extern template class MtSingleton<mercs::sPlayer>;
+extern template class MtSingleton<mercs::sSoundManager>;
 
 namespace mercs {
 
@@ -15,12 +20,35 @@ bool uMerceEnemy::FUN_004f90c4() {
     return unk11A8.unk10 == 1;
 }
 
+void uMerceEnemy::FUN_004f90e0() {
+    sEnemy::getInstance()->FUN_00570370(getSerialID());
+}
+
+#ifdef NON_MATCHING
+// The original reads the pointer to sEnemy after the two serial IDs; ours reads it before them.
+void uMerceEnemy::FUN_004f9c58() {
+    uCharaBase* target = getTargetPlayer();
+    if (target) {
+        sEnemy::getInstance()->FUN_00570b00(target->unkCBC, unkCBC);
+    }
+}
+#endif
+
 uMerceEnemy::AddPlacement* uMerceEnemy::FUN_004f9da0() {
     return &unk11A8;
 }
 
 bool uMerceEnemy::FUN_004f9dac() {
     return !unk11A8.unk10;
+}
+
+void uMerceEnemy::FUN_004f9dc0(bool flag) {
+    if (flag) {
+        mStageAdj->unk40 = 3;
+    } else {
+        mStageAdj->unk40 = 1;
+    }
+    mStageAdj->putUnk70(flag);
 }
 
 bool uMerceEnemy::FUN_004f9f94() {
@@ -41,8 +69,25 @@ s8 uMerceEnemy::FUN_004f9fc0() {
 }
 #endif
 
+#ifdef NON_MATCHING
+// Differs in a few words: the registers that hold 3 and 1 for the two bytes of the stage adjustment.
+void uMerceEnemy::FUN_004fa5fc() {
+    if (unk11CC > mPos.y) {
+        mPos.y = unk11CC + 10.0f;
+        mPos.pad = 0.0f;
+        FUN_004f9dc0(true);
+        mStageAdj->setUnk04(true);
+        mObjectAdj->FUN_005e9270(true, 0.0f);
+    }
+}
+#endif
+
 bool uMerceEnemy::FUN_004faa10() {
     return getDistanceXZ(mPos, unk11A8.unk00) < 80.0f;
+}
+
+void uMerceEnemy::FUN_004faa68() {
+    sSoundManager::getInstance()->FUN_005ab784(131, this, getPos());
 }
 
 #ifdef NON_MATCHING
@@ -60,6 +105,10 @@ void uMerceEnemy::FUN_004faac8() {
     }
 }
 #endif
+
+uCharaBase* uMerceEnemy::FUN_004fab58() {
+    return sPlayer::getInstance()->FUN_00572f68(getPos());
+}
 
 void uMerceEnemy::FUN_004fab6c() {
     for (u32 i = 0; i < 3; i++) {
@@ -100,6 +149,16 @@ bool uMerceEnemy::FUN_004fadcc(const Unk00498bf0* hit) {
         }
     }
     return true;
+}
+#endif
+
+#ifdef NON_MATCHING
+// Here FUN_004fcd1c is inlined, which the original calls.
+void uMerceEnemy::FUN_004fae68() {
+    uCharaBase* player = FUN_004fcd1c(sNetworkManage::getInstance()->FUN_005e2e24());
+    if (player) {
+        static_cast<uPlayer*>(player)->FUN_00587288(this, 10, 0);
+    }
 }
 #endif
 
