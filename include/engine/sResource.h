@@ -8,12 +8,32 @@
 class sResource : public cSystem {
     MT_CLASS(sResource)
 
+    // What is kept of each resource class. The names of the members are ours.
+    class TypeInfo : public MtObject {
+        MT_CLASS(TypeInfo)
+
+        TypeInfo() : mAttr(0), mpExtension(0), mpDTI(0) {
+        }
+
+        u32 mAttr;
+        const char* mpExtension;
+        const MtDTI* mpDTI;
+    };
+
+    // Probably starts the system; what the two numbers are is not known. The factory passes 0x100000 and 0x28000.
+    sResource(u32 unk0, u32 unk1);
+    virtual ~sResource();
+    virtual void vf18(); // calls vf28 64 times
+    virtual void vf1C();
     virtual void vf20();
     virtual void vf24();
     virtual void vf28();
     virtual void vf2C();
     // Probably loads the resource of a class at a path.
     virtual cResource* vf30(const MtDTI& dti, const char* path, u32 mode);
+    virtual void vf34();                    // arguments not known
+    virtual void vf38();                    // arguments not known
+    virtual void vf3C(cResource* resource); // probably releases it
 
     // Probably where resources are taken from on another computer. The names of mEnable, mPCName and mFolderName are
     // the property names.
@@ -42,9 +62,45 @@ class sResource : public cSystem {
         u32 unk8C; // the length of mFolderName
     };
 
+    struct VramLoadNode;
+
+    // The names of the members are ours.
+    static MtAllocator* FUN_006a36f4();                // the class's allocator
+    void FUN_006a39d0(cResource* resource, u32 probe); // takes a resource out of the table by its ID
+    void FUN_006a4a18(); // probably, on the thread that loads, waits while another has asked it to stop
+    void FUN_006a4b30(); // probably lets loading go on
+    void FUN_006a4b44(u32 value);
+    void FUN_006a4b58();                    // probably stops loading, waiting until it has stopped
+    void FUN_006a4cac(cResource* resource); // adds a reference
+    // Whether something is being loaded, probably. The name is ours.
+    bool isLoading() {
+        FUN_0064eee4();
+        bool loading = unkD0BC || unkD074;
+        FUN_0064ef7c();
+        return loading;
+    }
+
     static sResource* mpInstance;
 
-    char unk14[0x25104];
+    TypeInfo mTypeInfo[1024];
+    u32 mTypeNum;
+    char unk4018[0x14];
+    cResource* mpResources[2048][4]; // the resources by the low bits of their IDs
+    char unkC02C[0x14];
+    u32 unkC040; // probably the id of the thread that loads
+    char unkC044[0x14];
+    u32 unkC058;
+    bool unkC05C;
+    bool unkC05D;
+    u32 mVramLoadNum;
+    VramLoadNode* mpVramLoadTop;
+    VramLoadNode* mpVramLoadNodes;
+    VramLoadNode** mppVramLoadFree; // the nodes, those in use first
+    char unkC070[0x1004];
+    u32 unkD074;
+    char unkD078[0x44];
+    bool unkD0BC;
+    char unkD0BD[0x1805b];
 };
 
 // Probably the resource system's copy of a resource whose attributes have bit 3.

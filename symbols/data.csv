@@ -1742,6 +1742,7 @@ vaddr,name,unit
 0090fd6c,_ZN6sMouse3DTIE,
 0090fdd8,_ZN4sPad3DTIE,
 0090fdfc,_ZN4sPad3Pad3DTIE,
+0090fe44,_ZN9sResource3DTIE,
 0090fe8c,_ZN9sResource10RemoteInfo3DTIE,
 0090feb0,_ZN6sScene3DTIE,
 0090ff1c,_ZN5sUnit3DTIE,

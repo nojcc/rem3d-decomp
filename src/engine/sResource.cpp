@@ -1,6 +1,8 @@
 #include "engine/sResource.h"
 
 #include "engine/MtPropertyList.h"
+#include "engine/rArchive.h"
+#include "sdk/svc.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -42,3 +44,78 @@ void sResource::RemoteInfo::vf10(MtPropertyList* list) {
                                   &sResource::RemoteInfo::setFolderName));
 }
 #endif
+
+MtAllocator* sResource::FUN_006a36f4() {
+    return DTI.FUN_008048e0();
+}
+
+void sResource::FUN_006a39d0(cResource* resource, u32 probe) {
+    if (resource->mAttr & 0x8000) {
+        return;
+    }
+    cResource** slot = mpResources[static_cast<u32>(resource->mID >> probe) & 0x7ff];
+    for (u32 i = 0; i < 4; ++i) {
+        if (slot[i] == resource) {
+            slot[i] = 0;
+            return;
+        }
+    }
+    if (probe < 16) {
+        FUN_006a39d0(resource, probe + 1);
+    }
+}
+
+// 006a4a18. Not matched: it reads the thread handle from the file's constant table, which also holds the pointers
+// that the vf10 functions of this file use, and those are not written.
+#ifdef NON_MATCHING
+// The name is ours.
+static inline bool isCurrentThread(u32 id) {
+    u32 current = getCurrentThreadId();
+    return id == current;
+}
+
+void sResource::FUN_006a4a18() {
+    if (isCurrentThread(unkC040) && unkC05C) {
+        unkC05C = false;
+        unkC05D = true;
+        do {
+            sleepFor(milliSeconds(1));
+        } while (unkC05D);
+    }
+}
+#endif
+
+void sResource::FUN_006a4b30() {
+    unkC05C = false;
+    unkC05D = false;
+}
+
+void sResource::FUN_006a4b44(u32 value) {
+    unkC058 = value < 2 ? 1 : value;
+}
+
+void sResource::FUN_006a4b58() {
+    unkC05C = true;
+    while (!unkC05D && isLoading()) {
+        sleepFor(milliSeconds(1));
+    }
+    rArchive::FUN_0067fea8();
+}
+
+void sResource::vf1C() {
+}
+
+void sResource::vf18() {
+    for (u32 i = 0; i < 64; ++i) {
+        vf28();
+    }
+}
+
+void sResource::vf28() {
+}
+
+void sResource::FUN_006a4cac(cResource* resource) {
+    FUN_0064eee4();
+    ++resource->mRefCount;
+    FUN_0064ef7c();
+}

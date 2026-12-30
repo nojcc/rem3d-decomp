@@ -1,4 +1,5 @@
 vaddr,name,mangled
+00100d88,__aeabi_llsr,__aeabi_llsr
 00100e7c,FUN_00100e7c,FUN_00100e7c
 00101b18,qsort,qsort
 00101c1c,strtok,strtok
@@ -4873,6 +4874,7 @@ vaddr,name,mangled
 0067bfb0,nNetwork::Protocol::MyDTI::~MyDTI,_ZN8nNetwork8Protocol5MyDTID1Ev
 0067c610,nNetwork::QueueBase::FUN_0067c610,_ZN8nNetwork9QueueBase12FUN_0067c610Ej
 0067c614,nNetwork::QueueBase::operator delete,_ZN8nNetwork9QueueBasedlEPv
+0067fea8,rArchive::FUN_0067fea8,_ZN8rArchive12FUN_0067fea8Ev
 00683544,sLtSound::FUN_00683544,_ZN8sLtSound12FUN_00683544Ev
 0068354c,sLtSound::FUN_0068354c,_ZN8sLtSound12FUN_0068354cEv
 00683554,sLtSound::FUN_00683554,_ZN8sLtSound12FUN_00683554Eb
@@ -5082,6 +5084,15 @@ vaddr,name,mangled
 006a2ad8,sResource::RemoteInfo::getPCName,_ZN9sResource10RemoteInfo9getPCNameEv
 006a2ae0,sResource::RemoteInfo::setPCName,_ZN9sResource10RemoteInfo9setPCNameEPKc
 006a2b18,sResource::RemoteInfo::~RemoteInfo,_ZN9sResource10RemoteInfoD0Ev
+006a36f4,sResource::FUN_006a36f4,_ZN9sResource12FUN_006a36f4Ev
+006a39d0,sResource::FUN_006a39d0,_ZN9sResource12FUN_006a39d0EP9cResourcej
+006a4b30,sResource::FUN_006a4b30,_ZN9sResource12FUN_006a4b30Ev
+006a4b44,sResource::FUN_006a4b44,_ZN9sResource12FUN_006a4b44Ej
+006a4b58,sResource::FUN_006a4b58,_ZN9sResource12FUN_006a4b58Ev
+006a4c74,sResource::vf1C,_ZN9sResource4vf1CEv
+006a4c7c,sResource::vf18,_ZN9sResource4vf18Ev
+006a4ca8,sResource::vf28,_ZN9sResource4vf28Ev
+006a4cac,sResource::FUN_006a4cac,_ZN9sResource12FUN_006a4cacEP9cResource
 006a9db4,uCnsGroup::vf80,_ZN9uCnsGroup4vf80Ej
 006a9e10,uCnsGroup::FUN_006a9e10,_ZN9uCnsGroup12FUN_006a9e10Ev
 006a9e18,uCnsGroup::vf64,_ZN9uCnsGroup4vf64Ev
