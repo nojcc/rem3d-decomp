@@ -84,6 +84,11 @@ class Unk00623d0c : public cResource {
     char unk6C[0x4];
     const Info* mpColInfo;
     u32 unk74; // probably changes when the file is read again
+
+    // The shape at i, null past the last one. Inline: the name is ours.
+    const Info* getInfo(u32 i) const {
+        return i < mColInfoNum ? &mpColInfo[i] : 0;
+    }
 };
 
 // Joints that hang in chains and swing. The names of members are those of the property labels where there is one;
