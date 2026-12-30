@@ -3867,6 +3867,7 @@ address,name,unit
 006959f4,_ZN9MtGeomRay4vf30ERK10MtGeometry,src/engine/MtGeomRay
 00695a44,_ZN9MtGeomRayD0Ev,src/engine/MtGeomRay
 00696554,_ZN9MtVector3C1Ev,src/engine/nZone
+00696568,_ZN9cAIObject4vf10EP14MtPropertyList,src/engine/cAIObject
 00696570,_ZN9cAIObjectC1Ev,src/engine/cAIObject
 00696580,_ZN9cAIObjectD0Ev,src/engine/cAIObject
 006965a8,_ZN6cAIFSM4Core11ClusterInfoD1Ev,src/engine/cAIFSM

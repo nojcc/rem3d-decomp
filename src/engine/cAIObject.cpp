@@ -7,6 +7,9 @@ cAIObject::cAIObject() {
 cAIObject::~cAIObject() {
 }
 
+void cAIObject::vf10(MtPropertyList* list) {
+}
+
 cAIResource::cAIResource() {
 }
 
