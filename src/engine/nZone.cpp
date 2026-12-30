@@ -996,7 +996,7 @@ void ShapeInfoCapsule::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "Position1", &mCapsule.p1, MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "Radius", &mCapsule.r, MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
-    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP));
     list->FUN_002234b8(MtProperty(this, "mCapsule", &mCapsule));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }
@@ -1008,7 +1008,7 @@ void ShapeInfoCylinder::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "Position1", &mCylinder.p1, MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "Radius", &mCylinder.r, MtProperty::ATTR_GROUP));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
-    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP));
     list->FUN_002234b8(MtProperty(this, "mCylinder", &mCylinder));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }
