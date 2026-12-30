@@ -60,9 +60,14 @@ s32 FUN_00321b58(const wchar_t* path);
 s32 FUN_003219c4(Handle* handle, const wchar_t* path);
 s32 FUN_00321a50(s32* count, Handle handle, Unk00321a50* files, s32 num);
 void FUN_00321960(Handle handle);
+// Probably what mounts the save data and mounts an extra save data. Each gives a result.
+s32 FUN_00320a3c(const char* name);
+s32 FUN_00320c08(const char* name, s64 id);
 } // namespace fs
 } // namespace nn
 s32 FUN_0080af58(const wchar_t* path);
+// Probably reports a result of the system that was not expected, under the name of the call that gave it.
+void FUN_008066c8(s32 result, const char* name);
 // Probably says whether an event of the SDK is signalled, and takes the signal.
 bool FUN_00808490(s32* event);
 
@@ -194,12 +199,14 @@ class MtFile : public MtObject {
     bool mReading;   // probably that the thread has been started
     bool mReadWhole; // probably that the thread reads with the calls of device 0
 
+    // What each function does is probably what its comment says.
+    s32 FUN_00610ad8(const char* path, u32 mode); // opens, any other device; returns an error
+    s32 FUN_00610cdc(u8* dst, u32 size);          // reads, any other device
+
   private:
     // What each function does is probably what its comment says.
     bool FUN_00610520(const char* path, u32 mode); // opens, device 0
-    s32 FUN_00610ad8(const char* path, u32 mode);  // opens, any other device; returns an error
     u32 FUN_006106ac(u8* dst, u32 size);           // reads, device 0
-    s32 FUN_00610cdc(u8* dst, u32 size);           // reads, any other device
     u32 FUN_0061077c(s32 offset, u32 origin);      // moves, device 0
     s32 FUN_00610e04(s32 offset, u32 origin);      // moves, any other device
     u32 FUN_0060f1dc(u8* dst, u32 size);           // starts a read, device 0
