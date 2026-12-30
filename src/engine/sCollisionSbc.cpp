@@ -404,3 +404,18 @@ bool sCollision::Sbc::Parts::FUN_006baa68() const {
 bool sCollision::Sbc::Parts::FUN_006baa70() const {
     return mFlgActive;
 }
+
+#ifdef NON_MATCHING
+// Makes the list of parts again with num of them.
+// Not exact: the original stores the new list before the room in it, chooses other registers to suit, and sets up the
+// parts' value true before it frees the old list.
+void sCollision::Sbc::FUN_00178794(u32 num) {
+    unk58.deleteAll();
+    if (unk58.unk08 < num) {
+        unk58.reserve(num);
+    }
+    for (u32 i = 0; i < num; i++) {
+        unk58.FUN_0064d7a4(new Parts(this, i));
+    }
+}
+#endif

@@ -247,6 +247,13 @@ class sCollision : public cSystem {
                 mPartsIndex = 0;
                 mpOwnerSbc = 0;
             }
+            Parts(Sbc* owner, u32 index) {
+                unk10 = 0;
+                unk14 = 0xffffffff;
+                mFlgActive = true;
+                mpOwnerSbc = owner;
+                mPartsIndex = index;
+            }
             virtual ~Parts();
             virtual void vf10(MtPropertyList* list);
 
