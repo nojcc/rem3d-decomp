@@ -19,7 +19,6 @@ namespace mercs {
 extern template Unk00899464<uItem>::Iterator Unk00899464<uItem>::sNone;
 
 enum {
-    ITEM_LIGHT_GROUP = 0x8008, // what the items put out are given
     MINE_LIGHT_GROUP = 0x2002, // what a mine set off by another is given
     NO_MOVE_LINE = 127         // getMoveLine of a unit that is in none
 }; // the names are ours

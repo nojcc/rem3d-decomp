@@ -2621,7 +2621,9 @@ vaddr,name,mangled
 004f4ff0,mercs::rEnemyParam::cParam::~cParam,_ZN5mercs11rEnemyParam6cParamD0Ev
 004f5d60,mercs::uLaserSight::FUN_004f5d60,_ZN5mercs11uLaserSight12FUN_004f5d60ERK9MtVector3f
 004f5e48,mercs::uLaserSight::FUN_004f5e48,_ZN5mercs11uLaserSight12FUN_004f5e48Ev
+004f5ed0,mercs::uLaserSight::FUN_004f5ed0,_ZN5mercs11uLaserSight12FUN_004f5ed0Eb
 004f5ee8,mercs::uLaserSight::FUN_004f5ee8,_ZN5mercs11uLaserSight12FUN_004f5ee8Eb
+004f78d4,mercs::uLaserSight::FUN_004f78d4,_ZN5mercs11uLaserSight12FUN_004f78d4EPNS_10uCharaBaseE
 004f7918,mercs::uLaserSight::uLaserSight,_ZN5mercs11uLaserSightC1Ev
 004f7a5c,mercs::uLaserSight::operator new,_ZN5mercs11uLaserSightnwEjj
 004f7a94,mercs::uMerceEnemy::vf98,_ZN5mercs11uMerceEnemy4vf98ERKNS_11Unk00498bf0E
@@ -3663,6 +3665,7 @@ vaddr,name,mangled
 00580b4c,mercs::uMajini::vfDC,_ZN5mercs7uMajini4vfDCEjj
 00580ca0,mercs::uMajini::FUN_00580ca0,_ZN5mercs7uMajini12FUN_00580ca0Ev
 00580f18,mercs::uMajini::FUN_00580f18,_ZN5mercs7uMajini12FUN_00580f18Eb
+005810ac,mercs::uMajini::vf11C,_ZN5mercs7uMajini5vf11CEv
 00581434,mercs::uMajini::uMajini,_ZN5mercs7uMajiniC1Ev
 005819f4,mercs::uPlayer::vf98,_ZN5mercs7uPlayer4vf98ERKNS_11Unk00498bf0E
 00581b3c,mercs::uPlayer::FUN_00581b3c,_ZN5mercs7uPlayer12FUN_00581b3cEb

@@ -1,6 +1,7 @@
 #include "game/uMajini.h"
 #include "engine/MtMath.h"
 #include "engine/Unk0066de50.h"
+#include "engine/sUnit.h"
 #include "game/cAttackParam.h"
 #include "game/cCharaStateManager.h"
 #include "game/classId.h"
@@ -10,6 +11,7 @@
 #include "game/rCnsWaistControl.h"
 #include "game/sItem.h"
 #include "game/uBioSoundMotionSe.h"
+#include "game/uLaserSight.h"
 #include "game/uCameraManage.h"
 #include "game/uCnsWaistControl.h"
 #include "game/uWeapon.h"
@@ -659,6 +661,95 @@ void uMajini::FUN_0057e368(const MtVector3& from, const MtVector3& to) {
         angle = lower;
     }
     mWaistRotate.x = angle;
+}
+
+void uMajini::vf11C() {
+    if (FUN_006fc83c() == ID_MAJINI_BIGMAN) {
+        unk1394 = ID_NONE;
+        return;
+    }
+    switch (unk1394) {
+        case ID_NONE:
+            break;
+        case ID_WP_AXE:
+        case ID_WP_BOTTLE:
+            unk1410 |= 8;
+            break;
+        case ID_WP_DYNAMITE:
+        case ID_WP_DYNAMITE2:
+            unk1410 |= 0x20;
+            break;
+        case ID_WP_STUN_ROD:
+        case ID_WP_COMBAT_KNIFE:
+        case ID_WP_FLAIL:
+            unk1410 |= 4;
+            unk1410 |= 8;
+            break;
+        case ID_WP_SHOVEL:
+        case ID_WP_PICKAXE:
+        case ID_WP_SCYTHE:
+            unk1410 |= 0x10;
+            break;
+        case ID_WP_BOW_GUN:
+        case ID_WP_BOW_GUN2:
+            unk1410 |= 0x40;
+            break;
+        case ID_WP_RKT_LAUNCHER_EM:
+        case ID_WP_RKT_LAUNCHER_EM2:
+            unk1410 |= 0x80;
+            break;
+        default:
+            unk1410 |= 8;
+            break;
+    }
+    if (unk1398 == ID_WP_SHIELD_WOOD || unk1398 == ID_WP_SHIELD_METAL) {
+        FUN_00580f18(true);
+    }
+    if (unk1394 != ID_NONE) {
+        unk1410 |= 1;
+    }
+    switch (unk1394) {
+        case ID_WP_AXE:
+        case ID_WP_SHOVEL:
+        case ID_WP_PICKAXE:
+        case ID_WP_STUN_ROD:
+        case ID_WP_COMBAT_KNIFE:
+        case ID_WP_FLAIL:
+        case ID_WP_SCYTHE:
+            mpWeapon = sItem::getInstance()->FUN_0055f574(this, unk1394, false, 8);
+            break;
+        case ID_WP_BOTTLE:
+        case ID_WP_DYNAMITE:
+        case ID_WP_DYNAMITE2:
+            mpWeapon = sItem::getInstance()->FUN_0055f574(this, unk1394, true, 8);
+            break;
+        case ID_WP_RKT_LAUNCHER_EM:
+        case ID_WP_RKT_LAUNCHER_EM2:
+            mpWeapon = sItem::getInstance()->FUN_0055eb64(ID_WP_RKT_LAUNCHER_EM, this, 8, 1, 0);
+            if (mpWeapon) {
+                mpWeapon->mLightGroup = ITEM_LIGHT_GROUP;
+                mpWeapon->putDraw(false);
+                mpWeapon->putMove(false);
+            }
+            break;
+    }
+    if (unk1394 == ID_WP_RKT_LAUNCHER_EM || unk1394 == ID_WP_RKT_LAUNCHER_EM2) {
+        unk1390 = new (16) uLaserSight;
+        if (unk1390) {
+            unk1390->vf40(this, 8);
+            unk1390->FUN_004f78d4(this);
+            unk1390->FUN_004f5ee8(false);
+            unk1390->FUN_004f5ed0(false);
+            sUnit::mpInstance->FUN_0060abd4(12, unk1390, 0);
+        }
+    }
+    switch (unk1398) {
+        case ID_WP_SHIELD_METAL:
+        case ID_WP_SHIELD_WOOD:
+            unk138C = sItem::getInstance()->FUN_0055e89c(this, unk1398, true);
+            unk138C->vf40(this, 13);
+            break;
+    }
 }
 
 void uMajini::vf134() {

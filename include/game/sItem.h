@@ -19,6 +19,10 @@ class Unk00899730 {
     u32 unk04;
 };
 
+enum {
+    ITEM_LIGHT_GROUP = 0x8008 // what the items put out are given; the name is ours
+};
+
 // The game's items. Only the members used are declared.
 class sItem : public cSystem, public Unk00899730 {
     MT_CLASS(sItem)

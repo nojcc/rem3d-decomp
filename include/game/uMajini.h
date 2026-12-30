@@ -15,6 +15,7 @@ class uWeapon;
 // Probably makes an attack on a character: whose, what, by and on whom, and where. The names are ours.
 void FUN_005ec724(u32 serial, const rAttackParam::AttackParam* attack, uCharaBase* attacker, uCharaBase* target,
                   s32 arg, const MtVector3& pos);
+class uLaserSight;
 
 // The member names that are words are the game's, from the property list; comments give the labels that are in
 // Japanese.
@@ -97,7 +98,7 @@ class uMajini : public uMerceEnemy {
     s32 mDominantArm;
     uWeapon* mpWeapon;
     uWeapon* unk138C; // probably the second weapon
-    uWeapon* unk1390;
+    uLaserSight* unk1390;
     u32 unk1394; // "メイン武器" (main weapon)
     u32 unk1398; // "サブ武器" (second weapon)
     u32 unk139C;
