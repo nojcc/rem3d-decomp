@@ -411,6 +411,15 @@ address,name,unit
 00188ae0,_ZN10uGeometry24vf24Ev,src/engine/uGeometry2
 00188ae4,_ZN10uGeometry2C1Ev,src/engine/uGeometry2
 00188b20,_ZN10uGeometry2D0Ev,src/engine/uGeometry2
+00189304,_ZN10uGrassWind4vf10EP14MtPropertyList,src/engine/uGrassWind
+00189658,_ZN10uGrassWind16cSwingParameters4vf10EP14MtPropertyList,src/engine/uGrassWind
+00189b60,_ZN10uGrassWind16cSwingParameters5MyDTID1Ev,src/engine/uGrassWind
+00189f04,_ZN10uGrassWind16cSwingParametersD0Ev,src/engine/uGrassWind
+00189f2c,_ZN10uGrassWind5MyDTID1Ev,src/engine/uGrassWind
+00189f30,_ZN10uGrassWind4vf44Ev,src/engine/uGrassWind
+00189f5c,_ZN10uGrassWind4vf48Ev,src/engine/uGrassWind
+00189f88,_ZN10uGrassWindC1Ejfff,src/engine/uGrassWind
+0018a010,_ZN10uGrassWindD0Ev,src/engine/uGrassWind
 0018a07c,_ZN10uScheduler12FUN_0018a07cEv,src/engine/uScheduler
 0018a084,_ZN10uScheduler12FUN_0018a084Ej,src/engine/uScheduler
 0018a088,_ZN10uScheduler12FUN_0018a088Ev,src/engine/uScheduler
@@ -1220,6 +1229,10 @@ address,name,unit
 00238890,_ZN14uGeometry2Base5MyDTID1Ev,src/engine/uGeometry2Base
 00238894,_ZN14uGeometry2BaseC1Ev,src/engine/uGeometry2Base
 002388ac,_ZN14uGeometry2BaseD0Ev,src/engine/uGeometry2Base
+0023898c,_ZN14uGrassWindLine4vf10EP14MtPropertyList,src/engine/uGrassWind
+00238da0,_ZN14uGrassWindLine4vf44Ev,src/engine/uGrassWind
+00238dd0,_ZN14uGrassWindLine4vf48Ev,src/engine/uGrassWind
+00239130,_ZN14uGrassWindLineD0Ev,src/engine/uGrassWind
 002393cc,_ZN14uJointAnimator4vf10EP14MtPropertyList,src/engine/uJointAnimator
 0023a58c,_ZN14uSchedulerEdit5MyDTID1Ev,src/engine/uScheduler
 0023a590,_ZN14uSchedulerEditD0Ev,src/engine/uScheduler
@@ -1372,6 +1385,10 @@ address,name,unit
 00254fc4,_ZN15uGeometry2Group4vf24Ev,src/engine/uGeometry2Group
 002550d8,_ZN15uGeometry2GroupD0Ev,src/engine/uGeometry2Group
 00255104,_ZN15uGeometry2GroupD1Ev,src/engine/uGeometry2Group
+002552e0,_ZN15uGrassWindPoint4vf10EP14MtPropertyList,src/engine/uGrassWind
+002555ac,_ZN15uGrassWindPoint5MyDTID1Ev,src/engine/uGrassWind
+002555b0,_ZN15uGrassWindPoint4vf44Ev,src/engine/uGrassWind
+002557e0,_ZN15uGrassWindPointD0Ev,src/engine/uGrassWind
 0025584c,_ZN16MtBlockAllocator4vf10EP14MtPropertyList,src/engine/MtAllocator
 00255910,_ZN16MtBlockAllocator5MyDTID1Ev,src/engine/MtAllocator
 00255914,_ZN16MtBlockAllocator7memFreeEPv,src/engine/MtAllocator
@@ -1569,6 +1586,10 @@ address,name,unit
 002f9848,_ZN19uColorCorrectFilterC1Ev,src/engine/uColorCorrectFilter
 002f98f4,_ZN19uColorCorrectFilterD0Ev,src/engine/uColorCorrectFilter
 002f9948,_ZN19uColorCorrectFilterD1Ev,src/engine/uColorCorrectFilter
+002faf50,_ZN19uGrassWindDirection4vf10EP14MtPropertyList,src/engine/uGrassWind
+002fb134,_ZN19uGrassWindDirection5MyDTID1Ev,src/engine/uGrassWind
+002fb138,_ZN19uGrassWindDirection4vf44Ev,src/engine/uGrassWind
+002fb168,_ZN19uGrassWindDirectionD0Ev,src/engine/uGrassWind
 002fb1d4,_ZN19uScrollCollisionSbc12FUN_002fb1d4Ev,src/engine/uScrollCollisionSbc
 002fb1ec,_ZN19uScrollCollisionSbc12FUN_002fb1ecEj,src/engine/uScrollCollisionSbc
 002fb324,_ZN19uScrollCollisionSbc12FUN_002fb324Eb,src/engine/uScrollCollisionSbc
@@ -5348,6 +5369,10 @@ address,name,unit
 006bc8e4,_ZNK10uGeometry212FUN_006bc8e4Ev,src/engine/uGeometry2
 006bc8ec,_ZNK10uGeometry25MyDTI11newInstanceEv,src/engine/uGeometry2
 006bc958,_ZNK10uGeometry26getDTIEv,src/engine/uGeometry2
+006bc9fc,_ZNK10uGrassWind16cSwingParameters5MyDTI11newInstanceEv,src/engine/uGrassWind
+006bca3c,_ZNK10uGrassWind16cSwingParameters6getDTIEv,src/engine/uGrassWind
+006bca48,_ZNK10uGrassWind5MyDTI11newInstanceEv,src/engine/uGrassWind
+006bca50,_ZNK10uGrassWind6getDTIEv,src/engine/uGrassWind
 006bca5c,_ZNK10uScheduler5MyDTI11newInstanceEv,src/engine/uScheduler
 006bcaf4,_ZNK10uScheduler6getDTIEv,src/engine/uScheduler
 006bcdb8,_ZNK11MtAllocator5MyDTI11newInstanceEv,src/engine/MtAllocator
@@ -5708,6 +5733,7 @@ address,name,unit
 006c5dcc,_ZNK14uEffectEmitter9getKillNoEv,src/engine/uEffectEmitter
 006c5dd8,_ZNK14uGeometry2Base5MyDTI11newInstanceEv,src/engine/uGeometry2Base
 006c5de0,_ZNK14uGeometry2Base6getDTIEv,src/engine/uGeometry2Base
+006c5f4c,_ZNK14uGrassWindLine6getDTIEv,src/engine/uGrassWind
 006c616c,_ZNK14uSchedulerEdit5MyDTI11newInstanceEv,src/engine/uScheduler
 006c6204,_ZNK14uSchedulerEdit6getDTIEv,src/engine/uScheduler
 006c6210,_ZNK14uSoundMotionSe5MyDTI11newInstanceEv,src/engine/uSoundMotionSe
@@ -5763,6 +5789,8 @@ address,name,unit
 006c8d44,_ZNK15uCnsJointOffset6getDTIEv,src/engine/uCnsJointOffset
 006c8d50,_ZNK15uGeometry2Group5MyDTI11newInstanceEv,src/engine/uGeometry2Group
 006c8d90,_ZNK15uGeometry2Group6getDTIEv,src/engine/uGeometry2Group
+006c8d9c,_ZNK15uGrassWindPoint5MyDTI11newInstanceEv,src/engine/uGrassWind
+006c8ebc,_ZNK15uGrassWindPoint6getDTIEv,src/engine/uGrassWind
 006c8f50,_ZNK16MtBlockAllocator6getDTIEv,src/engine/MtAllocator
 006c945c,_ZNK16cAISvUserProcess5MyDTI11newInstanceEv,src/engine/cAISvUserProcess
 006c9750,_ZNK16cParticleManager12FUN_006c9750Ev,src/engine/cParticleManager
@@ -5834,6 +5862,7 @@ address,name,unit
 006cef14,_ZNK19uColorCorrectFilter9Corrector6getDTIEv,src/engine/uColorCorrectFilter
 006cef20,_ZNK19uColorCorrectFilter9Corrector8isEnableEv,src/engine/uColorCorrectFilter
 006d33f8,_ZNK19uGrassWindDirection5MyDTI11newInstanceEv,src/engine/uGrassWind
+006d34bc,_ZNK19uGrassWindDirection6getDTIEv,src/engine/uGrassWind
 006d34c8,_ZNK19uScrollCollisionSbc12FUN_006d34c8Ev,src/engine/uScrollCollisionSbc
 006d34d0,_ZNK19uScrollCollisionSbc5MyDTI11newInstanceEv,src/engine/uScrollCollisionSbc
 006d3510,_ZNK19uScrollCollisionSbc6getDTIEv,src/engine/uScrollCollisionSbc

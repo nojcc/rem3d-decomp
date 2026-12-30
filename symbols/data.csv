@@ -303,6 +303,7 @@ vaddr,name,unit
 00841054,.constdata,src/engine/sVibration
 00841124,.constdata,src/engine/uCnsGroup
 00841464,.constdata,src/engine/uEffectEmitter
+0084168c,.constdata,src/engine/uGrassWind
 0084171c,.constdata,src/engine/uJointAnimator
 00841738,.constdata,src/engine/uLtFilter
 00841768,.constdata,src/engine/uFog
@@ -379,6 +380,7 @@ vaddr,name,unit
 00858b40,_ZTV10uBaseModel,
 00858ba8,_ZTV10uCnsMatrix,
 00858c74,_ZTV10uGeometry2,
+00858d08,_ZTV10uGrassWind,
 00858d68,_ZTV10uScheduler,
 00858e08,_ZTV11MtAllocator,
 00858e44,_ZTV11MtGeomAABB4,
@@ -450,6 +452,7 @@ vaddr,name,unit
 0085b564,_ZTV14rSoundSequence,
 0085b5e4,_ZTV14uEffectEmitter,
 0085b62c,_ZTV14uGeometry2Base,
+0085b674,_ZTV14uGrassWindLine,
 0085b7cc,_ZTV14uSchedulerEdit,
 0085b814,_ZTV14uSoundMotionSe,
 0085b86c,_ZTV14uSoundSequence,
@@ -464,6 +467,7 @@ vaddr,name,unit
 0085bcc0,_ZTV15rLtSoundRequest,
 0085bda0,_ZTV15uCnsJointOffset,
 0085be24,_ZTV15uGeometry2Group,
+0085be70,_ZTV15uGrassWindPoint,
 0085bed0,_ZTV16MtBlockAllocator,
 0085bfe4,_ZTV16cAISvUserProcess,
 0085c074,_ZTV16cParticleManager,
@@ -665,6 +669,9 @@ vaddr,name,unit
 00860870,_ZTVN10sVibration5MyDTIE,
 008608bc,_ZTVN10uCnsMatrix5MyDTIE,
 008608e4,_ZTVN10uGeometry25MyDTIE,
+0086090c,_ZTVN10uGrassWind16cSwingParameters5MyDTIE,
+00860920,_ZTVN10uGrassWind16cSwingParametersE,
+0086094c,_ZTVN10uGrassWind5MyDTIE,
 00860960,_ZTVN10uScheduler5MyDTIE,
 00860988,_ZTVN11MtAllocator5MyDTIE,
 0086099c,_ZTVN11MtGeomAABB45MyDTIE,
@@ -730,6 +737,7 @@ vaddr,name,unit
 008617d4,_ZTVN14rSoundMotionSe5MyDTIE,
 008617e8,_ZTVN14rSoundSequence5MyDTIE,
 00861888,_ZTVN14uGeometry2Base5MyDTIE,
+0086189c,_ZTVN14uGrassWindLine5MyDTIE,
 008618ec,_ZTVN14uSchedulerEdit5MyDTIE,
 00861900,_ZTVN14uSoundMotionSe5MyDTIE,
 00861914,_ZTVN14uSoundSequence5MyDTIE,
@@ -754,6 +762,7 @@ vaddr,name,unit
 00861e2c,_ZTVN15rNavigationMesh8nodeDataE,
 00861e94,_ZTVN15uCnsJointOffset5MyDTIE,
 00861ea8,_ZTVN15uGeometry2Group5MyDTIE,
+00861ebc,_ZTVN15uGrassWindPoint5MyDTIE,
 00861ed0,_ZTVN16MtBlockAllocator5MyDTIE,
 008620c8,_ZTVN16cAISvPathManager11ServiceInfoE,
 00862114,_ZTVN16cAISvPathManager9PartsInfoE,
@@ -775,6 +784,7 @@ vaddr,name,unit
 00862b78,_ZTVN19uColorCorrectFilter5MyDTIE,
 00862b8c,_ZTVN19uColorCorrectFilter9Corrector5MyDTIE,
 00862ba0,_ZTVN19uColorCorrectFilter9CorrectorE,
+00862bd4,_ZTVN19uGrassWindDirection5MyDTIE,
 00862be8,_ZTVN19uScrollCollisionSbc5MyDTIE,
 00862c60,_ZTVN20cAINavMultiPathTrace15MultiTracePoint5MyDTIE,
 00862c74,_ZTVN20cAINavMultiPathTrace15MultiTracePointE,
@@ -2379,7 +2389,10 @@ vaddr,name,unit
 0091844c,_ZN14uEffectEmitter3DTIE,
 009184b8,_ZN12uGrassEffect3DTIE,
 009184dc,_ZN10uGrassWind3DTIE,
+00918500,_ZN10uGrassWind16cSwingParameters3DTIE,
 00918524,_ZN19uGrassWindDirection3DTIE,
+00918548,_ZN15uGrassWindPoint3DTIE,
+0091856c,_ZN14uGrassWindLine3DTIE,
 00918590,_ZN14uJointAnimator3DTIE,
 009185b4,_ZN7uFilter3DTIE,
 009185d8,_ZN4uFog3DTIE,
