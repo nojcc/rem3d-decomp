@@ -3649,6 +3649,7 @@ vaddr,name,mangled
 005700f8,mercs::sEnemy::Unk008919e0::Unk008919e0,_ZN5mercs6sEnemy11Unk008919e0C1Ev
 00570140,mercs::sEnemy::Unk008919e0::~Unk008919e0,_ZN5mercs6sEnemy11Unk008919e0D1Ev
 005702b0,mercs::sEnemy::FUN_005702b0,_ZN5mercs6sEnemy12FUN_005702b0Ej
+005702d0,mercs::sEnemy::FUN_005702d0,_ZN5mercs6sEnemy12FUN_005702d0EPNS_11Unk00899590INS_10uEnemyBaseEEE
 00570328,mercs::sEnemy::FUN_00570328,_ZN5mercs6sEnemy12FUN_00570328EPNS_11Unk00899590INS_10uEnemyBaseEEE
 00570360,mercs::sEnemy::FUN_00570360,_ZN5mercs6sEnemy12FUN_00570360Ejj
 00570370,mercs::sEnemy::FUN_00570370,_ZN5mercs6sEnemy12FUN_00570370Ej
@@ -3665,6 +3666,7 @@ vaddr,name,mangled
 0057153c,mercs::sEnemy::FUN_0057153c,_ZN5mercs6sEnemy12FUN_0057153cEv
 005719b4,mercs::sEnemy::vf1C,_ZN5mercs6sEnemy4vf1CEv
 00571e50,mercs::sEnemy::FUN_00571e50,_ZN5mercs6sEnemy12FUN_00571e50EPNS_11Unk00899590INS_10uEnemyBaseEEE
+00571e74,mercs::sEnemy::FUN_00571e74,_ZN5mercs6sEnemy12FUN_00571e74EPNS_11Unk00899590INS_10uEnemyBaseEEE
 00571ed8,mercs::sEnemy::vf18,_ZN5mercs6sEnemy4vf18Ev
 005724f0,mercs::sEnemy::sEnemy,_ZN5mercs6sEnemyC1Ev
 00572880,mercs::sEnemy::~sEnemy,_ZN5mercs6sEnemyD0Ev
@@ -7373,6 +7375,7 @@ vaddr,name,mangled
 007d8014,app::Unk007d8014::~Unk007d8014,_ZN3app11Unk007d8014D1Ev
 007f8320,mercs::OwnedPtr<mercs::cFlowStateBase>::~OwnedPtr,_ZN5mercs8OwnedPtrINS_14cFlowStateBaseEED1Ev
 007f838c,mercs::Unk007f838c::~Unk007f838c,_ZN5mercs11Unk007f838cD1Ev
+007f87c8,mercs::Unk00899464<mercs::uEnemyBase>::find,_ZNK5mercs11Unk00899464INS_10uEnemyBaseEE4findEPNS_11Unk00899590IS1_EE
 007f8814,mercs::Unk00899464<mercs::uEnemyBase>::clear,_ZN5mercs11Unk00899464INS_10uEnemyBaseEE5clearEv
 007f8924,mercs::Unk00899464<mercs::sEnemy::Unk008919e0>::~Unk00899464,_ZN5mercs11Unk00899464INS_6sEnemy11Unk008919e0EED1Ev
 007f9078,mercs::Unk005f2150<MtVector3>::getValue,_ZNK5mercs11Unk005f2150I9MtVector3E8getValueEv

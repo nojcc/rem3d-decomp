@@ -15,7 +15,7 @@ template <class T> class Unk00899464 {
         }
         Iterator(const Iterator& other) : mpLink(other.mpLink) {
         }
-        bool operator==(const Iterator& other) const {
+        bool operator==(Iterator other) const {
             return mpLink == other.mpLink;
         }
         bool operator!=(const Iterator& other) const {
@@ -51,15 +51,15 @@ template <class T> class Unk00899464 {
     Iterator end() const {
         return mpEnd;
     }
-    // The link of the list that is for the same object as link, or no link.
-    Iterator find(Unk00899590<T>* link) const {
+    s32 size() const {
+        s32 num = 0;
         for (Iterator it = begin(), last = end(); it != last; ++it) {
-            if (it.getLink()->mpObject == link->mpObject) {
-                return it;
-            }
+            num++;
         }
-        return Iterator(0);
+        return num;
     }
+    // The link of the list that is for the same object as link, or no link.
+    Iterator find(Unk00899590<T>* link) const;
     // Takes every link out of the list.
     void clear();
     // Takes a link out and returns the one that followed it.
@@ -95,6 +95,15 @@ template <class T> class Unk00899464 {
 
     static Iterator sNone; // of no link
 };
+
+template <class T> typename Unk00899464<T>::Iterator Unk00899464<T>::find(Unk00899590<T>* link) const {
+    for (Iterator it = begin(); it != end(); it++) {
+        if (it.getLink()->isFor(link)) {
+            return it;
+        }
+    }
+    return Iterator(0);
+}
 
 template <class T> void Unk00899464<T>::clear() {
     erase(begin(), end());

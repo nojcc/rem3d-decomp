@@ -1,6 +1,11 @@
 #include "game/sEnemy.h"
 #include "engine/MtNew.h"
+#include "engine/sMain.h"
+#include "game/FrameTime.h"
+#include "game/classId.h"
+#include "game/sNetworkManage.h"
 #include "game/uEnemyBase.h"
+#include "game/uMerceEnemy.h"
 
 namespace mercs {
 
@@ -78,6 +83,12 @@ void sEnemy::FUN_005702b0(u32 serial) {
     }
 }
 
+void sEnemy::FUN_005702d0(Unk00899590<uEnemyBase>* link) {
+    if (unk40.find(link) == Unk00899464<uEnemyBase>::sNone) {
+        unk40.pushBack(link);
+    }
+}
+
 bool sEnemy::FUN_00570328(Unk00899590<uEnemyBase>* link) {
     return unk5C.contains(link);
 }
@@ -95,6 +106,32 @@ void sEnemy::FUN_00570370(u32 serial) {
         }
     }
 }
+
+#ifdef NON_MATCHING
+// NON_MATCHING: the original puts the 0 that unlinking stores in a register before it looks at what was found, and
+// uses lr in the loops, where this saves two more registers. 20 words of 78 differ.
+void sEnemy::FUN_005709c8(Unk00899590<uEnemyBase>* link) {
+    Unk00899464<uEnemyBase>::Iterator it = unk5C.find(link);
+    if (it != Unk00899464<uEnemyBase>::sNone) {
+        unk5C.erase(it);
+    }
+    if (sNetworkManage::getInstance()->FUN_005e37fc()) {
+        // Frees the first place that holds the link's enemy, or one with the first flag set.
+        for (s32 i = 0; i < mThinkNetHostMax; i++) {
+            if (unk70[i] && (unk70[i]->getSerialID() == link->get()->getSerialID() || unk70[i]->isFlag(1))) {
+                unk70[i] = nullptr;
+                break;
+            }
+        }
+        for (s32 i = 0; i < mThinkNetGestMax; i++) {
+            if (unk74[i] && (unk74[i]->getSerialID() == link->get()->getSerialID() || unk74[i]->isFlag(1))) {
+                unk74[i] = nullptr;
+                break;
+            }
+        }
+    }
+}
+#endif
 
 void sEnemy::FUN_00570b00(u32 player, u32 enemy) {
     if (player < 2) {
@@ -161,8 +198,127 @@ void sEnemy::FUN_0057153c() {
     unk88 = 30.0f;
 }
 
+#ifdef NON_MATCHING
+// Counts a time in frames down, and returns whether it had run out before. The name is ours.
+static inline bool countDown(f32* time) {
+    if (*time > 0.0f) {
+        *time -= sMain::getInstance()->mDeltaTime;
+        if (*time <= 0.0f) {
+            *time = 0.0f;
+        }
+        return false;
+    }
+    return true;
+}
+
+// NON_MATCHING: the original stores cRemoteCall's vtable as the call goes out of scope. It would with a body in that
+// class's destructor that does nothing, but an empty one leaves the store out.
+void sEnemy::vf1C() {
+    u32 count = 0;
+    for (Unk00899464<uEnemyBase>::Iterator it = unk1C.begin(); it != unk1C.end(); ++it) {
+        if (getIdKind((*it)->getDTI()->mID) != ID_PLAGA) {
+            if (mLodHigMaxNum < ++count) {
+                break;
+            }
+        }
+    }
+    unk34 = 0;
+    unk3C = 0;
+    FUN_00571fd4();
+    if (sMain::getInstance()->isPaused()) {
+        return;
+    }
+
+    if (unk40.begin() != unk40.end()) {
+        uEnemyBase* enemy = *unk40.begin();
+        if (enemy->unkD34 & 0x10) {
+            enemy->FUN_004f20c8(4);
+            enemy->FUN_004f20c8(8);
+            enemy->FUN_004f20c8(0x10);
+            Unk00899464<uEnemyBase>::Iterator found = unk40.find(&enemy->unkE3C);
+            if (found != Unk00899464<uEnemyBase>::sNone) {
+                unk40.erase(found);
+            }
+        } else if (enemy->unkD34 & 4) {
+            enemy->FUN_004f1fb8();
+            static_cast<uMerceEnemy*>(enemy)->FUN_004f1e90(8);
+        }
+    }
+
+    if (unk108 > 0.0f) {
+        unk108 -= sMain::getInstance()->mDeltaTime;
+    } else {
+        if (unk104.get() && sNetworkManage::getInstance()->FUN_005e37fc() &&
+            sNetworkManage::getInstance()->FUN_005e35cc()) {
+            cNetEnemySync::cEnemySyncData data;
+            u32 num = unk5C.size();
+            data.mDataSize = unk5C.size();
+            Unk00899464<uEnemyBase>::Iterator it = unk5C.begin();
+            for (u32 i = 0; i < num; i++, ++it) {
+                data.mSerialID[i] = (*it)->unkCBC;
+            }
+            unk104->FUN_0025e3c0(unk104->unk2C, data, 4);
+        }
+        unk108 = 5.0f;
+    }
+
+    if (sNetworkManage::getInstance()->FUN_005e35cc()) {
+        FUN_0057109c();
+        for (Unk00899464<uEnemyBase>::Iterator it = unk5C.begin(); it != unk5C.end(); ++it) {
+            if (it.getLink() == Unk00899464<uEnemyBase>::sNone.getLink()) {
+                break;
+            }
+            (*it)->FUN_004f2f6c();
+        }
+        if (unk5C.size() < mThinkCharaMax && countDown(&unk88)) {
+            FUN_00570c30();
+        }
+    }
+
+    for (Unk00899464<Unk008919e0>::Iterator it = unkB0.begin(); it != unkB0.end(); ++it) {
+        if (it.mpLink == Unk00899464<uEnemyBase>::sNone.mpLink) {
+            break;
+        }
+        Unk008919e0* wait = *it;
+        if (wait->unk1C > 0.0f) {
+            wait->unk1C -= toSeconds(sMain::getInstance()->mDeltaTime);
+        } else {
+            wait->unk18 = -1;
+            wait->unk1C = 0.0f;
+            sEnemy::getInstance()->FUN_00571224(&wait->unk04);
+        }
+    }
+
+    if (unk10C > 0.0f) {
+        unk10C -= toSeconds(sMain::getInstance()->mDeltaTime);
+    } else {
+        if (sNetworkManage::getInstance()->FUN_005e37fc() && sNetworkManage::getInstance()->FUN_005e35cc()) {
+            Unk00899464<uEnemyBase>::Iterator it = unk5C.begin();
+            u32 num = unk5C.size();
+            if (unk110 >= num) {
+                unk110 = 0;
+            }
+            for (u32 i = 0; i < num; i++, ++it) {
+                if (unk110 == i) {
+                    (*it)->FUN_004ef72c();
+                }
+            }
+            unk110++;
+        }
+        unk10C = 1.0f;
+    }
+}
+#endif
+
 void sEnemy::FUN_00571e50(Unk00899590<uEnemyBase>* link) {
     unk1C.pushBack(link);
+}
+
+void sEnemy::FUN_00571e74(Unk00899590<uEnemyBase>* link) {
+    Unk00899464<uEnemyBase>::Iterator it = unk1C.find(link);
+    if (it != Unk00899464<uEnemyBase>::sNone) {
+        unk1C.erase(it);
+    }
 }
 
 } // namespace mercs

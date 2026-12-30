@@ -66,6 +66,9 @@ template <class T> class Unk00899590 : public Unk00899450, public Unk00899554 {
     T* get() const {
         return static_cast<T*>(mpObject);
     }
+    bool isFor(const Unk00899590* link) const { // whether both are links of one object
+        return get() == link->get();
+    }
 };
 
 } // namespace mercs

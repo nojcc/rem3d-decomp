@@ -44,9 +44,15 @@ class sEnemy : public cSystem, public Unk00899720<sEnemy> {
         }
         unk5C.clear();
     }
-    void FUN_005702b0(u32 serial);                    // probably makes every player forget an enemy, by its serial ID
-    bool FUN_00570328(Unk00899590<uEnemyBase>* link); // whether one of the list unk5C is for the same enemy
-    void FUN_00570360(u32 player, u32 enemy);         // probably makes an enemy let go of a player, by their serial IDs
+    // These are what vf1C calls every frame. Their purposes are guesses.
+    void FUN_0057109c();
+    void FUN_00570c30();
+    void FUN_00571fd4();
+    void FUN_00571224(Unk00899590<Unk008919e0>* link); // probably takes it out of unkB0
+    void FUN_005702b0(u32 serial);                     // probably makes every player forget an enemy, by its serial ID
+    void FUN_005702d0(Unk00899590<uEnemyBase>* link);  // probably adds the link to unk40 unless it is there
+    bool FUN_00570328(Unk00899590<uEnemyBase>* link);  // whether one of the list unk5C is for the same enemy
+    void FUN_00570360(u32 player, u32 enemy); // probably makes an enemy let go of a player, by their serial IDs
     void FUN_00570370(u32 serial);
     void FUN_00570b00(u32 player, u32 enemy);
     // These keep which enemies have noticed players. Their purposes are guesses.
@@ -60,6 +66,7 @@ class sEnemy : public cSystem, public Unk00899720<sEnemy> {
     void FUN_005714f0();
     void FUN_0057153c();
     void FUN_00571e50(Unk00899590<uEnemyBase>* link);
+    void FUN_00571e74(Unk00899590<uEnemyBase>* link); // probably takes it out of unk1C
 
     Unk00899464<uEnemyBase> unk1C;
     u32 mLodHigMaxNum;
