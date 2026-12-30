@@ -45,4 +45,9 @@ template <class T> inline void setHeldResource(cScopedResource<T>* holders, u32 
     }
 }
 
+// The same for a single holder.
+template <class T> inline void setHeldResource(cScopedResource<T>& holder, cResource* resource) {
+    setHeldResource(&holder, 0, resource);
+}
+
 #endif

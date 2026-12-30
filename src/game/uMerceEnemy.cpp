@@ -17,6 +17,15 @@ extern template class MtSingleton<mercs::sSoundManager>;
 
 namespace mercs {
 
+bool uMerceEnemy::vf74(cResource* resource, u32 no) {
+    bool isCameraList = isA<rCameraList>(resource);
+    if (isCameraList) {
+        setHeldResource(mCameraList[unk1298], resource);
+        unk1298++;
+    }
+    return uEnemyBase::vf74(resource, no);
+}
+
 bool uMerceEnemy::FUN_004f90c4() {
     return unk11A8.unk10 == 1;
 }
@@ -174,10 +183,10 @@ void uMerceEnemy::FUN_004faeac() {
 }
 
 #ifdef NON_MATCHING
-// The original adds the number's offset to this before the offset of the list; ours after.
+// The original has the holder's address and the resource in each other's register; 6 of 18 words differ.
 void uMerceEnemy::FUN_004fb744(cResource* resource, u32 no) {
     if (no < 3) {
-        setHeldResource(mCameraList, no, resource);
+        setHeldResource(mCameraList[no], resource);
     }
 }
 #endif

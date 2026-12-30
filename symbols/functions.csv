@@ -2534,6 +2534,7 @@ vaddr,name,mangled
 004f87d8,mercs::uMerceEnemy::vfE0,_ZN5mercs11uMerceEnemy4vfE0Ev
 004f87e0,mercs::uMerceEnemy::FUN_004f87e0,_ZN5mercs11uMerceEnemy12FUN_004f87e0ERK9MtVector3j
 004f8dec,mercs::uMerceEnemy::FUN_004f8dec,_ZN5mercs11uMerceEnemy12FUN_004f8decEv
+004f8e00,mercs::uMerceEnemy::vf74,_ZN5mercs11uMerceEnemy4vf74EP9cResourcej
 004f8efc,mercs::uMerceEnemy::FUN_004f8efc,_ZN5mercs11uMerceEnemy12FUN_004f8efcEv
 004f8f58,mercs::uMerceEnemy::vfD0,_ZN5mercs11uMerceEnemy4vfD0ERKNS_11Unk00498bf0E
 004f8f6c,mercs::uMerceEnemy::FUN_004f8f6c,_ZN5mercs11uMerceEnemy12FUN_004f8f6cERKNS_11Unk00498bf0Ej
