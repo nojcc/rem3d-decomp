@@ -231,9 +231,9 @@ void uCameraManage::FUN_005be48c() {
 
 // Updates this camera and, first, the other players' cameras that are not being moved.
 void uCameraManage::vf20() {
-    sPlayer::List& list = sPlayer::getInstance()->unk18;
-    for (sPlayer::Iterator it = list.begin(); it != list.end(); it.mpNode = it.mpNode->mpNext) {
-        uPlayer* player = it.mpNode->mpObject;
+    Unk00899464<uPlayer>& list = sPlayer::getInstance()->unk18;
+    for (Unk00899464<uPlayer>::Iterator it = list.begin(); it != list.end(); ++it) {
+        uPlayer* player = *it;
         if (player->isUnkCB0()) {
             uCameraManage* camera = player->FUN_005861c4();
             if (camera != this && !camera->isMove()) {
@@ -259,9 +259,9 @@ void uCameraManage::vf20() {
 // Runs the current camera and what runs after it, and takes the results for this unit, the other players'
 // cameras first as vf20 does.
 void uCameraManage::vf24() {
-    sPlayer::List& list = sPlayer::getInstance()->unk18;
-    for (sPlayer::Iterator it = list.begin(); it != list.end(); it.mpNode = it.mpNode->mpNext) {
-        uPlayer* player = it.mpNode->mpObject;
+    Unk00899464<uPlayer>& list = sPlayer::getInstance()->unk18;
+    for (Unk00899464<uPlayer>::Iterator it = list.begin(); it != list.end(); ++it) {
+        uPlayer* player = *it;
         if (player->isUnkCB0()) {
             uCameraManage* camera = player->FUN_005861c4();
             if (camera != this && !camera->isMove()) {

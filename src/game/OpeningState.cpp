@@ -19,10 +19,10 @@ void OpeningState::vf30(uCharaBase* chara) {
         unk18->FUN_005bd1e8(unk18->unk148);
         unk18->FUN_005be9a4(0, true);
     }
-    for (sPlayer::Iterator it = sPlayer::getInstance()->unk18.begin(); it != sPlayer::getInstance()->unk18.end();
-         it.mpNode = it.mpNode->mpNext) {
-        if (isPlayerId(it.mpNode->mpObject->getDTI()->mID)) {
-            uPlayer* player = it.mpNode->mpObject;
+    for (Unk00899464<uPlayer>::Iterator it = sPlayer::getInstance()->unk18.begin();
+         it != sPlayer::getInstance()->unk18.end(); ++it) {
+        if (isPlayerId((*it)->getDTI()->mID)) {
+            uPlayer* player = *it;
             player->unk04_10 |= 2; // Draw
             player->mItemPack->FUN_004fed24(true);
         }

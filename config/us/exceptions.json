@@ -307,8 +307,6 @@
     {"file": "include/engine/sVibration.h", "symbol": "sVibration::VibrateSlot::isCamera", "kind": "helper", "reason": "A one-bit test of a different member in an unrelated class."},
     {"file": "include/engine/uBaseModel.h", "symbol": "uBaseModel::FUN_006bc768", "kind": "helper", "reason": "The same bit test over arrays in three classes; no function or registered type shows them to be one array class."},
     {"file": "include/game/cNeckControl.h", "symbol": "mercs::cNeckControl::Unk40::at", "kind": "helper", "reason": "Element access into two unrelated arrays with different element types."},
-    {"file": "include/game/sEnemy.h", "symbol": "mercs::sEnemy::Iterator::operator!=", "kind": "helper", "reason": "Iterators over the node types of two systems; no function walks both and no common list class is registered."},
-    {"file": "include/game/sPlayer.h", "symbol": "mercs::sPlayer::Iterator::operator!=", "kind": "helper", "reason": "Iterators over the node types of two systems; no function walks both and no common list class is registered."},
     {"file": "include/game/uCameraManage.h", "symbol": "mercs::uCameraManage::isFlag", "kind": "helper", "reason": "The same bit test over arrays in three classes; no function or registered type shows them to be one array class."},
     {"file": "src/engine/cGUIInstance.cpp", "symbol": "cGUIInstance::FUN_001ef210", "kind": "helper", "reason": "A set-or-clear of one bit of a different word in an unrelated class."},
     {"file": "src/engine/cGUIInstance.cpp", "symbol": "cGUIInstance::FUN_001ef9a4", "kind": "helper", "reason": "A set-or-clear of one bit of a different word in an unrelated class."},

@@ -12,7 +12,10 @@ class Unk00899450 {
         mpNext = 0;
         mpPrev = 0;
     }
-    ~Unk00899450() { // takes the link out of its list
+    ~Unk00899450() {
+        remove();
+    }
+    void remove() { // takes the link out of its list
         if (mpPrev) {
             mpPrev->mpNext = mpNext;
         }
@@ -21,6 +24,15 @@ class Unk00899450 {
         }
         mpNext = 0;
         mpPrev = 0;
+    }
+    void insertBefore(Unk00899450* link) { // puts it into a list
+        Unk00899450* prev = link->mpPrev;
+        mpNext = link;
+        mpPrev = prev;
+        if (link->mpPrev) {
+            link->mpPrev->mpNext = this;
+        }
+        link->mpPrev = this;
     }
     // The original has zero in the slot: nothing is known of its body. Declared inline, without one, so that it is not
     // the key function.
@@ -48,7 +60,12 @@ class Unk00899554 {
 };
 
 // A link that an object holds to be in a list of its kind.
-template <class T> class Unk00899590 : public Unk00899450, public Unk00899554 {};
+template <class T> class Unk00899590 : public Unk00899450, public Unk00899554 {
+  public:
+    T* get() const {
+        return static_cast<T*>(mpObject);
+    }
+};
 
 } // namespace mercs
 
