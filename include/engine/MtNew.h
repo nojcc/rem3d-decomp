@@ -13,5 +13,7 @@ struct Unk00722300 {
 };
 
 void* operator new[](size_t size, Unk00722300 unused) throw();
+// The same for one object.
+void* operator new(size_t size, Unk00722300 unused) throw();
 
 #endif

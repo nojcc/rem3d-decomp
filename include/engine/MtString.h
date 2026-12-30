@@ -75,6 +75,8 @@ class MtString {
     }
     // Assigns, and takes a null pointer too. The original keeps it out of line where a file assigns often.
     void FUN_0066e958(const char* str);
+    // Probably appends.
+    void FUN_0066ea0c(const char* str);
     // The name is ours.
     bool equals(const char* str) const {
         return (mpData ? strcmp(str, mpData->mStr) : strcmp(str, "")) == 0;
