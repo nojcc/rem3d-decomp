@@ -75,6 +75,19 @@ sCollision::cSbcRegistReserveInfo::~cSbcRegistReserveInfo() {
     releaseResource(unk04);
 }
 
+#ifdef NON_MATCHING
+// 0014cdd0. The same code as cSystem::FUN_0064eee4, and the same difference.
+void sCollision::FUN_0014cdd0() {
+    if (isShared()) {
+        mCriticalSection.enter();
+    }
+}
+#endif
+
+void sCollision::FUN_001658b0(u32 index, const MtMatrix& matrix, bool flag) {
+    FUN_001658b4(index, matrix, flag);
+}
+
 void sCollision::FUN_0016bd58(u32 index, u32 parts, const MtMatrix* matrix, bool flag) {
     FUN_0015669c(index, parts, matrix, flag);
 }

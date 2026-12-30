@@ -349,6 +349,19 @@ void sCollision::vf1C() {
     }
 }
 
+sCollision::ColliderPassiveNodeInfo* sCollision::FUN_0017c9b4(nCollision::cCollisionNodeObject* node, u32 i,
+                                                              u32 index) {
+    return mCollider.FUN_0017c9c0(node, i, index);
+}
+
+void sCollision::FUN_0017d10c(ColliderPassiveNodeInfo* info) {
+    mCollider.FUN_0017d118(info);
+}
+
+void sCollision::FUN_0017d1c0(ColliderActiveNodeInfo* info) {
+    mCollider.FUN_0017d1cc(info);
+}
+
 void Unk0017b300::FUN_0017b088(MtObject* object, Func func, MtObject* value) {
     unk14 = object;
     unk18 = func;

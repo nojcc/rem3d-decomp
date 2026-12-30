@@ -499,6 +499,9 @@ class sCollision : public cSystem {
         char unk04[0x4];
     };
 
+    class ColliderActiveNodeInfo;
+    class ColliderPassiveNodeInfo;
+
     // Probably collides the nodes of one user with the others. Layout from the factory.
     class Collider : public MtObject {
         MT_CLASS(Collider)
@@ -523,10 +526,13 @@ class sCollision : public cSystem {
         virtual void vf10(MtPropertyList* list);
 
         void FUN_0017c568();
+        ColliderPassiveNodeInfo* FUN_0017c9c0(nCollision::cCollisionNodeObject* node, u32 i, u32 index);
         void setUnk2F() {
             unk2F = 1;
         }
         void FUN_0017c674(u32 a, u32 b, u32 c);
+        void FUN_0017d118(ColliderPassiveNodeInfo* info); // probably asks for info to be taken out
+        void FUN_0017d1cc(ColliderActiveNodeInfo* info);  // the same
         void FUN_0017d4d4();
         void FUN_0017d54c();
         void FUN_0017d578();
@@ -915,6 +921,7 @@ class sCollision : public cSystem {
     // These queue a part's move by matrix for the next update, the second a reset of its matrices when matrix is
     // null.
     void FUN_001730fc(u32 index, u32 parts, const MtMatrix& matrix, bool flag);
+    void FUN_001658b0(u32 index, const MtMatrix& matrix, bool flag); // the same as FUN_001658b4
     void FUN_001658b4(u32 index, const MtMatrix& matrix, bool flag); // the same for the whole sbc
     void FUN_0015669c(u32 index, u32 parts, const MtMatrix* matrix, bool flag);
     void FUN_0016bd58(u32 index, u32 parts, const MtMatrix* matrix, bool flag); // the same
@@ -939,6 +946,10 @@ class sCollision : public cSystem {
     Sbc* FUN_0017b5f4(u32 index);
     void FUN_0017b60c(Sbc* sbc, u32 index);
     void FUN_0017c65c();
+    // Pass the call on to the collider.
+    ColliderPassiveNodeInfo* FUN_0017c9b4(nCollision::cCollisionNodeObject* node, u32 i, u32 index);
+    void FUN_0017d10c(ColliderPassiveNodeInfo* info);
+    void FUN_0017d1c0(ColliderActiveNodeInfo* info);
     // These take a node into a step's tests; func is called on owner for what it meets.
     void FUN_0017d70c(nCollision::cCollisionNodeObject* node, u32 type);
     void FUN_0015c184(nCollision::cCollisionNodeObject* node, u32 type, MtObject* owner, NodeFunc func, u32 a, u32 b);
