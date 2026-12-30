@@ -14,6 +14,7 @@
 #include "game/sNetworkManage.h"
 #include "game/sPlayer.h"
 #include "game/sSoundManager.h"
+#include "game/uCameraManage.h"
 #include "game/uPlayer.h"
 
 extern template class MtSingleton<mercs::sPlayer>;
@@ -62,6 +63,46 @@ void uMerceEnemy::FUN_004f9dc0(bool flag) {
         mStageAdj->unk40 = 1;
     }
     mStageAdj->putUnk70(flag);
+}
+
+// Whether a number is that of the side in force. The name is ours.
+static inline bool unkIsOwnSide(u32 side) {
+    u32 own = sNetworkManage::getInstance()->FUN_005e2e24();
+    return side == own;
+}
+
+// Whether a character is the player of this side. The name is ours.
+static inline bool unkIsOwnPlayer(MtObject* object) {
+    bool own = false;
+    uCharaBase* target = static_cast<uCharaBase*>(object);
+    if (target && isPlayerId(target->FUN_006fc83c()) && unkIsOwnSide(target->unkCBC)) {
+        own = true;
+    }
+    return own;
+}
+
+// Whether a character is down. The name is ours.
+static inline bool unkIsDown(uCharaBase* chara) {
+    bool down = chara->unkCB0.test(0);
+    return down;
+}
+
+void uMerceEnemy::FUN_004f9e5c() {
+    if (unk1194 & 0x200000) {
+        if (unkIsOwnPlayer(mpTarget)) {
+            uPlayer* player = 0;
+            if (isPlayerId(mpTarget->getDTI()->mID)) {
+                player = static_cast<uPlayer*>(mpTarget);
+            }
+            uCameraManage* camera = player->FUN_005861c4();
+            if (camera && !(player && unkIsDown(player))) {
+                camera->FUN_005bdbf4();
+                camera->FUN_005be9a4(6, true);
+                camera->FUN_005be9a4(7, false);
+                unk1194 &= ~0x200000;
+            }
+        }
+    }
 }
 
 bool uMerceEnemy::FUN_004f9f94() {

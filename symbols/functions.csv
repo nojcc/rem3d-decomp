@@ -2710,6 +2710,7 @@ vaddr,name,mangled
 004f90e0,mercs::uMerceEnemy::FUN_004f90e0,_ZN5mercs11uMerceEnemy12FUN_004f90e0Ev
 004f9824,mercs::uMerceEnemy::vf10C,_ZN5mercs11uMerceEnemy5vf10CEv
 004f9c58,mercs::uMerceEnemy::FUN_004f9c58,_ZN5mercs11uMerceEnemy12FUN_004f9c58Ev
+004f9cec,mercs::uMerceEnemy::FUN_004f9cec,_ZN5mercs11uMerceEnemy12FUN_004f9cecEjjb
 004f9da0,mercs::uMerceEnemy::FUN_004f9da0,_ZN5mercs11uMerceEnemy12FUN_004f9da0Ev
 004f9dac,mercs::uMerceEnemy::FUN_004f9dac,_ZN5mercs11uMerceEnemy12FUN_004f9dacEv
 004f9dc0,mercs::uMerceEnemy::FUN_004f9dc0,_ZN5mercs11uMerceEnemy12FUN_004f9dc0Eb
@@ -4196,6 +4197,7 @@ vaddr,name,mangled
 005bdb40,mercs::uCameraManage::FUN_005bdb40,_ZN5mercs13uCameraManage12FUN_005bdb40Ei
 005bdb80,mercs::uCameraManage::FUN_005bdb80,_ZN5mercs13uCameraManage12FUN_005bdb80Ev
 005bdbb0,mercs::uCameraManage::FUN_005bdbb0,_ZN5mercs13uCameraManage12FUN_005bdbb0Ev
+005bdbf4,mercs::uCameraManage::FUN_005bdbf4,_ZN5mercs13uCameraManage12FUN_005bdbf4Ev
 005bddc0,mercs::uCameraManage::vf2C,_ZN5mercs13uCameraManage4vf2CEP5cDraw
 005bddc4,mercs::uCameraManage::vf48,_ZN5mercs13uCameraManage4vf48Ev
 005be3c0,mercs::uCameraManage::vf20,_ZN5mercs13uCameraManage4vf20Ev

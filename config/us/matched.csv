@@ -2123,6 +2123,7 @@ address,name,unit
 004f9da0,_ZN5mercs11uMerceEnemy12FUN_004f9da0Ev,src/game/uMerceEnemy
 004f9dac,_ZN5mercs11uMerceEnemy12FUN_004f9dacEv,src/game/uMerceEnemy
 004f9dc0,_ZN5mercs11uMerceEnemy12FUN_004f9dc0Eb,src/game/uMerceEnemy
+004f9e5c,_ZN5mercs11uMerceEnemy12FUN_004f9e5cEv,src/game/uMerceEnemy
 004f9f94,_ZN5mercs11uMerceEnemy12FUN_004f9f94Ev,src/game/uMerceEnemy
 004fa67c,_ZN5mercs11uMerceEnemy4vfC0Ei,src/game/uMerceEnemy
 004faa10,_ZN5mercs11uMerceEnemy12FUN_004faa10Ev,src/game/uMerceEnemy

@@ -36,6 +36,7 @@ class uCameraManage : public uCamera {
 
     s32 FUN_005bd1e0(); // the accessors of the property mCameraIdx
     void FUN_005bdb40(s32 cameraIdx);
+    void FUN_005bdbf4();
     // Makes another camera of mCamera the current one, or none when there is no such camera. It has no
     // address: the name is ours.
     void changeCamera(s32 cameraIdx) {
