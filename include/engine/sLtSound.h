@@ -502,8 +502,8 @@ class sLtSound : public cSystem {
     MtMatrix FUN_0071d684(u32 no) const;
     void FUN_006894bc(const MtMatrix& value, u32 no); // not written
     void FUN_0068c738(const MtMatrix& value);         // sets that of the listener mListenerNo
-    // Takes the next free slot of the ring, or returns 0 if it is full. The name is ours.
-    Request* takeRequest();
+    // Moves to the slot of the ring after one. The name is ours.
+    void advance(Request*& request);
     // Adds a request to the ring, unless it is full.
     void FUN_00683558(cResource* se, u32 id, const void* owner, const void* param, u32 unk0, u32 type, u32 command,
                       u32 unk1, u32 unk2);

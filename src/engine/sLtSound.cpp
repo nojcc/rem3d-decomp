@@ -675,31 +675,24 @@ void sLtSound::FUN_0068c738(const MtMatrix& value) {
     FUN_006894bc(value, mListenerNo);
 }
 
-#ifdef NON_MATCHING
-inline sLtSound::Request* sLtSound::takeRequest() {
-    mRequestLock.FUN_0080a9f0();
-    Request* request = mpRequestWrite;
-    Request* next = request + 1;
-    if (next - mRequest == REQUEST_COUNT) {
-        next = mRequest;
+inline void sLtSound::advance(Request*& request) {
+    if (++request - mRequest == REQUEST_COUNT) {
+        request = mRequest;
     }
-    if (mpRequestRead == next) {
-        request = 0;
-    } else {
-        mpRequestWrite = next;
-    }
-    mRequestLock.FUN_0080aa64();
-    return request;
 }
 
-// The original unlocks on each path of the ring, and has a nop between loading r0 and the call of
-// Request::FUN_0068f62c, without loading r0 again. Here the two paths share one unlock and it is inlined.
 void sLtSound::FUN_00683558(cResource* se, u32 id, const void* owner, const void* param, u32 unk0, u32 type,
                             u32 command, u32 unk1, u32 unk2) {
-    Request* request = takeRequest();
-    if (!request) {
+    mRequestLock.FUN_0080a9f0();
+    Request* request = mpRequestWrite;
+    Request* next = request;
+    advance(next);
+    if (mpRequestRead == next) {
+        mRequestLock.FUN_0080aa64();
         return;
     }
+    mpRequestWrite = next;
+    mRequestLock.FUN_0080aa64();
     request->FUN_0068f62c();
     setResource(request->mpSeRef, se);
     request->mpSe = se;
@@ -712,7 +705,6 @@ void sLtSound::FUN_00683558(cResource* se, u32 id, const void* owner, const void
     request->unk2C = unk2;
     request->unk30 = unk0;
 }
-#endif
 
 inline void sLtSound::RequestParam::setJoint(uModel* model, s32 joint) {
     if (model) {
@@ -878,8 +870,6 @@ void sLtSound::FUN_00690f18(s32 note, uSoundSequence::Channel* channel) {
     FUN_00683558(0, note, channel, &param, 0, 3, 1, 0, 0);
 }
 
-#ifdef NON_MATCHING
-// The original calls FUN_0068f62c; here it is inlined.
 sLtSound::Request::Request() {
     mpSe = 0;
     mId = 0;
@@ -892,7 +882,6 @@ sLtSound::Request::Request() {
     mpBankRef = 0;
     FUN_0068f62c();
 }
-#endif
 
 // 006836bc. Not matched: the original sets the second reset's arguments before it clears the members and keeps
 // mParam's address from the first; here the address is formed again, one instruction more.
@@ -904,26 +893,20 @@ sLtSound::StreamRequest::StreamRequest() : mpSe(0), mId(0), mpOwner(0), mType(0)
 }
 #endif
 
-// 00684928. Not matched: the original calls the leave of mRequestLock at the end, after a nop, and returns; here it is
-// a tail call.
-#ifdef NON_MATCHING
 void sLtSound::FUN_00684928() {
     mRequestLock.FUN_0080a9f0();
     unk92F0.FUN_0080a9f0();
     Request* request = mpRequestRead;
     while (request != mpRequestWrite) {
         request->FUN_0068f62c();
-        if (++request - mRequest == REQUEST_COUNT) {
-            request = mRequest;
-        }
+        advance(request);
     }
     mpRequestRead = mpRequestWrite = unk9330 = request;
     unk92F0.FUN_0080aa64();
     mRequestLock.FUN_0080aa64();
 }
-#endif
 
-// 00687b90. Not matched: the original ends like 00684928. It also keeps both locks' addresses in registers and releases
+// 00687b90. Not matched: the original keeps both locks' addresses in registers and releases
 // mpSeRef through its offset; here the first address is kept on the stack and mpSeRef's is formed first.
 #ifdef NON_MATCHING
 void sLtSound::FUN_00687b90() {
@@ -955,9 +938,6 @@ void sLtSound::Request::FUN_0068f62c() {
     unk3C = 0;
 }
 
-#ifdef NON_MATCHING
-// The original unlocks on each path of the ring, and has a nop between loading r0 and the call of
-// Request::FUN_0068f62c, without loading r0 again. Here the two paths share one unlock and it is inlined.
 void sLtSound::FUN_00691690(rLtSoundBank* bank, u32 program, u32 region, s32 pan, u32 priority,
                             uSoundSequence::Channel* channel, u32 velocity, u32 note, u32 category, f32 volume,
                             f32 pitch) {
@@ -970,10 +950,16 @@ void sLtSound::FUN_00691690(rLtSoundBank* bank, u32 program, u32 region, s32 pan
     param.mPitch = pitch;
     param.mProgram = program | (region << 16);
     param.mVelocity = velocity | (pan << 16) | (category << 24);
-    Request* request = takeRequest();
-    if (!request) {
+    mRequestLock.FUN_0080a9f0();
+    Request* request = mpRequestWrite;
+    Request* next = request;
+    advance(next);
+    if (mpRequestRead == next) {
+        mRequestLock.FUN_0080aa64();
         return;
     }
+    mpRequestWrite = next;
+    mRequestLock.FUN_0080aa64();
     request->FUN_0068f62c();
     setResource(request->mpBankRef, bank);
     request->mPriority = priority;
@@ -983,4 +969,3 @@ void sLtSound::FUN_00691690(rLtSoundBank* bank, u32 program, u32 region, s32 pan
     request->mType = 2;
     request->mCommand = 0;
 }
-#endif
