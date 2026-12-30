@@ -13,11 +13,13 @@
 #include "engine/Unk00267658.h"
 #include "engine/cResource.h"
 #include "engine/cScrCommonFilter.h"
+#include "engine/cCollisionNode.h"
 #include "engine/cDynamicBVHCollision.h"
 #include "engine/cScrCollisionMoveMatrix.h"
 #include "engine/cSystem.h"
 #include <float.h>
 
+struct Unk00152a88;
 struct Unk0017b300;
 
 extern const u32 DAT_0083f974;
@@ -504,6 +506,19 @@ class sCollision : public cSystem {
         char unkE0[0x110];
     };
 
+    // What is called for each thing a node meets.
+    typedef void (MtObject::*NodeFunc)(u32, u32, nCollision::cCollisionNode*, u32, u32, u32, u32, u32);
+
+    // What sCollision holds for one of the things that take part in its tests. Only what is used is declared.
+    class Node : public nCollision::cCollisionNodeObject {
+        MT_CLASS(Node)
+
+        Node(MtGeometry* geometry, s32 a, s32 b, u32 c);
+        virtual ~Node();
+
+        NodeFunc unk84; // probably the function for what it meets
+    };
+
     virtual ~sCollision();
     virtual void vf10(MtPropertyList* list);
     virtual void vf18();
@@ -550,6 +565,10 @@ class sCollision : public cSystem {
     u32 FUN_00174298();
     Sbc* FUN_0017b5f4(u32 index);
     void FUN_0017c65c();
+    // These take a node into a step's tests; func is called on owner for what it meets.
+    void FUN_0017d70c(nCollision::cCollisionNodeObject* node, u32 type);
+    void FUN_0015c184(nCollision::cCollisionNodeObject* node, u32 type, MtObject* owner, NodeFunc func, u32 a, u32 b);
+    void FUN_001537e0(const MtGeometry* geometry, Unk00152a88* result, const Unk0017b300& param);
 
     // The sbc at index, else null. The name is ours.
     Sbc* getSbc(u32 index) {
