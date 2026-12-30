@@ -110,22 +110,20 @@ void uModel::Motion::setMotionNo(u32 no) {
     mInterCount = mInterFrame;
 }
 
-// NON_MATCHING: the original reads a key's value whether or not it is used, returns 0 by an exit of its own and ends
-// the loop with branches. This is 24 words against 28, and 40 words off.
-#ifdef NON_MATCHING
 u32 uModel::Motion::FUN_00643aac(u32 no, s32 from, s32 to) {
     const Sequence* sequence = mpSequence[no];
     if (!sequence) {
         return 0;
     }
-    s32 num = sequence->mKeyNum;
     const SequenceKey* key = sequence->mpKey;
+    s32 i = 0;
     s32 frame = 0;
     u32 value = 0;
-    for (s32 i = 0; i < num; i++) {
-        frame += key[i].frames;
+    for (; i < sequence->mKeyNum; i++) {
+        SequenceKey current = key[i];
+        frame += current.frames;
         if (frame > from) {
-            value |= key[i].value;
+            value |= current.value;
         }
         if (frame > to) {
             break;
@@ -133,7 +131,6 @@ u32 uModel::Motion::FUN_00643aac(u32 no, s32 from, s32 to) {
     }
     return value;
 }
-#endif
 
 void uModel::Motion::FUN_00644304(f32 frame) {
     mPrevFrame = frame;

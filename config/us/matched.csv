@@ -3244,6 +3244,7 @@ address,name,unit
 006439d8,_ZN6uModel5JointD0Ev,src/engine/uModel
 00643a14,_ZN6uModel5JointD1Ev,src/engine/uModel
 00643a90,_ZN6uModel6Motion11setMotionNoEj,src/engine/uModel
+00643aac,_ZN6uModel6Motion12FUN_00643aacEjii,src/engine/uModel
 00643b1c,_ZN6uModel6Motion4vf10EP14MtPropertyList,src/engine/uModelMotion
 00644300,_ZN6uModel6Motion5MyDTID1Ev,src/engine/uModel
 00644304,_ZN6uModel6Motion12FUN_00644304Ef,src/engine/uModel
