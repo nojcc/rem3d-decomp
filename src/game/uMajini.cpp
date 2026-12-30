@@ -1,7 +1,12 @@
 #include "game/uMajini.h"
+#include "engine/Unk0066de50.h"
 #include "game/classId.h"
 #include "game/getDistanceSq.h"
+#include "game/rCnsWaistControl.h"
 #include "game/sItem.h"
+#include "game/uBioSoundMotionSe.h"
+#include "game/uCameraManage.h"
+#include "game/uCnsWaistControl.h"
 #include "game/uWeapon.h"
 
 #include <string.h>
@@ -168,6 +173,56 @@ uMajini::uMajini() : mpWeapon(0), unk138C(0), unk1390(0), unk13A0(0), unk1460(0)
 u32 uMajini::vf94(const Unk00498bf0& hit) {
     return 2;
 }
+
+bool uMajini::vf74(cResource* resource, u32 no) {
+    bool isWaist = resource->getDTI()->isKindOf(rCnsWaistControl::DTI);
+    if (isWaist) {
+        mWaistControl.reset(new (16) uCnsWaistControl);
+        mWaistRotate = DAT_008be5b0;
+        mWaistControl->FUN_00510db8(static_cast<rCnsWaistControl*>(resource));
+    }
+    return uMerceEnemy::vf74(resource, no);
+}
+
+#ifdef NON_MATCHING
+// The original keeps the last argument of FUN_004fa7a0, a zero, in r7 for the three calls.
+bool uMajini::FUN_00578c80(u32 no, u32 attr, f32 interp, f32 frame, f32 speed) {
+    FUN_004f9e5c();
+    u32 bank = (no & 0xff00) >> 8;
+    if (bank == 7) {
+        if ((FUN_006fc83c() & 0xf00f00f0) == ID_MAJINI_EVIL_BELIEVER) {
+            FUN_004fa7a0(1, no & 0xff, 0);
+        } else {
+            FUN_004fa7a0(0, no & 0xff, 0);
+        }
+    } else if (no == 0x518) {
+        FUN_004fa7a0(2, 0, 0);
+    }
+    return uCharaBase::vf68(0, no, attr, interp, frame, speed);
+}
+#endif
+
+#ifdef NON_MATCHING
+// The original compares with 127 as an immediate both times; here the constant is kept in a register.
+void uMajini::vf88() {
+    uMerceEnemy::vf88();
+    s32 random = DAT_0090dc70.FUN_0066dd6c();
+    unk111C = random < 0 ? -random : random;
+    if (mpWeapon) {
+        if (!(mpWeapon->mBeFlag == 2 || mpWeapon->mBeFlag == 1) || mpWeapon->mMoveLine == 127) {
+            if (mpWeapon->FUN_006fc83c() == ID_WP_DYNAMITE || mpWeapon->FUN_006fc83c() == ID_WP_DYNAMITE2) {
+                mpWeapon->mMotionSe->FUN_005ad1fc();
+            }
+            mpWeapon = 0;
+        }
+    }
+    if (unk138C) {
+        if (!(unk138C->mBeFlag == 2 || unk138C->mBeFlag == 1) || unk138C->mMoveLine == 127) {
+            unk138C = 0;
+        }
+    }
+}
+#endif
 
 void uMajini::vfC0(s32 state) {
     u32 no = 0;

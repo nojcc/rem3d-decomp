@@ -2733,6 +2733,7 @@ vaddr,name,mangled
 00510d4c,mercs::uCnsGlobalOffset::vf58,_ZN5mercs16uCnsGlobalOffset4vf58Ev
 00510d78,mercs::uCnsGlobalOffset::~uCnsGlobalOffset,_ZN5mercs16uCnsGlobalOffsetD0Ev
 00510db0,mercs::uCnsWaistControl::vf64,_ZN5mercs16uCnsWaistControl4vf64Ev
+00510db8,mercs::uCnsWaistControl::FUN_00510db8,_ZN5mercs16uCnsWaistControl12FUN_00510db8EPNS_16rCnsWaistControlE
 00510fdc,mercs::uCnsWaistControl::FUN_00510fdc,_ZN5mercs16uCnsWaistControl12FUN_00510fdcEf
 0051104c,mercs::uCnsWaistControl::FUN_0051104c,_ZN5mercs16uCnsWaistControl12FUN_0051104cEi
 0051108c,mercs::uCnsWaistControl::vf10,_ZN5mercs16uCnsWaistControl4vf10EP14MtPropertyList
@@ -2752,6 +2753,7 @@ vaddr,name,mangled
 00511a2c,mercs::uCnsWaistControl::uCnsWaistControl,_ZN5mercs16uCnsWaistControlC1Ev
 00511aac,mercs::uCnsWaistControl::~uCnsWaistControl,_ZN5mercs16uCnsWaistControlD0Ev
 00511ad8,mercs::uCnsWaistControl::~uCnsWaistControl,_ZN5mercs16uCnsWaistControlD1Ev
+00511be0,mercs::uCnsWaistControl::operator new,_ZN5mercs16uCnsWaistControlnwEjj
 00511c18,mercs::uMerceGatlinggun::vfD4,_ZN5mercs16uMerceGatlinggun4vfD4ERKNS_11Unk00498bf0E
 00511d48,mercs::uMerceGatlinggun::vfD8,_ZN5mercs16uMerceGatlinggun4vfD8ERKNS_11Unk00498bf0Ef
 00511ec4,mercs::uMerceGatlinggun::vfD0,_ZN5mercs16uMerceGatlinggun4vfD0ERKNS_11Unk00498bf0E
@@ -3438,6 +3440,8 @@ vaddr,name,mangled
 00577b84,mercs::uMajini::vf94,_ZN5mercs7uMajini4vf94ERKNS_11Unk00498bf0E
 00577b8c,mercs::uMajini::vfE0,_ZN5mercs7uMajini4vfE0Ej
 005788e4,mercs::uMajini::FUN_005788e4,_ZN5mercs7uMajini12FUN_005788e4Ej
+00578934,mercs::uMajini::vf74,_ZN5mercs7uMajini4vf74EP9cResourcej
+00578c80,mercs::uMajini::FUN_00578c80,_ZN5mercs7uMajini12FUN_00578c80Ejjfff
 00578f30,mercs::uMajini::FUN_00578f30,_ZN5mercs7uMajini12FUN_00578f30Ev
 0057d4b8,mercs::uMajini::FUN_0057d4b8,_ZN5mercs7uMajini12FUN_0057d4b8Ej
 0057e1e4,mercs::uMajini::vfC0,_ZN5mercs7uMajini4vfC0Ei
@@ -3447,6 +3451,7 @@ vaddr,name,mangled
 0057e6f8,mercs::uMajini::vfC4,_ZN5mercs7uMajini4vfC4Ei
 0057e77c,mercs::uMajini::FUN_0057e77c,_ZN5mercs7uMajini12FUN_0057e77cEb
 0057e9c8,mercs::uMajini::FUN_0057e9c8,_ZN5mercs7uMajini12FUN_0057e9c8Ev
+005803dc,mercs::uMajini::vf88,_ZN5mercs7uMajini4vf88Ev
 00581434,mercs::uMajini::uMajini,_ZN5mercs7uMajiniC1Ev
 005819f4,mercs::uPlayer::vf98,_ZN5mercs7uPlayer4vf98ERKNS_11Unk00498bf0E
 00581b3c,mercs::uPlayer::FUN_00581b3c,_ZN5mercs7uPlayer12FUN_00581b3cEb

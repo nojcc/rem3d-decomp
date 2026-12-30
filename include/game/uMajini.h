@@ -53,7 +53,8 @@ class uMajini : public uMerceEnemy {
     void FUN_00575bd4(); // probably clears flags of unkCB0 by the state
     void FUN_005740cc(); // probably puts the second weapon away if it is a grenade
     bool FUN_00576408(u32 no, u32 attr, f32 interp, f32 frame, f32 speed); // probably plays a motion
-    u32 FUN_005788e4(u32 no);     // probably the number of a motion in the bank it uses
+    u32 FUN_005788e4(u32 no); // probably the number of a motion in the bank it uses
+    bool FUN_00578c80(u32 no, u32 attr, f32 interp, f32 frame, f32 speed); // probably plays a motion with its voice
     bool FUN_00578f30();          // probably whether the target is within walking range of a parasite
     void FUN_0057d4b8(u32 id);    // probably sets the second weapon, if the first allows it
     void FUN_0057e2f0(bool on);   // probably starts or ends the effects of its weapon
@@ -109,6 +110,7 @@ class uMajini : public uMerceEnemy {
     u32 unk1460;
     f32 unk1464;
     OwnedPtr<uCnsWaistControl> mWaistControl;
+    u32 unk146C;
     MtVector2 mWaistRotate;
     cNeckControl unk1478; // turns the neck
     u32 unk1570;

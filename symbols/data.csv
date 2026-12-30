@@ -1426,6 +1426,7 @@ vaddr,name,unit
 008d77dc,_ZN5mercs12cSwitchParts3DTIE,
 008d7800,_ZN5mercs12rSwitchParts3DTIE,
 008d7824,_ZN5mercs12cSwitchParam3DTIE,
+008d7848,_ZN5mercs16rCnsWaistControl3DTIE,
 008d786c,_ZN5mercs16uCnsWaistControl3DTIE,
 008d7890,_ZN5mercs8uCnsBase3DTIE,
 008d78b4,_ZN5mercs14uCnsRotateBase3DTIE,

@@ -51,6 +51,8 @@ uCnsWaistControl::~uCnsWaistControl() {
 MT_NEW_INSTANCE(uCnsWaistControl)
 #endif
 
+MT_ALIGNED_NEW(uCnsWaistControl)
+
 // The file's constants begin with a word whose source is not known, so the offsets into them differ.
 #ifdef NON_MATCHING
 void uCnsWaistControl::vf10(MtPropertyList* list) {

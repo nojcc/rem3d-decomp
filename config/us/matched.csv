@@ -2113,6 +2113,7 @@ address,name,unit
 00511710,_ZN5mercs16uCnsWaistControl4vf54EPN6uModel5JointEPS1_,src/game/uCnsWaistControl
 00511aac,_ZN5mercs16uCnsWaistControlD0Ev,src/game/uCnsWaistControl
 00511ad8,_ZN5mercs16uCnsWaistControlD1Ev,src/game/uCnsWaistControl
+00511be0,_ZN5mercs16uCnsWaistControlnwEjj,src/game/uCnsWaistControl
 00511d48,_ZN5mercs16uMerceGatlinggun4vfD8ERKNS_11Unk00498bf0Ef,src/game/uMerceGatlinggun
 00511ec4,_ZN5mercs16uMerceGatlinggun4vfD0ERKNS_11Unk00498bf0E,src/game/uMerceGatlinggun
 00513190,_ZN5mercs16uMercePopokarimu12FUN_00513190Ev,src/game/uMercePopokarimu
@@ -2630,6 +2631,7 @@ address,name,unit
 00577b84,_ZN5mercs7uMajini4vf94ERKNS_11Unk00498bf0E,src/game/uMajini
 00577b8c,_ZN5mercs7uMajini4vfE0Ej,src/game/uMajini
 005788e4,_ZN5mercs7uMajini12FUN_005788e4Ej,src/game/uMajini
+00578934,_ZN5mercs7uMajini4vf74EP9cResourcej,src/game/uMajini
 0057d4b8,_ZN5mercs7uMajini12FUN_0057d4b8Ej,src/game/uMajini
 0057e1e4,_ZN5mercs7uMajini4vfC0Ei,src/game/uMajini
 0057e2f0,_ZN5mercs7uMajini12FUN_0057e2f0Eb,src/game/uMajini

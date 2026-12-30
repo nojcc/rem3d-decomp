@@ -22,12 +22,18 @@ struct MtFloat3 {
     MtFloat3& operator=(const MtVector3& v);
 };
 
+// Made from another one it is copied as a whole; an assignment goes component by component.
 struct MtVector2 {
     f32 x, y;
 
     MtVector2() {
     }
     MtVector2(f32 x, f32 y) : x(x), y(y) {
+    }
+    MtVector2& operator=(const MtVector2& v) {
+        x = v.x;
+        y = v.y;
+        return *this;
     }
 };
 

@@ -86,8 +86,8 @@ void uFade::vf18() {
     unk34 = 0x07fffffe;
     unk32 = 6;
     unk10C = 1;
-    setUnk4C(MtVector2(0.0f, 0.0f));
-    setUnk54(MtVector2(1.0f, 1.0f));
+    setUnk4C(Corner(0.0f, 0.0f));
+    setUnk54(Corner(1.0f, 1.0f));
 }
 
 uFade::uFade() {
