@@ -19,6 +19,107 @@ struct Unk0028b260 {
     MtFloat3 unk60;  // probably where it is
 };
 
+// What a particle's start is told, and what it says back. The name is ours.
+struct Unk002798bc {
+    MtVector3 unk00;  // probably where it starts from
+    u32 unk10_0 : 16; // the same bits as unk0C of the particle
+    u32 unk10_16 : 8;
+    u32 unk10_24 : 1;
+    u32 unk10_25 : 1;
+    u32 unk10_26 : 1;
+    u32 unk10_27 : 1;
+    u32 unk10_28 : 4;
+    u32 unk14_0 : 16;
+    u32 unk14_16 : 16;
+    f32 unk18;
+    f32 unk1C;
+    f32 unk20; // the particle's alpha as its animation starts it
+
+    Unk002798bc() : unk00(DAT_008edab0) {
+        unk10_0 = 0;
+        unk10_16 = 0;
+        unk14_0 = unk14_16 = 0;
+        unk10_24 = unk10_25 = unk10_26 = unk10_27 = 0;
+        unk10_28 = 0;
+        unk18 = unk1C = 0.0f;
+        unk20 = 1.0f;
+    }
+};
+
+// What every particle of a generator has after the start that all have. The name is ours.
+struct Unk002779c4 : public Unk0029262c {
+    char unk40[0xc];
+    u32 unk4C;
+
+    // As it is taken from the free ones. The name is ours.
+    void setUp(u32 number, u32 step) {
+        unk08_16 = number;
+        unk0C_24 = 0;
+        unk0C_25 = 1;
+        unk0C_26 = 1;
+        unk10 = step;
+        unk14 = 0;
+        unk4C = 0;
+        unk0C_16 = 0;
+        unk0C_27 = 0;
+    }
+};
+
+// A particle that has a line. The name is ours.
+struct Unk002c9ff8 : public Unk002779c4 {
+    char unk50[0x2c];
+    u32 unk7C_0 : 8; // how the line is drawn
+    u32 unk7C_8 : 8; // how many points it has
+    u32 unk7C_16 : 16;
+};
+
+// A particle of the movement numbered 11. The name is ours.
+struct Unk00276200 : public Unk002779c4 {
+    char unk50[0x10];
+    f32 unk60;
+    f32 unk64;
+    f32 unk68; // probably the size it starts with
+    f32 unk6C; // probably how much that changes
+    f32 unk70; // probably the largest
+
+    void setSize(f32 low, f32 width, f32 step) { // the name is ours
+        unk68 = low;
+        unk6C = step;
+        unk70 = low + width;
+        if (step != 0.0f) {
+            unk10 |= 1;
+        }
+    }
+};
+
+// A particle of the movement numbered 23. The name is ours.
+struct Unk00276304 : public Unk002779c4 {
+    char unk50[0xb0];
+    MtVector3 unk100;
+    MtVector3 unk110;
+    MtVector3 unk120;
+};
+
+// What a particle of the movement numbered 11 takes its size from: the generator's own, or the one in the resource.
+// The names are ours.
+struct Unk0027620c {
+    u32 unk00;
+    f32 unk04;
+    MtRange unk08;
+};
+
+struct Unk00276240 {
+    char unk00[0x40];
+    MtRange unk40;
+    f32 unk48;
+};
+
+// What the generator keeps for one joint that it follows. The name is ours.
+struct Unk00296888 {
+    MtVector3 unk00;    // probably a point beside the joint
+    MtVector3 unk10[2]; // the same turned by the joint, for this step and the one before
+};
+
 class cParticleGenerator : public cParticleManager {
     MT_CLASS(cParticleGenerator)
 
@@ -44,6 +145,87 @@ class cParticleGenerator : public cParticleManager {
     virtual void vf54(cDraw* context, s32 alpha, void* buffer);
 
     u32 FUN_00278d0c(cDraw* context); // probably the level of detail it is drawn at
+
+    bool FUN_00275bdc(Unk0029262c* particle, f32 arg); // starts a new particle; false if there is to be none
+    void FUN_00276444();                               // steps the live particles
+    Unk0029262c* FUN_002779c4(u32 value);              // takes a free particle
+    void FUN_00277dac();
+    void FUN_00277f88();
+    bool FUN_002798bc(Unk0029262c* particle, Unk0028b260* record, Unk002798bc* info, u32 arg);
+    void FUN_00286490(bool first);
+    bool FUN_00297a40(); // whether a particle is to be started in this step
+    void FUN_00297b40(Unk0029262c* particle, const rEffectList::Unk00297b40* line, u32 arg);
+    void FUN_00297f28(Unk0029262c* particle);
+    void FUN_0029815c(Unk0029262c* particle);
+    void FUN_0029c018(Unk0029262c* particle, MtVector3* first, MtVector3* second, const MtRange* firstRange,
+                      const MtRange* secondRange, u32 offset);
+    void FUN_0029c298(Unk0028b260* record, u32 arg);
+    void FUN_002a4340(Unk0029262c* particle); // steps one particle
+    void FUN_002a44e0();
+    void FUN_002a4dac();
+    void FUN_002ab6b8(Unk0029262c* particle, const rEffectList::Unk00297b40* line, u32 arg);
+    void FUN_002abaa0(Unk0029262c* particle, const rEffectList::Unk00297b40* line, u32 arg);
+    void FUN_002c5a44();
+    void FUN_002c9ff8(const rEffectList::Unk00297b40* line); // steps particles that have lines
+    void FUN_002ca104();
+    void FUN_002dbcb0();
+    void FUN_002dbdbc();
+
+    // The starts of a particle, one for each way of starting.
+    void FUN_002891d4(Unk0029262c* particle, Unk0028b260* record, u32 arg);
+    void FUN_002899b0(Unk0029262c* particle, Unk0028b260* record, u32 arg);
+    void FUN_0029183c(Unk0029262c* particle, Unk0028b260* record, Unk002798bc* info, u32 arg);
+    void FUN_002a3060(Unk0029262c* particle, Unk0028b260* record, u32 arg);
+    void FUN_002a3360(Unk0029262c* particle, Unk0028b260* record, u32 arg);
+    void FUN_002a980c(Unk0029262c* particle, Unk0028b260* record, Unk002798bc* info, u32 arg);
+    void FUN_002aa04c(Unk0029262c* particle, Unk0028b260* record, u32 arg);
+    void FUN_002adacc(Unk0029262c* particle, Unk0028b260* record, Unk002798bc* info, u32 arg);
+    void FUN_002ae278(Unk0029262c* particle, Unk0028b260* record, Unk002798bc* info, u32 arg);
+    void FUN_002b4518(Unk0029262c* particle, Unk0028b260* record, u32 arg);
+    void FUN_002bf0ec(Unk0029262c* particle, Unk0028b260* record, Unk002798bc* info, u32 arg);
+    void FUN_0029c510(Unk0029262c* particle, Unk0028b260* record, Unk002798bc* info, u32 arg);
+
+    // The starts of a particle's movement, one for each way of moving.
+    void FUN_0027c8a0(Unk0029262c* particle, Unk002798bc* info);
+    void FUN_002822c4(Unk0029262c* particle, Unk002798bc* info);
+    void FUN_00282748(Unk0029262c* particle, Unk002798bc* info);
+    void FUN_00285edc(Unk0029262c* particle, Unk002798bc* info);
+    void FUN_0028a16c(Unk0029262c* particle, Unk002798bc* info);
+    void FUN_0028a6bc(Unk0029262c* particle, Unk002798bc* info);
+    void FUN_00291990(Unk0029262c* particle, Unk002798bc* info);
+    void FUN_0029487c(Unk0029262c* particle, Unk002798bc* info);
+    void FUN_00295588(Unk0029262c* particle, Unk002798bc* info);
+    void FUN_00295a00(Unk0029262c* particle, Unk002798bc* info);
+    void FUN_0029b9d0(Unk0029262c* particle, Unk002798bc* info);
+    void FUN_002aa07c(Unk0029262c* particle, Unk002798bc* info);
+    void FUN_002aec10(Unk0029262c* particle, Unk002798bc* info);
+
+    // The steps of a particle, one for each way of stepping.
+    void FUN_002922f0(Unk0029262c* particle, Unk0028b260* record, u32 arg);
+    void FUN_002aa984(Unk0029262c* particle, Unk0028b260* record, u32 arg);
+    void FUN_002afca8(Unk0029262c* particle, Unk0028b260* record, u32 arg);
+    void FUN_002b0294(Unk0029262c* particle, Unk0028b260* record, u32 arg);
+    void FUN_002bf858(Unk0029262c* particle, Unk0028b260* record, u32 arg);
+    bool FUN_0029cb04(Unk0029262c* particle, Unk0028b260* record, u32 arg);
+
+    // The record that moves a particle, in the memory at unk20. The name is ours.
+    Unk0028b260* moveRecord(const Unk0029262c* particle) const {
+        return reinterpret_cast<Unk0028b260*>(unk20 + (unkC0 + unkD0_16 * particle->unk08_0));
+    }
+
+    // Where the animation of a particle has got to, in the same memory. The name is ours.
+    Unk0025d224* animState(const Unk0029262c* particle) const {
+        return reinterpret_cast<Unk0025d224*>(unk20 + (unkBC + unkD0_0 * particle->unk08_0));
+    }
+
+    // A particle's life, out of the number and the range above it. The name is ours.
+    u32 randomLife() {
+        if (unkE4_24) {
+            const u32 value = DAT_008b6588[++unk48 & 0xfff];
+            return unkE4_16 + value % unkE4_24;
+        }
+        return unkE4_16;
+    }
 
     // Takes the particle out of the live ones, puts it with the free ones and hands back the one after it.
     Unk0029262c* FUN_00277d18(Unk0029262c* particle);
@@ -129,7 +311,9 @@ class cParticleGenerator : public cParticleManager {
     u32 unkD0_16 : 16; // the size of a record that moves one
     u32 unkD4_0 : 16;
     u32 unkD4_16 : 16; // the flags a particle starts with
-    char unkD8[8];
+    u32 unkD8_0 : 16;
+    u32 unkD8_16 : 16; // the steps still to wait
+    char unkDC[4];
     u32 unkE0_0 : 8;
     u32 unkE0_8 : 4; // probably the kind of the level of detail
     u32 unkE0_12 : 16;
@@ -141,15 +325,15 @@ class cParticleGenerator : public cParticleManager {
     u32 unkE4_11 : 3;
     u32 unkE4_14 : 1;
     u32 unkE4_15 : 1;
-    u32 unkE4_16 : 8; // a particle's life
-    u32 unkE4_24 : 8; // and the range above it
-    u8* unkE8;        // memory of its own
-    u8* unkEC;        // probably parts of it, as is unkF0
+    u32 unkE4_16 : 8;   // a particle's life
+    u32 unkE4_24 : 8;   // and the range above it
+    u8* unkE8;          // memory of its own
+    Unk00296888* unkEC; // probably parts of it, as is unkF0
     u8* unkF0;
     u32 unkF4;
     u32 unkF8;
     u32 unkFC;
-    u32 unk100;
+    const Unk0027620c* unk100;
     u32 unk104;
     f32 unk108[20];
     MtVector3 unk158;

@@ -101,6 +101,9 @@ void cParticleManager::vf30() {
     unk94 = mpEffect->unk108;
 }
 
+void cParticleManager::emptyHook() {
+}
+
 bool cParticleManager::vf3C() {
     return true;
 }

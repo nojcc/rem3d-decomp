@@ -48,7 +48,10 @@ class cParticleManager : public MtObject {
     struct Unk0025d194 : public rEffectList::Unk00 {
         char unk14[0x2c];
         MtRange unk40;
-        char unk48[0x64];
+        char unk48[0x34];
+        u32 unk7C_0 : 8; // probably the shape that particles start in
+        u32 unk7C_8 : 24;
+        char unk80[0x2c];
         u32 unkAC; // the frames a trail waits before it starts again, and the range above them
     };
 
@@ -73,6 +76,9 @@ class cParticleManager : public MtObject {
     virtual void vf54(cDraw* context, s32 alpha, void* buffer) = 0; // draws
 
     void FUN_0025d100();
+    // An empty function: it is called where a wait for a particle ends and where a manager is done, and only the nops
+    // of the calls are left of it. The name is ours.
+    void emptyHook();
     static void FUN_0069743c(Unk0029262c* particle); // probably lets go of what the particle holds
     void setJointNo(u32 no) {                        // the name is ours
         unk18_0 = no;
