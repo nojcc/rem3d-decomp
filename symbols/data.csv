@@ -180,6 +180,7 @@ vaddr,name,unit
 008386e8,.constdata,src/engine/uMovie
 008388e0,.constdata,src/engine/rSoundAttributeSe
 00838920,.constdata,src/engine/rSoundMotionSe
+008389b8,.constdata,src/engine/uSoundMotionSe
 00838a38,.constdata,src/engine/uSoundSe
 00838ab8,.constdata,src/engine/uSoundStream
 00838b28,.constdata,src/engine/cAIFSM
@@ -423,6 +424,7 @@ vaddr,name,unit
 0085b564,_ZTV14rSoundSequence,
 0085b5e4,_ZTV14uEffectEmitter,
 0085b7cc,_ZTV14uSchedulerEdit,
+0085b814,_ZTV14uSoundMotionSe,
 0085b86c,_ZTV14uSoundSequence,
 0085b8fc,_ZTV14uUniformShadow,
 0085b984,_ZTV15MtHeapAllocator,
@@ -672,6 +674,7 @@ vaddr,name,unit
 008617d4,_ZTVN14rSoundMotionSe5MyDTIE,
 008617e8,_ZTVN14rSoundSequence5MyDTIE,
 008618ec,_ZTVN14uSchedulerEdit5MyDTIE,
+00861900,_ZTVN14uSoundMotionSe5MyDTIE,
 00861914,_ZTVN14uSoundSequence5MyDTIE,
 00861ad4,_ZTVN15MtCollisionUtil13MtArrayCustomE,
 00861b78,_ZTV11Unk007ce190IN10sCollision19cSbcMoveReserveInfoEE,
@@ -1834,6 +1837,7 @@ vaddr,name,unit
 0090deec,_ZN20rSoundAttributeSeXml3DTIE,
 0090df10,_ZN14rSoundMotionSe3DTIE,
 0090df34,_ZN14rSoundMotionSe18cSoundMotionSeData3DTIE,
+0090df58,_ZN14uSoundMotionSe3DTIE,
 0090df7c,_ZN8uSoundSe3DTIE,
 0090dfa0,_ZN12uSoundStream3DTIE,
 0090dfc4,_ZN10cAIFSMData3DTIE,

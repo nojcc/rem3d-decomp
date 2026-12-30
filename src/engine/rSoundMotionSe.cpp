@@ -29,13 +29,13 @@ void rSoundMotionSe::cSoundMotionSeData::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "SoundRequest", "resource",
                                   reinterpret_cast<MtProperty::GetResource>(&cSoundMotionSeData::FUN_00232a88),
                                   static_cast<MtProperty::SetResource>(&cSoundMotionSeData::FUN_00232a90)));
-    list->FUN_002234b8(MtProperty(this, "UniqueID", &mUniqueID));
-    list->FUN_002234b8(MtProperty(this, "SeReqID", &mSeReqID));
-    list->FUN_002234b8(MtProperty(this, "SeJointID", &mSeJointID));
-    list->FUN_002234b8(MtProperty(this, "SeJointAttachFlag", &mSeJointAttachFlag));
-    list->FUN_002234b8(MtProperty(this, "UpOfsetY", &mUpOfsetY));
-    list->FUN_002234b8(MtProperty(this, "DownOfsetY", &mDownOfsetY));
-    list->FUN_002234b8(MtProperty(this, "FreeWork", &mFreeWork));
+    list->FUN_002234b8(MtProperty(this, "UniqueID", &mParam.mUniqueID));
+    list->FUN_002234b8(MtProperty(this, "SeReqID", &mParam.mSeReqID));
+    list->FUN_002234b8(MtProperty(this, "SeJointID", &mParam.mSeJointID));
+    list->FUN_002234b8(MtProperty(this, "SeJointAttachFlag", &mParam.mSeJointAttachFlag));
+    list->FUN_002234b8(MtProperty(this, "UpOfsetY", &mParam.mUpOfsetY));
+    list->FUN_002234b8(MtProperty(this, "DownOfsetY", &mParam.mDownOfsetY));
+    list->FUN_002234b8(MtProperty(this, "FreeWork", &mParam.mFreeWork));
 }
 
 cResource* rSoundMotionSe::cSoundMotionSeData::FUN_00232a88() {
@@ -52,13 +52,13 @@ void rSoundMotionSe::cSoundMotionSeData::FUN_00232a90(cResource* request) {
 }
 
 rSoundMotionSe::cSoundMotionSeData::cSoundMotionSeData() {
-    mFreeWork = 0;
-    mUniqueID = -1;
-    mSeJointID = -1;
-    mSeReqID = 0;
-    mSeJointAttachFlag = true;
-    mUpOfsetY = 10.0f;
-    mDownOfsetY = -10.0f;
+    mParam.mFreeWork = 0;
+    mParam.mUniqueID = -1;
+    mParam.mSeJointID = -1;
+    mParam.mSeReqID = 0;
+    mParam.mSeJointAttachFlag = true;
+    mParam.mUpOfsetY = 10.0f;
+    mParam.mDownOfsetY = -10.0f;
     strcpy(mPath, "NONE\n");
     mpSoundRequest = 0;
     mComment = "NONE";
@@ -75,8 +75,8 @@ inline void rSoundMotionSe::createIdTable() {
     u32 max = 0;
     for (u32 i = 0; i < count; i++) {
         cSoundMotionSeData* data = static_cast<cSoundMotionSeData*>(mData.mpArray[i]);
-        if (data && static_cast<u16>(data->mUniqueID) > max) {
-            max = static_cast<u16>(data->mUniqueID);
+        if (data && static_cast<u16>(data->mParam.mUniqueID) > max) {
+            max = static_cast<u16>(data->mParam.mUniqueID);
         }
     }
     releaseIdTable();
@@ -86,7 +86,7 @@ inline void rSoundMotionSe::createIdTable() {
     for (u32 i = 0; i < count; i++) {
         cSoundMotionSeData* data = static_cast<cSoundMotionSeData*>(mData.mpArray[i]);
         if (data) {
-            mpIdTable[data->mUniqueID] = i;
+            mpIdTable[data->mParam.mUniqueID] = i;
         }
     }
 }
@@ -115,7 +115,7 @@ bool rSoundMotionSe::vf2C(MtStream& stream) {
 }
 #endif
 
-rSoundMotionSe::cSoundMotionSeData* rSoundMotionSe::FUN_00232c44(u32 id) {
+rSoundMotionSe::cSoundMotionSeData* rSoundMotionSe::FUN_00232c44(u16 id) {
     if (id >= mIdNum) {
         return 0;
     }

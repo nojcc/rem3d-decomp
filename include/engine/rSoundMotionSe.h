@@ -23,13 +23,23 @@ class rSoundMotionSe : public cResource {
         cResource* FUN_00232a88();
         void FUN_00232a90(cResource* request);
 
-        bool mSeJointAttachFlag;
-        s16 mUniqueID;
-        u32 mSeReqID;
-        s32 mSeJointID;
-        f32 mUpOfsetY;
-        f32 mDownOfsetY;
-        u32 mFreeWork;
+        // The settings that playing a sound reads. The name of the structure and of the member are ours.
+        struct Param {
+            bool mSeJointAttachFlag;
+            s16 mUniqueID;
+            u32 mSeReqID;
+            s32 mSeJointID;
+            f32 mUpOfsetY;
+            f32 mDownOfsetY;
+            u32 mFreeWork;
+        };
+
+        // The name is ours.
+        Param* getParam() {
+            return &mParam;
+        }
+
+        Param mParam;
         char mPath[0x40];          // the path of the sound request; the name is ours
         cResource* mpSoundRequest; // probably; the name is ours
         MtString mComment;
@@ -59,7 +69,7 @@ class rSoundMotionSe : public cResource {
     virtual void vf38();
     virtual void vf3C();
 
-    cSoundMotionSeData* FUN_00232c44(u32 id); // the sound with the number, or 0
+    cSoundMotionSeData* FUN_00232c44(u16 id); // the sound with the number, or 0
 
     // The sound at the place in the list, or 0. The name is ours.
     cSoundMotionSeData* getData(u32 index) const {
