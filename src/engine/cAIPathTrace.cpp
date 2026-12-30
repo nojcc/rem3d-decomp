@@ -264,6 +264,52 @@ void cAIFieldPathTrace::vf18(cAITaskJobPrimList* list) {
         new (16) cAITaskJobPrim(this, static_cast<void (MtObject::*)()>(&cAIFieldPathTrace::FUN_00268074), 1));
 }
 
+void cAINavMultiPathTrace::FUN_002fe41c() {
+    if (unk120 == 1 || unk120 == 4) {
+        cAISvPathManager* manager =
+            unk158 ? unk1FC
+                   : static_cast<cAISvPathManager*>(sAI::getInstance()->FUN_00467908(&cAISvPathManager::DTI, 0));
+        if (!manager) {
+            FUN_0064e938();
+            return;
+        }
+        unk58 = manager->unk20;
+        if (!searchOn()) {
+            FUN_0064e938();
+            return;
+        }
+    } else if (unk120 == 2) {
+        if (unk18D != true) {
+            FUN_0064e8bc();
+        } else {
+            FUN_0064e938();
+        }
+        return;
+    }
+    unk120 = FUN_0030014c();
+    if (unk120 == 2) {
+        if (unk18D == true) {
+            FUN_0064e938();
+        } else {
+            FUN_0064e8bc();
+        }
+    }
+    if (unk120 & 0x10) {
+        if (mpStartNode == mpEndNode) {
+            unk120 = 0x50;
+        }
+        FUN_0064e938();
+    }
+}
+
+void cAINavMultiPathTrace::FUN_002fe238() {
+    if (unk120 == 2) {
+        FUN_002fe6e4(mStartPos);
+        unk104 = 1;
+    }
+    FUN_0064e938();
+}
+
 void cAINavMultiPathTrace::vf40(MtObject* node, f32* cost) {
     const Unk002fe26c* place = static_cast<const Unk002fe26c*>(node);
     if (place->isNode()) {
