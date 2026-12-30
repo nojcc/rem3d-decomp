@@ -916,6 +916,7 @@ address,name,unit
 002559d8,_ZN16MtBlockAllocator8memAllocEjjj,src/engine/MtAllocator
 002559e4,_ZN16MtBlockAllocatorD0Ev,src/engine/MtAllocator
 0025e010,_ZN16cParticleManager5MyDTID1Ev,src/engine/cParticleManager
+002674a0,_ZN17CoprocessorObjectD0Ev,src/engine/CoprocessorObject
 002676a4,_ZN17MtGeomLineSegment4vf10EP14MtPropertyList,src/engine/MtGeomLineSegment
 0026799c,_ZN17MtGeomLineSegment4vf30ERK10MtGeometry,src/engine/MtGeomLineSegment
 002679e8,_ZN17MtGeomLineSegment4vf18ER11Unk002223f4,src/engine/MtGeomLineSegment
@@ -3098,6 +3099,19 @@ address,name,unit
 00621404,_ZN6sScene12FUN_00621404EPKvS1_,src/engine/sScene
 00621938,_ZN6sSceneD0Ev,src/engine/sScene
 00621964,_ZN6sSceneD1Ev,src/engine/sScene
+00621af8,_ZN6uChain12FUN_00621af8Ev,src/engine/uChain
+00621c14,_ZN6uChain4vf50Ev,src/engine/uChain
+00623d04,_ZN6uChain12FUN_00623d04Ev,src/engine/uChain
+00623d0c,_ZN6uChain12FUN_00623d0cEP9cResource,src/engine/uChain
+006248e4,_ZN6uChain12FUN_006248e4Ev,src/engine/uChain
+006248ec,_ZN6uChain12FUN_006248ecEP9cResource,src/engine/uChain
+00624a44,_ZN6uChain12FUN_00624a44Ej,src/engine/uChain
+0062a1b8,_ZN6uChain12FUN_0062a1b8Ev,src/engine/uChain
+0062b214,_ZN6uChain12FUN_0062b214EjjPN10nCollision14cCollisionNodeEjjjjj,src/engine/uChain
+0062b26c,_ZN6uChain12FUN_0062b26cEv,src/engine/uChain
+0062b3ac,_ZN6uChain5MyDTID1Ev,src/engine/uChain
+0062c0ec,_ZN6uChainC1Ev,src/engine/uChain
+0062c2dc,_ZN6uChainD0Ev,src/engine/uChain
 0062e5e4,_ZN6uCnsIK4vf64Ev,src/engine/uCnsIK
 0062ea28,_ZN6uCnsIK12FUN_0062ea28Ej,src/engine/uCnsIK
 00630234,_ZN6uCnsIK12FUN_00630234ERK8MtMatrix,src/engine/uCnsIK
@@ -4117,6 +4131,7 @@ address,name,unit
 006c8d44,_ZNK15uCnsJointOffset6getDTIEv,src/engine/uCnsJointOffset
 006c8f50,_ZNK16MtBlockAllocator6getDTIEv,src/engine/MtAllocator
 006ca344,_ZNK16rAIWayPointGraph4Link5MyDTI11newInstanceEv,src/engine/rAIWayPointGraph
+006ca8d8,_ZNK17CoprocessorObject6getDTIEv,src/engine/CoprocessorObject
 006cacc8,_ZNK17MtGeomLineSegment4vf5CERK10MtTriangle,src/engine/MtGeomLineSegment
 006cacd8,_ZNK17MtGeomLineSegment4vf4CERK6MtAABB,src/engine/MtGeomLineSegment
 006cace8,_ZNK17MtGeomLineSegment4vf44ERK8MtSphere,src/engine/MtGeomLineSegment
@@ -5047,6 +5062,8 @@ address,name,unit
 007196f0,_ZNK6sMouse6getDTIEv,src/engine/sMouse
 007197b4,_ZNK6sScene5MyDTI11newInstanceEv,src/engine/sScene
 00719800,_ZNK6sScene6getDTIEv,src/engine/sScene
+0071980c,_ZNK6uChain5MyDTI11newInstanceEv,src/engine/uChain
+00719850,_ZNK6uChain6getDTIEv,src/engine/uChain
 0071985c,_ZNK6uCnsIK12FUN_0071985cEv,src/engine/uCnsIK
 00719864,_ZNK6uCnsIK12FUN_00719864Ev,src/engine/uCnsIK
 0071986c,_ZNK6uCnsIK12FUN_0071986cEv,src/engine/uCnsIK
@@ -5318,6 +5335,7 @@ address,name,unit
 007355e8,__sti___9_uFade_cpp,src/game/uFade
 00737afc,__sti___10_rCnsIK_cpp,src/engine/rCnsIK
 00737d48,__sti___10_rModel_cpp,src/engine/rModel
+00738430,__sti___10_uChain_cpp,src/engine/uChain
 0073849c,__sti___10_uCnsIK_cpp,src/engine/uCnsIK
 007385c8,__sti___10_uCoord_cpp,src/engine/uCoord
 00738b74,__sti___8_uFog_cpp,src/engine/uFog

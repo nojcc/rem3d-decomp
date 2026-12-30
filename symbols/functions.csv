@@ -141,6 +141,7 @@ vaddr,name,mangled
 00139aa8,nCollision::cGeometryJointGroup::MyDTI::~MyDTI,_ZN10nCollision19cGeometryJointGroup5MyDTID1Ev
 00139aac,nCollision::cGeometryJointGroup::vf70,_ZN10nCollision19cGeometryJointGroup4vf70EPKS0_bbb
 00139dfc,nCollision::cGeometryJointGroup::cGeometryJointGroup,_ZN10nCollision19cGeometryJointGroupC1EPK5MtDTI
+00139ffc,nCollision::cCollisionNodeObject::FUN_00139ffc,_ZN10nCollision20cCollisionNodeObject12FUN_00139ffcEP10MtGeometryiijjj
 0013b3ac,Unk0013b3ac::FUN_0013b3ac,_ZN11Unk0013b3ac12FUN_0013b3acEv
 0013be1c,nCollision::cScrCollisionMoveMatrix::vf10,_ZN10nCollision23cScrCollisionMoveMatrix4vf10EP14MtPropertyList
 0013cba8,nCollision::cScrCollisionMoveMatrix::cScrCollisionMoveMatrix,_ZN10nCollision23cScrCollisionMoveMatrixC1Ev
@@ -230,6 +231,8 @@ vaddr,name,mangled
 001505d8,sCollision::cSbcMoveMatrix::cSbcMoveMatrix,_ZN10sCollision14cSbcMoveMatrixC1Ev
 001505f0,sCollision::cSbcMoveMatrix::~cSbcMoveMatrix,_ZN10sCollision14cSbcMoveMatrixD0Ev
 00152248,sCollision::FUN_00152248,_ZN10sCollision12FUN_00152248ERK10MtLineEndsRK11Unk0017b300
+00152a88,Unk00152a88::Unk00152a88,_ZN11Unk00152a88C1Ev
+00152a9c,Unk00152a88::~Unk00152a88,_ZN11Unk00152a88D1Ev
 001530cc,sCollision::ScrColInfoBasic::ScrColInfoBasic,_ZN10sCollision15ScrColInfoBasicC1Ev
 00153130,sCollision::ScrColInfoBasic::~ScrColInfoBasic,_ZN10sCollision15ScrColInfoBasicD0Ev
 00153168,sCollision::ScrColInfoBasic::~ScrColInfoBasic,_ZN10sCollision15ScrColInfoBasicD1Ev
@@ -243,6 +246,7 @@ vaddr,name,mangled
 0015bb68,sCollision::ScrColInfoBasicBase::~ScrColInfoBasicBase,_ZN10sCollision19ScrColInfoBasicBaseD0Ev
 0015bcb8,sCollision::cSbcMoveReserveInfo::~cSbcMoveReserveInfo,_ZN10sCollision19cSbcMoveReserveInfoD0Ev
 0015bce0,sCollision::cSbcMoveReserveInfo::~cSbcMoveReserveInfo,_ZN10sCollision19cSbcMoveReserveInfoD1Ev
+0015c184,sCollision::FUN_0015c184,_ZN10sCollision12FUN_0015c184EPN10nCollision20cCollisionNodeObjectEjP8MtObjectMS3_FvjjPNS0_14cCollisionNodeEjjjjjEjj
 0015eb80,sCollision::ScrColInfoCastConvex::~ScrColInfoCastConvex,_ZN10sCollision20ScrColInfoCastConvexD0Ev
 0015ebb8,sCollision::ScrColInfoCastConvex::~ScrColInfoCastConvex,_ZN10sCollision20ScrColInfoCastConvexD1Ev
 00160f04,sCollision::ScrColInfoPreTraverse::~ScrColInfoPreTraverse,_ZN10sCollision21ScrColInfoPreTraverseD0Ev
@@ -263,6 +267,8 @@ vaddr,name,mangled
 00178ab4,sCollision::Sbc::Parts::vf10,_ZN10sCollision3Sbc5Parts4vf10EP14MtPropertyList
 00178f18,sCollision::Sbc::Parts::~Parts,_ZN10sCollision3Sbc5PartsD0Ev
 00178f70,sCollision::Sbc::Sbc,_ZN10sCollision3SbcC1Ev
+0017aefc,sCollision::Node::Node,_ZN10sCollision4NodeC1EP10MtGeometryiij
+0017afac,sCollision::Node::operator new,_ZN10sCollision4NodenwEjj
 0017b088,Unk0017b300::FUN_0017b088,_ZN11Unk0017b30012FUN_0017b088EP8MtObjectMS0_FvvES1_
 0017b0a0,Unk0017b300::FUN_0017b0a0,_ZN11Unk0017b30012FUN_0017b0a0Ejjjj
 0017b0b4,Unk0017b300::FUN_0017b0b4,_ZN11Unk0017b30012FUN_0017b0b4Ejjbb
@@ -279,6 +285,7 @@ vaddr,name,mangled
 0017be18,sCollision::Collider::cNodeListArray::vf10,_ZN10sCollision8Collider14cNodeListArray4vf10EP14MtPropertyList
 0017bf78,sCollision::Collider::vf10,_ZN10sCollision8Collider4vf10EP14MtPropertyList
 0017d4b4,sCollision::vf28,_ZN10sCollision4vf28Ev
+0017d70c,sCollision::FUN_0017d70c,_ZN10sCollision12FUN_0017d70cEPN10nCollision20cCollisionNodeObjectEj
 0017d8ec,sCollision::NodeList::vf10,_ZN10sCollision8NodeList4vf10EP14MtPropertyList
 0017f444,sCollision::NodeList::NodeList,_ZN10sCollision8NodeListC1Ev
 00180228,sCollision::cColArray::cColArray,_ZN10sCollision9cColArrayC1Ev
@@ -1112,6 +1119,13 @@ vaddr,name,mangled
 00238628,uEffectEmitter::setKillNo,_ZN14uEffectEmitter9setKillNoEj
 00238630,uEffectEmitter::uEffectEmitter,_ZN14uEffectEmitterC1Ev
 00238808,uEffectEmitter::~uEffectEmitter,_ZN14uEffectEmitterD0Ev
+002393cc,uJointAnimator::vf10,_ZN14uJointAnimator4vf10EP14MtPropertyList
+00239490,uJointAnimator::FUN_00239490,_ZN14uJointAnimator12FUN_00239490Ev
+00239768,uJointAnimator::vf28,_ZN14uJointAnimator4vf28Ev
+00239770,uJointAnimator::vf18,_ZN14uJointAnimator4vf18Ev
+00239774,uJointAnimator::vf24,_ZN14uJointAnimator4vf24Ev
+00239ab4,uJointAnimator::uJointAnimator,_ZN14uJointAnimatorC1Ev
+00239b48,uJointAnimator::~uJointAnimator,_ZN14uJointAnimatorD1Ev
 0023a58c,uSchedulerEdit::MyDTI::~MyDTI,_ZN14uSchedulerEdit5MyDTID1Ev
 0023a590,uSchedulerEdit::~uSchedulerEdit,_ZN14uSchedulerEditD0Ev
 0023a5c4,uSoundMotionSe::FUN_0023a5c4,_ZN14uSoundMotionSe12FUN_0023a5c4EP14rSoundMotionSe
@@ -1238,6 +1252,9 @@ vaddr,name,mangled
 0025ee78,cRemoteProcedure::cRemoteProcedure,_ZN16cRemoteProcedureC1Ev
 0025f11c,cRemoteProcedure::operator new,_ZN16cRemoteProcedurenwEjj
 00266520,uMultiBlurFilter::FUN_00266520,_ZN16uMultiBlurFilter12FUN_00266520EPKN12uMultiFilter4PassEP9cResource
+00267294,CoprocessorObject::vf10,_ZN17CoprocessorObject4vf10EP14MtPropertyList
+00267428,CoprocessorObject::CoprocessorObject,_ZN17CoprocessorObjectC2Ev
+002674a0,CoprocessorObject::~CoprocessorObject,_ZN17CoprocessorObjectD0Ev
 00267658,Unk00267658::Unk00267658,_ZN11Unk00267658C1Ev
 002676a4,MtGeomLineSegment::vf10,_ZN17MtGeomLineSegment4vf10EP14MtPropertyList
 0026799c,MtGeomLineSegment::vf30,_ZN17MtGeomLineSegment4vf30ERK10MtGeometry
@@ -4028,6 +4045,9 @@ vaddr,name,mangled
 00613650,cAIFSM::cAIFSM,_ZN6cAIFSMC1Ev
 006137b4,cAIFSM::~cAIFSM,_ZN6cAIFSMD0Ev
 00613838,cAIFSM::~cAIFSM,_ZN6cAIFSMD1Ev
+00613e54,uChain::Unk00613e54::Unk00613e54,_ZN6uChain11Unk00613e54C1Ev
+00613e7c,uChain::Unk00613e54::~Unk00613e54,_ZN6uChain11Unk00613e54D1Ev
+00613eac,uChain::Unk00613eac::Unk00613eac,_ZN6uChain11Unk00613eacC1Ev
 00613ef0,rAIFSM::vf10,_ZN6rAIFSM4vf10EP14MtPropertyList
 00614180,rAIFSM::vf2C,_ZN6rAIFSM4vf2CER8MtStream
 006141f8,rAIFSM::MyDTI::~MyDTI,_ZN6rAIFSM5MyDTID1Ev
@@ -4067,6 +4087,30 @@ vaddr,name,mangled
 0062158c,sScene::sScene,_ZN6sSceneC1Ejj
 00621938,sScene::~sScene,_ZN6sSceneD0Ev
 00621964,sScene::~sScene,_ZN6sSceneD1Ev
+00621af8,uChain::FUN_00621af8,_ZN6uChain12FUN_00621af8Ev
+00621c14,uChain::vf50,_ZN6uChain4vf50Ev
+00622d24,uChain::vf4C,_ZN6uChain4vf4CEv
+00622e60,uChain::vf10,_ZN6uChain4vf10EP14MtPropertyList
+00623d04,uChain::FUN_00623d04,_ZN6uChain12FUN_00623d04Ev
+00623d0c,uChain::FUN_00623d0c,_ZN6uChain12FUN_00623d0cEP9cResource
+006248e4,uChain::FUN_006248e4,_ZN6uChain12FUN_006248e4Ev
+006248ec,uChain::FUN_006248ec,_ZN6uChain12FUN_006248ecEP9cResource
+00624a44,uChain::FUN_00624a44,_ZN6uChain12FUN_00624a44Ej
+006273b4,uChain::FUN_006273b4,_ZN6uChain12FUN_006273b4Ev
+006281f8,uChain::FUN_006281f8,_ZN6uChain12FUN_006281f8Ev
+0062a1b8,uChain::FUN_0062a1b8,_ZN6uChain12FUN_0062a1b8Ev
+0062a1c4,uChain::FUN_0062a1c4,_ZN6uChain12FUN_0062a1c4Eb
+0062b214,uChain::FUN_0062b214,_ZN6uChain12FUN_0062b214EjjPN10nCollision14cCollisionNodeEjjjjj
+0062b26c,uChain::FUN_0062b26c,_ZN6uChain12FUN_0062b26cEv
+0062b31c,uChain::vf2C,_ZN6uChain4vf2CEP5cDraw
+0062b324,uChain::vf20,_ZN6uChain4vf20Ev
+0062b3ac,uChain::MyDTI::~MyDTI,_ZN6uChain5MyDTID1Ev
+0062b3b0,uChain::FUN_0062b3b0,_ZN6uChain12FUN_0062b3b0Ev
+0062b534,uChain::FUN_0062b534,_ZN6uChain12FUN_0062b534Ej
+0062bd14,uChain::vf24,_ZN6uChain4vf24Ev
+0062bf14,uChain::FUN_0062bf14,_ZN6uChain12FUN_0062bf14Ej
+0062c0ec,uChain::uChain,_ZN6uChainC1Ev
+0062c2dc,uChain::~uChain,_ZN6uChainD0Ev
 0062e2c4,uCnsIK::vf84,_ZN6uCnsIK4vf84Ev
 0062e5e4,uCnsIK::vf64,_ZN6uCnsIK4vf64Ev
 0062e5ec,uCnsIK::vf60,_ZN6uCnsIK4vf60EP9cResource
@@ -5270,6 +5314,7 @@ vaddr,name,mangled
 006c8ec8,MtBlockAllocator::MyDTI::newInstance,_ZNK16MtBlockAllocator5MyDTI11newInstanceEv
 006c8f50,MtBlockAllocator::getDTI,_ZNK16MtBlockAllocator6getDTIEv
 006ca344,rAIWayPointGraph::Link::MyDTI::newInstance,_ZNK16rAIWayPointGraph4Link5MyDTI11newInstanceEv
+006ca8d8,CoprocessorObject::getDTI,_ZNK17CoprocessorObject6getDTIEv
 006ca930,MtGeomLineSegment::vf88,_ZNK17MtGeomLineSegment4vf88ERK10MtTriangleP8MtRayHit
 006ca988,MtGeomLineSegment::vf6C,_ZNK17MtGeomLineSegment4vf6CERK13MtLineSegmentP8MtRayHit
 006ca9e4,MtGeomLineSegment::vf7C,_ZNK17MtGeomLineSegment4vf7CERK5MtOBBP8MtRayHit
@@ -6249,6 +6294,8 @@ vaddr,name,mangled
 007196f0,sMouse::getDTI,_ZNK6sMouse6getDTIEv
 007197b4,sScene::MyDTI::newInstance,_ZNK6sScene5MyDTI11newInstanceEv
 00719800,sScene::getDTI,_ZNK6sScene6getDTIEv
+0071980c,uChain::MyDTI::newInstance,_ZNK6uChain5MyDTI11newInstanceEv
+00719850,uChain::getDTI,_ZNK6uChain6getDTIEv
 0071985c,uCnsIK::FUN_0071985c,_ZNK6uCnsIK12FUN_0071985cEv
 00719864,uCnsIK::FUN_00719864,_ZNK6uCnsIK12FUN_00719864Ev
 0071986c,uCnsIK::FUN_0071986c,_ZNK6uCnsIK12FUN_0071986cEv

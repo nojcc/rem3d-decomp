@@ -1,0 +1,179 @@
+#ifndef ENGINE_U_CHAIN_H
+#define ENGINE_U_CHAIN_H
+
+#include "engine/CoprocessorObject.h"
+#include "engine/MtGeometry.h"
+#include "engine/Unk00152a88.h"
+#include "engine/cResource.h"
+#include "engine/sCollision.h"
+#include "engine/uJointAnimator.h"
+
+namespace nCollision {
+class cCollisionNode;
+}
+
+// What uChain's "mpChain" holds: the chains and their joints. The class's name is not known, so it is named after
+// uChain's setter; only the members that are used are declared.
+class Unk006248ec : public cResource {
+  public:
+    // A joint of a chain. The size is the step between them.
+    struct Node {
+        u32 unk00; // flags; bit 0: probably the joint does not move
+        u16 mJointNo;
+        u8 unk06;
+        char unk07[0x55];
+    };
+
+    // A chain.
+    struct Info {
+        u8 mNodeNum;
+        u8 unk01;        // probably the kind of chain
+        u32 mNodeOffset; // from this Info to its first Node
+        char unk08[0x18];
+
+        const Node* getNodes() const {
+            return reinterpret_cast<const Node*>(reinterpret_cast<const u8*>(this) + mNodeOffset);
+        }
+    };
+
+    char unk60[0xC];
+    u8 mChainInfoNum;
+    const Info* mpChainInfo;
+    u32 unk74; // probably changes when the file is read again
+};
+
+// What uChain's "mpCollision" holds: the shapes that the chains are pushed out of. Named after uChain's setter.
+class Unk00623d0c : public cResource {
+  public:
+    char unk60[0x8];
+    u32 mColInfoNum;
+    char unk6C[0x8];
+    u32 unk74; // probably changes when the file is read again
+};
+
+// Joints that hang in chains and swing. The names of members are those of the property labels where there is one;
+// the others are named after their offsets.
+class uChain : public uJointAnimator {
+    MT_CLASS(uChain)
+
+    // The members that the property labels give with "mCP." in front. The struct's name is ours.
+    struct CP {
+        u32 mChainInfoNum;
+        u32 mColInfoNum;
+        f32 unk08; // how many frames a step lasts
+        f32 unk0C; // the same of one of mSolve parts of a step
+        f32 mGravity;
+        f32 mSpeedDump;
+        u32 mSolve;
+        bool mTransApplyWorld;
+        bool mExforceFlag;
+        bool mExforceApplyWorld;
+        bool mRandomDumpingFlag;
+        f32 mMotionBlendRatio;
+        MtVector3 mRandomExforce;
+        MtVector3 mConstantExforce;
+        f32 mRandomForceStep;
+        f32 unk4C;
+        f32 unk50;
+        f32 mTimeScale;
+        f32 mLooseRange;
+        f32 mBendRegistRatio;
+    };
+
+    // Probably how a joint of a chain is moving. Named after its constructor.
+    struct Unk00613eac {
+        Unk00613eac();
+
+        char unk00[0x140];
+    };
+
+    // Probably a shape of mpCollision at work. Named after its constructor.
+    struct Unk00613e54 {
+        Unk00613e54();
+        ~Unk00613e54();
+
+        char unk00[0x118];
+    };
+
+    // The piece of work that "mChainJob" shows. Named after its vtable.
+    class Unk0085e924 : public CoprocessorObject {
+      public:
+        virtual void vf18();
+        virtual void vf1C();
+        virtual void vf20();
+    };
+
+    uChain();
+    virtual ~uChain();
+    virtual void vf10(MtPropertyList* list);
+    virtual void vf20();
+    virtual void vf24();
+    virtual void vf2C(cDraw* context);
+    // The original has zero in the slots of vf40, vf44 and vf48: nothing is known of their bodies.
+    virtual void vf40();
+    virtual void vf44();
+    virtual void vf48();
+    virtual void vf4C(); // puts the joints that were worked out on the model
+    virtual void vf50(); // works out every chain
+
+    // The accessors of "mpChain", "mpCollision" and "mColliderCollision".
+    cResource* FUN_006248e4();
+    void FUN_006248ec(cResource* resource);
+    cResource* FUN_00623d04();
+    void FUN_00623d0c(cResource* resource);
+    s8 FUN_0062a1b8();
+    void FUN_0062a1c4(bool value);
+
+    bool FUN_00621af8(); // whether the chains can be worked out, after taking up what changed
+    void FUN_00623dd8();
+    void FUN_00624620();
+    void FUN_00624a44(u32 num); // the event "StabilizeForDemo"
+    void FUN_00624fb0();
+    void FUN_006273b4();
+    void FUN_006281f8();
+    void FUN_0062a210();
+    void FUN_0062b26c();        // makes mpColliderNode
+    void FUN_0062b3b0();        // the event "Restart"
+    void FUN_0062b534(u32 no);  // works out a chain
+    void FUN_0062bf14(u32 num); // the event "Stabilize"
+    // Called for each thing mpColliderNode meets.
+    void FUN_0062b214(u32 a, u32 b, nCollision::cCollisionNode* node, u32 c, u32 d, u32 e, u32 f, u32 index);
+
+    // Deletes mpColliderNode. The name is ours.
+    void deleteColliderNode();
+
+    Unk006248ec* mpChain;
+    u32 unk5C;             // mpChain's unk74, to see it change
+    Unk00613eac** mpNodes; // for each chain
+    CP mCP;
+    u32 unkC8;       // how many steps "Stabilize" is to take before the next one
+    MtVector3 unkD0; // the model's place at the last step
+    MtVector3 unkE0; // how far the model has moved since
+    MtMatrix unkF0;  // the model's rotation
+    char unk130[0x28];
+    bool mScrCollision;
+    s8 mColliderCollision;
+    u32 mSbcType;
+    u32 mSbcFilter;
+    Unk00152a88 unk164;
+    u32 mColliderType;
+    u32 mColliderFilter;
+    uModel* mpColModel;
+    uModel* unk17C; // probably the model mpCollision was set up for
+    Unk00623d0c* mpCollision;
+    u32 unk184; // mpCollision's unk74
+    Unk00613e54* mpColNodes;
+    bool mStaticColEnable;
+    s32 unk190;
+    MtGeomAABB unk198; // the box around the chains
+    u32 unk1C8;
+    char unk1CC[0x100];
+    sCollision::Node* mpColliderNode;
+    MtGeometry* unk2D0[8]; // what mpColliderNode met in the last step
+    u32 unk2F0;            // how many
+    u32 unk2F4;
+    Unk0085e924 unk2F8;
+    char unkB7C[0x3C];
+};
+
+#endif

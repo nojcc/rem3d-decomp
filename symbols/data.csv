@@ -12,6 +12,7 @@ vaddr,name,unit
 007351fc,__sti___9_sMain_cpp,src/engine/sMain
 007352d0,__sti___9_sUnit_cpp,src/engine/sUnit
 00737afc,__sti___10_rCnsIK_cpp,src/engine/rCnsIK
+00738430,__sti___10_uChain_cpp,src/engine/uChain
 007385c8,__sti___10_uCoord_cpp,src/engine/uCoord
 0073af68,__sti___11_cAITask_cpp,src/engine/cAITask
 0073b15c,__sti___11_cSystem_cpp,src/engine/cSystem
@@ -282,6 +283,7 @@ vaddr,name,unit
 00857380,unk__length_code,
 0085756c,extra_blbits,src/zlib/1.2.3/trees
 008575b8,unk_z_errmsg,
+008583ec,_ZTV10MtGeomAABB,
 0085859c,_ZTV10MtGeomRayY,
 008586e0,_ZTV10cAIFSMData,
 00858700,_ZTV10cAIFSMLink,
@@ -357,6 +359,7 @@ vaddr,name,unit
 0085bc78,_ZTV15rGeometry2Group,
 0085bda0,_ZTV15uCnsJointOffset,
 0085bed0,_ZTV16MtBlockAllocator,
+0085c440,_ZTV17CoprocessorObject,
 0085c4c8,_ZTV17MtGeomLineSegment,
 0085c5d8,_ZTV17cAIFSMNodeProcess,
 0085c65c,_ZTV17cGUIInstAnimation,
@@ -399,12 +402,14 @@ vaddr,name,unit
 0085e3c0,_ZTV6rModel,
 0085e510,_ZTV6sMouse,
 0085e570,_ZTV6sScene,
+0085e5c4,_ZTV6uChain,
 0085e6b8,_ZTV6uCoord,
 0085e768,_ZTV6uModel,
 0085e7e0,_ZTV6uMovie,
 0085e870,_ZTV7MtArray,
 0085e8c8,_ZTV7cAITask,
 0085e8ec,_ZTV7cSystem,
+0085e91c,_ZTVN6uChain11Unk0085e924E,
 0085ea78,_ZTV7sEffect,
 0085eae4,_ZTV7uCamera,
 0085eb34,_ZTV7uEffect,
@@ -1075,6 +1080,7 @@ vaddr,name,unit
 0089abd8,_ZTVN6rCnsIK9JointInfo5MyDTIE,
 0089abec,_ZTVN6rCnsIK9JointInfoE,
 0089accc,_ZTVN6rModel5MyDTIE,
+0089addc,_ZTVN6uChain5MyDTIE,
 0089adf0,_ZTVN6uCnsIK5MyDTIE,
 0089ae04,_ZTVN6uCnsIK9JointInfo5MyDTIE,
 0089ae18,_ZTVN6uCnsIK9JointInfoE,
@@ -1682,6 +1688,7 @@ vaddr,name,unit
 0090fff4,_ZN11uBaseEffect3DTIE,
 00910018,_ZN10uBaseModel3DTIE,
 00910084,_ZN7uCamera3DTIE,
+009100cc,_ZN6uChain3DTIE,
 009100f0,_ZN6uCnsIK3DTIE,
 00910114,_ZN6uCnsIK9uCnsJoint3DTIE,
 00910138,_ZN6uCnsIK9JointInfo3DTIE,
@@ -1757,6 +1764,7 @@ vaddr,name,unit
 00916d14,_ZN18cAITaskJobPrimList3DTIE,
 00916d38,_ZN7cAITask3DTIE,
 00916da4,_ZN11cBlendState3DTIE,
+00916dc8,_ZN17CoprocessorObject3DTIE,
 00916e58,_ZN14cGUIFontFilter3DTIE,
 00916e7c,_ZN20cGUIFontFilterShadow3DTIE,
 00916ee8,_ZN30cGUIFontFilterGradationOverlay3DTIE,
@@ -1831,6 +1839,7 @@ vaddr,name,unit
 009184b8,_ZN12uGrassEffect3DTIE,
 009184dc,_ZN10uGrassWind3DTIE,
 00918524,_ZN19uGrassWindDirection3DTIE,
+00918590,_ZN14uJointAnimator3DTIE,
 009185b4,_ZN7uFilter3DTIE,
 009185d8,_ZN4uFog3DTIE,
 009185fc,_ZN9uColorFog3DTIE,

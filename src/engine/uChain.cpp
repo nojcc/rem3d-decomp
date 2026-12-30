@@ -1,0 +1,308 @@
+#include "engine/uChain.h"
+#include "engine/MtNew.h"
+#include "engine/MtPropertyList.h"
+#include "engine/Unk0017b300.h"
+#include "engine/uModel.h"
+
+uChain::MyDTI uChain::DTI("uChain", dtiOf<uJointAnimator>(), sizeof(uChain));
+
+MT_NEW_INSTANCE(uChain)
+
+uChain::uChain() {
+    unk34 = 0;
+    mpTargetModel = 0;
+    mpChain = 0;
+    mpNodes = 0;
+    mCP.mChainInfoNum = 0;
+    mCP.mColInfoNum = 0;
+    mCP.mGravity = 0.98f;
+    mCP.mSpeedDump = 0.0f;
+    mCP.mSolve = 2;
+    unkD0 = DAT_008edab0;
+    mCP.mTransApplyWorld = true;
+    mCP.mExforceApplyWorld = false;
+    mCP.mExforceFlag = false;
+    mCP.mRandomDumpingFlag = true;
+    mCP.mMotionBlendRatio = 0.0f;
+    mCP.mRandomExforce = DAT_008edab0;
+    mCP.unk50 = 0.0f;
+    mCP.mRandomForceStep = 10.0f;
+    mCP.unk4C = 0.0f;
+    mCP.mConstantExforce = DAT_008edab0;
+    mCP.mTimeScale = 1.0f;
+    mCP.mLooseRange = 0.2f;
+    mCP.mBendRegistRatio = 0.0f;
+    unkC8 = 0;
+    mScrCollision = false;
+    mColliderCollision = 0;
+    mSbcType = 0x7fffffff;
+    mSbcFilter = COLLISION_FILTER;
+    mColliderType = 1;
+    mColliderFilter = COLLISION_FILTER;
+    mpColliderNode = 0;
+    unk17C = 0;
+    mpColModel = 0;
+    mpCollision = 0;
+    mpColNodes = 0;
+    mStaticColEnable = false;
+    unk198.unk10.min = DAT_008edab0;
+    unk198.unk10.max = DAT_008edab0;
+    unk1C8 = 0;
+    mDrawMode = 1;
+    unk2F8.setUnk404(1);
+}
+
+inline void uChain::deleteColliderNode() {
+    if (mpColliderNode) {
+        delete mpColliderNode;
+        mpColliderNode = 0;
+    }
+}
+
+uChain::~uChain() {
+    FUN_006248ec(0);
+    FUN_00623d0c(0);
+    deleteColliderNode();
+}
+
+void uChain::vf50() {
+    for (u32 i = 0; i < mCP.mChainInfoNum; i++) {
+        FUN_0062b534(i);
+    }
+}
+
+// NON_MATCHING: the registers and the order of the loads around the joint index differ.
+#ifdef NON_MATCHING
+void uChain::vf4C() {
+    if (!unk54) {
+        return;
+    }
+    const Unk006248ec::Info* info = mpChain->mpChainInfo;
+    for (u32 i = 0; i < mCP.mChainInfoNum; i++, info++) {
+        const Unk006248ec::Node* node = info->getNodes();
+        for (u32 j = 0; j < info->mNodeNum; j++) {
+            u8 index = unk48[node[j].mJointNo];
+            mpTargetModel->unk25C[index].unk08 = unk40[index].unk00;
+        }
+    }
+}
+#endif
+
+bool uChain::FUN_00621af8() {
+    if (mForcedInvalid) {
+        return false;
+    }
+    if (mpChain && (mpChain->unk74 != unk5C || (mpChain->mState & 0x22))) {
+        FUN_006248ec(mpChain);
+    }
+    if (mpCollision && (mpCollision->unk74 != unk184 || (mpCollision->mState & 0x22))) {
+        FUN_00623d0c(mpCollision);
+    }
+    if (mpTargetModel && mpTargetModel->getBeFlag() != 2 && mpTargetModel->getBeFlag() != 1) {
+        mpTargetModel = 0;
+    }
+    if (mpTargetModel != unk34) {
+        FUN_0062b3b0();
+        unk34 = mpTargetModel;
+    }
+    if (!mpCollision) {
+        mStaticColEnable = false;
+    }
+    if (mpColModel && mpColModel->getBeFlag() != 2 && mpColModel->getBeFlag() != 1) {
+        mpColModel = 0;
+    }
+    if (mpColModel != unk17C) {
+        FUN_0062b3b0();
+        unk17C = mpColModel;
+    }
+    if (!mpTargetModel || !mpChain || !(mpTargetModel->mModelStatus & 1)) {
+        return false;
+    }
+    return true;
+}
+
+// NON_MATCHING: the same code, but the original's constant table starts with an unread pair of zero words, so each
+// of its offsets into the table is 8 larger.
+#ifdef NON_MATCHING
+void uChain::vf10(MtPropertyList* list) {
+    uJointAnimator::vf10(list);
+    list->FUN_002234b8(MtProperty(this, "Chain(basic)", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "mForcedInvalid", &mForcedInvalid, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(
+        MtProperty(this, "mpTargetModel", reinterpret_cast<MtObject**>(&mpTargetModel), MtProperty::ATTR_10));
+    list->FUN_002234b8(MtProperty(this, "mCP.mGravity", &mCP.mGravity));
+    list->FUN_002234b8(MtProperty(this, "mCP.mSpeedDump", &mCP.mSpeedDump));
+    list->FUN_002234b8(MtProperty(this, "mpChain", "resource",
+                                  reinterpret_cast<MtProperty::GetResource>(&uChain::FUN_006248e4),
+                                  static_cast<MtProperty::SetResource>(&uChain::FUN_006248ec)));
+    list->FUN_002234b8(MtProperty(this, "mCP.mChainInfoNum", &mCP.mChainInfoNum, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "Restart", static_cast<MtProperty::Func>(&uChain::FUN_0062b3b0),
+                                  MtProperty::ATTR_BUTTON | MtProperty::ATTR_GROUP));
+    list->FUN_002234b8(MtProperty(this, "Stabilize", static_cast<MtProperty::Event32>(&uChain::FUN_0062bf14), 0, 0x40));
+    list->FUN_002234b8(
+        MtProperty(this, "StabilizeForDemo", static_cast<MtProperty::Event32>(&uChain::FUN_00624a44), 0, 0x10));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+    list->FUN_002234b8(MtProperty(this, "Chain(advanced)", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "mCP.mTransApplyWorld", &mCP.mTransApplyWorld));
+    list->FUN_002234b8(MtProperty(this, "mCP.mExforceFlag", &mCP.mExforceFlag));
+    list->FUN_002234b8(MtProperty(this, "mCP.mExforceApplyWorld", &mCP.mExforceApplyWorld));
+    list->FUN_002234b8(MtProperty(this, "mCP.mRandomDumpingFlag", &mCP.mRandomDumpingFlag));
+    list->FUN_002234b8(MtProperty(this, "mCP.mSolve", &mCP.mSolve));
+    list->FUN_002234b8(MtProperty(this, "mCP.mMotionBlendRatio", &mCP.mMotionBlendRatio));
+    list->FUN_002234b8(MtProperty(this, "mCP.mTimeScale", &mCP.mTimeScale));
+    list->FUN_002234b8(MtProperty(this, "mCP.mLooseRange", &mCP.mLooseRange));
+    list->FUN_002234b8(MtProperty(this, "mCP.mBendRegistRatio", &mCP.mBendRegistRatio));
+    list->FUN_002234b8(MtProperty(this, "mCP.mRandomForceStep", &mCP.mRandomForceStep));
+    list->FUN_002234b8(MtProperty(this, "mCP.mRandomExforce", &mCP.mRandomExforce));
+    list->FUN_002234b8(MtProperty(this, "mCP.mConstantExforce", &mCP.mConstantExforce));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+    list->FUN_002234b8(MtProperty(this, "Collision", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "mScrCollision", &mScrCollision));
+    list->FUN_002234b8(MtProperty(this, "mSbcType", &mSbcType));
+    list->FUN_002234b8(MtProperty(this, "mSbcFilter", &mSbcFilter));
+    list->FUN_002234b8(MtProperty(this, "mStaticColEnable", &mStaticColEnable, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(
+        MtProperty(this, "mColliderCollision", MtProperty::TYPE_BOOL, &uChain::FUN_0062a1b8, &uChain::FUN_0062a1c4));
+    list->FUN_002234b8(
+        MtProperty(this, "mpColliderNode", reinterpret_cast<MtObject**>(&mpColliderNode), MtProperty::ATTR_10));
+    list->FUN_002234b8(MtProperty(this, "mColliderFilter", &mColliderFilter));
+    list->FUN_002234b8(MtProperty(this, "mColliderType", &mColliderType));
+    list->FUN_002234b8(MtProperty(this, "mpColModel", reinterpret_cast<MtObject**>(&mpColModel), MtProperty::ATTR_10));
+    list->FUN_002234b8(MtProperty(this, "mpCollision", "resource",
+                                  reinterpret_cast<MtProperty::GetResource>(&uChain::FUN_00623d04),
+                                  static_cast<MtProperty::SetResource>(&uChain::FUN_00623d0c)));
+    list->FUN_002234b8(MtProperty(this, "mCP.mColInfoNum", &mCP.mColInfoNum, MtProperty::ATTR_READ_ONLY));
+    list->FUN_002234b8(MtProperty(this, "mChainJob", unk2F8));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
+}
+#endif
+
+cResource* uChain::FUN_00623d04() {
+    return mpCollision;
+}
+
+void uChain::FUN_00623d0c(cResource* resource) {
+    if (mpCollision) {
+        mpCollision->FUN_00697960();
+        mpCollision = 0;
+        delete[] mpColNodes;
+        mpColNodes = 0;
+        mCP.mColInfoNum = 0;
+    }
+    mpCollision = static_cast<Unk00623d0c*>(resource);
+    if (mpCollision) {
+        mpCollision->FUN_00697924();
+        u32 num = mpCollision->mColInfoNum;
+        mCP.mColInfoNum = num;
+        unk184 = mpCollision->unk74;
+        if (num) {
+            mpColNodes = new ((Unk00722300())) Unk00613e54[num];
+            if (!mpColNodes) {
+                mForcedInvalid = true;
+                return;
+            }
+            FUN_006273b4();
+        }
+    }
+}
+
+cResource* uChain::FUN_006248e4() {
+    return mpChain;
+}
+
+void uChain::FUN_006248ec(cResource* resource) {
+    if (mpChain) {
+        mpChain->FUN_00697960();
+        mpChain = 0;
+        for (u32 i = 0; i < mCP.mChainInfoNum; i++) {
+            if (mpNodes[i]) {
+                delete[] mpNodes[i];
+                mpNodes[i] = 0;
+            }
+        }
+        DTI.FUN_008048e0()->memFree(mpNodes);
+        mpNodes = 0;
+        mCP.mChainInfoNum = 0;
+    }
+    mpChain = static_cast<Unk006248ec*>(resource);
+    if (mpChain) {
+        mpChain->FUN_00697924();
+        mCP.mChainInfoNum = mpChain->mChainInfoNum;
+        mpNodes =
+            static_cast<Unk00613eac**>(DTI.FUN_008048e0()->memAlloc(mCP.mChainInfoNum * sizeof(Unk00613eac*), 16));
+        if (!mpNodes) {
+            mForcedInvalid = true;
+            return;
+        }
+        for (u32 i = 0; i < mCP.mChainInfoNum; i++) {
+            u32 num = mpChain->mpChainInfo[i].mNodeNum;
+            mpNodes[i] = new ((Unk00722300())) Unk00613eac[num];
+            if (!mpNodes[i]) {
+                mForcedInvalid = true;
+                return;
+            }
+        }
+        unk5C = mpChain->unk74;
+        FUN_0062b3b0();
+    }
+}
+
+void uChain::FUN_00624a44(u32 num) {
+    unkC8 = num;
+}
+
+s8 uChain::FUN_0062a1b8() {
+    return mColliderCollision;
+}
+
+// NON_MATCHING: FUN_0062b26c is put in line here, as this is its only caller so far. With FUN_006273b4, which also
+// calls it, this compiles as the original.
+#ifdef NON_MATCHING
+void uChain::FUN_0062a1c4(bool value) {
+    if (value) {
+        FUN_0062b26c();
+    } else if (mColliderCollision) {
+        deleteColliderNode();
+        mColliderCollision = 0;
+    }
+}
+#endif
+
+void uChain::FUN_0062b214(u32 a, u32 b, nCollision::cCollisionNode* node, u32 c, u32 d, u32 e, u32 f, u32 index) {
+    if (!mForcedInvalid) {
+        if (!a) {
+            unk2D0[unk2F0] = node->vf50(index);
+            if (++unk2F0 > 8) {
+                unk2F0 = 7;
+            }
+        }
+    }
+}
+
+void uChain::FUN_0062b26c() {
+    deleteColliderNode();
+    mpColliderNode = new (16) sCollision::Node(0, -1, -1, 0);
+    if (!mpColliderNode) {
+        mForcedInvalid = true;
+        return;
+    }
+    mpColliderNode->setUnk60(mColliderFilter);
+    mpColliderNode->FUN_00139ffc(&unk198, -1, -1, 0, 0, 0);
+    mColliderCollision = 1;
+}
+
+// NON_MATCHING: its pointer to FUN_0062b214 is in vf10's constant table, and two loads of the first call come in
+// another order.
+#ifdef NON_MATCHING
+void uChain::vf20() {
+    if (!mForcedInvalid) {
+        FUN_006281f8();
+        if (mColliderCollision) {
+            unk2F0 = 0;
+            sCollision::getInstance()->FUN_0017d70c(mpColliderNode, mColliderType);
+            sCollision::getInstance()->FUN_0015c184(mpColliderNode, mColliderType, this,
+                                                    static_cast<sCollision::NodeFunc>(&uChain::FUN_0062b214), 0, 0);
+        }
+    }
+}
+#endif
