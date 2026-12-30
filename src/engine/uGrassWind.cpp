@@ -22,6 +22,41 @@ MT_NEW_INSTANCE_ARGS(uGrassWindLine, (MtFloat3(0.0f, 0.0f, 0.0f), MtFloat3(0.0f,
 
 MT_NEW_INSTANCE_ARGS(uGrassWindDirection, (MtFloat3(0.0f, 0.0f, 1.0f)))
 
+#ifdef NON_MATCHING
+// 00189d38. The original makes the matrix from its sixteen values at once; filled in a row at a time it compiles
+// shorter and in another order.
+uGrassWind::cSwingParameters::cSwingParameters() {
+    unk54 = 3.96f;
+    unk58 = 0.01f;
+    unk5C = 3.96f;
+    unk6C = 1.0f;
+    unk70 = 0.0f;
+    unk74 = 0.0f;
+    mModelAmp = 0.1f;
+    mModelPhaseCoeff = 1.0f;
+    mBias = 0.0f;
+    mCurrentPhaseSpeed = 0.0f;
+    mCurrentPhaseSpeed2 = 0.0f;
+    mBasePhaseSpeed = 0.5f;
+    mBasePhaseSpeed2 = 0.5f;
+    mPhaseSpeed = 0.0f;
+    mPhaseSpeed2 = 0.0f;
+    mUpdateInterval = 1.0f;
+    unk50 = 0.49f;
+    mNoiseRate = 0.5f;
+    mNoiseRate2 = 0.5f;
+    mUseLogistic = false;
+    mUseInterpolateSpeed = true;
+    mInterpolateSpeed = 1.0f;
+    MtMatrix m;
+    m.v[0] = MtVector4(1.1743f, 1.4711f, 1.6447f, 0.0f);
+    m.v[1] = MtVector4(1.4711f, 1.6447f, 1.1743f, 0.0f);
+    m.v[2] = MtVector4(1.6447f, 1.1743f, 1.4711f, 0.0f);
+    m.v[3] = MtVector4(unk70, unk74, unk78, 0.0f); // the last of the three is read before anything sets it
+    unk08 = m;
+}
+#endif
+
 void uGrassWind::cSwingParameters::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "common", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "mUseInterpolateSpeed", &mUseInterpolateSpeed));
