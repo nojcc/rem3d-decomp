@@ -40,6 +40,31 @@ rVertices* uSimpleEffect::getVertices() {
 }
 
 #ifdef NON_MATCHING
+// Not matching: the load from the table of offsets has its two registers the other way round (1 word).
+bool uSimpleEffect::FUN_00219548() {
+    vf78();
+    u32 num = mpEffectList->unk70_0;
+    if (num != 0 && mListNo < num) {
+        const rEffectList::Unk64& entry = mpEffectList->getEntries()[mListNo];
+        reset();
+        unk1C4_0 = entry.unk04_0;
+        u32 type = unk1C4_0;
+        if (type == 0 || type == 2 || type == 20) {
+            unk1B0 = &mpEffectList->unk6C[mListNo];
+            unk1B4 = mpEffectList->getUnk00(entry);
+            unk1B8 = mpEffectList->getParticleParam(entry);
+            unk1BC = mpEffectList->getUnk74(entry.unk00_0);
+            FUN_00219ac0();
+            unk118_24 = 1;
+            return true;
+        }
+    }
+    mFlag |= 0x4000000;
+    return false;
+}
+#endif
+
+#ifdef NON_MATCHING
 // Not matching: the original stores unk30 from a copy of the frame (one instruction more), loads the flags for
 // FUN_001d1788 later and keeps the unit, the particle and others in other registers.
 void uSimpleEffect::FUN_00219678(Particle* particle) {

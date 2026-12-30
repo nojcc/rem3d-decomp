@@ -120,6 +120,8 @@
     {"file": "include/engine/rEffectList.h", "symbol": "rEffectList::Header::getUnk48", "kind": "reinterpret-cast", "count": 2, "reason": "The record lies in the file's data at the offset from the header that the header stores."},
     {"file": "include/engine/rEffectList.h", "symbol": "rEffectList::ParticleParam::getUnk3C", "kind": "reinterpret-cast", "count": 2, "reason": "The record lies in the file's data at the offset from the particle's values that they store."},
     {"file": "include/engine/rEffectList.h", "symbol": "rEffectList::Unk48", "kind": "view-type", "reason": "Only the word at 0x48 of this file record is read; what comes before it is not known."},
+    {"file": "include/engine/rEffectList.h", "symbol": "rEffectList::Unk74", "kind": "view-type", "reason": "Only the placement at 0x20 of this file record is read; what comes before it is not known."},
+    {"file": "include/engine/rEffectList.h", "symbol": "rEffectList::getUnk74", "kind": "reinterpret-cast", "count": 2, "reason": "The file's data holds a table of offsets at the offset the resource stores, and the record lies at the offset the table gives."},
     {"file": "include/engine/rEffectList.h", "symbol": "rEffectList::getEntries", "kind": "reinterpret-cast", "reason": "The file's data is a byte block that starts with 16-byte records, one for each effect."},
     {"file": "include/engine/rEffectList.h", "symbol": "rEffectList::getHeader", "kind": "reinterpret-cast", "reason": "The header lies in the file's data at the offset the resource stores (mDataOffset)."},
     {"file": "include/engine/sLtShader.h", "symbol": "sLtShader::Unk18", "kind": "view-type", "reason": "Only the word at 0x14 of the file's shader object is read; what comes before it is not known."},

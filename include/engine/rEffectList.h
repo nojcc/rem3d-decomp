@@ -231,6 +231,11 @@ class rEffectList : public cResource {
         return entry.unk08Offset ? reinterpret_cast<const Unk08*>(mpBuffer + entry.unk08Offset) : 0;
     }
 
+    // The record that entry no of the table of offsets at unk74_16 leads to. The name is ours.
+    const Unk74* getUnk74(u32 no) const {
+        return reinterpret_cast<const Unk74*>(mpBuffer + reinterpret_cast<const u32*>(mpBuffer + unk74_16)[no]);
+    }
+
     f32 mBaseFps; // probably
     u8* mpBuffer;
     u32 unk68;
