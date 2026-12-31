@@ -29,7 +29,9 @@ import symbols  # noqa: E402
 
 
 def report(layout):
-    """build/us/report.json: what this build placed, for tools/progress.py and the matched-function check."""
+    """build/us/report.json: what this build placed, for tools/progress.py and the matched-function check, and the
+    functions with C under NON_MATCHING, which it did not."""
+    placed = layout.placed_functions()
     functions = [
         {
             "address": "%08x" % s.address,
@@ -39,10 +41,16 @@ def report(layout):
             "unit": s.unit.name,
             "library": s.unit.library,
         }
-        for s in layout.placed_functions()
+        for s in placed
+    ]
+    matched = {s.address for s in placed}
+    unmatched = [
+        {"address": "%08x" % s.address, "name": s.label, "unit": s.unit.name}
+        for s in layout.sections
+        if s.kind == "code" and s.context and s.address in layout.functions and s.address not in matched
     ]
     data = sum(s.size for s in layout.pieces() if s.kind != "code")
-    text = json.dumps({"functions": functions, "data_bytes": data}, indent=1)
+    text = json.dumps({"functions": functions, "unmatched": unmatched, "data_bytes": data}, indent=1)
     (layout.project.build / "report.json").write_text(text + "\n")
 
 

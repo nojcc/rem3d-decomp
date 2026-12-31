@@ -5,8 +5,8 @@
     python3 tools/check.py --fix           apply the formatters first
     python3 tools/check.py --only tests,types
 
-build and classes need your orig/us/code.bin; without it build only compiles and classes is skipped. Everything
-else that cannot run is a failure. Without wibo on PATH the script runs itself in the build image.
+build, classes, link-order and call-graph need your orig/us/code.bin; without it build only compiles and the others
+are skipped. Everything else that cannot run is a failure. Without wibo on PATH the script runs itself in the build image.
 """
 
 import argparse
@@ -101,6 +101,12 @@ def link_order(args):
     return run(sys.executable, "tools/checks/link_order.py")
 
 
+def call_graph(args):
+    if not have_game():
+        return "skipped (no orig/us/code.bin)"
+    return run(sys.executable, "tools/call_graph.py", "--check")
+
+
 def tests(args):
     return run(sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests")
 
@@ -149,6 +155,7 @@ CHECKS = {
     "build": build,
     "classes": classes,
     "link-order": link_order,
+    "call-graph": call_graph,
 }
 
 

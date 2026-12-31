@@ -25,6 +25,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import arm_scan  # noqa: E402
 import ownership  # noqa: E402
+from project import BuildError, Project  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "config" / "us" / "groups.json"
@@ -558,6 +559,11 @@ class Graph:
         return None
 
 
+def direct(edges):
+    """node -> the nodes its own code branches to, calls and tail calls, without what it only refers to."""
+    return {x: [y for y, kind in e.items() if kind in ("call", "branch", "fall-through")] for x, e in edges.items()}
+
+
 def numeric_words(image, exact):
     """Data words that sit in a table of numbers (character sets, codec tables) and so are no pointers.
 
@@ -670,9 +676,7 @@ def startup(graph, classes, demo_inits):
                 target = image.word(at + 4 * (slot - 5))
                 if target in image.functions:
                     roots.append(target)
-    direct = {x: [y for y, kind in e.items() if kind in ("call", "branch", "fall-through")]
-              for x, e in graph.edges.items()}  # fmt: skip
-    return search(direct, sorted(roots))
+    return search(direct(graph.edges), sorted(roots))
 
 
 # ---- the two together -------------------------------------------------------------------------------------
@@ -719,23 +723,25 @@ def classify(code, segments, rows, libraries, config):
     return {f: analysis.group(f) for f in analysis.image.functions}
 
 
-def main(argv=None):
-    from project import BuildError, Project
+def analyze(project):
+    """The analysis of the user's code.bin and the project's function table."""
+    code = project.original()
+    with project.table_path.open(newline="") as table:
+        rows = [
+            (int(r["address"], 16), int(r["size"]), int(r["code"]), int(r["thumb"]), r["kind"])
+            for r in csv.DictReader(table)
+        ]
+    return Analysis(code, project.segments, rows, project.config["libraries"], load_config())
 
+
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--why", type=lambda a: int(a, 16), required=True, metavar="ADDRESS")
     args = parser.parse_args(argv)
     try:
-        project = Project(ROOT)
-        code = project.original()
-        with project.table_path.open(newline="") as table:
-            rows = [
-                (int(r["address"], 16), int(r["size"]), int(r["code"]), int(r["thumb"]), r["kind"])
-                for r in csv.DictReader(table)
-            ]
+        analysis = analyze(Project(ROOT))
     except BuildError as e:
         sys.exit("error: %s" % e)
-    analysis = Analysis(code, project.segments, rows, project.config["libraries"], load_config())
     f = args.why
     if f not in analysis.image.functions:
         sys.exit("%08x is no function" % f)
