@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+/*
+ * The site's colors, dark whatever the reader's own setting: a dark red page, neutral cards. The canvases read the same
+ * ones (app/lib/palette.ts). No status or group is a red near the accent. The groups' colors are blues for the engine
+ * and yellows for the game, dim where there is no class yet, and stay apart for color-blind readers.
+ */
+@theme static {
+  --color-page: #250a0e;
+  --color-surface: #1e1b1c;
+  --color-raised: #2b2829;
+  --color-ink: #f4f2f2;
+  --color-muted: #a8a3a4;
+  --color-line: #373334;
+  --color-axis: #575254;
+  --color-accent: #e5545f;
+  --color-link: #ff9a9f;
+
+  --color-matched: #2ebd9b;
+  --color-written: #f29a38;
+  --color-unwritten: #86838a;
+  --color-outside: #575254;
+
+  --color-engine-units: #3f8ff0;
+  --color-engine-systems: #9fd4ff;
+  --color-engine-other: #6f5ad4;
+  --color-engine-none: #38588c;
+  --color-game-units: #f0c419;
+  --color-game-other: #fff0a8;
+  --color-game-none: #8f7420;
+  --color-unplaced: #b9b3b4;
+  --color-demo: #bf6fb5;
+  --color-libraries: #6b6667;
+
+  --color-scale-0: #3d3839;
+  --color-scale-1: #176354;
+  --color-scale-2: #1f8f78;
+  --color-scale-3: #35c4a2;
+  --color-scale-4: #a9eedb;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+}

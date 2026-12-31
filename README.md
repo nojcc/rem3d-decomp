@@ -1,7 +1,7 @@
 # Resident Evil: The Mercenaries 3D
 
-[![Code](https://img.shields.io/endpoint?url=https%3A%2F%2Fnojcc.github.io%2Frem3d-decomp%2Fbadges%2Fcode.json)](config/us/matched.csv)
-[![Functions](https://img.shields.io/endpoint?url=https%3A%2F%2Fnojcc.github.io%2Frem3d-decomp%2Fbadges%2Ffunctions.json)](config/us/matched.csv)
+[![Code](https://nojcc.github.io/rem3d-decomp/badges/code.svg)](https://nojcc.github.io/rem3d-decomp/)
+[![Functions](https://nojcc.github.io/rem3d-decomp/badges/functions.svg)](https://nojcc.github.io/rem3d-decomp/)
 
 A WIP matching decompilation of *Resident Evil: The Mercenaries 3D* for the Nintendo 3DS. The goal
 is source code that compiles to the same bytes as the original game.
@@ -16,7 +16,8 @@ This repository contains no game files. You need your own decrypted copy of the 
 - **Excluded:** the *Resident Evil: Revelations* demo and third-party libraries (Nintendo's SDK, NEX, Mobiclip, zlib
   and the compiler runtime), which are in the same executable.
 
-The progress numbers count only what is in scope.
+The progress numbers count only what is in scope. The [project's site](https://nojcc.github.io/rem3d-decomp/) shows
+them in full: every function, a map of the code, its call graph and what is left.
 
 ## Extracting the code
 
