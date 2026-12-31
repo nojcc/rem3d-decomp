@@ -21,13 +21,15 @@ and sizes, without the game; `--clean` removes `build/us`; `--no-check` leaves a
 | `symbols/functions.csv` | `vaddr,name,mangled` |
 | `symbols/data.csv` | `vaddr,name,unit`; `unit` (a source path without suffix) limits a row to one file |
 | `config/us/matched.csv` | the matched functions, so that none is lost |
+| `config/us/unmatched.csv` | the functions with source that does not match yet |
+| `config/us/call_graph.csv` | the calls between the functions, for the site |
 
 To use another compiler or other flags, edit `default` in `libraries.json`, or give one library its own
 `compiler` or `flags`.
 
 ## Names
 
-The rows of the two tables in `symbols/` and of `matched.csv` are sorted by address, and nothing is in them twice.
+The rows of the two tables in `symbols/`, of `matched.csv` and of `unmatched.csv` are sorted by address, and nothing is in them twice.
 git merges these files line by line (`.gitattributes`), so branches that add rows do not conflict.
 
 A real name must also fit the order in which the linker put the functions ([Link order](executable.md#link-order)):
@@ -59,7 +61,9 @@ does not settle is not compared (`tools/vtables.py`).
 A registration's vtable is one that a static initialiser stores after calling `MtDTI`'s constructor. The function in
 its first slot is named as that class's `MyDTI` destructor, and such a name is nowhere else.
 
-Code under `#ifdef NON_MATCHING` is compiled with its file but never placed or counted.
+Code under `#ifdef NON_MATCHING` is compiled with its file but never placed or counted. Its functions are listed in
+`config/us/unmatched.csv`, which `tools/checks/matched_kept.py --write` writes along with `matched.csv`; the build check
+fails if either is out of date.
 
 ## Functions the original does not have
 
@@ -114,10 +118,31 @@ must be the same: the same bytes and the same references. A function with severa
 `tools/progress.py` counts a function for the library that owns its address, and for its unit's library only where
 no range holds it.
 
-The README's badges read `badges/code.json` and `badges/functions.json` on the project's GitHub Pages. On every push to
-`main`, `.github/workflows/pages.yml` writes them with `python3 tools/badges.py` from the function table and
-`config/us/matched.csv`, and publishes them. They count the table's groups `main`, `uncertain` and `startup` only
+The headline of the site and the README's badges count the table's groups `main`, `uncertain` and `startup` only
 ([executable.md](executable.md#groups)); `tools/progress.py` also prints every group.
+
+## The site
+
+`site/` is the project's site, <https://nojcc.github.io/rem3d-decomp/>. `tools/site/export.py` writes its data and the
+README's two badges from the tables in `config/us/` and their git history: names, addresses, sizes and calls, and
+nothing else from the game. `config/us/call_graph.csv` holds the calls that the machine code names, so no virtual
+call; `python3 tools/call_graph.py` writes it from your `code.bin`, and it changes only when `functions.csv` does.
+
+With Node 22 or later, and `npx playwright install chromium` once for the tests:
+
+```bash
+python3 tools/site/export.py           # the data; run it again when the tables change
+cd site
+npm ci
+npm run dev                            # the site while you edit it
+npm run check                          # format, lint, types, tests, the build and its tests in a browser
+npm run preview                        # the built site, at http://127.0.0.1:4173/rem3d-decomp/
+```
+
+The goals and their counts on the front page come from Linear, read when the site is built with the key in
+`LINEAR_API_KEY` or in a `.env` file at the root. Without a key the published ones stay. On every push to
+`main` and every six hours, `.github/workflows/pages.yml` does all this and publishes the site; `pr.yml` checks pull
+requests.
 
 ## Checks
 

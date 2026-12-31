@@ -1,0 +1,50 @@
+/** The theme's colors for drawing on a canvas, which cannot use CSS variables itself. */
+import type { Layer } from "../data/domain.ts";
+import { GROUPS } from "../data/domain.ts";
+
+const TOKENS = [
+  "page",
+  "surface",
+  "ink",
+  "muted",
+  "line",
+  "axis",
+  "accent",
+  "link",
+  "matched",
+  "written",
+  "unwritten",
+  "outside",
+  ...GROUPS,
+  "scale-0",
+  "scale-1",
+  "scale-2",
+  "scale-3",
+  "scale-4",
+] as const;
+
+export type Token = (typeof TOKENS)[number];
+export type Palette = Record<Token, string>;
+
+/** The color of each band of call-graph height. */
+export const LAYER_TOKENS: Record<Layer, Token> = {
+  "0": "scale-0",
+  "1": "scale-1",
+  "2–3": "scale-2",
+  "4–7": "scale-3",
+  "8+": "scale-4",
+};
+
+export const tokenColor = (token: Token) => `var(--color-${token})`;
+
+/** The colors in the form a canvas takes. */
+export function readPalette(element: HTMLElement): Palette {
+  const probe = document.createElement("span");
+  element.after(probe);
+  const colors = TOKENS.map((token) => {
+    probe.style.color = tokenColor(token);
+    return [token, getComputedStyle(probe).color] as const;
+  });
+  probe.remove();
+  return Object.fromEntries(colors) as Palette;
+}

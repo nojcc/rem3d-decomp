@@ -1,3 +1,4 @@
 # Rows are keyed by address, so both sides of a merge can be kept; tools/check.py catches what is left.
 symbols/*.csv merge=union
 config/us/matched.csv merge=union
+config/us/unmatched.csv merge=union

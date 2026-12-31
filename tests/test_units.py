@@ -305,9 +305,11 @@ def test_lost_match(tmp_path, capsys):
     (tmp_path / "config" / "us").mkdir(parents=True)
     report = tmp_path / "build" / "us" / "report.json"
 
-    def built(*addresses):
-        rows = [{"address": "%08x" % a, "name": "f", "unit": "src/a"} for a in addresses]
-        report.write_text(json.dumps({"functions": rows}))
+    def rows(addresses):
+        return [{"address": "%08x" % a, "name": "f", "unit": "src/a"} for a in addresses]
+
+    def built(*addresses, unmatched=()):
+        report.write_text(json.dumps({"functions": rows(addresses), "unmatched": rows(unmatched)}))
 
     def check(*args):
         return matched_kept.main(["--root", str(tmp_path), *args])
@@ -319,6 +321,10 @@ def test_lost_match(tmp_path, capsys):
     assert check() == 1 and check("--write") == 1
     assert "00100010" in capsys.readouterr().out
     assert check("--write", "--allow-lost", "0x100010") == 0
+    built(0x100000, unmatched=[0x100020])
+    assert check() == 1  # the other list is out of date
+    assert check("--write") == 0 and check() == 0
+    assert (tmp_path / "config" / "us" / "unmatched.csv").read_text() == "address,name,unit\n00100020,f,src/a\n"
 
 
 def test_progress_counts_bytes():

@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """matched_kept.py: no function that was matched is lost.
 
-config/us/matched.csv lists every matched function by address. This compares it with the last build
-(build/us/report.json) and fails when a listed function is no longer placed, or a placed one is not listed.
+config/us/matched.csv lists every matched function by address, and config/us/unmatched.csv every function whose C
+does not match yet. This compares them with the last build (build/us/report.json) and fails when a matched function
+is no longer placed, or when a list is not the build's.
 
     python3 tools/checks/matched_kept.py               check
     python3 tools/checks/matched_kept.py --base FILE   also keep everything FILE lists (the committed list)
-    python3 tools/checks/matched_kept.py --write       rewrite the list, only if nothing listed is lost
+    python3 tools/checks/matched_kept.py --write       rewrite both lists, only if nothing matched is lost
     python3 tools/checks/matched_kept.py --allow-lost 0x123456,...   accept a removal made on purpose
 
-Exit codes: 0 pass, 1 a function is lost or the list is out of date.
+Exit codes: 0 pass, 1 a function is lost or a list is out of date.
 """
 
 import argparse
@@ -34,6 +35,11 @@ def write_list(path, rows):
             w.writerow(["%08x" % address, *rows[address]])
 
 
+def rows_of(functions):
+    """The rows of a list for functions of the report."""
+    return {int(f["address"], 16): (f["name"], f["unit"]) for f in functions}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--base", help="another list whose functions must still be placed")
@@ -43,11 +49,13 @@ def main(argv=None):
     args = ap.parse_args(argv)
     report = args.root / "build" / "us" / "report.json"
     listing = args.root / "config" / "us" / "matched.csv"
+    unmatched_listing = listing.with_name("unmatched.csv")
     if not report.exists():
         print("matched_kept: no build/us/report.json; run python3 compile.py first")
         return 1
-    now = {int(f["address"], 16): (f["name"], f["unit"]) for f in json.loads(report.read_text())["functions"]}
-    listed = read_list(listing.read_text()) if listing.exists() else {}
+    built = json.loads(report.read_text())
+    now, unmatched = rows_of(built["functions"]), rows_of(built["unmatched"])
+    listed, unmatched_listed = (read_list(p.read_text()) if p.exists() else {} for p in (listing, unmatched_listing))
     wanted = dict(listed)
     if args.base:
         wanted.update(read_list(Path(args.base).read_text()))
@@ -60,10 +68,12 @@ def main(argv=None):
         return 1
     if args.write:
         write_list(listing, now)
-    elif listed != now:
-        print("matched_kept: config/us/matched.csv is out of date: python3 tools/checks/matched_kept.py --write")
-        return 1
-    print("matched_kept: %d functions, none lost" % len(now))
+        write_list(unmatched_listing, unmatched)
+    for path, was, rows in ((listing, listed, now), (unmatched_listing, unmatched_listed, unmatched)):
+        if was != rows and not args.write:
+            print("matched_kept: config/us/%s is out of date: python3 tools/checks/matched_kept.py --write" % path.name)
+            return 1
+    print("matched_kept: %d functions, none lost; %d with C that does not match" % (len(now), len(unmatched)))
     return 0
 
 

@@ -122,6 +122,6 @@ class cExample : public cParent {   // the parent its registration names
 ```bash
 python3 compile.py                             # build and compare
 python3 tools/words_off.py <object> <symbol>   # how far one function is from the original
-python3 tools/checks/matched_kept.py --write   # record new matches
+python3 tools/checks/matched_kept.py --write   # record new matches and what does not match yet
 python3 tools/check.py --fix                   # everything a commit has to pass
 ```

@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 VERSION = "us"
+COUNTED = ("main", "uncertain", "startup")  # the groups of docs/executable.md that the project covers
 
 
 class BuildError(Exception):

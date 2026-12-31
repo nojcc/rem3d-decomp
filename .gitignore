@@ -24,6 +24,9 @@ tools_cache/
 *.o
 *.elf
 
+# The key that the site reads Linear with.
+.env
+
 __pycache__/
 *.pyc
 .DS_Store
