@@ -8584,6 +8584,7 @@ vaddr,name,mangled
 006fd6c4,mercs::uWpMgnLHawk::vfC4,_ZNK5mercs11uWpMgnLHawk4vfC4Ev
 006fd6d0,mercs::uWpMhgSG556::vf70,_ZNK5mercs11uWpMhgSG5564vf70Ev
 006fd6e8,mercs::uWpMhgSG556::vf108,_ZNK5mercs11uWpMhgSG5565vf108Ej
+006fd6f8,mercs::uWpMhgSG556::vfC0,_ZNK5mercs11uWpMhgSG5564vfC0EPK5MtDTI
 006fd764,mercs::uWpMhgSG556::getDTI,_ZNK5mercs11uWpMhgSG5566getDTIEv
 006fd770,mercs::uWpMhgSG556::vfC4,_ZNK5mercs11uWpMhgSG5564vfC4Ev
 006fd8a4,mercs::cBioItemPack::vf30,_ZNK5mercs12cBioItemPack4vf30Ej
