@@ -48,6 +48,8 @@ extern const f32 DAT_00813c00[];
 extern const u32 DAT_00813c2c[];
 extern const u32 DAT_00813c58[];
 extern const u32 DAT_00813c84[];
+// The resources that a uMajiniBigman loads.
+extern const Unk004e8b24Entry DAT_008abb00[19];
 
 f32 uMajini::DAT_008abb98 = 1.0f;
 f32 uMajini::DAT_008abb9c = 2.0f;
@@ -62,6 +64,13 @@ MT_NEW_INSTANCE(uMajini)
 MT_NEW_INSTANCE(uMajiniArmed)
 MT_NEW_INSTANCE(uMajiniEvilBeliever)
 MT_NEW_INSTANCE(uMajiniBigman)
+
+Unk004e8b24List uMajiniBigman::vf70() const {
+    Unk004e8b24List list;
+    list.begin = DAT_008abb00;
+    list.end = DAT_008abb00 + 19;
+    return list;
+}
 
 uMajini::uMajini() : mpWeapon(0), unk138C(0), unk1390(0), unk13A0(0), unk1460(0), unk1570(0) {
     mDominantArm = 0;
