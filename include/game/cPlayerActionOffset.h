@@ -12,6 +12,7 @@ class uPlayer;
 class cPlayerActionOffset : public MtObject {
     MT_CLASS(cPlayerActionOffset)
 
+    cPlayerActionOffset();
     virtual void vf10(MtPropertyList* list);
 
     // The offset of that action of the player's.

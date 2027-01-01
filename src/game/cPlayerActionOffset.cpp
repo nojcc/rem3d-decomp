@@ -3,6 +3,9 @@
 
 namespace mercs {
 
+cPlayerActionOffset::cPlayerActionOffset() : unk04(0) {
+}
+
 void cPlayerActionOffset::vf10(MtPropertyList* list) {
 }
 
