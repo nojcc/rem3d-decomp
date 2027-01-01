@@ -8923,6 +8923,7 @@ vaddr,name,mangled
 00710a34,mercs::rLodParam::cParam::getDTI,_ZNK5mercs9rLodParam6cParam6getDTIEv
 00710a58,mercs::uCnsScale::MyDTI::newInstance,_ZNK5mercs9uCnsScale5MyDTI11newInstanceEv
 00710ad8,mercs::uCnsScale::getDTI,_ZNK5mercs9uCnsScale6getDTIEv
+00710d08,mercs::uWpMgnM29::vf70,_ZNK5mercs9uWpMgnM294vf70Ev
 00710d20,mercs::uWpMgnM29::vf108,_ZNK5mercs9uWpMgnM295vf108Ej
 00710d9c,mercs::uWpMgnM29::getDTI,_ZNK5mercs9uWpMgnM296getDTIEv
 00710da8,mercs::uWpMgnM29::vfC4,_ZNK5mercs9uWpMgnM294vfC4Ev
