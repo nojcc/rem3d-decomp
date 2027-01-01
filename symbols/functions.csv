@@ -9114,6 +9114,7 @@ vaddr,name,mangled
 00710f00,mercs::uWpRlfS75::vfC4,_ZNK5mercs9uWpRlfS754vfC4Ev
 00710f94,mercs::uWpShgM37::vf70,_ZNK5mercs9uWpShgM374vf70Ev
 00710fac,mercs::uWpShgM37::vf108,_ZNK5mercs9uWpShgM375vf108Ej
+00710fbc,mercs::uWpShgM37::vfC0,_ZNK5mercs9uWpShgM374vfC0EPK5MtDTI
 00711028,mercs::uWpShgM37::getDTI,_ZNK5mercs9uWpShgM376getDTIEv
 00711034,mercs::uWpShgM37::vfC4,_ZNK5mercs9uWpShgM374vfC4Ev
 00711108,mercs::cMoviePlayer::FUN_00711108,_ZNK5mercs12cMoviePlayer12FUN_00711108Ev
