@@ -1278,6 +1278,7 @@ vaddr,name,unit
 008918ac,_ZTVN5mercs9ClimbOverE,
 008919d8,_ZTVN5mercs6sEnemy11Unk008919e0E,
 008919fc,_ZTVN5mercs6sEnemyE,
+00891dd8,_ZTVN5mercs7sPlayerE,
 00891e58,_ZTVN5mercs7uMajini12cNetSyncData18cCheckOriginalDataE,
 00891fcc,_ZTVN5mercs7uMajiniE,
 00892114,_ZTVN5mercs11Unk0089211cE,
