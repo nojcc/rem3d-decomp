@@ -8366,6 +8366,7 @@ vaddr,name,mangled
 006fc1ac,mercs::uFade::MyDTI::newInstance,_ZNK5mercs5uFade5MyDTI11newInstanceEv
 006fc234,mercs::uFade::getDTI,_ZNK5mercs5uFade6getDTIEv
 006fc738,mercs::rItemParam::ItemParam::getDTI,_ZNK5mercs10rItemParam9ItemParam6getDTIEv
+006fc7dc,mercs::uCallThink::MyDTI::newInstance,_ZNK5mercs10uCallThink5MyDTI11newInstanceEv
 006fc830,mercs::uCallThink::getDTI,_ZNK5mercs10uCallThink6getDTIEv
 006fc83c,mercs::uCharaBase::FUN_006fc83c,_ZNK5mercs10uCharaBase12FUN_006fc83cEv
 006fc884,mercs::uCharaBase::FUN_006fc884,_ZNK5mercs10uCharaBase12FUN_006fc884Ev
