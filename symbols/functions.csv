@@ -8950,6 +8950,7 @@ vaddr,name,mangled
 0070e318,mercs::uWpHdgP8::getDTI,_ZNK5mercs8uWpHdgP86getDTIEv
 0070e324,mercs::uWpHdgP8::vfC4,_ZNK5mercs8uWpHdgP84vfC4Ev
 0070e3c4,mercs::uWpShgM3::getDTI,_ZNK5mercs8uWpShgM36getDTIEv
+0070e3d0,mercs::uWpShgM3::vfC4,_ZNK5mercs8uWpShgM34vfC4Ev
 0070e3dc,mercs::cItemPack::MyDTI::newInstance,_ZNK5mercs9cItemPack5MyDTI11newInstanceEv
 0070e450,mercs::cItemPack::getDTI,_ZNK5mercs9cItemPack6getDTIEv
 0070e45c,mercs::cItemPack::vf18,_ZNK5mercs9cItemPack4vf18Ej
