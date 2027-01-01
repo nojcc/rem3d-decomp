@@ -8532,6 +8532,7 @@ vaddr,name,mangled
 00701498,mercs::cMajiniStateBaseNet::getDTI,_ZNK5mercs19cMajiniStateBaseNet6getDTIEv
 007015ec,mercs::cMerceChainSawState::MyDTI::newInstance,_ZNK5mercs19cMerceChainSawState5MyDTI11newInstanceEv
 0070165c,mercs::uMajiniEvilBeliever::MyDTI::newInstance,_ZNK5mercs19uMajiniEvilBeliever5MyDTI11newInstanceEv
+007016a4,mercs::uMajiniEvilBeliever::getDTI,_ZNK5mercs19uMajiniEvilBeliever6getDTIEv
 007016b0,mercs::uMerceChainSawThink::MyDTI::newInstance,_ZNK5mercs19uMerceChainSawThink5MyDTI11newInstanceEv
 00701754,mercs::uMerceChainSawThink::getDTI,_ZNK5mercs19uMerceChainSawThink6getDTIEv
 00701760,mercs::uMerceGarradorThink::MyDTI::newInstance,_ZNK5mercs19uMerceGarradorThink5MyDTI11newInstanceEv
