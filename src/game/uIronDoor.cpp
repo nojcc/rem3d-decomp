@@ -9,4 +9,8 @@ void uIronDoor::vf10(MtPropertyList* list) {
 void uIronDoor::vf3C() {
     uDoorBase::vf3C();
 }
+
+void uIronDoor::vf78() {
+    uDoorBase::vf78();
+}
 } // namespace mercs
