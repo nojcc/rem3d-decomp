@@ -5235,6 +5235,8 @@ vaddr,name,mangled
 00599234,mercs::uTreasureBoxBase::~uTreasureBoxBase,_ZN5mercs16uTreasureBoxBaseD1Ev
 0059beb0,mercs::uBreakDoor::vf10,_ZN5mercs10uBreakDoor4vf10EP14MtPropertyList
 0059beb4,mercs::uDoorBase::vf10,_ZN5mercs9uDoorBase4vf10EP14MtPropertyList
+0059c394,mercs::uBreakDoor::vf3C,_ZN5mercs10uBreakDoor4vf3CEv
+0059c398,mercs::uDoorBase::vf3C,_ZN5mercs9uDoorBase4vf3CEv
 0059c674,mercs::StandState::FUN_0059c674,_ZN5mercs10StandState12FUN_0059c674EPNS_7uLadderE
 0059c898,mercs::StandState::FUN_0059c898,_ZN5mercs10StandState12FUN_0059c898EPNS_7uLadderE
 0059cb90,mercs::StandState::vf30,_ZN5mercs10StandState4vf30EPNS_10uCharaBaseE
