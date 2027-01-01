@@ -5,6 +5,9 @@ extern const mercs::Unk004e8b24Entry DAT_008b4530[13];
 
 namespace mercs {
 
+uIronDoor::~uIronDoor() {
+}
+
 void uIronDoor::vf10(MtPropertyList* list) {
     uDoorBase::vf10(list);
 }
