@@ -1302,6 +1302,7 @@ vaddr,name,unit
 00892c50,_ZTVN5mercs9cItemPack5MyDTIE,
 00892c64,_ZTVN5mercs9cItemPackE,
 00892fd0,_ZTVN5mercs12uTreasureBoxE,
+008930b0,_ZTVN5mercs13uTreasureBoxCE,
 00893190,_ZTVN5mercs16uTreasureBoxBaseE,
 00893f34,_ZTVN5mercs10StandState5MyDTIE,
 00893f48,_ZTVN5mercs10StandStateE,
