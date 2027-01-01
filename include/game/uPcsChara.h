@@ -14,7 +14,13 @@ class uPcsChara : public uPcs {
     uPcsChara() : unk3C(-1), unk40(0) {
     }
     virtual void vf10(MtPropertyList* list);
-    virtual void vf18();
+    virtual void vf18() {
+        uPcs::vf18();
+        unk3C = -1;
+        unk40 = 0;
+    }
+
+    void FUN_004d5830(s32 serial); // takes the character with the serial number
 
     s32 unk3C;         // probably the serial number of the character
     uCharaBase* unk40; // the character with that number

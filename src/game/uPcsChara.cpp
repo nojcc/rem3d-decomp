@@ -1,8 +1,17 @@
 #include "game/uPcsChara.h"
 
+#include "game/sPcsManager.h"
+
+extern template class MtSingleton<mercs::sPcsManager>;
+
 namespace mercs {
 
 uPcsPlayerMain::~uPcsPlayerMain() {
+}
+
+void uPcsPlayerMain::vf18() {
+    uPcsChara::vf18();
+    FUN_004d5830(sPcsManager::getInstance()->FUN_004d474c(unk30, 0));
 }
 
 uPcsPlayerSub0::~uPcsPlayerSub0() {
