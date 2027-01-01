@@ -5052,6 +5052,7 @@ vaddr,name,mangled
 00572880,mercs::sEnemy::~sEnemy,_ZN5mercs6sEnemyD0Ev
 005728ac,mercs::sEnemy::~sEnemy,_ZN5mercs6sEnemyD1Ev
 00572a64,mercs::uMouth::MyDTI::~MyDTI,_ZN5mercs6uMouth5MyDTID1Ev
+00572a68,mercs::uMouth::vf8C,_ZN5mercs6uMouth4vf8CEv
 00572c88,mercs::uPlaga::MyDTI::~MyDTI,_ZN5mercs6uPlaga5MyDTID1Ev
 00572c8c,mercs::uPlaga::vf78,_ZN5mercs6uPlaga4vf78Ev
 00572dbc,mercs::uPlaga::FUN_00572dbc,_ZN5mercs6uPlaga12FUN_00572dbcEv
@@ -8923,6 +8924,7 @@ vaddr,name,mangled
 0070c1bc,mercs::ClimbOver::MyDTI::newInstance,_ZNK5mercs9ClimbOver5MyDTI11newInstanceEv
 0070c33c,mercs::sEnemy::MyDTI::newInstance,_ZNK5mercs6sEnemy5MyDTI11newInstanceEv
 0070c37c,mercs::sEnemy::getDTI,_ZNK5mercs6sEnemy6getDTIEv
+0070c388,mercs::uMouth::vf70,_ZNK5mercs6uMouth4vf70Ev
 0070c3a0,mercs::uMouth::MyDTI::newInstance,_ZNK5mercs6uMouth5MyDTI11newInstanceEv
 0070c3f8,mercs::uPlaga::MyDTI::newInstance,_ZNK5mercs6uPlaga5MyDTI11newInstanceEv
 0070c43c,mercs::uPlaga::getDTI,_ZNK5mercs6uPlaga6getDTIEv
