@@ -14,4 +14,8 @@ void uTreasureBoxBase::vf8C() {
     uObjModel::vf8C();
 }
 
+void uTreasureBoxBase::vf90() {
+    uCharaBase::vf90();
+}
+
 } // namespace mercs
