@@ -8406,6 +8406,7 @@ vaddr,name,mangled
 006fcb84,mercs::uCharaBase::FUN_006fcb84,_ZNK5mercs10uCharaBase12FUN_006fcb84Ev
 006fcba0,mercs::uEnemyBase::MyDTI::newInstance,_ZNK5mercs10uEnemyBase5MyDTI11newInstanceEv
 006fce24,mercs::uWpHdgM92F::getDTI,_ZNK5mercs10uWpHdgM92F6getDTIEv
+006fce30,mercs::uWpHdgM92F::vfC4,_ZNK5mercs10uWpHdgM92F4vfC4Ev
 006fd344,mercs::cMerceState::MyDTI::newInstance,_ZNK5mercs11cMerceState5MyDTI11newInstanceEv
 006fd3c8,mercs::rEnemyParam::cParam::MyDTI::newInstance,_ZNK5mercs11rEnemyParam6cParam5MyDTI11newInstanceEv
 006fd41c,mercs::rEnemyParam::cParam::getDTI,_ZNK5mercs11rEnemyParam6cParam6getDTIEv
