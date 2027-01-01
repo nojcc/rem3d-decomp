@@ -8939,6 +8939,7 @@ vaddr,name,mangled
 0070ed04,mercs::uBarredDoor::MyDTI::newInstance,_ZNK5mercs11uBarredDoor5MyDTI11newInstanceEv
 0070ed4c,mercs::uBarredDoor::getDTI,_ZNK5mercs11uBarredDoor6getDTIEv
 0070edb4,mercs::uBarredDoor2::vf70,_ZNK5mercs12uBarredDoor24vf70Ev
+0070edcc,mercs::uBarredDoor2::MyDTI::newInstance,_ZNK5mercs12uBarredDoor25MyDTI11newInstanceEv
 0070ee14,mercs::uBarredDoor2::getDTI,_ZNK5mercs12uBarredDoor26getDTIEv
 0070f290,mercs::uIronDoor::vf70,_ZNK5mercs9uIronDoor4vf70Ev
 0070f2a8,mercs::uIronDoor::MyDTI::newInstance,_ZNK5mercs9uIronDoor5MyDTI11newInstanceEv
