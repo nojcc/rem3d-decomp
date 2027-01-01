@@ -4,6 +4,7 @@
 #include "game/cMercePopokarimuState.h"
 #include "game/isLineBlocked.h"
 #include "game/uMercePopokarimuThink.h"
+#include "game/uMerceThink.h"
 
 namespace mercs {
 
@@ -260,6 +261,14 @@ Unk004e8b24List uMercePopokarimu::vf70() const {
     list.begin = DAT_008ac7b8;
     list.end = DAT_008ac7b8 + 17;
     return list;
+}
+
+void uMercePopokarimu::vf3C() {
+    uMerceEnemy::vf3C();
+    if (unk1220) {
+        unk1220->vf3C();
+        unk1220 = 0;
+    }
 }
 
 } // namespace mercs
