@@ -8413,6 +8413,7 @@ vaddr,name,mangled
 006fe694,mercs::cNetEnemySync::cEnemySyncData::MyDTI::newInstance,_ZNK5mercs13cNetEnemySync14cEnemySyncData5MyDTI11newInstanceEv
 006fe704,mercs::cNetEnemySync::cEnemySyncData::getDTI,_ZNK5mercs13cNetEnemySync14cEnemySyncData6getDTIEv
 006fe780,mercs::uItComboBonus::vf70,_ZNK5mercs13uItComboBonus4vf70Ev
+006fe798,mercs::uItComboBonus::MyDTI::newInstance,_ZNK5mercs13uItComboBonus5MyDTI11newInstanceEv
 006ff23c,mercs::uCnsGlobalRotX::MyDTI::newInstance,_ZNK5mercs14uCnsGlobalRotX5MyDTI11newInstanceEv
 006ff2bc,mercs::uCnsGlobalRotX::getDTI,_ZNK5mercs14uCnsGlobalRotX6getDTIEv
 006ff324,mercs::uMerceChainSaw::MyDTI::newInstance,_ZNK5mercs14uMerceChainSaw5MyDTI11newInstanceEv

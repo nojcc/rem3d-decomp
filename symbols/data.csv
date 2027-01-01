@@ -1119,6 +1119,7 @@ vaddr,name,unit
 008839bc,_ZTVN5mercs12uWpGndHandEmE,
 00884720,_ZTVN5mercs13cNetEnemySync14cEnemySyncDataE,
 00884748,_ZTVN5mercs13cNetEnemySyncE,
+008847d8,_ZTVN5mercs13uItComboBonusE,
 00884e08,_ZTVN5mercs13uWpGndFlashEmE,
 00885f04,_ZTVN5mercs14uCnsGlobalRotX5MyDTIE,
 00885f18,_ZTVN5mercs14uCnsGlobalRotXE,
