@@ -1972,6 +1972,7 @@ vaddr,name,unit
 008db28c,_ZN5mercs5sItem3DTIE,
 008db2d4,_ZN5mercs5uItem3DTIE,
 008db2f8,_ZN5mercs5uItem12cNetSyncData16cGetItemSyncData3DTIE,
+008db31c,_ZN5mercs13uItGreenPlant3DTIE,
 008db340,_ZN5mercs12uItGreenHerb3DTIE,
 008db484,_ZN5mercs13uItComboBonus3DTIE,
 008db4a8,_ZN5mercs11uLaserSight3DTIE,
