@@ -2200,6 +2200,7 @@ vaddr,name,unit
 008dd664,_ZN5mercs22BlowActionCommandState3DTIE,
 008dd688,_ZN5mercs25GrappleActionCommandState3DTIE,
 008dd958,_ZN5mercs14EventStateBase3DTIE,
+008ddc4c,_ZN5mercs20cPlayerDyingSyncData3DTIE,
 008ddc70,_ZN5mercs26cPlayerForceReloadSyncData3DTIE,
 008ddf04,_ZN5mercs7sPlayer3DTIE,
 008ddf28,_ZN5mercs7uPlayer3DTIE,

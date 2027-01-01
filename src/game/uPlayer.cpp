@@ -143,6 +143,7 @@ void uPlayer::vf2C(cDraw* context) {
     uCharaBase::vf2C(context);
 }
 
+MT_NEW_INSTANCE(cPlayerDyingSyncData)
 MT_NEW_INSTANCE(cPlayerForceReloadSyncData)
 
 void cPlayerForceReloadSyncData::vf10(MtPropertyList* list) {
