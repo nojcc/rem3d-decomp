@@ -4073,6 +4073,7 @@ vaddr,name,mangled
 0050582c,mercs::uMerceChicken::FUN_0050582c,_ZN5mercs13uMerceChicken12FUN_0050582cEf
 005058d8,mercs::uMerceChicken::FUN_005058d8,_ZN5mercs13uMerceChicken12FUN_005058d8Ev
 00505cf4,mercs::uWpGndFlashEm::operator new,_ZN5mercs13uWpGndFlashEmnwEjj
+00505d30,mercs::uWpHdgMatilda::~uWpHdgMatilda,_ZN5mercs13uWpHdgMatildaD0Ev
 005065c0,mercs::cNetInterpMove::FUN_005065c0,_ZN5mercs14cNetInterpMove12FUN_005065c0Ej
 005069d8,mercs::uCharaBase::vf88,_ZN5mercs10uCharaBase4vf88Ev
 005069fc,mercs::cNetInterpMove::FUN_005069fc,_ZN5mercs14cNetInterpMove12FUN_005069fcEv
