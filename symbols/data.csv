@@ -1996,6 +1996,7 @@ vaddr,name,unit
 008db2f8,_ZN5mercs5uItem12cNetSyncData16cGetItemSyncData3DTIE,
 008db31c,_ZN5mercs13uItGreenPlant3DTIE,
 008db340,_ZN5mercs12uItGreenHerb3DTIE,
+008db460,_ZN5mercs12uItBulletEle3DTIE,
 008db484,_ZN5mercs13uItComboBonus3DTIE,
 008db4a8,_ZN5mercs11uLaserSight3DTIE,
 008db4fc,_ZN5mercs7uWeapon3DTIE,
