@@ -52,6 +52,11 @@ void uMerceBigChainSaw::vf78() {
     unk138B = 1;
 }
 
+void uMerceChainSawRed::vf78() {
+    uMerceChainSaw::vf78();
+    unk138C = 0;
+}
+
 #ifdef NON_MATCHING
 // The registers of the distance between the two units differ.
 bool uMerceChainSaw::vfD0(const Unk00498bf0& hit) {
