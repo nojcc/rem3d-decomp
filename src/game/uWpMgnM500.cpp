@@ -6,6 +6,8 @@ extern mercs::uWeapon::UnkC4 DAT_008ae8e8;
 
 namespace mercs {
 
+MT_NEW_INSTANCE(uWpMgnM500)
+
 uWpMgnM500::~uWpMgnM500() {
 }
 
