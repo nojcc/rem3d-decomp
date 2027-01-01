@@ -3845,6 +3845,7 @@ vaddr,name,mangled
 004f4284,mercs::uWpRlfPSG1::MyDTI::~MyDTI,_ZN5mercs10uWpRlfPSG15MyDTID1Ev
 004f4288,mercs::uWpRlfPSG1::~uWpRlfPSG1,_ZN5mercs10uWpRlfPSG1D0Ev
 004f42b4,mercs::uWpShotGun::vf10C,_ZN5mercs10uWpShotGun5vf10CEv
+004f42c4,mercs::uWpShotGun::MyDTI::~MyDTI,_ZN5mercs10uWpShotGun5MyDTID1Ev
 004f42c8,mercs::uWpShotGun::~uWpShotGun,_ZN5mercs10uWpShotGunD0Ev
 004f4354,mercs::cMerceState::vf30,_ZN5mercs11cMerceState4vf30EPNS_10uCharaBaseE
 004f4358,mercs::cMerceState::MyDTI::~MyDTI,_ZN5mercs11cMerceState5MyDTID1Ev
