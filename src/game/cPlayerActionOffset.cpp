@@ -4,6 +4,7 @@
 namespace mercs {
 
 MT_NEW_INSTANCE(cPlayerActionOffset)
+MT_ALIGNED_NEW(cPlayerActionOffset)
 
 cPlayerActionOffset::cPlayerActionOffset() : unk04(0) {
 }
