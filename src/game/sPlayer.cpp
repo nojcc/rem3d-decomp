@@ -11,6 +11,9 @@ MT_NEW_INSTANCE(sPlayer)
 
 MT_ALIGNED_NEW(sPlayer)
 
+sPlayer::sPlayer() {
+}
+
 void sPlayer::vf10(MtPropertyList* list) {
     cSystem::vf10(list);
 }

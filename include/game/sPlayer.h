@@ -13,6 +13,7 @@ class uPlayer;
 class sPlayer : public MtSingleton<sPlayer> {
     MT_CLASS(sPlayer)
 
+    sPlayer();
     virtual void vf10(MtPropertyList* list);
 
     // Probably whether the list holds the object, a player that is alive.
