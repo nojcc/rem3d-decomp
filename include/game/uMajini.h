@@ -320,6 +320,14 @@ class uMajini : public uMerceEnemy {
     f32 unk1738;
 };
 
+// The armed ones, of which the registrations below it are kinds.
+class uMajiniArmed : public uMajini {
+    MT_CLASS(uMajiniArmed)
+
+    uMajiniArmed() {
+    }
+};
+
 } // namespace mercs
 
 #endif
