@@ -17,6 +17,7 @@ class uMerceChainSaw : public uMerceEnemy {
     virtual ~uMerceChainSaw();
     virtual void vf10(MtPropertyList* list);
     virtual void vf3C();
+    virtual Unk004e8b24List vf70() const;
     virtual void vf78();
     virtual void vf7C();
     virtual void vf8C();
