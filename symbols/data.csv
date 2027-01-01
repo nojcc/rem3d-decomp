@@ -2037,6 +2037,7 @@ vaddr,name,unit
 008db31c,_ZN5mercs13uItGreenPlant3DTIE,
 008db340,_ZN5mercs12uItGreenHerb3DTIE,
 008db364,_ZN5mercs12uItBulletHdg3DTIE,
+008db388,_ZN5mercs12uItBulletShg3DTIE,
 008db3ac,_ZN5mercs12uItBulletMhg3DTIE,
 008db3d0,_ZN5mercs12uItBulletRlf3DTIE,
 008db3f4,_ZN5mercs12uItBulletMgn3DTIE,
