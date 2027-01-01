@@ -5031,6 +5031,7 @@ vaddr,name,mangled
 00572dbc,mercs::uPlaga::FUN_00572dbc,_ZN5mercs6uPlaga12FUN_00572dbcEv
 00572de0,mercs::uPlaga::vfB4,_ZN5mercs6uPlaga4vfB4ERKNS_11Unk00498bf0ERNS_12cCharaEffect6HandleE
 00572ea0,mercs::uPlaga::uPlaga,_ZN5mercs6uPlagaC1Ev
+00572f08,mercs::uPlaga::~uPlaga,_ZN5mercs6uPlagaD0Ev
 00572f64,mercs::sPlayer::vf10,_ZN5mercs7sPlayer4vf10EP14MtPropertyList
 00572f68,mercs::sPlayer::FUN_00572f68,_ZN5mercs7sPlayer12FUN_00572f68ERK9MtVector3
 00572fe8,mercs::sPlayer::MyDTI::~MyDTI,_ZN5mercs7sPlayer5MyDTID1Ev
