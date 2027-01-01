@@ -2049,6 +2049,7 @@ vaddr,name,unit
 008dc844,_ZN5mercs23cMajiniStateLadderClimb3DTIE,
 008dc868,_ZN5mercs23cMajiniStateLadderStand3DTIE,
 008dc88c,_ZN5mercs19LadderMove_NetParam3DTIE,
+008dc8f8,_ZN5mercs7uLadder14cPlNetSyncData19cPlayerMoveSyncData3DTIE,
 008dca40,_ZN5mercs5uDrum3DTIE,
 008dca68,_ZN5mercs5uDrum11smAttackPosE,
 008dca78,_ZN5mercs12uGasCylinder3DTIE,

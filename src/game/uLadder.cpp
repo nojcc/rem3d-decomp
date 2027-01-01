@@ -6,4 +6,6 @@ uLadder::cPlNetSyncData::cPlayerMoveSyncData::cPlayerMoveSyncData() : mPlayerIdx
     mAttribute = 0;
 }
 
+MT_NEW_INSTANCE(uLadder::cPlNetSyncData::cPlayerMoveSyncData)
+
 } // namespace mercs
