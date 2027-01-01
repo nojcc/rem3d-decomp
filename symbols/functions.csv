@@ -9061,6 +9061,7 @@ vaddr,name,mangled
 0070fc28,mercs::PlayerJumpOut::getDTI,_ZNK5mercs13PlayerJumpOut6getDTIEv
 0070fc34,mercs::PlayerClimbOver::MyDTI::newInstance,_ZNK5mercs15PlayerClimbOver5MyDTI11newInstanceEv
 0070fc84,mercs::PlayerClimbOver::getDTI,_ZNK5mercs15PlayerClimbOver6getDTIEv
+0070fc90,mercs::PlayerJumpOut2F::MyDTI::newInstance,_ZNK5mercs15PlayerJumpOut2F5MyDTI11newInstanceEv
 0070fce0,mercs::PlayerJumpOut2F::getDTI,_ZNK5mercs15PlayerJumpOut2F6getDTIEv
 0070fdbc,mercs::cMajiniStateWindowClimbOver2F::MyDTI::newInstance,_ZNK5mercs29cMajiniStateWindowClimbOver2F5MyDTI11newInstanceEv
 0070fe88,mercs::uWindow::cPlNetSyncData::cPlayerClimbOverSyncData::MyDTI::newInstance,_ZNK5mercs7uWindow14cPlNetSyncData24cPlayerClimbOverSyncData5MyDTI11newInstanceEv

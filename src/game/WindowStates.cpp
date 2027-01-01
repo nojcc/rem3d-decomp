@@ -81,6 +81,8 @@ void PlayerClimbOver::vf30(uCharaBase* chara) {
     chara->mAttackCollision->FUN_005ed954(false);
 }
 
+MT_NEW_INSTANCE(PlayerJumpOut2F)
+
 PlayerJumpOut2F::~PlayerJumpOut2F() {
 }
 
