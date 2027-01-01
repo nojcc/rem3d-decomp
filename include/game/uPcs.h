@@ -15,11 +15,6 @@ class uPcs : public cUnit {
     virtual void vf18();
     virtual void vf20();
 
-    // Whether there is a scheduler and it is not paused; the name is ours.
-    bool isPlay() const {
-        return unk30 && !unk30->mPause;
-    }
-
     uScheduler* unk30;
     s32 unk34;
     u32 unk38; // the scheduler's frame at the last update, -1 without one that plays
