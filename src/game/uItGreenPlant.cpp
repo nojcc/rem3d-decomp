@@ -5,6 +5,8 @@ extern const mercs::Unk004e8b24Entry DAT_008acc68[4];
 
 namespace mercs {
 
+MT_NEW_INSTANCE(uItGreenPlant)
+
 uItGreenPlant::~uItGreenPlant() {
 }
 
