@@ -2060,6 +2060,7 @@ vaddr,name,unit
 008dcb40,_ZN5mercs16PlayerPulleyMove3DTIE,
 008dcb64,_ZN5mercs19PulleyMove_NetParam3DTIE,
 008dcca8,_ZN5mercs29cMajiniStateWindowClimbOver2F3DTIE,
+008dcd38,_ZN5mercs7uWindow14cPlNetSyncData24cPlayerClimbOverSyncData3DTIE,
 008dcee8,_ZN5mercs9uObjModel3DTIE,
 008dd4d8,_ZN5mercs15MoveActionParam3DTIE,
 008dd4fc,_ZN5mercs12ClimbWallLow3DTIE,

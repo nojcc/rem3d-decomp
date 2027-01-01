@@ -8756,6 +8756,7 @@ vaddr,name,mangled
 0070fabc,mercs::WaitState::MyDTI::newInstance,_ZNK5mercs9WaitState5MyDTI11newInstanceEv
 0070fb0c,mercs::WaitState::getDTI,_ZNK5mercs9WaitState6getDTIEv
 0070fdbc,mercs::cMajiniStateWindowClimbOver2F::MyDTI::newInstance,_ZNK5mercs29cMajiniStateWindowClimbOver2F5MyDTI11newInstanceEv
+0070fe88,mercs::uWindow::cPlNetSyncData::cPlayerClimbOverSyncData::MyDTI::newInstance,_ZNK5mercs7uWindow14cPlNetSyncData24cPlayerClimbOverSyncData5MyDTI11newInstanceEv
 00710348,mercs::uExplosive::MyDTI::newInstance,_ZNK5mercs10uExplosive5MyDTI11newInstanceEv
 00710350,mercs::uExplosive::getDTI,_ZNK5mercs10uExplosive6getDTIEv
 007103b8,mercs::uGasCylinder::vfA0,_ZNK5mercs12uGasCylinder4vfA0Ev
