@@ -1984,6 +1984,7 @@ vaddr,name,unit
 008db520,_ZN5mercs7uWeapon12cNetSyncData16cExplodeSyncData3DTIE,
 008db544,_ZN5mercs7uWeapon12cNetSyncData18cShootDownSyncData3DTIE,
 008db5b0,_ZN5mercs9uWpBullet3DTIE,
+008db5d4,_ZN5mercs10uWpHdgM92F3DTIE,
 008dba54,_ZN5mercs10uWpGndHand3DTIE,
 008dba78,_ZN5mercs11uWpGndFlash3DTIE,
 008dba9c,_ZN5mercs7uWpMine3DTIE,
