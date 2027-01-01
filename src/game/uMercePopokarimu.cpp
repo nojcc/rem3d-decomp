@@ -7,6 +7,9 @@
 
 namespace mercs {
 
+// The resources that a uMercePopokarimu loads.
+extern const Unk004e8b24Entry DAT_008ac7b8[17];
+
 #ifdef NON_MATCHING
 // The original reaches the tuned values that the functions below read from one address, which takes their
 // definitions in this file. They are declared elsewhere here, so each value is reached by its own address.
@@ -250,6 +253,13 @@ bool uMercePopokarimu::FUN_00514428(MtVector3& pos) {
 
 void uMercePopokarimu::vf2C(cDraw* context) {
     uMerceEnemy::vf2C(context);
+}
+
+Unk004e8b24List uMercePopokarimu::vf70() const {
+    Unk004e8b24List list;
+    list.begin = DAT_008ac7b8;
+    list.end = DAT_008ac7b8 + 17;
+    return list;
 }
 
 } // namespace mercs

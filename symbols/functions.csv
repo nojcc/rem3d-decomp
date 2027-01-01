@@ -8679,6 +8679,7 @@ vaddr,name,mangled
 0070046c,mercs::uCnsWaistControl::FUN_0070046c,_ZNK5mercs16uCnsWaistControl12FUN_0070046cEv
 00700474,mercs::uCnsWaistControl::MyDTI::newInstance,_ZNK5mercs16uCnsWaistControl5MyDTI11newInstanceEv
 00700524,mercs::uCnsWaistControl::getDTI,_ZNK5mercs16uCnsWaistControl6getDTIEv
+00700620,mercs::uMercePopokarimu::vf70,_ZNK5mercs16uMercePopokarimu4vf70Ev
 00700928,mercs::uMerceBigChainSaw::vf70,_ZNK5mercs17uMerceBigChainSaw4vf70Ev
 00700940,mercs::uMerceBigChainSaw::MyDTI::newInstance,_ZNK5mercs17uMerceBigChainSaw5MyDTI11newInstanceEv
 0070099c,mercs::uMerceBigChainSaw::getDTI,_ZNK5mercs17uMerceBigChainSaw6getDTIEv
