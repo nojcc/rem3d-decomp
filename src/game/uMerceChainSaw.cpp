@@ -186,4 +186,7 @@ f32 uMerceChainSaw::vfD8(const Unk00498bf0& hit, f32 value) {
 }
 #endif
 
+void uMerceChainSaw::vfDC(u32 state, u32 arg1) {
+}
+
 } // namespace mercs
