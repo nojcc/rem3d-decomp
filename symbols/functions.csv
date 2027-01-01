@@ -5225,6 +5225,7 @@ vaddr,name,mangled
 0059e98c,mercs::cMajiniStateLadderStand::vf24,_ZN5mercs23cMajiniStateLadderStand4vf24EPNS_10uCharaBaseE
 0059e9e4,mercs::cMajiniStateLadderStand::vf28,_ZN5mercs23cMajiniStateLadderStand4vf28EPNS_10uCharaBaseE
 0059ea1c,mercs::cMajiniStateLadderStand::~cMajiniStateLadderStand,_ZN5mercs23cMajiniStateLadderStandD0Ev
+0059edfc,mercs::uLadder::cPlNetSyncData::cPlayerMoveSyncData::MyDTI::~MyDTI,_ZN5mercs7uLadder14cPlNetSyncData19cPlayerMoveSyncData5MyDTID1Ev
 0059ee00,mercs::uLadder::cPlNetSyncData::cPlayerMoveSyncData::cPlayerMoveSyncData,_ZN5mercs7uLadder14cPlNetSyncData19cPlayerMoveSyncDataC1Ev
 0059f15c,mercs::uLadder::FUN_0059f15c,_ZN5mercs7uLadder12FUN_0059f15cEi
 0059f680,mercs::DownState::vf30,_ZN5mercs9DownState4vf30EPNS_10uCharaBaseE
