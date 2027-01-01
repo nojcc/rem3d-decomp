@@ -8440,6 +8440,7 @@ vaddr,name,mangled
 006fd078,mercs::uWpMhgAK74::MyDTI::newInstance,_ZNK5mercs10uWpMhgAK745MyDTI11newInstanceEv
 006fd0c4,mercs::uWpMhgAK74::getDTI,_ZNK5mercs10uWpMhgAK746getDTIEv
 006fd0d0,mercs::uWpMhgAK74::vfC4,_ZNK5mercs10uWpMhgAK744vfC4Ev
+006fd1ec,mercs::uWpRlfPSG1::getDTI,_ZNK5mercs10uWpRlfPSG16getDTIEv
 006fd344,mercs::cMerceState::MyDTI::newInstance,_ZNK5mercs11cMerceState5MyDTI11newInstanceEv
 006fd3c8,mercs::rEnemyParam::cParam::MyDTI::newInstance,_ZNK5mercs11rEnemyParam6cParam5MyDTI11newInstanceEv
 006fd41c,mercs::rEnemyParam::cParam::getDTI,_ZNK5mercs11rEnemyParam6cParam6getDTIEv
