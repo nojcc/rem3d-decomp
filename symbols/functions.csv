@@ -3755,6 +3755,7 @@ vaddr,name,mangled
 004ecb48,mercs::sCharaBase::FUN_004ecb48,_ZN5mercs10sCharaBase12FUN_004ecb48Ej
 004ecbec,mercs::sCharaBase::FUN_004ecbec,_ZN5mercs10sCharaBase12FUN_004ecbecEPNS_11Unk00899590INS_10uCharaBaseEEE
 004ed058,mercs::uCallThink::MyDTI::~MyDTI,_ZN5mercs10uCallThink5MyDTID1Ev
+004ed05c,mercs::uCallThink::vf18,_ZN5mercs10uCallThink4vf18Ev
 004ed060,mercs::uCallThink::uCallThink,_ZN5mercs10uCallThinkC1Ev
 004ed084,mercs::uCallThink::~uCallThink,_ZN5mercs10uCallThinkD0Ev
 004ed0b4,mercs::uCallThink::~uCallThink,_ZN5mercs10uCallThinkD1Ev
