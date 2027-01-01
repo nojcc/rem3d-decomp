@@ -8222,6 +8222,7 @@ vaddr,name,mangled
 006f85b8,sPad::FUN_006f85b8,_ZNK4sPad12FUN_006f85b8Ev
 006f93d0,mercs::uPcsPlayerMain::getDTI,_ZNK5mercs14uPcsPlayerMain6getDTIEv
 006f9440,mercs::uPcsPlayerSub0::getDTI,_ZNK5mercs14uPcsPlayerSub06getDTIEv
+006f94b0,mercs::uPcsPlayerSub1::getDTI,_ZNK5mercs14uPcsPlayerSub16getDTIEv
 006f98c0,mercs::aStageBase::vf40,_ZNK5mercs10aStageBase4vf40Ev
 006f98d0,mercs::aStageBase::getDTI,_ZNK5mercs10aStageBase6getDTIEv
 006fa640,mercs::cMerceTitleDemoState::MyDTI::newInstance,_ZNK5mercs20cMerceTitleDemoState5MyDTI11newInstanceEv
