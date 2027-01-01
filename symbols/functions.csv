@@ -8390,6 +8390,7 @@ vaddr,name,mangled
 006fdae8,mercs::rSwitchParts::FUN_006fdae8,_ZNK5mercs12rSwitchParts12FUN_006fdae8Ej
 006fdbd4,mercs::rSwitchParts::getDTI,_ZNK5mercs12rSwitchParts6getDTIEv
 006fdbe0,mercs::rSwitchParts::vf1C,_ZNK5mercs12rSwitchParts4vf1CEv
+006fdf4c,mercs::uItGreenHerb::vf70,_ZNK5mercs12uItGreenHerb4vf70Ev
 006fe694,mercs::cNetEnemySync::cEnemySyncData::MyDTI::newInstance,_ZNK5mercs13cNetEnemySync14cEnemySyncData5MyDTI11newInstanceEv
 006fe704,mercs::cNetEnemySync::cEnemySyncData::getDTI,_ZNK5mercs13cNetEnemySync14cEnemySyncData6getDTIEv
 006ff23c,mercs::uCnsGlobalRotX::MyDTI::newInstance,_ZNK5mercs14uCnsGlobalRotX5MyDTI11newInstanceEv
