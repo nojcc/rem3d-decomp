@@ -8,6 +8,7 @@ namespace mercs {
 extern const Unk004e8b24Entry DAT_008ac280[17];
 // The resources that a uMerceBigChainSaw loads.
 extern const Unk004e8b24Entry DAT_008ac308[17];
+extern const u8 DAT_0081454c[];
 
 MT_NEW_INSTANCE(uMerceChainSaw)
 MT_NEW_INSTANCE(uMerceChainSawRed)
@@ -64,6 +65,10 @@ void uMerceBigChainSaw::vf78() {
 void uMerceChainSawRed::vf78() {
     uMerceChainSaw::vf78();
     unk138C = 0;
+}
+
+const u8* uMerceBigChainSaw::vf114() {
+    return DAT_0081454c;
 }
 
 #ifdef NON_MATCHING

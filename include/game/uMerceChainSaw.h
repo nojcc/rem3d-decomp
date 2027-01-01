@@ -73,6 +73,7 @@ class uMerceBigChainSaw : public uMerceChainSaw {
     }
     virtual Unk004e8b24List vf70() const;
     virtual void vf78();
+    virtual const u8* vf114();
 };
 
 } // namespace mercs
