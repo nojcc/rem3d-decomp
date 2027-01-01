@@ -3997,6 +3997,7 @@ vaddr,name,mangled
 004fe02c,mercs::uWpMgnLHawk::~uWpMgnLHawk,_ZN5mercs11uWpMgnLHawkD0Ev
 004fe058,mercs::uWpMhgSG556::MyDTI::~MyDTI,_ZN5mercs11uWpMhgSG5565MyDTID1Ev
 004fe05c,mercs::uWpMhgSG556::~uWpMhgSG556,_ZN5mercs11uWpMhgSG556D0Ev
+004fe0b8,mercs::uWpShgHydra::vf10C,_ZN5mercs11uWpShgHydra5vf10CEv
 004fe0f8,mercs::cBioItemPack::vf34,_ZN5mercs12cBioItemPack4vf34Eji
 004fe120,mercs::cBioItemPack::vf38,_ZN5mercs12cBioItemPack4vf38Eji
 004fe54c,mercs::cBioItemPack::FUN_004fe54c,_ZN5mercs12cBioItemPack12FUN_004fe54cEj

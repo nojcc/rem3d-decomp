@@ -12,4 +12,8 @@ uWeapon::UnkC4* uWpShgHydra::vfC4() const {
     return &DAT_008af1c0;
 }
 
+s32 uWpShgHydra::vf10C() {
+    return DAT_00814fc0[2];
+}
+
 } // namespace mercs
