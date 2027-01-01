@@ -3838,6 +3838,7 @@ vaddr,name,mangled
 004f4620,mercs::rEnemyParam::cParam::vf10,_ZN5mercs11rEnemyParam6cParam4vf10EP14MtPropertyList
 004f4fec,mercs::rEnemyParam::cParam::MyDTI::~MyDTI,_ZN5mercs11rEnemyParam6cParam5MyDTID1Ev
 004f4ff0,mercs::rEnemyParam::cParam::~cParam,_ZN5mercs11rEnemyParam6cParamD0Ev
+004f516c,mercs::uEnemyThink::~uEnemyThink,_ZN5mercs11uEnemyThinkD0Ev
 004f5198,mercs::uLaserSight::FUN_004f5198,_ZN5mercs11uLaserSight12FUN_004f5198Ev
 004f57e0,mercs::uLaserSight::vf10,_ZN5mercs11uLaserSight4vf10EP14MtPropertyList
 004f5d60,mercs::uLaserSight::FUN_004f5d60,_ZN5mercs11uLaserSight12FUN_004f5d60ERK9MtVector3f

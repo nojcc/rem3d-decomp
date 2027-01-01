@@ -1967,6 +1967,7 @@ vaddr,name,unit
 008db110,_ZN5mercs9rLodParam6cParam3DTIE,
 008db134,_ZN5mercs6sEnemy3DTIE,
 008db158,_ZN5mercs10uEnemyBase3DTIE,
+008db17c,_ZN5mercs11uEnemyThink3DTIE,
 008db1a0,_ZN5mercs5cItem3DTIE,
 008db1c8,_ZN5mercs9cItemPack3DTIE,
 008db220,_ZN5mercs12cBioItemPack3DTIE,
