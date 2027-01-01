@@ -8621,6 +8621,7 @@ vaddr,name,mangled
 00700a0c,mercs::uMerceChainSawRed::getDTI,_ZNK5mercs17uMerceChainSawRed6getDTIEv
 00700a18,mercs::uMercePunisherRed::vf70,_ZNK5mercs17uMercePunisherRed4vf70Ev
 00700a30,mercs::uMercePunisherRed::MyDTI::newInstance,_ZNK5mercs17uMercePunisherRed5MyDTI11newInstanceEv
+00700b0c,mercs::uMercePunisherRed::getDTI,_ZNK5mercs17uMercePunisherRed6getDTIEv
 00700ef8,mercs::cCharaStateManager::FUN_00700ef8,_ZNK5mercs18cCharaStateManager12FUN_00700ef8Ev
 00700f08,mercs::cCharaStateManager::FUN_00700f08,_ZNK5mercs18cCharaStateManager12FUN_00700f08Ev
 007010d8,mercs::cMerceChickenState::MyDTI::newInstance,_ZNK5mercs18cMerceChickenState5MyDTI11newInstanceEv
