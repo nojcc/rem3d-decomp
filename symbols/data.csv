@@ -2020,6 +2020,7 @@ vaddr,name,unit
 008db31c,_ZN5mercs13uItGreenPlant3DTIE,
 008db340,_ZN5mercs12uItGreenHerb3DTIE,
 008db364,_ZN5mercs12uItBulletHdg3DTIE,
+008db3ac,_ZN5mercs12uItBulletMhg3DTIE,
 008db3f4,_ZN5mercs12uItBulletMgn3DTIE,
 008db418,_ZN5mercs12uItBulletExp3DTIE,
 008db43c,_ZN5mercs12uItBulletFlh3DTIE,
