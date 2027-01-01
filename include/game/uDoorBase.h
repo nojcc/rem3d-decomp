@@ -19,6 +19,8 @@ class uDoorBase : public uObjModel {
     virtual MtVector3 vfA0() const;
 
     void FUN_0059bd5c(bool on); // sets or clears bit 0 of mDoorFlag
+    // Probably whether the point is within a quarter turn of the front.
+    bool FUN_0070f1f8(const MtVector3& pos) const;
 
     u32 mDoorFlag;
     Unk005e535c unkD84;
