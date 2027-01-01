@@ -2,6 +2,8 @@
 
 namespace mercs {
 
+MT_NEW_INSTANCE(PlayerJumpOut)
+
 PlayerJumpOut::~PlayerJumpOut() {
 }
 
