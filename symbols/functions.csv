@@ -8508,6 +8508,7 @@ vaddr,name,mangled
 006fde74,mercs::uItBulletRlf::vf70,_ZNK5mercs12uItBulletRlf4vf70Ev
 006fde8c,mercs::uItBulletRlf::MyDTI::newInstance,_ZNK5mercs12uItBulletRlf5MyDTI11newInstanceEv
 006fded4,mercs::uItBulletRlf::getDTI,_ZNK5mercs12uItBulletRlf6getDTIEv
+006fdee0,mercs::uItBulletShg::vf70,_ZNK5mercs12uItBulletShg4vf70Ev
 006fdf4c,mercs::uItGreenHerb::vf70,_ZNK5mercs12uItGreenHerb4vf70Ev
 006fdf84,mercs::uItGreenHerb::MyDTI::newInstance,_ZNK5mercs12uItGreenHerb5MyDTI11newInstanceEv
 006fdfcc,mercs::uItGreenHerb::getDTI,_ZNK5mercs12uItGreenHerb6getDTIEv
