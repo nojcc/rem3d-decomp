@@ -5270,6 +5270,7 @@ vaddr,name,mangled
 0059a16c,mercs::uIronDoor2::vf78,_ZN5mercs10uIronDoor24vf78Ev
 0059a170,mercs::uIronDoor2::~uIronDoor2,_ZN5mercs10uIronDoor2D0Ev
 0059a854,mercs::uBarredDoor::vf10,_ZN5mercs11uBarredDoor4vf10EP14MtPropertyList
+0059a858,mercs::uBarredDoor::vf3C,_ZN5mercs11uBarredDoor4vf3CEv
 0059beb0,mercs::uBreakDoor::vf10,_ZN5mercs10uBreakDoor4vf10EP14MtPropertyList
 0059beb4,mercs::uDoorBase::vf10,_ZN5mercs9uDoorBase4vf10EP14MtPropertyList
 0059c394,mercs::uBreakDoor::vf3C,_ZN5mercs10uBreakDoor4vf3CEv
