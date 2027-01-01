@@ -81,4 +81,7 @@ void PlayerClimbOver::vf30(uCharaBase* chara) {
     chara->mAttackCollision->FUN_005ed954(false);
 }
 
+PlayerJumpOut2F::~PlayerJumpOut2F() {
+}
+
 } // namespace mercs
