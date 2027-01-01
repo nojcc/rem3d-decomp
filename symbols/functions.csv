@@ -9113,6 +9113,7 @@ vaddr,name,mangled
 00710ef4,mercs::uWpRlfS75::getDTI,_ZNK5mercs9uWpRlfS756getDTIEv
 00710f00,mercs::uWpRlfS75::vfC4,_ZNK5mercs9uWpRlfS754vfC4Ev
 00711028,mercs::uWpShgM37::getDTI,_ZNK5mercs9uWpShgM376getDTIEv
+00711034,mercs::uWpShgM37::vfC4,_ZNK5mercs9uWpShgM374vfC4Ev
 00711108,mercs::cMoviePlayer::FUN_00711108,_ZNK5mercs12cMoviePlayer12FUN_00711108Ev
 007111e0,mercs::cSkillPack::FUN_007111e0,_ZNK5mercs10cSkillPack12FUN_007111e0Ej
 00711300,mercs::cSkillPack::FUN_00711300,_ZNK5mercs10cSkillPack12FUN_00711300Ej
