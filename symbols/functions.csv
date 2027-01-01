@@ -3379,6 +3379,7 @@ vaddr,name,mangled
 004d474c,mercs::sPcsManager::FUN_004d474c,_ZN5mercs11sPcsManager12FUN_004d474cEP10uSchedulerj
 004d4f9c,mercs::uPcsPlayerMain::vf18,_ZN5mercs14uPcsPlayerMain4vf18Ev
 004d4fe0,mercs::uPcsPlayerMain::~uPcsPlayerMain,_ZN5mercs14uPcsPlayerMainD0Ev
+004d5010,mercs::uPcsPlayerSub0::vf18,_ZN5mercs14uPcsPlayerSub04vf18Ev
 004d5054,mercs::uPcsPlayerSub0::~uPcsPlayerSub0,_ZN5mercs14uPcsPlayerSub0D0Ev
 004d50c8,mercs::uPcsPlayerSub1::~uPcsPlayerSub1,_ZN5mercs14uPcsPlayerSub1D0Ev
 004d50f4,mercs::uPcs::vf10,_ZN5mercs4uPcs4vf10EP14MtPropertyList

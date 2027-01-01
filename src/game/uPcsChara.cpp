@@ -17,6 +17,11 @@ void uPcsPlayerMain::vf18() {
 uPcsPlayerSub0::~uPcsPlayerSub0() {
 }
 
+void uPcsPlayerSub0::vf18() {
+    uPcsChara::vf18();
+    FUN_004d5830(sPcsManager::getInstance()->FUN_004d474c(unk30, 1));
+}
+
 uPcsPlayerSub1::~uPcsPlayerSub1() {
 }
 
