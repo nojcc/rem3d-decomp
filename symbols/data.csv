@@ -1103,6 +1103,7 @@ vaddr,name,unit
 008811dc,_ZTVN5mercs10uCharaBaseE,
 008812c8,_ZTVN5mercs10uEnemyBaseE,
 008815fc,_ZTVN5mercs10uWpGndHandE,
+00881710,_ZTVN5mercs10uWpHdgM92F5MyDTIE,
 00881724,_ZTVN5mercs10uWpHdgM92FE,
 008822d8,_ZTVN5mercs11cMerceState5MyDTIE,
 008822ec,_ZTVN5mercs11rEnemyParam5MyDTIE,
