@@ -1,4 +1,6 @@
 #include "game/uEnemyThink.h"
+#include "engine/MtNullptr.h"
+#include "engine/MtPropertyList.h"
 
 namespace mercs {
 
@@ -20,7 +22,14 @@ void uCallThink::vf3C() {
     if (!isFix() && (mBeFlag == 2 || mBeFlag == 1)) {
         mBeFlag = 3;
     }
-    unk30 = 0;
+    unk30 = nullptr;
+}
+
+void uCallThink::vf10(MtPropertyList* list) {
+    list->FUN_002234b8(MtProperty(this, "uCallThink", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
+    list->FUN_002234b8(MtProperty(this, "stateManger", reinterpret_cast<MtObject**>(&unk30)));
+    list->FUN_002234b8(MtProperty(this, "mThinkMode", reinterpret_cast<s32*>(&unk34)));
+    list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }
 
 } // namespace mercs

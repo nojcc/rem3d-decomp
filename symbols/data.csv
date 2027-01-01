@@ -169,6 +169,7 @@ vaddr,name,unit
 008151c4,.constdata,src/game/uDrum
 008151f4,.constdata,src/game/uGasCylinder
 00815ab8,DAT_00815ab8,
+00815b90,.constdata,src/game/uCallThink
 00815c9c,.constdata,src/game/rEventCollision
 00815de4,.constdata,src/game/rCollisionAdjust
 00816090,.constdata,src/game/rEffectParamList
