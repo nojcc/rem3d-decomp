@@ -10,4 +10,8 @@ void uIronDoor2::vf3C() {
     uDoorBase::vf3C();
 }
 
+void uIronDoor2::vf78() {
+    uDoorBase::vf78();
+}
+
 } // namespace mercs
