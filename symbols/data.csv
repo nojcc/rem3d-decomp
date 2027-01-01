@@ -159,6 +159,7 @@ vaddr,name,unit
 0081495c,DAT_0081495c,
 00814988,DAT_00814988,
 008149b4,_ZN5mercs12DAT_008149b4E,
+00814a7c,_ZN5mercs12DAT_00814a7cE,
 00814b2c,.constdata,src/game/rEnemyParam
 00814b7c,.constdata,src/game/rLodParam
 00814c88,.constdata,src/game/cItem
@@ -1159,6 +1160,7 @@ vaddr,name,unit
 00885f04,_ZTVN5mercs14uCnsGlobalRotX5MyDTIE,
 00885f18,_ZTVN5mercs14uCnsGlobalRotXE,
 00885fc0,_ZTVN5mercs14uMerceChainSawE,
+00886250,_ZTVN5mercs14uMercePunisherE,
 00886588,_ZTVN5mercs14uWpGndHandEmGGE,
 00886e28,_ZTVN5mercs15cCharaStateBase5MyDTIE,
 00886e3c,_ZTVN5mercs15cCharaStateBaseE,
@@ -1172,6 +1174,7 @@ vaddr,name,unit
 008876b4,_ZTVN5mercs16uCnsWaistControlE,
 00887c54,_ZTVN5mercs17uMerceBigChainSawE,
 00887d94,_ZTVN5mercs17uMerceChainSawRedE,
+00887ed4,_ZTVN5mercs17uMercePunisherRedE,
 0088856c,_ZTVN5mercs11Unk00517414E,
 00888650,_ZTVN5mercs18cPlayerPadSyncDataE,
 008889ec,_ZTVN5mercs19cMajiniStateBaseNetE,
@@ -1213,6 +1216,7 @@ vaddr,name,unit
 0088bf74,_ZTVN5mercs26cMerceChainSawStateDieBombE,
 0088c188,_ZTVN5mercs26cMercePopokarimuStateGetupE,
 0088c1d8,_ZTVN5mercs26cMercePopokarimuStateStampE,
+0088c368,_ZTVN5mercs26cMercePunisherStateBaseNetE,
 0088c43c,_ZTVN5mercs26cPlayerForceReloadSyncDataE,
 0088c81c,_ZTVN5mercs27cMajiniStateSideMoveBaseNetE,
 0088c850,_ZTVN5mercs27cMerceBuiKichwaStateBaseNetE,
@@ -2055,6 +2059,7 @@ vaddr,name,unit
 008daa98,DAT_008daa98,
 008dab08,DAT_008dab08,
 008dab4c,_ZN5mercs21uMercePopokarimuThink3DTIE,
+008db05c,_ZN5mercs17uMercePunisherRed3DTIE,
 008db080,_ZN5mercs19uMercePunisherThink3DTIE,
 008db0a4,_ZN5mercs11rEnemyParam3DTIE,
 008db0c8,_ZN5mercs11rEnemyParam6cParam3DTIE,

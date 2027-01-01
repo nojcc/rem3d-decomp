@@ -3,6 +3,8 @@
 
 namespace mercs {
 
+MT_NEW_INSTANCE(uMercePunisherRed)
+
 cMercePunisherStateBaseNet* uMercePunisher::FUN_0050ab8c() {
     MtVector3 pos = getUnk1128();
     cMercePunisherStateBaseNet* net = &unk13BC;
