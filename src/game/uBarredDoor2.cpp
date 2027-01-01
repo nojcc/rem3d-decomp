@@ -10,4 +10,8 @@ void uBarredDoor2::vf3C() {
     uDoorBase::vf3C();
 }
 
+void uBarredDoor2::vf78() {
+    uDoorBase::vf78();
+}
+
 } // namespace mercs
