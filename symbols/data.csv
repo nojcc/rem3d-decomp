@@ -1161,6 +1161,7 @@ vaddr,name,unit
 00886588,_ZTVN5mercs14uWpGndHandEmGGE,
 00886e28,_ZTVN5mercs15cCharaStateBase5MyDTIE,
 00886e3c,_ZTVN5mercs15cCharaStateBaseE,
+008871c8,_ZTVN5mercs15uWpHdgSmrEdgBry5MyDTIE,
 008871dc,_ZTVN5mercs15uWpHdgSmrEdgBryE,
 00887608,_ZTVN5mercs16uCnsGlobalOffset5MyDTIE,
 0088761c,_ZTVN5mercs16uCnsGlobalOffsetE,
