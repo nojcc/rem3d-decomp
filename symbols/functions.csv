@@ -8602,6 +8602,7 @@ vaddr,name,mangled
 006fd1a0,mercs::uWpRlfPSG1::MyDTI::newInstance,_ZNK5mercs10uWpRlfPSG15MyDTI11newInstanceEv
 006fd1ec,mercs::uWpRlfPSG1::getDTI,_ZNK5mercs10uWpRlfPSG16getDTIEv
 006fd1f8,mercs::uWpRlfPSG1::vfC4,_ZNK5mercs10uWpRlfPSG14vfC4Ev
+006fd204,mercs::uWpShotGun::MyDTI::newInstance,_ZNK5mercs10uWpShotGun5MyDTI11newInstanceEv
 006fd250,mercs::uWpShotGun::getDTI,_ZNK5mercs10uWpShotGun6getDTIEv
 006fd344,mercs::cMerceState::MyDTI::newInstance,_ZNK5mercs11cMerceState5MyDTI11newInstanceEv
 006fd3c8,mercs::rEnemyParam::cParam::MyDTI::newInstance,_ZNK5mercs11rEnemyParam6cParam5MyDTI11newInstanceEv

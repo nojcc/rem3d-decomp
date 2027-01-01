@@ -1127,6 +1127,7 @@ vaddr,name,unit
 00881bc4,_ZTVN5mercs10uWpMhgAK74E,
 00881e00,_ZTVN5mercs10uWpRlfPSG15MyDTIE,
 00881e14,_ZTVN5mercs10uWpRlfPSG1E,
+00881f3c,_ZTVN5mercs10uWpShotGunE,
 008822d8,_ZTVN5mercs11cMerceState5MyDTIE,
 008822ec,_ZTVN5mercs11rEnemyParam5MyDTIE,
 00882300,_ZTVN5mercs11rEnemyParam6cParam5MyDTIE,
