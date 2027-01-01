@@ -8399,6 +8399,7 @@ vaddr,name,mangled
 006fd344,mercs::cMerceState::MyDTI::newInstance,_ZNK5mercs11cMerceState5MyDTI11newInstanceEv
 006fd3c8,mercs::rEnemyParam::cParam::MyDTI::newInstance,_ZNK5mercs11rEnemyParam6cParam5MyDTI11newInstanceEv
 006fd41c,mercs::rEnemyParam::cParam::getDTI,_ZNK5mercs11rEnemyParam6cParam6getDTIEv
+006fd448,mercs::uEnemyThink::getDTI,_ZNK5mercs11uEnemyThink6getDTIEv
 006fd454,mercs::uLaserSight::MyDTI::newInstance,_ZNK5mercs11uLaserSight5MyDTI11newInstanceEv
 006fd494,mercs::uLaserSight::getDTI,_ZNK5mercs11uLaserSight6getDTIEv
 006fd4a0,mercs::uMerceEnemy::FUN_006fd4a0,_ZNK5mercs11uMerceEnemy12FUN_006fd4a0Ej
