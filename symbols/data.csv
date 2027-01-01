@@ -2151,6 +2151,7 @@ vaddr,name,unit
 008dca68,_ZN5mercs5uDrum11smAttackPosE,
 008dca78,_ZN5mercs12uGasCylinder3DTIE,
 008dcaa0,_ZN5mercs12uGasCylinder11smAttackPosE,
+008dcab0,_ZN5mercs10uIronDoor23DTIE,
 008dcad4,_ZN5mercs9uIronDoor3DTIE,
 008dcaf8,_ZN5mercs9WaitState3DTIE,
 008dcb1c,_ZN5mercs9MoveState3DTIE,
