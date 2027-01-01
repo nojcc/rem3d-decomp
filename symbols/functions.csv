@@ -8412,6 +8412,7 @@ vaddr,name,mangled
 006fcdd8,mercs::uWpHdgM92F::MyDTI::newInstance,_ZNK5mercs10uWpHdgM92F5MyDTI11newInstanceEv
 006fce24,mercs::uWpHdgM92F::getDTI,_ZNK5mercs10uWpHdgM92F6getDTIEv
 006fce30,mercs::uWpHdgM92F::vfC4,_ZNK5mercs10uWpHdgM92F4vfC4Ev
+006fce54,mercs::uWpHdgRed9::vf108,_ZNK5mercs10uWpHdgRed95vf108Ej
 006fced0,mercs::uWpHdgRed9::getDTI,_ZNK5mercs10uWpHdgRed96getDTIEv
 006fcedc,mercs::uWpHdgRed9::vfC4,_ZNK5mercs10uWpHdgRed94vfC4Ev
 006fd344,mercs::cMerceState::MyDTI::newInstance,_ZNK5mercs11cMerceState5MyDTI11newInstanceEv
