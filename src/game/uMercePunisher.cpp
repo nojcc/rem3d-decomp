@@ -3,7 +3,17 @@
 
 namespace mercs {
 
+// The resources that a uMercePunisherRed loads.
+extern const Unk004e8b24Entry DAT_008ac9d4[16];
+
 MT_NEW_INSTANCE(uMercePunisherRed)
+
+Unk004e8b24List uMercePunisherRed::vf70() const {
+    Unk004e8b24List list;
+    list.begin = DAT_008ac9d4;
+    list.end = DAT_008ac9d4 + 16;
+    return list;
+}
 
 cMercePunisherStateBaseNet* uMercePunisher::FUN_0050ab8c() {
     MtVector3 pos = getUnk1128();

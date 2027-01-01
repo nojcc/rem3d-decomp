@@ -21,7 +21,9 @@ class uMercePunisher : public uMerceEnemy {
         unk119C = DAT_00814a7c;
         unk11A0 = 11;
     }
+    virtual void vf10(MtPropertyList* list);
     virtual void vf78();
+    virtual u32 vfB0() const;
     virtual bool vfD0(const Unk00498bf0& hit);
     virtual f32 vfD8(const Unk00498bf0& hit, f32 value);
     virtual void vf114();
