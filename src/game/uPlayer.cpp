@@ -145,6 +145,7 @@ void uPlayer::vf2C(cDraw* context) {
 
 MT_NEW_INSTANCE(cPlayerDyingSyncData)
 MT_NEW_INSTANCE(cPlayerForceReloadSyncData)
+MT_NEW_INSTANCE(cPlayerRecoverySyncData)
 
 void cPlayerForceReloadSyncData::vf10(MtPropertyList* list) {
     cRemoteCall::vf10(list);
