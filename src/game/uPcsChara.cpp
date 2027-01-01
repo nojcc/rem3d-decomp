@@ -25,4 +25,9 @@ void uPcsPlayerSub0::vf18() {
 uPcsPlayerSub1::~uPcsPlayerSub1() {
 }
 
+void uPcsPlayerSub1::vf18() {
+    uPcsChara::vf18();
+    FUN_004d5830(sPcsManager::getInstance()->FUN_004d474c(unk30, 2));
+}
+
 } // namespace mercs
