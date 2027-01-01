@@ -1,8 +1,15 @@
 #include "game/uWpRlfS75.h"
 
+// Only declared: the values are the game's data.
+extern mercs::uWeapon::UnkC4 DAT_008b0058;
+
 namespace mercs {
 
 uWpRlfS75::~uWpRlfS75() {
+}
+
+uWeapon::UnkC4* uWpRlfS75::vfC4() const {
+    return &DAT_008b0058;
 }
 
 } // namespace mercs
