@@ -2,6 +2,8 @@
 
 namespace mercs {
 
+MT_NEW_INSTANCE(uTreasureBoxBase)
+
 uTreasureBoxBase::uTreasureBoxBase() : unkD90(0) {
 }
 
