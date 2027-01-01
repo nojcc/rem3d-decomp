@@ -4086,6 +4086,7 @@ vaddr,name,mangled
 0050783c,mercs::uCnsGlobalRotX::~uCnsGlobalRotX,_ZN5mercs14uCnsGlobalRotXD1Ev
 00507874,mercs::uMerceChainSaw::vfD8,_ZN5mercs14uMerceChainSaw4vfD8ERKNS_11Unk00498bf0Ef
 005078dc,mercs::uMerceChainSaw::vfD0,_ZN5mercs14uMerceChainSaw4vfD0ERKNS_11Unk00498bf0E
+00508214,mercs::uMerceChainSaw::vf78,_ZN5mercs14uMerceChainSaw4vf78Ev
 00508568,mercs::uMerceChainSaw::vfB4,_ZN5mercs14uMerceChainSaw4vfB4ERKNS_11Unk00498bf0ERNS_12cCharaEffect6HandleE
 005085e4,mercs::uMerceChainSaw::uMerceChainSaw,_ZN5mercs14uMerceChainSawC1Ev
 005086f0,mercs::uMerceChainSaw::~uMerceChainSaw,_ZN5mercs14uMerceChainSawD0Ev
@@ -4156,6 +4157,7 @@ vaddr,name,mangled
 00514320,mercs::uMercePopokarimu::FUN_00514320,_ZN5mercs16uMercePopokarimu12FUN_00514320Ev
 00514410,mercs::uMercePopokarimu::FUN_00514410,_ZN5mercs16uMercePopokarimu12FUN_00514410EPKNS_11Unk00514410E
 00514428,mercs::uMercePopokarimu::FUN_00514428,_ZN5mercs16uMercePopokarimu12FUN_00514428ER9MtVector3
+00515a60,mercs::uMerceBigChainSaw::vf78,_ZN5mercs17uMerceBigChainSaw4vf78Ev
 00515a80,mercs::uMerceBigChainSaw::~uMerceBigChainSaw,_ZN5mercs17uMerceBigChainSawD0Ev
 00515b00,mercs::uMerceChainSawRed::~uMerceChainSawRed,_ZN5mercs17uMerceChainSawRedD0Ev
 00516534,mercs::cCharaStateManager::FUN_00516534,_ZN5mercs18cCharaStateManager12FUN_00516534EPKPK5MtDTIj

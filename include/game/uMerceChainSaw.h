@@ -71,6 +71,7 @@ class uMerceBigChainSaw : public uMerceChainSaw {
     uMerceBigChainSaw() {
         unk13A8 = 1.25f;
     }
+    virtual void vf78();
 };
 
 } // namespace mercs

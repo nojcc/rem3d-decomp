@@ -47,6 +47,11 @@ Unk004e8b24List uMerceChainSawRed::vf70() const {
     return list;
 }
 
+void uMerceBigChainSaw::vf78() {
+    uMerceChainSaw::vf78();
+    unk138B = 1;
+}
+
 #ifdef NON_MATCHING
 // The registers of the distance between the two units differ.
 bool uMerceChainSaw::vfD0(const Unk00498bf0& hit) {
