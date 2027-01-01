@@ -1178,6 +1178,7 @@ vaddr,name,unit
 0088856c,_ZTVN5mercs11Unk00517414E,
 00888650,_ZTVN5mercs18cPlayerPadSyncDataE,
 008889ec,_ZTVN5mercs19cMajiniStateBaseNetE,
+00888b4c,_ZTVN5mercs19cPlayerActionOffsetE,
 00888b80,_ZTVN5mercs19uMajiniEvilBelieverE,
 00888cdc,_ZTVN5mercs19uMerceChainSawThinkE,
 0088935c,_ZTVN5mercs20cPlayerDyingSyncDataE,
