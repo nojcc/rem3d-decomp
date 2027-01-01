@@ -18,6 +18,17 @@ class PlayerJumpOut : public EventStateBase {
     virtual void vf30(uCharaBase* chara);
 };
 
+class PlayerClimbOver : public EventStateBase {
+    MT_CLASS(PlayerClimbOver)
+
+    PlayerClimbOver() : EventStateBase(10) {
+    }
+    virtual ~PlayerClimbOver();
+    virtual void vf18(uCharaBase* chara, u32 arg, const void* param);
+    virtual void vf28(uCharaBase* chara);
+    virtual void vf30(uCharaBase* chara);
+};
+
 } // namespace mercs
 
 #endif
