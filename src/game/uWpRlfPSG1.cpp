@@ -7,6 +7,8 @@ extern mercs::uWeapon::UnkC4 DAT_008b0638;
 
 namespace mercs {
 
+MT_NEW_INSTANCE(uWpRlfPSG1)
+
 uWpRlfPSG1::~uWpRlfPSG1() {
 }
 
