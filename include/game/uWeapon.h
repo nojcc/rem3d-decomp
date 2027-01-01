@@ -11,6 +11,8 @@ class sCollision;
 
 // The sounds of the handguns' vf108. Only declared: the values are the game's data.
 extern const s32 DAT_00814fd4[6];
+// The sounds of the magnums' vf108.
+extern const s32 DAT_00814fec[6];
 
 namespace mercs {
 
