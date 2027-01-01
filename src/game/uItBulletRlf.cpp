@@ -5,6 +5,9 @@ extern const mercs::Unk004e8b24Entry DAT_008acf08[4];
 
 namespace mercs {
 
+uItBulletRlf::~uItBulletRlf() {
+}
+
 Unk004e8b24List uItBulletRlf::vf70() const {
     Unk004e8b24List list;
     list.begin = DAT_008acf08;
