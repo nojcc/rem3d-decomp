@@ -1153,6 +1153,7 @@ vaddr,name,unit
 008848b8,_ZTVN5mercs13uItGreenPlantE,
 00884998,_ZTVN5mercs13uMajiniBigmanE,
 00884e08,_ZTVN5mercs13uWpGndFlashEmE,
+00884f30,_ZTVN5mercs13uWpHdgMatildaE,
 00885f04,_ZTVN5mercs14uCnsGlobalRotX5MyDTIE,
 00885f18,_ZTVN5mercs14uCnsGlobalRotXE,
 00885fc0,_ZTVN5mercs14uMerceChainSawE,

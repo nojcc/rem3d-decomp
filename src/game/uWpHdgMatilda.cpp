@@ -7,6 +7,8 @@ extern mercs::uWeapon::UnkC4 DAT_008ada30;
 
 namespace mercs {
 
+MT_NEW_INSTANCE(uWpHdgMatilda)
+
 uWpHdgMatilda::~uWpHdgMatilda() {
 }
 
