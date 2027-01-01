@@ -5428,6 +5428,7 @@ vaddr,name,mangled
 005a1138,mercs::PlayerJumpOut::MyDTI::~MyDTI,_ZN5mercs13PlayerJumpOut5MyDTID1Ev
 005a11d8,mercs::PlayerJumpOut::vf28,_ZN5mercs13PlayerJumpOut4vf28EPNS_10uCharaBaseE
 005a1274,mercs::PlayerJumpOut::~PlayerJumpOut,_ZN5mercs13PlayerJumpOutD0Ev
+005a12a0,mercs::PlayerClimbOver::vf30,_ZN5mercs15PlayerClimbOver4vf30EPNS_10uCharaBaseE
 005a130c,mercs::PlayerClimbOver::MyDTI::~MyDTI,_ZN5mercs15PlayerClimbOver5MyDTID1Ev
 005a1418,mercs::PlayerClimbOver::~PlayerClimbOver,_ZN5mercs15PlayerClimbOverD0Ev
 005a2384,mercs::uWindow::cPlNetSyncData::cPlayerClimbOverSyncData::MyDTI::~MyDTI,_ZN5mercs7uWindow14cPlNetSyncData24cPlayerClimbOverSyncData5MyDTID1Ev
