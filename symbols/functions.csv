@@ -4048,6 +4048,7 @@ vaddr,name,mangled
 00502bf4,mercs::uItBulletRlf::~uItBulletRlf,_ZN5mercs12uItBulletRlfD0Ev
 00502c50,mercs::uItGreenHerb::MyDTI::~MyDTI,_ZN5mercs12uItGreenHerb5MyDTID1Ev
 00502c54,mercs::uItGreenHerb::~uItGreenHerb,_ZN5mercs12uItGreenHerbD0Ev
+00502c80,mercs::uMajiniArmed::MyDTI::~MyDTI,_ZN5mercs12uMajiniArmed5MyDTID1Ev
 00502c84,mercs::uMajiniArmed::~uMajiniArmed,_ZN5mercs12uMajiniArmedD0Ev
 00502d10,mercs::uWpGndHandEm::operator new,_ZN5mercs12uWpGndHandEmnwEjj
 00503b58,mercs::cDyingControl::FUN_00503b58,_ZN5mercs13cDyingControl12FUN_00503b58Ev
