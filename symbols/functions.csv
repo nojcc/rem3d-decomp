@@ -9617,6 +9617,7 @@ vaddr,name,mangled
 007f66a0,mercs::sFsmManager::setFlag<mercs::System>,_ZN5mercs11sFsmManager7setFlagINS_6SystemEEEvjj
 007f6734,mercs::sFsmManager::setFlag<mercs::Mission>,_ZN5mercs11sFsmManager7setFlagINS_7MissionEEEvjj
 007f67c8,mercs::sFsmManager::setFlag<mercs::Positive>,_ZN5mercs11sFsmManager7setFlagINS_8PositiveEEEvjj
+007f74a8,mercs::uPl<mercs::ClaireCos2>::vfC0,_ZN5mercs3uPlINS_10ClaireCos2EE4vfC0Ev
 007f8320,mercs::OwnedPtr<mercs::cFlowStateBase>::~OwnedPtr,_ZN5mercs8OwnedPtrINS_14cFlowStateBaseEED1Ev
 007f838c,mercs::Unk007f838c::~Unk007f838c,_ZN5mercs11Unk007f838cD1Ev
 007f87c8,mercs::Unk00899464<mercs::uEnemyBase>::find,_ZNK5mercs11Unk00899464INS_10uEnemyBaseEE4findEPNS_11Unk00899590IS1_EE
