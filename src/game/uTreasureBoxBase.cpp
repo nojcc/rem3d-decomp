@@ -2,6 +2,10 @@
 
 namespace mercs {
 
+void uTreasureBoxBase::vf10(MtPropertyList* list) {
+    uObjModel::vf10(list);
+}
+
 void uTreasureBoxBase::vf24() {
     uCharaBase::vf24();
 }
