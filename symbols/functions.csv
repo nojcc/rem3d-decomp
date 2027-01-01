@@ -5049,6 +5049,7 @@ vaddr,name,mangled
 00580f18,mercs::uMajini::FUN_00580f18,_ZN5mercs7uMajini12FUN_00580f18Eb
 005810ac,mercs::uMajini::vf11C,_ZN5mercs7uMajini5vf11CEv
 00581434,mercs::uMajini::uMajini,_ZN5mercs7uMajiniC1Ev
+0058195c,mercs::uMajini::~uMajini,_ZN5mercs7uMajiniD0Ev
 00581988,mercs::uMajini::~uMajini,_ZN5mercs7uMajiniD1Ev
 005819f4,mercs::uPlayer::vf98,_ZN5mercs7uPlayer4vf98ERKNS_11Unk00498bf0E
 00581b3c,mercs::uPlayer::FUN_00581b3c,_ZN5mercs7uPlayer12FUN_00581b3cEb
