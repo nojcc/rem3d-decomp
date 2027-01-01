@@ -8663,6 +8663,7 @@ vaddr,name,mangled
 006fd770,mercs::uWpMhgSG556::vfC4,_ZNK5mercs11uWpMhgSG5564vfC4Ev
 006fd7f8,mercs::uWpShgHydra::vf70,_ZNK5mercs11uWpShgHydra4vf70Ev
 006fd810,mercs::uWpShgHydra::vf108,_ZNK5mercs11uWpShgHydra5vf108Ej
+006fd820,mercs::uWpShgHydra::vfC0,_ZNK5mercs11uWpShgHydra4vfC0EPK5MtDTI
 006fd88c,mercs::uWpShgHydra::getDTI,_ZNK5mercs11uWpShgHydra6getDTIEv
 006fd898,mercs::uWpShgHydra::vfC4,_ZNK5mercs11uWpShgHydra4vfC4Ev
 006fd8a4,mercs::cBioItemPack::vf30,_ZNK5mercs12cBioItemPack4vf30Ej
