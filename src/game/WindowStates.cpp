@@ -50,6 +50,22 @@ MT_NEW_INSTANCE(PlayerClimbOver)
 PlayerClimbOver::~PlayerClimbOver() {
 }
 
+void PlayerClimbOver::vf28(uCharaBase* chara) {
+    uPlayer* player = static_cast<uPlayer*>(chara);
+    switch (FUN_006ffb90()) {
+        case 0:
+            if (player->getMotion(0)->FUN_00719ea0()) {
+                FUN_0050c860(1);
+            }
+            break;
+        case 1:
+            FUN_0050c860(0);
+            FUN_0050c880();
+            break;
+    }
+    EventStateBase::vf28(chara);
+}
+
 void PlayerClimbOver::vf30(uCharaBase* chara) {
     EventStateBase::vf30(chara);
     uPlayer* player = static_cast<uPlayer*>(chara);
