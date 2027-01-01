@@ -5,6 +5,8 @@ extern const mercs::Unk004e8b24Entry DAT_008b4658[6];
 
 namespace mercs {
 
+MT_NEW_INSTANCE(uTreasureBox)
+
 uTreasureBox::~uTreasureBox() {
 }
 
