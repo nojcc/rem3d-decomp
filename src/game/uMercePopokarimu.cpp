@@ -248,4 +248,8 @@ bool uMercePopokarimu::FUN_00514428(MtVector3& pos) {
 }
 #endif
 
+void uMercePopokarimu::vf2C(cDraw* context) {
+    uMerceEnemy::vf2C(context);
+}
+
 } // namespace mercs
