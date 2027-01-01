@@ -1754,6 +1754,7 @@ vaddr,name,unit
 008b4110,DAT_008b4110,
 008b4180,DAT_008b4180,
 008b41f0,DAT_008b41f0,
+008b4260,DAT_008b4260,
 008b43a8,_ZN5mercs5uDrum11smNearRangeE,
 008b43ac,_ZN5mercs5uDrum13smMiddleRangeE,
 008b43b0,_ZN5mercs5uDrum14smBreakFadeSecE,
