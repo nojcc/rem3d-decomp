@@ -4120,6 +4120,7 @@ vaddr,name,mangled
 0050aa58,mercs::uMercePunisher::FUN_0050aa58,_ZN5mercs14uMercePunisher12FUN_0050aa58Ev
 0050ab8c,mercs::uMercePunisher::FUN_0050ab8c,_ZN5mercs14uMercePunisher12FUN_0050ab8cEv
 0050c17c,mercs::uWpGndHandEmGG::operator new,_ZN5mercs14uWpGndHandEmGGnwEjj
+0050c2dc,mercs::uWpRlfDragunov::~uWpRlfDragunov,_ZN5mercs14uWpRlfDragunovD0Ev
 0050c860,mercs::cCharaStateBase::FUN_0050c860,_ZN5mercs15cCharaStateBase12FUN_0050c860Ej
 0050c880,mercs::cCharaStateBase::FUN_0050c880,_ZN5mercs15cCharaStateBase12FUN_0050c880Ev
 0050c894,mercs::cCharaStateBase::vf10,_ZN5mercs15cCharaStateBase4vf10EP14MtPropertyList
