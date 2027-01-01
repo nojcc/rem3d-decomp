@@ -2,6 +2,8 @@
 
 namespace mercs {
 
+MT_ALIGNED_NEW(uCallThink)
+
 uCallThink::uCallThink() : unk30(0), unk34(0) {
 }
 
