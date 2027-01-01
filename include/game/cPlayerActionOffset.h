@@ -6,11 +6,18 @@
 
 namespace mercs {
 
+class uPlayer;
+
 // Probably where the actions of the player's kind put the player.
 class cPlayerActionOffset : public MtObject {
     MT_CLASS(cPlayerActionOffset)
 
     virtual void vf10(MtPropertyList* list);
+
+    // The offset of that action of the player's.
+    static const MtVector3& FUN_0051d7a4(uPlayer* player, u32 no);
+    // The offset of that action, zero while there are none.
+    const MtVector3& FUN_0051d7ac(u32 no);
 
     const MtVector3* unk04; // probably one offset for each action
 };
