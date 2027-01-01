@@ -12,6 +12,10 @@ uWeapon::UnkC4* uWpShgHydra::vfC4() const {
     return &DAT_008af1c0;
 }
 
+s32 uWpShgHydra::vf108(u32 arg) const {
+    return DAT_0081501c[arg];
+}
+
 s32 uWpShgHydra::vf10C() {
     return DAT_00814fc0[2];
 }
