@@ -5,6 +5,9 @@ extern const mercs::Unk004e8b24Entry DAT_008b4340[13];
 
 namespace mercs {
 
+uDoor102E::~uDoor102E() {
+}
+
 void uDoor102E::vf10(MtPropertyList* list) {
     uDoorBase::vf10(list);
 }
