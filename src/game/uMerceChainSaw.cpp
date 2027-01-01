@@ -236,4 +236,18 @@ void uMerceChainSaw::vfB4(const Unk00498bf0& hit, cCharaEffect::Handle& effect) 
     }
 }
 
+bool uMerceChainSaw::FUN_00508140(const Unk00508140* from, const Unk00508140* to) {
+    u32 flags = *to->unk08;
+    if ((flags & 0x50) && to->unk14 - from->unk14 > 50.0f) {
+        return false;
+    }
+    if ((flags & 0x280) && to->unk14 - from->unk14 < -50.0f) {
+        return false;
+    }
+    if (*from->unk08 & 4) {
+        return false;
+    }
+    return true;
+}
+
 } // namespace mercs

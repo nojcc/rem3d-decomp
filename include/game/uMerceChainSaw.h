@@ -10,6 +10,14 @@ namespace mercs {
 // Probably the parts of its motions, by attack number.
 extern u32 DAT_0081456c[10];
 
+// What two of these are passed to FUN_00508140 is not known; probably two points of a route.
+struct Unk00508140 {
+    char unk00[0x8];
+    const u32* unk08; // the flags are in its first word
+    char unk0C[0x8];
+    f32 unk14; // probably its height
+};
+
 class uMerceChainSaw : public uMerceEnemy {
     MT_CLASS(uMerceChainSaw)
 
@@ -31,6 +39,8 @@ class uMerceChainSaw : public uMerceEnemy {
     virtual const u8* vf11C();
     // The original has zero in the slot of vf120: nothing is known of its body.
     virtual void vf120();
+    // Probably whether it may go from one to the other; handed to unkE88.
+    bool FUN_00508140(const Unk00508140* from, const Unk00508140* to);
 
     f32 unk1384; // probably how long it plays dead
     s16 unk1388;
