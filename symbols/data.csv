@@ -1353,6 +1353,7 @@ vaddr,name,unit
 008956c0,_ZTVN5mercs9uCnsScale5MyDTIE,
 008956d4,_ZTVN5mercs9uCnsScaleE,
 00895ae4,_ZTVN5mercs9uWpBulletE,
+00895c0c,_ZTVN5mercs9uWpMgnM29E,
 008963ec,_ZTVN5mercs10cSkillPack5MyDTIE,
 00896400,_ZTVN5mercs10cSkillPackE,
 00896420,_ZTVN5mercs11rSkillParam10SkillParam5MyDTIE,
