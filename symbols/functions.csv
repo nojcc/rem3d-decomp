@@ -8648,6 +8648,7 @@ vaddr,name,mangled
 007010d8,mercs::cMerceChickenState::MyDTI::newInstance,_ZNK5mercs18cMerceChickenState5MyDTI11newInstanceEv
 00701498,mercs::cMajiniStateBaseNet::getDTI,_ZNK5mercs19cMajiniStateBaseNet6getDTIEv
 007015ec,mercs::cMerceChainSawState::MyDTI::newInstance,_ZNK5mercs19cMerceChainSawState5MyDTI11newInstanceEv
+00701604,mercs::cPlayerActionOffset::MyDTI::newInstance,_ZNK5mercs19cPlayerActionOffset5MyDTI11newInstanceEv
 00701650,mercs::cPlayerActionOffset::getDTI,_ZNK5mercs19cPlayerActionOffset6getDTIEv
 0070165c,mercs::uMajiniEvilBeliever::MyDTI::newInstance,_ZNK5mercs19uMajiniEvilBeliever5MyDTI11newInstanceEv
 007016a4,mercs::uMajiniEvilBeliever::getDTI,_ZNK5mercs19uMajiniEvilBeliever6getDTIEv

@@ -3,6 +3,8 @@
 
 namespace mercs {
 
+MT_NEW_INSTANCE(cPlayerActionOffset)
+
 cPlayerActionOffset::cPlayerActionOffset() : unk04(0) {
 }
 
