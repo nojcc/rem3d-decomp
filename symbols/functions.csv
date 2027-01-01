@@ -5189,6 +5189,7 @@ vaddr,name,mangled
 005970f0,mercs::uWeapon::~uWeapon,_ZN5mercs7uWeaponD0Ev
 005971c8,mercs::uWeapon::~uWeapon,_ZN5mercs7uWeaponD1Ev
 005972ac,mercs::uWpMine::operator new,_ZN5mercs7uWpMinenwEjj
+00597d90,mercs::uWpHdgP8::MyDTI::~MyDTI,_ZN5mercs8uWpHdgP85MyDTID1Ev
 00597d94,mercs::uWpHdgP8::~uWpHdgP8,_ZN5mercs8uWpHdgP8D0Ev
 00597df0,mercs::cItemPack::vf10,_ZN5mercs9cItemPack4vf10EP14MtPropertyList
 00597df4,mercs::cItemPack::MyDTI::~MyDTI,_ZN5mercs9cItemPack5MyDTID1Ev
