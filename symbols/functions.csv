@@ -8560,6 +8560,7 @@ vaddr,name,mangled
 006fe93c,mercs::uMajiniBigman::getDTI,_ZNK5mercs13uMajiniBigman6getDTIEv
 006fec48,mercs::uWpHdgMatilda::vf70,_ZNK5mercs13uWpHdgMatilda4vf70Ev
 006fec60,mercs::uWpHdgMatilda::vf108,_ZNK5mercs13uWpHdgMatilda5vf108Ej
+006fec70,mercs::uWpHdgMatilda::vfC0,_ZNK5mercs13uWpHdgMatilda4vfC0EPK5MtDTI
 006fecdc,mercs::uWpHdgMatilda::getDTI,_ZNK5mercs13uWpHdgMatilda6getDTIEv
 006fece8,mercs::uWpHdgMatilda::vfC4,_ZNK5mercs13uWpHdgMatilda4vfC4Ev
 006ff23c,mercs::uCnsGlobalRotX::MyDTI::newInstance,_ZNK5mercs14uCnsGlobalRotX5MyDTI11newInstanceEv

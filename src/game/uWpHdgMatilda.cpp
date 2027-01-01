@@ -2,6 +2,7 @@
 
 // Only declared: the values are the game's data.
 extern const mercs::Unk004e8b24Entry DAT_008ad7f8[7];
+extern const mercs::Unk004e8b24Entry DAT_008ad830[8][8];
 extern mercs::uWeapon::UnkC4 DAT_008ada30;
 
 namespace mercs {
@@ -13,6 +14,13 @@ Unk004e8b24List uWpHdgMatilda::vf70() const {
     Unk004e8b24List list;
     list.begin = DAT_008ad7f8;
     list.end = DAT_008ad7f8 + 7;
+    return list;
+}
+
+Unk004e8b24List uWpHdgMatilda::vfC0(const MtDTI* dti) const {
+    Unk004e8b24List list;
+    list.begin = DAT_008ad830[(dti->getID() & 0xf0) >> 4];
+    list.end = list.begin + 8;
     return list;
 }
 
