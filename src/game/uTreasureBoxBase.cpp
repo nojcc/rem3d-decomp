@@ -14,6 +14,11 @@ void uTreasureBoxBase::vf2C(cDraw* context) {
     uObjModel::vf2C(context);
 }
 
+void uTreasureBoxBase::vf88() {
+    uCharaBase::vf88();
+    unkD80.FUN_005e5334();
+}
+
 void uTreasureBoxBase::vf8C() {
     uObjModel::vf8C();
 }
