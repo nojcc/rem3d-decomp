@@ -4022,6 +4022,7 @@ vaddr,name,mangled
 00504cec,mercs::cNetEnemySync::~cNetEnemySync,_ZN5mercs13cNetEnemySyncD1Ev
 00505064,mercs::uItComboBonus::MyDTI::~MyDTI,_ZN5mercs13uItComboBonus5MyDTID1Ev
 00505068,mercs::uItComboBonus::~uItComboBonus,_ZN5mercs13uItComboBonusD0Ev
+00505094,mercs::uItGreenPlant::MyDTI::~MyDTI,_ZN5mercs13uItGreenPlant5MyDTID1Ev
 00505098,mercs::uItGreenPlant::~uItGreenPlant,_ZN5mercs13uItGreenPlantD0Ev
 0050524c,mercs::uMerceChicken::FUN_0050524c,_ZN5mercs13uMerceChicken12FUN_0050524cEv
 00505410,mercs::uMerceChicken::FUN_00505410,_ZN5mercs13uMerceChicken12FUN_00505410Eb
