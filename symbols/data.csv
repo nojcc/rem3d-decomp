@@ -1132,6 +1132,7 @@ vaddr,name,unit
 00882824,_ZTVN5mercs11uWpGndFlashE,
 00882938,_ZTVN5mercs11uWpMgnLHawk5MyDTIE,
 0088294c,_ZTVN5mercs11uWpMgnLHawkE,
+00882a74,_ZTVN5mercs11uWpMhgSG556E,
 00882ddc,_ZTVN5mercs12cBioItemPack5MyDTIE,
 00882df0,_ZTVN5mercs12cBioItemPackE,
 00882e34,_ZTVN5mercs12cNeckControl15NeckControlInfo5MyDTIE,
