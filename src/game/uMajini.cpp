@@ -206,6 +206,9 @@ uMajini::uMajini() : mpWeapon(0), unk138C(0), unk1390(0), unk13A0(0), unk1460(0)
     unk1734 = 0.0f;
 }
 
+uMajini::~uMajini() {
+}
+
 u32 uMajini::vf94(const Unk00498bf0& hit) {
     return 2;
 }
