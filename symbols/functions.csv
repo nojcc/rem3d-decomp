@@ -9690,6 +9690,7 @@ vaddr,name,mangled
 007f8814,mercs::Unk00899464<mercs::uEnemyBase>::clear,_ZN5mercs11Unk00899464INS_10uEnemyBaseEE5clearEv
 007f8874,mercs::Unk00899464<mercs::uItem>::~Unk00899464,_ZN5mercs11Unk00899464INS_5uItemEED1Ev
 007f8924,mercs::Unk00899464<mercs::sEnemy::Unk008919e0>::~Unk00899464,_ZN5mercs11Unk00899464INS_6sEnemy11Unk008919e0EED1Ev
+007f89d4,mercs::Unk00899464<mercs::uPlayer>::~Unk00899464,_ZN5mercs11Unk00899464INS_7uPlayerEED1Ev
 007f9078,mercs::Unk005f2150<MtVector3>::getValue,_ZNK5mercs11Unk005f2150I9MtVector3E8getValueEv
 007f91cc,mercs::Unk005f2150<float>::getValue,_ZNK5mercs11Unk005f2150IfE8getValueEv
 007fb5d8,nNetwork::PacketQueue<nNetwork::ProtocolUnrel::Header>::~PacketQueue,_ZN8nNetwork11PacketQueueINS_13ProtocolUnrel6HeaderEED0Ev
