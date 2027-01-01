@@ -5,6 +5,9 @@ extern const mercs::Unk004e8b24Entry DAT_008acc88[4];
 
 namespace mercs {
 
+uItGreenHerb::~uItGreenHerb() {
+}
+
 Unk004e8b24List uItGreenHerb::vf70() const {
     Unk004e8b24List list;
     list.begin = DAT_008acc88;

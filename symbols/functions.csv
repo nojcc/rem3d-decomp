@@ -4003,6 +4003,7 @@ vaddr,name,mangled
 00502310,mercs::rSwitchParts::vf10,_ZN5mercs12rSwitchParts4vf10EP14MtPropertyList
 00502954,mercs::rSwitchParts::MyDTI::~MyDTI,_ZN5mercs12rSwitchParts5MyDTID1Ev
 005029d8,mercs::rSwitchParts::~rSwitchParts,_ZN5mercs12rSwitchPartsD0Ev
+00502c54,mercs::uItGreenHerb::~uItGreenHerb,_ZN5mercs12uItGreenHerbD0Ev
 00502d10,mercs::uWpGndHandEm::operator new,_ZN5mercs12uWpGndHandEmnwEjj
 00503b58,mercs::cDyingControl::FUN_00503b58,_ZN5mercs13cDyingControl12FUN_00503b58Ev
 005048d0,mercs::cDyingControl::cDyingControl,_ZN5mercs13cDyingControlC1Ev
