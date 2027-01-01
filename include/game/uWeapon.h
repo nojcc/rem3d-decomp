@@ -13,6 +13,8 @@ class sCollision;
 extern const s32 DAT_00814fd4[6];
 // The sounds of the magnums' vf108.
 extern const s32 DAT_00814fec[6];
+// The sounds of the machine guns' vf108.
+extern const s32 DAT_00815004[6];
 
 namespace mercs {
 
