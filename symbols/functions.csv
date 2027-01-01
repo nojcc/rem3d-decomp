@@ -5053,6 +5053,7 @@ vaddr,name,mangled
 005728ac,mercs::sEnemy::~sEnemy,_ZN5mercs6sEnemyD1Ev
 00572a64,mercs::uMouth::MyDTI::~MyDTI,_ZN5mercs6uMouth5MyDTID1Ev
 00572a68,mercs::uMouth::vf8C,_ZN5mercs6uMouth4vf8CEv
+00572ac8,mercs::uMouth::~uMouth,_ZN5mercs6uMouthD0Ev
 00572c88,mercs::uPlaga::MyDTI::~MyDTI,_ZN5mercs6uPlaga5MyDTID1Ev
 00572c8c,mercs::uPlaga::vf78,_ZN5mercs6uPlaga4vf78Ev
 00572dbc,mercs::uPlaga::FUN_00572dbc,_ZN5mercs6uPlaga12FUN_00572dbcEv
