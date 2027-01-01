@@ -1988,6 +1988,7 @@ vaddr,name,unit
 008d8c1c,_ZN5mercs19cMajiniStateBaseNet3DTIE,
 008d8c40,_ZN5mercs27cMajiniStateSideMoveBaseNet3DTIE,
 008d8cd0,_ZN5mercs13uMajiniBigman3DTIE,
+008d8de0,_ZN5mercs6uPlaga3DTIE,
 008d8e70,_ZN5mercs7uMajini3DTIE,
 008d8e94,_ZN5mercs12uMajiniArmed3DTIE,
 008d8eb8,_ZN5mercs19uMajiniEvilBeliever3DTIE,
