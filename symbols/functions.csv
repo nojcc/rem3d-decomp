@@ -8860,6 +8860,7 @@ vaddr,name,mangled
 0070e8d8,mercs::uTreasureBoxBase::getDTI,_ZNK5mercs16uTreasureBoxBase6getDTIEv
 0070eb5c,mercs::uBreakDoor::vf70,_ZNK5mercs10uBreakDoor4vf70Ev
 0070eb74,mercs::uBreakDoor::MyDTI::newInstance,_ZNK5mercs10uBreakDoor5MyDTI11newInstanceEv
+0070ebbc,mercs::uBreakDoor::getDTI,_ZNK5mercs10uBreakDoor6getDTIEv
 0070f2fc,mercs::StandState::MyDTI::newInstance,_ZNK5mercs10StandState5MyDTI11newInstanceEv
 0070f354,mercs::StandState::getDTI,_ZNK5mercs10StandState6getDTIEv
 0070f448,mercs::StandingState::MyDTI::newInstance,_ZNK5mercs13StandingState5MyDTI11newInstanceEv
