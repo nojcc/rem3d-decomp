@@ -1721,6 +1721,7 @@ vaddr,name,unit
 008b3fa8,.data,src/game/uExplosive
 008b3fb0,DAT_008b3fb0,
 008b4018,.data,src/game/PlayerStates
+008b41f0,DAT_008b41f0,
 008b43a8,_ZN5mercs5uDrum11smNearRangeE,
 008b43ac,_ZN5mercs5uDrum13smMiddleRangeE,
 008b43b0,_ZN5mercs5uDrum14smBreakFadeSecE,
