@@ -4100,6 +4100,7 @@ vaddr,name,mangled
 0050783c,mercs::uCnsGlobalRotX::~uCnsGlobalRotX,_ZN5mercs14uCnsGlobalRotXD1Ev
 00507874,mercs::uMerceChainSaw::vfD8,_ZN5mercs14uMerceChainSaw4vfD8ERKNS_11Unk00498bf0Ef
 005078dc,mercs::uMerceChainSaw::vfD0,_ZN5mercs14uMerceChainSaw4vfD0ERKNS_11Unk00498bf0E
+005081c4,mercs::uMerceChainSaw::vf114,_ZN5mercs14uMerceChainSaw5vf114Ev
 00508210,mercs::uMerceChainSaw::MyDTI::~MyDTI,_ZN5mercs14uMerceChainSaw5MyDTID1Ev
 00508214,mercs::uMerceChainSaw::vf78,_ZN5mercs14uMerceChainSaw4vf78Ev
 00508560,mercs::uMerceChainSaw::vfDC,_ZN5mercs14uMerceChainSaw4vfDCEjj
