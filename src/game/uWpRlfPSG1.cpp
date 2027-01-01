@@ -1,11 +1,19 @@
 #include "game/uWpRlfPSG1.h"
 
 // Only declared: the values are the game's data.
+extern const mercs::Unk004e8b24Entry DAT_008b0400[7];
 extern mercs::uWeapon::UnkC4 DAT_008b0638;
 
 namespace mercs {
 
 uWpRlfPSG1::~uWpRlfPSG1() {
+}
+
+Unk004e8b24List uWpRlfPSG1::vf70() const {
+    Unk004e8b24List list;
+    list.begin = DAT_008b0400;
+    list.end = DAT_008b0400 + 7;
+    return list;
 }
 
 uWeapon::UnkC4* uWpRlfPSG1::vfC4() const {

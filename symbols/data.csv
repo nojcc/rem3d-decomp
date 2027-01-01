@@ -1653,6 +1653,7 @@ vaddr,name,unit
 008af850,DAT_008af850,
 008af880,DAT_008af880,
 008afa80,DAT_008afa80,
+008b0400,DAT_008b0400,
 008b0638,DAT_008b0638,
 008b3fa8,.data,src/game/uExplosive
 008b3fb0,DAT_008b3fb0,
