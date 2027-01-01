@@ -5,4 +5,7 @@ namespace mercs {
 uPcsPlayerMain::~uPcsPlayerMain() {
 }
 
+uPcsPlayerSub0::~uPcsPlayerSub0() {
+}
+
 } // namespace mercs

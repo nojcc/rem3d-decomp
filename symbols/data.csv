@@ -2070,6 +2070,7 @@ vaddr,name,unit
 008e091c,_ZN5mercs14rStartPosition9PointData3DTIE,
 008e0a60,_ZN5mercs16cSessionListener3DTIE,
 008e0c64,_ZN5mercs14uPcsPlayerMain3DTIE,
+008e0c88,_ZN5mercs14uPcsPlayerSub03DTIE,
 008e0cd0,_ZN5mercs10cKillCount3DTIE,
 008e0cf4,_ZN5mercs10cKillCount6cCount3DTIE,
 008e0d18,_ZN5mercs10cKillCount6cDeath3DTIE,

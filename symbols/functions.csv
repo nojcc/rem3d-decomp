@@ -3377,6 +3377,7 @@ vaddr,name,mangled
 004d2520,mercs::uBioGUI::~uBioGUI,_ZN5mercs7uBioGUID0Ev
 004d31f4,sPad::FUN_004d31f4,_ZN4sPad12FUN_004d31f4Ei
 004d4fe0,mercs::uPcsPlayerMain::~uPcsPlayerMain,_ZN5mercs14uPcsPlayerMainD0Ev
+004d5054,mercs::uPcsPlayerSub0::~uPcsPlayerSub0,_ZN5mercs14uPcsPlayerSub0D0Ev
 004d6f70,mercs::aStageBase::cNetSyncData::~cNetSyncData,_ZN5mercs10aStageBase12cNetSyncDataD0Ev
 004d6f80,mercs::aStageBase::cNetSyncData::~cNetSyncData,_ZN5mercs10aStageBase12cNetSyncDataD1Ev
 004d7328,mercs::aStageBase::vf28,_ZN5mercs10aStageBase4vf28Ev
