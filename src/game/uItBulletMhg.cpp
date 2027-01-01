@@ -5,6 +5,8 @@ extern const mercs::Unk004e8b24Entry DAT_008acee8[4];
 
 namespace mercs {
 
+MT_NEW_INSTANCE(uItBulletMhg)
+
 uItBulletMhg::~uItBulletMhg() {
 }
 
