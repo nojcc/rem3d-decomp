@@ -4238,6 +4238,7 @@ vaddr,name,mangled
 0051d7c4,mercs::cPlayerActionOffset::cPlayerActionOffset,_ZN5mercs19cPlayerActionOffsetC1Ev
 0051d7dc,mercs::cPlayerActionOffset::~cPlayerActionOffset,_ZN5mercs19cPlayerActionOffsetD0Ev
 0051d804,mercs::cPlayerActionOffset::operator new,_ZN5mercs19cPlayerActionOffsetnwEjj
+0051d83c,mercs::uMajiniEvilBeliever::MyDTI::~MyDTI,_ZN5mercs19uMajiniEvilBeliever5MyDTID1Ev
 0051d840,mercs::uMajiniEvilBeliever::~uMajiniEvilBeliever,_ZN5mercs19uMajiniEvilBelieverD0Ev
 0051d86c,mercs::uMerceChainSawThink::FUN_0051d86c,_ZN5mercs19uMerceChainSawThink12FUN_0051d86cEv
 0051da04,mercs::uMerceChainSawThink::FUN_0051da04,_ZN5mercs19uMerceChainSawThink12FUN_0051da04Ev
