@@ -4030,6 +4030,7 @@ vaddr,name,mangled
 00502ad4,mercs::uItBulletEle::~uItBulletEle,_ZN5mercs12uItBulletEleD0Ev
 00502b00,mercs::uItBulletExp::MyDTI::~MyDTI,_ZN5mercs12uItBulletExp5MyDTID1Ev
 00502b04,mercs::uItBulletExp::~uItBulletExp,_ZN5mercs12uItBulletExpD0Ev
+00502b30,mercs::uItBulletFlh::MyDTI::~MyDTI,_ZN5mercs12uItBulletFlh5MyDTID1Ev
 00502b34,mercs::uItBulletFlh::~uItBulletFlh,_ZN5mercs12uItBulletFlhD0Ev
 00502c50,mercs::uItGreenHerb::MyDTI::~MyDTI,_ZN5mercs12uItGreenHerb5MyDTID1Ev
 00502c54,mercs::uItGreenHerb::~uItGreenHerb,_ZN5mercs12uItGreenHerbD0Ev
