@@ -13,7 +13,6 @@ class uPcsChara : public uPcs {
 
     uPcsChara() : unk3C(-1), unk40(0) {
     }
-    virtual ~uPcsChara();
     virtual void vf10(MtPropertyList* list);
     virtual void vf18();
 

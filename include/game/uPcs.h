@@ -11,7 +11,6 @@ class uPcs : public cUnit {
 
     uPcs() : unk30(0), unk34(0), unk38(-1) {
     }
-    virtual ~uPcs();
     virtual void vf10(MtPropertyList* list);
     virtual void vf18();
     virtual void vf20();
