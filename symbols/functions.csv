@@ -3832,6 +3832,7 @@ vaddr,name,mangled
 004f3ba0,mercs::uEnemyBase::vf24,_ZN5mercs10uEnemyBase4vf24Ev
 004f3bbc,mercs::uEnemyBase::FUN_004f3bbc,_ZN5mercs10uEnemyBase12FUN_004f3bbcEPNS_10uCharaBaseE
 004f412c,mercs::uWpGndHand::operator new,_ZN5mercs10uWpGndHandnwEjj
+004f4168,mercs::uWpHdgM92F::~uWpHdgM92F,_ZN5mercs10uWpHdgM92FD0Ev
 004f4354,mercs::cMerceState::vf30,_ZN5mercs11cMerceState4vf30EPNS_10uCharaBaseE
 004f4358,mercs::cMerceState::MyDTI::~MyDTI,_ZN5mercs11cMerceState5MyDTID1Ev
 004f435c,mercs::cMerceState::vf18,_ZN5mercs11cMerceState4vf18EPNS_10uCharaBaseEjPKv
