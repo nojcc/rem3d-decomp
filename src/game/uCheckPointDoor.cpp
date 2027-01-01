@@ -10,4 +10,8 @@ void uCheckPointDoor::vf3C() {
     uDoorBase::vf3C();
 }
 
+void uCheckPointDoor::vf78() {
+    uDoorBase::vf78();
+}
+
 } // namespace mercs
