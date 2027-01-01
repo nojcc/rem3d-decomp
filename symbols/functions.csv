@@ -4159,6 +4159,7 @@ vaddr,name,mangled
 00514428,mercs::uMercePopokarimu::FUN_00514428,_ZN5mercs16uMercePopokarimu12FUN_00514428ER9MtVector3
 00515a60,mercs::uMerceBigChainSaw::vf78,_ZN5mercs17uMerceBigChainSaw4vf78Ev
 00515a80,mercs::uMerceBigChainSaw::~uMerceBigChainSaw,_ZN5mercs17uMerceBigChainSawD0Ev
+00515adc,mercs::uMerceChainSawRed::MyDTI::~MyDTI,_ZN5mercs17uMerceChainSawRed5MyDTID1Ev
 00515ae0,mercs::uMerceChainSawRed::vf78,_ZN5mercs17uMerceChainSawRed4vf78Ev
 00515b00,mercs::uMerceChainSawRed::~uMerceChainSawRed,_ZN5mercs17uMerceChainSawRedD0Ev
 00516534,mercs::cCharaStateManager::FUN_00516534,_ZN5mercs18cCharaStateManager12FUN_00516534EPKPK5MtDTIj
