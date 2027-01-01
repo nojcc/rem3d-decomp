@@ -22,4 +22,8 @@ void uTreasureBoxBase::vf90() {
     uCharaBase::vf90();
 }
 
+u32 uTreasureBoxBase::vfC0() {
+    return 2;
+}
+
 } // namespace mercs
