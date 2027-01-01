@@ -3902,6 +3902,7 @@ vaddr,name,mangled
 004f90e0,mercs::uMerceEnemy::FUN_004f90e0,_ZN5mercs11uMerceEnemy12FUN_004f90e0Ev
 004f97c4,mercs::uMerceEnemy::vf110,_ZN5mercs11uMerceEnemy5vf110Ev
 004f9824,mercs::uMerceEnemy::vf10C,_ZN5mercs11uMerceEnemy5vf10CEv
+004f98c0,mercs::uMerceEnemy::FUN_004f98c0,_ZN5mercs11uMerceEnemy12FUN_004f98c0EjjPKNS_11Unk00498bf0EPNS_12cCharaEffect6HandleE
 004f9c58,mercs::uMerceEnemy::FUN_004f9c58,_ZN5mercs11uMerceEnemy12FUN_004f9c58Ev
 004f9cec,mercs::uMerceEnemy::FUN_004f9cec,_ZN5mercs11uMerceEnemy12FUN_004f9cecEjjb
 004f9da0,mercs::uMerceEnemy::FUN_004f9da0,_ZN5mercs11uMerceEnemy12FUN_004f9da0Ev
@@ -3912,6 +3913,7 @@ vaddr,name,mangled
 004f9f58,mercs::uCharaBase::FUN_004f9f58,_ZN5mercs10uCharaBase12FUN_004f9f58Ev
 004f9f94,mercs::uMerceEnemy::FUN_004f9f94,_ZN5mercs11uMerceEnemy12FUN_004f9f94Ev
 004f9fc0,mercs::uMerceEnemy::FUN_004f9fc0,_ZN5mercs11uMerceEnemy12FUN_004f9fc0Ev
+004fa030,mercs::uMerceEnemy::FUN_004fa030,_ZN5mercs11uMerceEnemy12FUN_004fa030EjPKNS_11Unk00498bf0EPNS_12cCharaEffect6HandleE
 004fa190,mercs::uMerceEnemy::FUN_004fa190,_ZN5mercs11uMerceEnemy12FUN_004fa190EjRKNS_11Unk00498bf0ERNS_12cCharaEffect6HandleE
 004fa5fc,mercs::uMerceEnemy::FUN_004fa5fc,_ZN5mercs11uMerceEnemy12FUN_004fa5fcEv
 004fa67c,mercs::uMerceEnemy::vfC0,_ZN5mercs11uMerceEnemy4vfC0Ei
@@ -5026,6 +5028,7 @@ vaddr,name,mangled
 005728ac,mercs::sEnemy::~sEnemy,_ZN5mercs6sEnemyD1Ev
 00572c88,mercs::uPlaga::MyDTI::~MyDTI,_ZN5mercs6uPlaga5MyDTID1Ev
 00572dbc,mercs::uPlaga::FUN_00572dbc,_ZN5mercs6uPlaga12FUN_00572dbcEv
+00572de0,mercs::uPlaga::vfB4,_ZN5mercs6uPlaga4vfB4ERKNS_11Unk00498bf0ERNS_12cCharaEffect6HandleE
 00572ea0,mercs::uPlaga::uPlaga,_ZN5mercs6uPlagaC1Ev
 00572f64,mercs::sPlayer::vf10,_ZN5mercs7sPlayer4vf10EP14MtPropertyList
 00572f68,mercs::sPlayer::FUN_00572f68,_ZN5mercs7sPlayer12FUN_00572f68ERK9MtVector3

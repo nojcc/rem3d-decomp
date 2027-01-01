@@ -205,6 +205,9 @@ class uMerceEnemy : public uEnemyBase {
     // Probably these play the effects of a hit, of an explosion and of a number.
     void FUN_004fb1a8(const Unk00498bf0* hit, cCharaEffect::Handle* effect);
     void FUN_004fa190(u32 no, const Unk00498bf0& hit, cCharaEffect::Handle& effect);
+    // Probably the same for a hit of a cutting weapon and for one by hand.
+    void FUN_004f98c0(u32 type, u32 no, const Unk00498bf0* hit, cCharaEffect::Handle* effect);
+    void FUN_004fa030(u32 no, const Unk00498bf0* hit, cCharaEffect::Handle* effect);
     void FUN_004fcc18(u32 arg, const MtVector3& pos, f32 value1, f32 value2);
     bool FUN_004fc3f4();
 
