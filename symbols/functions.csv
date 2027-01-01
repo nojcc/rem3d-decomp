@@ -8546,6 +8546,7 @@ vaddr,name,mangled
 006fd494,mercs::uLaserSight::getDTI,_ZNK5mercs11uLaserSight6getDTIEv
 006fd4a0,mercs::uMerceEnemy::FUN_006fd4a0,_ZNK5mercs11uMerceEnemy12FUN_006fd4a0Ej
 006fd4b8,mercs::uMerceEnemy::FUN_006fd4b8,_ZNK5mercs11uMerceEnemy12FUN_006fd4b8Ev
+006fd6b8,mercs::uWpMgnLHawk::getDTI,_ZNK5mercs11uWpMgnLHawk6getDTIEv
 006fd8a4,mercs::cBioItemPack::vf30,_ZNK5mercs12cBioItemPack4vf30Ej
 006fd8c8,mercs::cBioItemPack::MyDTI::newInstance,_ZNK5mercs12cBioItemPack5MyDTI11newInstanceEv
 006fd970,mercs::cBioItemPack::getDTI,_ZNK5mercs12cBioItemPack6getDTIEv
