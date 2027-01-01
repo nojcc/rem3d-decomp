@@ -45,6 +45,8 @@ void PlayerJumpOut::vf30(uCharaBase* chara) {
     chara->mAttackCollision->FUN_005ed954(false);
 }
 
+MT_NEW_INSTANCE(PlayerClimbOver)
+
 PlayerClimbOver::~PlayerClimbOver() {
 }
 
