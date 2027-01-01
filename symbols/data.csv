@@ -1634,6 +1634,7 @@ vaddr,name,unit
 008ad450,DAT_008ad450,
 008ae0c8,DAT_008ae0c8,
 008ae300,DAT_008ae300,
+008ae8e8,DAT_008ae8e8,
 008b3fa8,.data,src/game/uExplosive
 008b3fb0,DAT_008b3fb0,
 008b4018,.data,src/game/PlayerStates

@@ -1,8 +1,15 @@
 #include "game/uWpMgnM500.h"
 
+// Only declared: the values are the game's data.
+extern mercs::uWeapon::UnkC4 DAT_008ae8e8;
+
 namespace mercs {
 
 uWpMgnM500::~uWpMgnM500() {
+}
+
+uWeapon::UnkC4* uWpMgnM500::vfC4() const {
+    return &DAT_008ae8e8;
 }
 
 } // namespace mercs
