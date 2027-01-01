@@ -5258,6 +5258,7 @@ vaddr,name,mangled
 005972ac,mercs::uWpMine::operator new,_ZN5mercs7uWpMinenwEjj
 00597d90,mercs::uWpHdgP8::MyDTI::~MyDTI,_ZN5mercs8uWpHdgP85MyDTID1Ev
 00597d94,mercs::uWpHdgP8::~uWpHdgP8,_ZN5mercs8uWpHdgP8D0Ev
+00597dc4,mercs::uWpShgM3::~uWpShgM3,_ZN5mercs8uWpShgM3D0Ev
 00597df0,mercs::cItemPack::vf10,_ZN5mercs9cItemPack4vf10EP14MtPropertyList
 00597df4,mercs::cItemPack::MyDTI::~MyDTI,_ZN5mercs9cItemPack5MyDTID1Ev
 00597df8,mercs::cItemPack::~cItemPack,_ZN5mercs9cItemPackD0Ev
