@@ -1,6 +1,7 @@
 #include "game/Unk005f205c.h"
 #include "game/sPlayer.h"
 #include "game/uPlayer.h"
+#include <float.h>
 
 extern template class MtSingleton<mercs::sPlayer>;
 
@@ -24,6 +25,20 @@ void sPlayer::FUN_0057303c(Unk00899590<uPlayer>* link) {
         FUN_005f205c(DAT_00815878, 66, "node != nullptr");
     }
     unk18.pushBack(link);
+}
+
+uPlayer* sPlayer::FUN_00572f68(const MtVector3& pos) {
+    uPlayer* nearest = 0;
+    f32 min = FLT_MAX;
+    for (Unk00899464<uPlayer>::Iterator it = unk18.begin(); it != unk18.end(); ++it) {
+        uPlayer* player = *it;
+        f32 distance = (player->getPos() - pos).lengthSq();
+        if (distance < min) {
+            min = distance;
+            nearest = player;
+        }
+    }
+    return nearest;
 }
 
 bool sPlayer::FUN_00572fec(MtObject* object) {
