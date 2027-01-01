@@ -1651,6 +1651,7 @@ vaddr,name,unit
 008acc88,DAT_008acc88,
 008acea8,DAT_008acea8,
 008acee8,DAT_008acee8,
+008acf08,DAT_008acf08,
 008acf28,DAT_008acf28,
 008acf48,DAT_008acf48,
 008acf68,DAT_008acf68,
