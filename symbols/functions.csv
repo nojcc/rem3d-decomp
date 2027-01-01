@@ -5285,6 +5285,7 @@ vaddr,name,mangled
 0059a9e8,mercs::uCheckPointDoor::vf78,_ZN5mercs15uCheckPointDoor4vf78Ev
 0059a9ec,mercs::uCheckPointDoor::~uCheckPointDoor,_ZN5mercs15uCheckPointDoorD0Ev
 0059bce4,mercs::uDoor102B::vf10,_ZN5mercs9uDoor102B4vf10EP14MtPropertyList
+0059bce8,mercs::uDoor102B::vf3C,_ZN5mercs9uDoor102B4vf3CEv
 0059beb0,mercs::uBreakDoor::vf10,_ZN5mercs10uBreakDoor4vf10EP14MtPropertyList
 0059beb4,mercs::uDoorBase::vf10,_ZN5mercs9uDoorBase4vf10EP14MtPropertyList
 0059c394,mercs::uBreakDoor::vf3C,_ZN5mercs10uBreakDoor4vf3CEv
