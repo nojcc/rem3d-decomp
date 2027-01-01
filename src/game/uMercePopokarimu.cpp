@@ -142,6 +142,20 @@ void uMercePopokarimu::vf10(MtPropertyList* list) {
 }
 #endif
 
+f32 uMercePopokarimu::vfD8(const Unk00498bf0& hit, f32 value) {
+    if (hit.unk58 & 0x2000) {
+        if (hit.unk58 & 0x100) {
+            value *= 0.3f;
+        } else if (!(hit.unk58 & 0x80)) {
+            value *= 0.5f;
+        }
+    }
+    if (hit.unk58 & 2) {
+        value *= 0.4f;
+    }
+    return value;
+}
+
 #ifdef NON_MATCHING
 // The order of the loads and sums that make the line differs too.
 bool uMercePopokarimu::FUN_005130a0() {
