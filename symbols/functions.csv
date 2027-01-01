@@ -5397,6 +5397,7 @@ vaddr,name,mangled
 005a7ff8,mercs::uCnsScale::vf58,_ZN5mercs9uCnsScale4vf58Ev
 005a8024,mercs::uCnsScale::~uCnsScale,_ZN5mercs9uCnsScaleD0Ev
 005a811c,mercs::uWpBullet::operator new,_ZN5mercs9uWpBulletnwEjj
+005a8154,mercs::uWpMgnM29::MyDTI::~MyDTI,_ZN5mercs9uWpMgnM295MyDTID1Ev
 005a8158,mercs::uWpMgnM29::~uWpMgnM29,_ZN5mercs9uWpMgnM29D0Ev
 005a8274,mercs::cMoviePlayer::FUN_005a8274,_ZN5mercs12cMoviePlayer12FUN_005a8274Ev
 005a82c0,mercs::cMoviePlayer::FUN_005a82c0,_ZN5mercs12cMoviePlayer12FUN_005a82c0EPKc
