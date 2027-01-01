@@ -1288,6 +1288,7 @@ vaddr,name,unit
 008922b4,_ZTVN5mercs7uWeapon12cNetSyncDataE,
 00892310,_ZTVN5mercs7uWeaponE,
 00892438,_ZTVN5mercs7uWpMineE,
+00892a10,_ZTVN5mercs8uWpHdgP8E,
 00892c50,_ZTVN5mercs9cItemPack5MyDTIE,
 00892c64,_ZTVN5mercs9cItemPackE,
 00893f34,_ZTVN5mercs10StandState5MyDTIE,

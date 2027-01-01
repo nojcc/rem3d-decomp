@@ -8776,6 +8776,7 @@ vaddr,name,mangled
 0070e284,mercs::uWpHdgP8::vf70,_ZNK5mercs8uWpHdgP84vf70Ev
 0070e29c,mercs::uWpHdgP8::vf108,_ZNK5mercs8uWpHdgP85vf108Ej
 0070e2ac,mercs::uWpHdgP8::vfC0,_ZNK5mercs8uWpHdgP84vfC0EPK5MtDTI
+0070e2cc,mercs::uWpHdgP8::MyDTI::newInstance,_ZNK5mercs8uWpHdgP85MyDTI11newInstanceEv
 0070e318,mercs::uWpHdgP8::getDTI,_ZNK5mercs8uWpHdgP86getDTIEv
 0070e324,mercs::uWpHdgP8::vfC4,_ZNK5mercs8uWpHdgP84vfC4Ev
 0070e3dc,mercs::cItemPack::MyDTI::newInstance,_ZNK5mercs9cItemPack5MyDTI11newInstanceEv
