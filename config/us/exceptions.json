@@ -390,6 +390,7 @@
     {"file": "src/engine/uGUI.cpp", "symbol": "uGUI::vf78", "kind": "helper", "reason": "Two classes each free with their own class's allocator."},
     {"file": "src/engine/uModel.cpp", "symbol": "uModel::FUN_006428b8", "kind": "helper", "reason": "The executable's own accessor of this class's joints; the others index other element types in unrelated classes."},
     {"file": "src/game/uCharaBase.cpp", "symbol": "mercs::uCharaBase::operatordelete", "kind": "helper", "reason": "A class's delete that is not inline frees with that class's own allocator, as cSystem's does."},
+    {"file": "src/game/uDoorBase.cpp", "symbol": "mercs::uDoorBase::FUN_0059bd5c", "kind": "helper", "reason": "A set-or-clear of one bit of a different word in an unrelated class."},
     {"file": "src/engine/rSoundDirectionalSet.cpp", "symbol": "NO_PLACE", "kind": "constant", "reason": "A place in a file that there is none of and the request number that stands for every request are two different things with the same value."},
     {"file": "src/game/uBioSoundMotionSe.cpp", "symbol": "mercs::EVERY_REQUEST", "kind": "constant", "reason": "A place in a file that there is none of and the request number that stands for every request are two different things with the same value."}
   ],

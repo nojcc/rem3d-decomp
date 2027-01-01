@@ -18,6 +18,8 @@ class uDoorBase : public uObjModel {
     virtual void vf88();
     virtual MtVector3 vfA0() const;
 
+    void FUN_0059bd5c(bool on); // sets or clears bit 0 of mDoorFlag
+
     u32 mDoorFlag;
     Unk005e535c unkD84;
     MtVector3 mOpenCausePos;

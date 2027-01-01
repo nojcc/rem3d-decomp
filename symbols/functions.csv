@@ -5314,6 +5314,7 @@ vaddr,name,mangled
 0059bd28,mercs::uDoor102E::MyDTI::~MyDTI,_ZN5mercs9uDoor102E5MyDTID1Ev
 0059bd2c,mercs::uDoor102E::vf78,_ZN5mercs9uDoor102E4vf78Ev
 0059bd30,mercs::uDoor102E::~uDoor102E,_ZN5mercs9uDoor102ED0Ev
+0059bd5c,mercs::uDoorBase::FUN_0059bd5c,_ZN5mercs9uDoorBase12FUN_0059bd5cEb
 0059beb0,mercs::uBreakDoor::vf10,_ZN5mercs10uBreakDoor4vf10EP14MtPropertyList
 0059beb4,mercs::uDoorBase::vf10,_ZN5mercs9uDoorBase4vf10EP14MtPropertyList
 0059c394,mercs::uBreakDoor::vf3C,_ZN5mercs10uBreakDoor4vf3CEv
