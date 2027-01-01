@@ -1774,6 +1774,7 @@ vaddr,name,unit
 008b4468,_ZN5mercs12uGasCylinder14smMiddleSETypeE,
 008b446c,_ZN5mercs12uGasCylinder11smFarSETypeE,
 008b4478,DAT_008b4478,
+008b44c0,DAT_008b44c0,
 008b4530,DAT_008b4530,
 008b4598,.data,src/game/cPulleyState
 008b4658,DAT_008b4658,
