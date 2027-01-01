@@ -5009,6 +5009,7 @@ vaddr,name,mangled
 00572fec,mercs::sPlayer::FUN_00572fec,_ZN5mercs7sPlayer12FUN_00572fecEP8MtObject
 0057303c,mercs::sPlayer::FUN_0057303c,_ZN5mercs7sPlayer12FUN_0057303cEPNS_11Unk00899590INS_7uPlayerEEE
 00573094,mercs::sPlayer::sPlayer,_ZN5mercs7sPlayerC1Ev
+005730f0,mercs::sPlayer::~sPlayer,_ZN5mercs7sPlayerD0Ev
 00573154,mercs::sPlayer::operator new,_ZN5mercs7sPlayernwEjj
 0057318c,mercs::uMajini::vf98,_ZN5mercs7uMajini4vf98ERKNS_11Unk00498bf0E
 0057336c,mercs::uMajini::FUN_0057336c,_ZN5mercs7uMajini12FUN_0057336cEv
