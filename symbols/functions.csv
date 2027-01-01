@@ -3987,6 +3987,7 @@ vaddr,name,mangled
 004fdf04,mercs::uMerceThink::uMerceThink,_ZN5mercs11uMerceThinkC2Ev
 004fdf8c,mercs::uMerceThink::~uMerceThink,_ZN5mercs11uMerceThinkD2Ev
 004fdff0,mercs::uWpGndFlash::operator new,_ZN5mercs11uWpGndFlashnwEjj
+004fe02c,mercs::uWpMgnLHawk::~uWpMgnLHawk,_ZN5mercs11uWpMgnLHawkD0Ev
 004fe0f8,mercs::cBioItemPack::vf34,_ZN5mercs12cBioItemPack4vf34Eji
 004fe120,mercs::cBioItemPack::vf38,_ZN5mercs12cBioItemPack4vf38Eji
 004fe54c,mercs::cBioItemPack::FUN_004fe54c,_ZN5mercs12cBioItemPack12FUN_004fe54cEj
