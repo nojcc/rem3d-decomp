@@ -9013,6 +9013,7 @@ vaddr,name,mangled
 0070f138,mercs::uDoor102B::MyDTI::newInstance,_ZNK5mercs9uDoor102B5MyDTI11newInstanceEv
 0070f180,mercs::uDoor102B::getDTI,_ZNK5mercs9uDoor102B6getDTIEv
 0070f18c,mercs::uDoor102E::vf70,_ZNK5mercs9uDoor102E4vf70Ev
+0070f1a4,mercs::uDoor102E::MyDTI::newInstance,_ZNK5mercs9uDoor102E5MyDTI11newInstanceEv
 0070f290,mercs::uIronDoor::vf70,_ZNK5mercs9uIronDoor4vf70Ev
 0070f2a8,mercs::uIronDoor::MyDTI::newInstance,_ZNK5mercs9uIronDoor5MyDTI11newInstanceEv
 0070f2f0,mercs::uIronDoor::getDTI,_ZNK5mercs9uIronDoor6getDTIEv
