@@ -1134,6 +1134,7 @@ vaddr,name,unit
 00883038,_ZTVN5mercs12uItBulletExpE,
 00883118,_ZTVN5mercs12uItBulletFlhE,
 008831f8,_ZTVN5mercs12uItBulletHdgE,
+008832d8,_ZTVN5mercs12uItBulletMgnE,
 00883658,_ZTVN5mercs12uItGreenHerbE,
 00883738,_ZTVN5mercs12uMajiniArmedE,
 008839bc,_ZTVN5mercs12uWpGndHandEmE,
