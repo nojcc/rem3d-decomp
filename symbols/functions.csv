@@ -4122,6 +4122,7 @@ vaddr,name,mangled
 0050c974,mercs::cCharaStateBase::~cCharaStateBase,_ZN5mercs15cCharaStateBaseD0Ev
 0050f0cc,mercs::uWpHdgSmrEdgBry::MyDTI::~MyDTI,_ZN5mercs15uWpHdgSmrEdgBry5MyDTID1Ev
 0050f0d0,mercs::uWpHdgSmrEdgBry::~uWpHdgSmrEdgBry,_ZN5mercs15uWpHdgSmrEdgBryD0Ev
+0050f0fc,mercs::uWpHdgSmrEdgWsk::MyDTI::~MyDTI,_ZN5mercs15uWpHdgSmrEdgWsk5MyDTID1Ev
 0050f100,mercs::uWpHdgSmrEdgWsk::~uWpHdgSmrEdgWsk,_ZN5mercs15uWpHdgSmrEdgWskD0Ev
 00510aec,mercs::uCnsGlobalOffset::vf10,_ZN5mercs16uCnsGlobalOffset4vf10EP14MtPropertyList
 00510c38,mercs::uCnsGlobalOffset::vf3C,_ZN5mercs16uCnsGlobalOffset4vf3CEv
