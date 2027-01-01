@@ -7,6 +7,8 @@ extern mercs::uWeapon::UnkC4 DAT_008b1f70;
 
 namespace mercs {
 
+MT_NEW_INSTANCE(uWpKnfJill)
+
 uWpKnfJill::~uWpKnfJill() {
 }
 
