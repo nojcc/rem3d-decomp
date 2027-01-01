@@ -4064,6 +4064,7 @@ vaddr,name,mangled
 00505094,mercs::uItGreenPlant::MyDTI::~MyDTI,_ZN5mercs13uItGreenPlant5MyDTID1Ev
 00505098,mercs::uItGreenPlant::~uItGreenPlant,_ZN5mercs13uItGreenPlantD0Ev
 005050c4,mercs::uMajiniBigman::MyDTI::~MyDTI,_ZN5mercs13uMajiniBigman5MyDTID1Ev
+0050512c,mercs::uMajiniBigman::vfB4,_ZN5mercs13uMajiniBigman4vfB4ERKNS_11Unk00498bf0ERNS_12cCharaEffect6HandleE
 005051cc,mercs::uMajiniBigman::~uMajiniBigman,_ZN5mercs13uMajiniBigmanD0Ev
 0050524c,mercs::uMerceChicken::FUN_0050524c,_ZN5mercs13uMerceChicken12FUN_0050524cEv
 00505410,mercs::uMerceChicken::FUN_00505410,_ZN5mercs13uMerceChicken12FUN_00505410Eb

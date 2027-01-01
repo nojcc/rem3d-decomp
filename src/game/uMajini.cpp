@@ -1684,6 +1684,23 @@ void uMajini::vfB4(const Unk00498bf0& hit, cCharaEffect::Handle& effect) {
     }
 }
 
+void uMajiniBigman::vfB4(const Unk00498bf0& hit, cCharaEffect::Handle& effect) {
+    if (hit.unk58 & 0x20000) {
+        cCharaEffect::Handle* none = 0;
+        mCharaEffect->FUN_005c4e58(0, -1, none);
+        mCharaEffect->FUN_005c4e58(1, -1, none);
+        FUN_004faa68();
+    }
+    if (hit.unk58 & 0x1000) {
+        mMotionSe->FUN_005ac85c(43, getPos());
+    } else if (hit.unk58 & 0x7f) {
+        mMotionSe->FUN_005ac85c(42, getPos());
+    }
+    if (!(hit.unk5C & 0x10)) {
+        uCharaBase::vfB4(hit, effect);
+    }
+}
+
 void uMajini::FUN_0057f4b0(s32 angle) {
     MtMatrix hand = getJoint(8)->unk08;
     MtMatrix other = getJoint(13)->unk08;
