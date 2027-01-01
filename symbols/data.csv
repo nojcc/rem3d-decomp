@@ -1169,6 +1169,7 @@ vaddr,name,unit
 00885fc0,_ZTVN5mercs14uMerceChainSawE,
 00886250,_ZTVN5mercs14uMercePunisherE,
 00886588,_ZTVN5mercs14uWpGndHandEmGGE,
+008867c4,_ZTVN5mercs14uWpRlfDragunov5MyDTIE,
 008867d8,_ZTVN5mercs14uWpRlfDragunovE,
 00886e28,_ZTVN5mercs15cCharaStateBase5MyDTIE,
 00886e3c,_ZTVN5mercs15cCharaStateBaseE,
