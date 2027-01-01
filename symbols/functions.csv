@@ -8441,6 +8441,7 @@ vaddr,name,mangled
 006fce84,mercs::uWpHdgRed9::MyDTI::newInstance,_ZNK5mercs10uWpHdgRed95MyDTI11newInstanceEv
 006fced0,mercs::uWpHdgRed9::getDTI,_ZNK5mercs10uWpHdgRed96getDTIEv
 006fcedc,mercs::uWpHdgRed9::vfC4,_ZNK5mercs10uWpHdgRed94vfC4Ev
+006fcee8,mercs::uWpKnfJill::vf70,_ZNK5mercs10uWpKnfJill4vf70Ev
 006fcf6c,mercs::uWpKnfJill::getDTI,_ZNK5mercs10uWpKnfJill6getDTIEv
 006fcf78,mercs::uWpKnfJill::vfC4,_ZNK5mercs10uWpKnfJill4vfC4Ev
 006fcf84,mercs::uWpMgnM500::vf70,_ZNK5mercs10uWpMgnM5004vf70Ev
