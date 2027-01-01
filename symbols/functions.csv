@@ -8990,6 +8990,7 @@ vaddr,name,mangled
 00710da8,mercs::uWpMgnM29::vfC4,_ZNK5mercs9uWpMgnM294vfC4Ev
 00710db4,mercs::uWpMhgMP5::vf70,_ZNK5mercs9uWpMhgMP54vf70Ev
 00710dcc,mercs::uWpMhgMP5::vf108,_ZNK5mercs9uWpMhgMP55vf108Ej
+00710ddc,mercs::uWpMhgMP5::vfC0,_ZNK5mercs9uWpMhgMP54vfC0EPK5MtDTI
 00710e48,mercs::uWpMhgMP5::getDTI,_ZNK5mercs9uWpMhgMP56getDTIEv
 00710e54,mercs::uWpMhgMP5::vfC4,_ZNK5mercs9uWpMhgMP54vfC4Ev
 00711108,mercs::cMoviePlayer::FUN_00711108,_ZNK5mercs12cMoviePlayer12FUN_00711108Ev
