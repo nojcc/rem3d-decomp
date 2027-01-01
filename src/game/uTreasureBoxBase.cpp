@@ -10,4 +10,8 @@ void uTreasureBoxBase::vf2C(cDraw* context) {
     uObjModel::vf2C(context);
 }
 
+void uTreasureBoxBase::vf8C() {
+    uObjModel::vf8C();
+}
+
 } // namespace mercs

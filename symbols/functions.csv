@@ -5201,6 +5201,7 @@ vaddr,name,mangled
 00598a58,mercs::OM_NetParam::OM_NetParam,_ZN5mercs11OM_NetParamC1Ev
 00598b34,mercs::OpeningState::vf30,_ZN5mercs12OpeningState4vf30EPNS_10uCharaBaseE
 005990f0,mercs::uTreasureBoxBase::vf2C,_ZN5mercs16uTreasureBoxBase4vf2CEP5cDraw
+005991c0,mercs::uTreasureBoxBase::vf8C,_ZN5mercs16uTreasureBoxBase4vf8CEv
 005991c8,mercs::uTreasureBoxBase::vf24,_ZN5mercs16uTreasureBoxBase4vf24Ev
 0059c674,mercs::StandState::FUN_0059c674,_ZN5mercs10StandState12FUN_0059c674EPNS_7uLadderE
 0059c898,mercs::StandState::FUN_0059c898,_ZN5mercs10StandState12FUN_0059c898EPNS_7uLadderE
