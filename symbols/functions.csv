@@ -8757,6 +8757,7 @@ vaddr,name,mangled
 0070df4c,mercs::uWeapon::MyDTI::newInstance,_ZNK5mercs7uWeapon5MyDTI11newInstanceEv
 0070df90,mercs::uWeapon::getDTI,_ZNK5mercs7uWeapon6getDTIEv
 0070df9c,mercs::uWeapon::vfC4,_ZNK5mercs7uWeapon4vfC4Ev
+0070e318,mercs::uWpHdgP8::getDTI,_ZNK5mercs8uWpHdgP86getDTIEv
 0070e3dc,mercs::cItemPack::MyDTI::newInstance,_ZNK5mercs9cItemPack5MyDTI11newInstanceEv
 0070e450,mercs::cItemPack::getDTI,_ZNK5mercs9cItemPack6getDTIEv
 0070e45c,mercs::cItemPack::vf18,_ZNK5mercs9cItemPack4vf18Ej
