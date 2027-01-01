@@ -2090,6 +2090,7 @@ vaddr,name,unit
 008db640,_ZN5mercs15uWpHdgSmrEdgWsk3DTIE,
 008db664,_ZN5mercs15uWpHdgSmrEdgBry3DTIE,
 008db688,_ZN5mercs10uWpHdgRed93DTIE,
+008db6ac,_ZN5mercs9uWpMgnM293DTIE,
 008db6d0,_ZN5mercs10uWpMgnM5003DTIE,
 008db7a8,_ZN5mercs10uWpMhgAK743DTIE,
 008db838,_ZN5mercs10uWpRlfPSG13DTIE,
