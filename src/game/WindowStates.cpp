@@ -9,6 +9,27 @@ MT_NEW_INSTANCE(PlayerJumpOut)
 PlayerJumpOut::~PlayerJumpOut() {
 }
 
+void PlayerJumpOut::vf28(uCharaBase* chara) {
+    switch (FUN_006ffb90()) {
+        case 0: {
+            uModel::Motion* motion = chara->getMotion(0);
+            if (motion->getPrevFrame() >= 25.0f) {
+                chara->mStageAdj->setUnk04(true);
+                chara->mStageAdj->setUnk130(true);
+            }
+            if (motion->FUN_00719ea0()) {
+                FUN_0050c860(1);
+            }
+            break;
+        }
+        case 1:
+            FUN_0050c860(0);
+            FUN_0050c880();
+            break;
+    }
+    EventStateBase::vf28(chara);
+}
+
 void PlayerJumpOut::vf30(uCharaBase* chara) {
     EventStateBase::vf30(chara);
     uPlayer* player = static_cast<uPlayer*>(chara);
