@@ -10,6 +10,7 @@ extern const Unk004e8b24Entry DAT_008ac280[17];
 extern const Unk004e8b24Entry DAT_008ac308[17];
 extern const u8 DAT_0081452c[];
 extern const u8 DAT_00814534[];
+extern const u8 DAT_0081453c[];
 extern const u8 DAT_0081455c[];
 extern const u8 DAT_00814554[];
 extern const u8 DAT_0081454c[];
@@ -197,6 +198,10 @@ const u8* uMerceChainSaw::vf114() {
 
 const u8* uMerceChainSaw::vf118() {
     return DAT_00814534;
+}
+
+const u8* uMerceChainSaw::vf11C() {
+    return DAT_0081453c;
 }
 
 } // namespace mercs
