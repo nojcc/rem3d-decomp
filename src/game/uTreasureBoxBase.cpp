@@ -2,6 +2,9 @@
 
 namespace mercs {
 
+uTreasureBoxBase::uTreasureBoxBase() : unkD90(0) {
+}
+
 uTreasureBoxBase::~uTreasureBoxBase() {
 }
 

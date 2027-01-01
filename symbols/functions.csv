@@ -5210,6 +5210,7 @@ vaddr,name,mangled
 005991c0,mercs::uTreasureBoxBase::vf8C,_ZN5mercs16uTreasureBoxBase4vf8CEv
 005991c4,mercs::uTreasureBoxBase::vf90,_ZN5mercs16uTreasureBoxBase4vf90Ev
 005991c8,mercs::uTreasureBoxBase::vf24,_ZN5mercs16uTreasureBoxBase4vf24Ev
+005991cc,mercs::uTreasureBoxBase::uTreasureBoxBase,_ZN5mercs16uTreasureBoxBaseC1Ev
 00599234,mercs::uTreasureBoxBase::~uTreasureBoxBase,_ZN5mercs16uTreasureBoxBaseD1Ev
 0059c674,mercs::StandState::FUN_0059c674,_ZN5mercs10StandState12FUN_0059c674EPNS_7uLadderE
 0059c898,mercs::StandState::FUN_0059c898,_ZN5mercs10StandState12FUN_0059c898EPNS_7uLadderE
