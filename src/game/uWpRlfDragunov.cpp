@@ -12,4 +12,8 @@ uWeapon::UnkC4* uWpRlfDragunov::vfC4() const {
     return &DAT_008b0348;
 }
 
+s32 uWpRlfDragunov::vf108(u32 arg) const {
+    return DAT_00815034[arg];
+}
+
 } // namespace mercs

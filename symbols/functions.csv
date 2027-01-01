@@ -8681,6 +8681,7 @@ vaddr,name,mangled
 006ff30c,mercs::uMerceChainSaw::vf70,_ZNK5mercs14uMerceChainSaw4vf70Ev
 006ff324,mercs::uMerceChainSaw::MyDTI::newInstance,_ZNK5mercs14uMerceChainSaw5MyDTI11newInstanceEv
 006ff368,mercs::uMerceChainSaw::getDTI,_ZNK5mercs14uMerceChainSaw6getDTIEv
+006ff984,mercs::uWpRlfDragunov::vf108,_ZNK5mercs14uWpRlfDragunov5vf108Ej
 006ffa00,mercs::uWpRlfDragunov::getDTI,_ZNK5mercs14uWpRlfDragunov6getDTIEv
 006ffa0c,mercs::uWpRlfDragunov::vfC4,_ZNK5mercs14uWpRlfDragunov4vfC4Ev
 006ffb90,mercs::cCharaStateBase::FUN_006ffb90,_ZNK5mercs15cCharaStateBase12FUN_006ffb90Ev
