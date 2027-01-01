@@ -7,6 +7,8 @@ extern mercs::uWeapon::UnkC4 DAT_008aebd8;
 
 namespace mercs {
 
+MT_NEW_INSTANCE(uWpMgnLHawk)
+
 uWpMgnLHawk::~uWpMgnLHawk() {
 }
 

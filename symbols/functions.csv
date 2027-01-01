@@ -8553,6 +8553,7 @@ vaddr,name,mangled
 006fd624,mercs::uWpMgnLHawk::vf70,_ZNK5mercs11uWpMgnLHawk4vf70Ev
 006fd63c,mercs::uWpMgnLHawk::vf108,_ZNK5mercs11uWpMgnLHawk5vf108Ej
 006fd64c,mercs::uWpMgnLHawk::vfC0,_ZNK5mercs11uWpMgnLHawk4vfC0EPK5MtDTI
+006fd66c,mercs::uWpMgnLHawk::MyDTI::newInstance,_ZNK5mercs11uWpMgnLHawk5MyDTI11newInstanceEv
 006fd6b8,mercs::uWpMgnLHawk::getDTI,_ZNK5mercs11uWpMgnLHawk6getDTIEv
 006fd6c4,mercs::uWpMgnLHawk::vfC4,_ZNK5mercs11uWpMgnLHawk4vfC4Ev
 006fd8a4,mercs::cBioItemPack::vf30,_ZNK5mercs12cBioItemPack4vf30Ej
