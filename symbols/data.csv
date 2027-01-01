@@ -2165,6 +2165,7 @@ vaddr,name,unit
 008dc964,_ZN5mercs12uBarredDoor23DTIE,
 008dc988,_ZN5mercs11uBarredDoor3DTIE,
 008dc9ac,_ZN5mercs10uBreakDoor3DTIE,
+008dc9d0,_ZN5mercs15uCheckPointDoor3DTIE,
 008dca40,_ZN5mercs5uDrum3DTIE,
 008dca68,_ZN5mercs5uDrum11smAttackPosE,
 008dca78,_ZN5mercs12uGasCylinder3DTIE,
