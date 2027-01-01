@@ -162,6 +162,7 @@ vaddr,name,unit
 00814cac,.constdata,src/game/rItemParam
 00814e44,DAT_00814e44,
 00814ea0,.constdata,src/game/uLaserSight
+00814fd4,DAT_00814fd4,
 00815094,DAT_00815094,
 00815098,DAT_00815098,
 0081509c,DAT_0081509c,

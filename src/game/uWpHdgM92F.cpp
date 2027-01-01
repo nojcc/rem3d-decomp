@@ -12,4 +12,8 @@ uWeapon::UnkC4* uWpHdgM92F::vfC4() const {
     return &DAT_008ad450;
 }
 
+s32 uWpHdgM92F::vf108(u32 arg) const {
+    return DAT_00814fd4[arg];
+}
+
 } // namespace mercs
