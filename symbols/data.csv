@@ -1321,6 +1321,7 @@ vaddr,name,unit
 00893190,_ZTVN5mercs16uTreasureBoxBaseE,
 008934c0,_ZTVN5mercs10uBreakDoorE,
 0089359c,_ZTVN5mercs10uIronDoor2E,
+00893718,_ZTVN5mercs11uBarredDoorE,
 00893e6c,_ZTVN5mercs9uIronDoorE,
 00893f34,_ZTVN5mercs10StandState5MyDTIE,
 00893f48,_ZTVN5mercs10StandStateE,

@@ -5,6 +5,8 @@ extern const mercs::Unk004e8b24Entry DAT_008b4180[13];
 
 namespace mercs {
 
+MT_NEW_INSTANCE(uBarredDoor)
+
 uBarredDoor::~uBarredDoor() {
 }
 
