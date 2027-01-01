@@ -8442,6 +8442,7 @@ vaddr,name,mangled
 006fd0d0,mercs::uWpMhgAK74::vfC4,_ZNK5mercs10uWpMhgAK744vfC4Ev
 006fd158,mercs::uWpRlfPSG1::vf70,_ZNK5mercs10uWpRlfPSG14vf70Ev
 006fd170,mercs::uWpRlfPSG1::vf108,_ZNK5mercs10uWpRlfPSG15vf108Ej
+006fd180,mercs::uWpRlfPSG1::vfC0,_ZNK5mercs10uWpRlfPSG14vfC0EPK5MtDTI
 006fd1ec,mercs::uWpRlfPSG1::getDTI,_ZNK5mercs10uWpRlfPSG16getDTIEv
 006fd1f8,mercs::uWpRlfPSG1::vfC4,_ZNK5mercs10uWpRlfPSG14vfC4Ev
 006fd344,mercs::cMerceState::MyDTI::newInstance,_ZNK5mercs11cMerceState5MyDTI11newInstanceEv
