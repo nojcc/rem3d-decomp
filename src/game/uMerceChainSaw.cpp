@@ -222,4 +222,18 @@ void uMerceChainSaw::vf3C() {
     }
 }
 
+void uMerceChainSaw::vfB4(const Unk00498bf0& hit, cCharaEffect::Handle& effect) {
+    if (hit.unk58 & 0x20000) {
+        mCharaEffect->FUN_005c4e58(0, -1, 0);
+        FUN_004faa68();
+        return;
+    }
+    uMerceEnemy::vfB4(hit, effect);
+    if (hit.unk58 & 0x1000) {
+        mMotionSe->FUN_005ac85c(43, getPos());
+    } else if (hit.unk58 & 0x7f) {
+        mMotionSe->FUN_005ac85c(42, getPos());
+    }
+}
+
 } // namespace mercs
