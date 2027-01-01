@@ -2139,6 +2139,7 @@ vaddr,name,unit
 008dce10,_ZN5mercs16uTreasureBoxBase3DTIE,
 008dce34,_ZN5mercs13uTreasureBoxC3DTIE,
 008dcee8,_ZN5mercs9uObjModel3DTIE,
+008dcf30,_ZN5mercs19cPlayerActionOffset3DTIE,
 008dd4d8,_ZN5mercs15MoveActionParam3DTIE,
 008dd4fc,_ZN5mercs12ClimbWallLow3DTIE,
 008dd520,_ZN5mercs13ClimbWallHigh3DTIE,
