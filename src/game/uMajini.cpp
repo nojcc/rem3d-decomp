@@ -60,6 +60,7 @@ f32 uMajini::DAT_008abbb4 = 1.2f;
 
 MT_NEW_INSTANCE(uMajini)
 MT_NEW_INSTANCE(uMajiniArmed)
+MT_NEW_INSTANCE(uMajiniEvilBeliever)
 
 uMajini::uMajini() : mpWeapon(0), unk138C(0), unk1390(0), unk13A0(0), unk1460(0), unk1570(0) {
     mDominantArm = 0;

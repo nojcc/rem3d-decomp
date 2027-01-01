@@ -328,6 +328,13 @@ class uMajiniArmed : public uMajini {
     }
 };
 
+class uMajiniEvilBeliever : public uMajini {
+    MT_CLASS(uMajiniEvilBeliever)
+
+    uMajiniEvilBeliever() {
+    }
+};
+
 } // namespace mercs
 
 #endif
