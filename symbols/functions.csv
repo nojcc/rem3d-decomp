@@ -3840,6 +3840,7 @@ vaddr,name,mangled
 004f41f8,mercs::uWpMgnM500::~uWpMgnM500,_ZN5mercs10uWpMgnM500D0Ev
 004f4224,mercs::uWpMhgAK74::MyDTI::~MyDTI,_ZN5mercs10uWpMhgAK745MyDTID1Ev
 004f4228,mercs::uWpMhgAK74::~uWpMhgAK74,_ZN5mercs10uWpMhgAK74D0Ev
+004f4288,mercs::uWpRlfPSG1::~uWpRlfPSG1,_ZN5mercs10uWpRlfPSG1D0Ev
 004f4354,mercs::cMerceState::vf30,_ZN5mercs11cMerceState4vf30EPNS_10uCharaBaseE
 004f4358,mercs::cMerceState::MyDTI::~MyDTI,_ZN5mercs11cMerceState5MyDTID1Ev
 004f435c,mercs::cMerceState::vf18,_ZN5mercs11cMerceState4vf18EPNS_10uCharaBaseEjPKv
