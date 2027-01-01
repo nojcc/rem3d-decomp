@@ -8841,6 +8841,7 @@ vaddr,name,mangled
 0070c33c,mercs::sEnemy::MyDTI::newInstance,_ZNK5mercs6sEnemy5MyDTI11newInstanceEv
 0070c37c,mercs::sEnemy::getDTI,_ZNK5mercs6sEnemy6getDTIEv
 0070c3f8,mercs::uPlaga::MyDTI::newInstance,_ZNK5mercs6uPlaga5MyDTI11newInstanceEv
+0070c43c,mercs::uPlaga::getDTI,_ZNK5mercs6uPlaga6getDTIEv
 0070c4c4,mercs::sPlayer::MyDTI::newInstance,_ZNK5mercs7sPlayer5MyDTI11newInstanceEv
 0070c550,mercs::sPlayer::getDTI,_ZNK5mercs7sPlayer6getDTIEv
 0070c6b8,mercs::uMajini::cNetSyncData::cCheckOriginalData::getDTI,_ZNK5mercs7uMajini12cNetSyncData18cCheckOriginalData6getDTIEv
