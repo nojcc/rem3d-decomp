@@ -20,9 +20,13 @@ class uMercePopokarimu : public uMerceEnemy {
     virtual void vf3C();
     virtual Unk004e8b24List vf70() const;
     virtual void vf78();
+    virtual u32 vfB0() const;
+    virtual void vfB4(const Unk00498bf0& hit, cCharaEffect::Handle& effect);
     virtual void vfC0(s32 state);
     virtual bool vfD0(const Unk00498bf0& hit);
     virtual f32 vfD8(const Unk00498bf0& hit, f32 value);
+    virtual s8 vf10C();
+    virtual bool vf110();
 
     void FUN_005131a0();
     bool FUN_005130a0();                     // probably whether something is above it

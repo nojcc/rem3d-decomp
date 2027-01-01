@@ -271,4 +271,7 @@ void uMercePopokarimu::vf3C() {
     }
 }
 
+uMercePopokarimu::~uMercePopokarimu() {
+}
+
 } // namespace mercs
