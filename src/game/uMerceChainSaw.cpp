@@ -1,6 +1,7 @@
 #include "game/uMerceChainSaw.h"
 #include "game/classId.h"
 #include "game/getPosition.h"
+#include "game/uMerceThink.h"
 
 namespace mercs {
 
@@ -211,6 +212,14 @@ Unk004e8b24List uMerceChainSaw::vf70() const {
     list.begin = DAT_008ac1f8;
     list.end = DAT_008ac1f8 + 17;
     return list;
+}
+
+void uMerceChainSaw::vf3C() {
+    uMerceEnemy::vf3C();
+    if (unk1220) {
+        unk1220->vf3C();
+        unk1220 = 0;
+    }
 }
 
 } // namespace mercs
