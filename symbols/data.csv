@@ -1297,6 +1297,7 @@ vaddr,name,unit
 008942d4,_ZTVN5mercs23cMajiniStateLadderClimbE,
 00894310,_ZTVN5mercs23cMajiniStateLadderStand5MyDTIE,
 00894324,_ZTVN5mercs23cMajiniStateLadderStandE,
+008943e8,_ZTVN5mercs7uLadder14cPlNetSyncData19cPlayerMoveSyncDataE,
 00894528,_ZTVN5mercs9DownState5MyDTIE,
 0089453c,_ZTVN5mercs9DownStateE,
 00894578,_ZTVN5mercs9FallState5MyDTIE,
