@@ -5,6 +5,9 @@ extern const mercs::Unk004e8b24Entry DAT_008b46a8[6];
 
 namespace mercs {
 
+uTreasureBoxC::~uTreasureBoxC() {
+}
+
 Unk004e8b24List uTreasureBoxC::vf70() const {
     Unk004e8b24List list;
     list.begin = DAT_008b46a8;
