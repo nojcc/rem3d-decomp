@@ -8578,6 +8578,7 @@ vaddr,name,mangled
 006ffb90,mercs::cCharaStateBase::FUN_006ffb90,_ZNK5mercs15cCharaStateBase12FUN_006ffb90Ev
 006ffbb0,mercs::cCharaStateBase::getDTI,_ZNK5mercs15cCharaStateBase6getDTIEv
 006ffbbc,mercs::cCharaStateBase::FUN_006ffbbc,_ZNK5mercs15cCharaStateBase12FUN_006ffbbcEv
+006fff94,mercs::uWpHdgSmrEdgBry::vf108,_ZNK5mercs15uWpHdgSmrEdgBry5vf108Ej
 00700010,mercs::uWpHdgSmrEdgBry::getDTI,_ZNK5mercs15uWpHdgSmrEdgBry6getDTIEv
 0070001c,mercs::uWpHdgSmrEdgBry::vfC4,_ZNK5mercs15uWpHdgSmrEdgBry4vfC4Ev
 007003bc,mercs::uCnsGlobalOffset::MyDTI::newInstance,_ZNK5mercs16uCnsGlobalOffset5MyDTI11newInstanceEv
