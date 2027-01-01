@@ -6,6 +6,8 @@ namespace mercs {
 
 // The resources that a uMerceChainSawRed loads.
 extern const Unk004e8b24Entry DAT_008ac280[17];
+// The resources that a uMerceBigChainSaw loads.
+extern const Unk004e8b24Entry DAT_008ac308[17];
 
 MT_NEW_INSTANCE(uMerceChainSaw)
 MT_NEW_INSTANCE(uMerceChainSawRed)
@@ -44,6 +46,13 @@ Unk004e8b24List uMerceChainSawRed::vf70() const {
     Unk004e8b24List list;
     list.begin = DAT_008ac280;
     list.end = DAT_008ac280 + 17;
+    return list;
+}
+
+Unk004e8b24List uMerceBigChainSaw::vf70() const {
+    Unk004e8b24List list;
+    list.begin = DAT_008ac308;
+    list.end = DAT_008ac308 + 17;
     return list;
 }
 

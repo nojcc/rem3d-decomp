@@ -1619,6 +1619,7 @@ vaddr,name,unit
 008ac000,.data,src/game/cMerceState
 008ac130,DAT_008ac130,
 008ac280,_ZN5mercs12DAT_008ac280E,
+008ac308,_ZN5mercs12DAT_008ac308E,
 008ac670,.data,src/game/uMerceGatlinggunThink
 008ac680,DAT_008ac680,
 008ac684,DAT_008ac684,

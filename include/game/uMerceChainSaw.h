@@ -71,6 +71,7 @@ class uMerceBigChainSaw : public uMerceChainSaw {
     uMerceBigChainSaw() {
         unk13A8 = 1.25f;
     }
+    virtual Unk004e8b24List vf70() const;
     virtual void vf78();
 };
 
