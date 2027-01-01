@@ -9,6 +9,7 @@
 #include "game/FrameTime.h"
 #include "game/Unk004e6120.h"
 #include "game/cAttackParam.h"
+#include "game/cCameraCumberControl.h"
 #include "game/cCharaStateManager.h"
 #include "game/cFightCollision.h"
 #include "game/cGameFlags.h"
@@ -70,6 +71,15 @@ Unk004e8b24List uMajiniBigman::vf70() const {
     list.begin = DAT_008abb00;
     list.end = DAT_008abb00 + 19;
     return list;
+}
+
+void uMajiniBigman::vf78() {
+    uMajini::vf78();
+    cCameraCumberControl* control = mCameraCumberControl.get();
+    control->FUN_0052593c(80.0f, 0);
+    control->FUN_0052594c(70.0f, 0);
+    control->FUN_0052593c(45.0f, 1);
+    control->FUN_0052594c(42.0f, 1);
 }
 
 uMajini::uMajini() : mpWeapon(0), unk138C(0), unk1390(0), unk13A0(0), unk1460(0), unk1570(0) {

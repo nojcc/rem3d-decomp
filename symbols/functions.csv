@@ -4066,6 +4066,7 @@ vaddr,name,mangled
 00505094,mercs::uItGreenPlant::MyDTI::~MyDTI,_ZN5mercs13uItGreenPlant5MyDTID1Ev
 00505098,mercs::uItGreenPlant::~uItGreenPlant,_ZN5mercs13uItGreenPlantD0Ev
 005050c4,mercs::uMajiniBigman::MyDTI::~MyDTI,_ZN5mercs13uMajiniBigman5MyDTID1Ev
+005050c8,mercs::uMajiniBigman::vf78,_ZN5mercs13uMajiniBigman4vf78Ev
 0050512c,mercs::uMajiniBigman::vfB4,_ZN5mercs13uMajiniBigman4vfB4ERKNS_11Unk00498bf0ERNS_12cCharaEffect6HandleE
 005051cc,mercs::uMajiniBigman::~uMajiniBigman,_ZN5mercs13uMajiniBigmanD0Ev
 0050524c,mercs::uMerceChicken::FUN_0050524c,_ZN5mercs13uMerceChicken12FUN_0050524cEv
@@ -4268,6 +4269,8 @@ vaddr,name,mangled
 00525468,mercs::uMercePunisherThink::vf68,_ZN5mercs19uMercePunisherThink4vf68Ev
 00525498,mercs::uMercePunisherThink::uMercePunisherThink,_ZN5mercs19uMercePunisherThinkC1EPNS_10uCharaBaseE
 0052551c,mercs::uMercePunisherThink::~uMercePunisherThink,_ZN5mercs19uMercePunisherThinkD0Ev
+0052593c,mercs::cCameraCumberControl::FUN_0052593c,_ZN5mercs20cCameraCumberControl12FUN_0052593cEfj
+0052594c,mercs::cCameraCumberControl::FUN_0052594c,_ZN5mercs20cCameraCumberControl12FUN_0052594cEfj
 00525960,mercs::cCameraCumberControl::FUN_00525960,_ZN5mercs20cCameraCumberControl12FUN_00525960EPNS_10uCharaBaseE
 00525f54,mercs::cCameraCumberControl::FUN_00525f54,_ZN5mercs20cCameraCumberControl12FUN_00525f54Eb
 0052a3dc,mercs::uMerceBuiKichwaThink::FUN_0052a3dc,_ZN5mercs20uMerceBuiKichwaThink12FUN_0052a3dcEv
@@ -5062,6 +5065,7 @@ vaddr,name,mangled
 0057f4b0,mercs::uMajini::FUN_0057f4b0,_ZN5mercs7uMajini12FUN_0057f4b0Ei
 0057f700,mercs::uMajini::vf114,_ZN5mercs7uMajini5vf114Ei
 0057f7b8,mercs::uMajini::FUN_0057f7b8,_ZN5mercs7uMajini12FUN_0057f7b8Ev
+0057fe8c,mercs::uMajini::vf78,_ZN5mercs7uMajini4vf78Ev
 005803dc,mercs::uMajini::vf88,_ZN5mercs7uMajini4vf88Ev
 005804b0,mercs::uMajini::vf12C,_ZN5mercs7uMajini5vf12CEv
 00580724,mercs::uMajini::vf8C,_ZN5mercs7uMajini4vf8CEv
