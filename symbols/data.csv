@@ -1311,6 +1311,7 @@ vaddr,name,unit
 00894778,_ZTVN5mercs9WaitState5MyDTIE,
 0089478c,_ZTVN5mercs9WaitStateE,
 00894a0c,_ZTVN5mercs29cMajiniStateWindowClimbOver2FE,
+00894ad0,_ZTVN5mercs7uWindow14cPlNetSyncData24cPlayerClimbOverSyncDataE,
 008950d0,_ZTVN5mercs10uExplosive5MyDTIE,
 008950e4,_ZTVN5mercs10uExplosiveE,
 00895240,_ZTVN5mercs12uGasCylinder5MyDTIE,
