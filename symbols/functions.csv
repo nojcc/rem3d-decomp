@@ -8469,6 +8469,7 @@ vaddr,name,mangled
 006fdf84,mercs::uItGreenHerb::MyDTI::newInstance,_ZNK5mercs12uItGreenHerb5MyDTI11newInstanceEv
 006fdfcc,mercs::uItGreenHerb::getDTI,_ZNK5mercs12uItGreenHerb6getDTIEv
 006fdfd8,mercs::uMajiniArmed::MyDTI::newInstance,_ZNK5mercs12uMajiniArmed5MyDTI11newInstanceEv
+006fe020,mercs::uMajiniArmed::getDTI,_ZNK5mercs12uMajiniArmed6getDTIEv
 006fe694,mercs::cNetEnemySync::cEnemySyncData::MyDTI::newInstance,_ZNK5mercs13cNetEnemySync14cEnemySyncData5MyDTI11newInstanceEv
 006fe704,mercs::cNetEnemySync::cEnemySyncData::getDTI,_ZNK5mercs13cNetEnemySync14cEnemySyncData6getDTIEv
 006fe780,mercs::uItComboBonus::vf70,_ZNK5mercs13uItComboBonus4vf70Ev
