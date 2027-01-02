@@ -17,7 +17,7 @@ class uPcs : public cUnit {
 
     uScheduler* unk30; // the scheduler with this unit in its unit list
     s32 unk34;
-    u32 unk38; // the scheduler's frame as vf20 last read it, -1 with no scheduler or a paused one
+    u32 unk38; // the scheduler's frame as vf20 last read it; -1 after vf18, without one or while it is paused
 };
 
 } // namespace mercs
