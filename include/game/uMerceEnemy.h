@@ -274,9 +274,9 @@ class uMerceEnemy : public uEnemyBase {
     u8 unk118C;
     f32 unk1190;
     u32 unk1194;
-    u32 unk1198;  // the value unk1194 had before
+    u32 unk1198;        // the value unk1194 had before
     const u32* unk119C; // probably the parts of its motions
-    u32 unk11A0;  // how many there are
+    u32 unk11A0;        // how many there are
     AddPlacement unk11A8;
     f32 unk11C0;
     f32 unk11C4;
