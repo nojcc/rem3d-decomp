@@ -123,7 +123,8 @@
     {"file": "include/engine/rSoundCurveSet.h", "symbol": "rSoundCurveSet::Curve", "kind": "layout", "reason": "A record of a curve set's file, two words nothing here names; only its shape is shared with the other types."},
     {"file": "include/engine/rSoundDirectionalSet.h", "symbol": "rSoundDirectionalSet::Header", "kind": "layout", "reason": "The header of a directional set's file; only its shape is shared with the other types."},
     {"file": "include/engine/rSoundDirectionalSet.h", "symbol": "rSoundDirectionalSet::Directional", "kind": "layout", "reason": "A record of a directional set's file, a number and a place in the file; only its shape is shared with the other types."},
-    {"file": "include/engine/rSoundDirectionalSet.h", "symbol": "rSoundDirectionalSet::Data", "kind": "layout", "reason": "A record of a directional set's file, three words and a place in the file; only its shape is shared with the other types."}
+    {"file": "include/engine/rSoundDirectionalSet.h", "symbol": "rSoundDirectionalSet::Data", "kind": "layout", "reason": "A record of a directional set's file, three words and a place in the file; only its shape is shared with the other types."},
+    {"file": "include/game/uPlayer.h", "symbol": "mercs::Unk0058a380", "kind": "layout", "reason": "Two rates for each kind of player; uPlayer::vf98 scales the damage with the first. Neither a range nor a point."}
   ],
   "offsets": [
     {"file": "src/engine/rLtSoundRequest.cpp", "symbol": "rLtSoundRequest::vf2C", "kind": "reinterpret-cast", "count": 2, "reason": "The file's bytes are kept as one block: the header starts it, and the offset the header stores to the table of paths is counted in bytes from its start."},
