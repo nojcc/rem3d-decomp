@@ -4,6 +4,21 @@
 
 namespace mercs {
 
+// What each of these states does when it ends. The name is ours.
+static inline void leaveWindow(uCharaBase* chara) {
+    uPlayer* player = static_cast<uPlayer*>(chara);
+    if (!chara->mStageAdj->unk04) {
+        chara->mStageAdj->putUnk130(true);
+    }
+    chara->mStageAdj->setUnk04(true);
+    chara->mStageAdj->putUnk130(true);
+    if (uCameraManage* camera = player->FUN_005861c4()) {
+        camera->FUN_005be9a4(0, true);
+    }
+    chara->mObjectAdj->FUN_005e8eac(8, -1);
+    chara->mAttackCollision->FUN_005ed954(false);
+}
+
 MT_NEW_INSTANCE(PlayerJumpOut)
 
 PlayerJumpOut::~PlayerJumpOut() {
@@ -32,17 +47,7 @@ void PlayerJumpOut::vf28(uCharaBase* chara) {
 
 void PlayerJumpOut::vf30(uCharaBase* chara) {
     EventStateBase::vf30(chara);
-    uPlayer* player = static_cast<uPlayer*>(chara);
-    if (!chara->mStageAdj->unk04) {
-        chara->mStageAdj->putUnk130(true);
-    }
-    chara->mStageAdj->setUnk04(true);
-    chara->mStageAdj->putUnk130(true);
-    if (uCameraManage* camera = player->FUN_005861c4()) {
-        camera->FUN_005be9a4(0, true);
-    }
-    chara->mObjectAdj->FUN_005e8eac(8, -1);
-    chara->mAttackCollision->FUN_005ed954(false);
+    leaveWindow(chara);
 }
 
 MT_NEW_INSTANCE(PlayerClimbOver)
@@ -68,17 +73,7 @@ void PlayerClimbOver::vf28(uCharaBase* chara) {
 
 void PlayerClimbOver::vf30(uCharaBase* chara) {
     EventStateBase::vf30(chara);
-    uPlayer* player = static_cast<uPlayer*>(chara);
-    if (!chara->mStageAdj->unk04) {
-        chara->mStageAdj->putUnk130(true);
-    }
-    chara->mStageAdj->setUnk04(true);
-    chara->mStageAdj->putUnk130(true);
-    if (uCameraManage* camera = player->FUN_005861c4()) {
-        camera->FUN_005be9a4(0, true);
-    }
-    chara->mObjectAdj->FUN_005e8eac(8, -1);
-    chara->mAttackCollision->FUN_005ed954(false);
+    leaveWindow(chara);
 }
 
 MT_NEW_INSTANCE(PlayerJumpOut2F)
@@ -88,17 +83,7 @@ PlayerJumpOut2F::~PlayerJumpOut2F() {
 
 void PlayerJumpOut2F::vf30(uCharaBase* chara) {
     EventStateBase::vf30(chara);
-    uPlayer* player = static_cast<uPlayer*>(chara);
-    if (!chara->mStageAdj->unk04) {
-        chara->mStageAdj->putUnk130(true);
-    }
-    chara->mStageAdj->setUnk04(true);
-    chara->mStageAdj->putUnk130(true);
-    if (uCameraManage* camera = player->FUN_005861c4()) {
-        camera->FUN_005be9a4(0, true);
-    }
-    chara->mObjectAdj->FUN_005e8eac(8, -1);
-    chara->mAttackCollision->FUN_005ed954(false);
+    leaveWindow(chara);
 }
 
 } // namespace mercs
