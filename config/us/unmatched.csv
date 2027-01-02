@@ -1064,6 +1064,7 @@ address,name,unit
 0070c6b8,_ZNK5mercs7uMajini12cNetSyncData18cCheckOriginalData6getDTIEv,src/game/uMajini
 0070d464,_ZNK5mercs7uPlayer4vfA4Ev,src/game/uPlayer
 0070dce8,_ZNK5mercs7uPlayer12FUN_0070dce8Eb,src/game/uPlayer
+0070f1f8,_ZN5mercs9uDoorBase12FUN_0070f1f8ERK9MtVector3,src/game/uDoorBase
 007103b8,_ZNK5mercs12uGasCylinder4vfA0Ev,src/game/uGasCylinder
 00710658,_ZNK5mercs5uDrum4vfA0Ev,src/game/uDrum
 00711300,_ZNK5mercs10cSkillPack12FUN_00711300Ej,src/game/cSkillPack
