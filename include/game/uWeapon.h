@@ -9,6 +9,14 @@
 
 class sCollision;
 
+// What vf108 gives for 0 to 5: the sound requests FUN_0058b8b8 makes of mMotionSe, -1 for none. 0 to 2 are played at
+// the listener; 3 to 5 stand for the same three, played at the owner's place, probably for another player's weapon.
+extern const s32 DAT_00814fd4[6]; // of the handguns
+extern const s32 DAT_00814fec[6]; // of the magnums
+extern const s32 DAT_00815004[6]; // of the machine guns
+extern const s32 DAT_0081501c[6]; // of the shotguns
+extern const s32 DAT_00815034[6]; // of the rifles
+
 namespace mercs {
 
 class uWeapon : public uItem {

@@ -123,7 +123,8 @@
     {"file": "include/engine/rSoundCurveSet.h", "symbol": "rSoundCurveSet::Curve", "kind": "layout", "reason": "A record of a curve set's file, two words nothing here names; only its shape is shared with the other types."},
     {"file": "include/engine/rSoundDirectionalSet.h", "symbol": "rSoundDirectionalSet::Header", "kind": "layout", "reason": "The header of a directional set's file; only its shape is shared with the other types."},
     {"file": "include/engine/rSoundDirectionalSet.h", "symbol": "rSoundDirectionalSet::Directional", "kind": "layout", "reason": "A record of a directional set's file, a number and a place in the file; only its shape is shared with the other types."},
-    {"file": "include/engine/rSoundDirectionalSet.h", "symbol": "rSoundDirectionalSet::Data", "kind": "layout", "reason": "A record of a directional set's file, three words and a place in the file; only its shape is shared with the other types."}
+    {"file": "include/engine/rSoundDirectionalSet.h", "symbol": "rSoundDirectionalSet::Data", "kind": "layout", "reason": "A record of a directional set's file, three words and a place in the file; only its shape is shared with the other types."},
+    {"file": "include/game/uPlayer.h", "symbol": "mercs::Unk0058a380", "kind": "layout", "reason": "Two rates for each kind of player; uPlayer::vf98 scales the damage with the first. Neither a range nor a point."}
   ],
   "offsets": [
     {"file": "src/engine/rLtSoundRequest.cpp", "symbol": "rLtSoundRequest::vf2C", "kind": "reinterpret-cast", "count": 2, "reason": "The file's bytes are kept as one block: the header starts it, and the offset the header stores to the table of paths is counted in bytes from its start."},
@@ -133,6 +134,7 @@
     {"file": "src/game/cFsmAction.cpp", "symbol": "cFsmAction::cFsmDrawMessageParameter::vf10", "kind": "reinterpret-cast", "count": 2, "reason": "The property is registered with the s32 constructor, and the member is one byte that the class's constructor and its users store as one."},
     {"file": "src/game/cFsmAction.cpp", "symbol": "cFsmAction::cFsmSetGameFlagParameter::vf10", "kind": "reinterpret-cast", "reason": "The property is registered with the s32 constructor, and the member is one byte that the class's constructor and its users store as one."},
     {"file": "src/game/cFsmAction.cpp", "symbol": "cFsmAction::cFsmDeleteMessageParameter::vf10", "kind": "reinterpret-cast", "reason": "The property is registered with the s32 constructor, and the member is one byte that the class's constructor and its users store as one."},
+    {"file": "src/game/uCallThink.cpp", "symbol": "uCallThink::vf10", "kind": "reinterpret-cast", "reason": "The property is registered with the s32 constructor, and the member is one byte that the class's constructor and its users store as one."},
     {"file": "src/engine/uSoundStream.cpp", "symbol": "uSoundStream::vf10", "kind": "reinterpret-cast", "reason": "The class lists the member as a bool, and its frame function reads it as a signed byte."},
     {"file": "include/engine/cParticleGenerator.h", "symbol": "Unk00276240", "kind": "view-type", "reason": "The declared members are the ones that movement 11 reads; what stands before them is not known."},
     {"file": "src/engine/cParticleGenerator.cpp", "symbol": "cParticleGenerator::FUN_00275bdc", "kind": "reinterpret-cast", "reason": "The values of the movement numbered 11 are laid out unlike the members that ParticleParam declares."},
@@ -150,6 +152,8 @@
     {"file": "include/engine/MtSphere.h", "symbol": "MtSphere::getPos", "kind": "reinterpret-cast", "reason": "The sphere is an MtFloat3 centre followed by its radius, and code reads the 16 bytes as one MtVector3."},
     {"file": "include/engine/MtVector.h", "symbol": "MtVector3::operator[]", "kind": "address-indexed", "reason": "The vector's components are separate members and the operator picks one by its number."},
     {"file": "include/engine/MtVector.h", "symbol": "MtVector4::operator[]", "kind": "address-indexed", "reason": "The vector's components are separate members and the operator picks one by its number."},
+    {"file": "include/game/uGameModel.h", "symbol": "Unk004e8b24List::set", "kind": "address-indexed", "reason": "The parameter is a reference to an array, which gives the function its length; no address is indexed."},
+    {"file": "include/game/uGameModel.h", "symbol": "Unk004e8b24List::setForCharacter", "kind": "address-indexed", "reason": "The parameter is a reference to an array, which gives the function its length; no address is indexed."},
     {"file": "include/engine/cDraw.h", "symbol": "cDraw::allocConstants", "kind": "reinterpret-cast", "reason": "The state table holds 32-bit words, so the pointer goes in as a word."},
     {"file": "include/engine/cDraw.h", "symbol": "cDraw::getMatrices", "kind": "reinterpret-cast", "reason": "The state table holds 32-bit words; this one is a block's address with flags in its low four bits."},
     {"file": "include/engine/cDraw.h", "symbol": "cDraw::getVectors", "kind": "reinterpret-cast", "reason": "The state table holds 32-bit words; this one is a block's address with flags in its low four bits."},
@@ -389,6 +393,7 @@
     {"file": "src/engine/uGUI.cpp", "symbol": "uGUI::vf78", "kind": "helper", "reason": "Two classes each free with their own class's allocator."},
     {"file": "src/engine/uModel.cpp", "symbol": "uModel::FUN_006428b8", "kind": "helper", "reason": "The executable's own accessor of this class's joints; the others index other element types in unrelated classes."},
     {"file": "src/game/uCharaBase.cpp", "symbol": "mercs::uCharaBase::operatordelete", "kind": "helper", "reason": "A class's delete that is not inline frees with that class's own allocator, as cSystem's does."},
+    {"file": "src/game/uDoorBase.cpp", "symbol": "mercs::uDoorBase::FUN_0059bd5c", "kind": "helper", "reason": "A set-or-clear of one bit of a different word in an unrelated class."},
     {"file": "src/engine/rSoundDirectionalSet.cpp", "symbol": "NO_PLACE", "kind": "constant", "reason": "A place in a file that there is none of and the request number that stands for every request are two different things with the same value."},
     {"file": "src/game/uBioSoundMotionSe.cpp", "symbol": "mercs::EVERY_REQUEST", "kind": "constant", "reason": "A place in a file that there is none of and the request number that stands for every request are two different things with the same value."}
   ],
@@ -403,6 +408,7 @@
     {"file": "include/game/cSwitchParam.h", "symbol": "mercs::cSwitchParam::cSwitchParam", "kind": "no-slot", "reason": "Only NON_MATCHING code keeps a copy of this inline function out of line; the compiled code has it in place."},
     {"file": "include/game/sEnemy.h", "symbol": "mercs::sEnemy", "kind": "unchecked-slot", "count": 12, "reason": "The table has a part for a second base, so its length is not compared."},
     {"file": "include/game/sItem.h", "symbol": "mercs::sItem", "kind": "unchecked-slot", "count": 14, "reason": "The table has a part for a second base, so its length is not compared."},
+    {"file": "include/game/uPcs.h", "symbol": "mercs::uPcs", "kind": "unchecked-slot", "count": 16, "reason": "The image has no table of this class: its constructor is inline and only derived classes are made, whose own tables replace it."},
     {"file": "src/engine/MtGeomOBB.cpp", "symbol": "rowTimes", "kind": "no-slot", "reason": "A static inline helper, with a name of ours, that only NON_MATCHING code keeps out of line. No function of the image is known to be it."},
     {"file": "src/engine/uChain.cpp", "symbol": "quatToMatrix", "kind": "no-slot", "reason": "Only NON_MATCHING code calls it here, and keeps a copy of this inline function out of line. The image has the calculation in place wherever it is used."},
     {"file": "src/engine/uChain.cpp", "symbol": "uChain::updateBounds", "kind": "no-slot", "reason": "The function at 006281f8, which does not match yet, under a name of ours. It is built because the file's table of constants starts with its null member pointer."},
@@ -411,7 +417,6 @@
     {"file": "src/engine/uCnsIK.cpp", "symbol": "inverseRigid", "kind": "no-slot", "reason": "An inline helper, with a name of ours, that only NON_MATCHING code keeps out of line. No function of the image is known to be it."},
     {"file": "src/engine/uCnsIK.cpp", "symbol": "product", "kind": "nonmatching-address", "reason": "A static inline helper, with a name of ours, that only NON_MATCHING code keeps out of line. No function of the image is known to be it."},
     {"file": "src/engine/uCnsIK.cpp", "symbol": "MtMatrix::operator=", "kind": "no-slot", "reason": "Only NON_MATCHING code keeps a copy of this inline function out of line; the compiled code has it in place."},
-    {"file": "src/game/cStageAdjust.cpp", "symbol": "mercs::cStageAdjust::setUnk130", "kind": "no-slot", "reason": "One store, and only NON_MATCHING code calls it: no copy of it is known in the image."},
     {"file": "src/engine/cGUIObj2D.cpp", "symbol": "place", "kind": "nonmatching-address", "reason": "A static inline helper, with a name of ours, that only NON_MATCHING code keeps out of line. No function of the image is known to be it."},
     {"file": "src/engine/rConvexHull.cpp", "symbol": "project", "kind": "nonmatching-address", "reason": "A static inline helper, with a name of ours, that only NON_MATCHING code keeps out of line. No function of the image is known to be it."},
     {"file": "include/demo/ClosedState.h", "symbol": "app::ClosedState", "kind": "unchecked-slot", "count": 13, "reason": "The vtable is not found in the original: symbols/data.csv names no address for it, and no one table holds the addresses that its destructors and getDTI have, so its slots and their number are not compared."},

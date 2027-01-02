@@ -480,7 +480,7 @@ uMerceChainSawThink::uMerceChainSawThink(uCharaBase* chara)
     unk78 = MtVector3(0.0f, 0.0f, 0.0f);
     if (chara) {
         unk38 = chara;
-        unk34 = chara->unkCC0;
+        mThinkMode = chara->unkCC0;
         if (chara->FUN_006fc83c() == ID_MERCE_CHAIN_SAW || chara->FUN_006fc83c() == ID_MERCE_CHAIN_SAW_RED ||
             chara->FUN_006fc83c() == ID_MERCE_BIG_CHAIN_SAW) {
             unk68 = static_cast<uMerceChainSaw*>(chara);

@@ -5,11 +5,12 @@
 
 namespace mercs {
 
-// The green herb.
 class uItGreenHerb : public uItem {
     MT_CLASS(uItGreenHerb)
 
     virtual ~uItGreenHerb();
+    virtual Unk004e8b24List vf70() const;
+    virtual Unk004e8b24List vfC0(const MtDTI* dti) const;
 };
 
 } // namespace mercs

@@ -1,6 +1,7 @@
 #ifndef GAME_U_MERCE_CHAIN_SAW_H
 #define GAME_U_MERCE_CHAIN_SAW_H
 
+#include "engine/cAISvPathFinding.h"
 #include "game/cNeckControl.h"
 #include "game/cSwitchParts.h"
 #include "game/uMerceEnemy.h"
@@ -8,7 +9,7 @@
 namespace mercs {
 
 // Probably the parts of its motions, by attack number.
-extern u32 DAT_0081456c[10];
+extern const u32 DAT_0081456c[10];
 
 class uMerceChainSaw : public uMerceEnemy {
     MT_CLASS(uMerceChainSaw)
@@ -17,6 +18,7 @@ class uMerceChainSaw : public uMerceEnemy {
     virtual ~uMerceChainSaw();
     virtual void vf10(MtPropertyList* list);
     virtual void vf3C();
+    virtual Unk004e8b24List vf70() const;
     virtual void vf78();
     virtual void vf7C();
     virtual void vf8C();
@@ -30,6 +32,8 @@ class uMerceChainSaw : public uMerceEnemy {
     virtual const u8* vf11C();
     // The original has zero in the slot of vf120: nothing is known of its body.
     virtual void vf120();
+    // Probably whether a path may go from one node to the next; unkE88 is given it.
+    bool FUN_00508140(cAISvPathFinding::Node* from, cAISvPathFinding::Node* to);
 
     f32 unk1384; // probably how long it plays dead
     s16 unk1388;
@@ -61,6 +65,8 @@ class uMerceChainSawRed : public uMerceChainSaw {
 
     uMerceChainSawRed() {
     }
+    virtual Unk004e8b24List vf70() const;
+    virtual void vf78();
 };
 
 class uMerceBigChainSaw : public uMerceChainSaw {
@@ -69,6 +75,11 @@ class uMerceBigChainSaw : public uMerceChainSaw {
     uMerceBigChainSaw() {
         unk13A8 = 1.25f;
     }
+    virtual Unk004e8b24List vf70() const;
+    virtual void vf78();
+    virtual const u8* vf114();
+    virtual const u8* vf118();
+    virtual const u8* vf11C();
 };
 
 } // namespace mercs

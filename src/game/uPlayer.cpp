@@ -143,6 +143,14 @@ void uPlayer::vf2C(cDraw* context) {
     uCharaBase::vf2C(context);
 }
 
+MT_NEW_INSTANCE(cPlayerDyingSyncData)
+MT_NEW_INSTANCE(cPlayerForceReloadSyncData)
+MT_NEW_INSTANCE(cPlayerRecoverySyncData)
+
+void cPlayerForceReloadSyncData::vf10(MtPropertyList* list) {
+    cRemoteCall::vf10(list);
+}
+
 Unk0089211c::Unk0089211c(uPlayer* player, u32 id) : mpPlayer(player) {
     FUN_0025eb64(id, MtString(""));
 }

@@ -1,6 +1,7 @@
 #ifndef GAME_U_LADDER_H
 #define GAME_U_LADDER_H
 
+#include "engine/cRemoteCall.h"
 #include "game/Unk005f22e0.h"
 #include "game/uObjModel.h"
 
@@ -9,6 +10,20 @@ namespace mercs {
 // Only what the ladder's states use is declared.
 class uLadder : public uObjModel {
     MT_CLASS(uLadder)
+
+    // What the players of a session tell each other about the ladder.
+    class cPlNetSyncData {
+      public:
+        // A player moves on it; the name of the member is the property's.
+        class cPlayerMoveSyncData : public cRemoteCall {
+            MT_CLASS(cPlayerMoveSyncData)
+
+            cPlayerMoveSyncData();
+            virtual void vf10(MtPropertyList* list);
+
+            s8 mPlayerIdx;
+        };
+    };
 
     bool FUN_0059f15c(s32 id); // probably whether the ID is not one of a certain kind
 

@@ -4,8 +4,12 @@
 #include "game/cMercePopokarimuState.h"
 #include "game/isLineBlocked.h"
 #include "game/uMercePopokarimuThink.h"
+#include "game/uMerceThink.h"
 
 namespace mercs {
+
+// The resources that a uMercePopokarimu loads.
+extern Unk004e8b24Entry DAT_008ac7b8[17];
 
 #ifdef NON_MATCHING
 // The original reaches the tuned values that the functions below read from one address, which takes their
@@ -138,6 +142,20 @@ void uMercePopokarimu::vf10(MtPropertyList* list) {
 }
 #endif
 
+f32 uMercePopokarimu::vfD8(const Unk00498bf0& hit, f32 value) {
+    if (hit.unk58 & 0x2000) {
+        if (hit.unk58 & 0x100) {
+            value *= 0.3f;
+        } else if (!(hit.unk58 & 0x80)) {
+            value *= 0.5f;
+        }
+    }
+    if (hit.unk58 & 2) {
+        value *= 0.4f;
+    }
+    return value;
+}
+
 #ifdef NON_MATCHING
 // The order of the loads and sums that make the line differs too.
 bool uMercePopokarimu::FUN_005130a0() {
@@ -247,5 +265,26 @@ bool uMercePopokarimu::FUN_00514428(MtVector3& pos) {
     return found;
 }
 #endif
+
+void uMercePopokarimu::vf2C(cDraw* context) {
+    uMerceEnemy::vf2C(context);
+}
+
+Unk004e8b24List uMercePopokarimu::vf70() const {
+    Unk004e8b24List list;
+    list.set(DAT_008ac7b8);
+    return list;
+}
+
+void uMercePopokarimu::vf3C() {
+    uMerceEnemy::vf3C();
+    if (unk1220) {
+        unk1220->vf3C();
+        unk1220 = 0;
+    }
+}
+
+uMercePopokarimu::~uMercePopokarimu() {
+}
 
 } // namespace mercs

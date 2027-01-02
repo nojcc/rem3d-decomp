@@ -205,6 +205,10 @@ class uMerceEnemy : public uEnemyBase {
     // Probably these play the effects of a hit, of an explosion and of a number.
     void FUN_004fb1a8(const Unk00498bf0* hit, cCharaEffect::Handle* effect);
     void FUN_004fa190(u32 no, const Unk00498bf0& hit, cCharaEffect::Handle& effect);
+    // Probably both play an effect at a hit. FUN_004fa030 turns it against the hit's normal; FUN_004f98c0 does that
+    // only when Jill made the hit, and otherwise takes the direction from the first joint of whoever did.
+    void FUN_004f98c0(u32 type, u32 no, const Unk00498bf0* hit, cCharaEffect::Handle* effect);
+    void FUN_004fa030(u32 no, const Unk00498bf0* hit, cCharaEffect::Handle* effect);
     void FUN_004fcc18(u32 arg, const MtVector3& pos, f32 value1, f32 value2);
     bool FUN_004fc3f4();
 
@@ -271,9 +275,9 @@ class uMerceEnemy : public uEnemyBase {
     u8 unk118C;
     f32 unk1190;
     u32 unk1194;
-    u32 unk1198;  // the value unk1194 had before
-    u32* unk119C; // probably the parts of its motions
-    u32 unk11A0;  // how many there are
+    u32 unk1198;        // the value unk1194 had before
+    const u32* unk119C; // probably the parts of its motions
+    u32 unk11A0;        // how many there are
     AddPlacement unk11A8;
     f32 unk11C0;
     f32 unk11C4;

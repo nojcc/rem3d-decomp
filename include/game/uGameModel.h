@@ -17,6 +17,14 @@ struct Unk004e8b24Entry {
 struct Unk004e8b24List {
     Unk004e8b24List() : begin(0), end(0) {
     }
+    template <u32 N> void set(Unk004e8b24Entry (&entries)[N]) {
+        begin = entries;
+        end = entries + N;
+    }
+    // A table with a row for each playable character, and the class of one of them, whose ID holds the row's number.
+    template <u32 M, u32 N> void setForCharacter(Unk004e8b24Entry (&rows)[M][N], const MtDTI* dti) {
+        set(rows[(dti->getID() & 0xf0) >> 4]);
+    }
     const Unk004e8b24Entry* begin;
     const Unk004e8b24Entry* end;
 };

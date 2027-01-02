@@ -1,8 +1,22 @@
 #include "game/uMerceChainSaw.h"
 #include "game/classId.h"
 #include "game/getPosition.h"
+#include "game/uMerceThink.h"
 
 namespace mercs {
+
+// The resources that a uMerceChainSaw loads.
+extern Unk004e8b24Entry DAT_008ac1f8[17];
+// The resources that a uMerceChainSawRed loads.
+extern Unk004e8b24Entry DAT_008ac280[17];
+// The resources that a uMerceBigChainSaw loads.
+extern Unk004e8b24Entry DAT_008ac308[17];
+extern const u8 DAT_0081452c[];
+extern const u8 DAT_00814534[];
+extern const u8 DAT_0081453c[];
+extern const u8 DAT_0081455c[];
+extern const u8 DAT_00814554[];
+extern const u8 DAT_0081454c[];
 
 MT_NEW_INSTANCE(uMerceChainSaw)
 MT_NEW_INSTANCE(uMerceChainSawRed)
@@ -35,6 +49,40 @@ uMerceChainSaw::uMerceChainSaw() : unk13A8(1.0f) {
 }
 
 uMerceChainSaw::~uMerceChainSaw() {
+}
+
+Unk004e8b24List uMerceChainSawRed::vf70() const {
+    Unk004e8b24List list;
+    list.set(DAT_008ac280);
+    return list;
+}
+
+Unk004e8b24List uMerceBigChainSaw::vf70() const {
+    Unk004e8b24List list;
+    list.set(DAT_008ac308);
+    return list;
+}
+
+void uMerceBigChainSaw::vf78() {
+    uMerceChainSaw::vf78();
+    unk138B = 1;
+}
+
+void uMerceChainSawRed::vf78() {
+    uMerceChainSaw::vf78();
+    unk138C = 0;
+}
+
+const u8* uMerceBigChainSaw::vf114() {
+    return DAT_0081454c;
+}
+
+const u8* uMerceBigChainSaw::vf118() {
+    return DAT_00814554;
+}
+
+const u8* uMerceBigChainSaw::vf11C() {
+    return DAT_0081455c;
 }
 
 #ifdef NON_MATCHING
@@ -141,5 +189,62 @@ f32 uMerceChainSaw::vfD8(const Unk00498bf0& hit, f32 value) {
     return value;
 }
 #endif
+
+void uMerceChainSaw::vfDC(u32 state, u32 arg1) {
+}
+
+const u8* uMerceChainSaw::vf114() {
+    return DAT_0081452c;
+}
+
+const u8* uMerceChainSaw::vf118() {
+    return DAT_00814534;
+}
+
+const u8* uMerceChainSaw::vf11C() {
+    return DAT_0081453c;
+}
+
+Unk004e8b24List uMerceChainSaw::vf70() const {
+    Unk004e8b24List list;
+    list.set(DAT_008ac1f8);
+    return list;
+}
+
+void uMerceChainSaw::vf3C() {
+    uMerceEnemy::vf3C();
+    if (unk1220) {
+        unk1220->vf3C();
+        unk1220 = 0;
+    }
+}
+
+void uMerceChainSaw::vfB4(const Unk00498bf0& hit, cCharaEffect::Handle& effect) {
+    if (hit.unk58 & 0x20000) {
+        mCharaEffect->FUN_005c4e58(0, -1, 0);
+        FUN_004faa68();
+        return;
+    }
+    uMerceEnemy::vfB4(hit, effect);
+    if (hit.unk58 & 0x1000) {
+        mMotionSe->FUN_005ac85c(43, getPos());
+    } else if (hit.unk58 & 0x7f) {
+        mMotionSe->FUN_005ac85c(42, getPos());
+    }
+}
+
+bool uMerceChainSaw::FUN_00508140(cAISvPathFinding::Node* from, cAISvPathFinding::Node* to) {
+    u32 flags = *to->unk08;
+    if ((flags & 0x50) && to->unk10.y - from->unk10.y > 50.0f) {
+        return false;
+    }
+    if ((flags & 0x280) && to->unk10.y - from->unk10.y < -50.0f) {
+        return false;
+    }
+    if (*from->unk08 & 4) {
+        return false;
+    }
+    return true;
+}
 
 } // namespace mercs

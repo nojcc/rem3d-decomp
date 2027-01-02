@@ -1060,7 +1060,6 @@ address,name,unit
 0070a5f8,_ZNK5mercs10uCnsOffset6getDTIEv,src/game/uCnsWaistControl
 0070a910,_ZNK5mercs5uItem12cNetSyncData16cGetItemSyncData6getDTIEv,src/game/uItem
 0070a91c,_ZNK5mercs5uItem4vf70Ev,src/game/uItem
-0070a92c,_ZNK5mercs5uItem4vfC0EPK5MtDTI,src/game/uItem
 0070a97c,_ZNK5mercs5uItem6getDTIEv,src/game/uItem
 0070c6b8,_ZNK5mercs7uMajini12cNetSyncData18cCheckOriginalData6getDTIEv,src/game/uMajini
 0070d464,_ZNK5mercs7uPlayer4vfA4Ev,src/game/uPlayer

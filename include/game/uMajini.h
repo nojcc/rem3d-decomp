@@ -320,6 +320,21 @@ class uMajini : public uMerceEnemy {
     f32 unk1738;
 };
 
+// The registered parent of MajiniArmed00 to MajiniArmed05 and MajiniArmedSetA to MajiniArmedSetC.
+class uMajiniArmed : public uMajini {
+    MT_CLASS(uMajiniArmed)
+
+    uMajiniArmed() {
+    }
+};
+
+class uMajiniEvilBeliever : public uMajini {
+    MT_CLASS(uMajiniEvilBeliever)
+
+    uMajiniEvilBeliever() {
+    }
+};
+
 } // namespace mercs
 
 #endif

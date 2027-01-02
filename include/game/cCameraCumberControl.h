@@ -13,6 +13,9 @@ class cCameraCumberControl : public MtObject {
 
     virtual ~cCameraCumberControl();
 
+    // Probably set the two values of one of its entries.
+    void FUN_0052593c(f32 value, u32 no);
+    void FUN_0052594c(f32 value, u32 no);
     void FUN_00525960(uCharaBase* owner); // probably sets it up
     void FUN_00525f54(bool on);
 

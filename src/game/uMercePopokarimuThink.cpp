@@ -578,7 +578,7 @@ void uMercePopokarimuThink::vf60() {
 uMercePopokarimuThink::uMercePopokarimuThink(uCharaBase* chara) : unk94(false) {
     if (chara) {
         unk38 = chara;
-        unk34 = chara->unkCC0;
+        mThinkMode = chara->unkCC0;
         if (chara->FUN_006fc83c() == ID_MERCE_POPOKARIMU) {
             unk68 = static_cast<uMercePopokarimu*>(chara);
         }

@@ -23,7 +23,7 @@ uMerceBuiKichwaThink::uMerceBuiKichwaThink(uCharaBase* chara) {
     init();
     if (chara) {
         unk38 = chara;
-        unk34 = chara->unkCC0;
+        mThinkMode = chara->unkCC0;
         unk68 = static_cast<uMerceBuiKichwa*>(chara);
     }
 }
