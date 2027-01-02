@@ -20,11 +20,11 @@ void sPlayer::vf10(MtPropertyList* list) {
     cSystem::vf10(list);
 }
 
-void sPlayer::FUN_0057303c(Unk00899590<uPlayer>* link) {
-    if (!link) {
+void sPlayer::FUN_0057303c(Unk00899590<uPlayer>* node) {
+    if (!node) {
         FUN_005f205c(DAT_00815878, 66, "node != nullptr");
     }
-    unk18.pushBack(link);
+    unk18.pushBack(node);
 }
 
 uPlayer* sPlayer::FUN_00572f68(const MtVector3& pos) {

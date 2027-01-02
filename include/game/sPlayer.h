@@ -19,7 +19,7 @@ class sPlayer : public MtSingleton<sPlayer> {
     // Probably whether the list holds the object, a player that is alive.
     bool FUN_00572fec(MtObject* object);
     uPlayer* FUN_00572f68(const MtVector3& pos);   // probably the nearest player
-    void FUN_0057303c(Unk00899590<uPlayer>* link); // probably adds the link to unk18
+    void FUN_0057303c(Unk00899590<uPlayer>* node); // adds the node to unk18
 
     Unk00899464<uPlayer> unk18; // probably the players
 };
