@@ -5,7 +5,6 @@
 
 namespace mercs {
 
-// A treasure box.
 class uTreasureBox : public uTreasureBoxBase {
     MT_CLASS(uTreasureBox)
 

@@ -5,7 +5,6 @@
 
 namespace mercs {
 
-// Probably another door with bars.
 class uBarredDoor2 : public uDoorBase {
     MT_CLASS(uBarredDoor2)
 

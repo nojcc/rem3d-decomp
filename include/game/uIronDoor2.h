@@ -5,7 +5,6 @@
 
 namespace mercs {
 
-// Probably another door made of iron.
 class uIronDoor2 : public uDoorBase {
     MT_CLASS(uIronDoor2)
 

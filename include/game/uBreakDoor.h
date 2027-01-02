@@ -5,7 +5,6 @@
 
 namespace mercs {
 
-// Probably a door that can be broken.
 class uBreakDoor : public uDoorBase {
     MT_CLASS(uBreakDoor)
 

@@ -5,7 +5,6 @@
 
 namespace mercs {
 
-// Probably the door at a check point.
 class uCheckPointDoor : public uDoorBase {
     MT_CLASS(uCheckPointDoor)
 

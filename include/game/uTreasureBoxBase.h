@@ -6,7 +6,6 @@
 
 namespace mercs {
 
-// The base of the treasure boxes.
 class uTreasureBoxBase : public uObjModel {
     MT_CLASS(uTreasureBoxBase)
 

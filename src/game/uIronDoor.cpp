@@ -26,4 +26,5 @@ Unk004e8b24List uIronDoor::vf70() const {
 void uIronDoor::vf78() {
     uDoorBase::vf78();
 }
+
 } // namespace mercs
