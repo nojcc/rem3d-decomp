@@ -233,12 +233,12 @@ void uMerceChainSaw::vfB4(const Unk00498bf0& hit, cCharaEffect::Handle& effect) 
     }
 }
 
-bool uMerceChainSaw::FUN_00508140(const Unk00508140* from, const Unk00508140* to) {
+bool uMerceChainSaw::FUN_00508140(cAISvPathFinding::Node* from, cAISvPathFinding::Node* to) {
     u32 flags = *to->unk08;
-    if ((flags & 0x50) && to->unk14 - from->unk14 > 50.0f) {
+    if ((flags & 0x50) && to->unk10.y - from->unk10.y > 50.0f) {
         return false;
     }
-    if ((flags & 0x280) && to->unk14 - from->unk14 < -50.0f) {
+    if ((flags & 0x280) && to->unk10.y - from->unk10.y < -50.0f) {
         return false;
     }
     if (*from->unk08 & 4) {
