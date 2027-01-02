@@ -3046,7 +3046,6 @@ address,name,unit
 00502c50,_ZN5mercs12uItGreenHerb5MyDTID1Ev,src/game/uItGreenHerb
 00502c54,_ZN5mercs12uItGreenHerbD0Ev,src/game/uItGreenHerb
 00502c80,_ZN5mercs12uMajiniArmed5MyDTID1Ev,src/game/uMajini
-00502c84,_ZN5mercs12uMajiniArmedD0Ev,src/game/uMajini
 00504ba8,_ZN5mercs13cNetEnemySync14cEnemySyncDataC1Ev,src/game/cNetEnemySync
 00504cdc,_ZN5mercs13cNetEnemySyncD0Ev,src/game/cNetEnemySync
 00504cec,_ZN5mercs13cNetEnemySyncD1Ev,src/game/cNetEnemySync
@@ -3054,10 +3053,10 @@ address,name,unit
 00505068,_ZN5mercs13uItComboBonusD0Ev,src/game/uItComboBonus
 00505094,_ZN5mercs13uItGreenPlant5MyDTID1Ev,src/game/uItGreenPlant
 00505098,_ZN5mercs13uItGreenPlantD0Ev,src/game/uItGreenPlant
-005050c4,_ZN5mercs13uMajiniBigman5MyDTID1Ev,src/game/uMajini
-005050c8,_ZN5mercs13uMajiniBigman4vf78Ev,src/game/uMajini
-0050512c,_ZN5mercs13uMajiniBigman4vfB4ERKNS_11Unk00498bf0ERNS_12cCharaEffect6HandleE,src/game/uMajini
-005051cc,_ZN5mercs13uMajiniBigmanD0Ev,src/game/uMajini
+005050c4,_ZN5mercs13uMajiniBigman5MyDTID1Ev,src/game/uMajiniBigman
+005050c8,_ZN5mercs13uMajiniBigman4vf78Ev,src/game/uMajiniBigman
+0050512c,_ZN5mercs13uMajiniBigman4vfB4ERKNS_11Unk00498bf0ERNS_12cCharaEffect6HandleE,src/game/uMajiniBigman
+005051cc,_ZN5mercs13uMajiniBigmanD0Ev,src/game/uMajiniBigman
 005058d8,_ZN5mercs13uMerceChicken12FUN_005058d8Ev,src/game/uMerceChicken
 00505d2c,_ZN5mercs13uWpHdgMatilda5MyDTID1Ev,src/game/uWpHdgMatilda
 00505d30,_ZN5mercs13uWpHdgMatildaD0Ev,src/game/uWpHdgMatilda
@@ -3150,7 +3149,6 @@ address,name,unit
 0051d7dc,_ZN5mercs19cPlayerActionOffsetD0Ev,src/game/cPlayerActionOffset
 0051d804,_ZN5mercs19cPlayerActionOffsetnwEjj,src/game/cPlayerActionOffset
 0051d83c,_ZN5mercs19uMajiniEvilBeliever5MyDTID1Ev,src/game/uMajini
-0051d840,_ZN5mercs19uMajiniEvilBelieverD0Ev,src/game/uMajini
 0051e18c,_ZN5mercs19uMerceChainSawThink4vf58Ev,src/game/uMerceChainSawThink
 0051e1a8,_ZN5mercs19uMerceChainSawThink4vf5CEv,src/game/uMerceChainSawThink
 0051ea24,_ZN5mercs19uMerceChainSawThink4vf80ERj,src/game/uMerceChainSawThink
@@ -3819,7 +3817,6 @@ address,name,unit
 00580f18,_ZN5mercs7uMajini12FUN_00580f18Eb,src/game/uMajini
 005810ac,_ZN5mercs7uMajini5vf11CEv,src/game/uMajini
 00581434,_ZN5mercs7uMajiniC1Ev,src/game/uMajini
-0058195c,_ZN5mercs7uMajiniD0Ev,src/game/uMajini
 00581988,_ZN5mercs7uMajiniD1Ev,src/game/uMajini
 005819f4,_ZN5mercs7uPlayer4vf98ERKNS_11Unk00498bf0E,src/game/uPlayer
 00581b3c,_ZN5mercs7uPlayer12FUN_00581b3cEb,src/game/uPlayer
@@ -6807,9 +6804,9 @@ address,name,unit
 006fe7ec,_ZNK5mercs13uItGreenPlant4vf70Ev,src/game/uItGreenPlant
 006fe804,_ZNK5mercs13uItGreenPlant5MyDTI11newInstanceEv,src/game/uItGreenPlant
 006fe84c,_ZNK5mercs13uItGreenPlant6getDTIEv,src/game/uItGreenPlant
-006fe8cc,_ZNK5mercs13uMajiniBigman4vf70Ev,src/game/uMajini
-006fe8e4,_ZNK5mercs13uMajiniBigman5MyDTI11newInstanceEv,src/game/uMajini
-006fe93c,_ZNK5mercs13uMajiniBigman6getDTIEv,src/game/uMajini
+006fe8cc,_ZNK5mercs13uMajiniBigman4vf70Ev,src/game/uMajiniBigman
+006fe8e4,_ZNK5mercs13uMajiniBigman5MyDTI11newInstanceEv,src/game/uMajiniBigman
+006fe93c,_ZNK5mercs13uMajiniBigman6getDTIEv,src/game/uMajiniBigman
 006fec48,_ZNK5mercs13uWpHdgMatilda4vf70Ev,src/game/uWpHdgMatilda
 006fec60,_ZNK5mercs13uWpHdgMatilda5vf108Ej,src/game/uWpHdgMatilda
 006fec70,_ZNK5mercs13uWpHdgMatilda4vfC0EPK5MtDTI,src/game/uWpHdgMatilda
