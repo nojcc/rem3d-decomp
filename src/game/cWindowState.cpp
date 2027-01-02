@@ -4,7 +4,7 @@
 
 namespace mercs {
 
-// What each of these states does when it ends. The name is ours.
+// What the vf30 of the three states here does, probably when they end. The name is ours.
 static inline void leaveWindow(uCharaBase* chara) {
     uPlayer* player = static_cast<uPlayer*>(chara);
     if (!chara->mStageAdj->unk04) {
