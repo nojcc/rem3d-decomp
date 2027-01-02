@@ -1673,7 +1673,7 @@ vaddr,name,unit
 008abbac,_ZN5mercs7uMajini12DAT_008abbacE,
 008abbb0,_ZN5mercs7uMajini12DAT_008abbb0E,
 008abbb4,_ZN5mercs7uMajini12DAT_008abbb4E,
-008abd10,DAT_008abd10,
+008abd10,_ZN5mercs12DAT_008abd10E,
 008ac000,.data,src/game/cMerceState
 008ac130,DAT_008ac130,
 008ac1f8,_ZN5mercs12DAT_008ac1f8E,
