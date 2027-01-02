@@ -7,7 +7,7 @@ namespace mercs {
 
 class cCharaStateManager;
 
-// What drives a character.
+// Probably what drives a character.
 class uCallThink : public cUnit {
     MT_CLASS(uCallThink)
 
@@ -18,8 +18,8 @@ class uCallThink : public cUnit {
     virtual void vf20();
     virtual void vf3C();
 
-    cCharaStateManager* unk30; // property stateManger: the state manager it drives
-    u8 unk34;                  // property mThinkMode, listed as a number of four bytes: probably an enum
+    cCharaStateManager* stateManger; // the manager it drives; the game's spelling
+    u8 unk34;                        // property mThinkMode, listed as a number of four bytes: probably an enum
     char unk35[3];
 };
 
