@@ -26,7 +26,7 @@ uMerceGatlinggunThink::MyDTI uMerceGatlinggunThink::DTI("uMerceGatlinggunThink",
 uMerceGatlinggunThink::uMerceGatlinggunThink(uCharaBase* chara) : unk68(0), unk84(0.0f), unk9C(false) {
     if (chara) {
         unk38 = chara;
-        unk34 = chara->unkCC0;
+        mThinkMode = chara->unkCC0;
         unk68 = static_cast<uMerceGatlinggun*>(chara);
     }
 }
@@ -571,7 +571,7 @@ u32 uMerceGatlinggunThink::FUN_0052ee00(u32 no) {
     }
     switch (no) {
         case 0:
-            if (unk34 == 1) {
+            if (mThinkMode == 1) {
                 unk68->FUN_004f87e0(copyPosition(static_cast<uCharaBase*>(unk68->mpTarget)), 0);
             } else {
                 unk68->setUnk1124(unk68->getAngle().y);

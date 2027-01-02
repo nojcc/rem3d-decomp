@@ -559,7 +559,7 @@ uMercePunisherThink::uMercePunisherThink(uCharaBase* chara) : unk68(0), unk8C(0.
     uMercePunisherThink();
     if (chara) {
         unk38 = chara;
-        unk34 = chara->unkCC0;
+        mThinkMode = chara->unkCC0;
         unk68 = static_cast<uMercePunisher*>(chara);
     }
 }

@@ -23,7 +23,7 @@ uMerceGarradorThink::uMerceGarradorThink(uCharaBase* chara) : unk68(0), unkC0(fa
     uMerceGarradorThink();
     if (chara) {
         unk38 = chara;
-        unk34 = chara->unkCC0;
+        mThinkMode = chara->unkCC0;
         unk68 = static_cast<uMerceGarrador*>(chara);
     }
 }

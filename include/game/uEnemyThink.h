@@ -19,7 +19,7 @@ class uCallThink : public cUnit {
     virtual void vf3C();
 
     cCharaStateManager* stateManger; // the manager it drives; the game's spelling
-    u8 unk34;                        // property mThinkMode, listed as a number of four bytes: probably an enum
+    u8 mThinkMode;                   // the property is listed as a number of four bytes: probably an enum
     char unk35[3];
 };
 

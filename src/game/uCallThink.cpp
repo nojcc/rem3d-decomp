@@ -8,7 +8,7 @@ MT_ALIGNED_NEW(uCallThink)
 
 MT_NEW_INSTANCE(uCallThink)
 
-uCallThink::uCallThink() : stateManger(0), unk34(0) {
+uCallThink::uCallThink() : stateManger(0), mThinkMode(0) {
 }
 
 uCallThink::~uCallThink() {
@@ -28,7 +28,7 @@ void uCallThink::vf3C() {
 void uCallThink::vf10(MtPropertyList* list) {
     list->FUN_002234b8(MtProperty(this, "uCallThink", MtProperty::TYPE_GROUP, MtProperty::ATTR_4));
     list->FUN_002234b8(MtProperty(this, "stateManger", reinterpret_cast<MtObject**>(&stateManger)));
-    list->FUN_002234b8(MtProperty(this, "mThinkMode", reinterpret_cast<s32*>(&unk34)));
+    list->FUN_002234b8(MtProperty(this, "mThinkMode", reinterpret_cast<s32*>(&mThinkMode)));
     list->FUN_002234b8(MtProperty(this, "", MtProperty::TYPE_GROUP_END));
 }
 
