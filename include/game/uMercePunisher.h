@@ -37,7 +37,6 @@ class uMercePunisher : public uMerceEnemy {
     cSwitchParts unk1390;
     char unk13B8[4];
     cMercePunisherStateBaseNet unk13BC;
-    f32 unk13CC;
 };
 
 class uMercePunisherRed : public uMercePunisher {
@@ -48,6 +47,8 @@ class uMercePunisherRed : public uMercePunisher {
     }
     virtual Unk004e8b24List vf70() const;
     virtual void vf114();
+
+    f32 unk13CC;
 };
 
 } // namespace mercs
