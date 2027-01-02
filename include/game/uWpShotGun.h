@@ -12,8 +12,6 @@ namespace mercs {
 class uWpShotGun : public uWeapon {
     MT_CLASS(uWpShotGun)
 
-    uWpShotGun() {
-    }
     virtual ~uWpShotGun() {
     }
     virtual s32 vf10C(); // probably how many pellets a shot has

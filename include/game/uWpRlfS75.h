@@ -9,8 +9,6 @@ namespace mercs {
 class uWpRlfS75 : public uWeapon {
     MT_CLASS(uWpRlfS75)
 
-    uWpRlfS75() {
-    }
     virtual ~uWpRlfS75();
     virtual Unk004e8b24List vf70() const;
     virtual Unk004e8b24List vfC0(const MtDTI* dti) const;

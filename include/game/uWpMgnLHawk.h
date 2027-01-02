@@ -9,8 +9,6 @@ namespace mercs {
 class uWpMgnLHawk : public uWeapon {
     MT_CLASS(uWpMgnLHawk)
 
-    uWpMgnLHawk() {
-    }
     virtual ~uWpMgnLHawk();
     virtual Unk004e8b24List vf70() const;
     virtual Unk004e8b24List vfC0(const MtDTI* dti) const;
