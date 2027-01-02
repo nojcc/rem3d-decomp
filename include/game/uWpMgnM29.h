@@ -5,7 +5,6 @@
 
 namespace mercs {
 
-// The M29 magnum, going by the class's name.
 class uWpMgnM29 : public uWeapon {
     MT_CLASS(uWpMgnM29)
 

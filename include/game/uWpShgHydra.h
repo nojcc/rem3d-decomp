@@ -5,7 +5,6 @@
 
 namespace mercs {
 
-// The Hydra shotgun, going by the class's name.
 class uWpShgHydra : public uWpShotGun {
     MT_CLASS(uWpShgHydra)
 

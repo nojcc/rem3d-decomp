@@ -5,7 +5,6 @@
 
 namespace mercs {
 
-// The S75 rifle.
 class uWpRlfS75 : public uWeapon {
     MT_CLASS(uWpRlfS75)
 

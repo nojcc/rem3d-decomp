@@ -5,7 +5,7 @@
 
 namespace mercs {
 
-// The magnum that the class's name calls LHawk.
+// Probably the Lightning Hawk magnum.
 class uWpMgnLHawk : public uWeapon {
     MT_CLASS(uWpMgnLHawk)
 

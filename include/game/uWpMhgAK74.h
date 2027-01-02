@@ -5,7 +5,6 @@
 
 namespace mercs {
 
-// The AK-74 machine gun.
 class uWpMhgAK74 : public uWeapon {
     MT_CLASS(uWpMhgAK74)
 

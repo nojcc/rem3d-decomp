@@ -5,7 +5,6 @@
 
 namespace mercs {
 
-// The M500 magnum.
 class uWpMgnM500 : public uWeapon {
     MT_CLASS(uWpMgnM500)
 

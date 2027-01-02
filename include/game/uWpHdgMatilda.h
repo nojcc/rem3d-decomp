@@ -5,7 +5,6 @@
 
 namespace mercs {
 
-// The Matilda handgun, going by the class's name.
 class uWpHdgMatilda : public uWeapon {
     MT_CLASS(uWpHdgMatilda)
 

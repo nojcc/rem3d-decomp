@@ -5,7 +5,6 @@
 
 namespace mercs {
 
-// The M92F handgun.
 class uWpHdgM92F : public uWeapon {
     MT_CLASS(uWpHdgM92F)
 

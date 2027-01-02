@@ -5,7 +5,6 @@
 
 namespace mercs {
 
-// The PSG-1 rifle.
 class uWpRlfPSG1 : public uWeapon {
     MT_CLASS(uWpRlfPSG1)
 

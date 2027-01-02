@@ -5,7 +5,6 @@
 
 namespace mercs {
 
-// The SG556 machine gun.
 class uWpMhgSG556 : public uWeapon {
     MT_CLASS(uWpMhgSG556)
 

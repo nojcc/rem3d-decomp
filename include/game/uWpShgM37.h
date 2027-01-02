@@ -5,7 +5,6 @@
 
 namespace mercs {
 
-// The M37 shotgun.
 class uWpShgM37 : public uWpShotGun {
     MT_CLASS(uWpShgM37)
 

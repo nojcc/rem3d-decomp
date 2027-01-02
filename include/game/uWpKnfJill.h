@@ -5,7 +5,6 @@
 
 namespace mercs {
 
-// Jill's knife, going by the class's name.
 class uWpKnfJill : public uWeapon {
     MT_CLASS(uWpKnfJill)
 

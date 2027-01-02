@@ -5,7 +5,6 @@
 
 namespace mercs {
 
-// The Red9 handgun.
 class uWpHdgRed9 : public uWeapon {
     MT_CLASS(uWpHdgRed9)
 

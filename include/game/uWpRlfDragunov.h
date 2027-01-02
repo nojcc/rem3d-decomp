@@ -5,7 +5,6 @@
 
 namespace mercs {
 
-// The Dragunov rifle.
 class uWpRlfDragunov : public uWeapon {
     MT_CLASS(uWpRlfDragunov)
 
