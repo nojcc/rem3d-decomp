@@ -9,16 +9,13 @@
 
 class sCollision;
 
-// The sounds of the handguns' vf108. Only declared: the values are the game's data.
-extern const s32 DAT_00814fd4[6];
-// The sounds of the magnums' vf108.
-extern const s32 DAT_00814fec[6];
-// The sounds of the machine guns' vf108.
-extern const s32 DAT_00815004[6];
-// The sounds of the shotguns' vf108.
-extern const s32 DAT_0081501c[6];
-// The sounds of the rifles' vf108.
-extern const s32 DAT_00815034[6];
+// What vf108 gives for 0 to 5: the sound requests FUN_0058b8b8 makes of mMotionSe, -1 for none. 0 to 2 are played at
+// the listener; 3 to 5 stand for the same three, played at the owner's place, probably for another player's weapon.
+extern const s32 DAT_00814fd4[6]; // of the handguns
+extern const s32 DAT_00814fec[6]; // of the magnums
+extern const s32 DAT_00815004[6]; // of the machine guns
+extern const s32 DAT_0081501c[6]; // of the shotguns
+extern const s32 DAT_00815034[6]; // of the rifles
 
 namespace mercs {
 
