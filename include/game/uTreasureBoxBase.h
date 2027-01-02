@@ -18,7 +18,8 @@ class uTreasureBoxBase : public uObjModel {
     virtual void vf88();
     virtual void vf8C();
     virtual void vf90();
-    virtual u32 vfC0(); // probably which kind of box it is
+    // Probably which kind of box it is. OpeningState::vf18 only asks whether it is 0.
+    virtual u32 vfC0();
 
     Unk005e535c unkD80;
     u32 unkD90;
