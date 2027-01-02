@@ -29,9 +29,10 @@ class cPlayerActionOffset;
 class uCameraManage;
 class uLaserSight;
 
-// What each kind of player has of its own; only the first member is known. The name is ours.
+// What each kind of player has of its own; what the second value is for is not known. The name is ours.
 struct Unk0058a380 {
     f32 unk00;
+    f32 unk04;
 };
 
 // The base of the players: uPl<kind> makes each one. Members named mXxx have their property's name; the others are
