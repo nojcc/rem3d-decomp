@@ -1274,6 +1274,7 @@ vaddr,name,unit
 0088ea08,_ZTVN5mercs31cMerceStateArrangeMove_PatternD5MyDTIE,
 0088ea1c,_ZTVN5mercs31cMerceStateArrangeMove_PatternDE,
 0088ee9c,_ZTVN5mercs33cMerceGarradorStateCriticalHitNetE,
+0088f148,_ZTVN5mercs3uPlINS_10ClaireCos2EEE,
 00890004,_ZTVN5mercs5cItem5MyDTIE,
 00890018,_ZTVN5mercs5cItemE,
 00890074,_ZTVN5mercs5sItem12cNetSyncDataE,

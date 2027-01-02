@@ -27,6 +27,8 @@ struct WeskerCos2;
 template <class T> class uPl : public uPlayer {
     MT_CLASS(uPl)
 
+    // Probably specialised for each kind: these lie among the functions that no template makes.
+    virtual Unk004e8b24List vf70() const;
     virtual const Unk0058a380* vfC0();
 
     static const Unk0058a380 smParam; // the name is ours
