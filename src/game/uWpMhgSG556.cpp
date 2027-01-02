@@ -1,7 +1,7 @@
 #include "game/uWpMhgSG556.h"
 
-extern const mercs::Unk004e8b24Entry DAT_008afb38[6];
-extern const mercs::Unk004e8b24Entry DAT_008afb68[8][8];
+extern mercs::Unk004e8b24Entry DAT_008afb38[6];
+extern mercs::Unk004e8b24Entry DAT_008afb68[8][8];
 extern mercs::uWeapon::UnkC4 DAT_008afd68;
 
 namespace mercs {

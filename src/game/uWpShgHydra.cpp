@@ -1,7 +1,7 @@
 #include "game/uWpShgHydra.h"
 
-extern const mercs::Unk004e8b24Entry DAT_008aef80[8];
-extern const mercs::Unk004e8b24Entry DAT_008aefc0[8][8];
+extern mercs::Unk004e8b24Entry DAT_008aef80[8];
+extern mercs::Unk004e8b24Entry DAT_008aefc0[8][8];
 extern mercs::uWeapon::UnkC4 DAT_008af1c0;
 
 namespace mercs {

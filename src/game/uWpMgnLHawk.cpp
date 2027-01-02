@@ -1,7 +1,7 @@
 #include "game/uWpMgnLHawk.h"
 
-extern const mercs::Unk004e8b24Entry DAT_008ae9a0[7];
-extern const mercs::Unk004e8b24Entry DAT_008ae9d8[8][8];
+extern mercs::Unk004e8b24Entry DAT_008ae9a0[7];
+extern mercs::Unk004e8b24Entry DAT_008ae9d8[8][8];
 extern mercs::uWeapon::UnkC4 DAT_008aebd8;
 
 namespace mercs {

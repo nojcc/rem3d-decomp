@@ -1,6 +1,6 @@
 #include "game/uItBulletEle.h"
 
-extern const mercs::Unk004e8b24Entry DAT_008acf88[4];
+extern mercs::Unk004e8b24Entry DAT_008acf88[4];
 
 namespace mercs {
 

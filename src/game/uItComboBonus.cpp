@@ -1,6 +1,6 @@
 #include "game/uItComboBonus.h"
 
-extern const mercs::Unk004e8b24Entry DAT_008acfa8[4];
+extern mercs::Unk004e8b24Entry DAT_008acfa8[4];
 
 namespace mercs {
 

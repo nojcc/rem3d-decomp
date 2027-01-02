@@ -4,7 +4,7 @@
 namespace mercs {
 
 // The resources that a uMercePunisherRed loads.
-extern const Unk004e8b24Entry DAT_008ac9d4[16];
+extern Unk004e8b24Entry DAT_008ac9d4[16];
 
 MT_NEW_INSTANCE(uMercePunisherRed)
 

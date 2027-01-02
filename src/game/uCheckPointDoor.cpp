@@ -1,6 +1,6 @@
 #include "game/uCheckPointDoor.h"
 
-extern const mercs::Unk004e8b24Entry DAT_008b4260[13];
+extern mercs::Unk004e8b24Entry DAT_008b4260[13];
 
 namespace mercs {
 

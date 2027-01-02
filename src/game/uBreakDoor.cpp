@@ -1,6 +1,6 @@
 #include "game/uBreakDoor.h"
 
-extern const mercs::Unk004e8b24Entry DAT_008b41f0[13];
+extern mercs::Unk004e8b24Entry DAT_008b41f0[13];
 
 namespace mercs {
 

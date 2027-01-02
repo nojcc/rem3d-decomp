@@ -1,6 +1,6 @@
 #include "game/uTreasureBox.h"
 
-extern const mercs::Unk004e8b24Entry DAT_008b4658[6];
+extern mercs::Unk004e8b24Entry DAT_008b4658[6];
 
 namespace mercs {
 

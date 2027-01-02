@@ -9,7 +9,7 @@
 namespace mercs {
 
 // The resources that a uMercePopokarimu loads.
-extern const Unk004e8b24Entry DAT_008ac7b8[17];
+extern Unk004e8b24Entry DAT_008ac7b8[17];
 
 #ifdef NON_MATCHING
 // The original reaches the tuned values that the functions below read from one address, which takes their

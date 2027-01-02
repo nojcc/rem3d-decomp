@@ -1,6 +1,6 @@
 #include "game/uItGreenHerb.h"
 
-extern const mercs::Unk004e8b24Entry DAT_008acc88[4];
+extern mercs::Unk004e8b24Entry DAT_008acc88[4];
 
 namespace mercs {
 

@@ -6,11 +6,11 @@
 namespace mercs {
 
 // The resources that a uMerceChainSaw loads.
-extern const Unk004e8b24Entry DAT_008ac1f8[17];
+extern Unk004e8b24Entry DAT_008ac1f8[17];
 // The resources that a uMerceChainSawRed loads.
-extern const Unk004e8b24Entry DAT_008ac280[17];
+extern Unk004e8b24Entry DAT_008ac280[17];
 // The resources that a uMerceBigChainSaw loads.
-extern const Unk004e8b24Entry DAT_008ac308[17];
+extern Unk004e8b24Entry DAT_008ac308[17];
 extern const u8 DAT_0081452c[];
 extern const u8 DAT_00814534[];
 extern const u8 DAT_0081453c[];

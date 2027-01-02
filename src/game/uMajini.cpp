@@ -52,9 +52,9 @@ extern const u32 DAT_00813c2c[];
 extern const u32 DAT_00813c58[];
 extern const u32 DAT_00813c84[];
 // The resources that a uMajiniBigman loads.
-extern const Unk004e8b24Entry DAT_008abb00[19];
+extern Unk004e8b24Entry DAT_008abb00[19];
 // The resources that a uMouth loads.
-extern const Unk004e8b24Entry DAT_008abd10[7];
+extern Unk004e8b24Entry DAT_008abd10[7];
 
 f32 uMajini::DAT_008abb98 = 1.0f;
 f32 uMajini::DAT_008abb9c = 2.0f;
