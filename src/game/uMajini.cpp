@@ -1695,9 +1695,8 @@ void uMajini::vfB4(const Unk00498bf0& hit, cCharaEffect::Handle& effect) {
 
 void uMajiniBigman::vfB4(const Unk00498bf0& hit, cCharaEffect::Handle& effect) {
     if (hit.unk58 & 0x20000) {
-        cCharaEffect::Handle* none = 0;
-        mCharaEffect->FUN_005c4e58(0, -1, none);
-        mCharaEffect->FUN_005c4e58(1, -1, none);
+        mCharaEffect->FUN_005c4e58(0, -1, nullptr);
+        mCharaEffect->FUN_005c4e58(1, -1, nullptr);
         FUN_004faa68();
     }
     if (hit.unk58 & 0x1000) {
