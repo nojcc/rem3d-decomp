@@ -10,7 +10,7 @@ namespace mercs {
 class uPlayer;
 
 // Probably the parts of its motions, by attack number.
-extern u32 DAT_00814a7c[11];
+extern const u32 DAT_00814a7c[11];
 
 class uMercePunisher : public uMerceEnemy {
     MT_CLASS(uMercePunisher)

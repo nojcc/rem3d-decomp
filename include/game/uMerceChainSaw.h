@@ -9,7 +9,7 @@
 namespace mercs {
 
 // Probably the parts of its motions, by attack number.
-extern u32 DAT_0081456c[10];
+extern const u32 DAT_0081456c[10];
 
 class uMerceChainSaw : public uMerceEnemy {
     MT_CLASS(uMerceChainSaw)
