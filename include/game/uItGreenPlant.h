@@ -5,7 +5,6 @@
 
 namespace mercs {
 
-// The green plant.
 class uItGreenPlant : public uItem {
     MT_CLASS(uItGreenPlant)
 

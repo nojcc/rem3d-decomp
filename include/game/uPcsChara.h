@@ -7,7 +7,6 @@ namespace mercs {
 
 class uCharaBase;
 
-// The uPcs of a character. The names here that no registration gives are ours.
 class uPcsChara : public uPcs {
     MT_CLASS(uPcsChara)
 
@@ -22,7 +21,7 @@ class uPcsChara : public uPcs {
 
     void FUN_004d5830(s32 serial); // takes the character with the serial number
 
-    s32 unk3C;         // probably the serial number of the character
+    s32 unk3C;         // the character's serial number (mSerialID), -1 without one
     uCharaBase* unk40; // the character with that number
 };
 

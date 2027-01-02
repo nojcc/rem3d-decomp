@@ -5,7 +5,7 @@
 
 namespace mercs {
 
-// The base of the units that work with a scheduler. The names here that no registration gives are ours.
+// The base of the units that work with the scheduler that holds them.
 class uPcs : public cUnit {
     MT_CLASS(uPcs)
 
@@ -15,9 +15,9 @@ class uPcs : public cUnit {
     virtual void vf18();
     virtual void vf20();
 
-    uScheduler* unk30;
+    uScheduler* unk30; // the scheduler with this unit in its unit list
     s32 unk34;
-    u32 unk38; // the scheduler's frame at the last update, -1 without one that plays
+    u32 unk38; // the scheduler's frame as vf20 last read it, -1 with no scheduler or a paused one
 };
 
 } // namespace mercs
