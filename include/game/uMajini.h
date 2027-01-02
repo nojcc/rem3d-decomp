@@ -320,7 +320,7 @@ class uMajini : public uMerceEnemy {
     f32 unk1738;
 };
 
-// The armed ones, of which the registrations below it are kinds.
+// The registered parent of MajiniArmed00 to MajiniArmed05 and MajiniArmedSetA to MajiniArmedSetC.
 class uMajiniArmed : public uMajini {
     MT_CLASS(uMajiniArmed)
 
