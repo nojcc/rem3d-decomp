@@ -215,8 +215,8 @@ uMajini::uMajini() : mpWeapon(0), unk138C(0), unk1390(0), unk13A0(0), unk1460(0)
     unk1734 = 0.0f;
 }
 
-// NON_MATCHING in the deleting destructors of uMajini, uMajiniArmed and uMajiniEvilBeliever: this is inlined there, 148 bytes
-// and not 44. The original calls it, probably because the file has some twenty more classes that end with it.
+// NON_MATCHING in the deleting destructors of uMajini, uMajiniArmed and uMajiniEvilBeliever: this is inlined there, 148
+// bytes and not 44. The original calls it, probably because the file has some twenty more classes that end with it.
 uMajini::~uMajini() {
 }
 
