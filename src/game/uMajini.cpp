@@ -68,8 +68,7 @@ MT_NEW_INSTANCE(uMajiniBigman)
 
 Unk004e8b24List uMajiniBigman::vf70() const {
     Unk004e8b24List list;
-    list.begin = DAT_008abb00;
-    list.end = DAT_008abb00 + 19;
+    list.set(DAT_008abb00);
     return list;
 }
 

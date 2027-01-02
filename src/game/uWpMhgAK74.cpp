@@ -1,6 +1,5 @@
 #include "game/uWpMhgAK74.h"
 
-// Only declared: the values are the game's data.
 extern const mercs::Unk004e8b24Entry DAT_008af850[6];
 extern const mercs::Unk004e8b24Entry DAT_008af880[8][8];
 extern mercs::uWeapon::UnkC4 DAT_008afa80;
@@ -14,15 +13,13 @@ uWpMhgAK74::~uWpMhgAK74() {
 
 Unk004e8b24List uWpMhgAK74::vf70() const {
     Unk004e8b24List list;
-    list.begin = DAT_008af850;
-    list.end = DAT_008af850 + 6;
+    list.set(DAT_008af850);
     return list;
 }
 
 Unk004e8b24List uWpMhgAK74::vfC0(const MtDTI* dti) const {
     Unk004e8b24List list;
-    list.begin = DAT_008af880[(dti->getID() & 0xf0) >> 4];
-    list.end = list.begin + 8;
+    list.setForCharacter(DAT_008af880, dti);
     return list;
 }
 

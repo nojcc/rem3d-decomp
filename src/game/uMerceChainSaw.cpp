@@ -53,15 +53,13 @@ uMerceChainSaw::~uMerceChainSaw() {
 
 Unk004e8b24List uMerceChainSawRed::vf70() const {
     Unk004e8b24List list;
-    list.begin = DAT_008ac280;
-    list.end = DAT_008ac280 + 17;
+    list.set(DAT_008ac280);
     return list;
 }
 
 Unk004e8b24List uMerceBigChainSaw::vf70() const {
     Unk004e8b24List list;
-    list.begin = DAT_008ac308;
-    list.end = DAT_008ac308 + 17;
+    list.set(DAT_008ac308);
     return list;
 }
 
@@ -209,8 +207,7 @@ const u8* uMerceChainSaw::vf11C() {
 
 Unk004e8b24List uMerceChainSaw::vf70() const {
     Unk004e8b24List list;
-    list.begin = DAT_008ac1f8;
-    list.end = DAT_008ac1f8 + 17;
+    list.set(DAT_008ac1f8);
     return list;
 }
 

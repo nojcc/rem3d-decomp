@@ -1,6 +1,5 @@
 #include "game/uBarredDoor.h"
 
-// Only declared: the values are the game's data.
 extern const mercs::Unk004e8b24Entry DAT_008b4180[13];
 
 namespace mercs {
@@ -20,8 +19,7 @@ void uBarredDoor::vf3C() {
 
 Unk004e8b24List uBarredDoor::vf70() const {
     Unk004e8b24List list;
-    list.begin = DAT_008b4180;
-    list.end = DAT_008b4180 + 13;
+    list.set(DAT_008b4180);
     return list;
 }
 

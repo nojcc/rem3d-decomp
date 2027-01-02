@@ -151,6 +151,8 @@
     {"file": "include/engine/MtSphere.h", "symbol": "MtSphere::getPos", "kind": "reinterpret-cast", "reason": "The sphere is an MtFloat3 centre followed by its radius, and code reads the 16 bytes as one MtVector3."},
     {"file": "include/engine/MtVector.h", "symbol": "MtVector3::operator[]", "kind": "address-indexed", "reason": "The vector's components are separate members and the operator picks one by its number."},
     {"file": "include/engine/MtVector.h", "symbol": "MtVector4::operator[]", "kind": "address-indexed", "reason": "The vector's components are separate members and the operator picks one by its number."},
+    {"file": "include/game/uGameModel.h", "symbol": "Unk004e8b24List::set", "kind": "address-indexed", "reason": "The parameter is a reference to an array, which gives the function its length; no address is indexed."},
+    {"file": "include/game/uGameModel.h", "symbol": "Unk004e8b24List::setForCharacter", "kind": "address-indexed", "reason": "The parameter is a reference to an array, which gives the function its length; no address is indexed."},
     {"file": "include/engine/cDraw.h", "symbol": "cDraw::allocConstants", "kind": "reinterpret-cast", "reason": "The state table holds 32-bit words, so the pointer goes in as a word."},
     {"file": "include/engine/cDraw.h", "symbol": "cDraw::getMatrices", "kind": "reinterpret-cast", "reason": "The state table holds 32-bit words; this one is a block's address with flags in its low four bits."},
     {"file": "include/engine/cDraw.h", "symbol": "cDraw::getVectors", "kind": "reinterpret-cast", "reason": "The state table holds 32-bit words; this one is a block's address with flags in its low four bits."},

@@ -10,8 +10,7 @@ MT_NEW_INSTANCE(uMercePunisherRed)
 
 Unk004e8b24List uMercePunisherRed::vf70() const {
     Unk004e8b24List list;
-    list.begin = DAT_008ac9d4;
-    list.end = DAT_008ac9d4 + 16;
+    list.set(DAT_008ac9d4);
     return list;
 }
 

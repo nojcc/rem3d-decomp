@@ -272,8 +272,7 @@ void uMercePopokarimu::vf2C(cDraw* context) {
 
 Unk004e8b24List uMercePopokarimu::vf70() const {
     Unk004e8b24List list;
-    list.begin = DAT_008ac7b8;
-    list.end = DAT_008ac7b8 + 17;
+    list.set(DAT_008ac7b8);
     return list;
 }
 
