@@ -4065,7 +4065,6 @@ vaddr,name,mangled
 00502c50,mercs::uItGreenHerb::MyDTI::~MyDTI,_ZN5mercs12uItGreenHerb5MyDTID1Ev
 00502c54,mercs::uItGreenHerb::~uItGreenHerb,_ZN5mercs12uItGreenHerbD0Ev
 00502c80,mercs::uMajiniArmed::MyDTI::~MyDTI,_ZN5mercs12uMajiniArmed5MyDTID1Ev
-00502c84,mercs::uMajiniArmed::~uMajiniArmed,_ZN5mercs12uMajiniArmedD0Ev
 00502d10,mercs::uWpGndHandEm::operator new,_ZN5mercs12uWpGndHandEmnwEjj
 00503b58,mercs::cDyingControl::FUN_00503b58,_ZN5mercs13cDyingControl12FUN_00503b58Ev
 005048d0,mercs::cDyingControl::cDyingControl,_ZN5mercs13cDyingControlC1Ev
@@ -4241,7 +4240,6 @@ vaddr,name,mangled
 0051d7dc,mercs::cPlayerActionOffset::~cPlayerActionOffset,_ZN5mercs19cPlayerActionOffsetD0Ev
 0051d804,mercs::cPlayerActionOffset::operator new,_ZN5mercs19cPlayerActionOffsetnwEjj
 0051d83c,mercs::uMajiniEvilBeliever::MyDTI::~MyDTI,_ZN5mercs19uMajiniEvilBeliever5MyDTID1Ev
-0051d840,mercs::uMajiniEvilBeliever::~uMajiniEvilBeliever,_ZN5mercs19uMajiniEvilBelieverD0Ev
 0051d86c,mercs::uMerceChainSawThink::FUN_0051d86c,_ZN5mercs19uMerceChainSawThink12FUN_0051d86cEv
 0051da04,mercs::uMerceChainSawThink::FUN_0051da04,_ZN5mercs19uMerceChainSawThink12FUN_0051da04Ev
 0051e18c,mercs::uMerceChainSawThink::vf58,_ZN5mercs19uMerceChainSawThink4vf58Ev
@@ -5130,7 +5128,6 @@ vaddr,name,mangled
 00580f18,mercs::uMajini::FUN_00580f18,_ZN5mercs7uMajini12FUN_00580f18Eb
 005810ac,mercs::uMajini::vf11C,_ZN5mercs7uMajini5vf11CEv
 00581434,mercs::uMajini::uMajini,_ZN5mercs7uMajiniC1Ev
-0058195c,mercs::uMajini::~uMajini,_ZN5mercs7uMajiniD0Ev
 00581988,mercs::uMajini::~uMajini,_ZN5mercs7uMajiniD1Ev
 005819f4,mercs::uPlayer::vf98,_ZN5mercs7uPlayer4vf98ERKNS_11Unk00498bf0E
 00581b3c,mercs::uPlayer::FUN_00581b3c,_ZN5mercs7uPlayer12FUN_00581b3cEb
