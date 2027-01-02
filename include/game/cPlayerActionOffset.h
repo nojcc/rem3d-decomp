@@ -15,9 +15,9 @@ class cPlayerActionOffset : public MtObject {
     cPlayerActionOffset();
     virtual void vf10(MtPropertyList* list);
 
-    // The offset of that action of the player's.
+    // Probably the offset of one of the player's actions.
     static const MtVector3& FUN_0051d7a4(uPlayer* player, u32 no);
-    // The offset of that action, zero while there are none.
+    // The entry of unk04 of that number, or zero while there are none.
     const MtVector3& FUN_0051d7ac(u32 no);
 
     const MtVector3* unk04; // probably one offset for each action
