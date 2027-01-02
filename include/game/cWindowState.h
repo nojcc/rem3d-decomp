@@ -1,11 +1,11 @@
-#ifndef GAME_WINDOW_STATES_H
-#define GAME_WINDOW_STATES_H
+#ifndef GAME_C_WINDOW_STATE_H
+#define GAME_C_WINDOW_STATE_H
 
 #include "game/EventStateBase.h"
 
 namespace mercs {
 
-// The player's states at the windows: of one source file, as their registrations show. The file's name is ours.
+// The player's states at the windows. Their registrations show that they are of one source file, whose name is ours.
 
 class PlayerJumpOut : public EventStateBase {
     MT_CLASS(PlayerJumpOut)
