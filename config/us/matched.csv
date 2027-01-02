@@ -7099,6 +7099,7 @@ address,name,unit
 0070f18c,_ZNK5mercs9uDoor102E4vf70Ev,src/game/uDoor102E
 0070f1a4,_ZNK5mercs9uDoor102E5MyDTI11newInstanceEv,src/game/uDoor102E
 0070f1ec,_ZNK5mercs9uDoor102E6getDTIEv,src/game/uDoor102E
+0070f1f8,_ZNK5mercs9uDoorBase12FUN_0070f1f8ERK9MtVector3,src/game/uDoorBase
 0070f290,_ZNK5mercs9uIronDoor4vf70Ev,src/game/uIronDoor
 0070f2a8,_ZNK5mercs9uIronDoor5MyDTI11newInstanceEv,src/game/uIronDoor
 0070f2f0,_ZNK5mercs9uIronDoor6getDTIEv,src/game/uIronDoor
